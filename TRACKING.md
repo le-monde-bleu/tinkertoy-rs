@@ -1,5 +1,42 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-18 · 第三轮 IA-32、kvprintf 与实验核查
+
+基线为已推送的 [01f6a59](https://github.com/le-monde-bleu/tinkertoy-rs/commit/01f6a59)。前两轮保留为历史记录。下面的结论对应[本轮日志](results/2026-12-18-ia32/parity.log)、[主实验](results/2026-12-18-ia32/compare.log)和[复核步骤](docs/VALIDATION.md)。
+
+### IA-32 的复现边界
+
+| 检查依据 | 本轮实现与判据 |
+|---|---|
+| 论文第 VI 节、Architecture/x86 的 GlobalDescriptorTable、InterruptDescriptorTable、GateDescriptor | [引导](ia32/boot.s)安装内核和用户段、异常 0–31 的陷阱门、IRQ 32–47 的中断门及向量 255。实际触发 int3，其他未处理故障输出向量并停机。没有逐个注入全部异常 |
+| Context.hpp、Syscall.cpp | 同级保存 pushad 和处理器返回帧，EAX 传服务号并返回结果，EDX 指向任务栈参数。A 传入 41，B 阻塞后 A 检查 42 和 EBP。原来固定地址的参数和手动交换两个 ESP 已移除 |
+| [内核](ia32/kernel.rs)与[共享调度器](src/scheduler.rs) | 重映射双 8259，PIT 约 100 Hz。A 唤醒 B 后执行 hlt，只有 IRQ0 令时间片耗尽，B 才能恢复并退出。A 继续执行。COM1 收到 [v86 脚本](ia32/test.mjs)发送的 Z 后，由 IRQ4 确认 |
+| 扩展验证 | 上游 Context.hpp 明确限定同级帧。本轮另外加载 TSS，经 iretd 进入 Ring 3，打印 R3:43，检查返回长度和第二次系统调用结果。仍为平坦地址空间，未验证进程内存隔离、任意 PC 外设或三个 ARM 应用在 PC 上的运行 |
+
+### 服务 5 的源码差异与修复
+
+上游三个 Dispatcher 的 kPrintRoutine 取得格式串与 va_list 指针，Debug.hpp 把 kvprintf 映射到 vprintf_。Print.c 虽包含浮点和长整数分支，Print.h 明确关闭浮点、指数和 long long。第一次对照还发现 ARM GCC 的 plain char 为无符号，%hhd 输入 255 时上游输出 255。现有[实现](src/print.rs)保留以上配置，包括禁用的浮点格式只输出说明符、ll 和 j 整数跳过且不消耗参数、左对齐整数忽略精度。支持 d/i/u、x/X、o、b、p、c、s、%%，以及标志、动态宽度与精度、h/hh/l/t/z。stack-exp 移除格式化路径。
+
+[测试调用](tools/print_probe.c)用 ARM GCC 实际建立 va_list，一份交原版 Print.c，另一份经 SVC 交 Rust。四组[原始输出](results/2026-12-18-ia32/print.bin)按原版、Rust 交替排列，字节与长度均相等。另测非法指针、参数缺失、超长输出和整数边界。Rust 增加输出上限及错误码，未穷举所有格式组合。混合测试镜像的内核栈水位为 776 B，包含线程生命周期测试，无法单独归因于格式化。
+
+### 表 VI–IX 与实验差异
+
+[表 VI 逐项清单](results/2026-12-18-ia32/table-vi.csv)列出三套原版内核各八个组件的文件、起止行和差值。按固定源码的非空非注释物理行计数，包含跨行模板、花括号、日志与条件编译指令。ISR 范围覆盖相关中断函数，Startup 取 kmain，Init Tasks 取 initEvents 或 initThreads。三者合计分别为 116、108、182 行，论文为 65、90、122 行。作者未给出逐行标注，不能从这些差值推断开发工作量。Rust 共享代码按[文件清单](results/2026-12-18-ia32/lines.csv)单列。
+
+[功能版测量](results/2026-12-18-ia32/summary.json)与[栈实验](results/2026-12-18-ia32/stack-exp.json)分开记录。下表单位为字节。Demo 使用原版 CMake Demo 的动态分配与格式化打印宏，去除 SIMPLE_PANIC。常规 C++ 沿用上轮关闭打印的构建。
+
+| 应用 | 常规 C++ Flash | C++ Demo Flash | Rust Flash | Rust stack-exp Flash | Rust 静态 RAM（不含栈） |
+|---|---:|---:|---:|---:|---:|
+| Monitor | 3265 | 6064 | 6043 | 3789 | 72 |
+| Actuator | 3055 | 5822 | 5335 | 3117 | 72 |
+| Gateway | 4272 | 5676 | 8316 | 6060 | 120 |
+
+**研究点**　打印与 panic 的构建配置可以改变 Flash 排序。当前 Rust 在 Monitor、Actuator 的 Flash 低于 C++ Demo，Gateway 高出 2640 B。Demo 还会输出启动与运行日志，两边调用点不同。要归因，应固定日志调用、panic 和协议实现，再分别切换打印路径测量。现有[三组各 1000 次请求](results/2026-12-18-ia32/rtt.csv)沿用常规 C++、Rust 与 fmt-http，未将 Demo 的十次功能检查放进时延表。
+
+**失败记录**　一次常规 C++ Monitor 等待湿度事件超时，两次 Demo Actuator 分别等待缺水和关阀确认超时。后者快照显示异常 22，PC 为 0x644，不能据此确定根因。完整重跑常规对照通过，Demo Actuator 加入指令计时后也通过。归档保存通过轮次，未将失败轮次混入统计。仍需多次独立运行评估复发率。
+
+**验收**　默认与 fmt-http 各通过 22 项集成测试和 1 项编译失败文档测试。主机与 ARM Clippy 通过。[归档](results/2026-12-18-ia32/hashes.json)核对 36 个文件、12 个栈块头、打印记录、IA-32 日志与 3000 个样本。FreeRTOS、Zephyr 的作者应用和配置仍未取得，Fast Models 和实物板实验未完成。未把 QEMU 或 v86 的结果当作这些平台的测量。
+
 ## 2026-12-18 · 第二轮源码核查与补齐
 
 基线为本地 main 的 `a8453f7`。版本锁定与上一轮相同。以下为当前实现，后面的 12 月 17 日记录保留当时状态。范围包括论文第 IV–IX 节机制、公开的三个 ARM 内核与 EmulationController。论文第 XI 节的第三方系统与实验平台另列。

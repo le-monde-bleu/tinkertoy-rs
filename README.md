@@ -2,7 +2,7 @@
 
 按 [Tinkertoy](https://github.com/0xTinkertoy) 的自动浇水案例，用 Rust 构建三套 Cortex-M3 裸机内核，在 QEMU 的 LM3S811EVB 上和固定版本的 C++ 原内核对照。内核库使用 no_std，不依赖第三方 Rust 包。板级代码包含汇编和 unsafe。项目用于复现实验，尚未在实物板验证。
 
-**[本轮验收与控制器命令](docs/VALIDATION.md) · [复现追踪与研究点](TRACKING.md) · [执行路径与设计约束](docs/ARCHITECTURE.md) · [测量摘要](results/2026-12-18/summary.json) · [原始样本](results/2026-12-18/rtt.csv)**
+**[本轮验收与控制器命令](docs/VALIDATION.md) · [复现追踪与研究点](TRACKING.md) · [执行路径与设计约束](docs/ARCHITECTURE.md) · [测量摘要](results/2026-12-18-ia32/summary.json) · [原始样本](results/2026-12-18-ia32/rtt.csv)**
 
 | 装配入口 | 执行模型 | 观察什么 |
 |---|---|---|
@@ -51,9 +51,12 @@ tools/reference.py 从公开仓库导出固定版本。target/upstream 是浅克
 
 ## 复核已归档结果
 
-只需 Python 和 pyelftools 即可执行 `python tools/verify_archive.py 2026-12-18`。新版额外核对栈实验布局和 29 个 ELF、RAM 文件的哈希。无参数时复核 12 月 17 日的旧归档。归档 C++ 镜像沿用[原项目许可](results/2026-12-17/UPSTREAM-LICENSE.txt)。`python tools/lines.py` 从已导出的源码生成代码量清单，统计边界见追踪文档。
+只需 Python 和 pyelftools 即可执行 `python tools/verify_archive.py 2026-12-18-ia32`。本轮核对栈布局、格式化输出、IA-32 日志、表 VI 差值和 36 个文件的哈希。无参数时复核 12 月 17 日的旧归档。归档 C++ 镜像沿用[原项目许可](results/2026-12-17/UPSTREAM-LICENSE.txt)。`python tools/lines.py` 从已导出的源码生成代码量清单，统计边界见追踪文档。
 
 ## 修改入口
+
+- [服务 5](src/print.rs) 按上游 Print.h 的配置实现格式化输出。原版 Print.c 只用于对照，见[打印库许可](results/2026-12-18-ia32/PRINT-LICENSE.txt)。
+- [IA-32 内核](ia32/kernel.rs) 与 [入口](ia32/boot.s) 使用共享调度器和格式化器。运行 `python tools/ia32.py` 验证时钟抢占、用户态返回和串口中断。
 
 - [kernel.rs](src/kernel.rs) 和 [runtime.rs](src/runtime.rs) 定义三套实际内核使用的队列、投递、阻塞和恢复逻辑。
 - [task.rs](src/task.rs)、[scheduler.rs](src/scheduler.rs) 和 [controller.rs](src/controller.rs) 提供可选的任务控制块、初始化、终结、多级调度以及短生命周期线程服务。

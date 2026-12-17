@@ -8,6 +8,7 @@ groups = {
         "examples/board/mod.rs",
         "examples/board/switch.s",
     ],
+    "Rust formatted printing": ["src/print.rs"],
     "Rust protocol and application helpers": ["src/wire.rs"],
     "Rust Monitor entry": ["examples/sensor.rs"],
     "Rust Actuator entry": ["examples/actuator.rs"],
@@ -21,12 +22,12 @@ for name in ("Moisture", "Actuator", "Gateway"):
     groups["C++ " + name + " top-level Sources"] = files
 
 
-def count(path):
+def count(path, start=1, end=None):
     # Scope has line comments and a few C-style block comments.
     # Inline comments on a code line do not change its count.
     total = 0
     block = False
-    for line in Path(path).read_text(encoding="utf8").splitlines():
+    for line in Path(path).read_text(encoding="utf8").splitlines()[start - 1 : end]:
         line = line.strip()
         if block:
             if "*/" not in line:
@@ -51,3 +52,81 @@ with (out / "lines.csv").open("w", newline="", encoding="utf8") as f:
         for file, size in zip(files, sizes):
             w.writerow([name, file, size])
         print(name, sum(sizes))
+
+# Physical ranges in the pinned Sources trees. Inclusive of signatures and braces.
+components = [
+    "Scheduler",
+    "TCB",
+    "Controller",
+    "Mapper",
+    "Dispatcher",
+    "ISR",
+    "Init Tasks",
+    "Startup",
+]
+paper = [
+    [8, 1, 1, 21, 2, 12, 7, 13],
+    [8, 1, 1, 23, 2, 36, 7, 12],
+    [8, 29, 14, 17, 1, 29, 13, 11],
+]
+ranges = [
+    [
+        (26, 41),
+        (19, 28),
+        (14, 14),
+        (139, 183),
+        (189, 195),
+        (47, 92),
+        (132, 144),
+        (149, 189),
+    ],
+    [
+        (26, 44),
+        (19, 22),
+        (14, 14),
+        (172, 216),
+        (222, 228),
+        (53, 100),
+        (122, 134),
+        (139, 174),
+    ],
+    [
+        (27, 46),
+        (16, 73),
+        (13, 47),
+        (118, 151),
+        (157, 157),
+        (29, 80),
+        (99, 138),
+        (143, 170),
+    ],
+]
+with (out / "table-vi.csv").open("w", newline="", encoding="utf8") as f:
+    w = csv.writer(f)
+    w.writerow(
+        ["role", "component", "file", "first", "last", "paper", "physical", "delta"]
+    )
+    for i, name in enumerate(["Moisture", "Actuator", "Gateway"]):
+        prefix = "Thread" if i == 2 else "Event"
+        files = [
+            prefix + x + ".hpp"
+            for x in [
+                "Scheduler",
+                "ControlBlock",
+                "Controller",
+                "Dispatcher",
+                "Dispatcher",
+                "Dispatcher",
+            ]
+        ] + ["Main.cpp"] * 2
+        total = 0
+        for component, file, (a, b), expected in zip(
+            components, files, ranges[i], paper[i], strict=True
+        ):
+            path = Path("target/ref/Kernel-" + name + "/Sources") / file
+            actual = count(path, a, b)
+            total += actual
+            w.writerow(
+                [name, component, file, a, b, expected, actual, actual - expected]
+            )
+        print("Table VI", name, sum(paper[i]), total)

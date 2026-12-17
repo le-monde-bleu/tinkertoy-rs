@@ -2,9 +2,14 @@ from board import device, receive, message
 from measure import layout
 from pathlib import Path
 
-with device("probes", "lifecycle") as sock:
+console = Path("target/probes/print.txt")
+with device("probes", "lifecycle", console.as_posix()) as sock:
     receive(sock, b"start parent resume exit\n" * 6 + b"PASS\n")
     print("SVC rollback, preempt, block, wake, retire and reuse x6 PASS")
+lines = console.read_bytes().splitlines(keepends=True)
+if len(lines) != 8 or lines[::2] != lines[1::2]:
+    raise ValueError(lines)
+print("AAPCS32 Print.c vs Rust", lines[::2])
 for variant in ["eval", "stack-exp"]:
     for i, role in enumerate(["monitor", "actuator", "gateway"]):
         with device(variant, role) as sock:

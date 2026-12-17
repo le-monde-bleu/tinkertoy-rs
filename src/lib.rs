@@ -8,6 +8,7 @@ pub mod kernel;
 pub mod memory;
 pub mod monitor;
 pub mod overlay;
+pub mod print;
 pub mod runtime;
 pub mod scheduler;
 pub mod task;

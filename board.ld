@@ -11,7 +11,7 @@ SECTIONS {
  LONG(fault); LONG(0); LONG(fault); LONG(switch);
  LONG(fault); LONG(fault); LONG(fault); LONG(fault); LONG(fault); LONG(fault); LONG(switch);
  } > FLASH
- .text : { *(.text .text.*) *(.rodata .rodata.*) } > FLASH
+ .text : { *(.text .text.*) *(.rodata .rodata.*) __flash_end = .; } > FLASH
  .data : { __data = .; *(.data .data.*) . = ALIGN(4); __edata = .; } > RAM AT> FLASH
  __load = LOADADDR(.data);
  .bss (NOLOAD) : { __bss = .; *(.bss .bss.*) *(COMMON) . = ALIGN(8); __ebss = .; } > RAM

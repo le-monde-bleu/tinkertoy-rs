@@ -12,6 +12,34 @@ targets = {"fmt": ["gateway"], "probes": ["lifecycle"]}.get(
 )
 for name in targets:
     flag = {"fmt": "fmt-http", "stack-exp": "stack-exp"}.get(variant)
+    extra = []
+    if variant == "probes":
+        flag = "print-probe"
+        lib = Path("target/ref/TinkerLibrary/TinkerLibrary")
+        gcc = next(
+            Path("target").glob("xpack-arm-*/bin/arm-none-eabi-gcc.exe"),
+            "arm-none-eabi-gcc",
+        )
+        for source in [lib / "Print.c", Path("tools/print_probe.c")]:
+            obj = out / (source.stem + ".o")
+            subprocess.run(
+                [
+                    gcc,
+                    "-Os",
+                    "-mthumb",
+                    "-mcpu=cortex-m3",
+                    "-ffreestanding",
+                    "-ffunction-sections",
+                    "-I",
+                    lib,
+                    "-c",
+                    source,
+                    "-o",
+                    obj,
+                ],
+                check=True,
+            )
+            extra.extend(["-C", f"link-arg={obj}"])
     features = ["--features", flag] if flag else []
     subprocess.run(
         [
@@ -26,6 +54,7 @@ for name in targets:
             "--",
             "-C",
             "link-arg=-Tboard.ld",
+            *extra,
         ],
         check=True,
     )

@@ -76,6 +76,14 @@ extern "C" fn child() {
 }
 #[cfg(target_os = "none")]
 extern "C" fn parent() -> ! {
+    #[cfg(all(feature = "print-probe", not(feature = "stack-exp")))]
+    unsafe {
+        extern "C" {
+            fn compare_print() -> i32;
+        }
+        assert_eq!(compare_print(), 1);
+        assert_eq!(board::service(5, [1, 1, 0]), u32::MAX);
+    }
     assert_eq!(board::service(8, [1024, 3, 0]), u32::MAX);
     for _ in 0..6 {
         let id = board::service(8, [1024, 3, child as usize]);

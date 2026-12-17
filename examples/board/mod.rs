@@ -287,19 +287,74 @@ pub(super) fn output(r: Request, f: &mut Frame) {
     let [_, ptr, len, _] = f.args;
     let (ptr, len) = (ptr as usize, len as usize);
     let sp = f as *mut Frame as usize;
-    if matches!(r, Request::Service(4 | 5)) && user_region(sp, ptr, len) {
-        let port = if r == Request::Service(4) {
-            UART
-        } else {
-            CONSOLE
-        };
-        // Read the caller's stack only during this synchronous SVC.
-        send(port, unsafe {
+
+    #[cfg(not(feature = "stack-exp"))]
+    if r == Request::Service(5) {
+        f.reply(print::service(sp, ptr, len).unwrap_or(u32::MAX));
+        return;
+    }
+    if r == Request::Service(4) && user_region(sp, ptr, len) {
+        send(UART, unsafe {
             core::slice::from_raw_parts(ptr as *const u8, len)
         });
         f.reply(len as u32);
     } else {
         f.reply(u32::MAX)
+    }
+}
+
+#[cfg(not(feature = "stack-exp"))]
+mod print {
+    use super::*;
+    use tinkertoy_rs::print::{kvprintf, Arguments};
+    extern "C" {
+        static __flash_end: u8;
+    }
+    struct List {
+        sp: usize,
+        next: usize,
+    }
+    impl Arguments for List {
+        fn word(&mut self) -> Option<u32> {
+            if self.next % 4 != 0 || !user_region(self.sp, self.next, 4) {
+                return None;
+            }
+            let v = reg(self.next);
+            self.next += 4;
+            Some(v)
+        }
+        fn string(&self, address: u32, limit: Option<usize>) -> Option<&[u8]> {
+            let start = address as usize;
+            let end = if user_region(self.sp, start, 0) {
+                base((self.sp - bottom()) / STRIDE) + STACK
+            } else if start >= 92 && start < core::ptr::addr_of!(__flash_end) as usize {
+                core::ptr::addr_of!(__flash_end) as usize
+            } else {
+                return None;
+            };
+            let n = (end - start).min(limit.unwrap_or(4097)).min(4097);
+            // Flash is immutable. PSP is suspended throughout SVC and excludes the saved frame.
+            let bytes = unsafe { core::slice::from_raw_parts(start as *const u8, n) };
+            let len = bytes
+                .iter()
+                .position(|&b| b == 0)
+                .or_else(|| limit.filter(|&k| k <= n))?;
+            Some(&bytes[..len])
+        }
+    }
+    pub(super) fn service(sp: usize, format: usize, cursor: usize) -> Option<u32> {
+        if cursor % 4 != 0 || !user_region(sp, cursor, 4) {
+            return None;
+        }
+        let memory = List {
+            sp,
+            next: reg(cursor) as usize,
+        };
+        let fmt = memory.string(format as u32, None)?;
+        let mut args = List { ..memory };
+        kvprintf(fmt, &mut args, |byte| send(CONSOLE, &[byte]))
+            .ok()
+            .map(|n| n as u32)
     }
 }
 pub(super) struct Gateway(pub(super) Workers);

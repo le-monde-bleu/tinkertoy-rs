@@ -11,9 +11,11 @@ def script(name, *args):
 
 
 if "--built" not in sys.argv:
+    script("cpp", "--demo")
     script("build", "--probes")
     script("build", "--stack-exp")
 
+script("board", "demo", "10")
 script("probes")
 script("console", "--test")
 script("ia32")

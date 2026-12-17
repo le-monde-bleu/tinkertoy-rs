@@ -36,7 +36,7 @@ def receive(sock, expected):
 
 
 @contextmanager
-def device(version, role):
+def device(version, role, console=None):
     qemu = next(
         Path("target").glob("xpack-qemu-*/bin/qemu-system-arm.exe"), "qemu-system-arm"
     )
@@ -59,7 +59,7 @@ def device(version, role):
             "-monitor",
             "none",
             "-serial",
-            "null",
+            "null" if console is None else f"file:{console}",
             "-serial",
             f"tcp:127.0.0.1:{port}",
             "-kernel",
@@ -67,9 +67,11 @@ def device(version, role):
         ]
         args += ["-qmp", "stdio"]
         # Advance sleeping CPUs directly to the next tick. Keep the timed Gateway on wall time.
-        if role == "monitor" and version not in ("eval", "stack-exp"):
+        if (role == "monitor" and version not in ("eval", "stack-exp")) or (
+            role == "actuator" and version == "demo"
+        ):
             args += ["-icount", "shift=3,sleep=off"]
-        if version == "cpp":
+        if version in ("cpp", "demo"):
             _, _, kernel, _ = layout(image)
             marker = image.with_suffix(".marker")
             marker.write_bytes(b"\xa5" * (8192 - kernel[0]))

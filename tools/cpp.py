@@ -14,7 +14,10 @@ def exe(name):
 
 ref = Path("target/ref")
 evaluation = "--eval" in sys.argv
-out = Path("target/eval" if evaluation else "target/cpp")
+demo = "--demo" in sys.argv
+if evaluation and demo:
+    raise ValueError("select either demo or eval")
+out = Path("target/eval" if evaluation else "target/demo" if demo else "target/cpp")
 out.mkdir(exist_ok=True)
 cpu = ["-mthumb", "-mcpu=cortex-m3", "-march=armv7-m"]
 dirs = [
@@ -39,6 +42,9 @@ flags = (
     ]
     + ["-I" + str(ref / d) for d in dirs]
 )
+if demo:
+    flags.remove("-DKERNEL_SIMPLE_PANIC")
+    flags.append("-DKERNEL_FORMATTED_PRINT_ENABLED")
 if evaluation:
     flags.append("-DRUN_STACK_EXP")
 

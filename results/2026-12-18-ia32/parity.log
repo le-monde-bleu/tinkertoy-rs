@@ -1,0 +1,29 @@
+demo gateway 10 min/max/median/mean/sd [4.0176, 5.8103, 4.9030000000000005, 4.9565, 0.5332719643859032]
+target\xpack-qemu-arm-9.2.4-1\bin\qemu-system-arm.exe: warning: icount sleep disabled and no active timers
+demo dry
+demo wet ack
+demo empty
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+AAPCS32 Print.c vs Rust [b'-00123 0x00002a 0X7F 011 0b101 0000ABCD %\n', b'sta    ROM Q 255 1 -22 4 -7 0\n', b'42        \n', b'f F e E g G\n']
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+
+warning: `tinkertoy-rs` (lib) generated 1 warning
+
+warning: `tinkertoy-rs` (example "controller") generated 1 warning
+ready
+forward dry
+forward wet
+forward ack
+empty
+forward ack
+gateway 1 PASS ms min=7.3827 median=7.3827 mean=7.3827 max=7.3827 sd=0.0000
+gateway 10 PASS ms min=4.8008 median=5.3392 mean=5.4030 max=6.3841 sd=0.4268
+three-board controller PASS
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+
+extended checks PASS

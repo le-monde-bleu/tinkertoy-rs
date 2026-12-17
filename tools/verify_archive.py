@@ -16,6 +16,20 @@ if (root / "hashes.json").is_file():
     hashes = json.loads((root / "hashes.json").read_text())
     for file, digest in hashes.items():
         assert hashlib.sha256((root / file).read_bytes()).hexdigest() == digest, file
+    if (root / "print.bin").is_file():
+        lines = (root / "print.bin").read_bytes().splitlines(keepends=True)
+        assert len(lines) == 8 and lines[::2] == lines[1::2]
+        assert (
+            "TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS"
+            in (root / "parity.log").read_text()
+        )
+        with (root / "table-vi.csv").open() as stream:
+            table = list(csv.DictReader(stream))
+        assert len(table) == 24 and all(
+            int(row["physical"]) - int(row["paper"]) == int(row["delta"])
+            for row in table
+        )
+        print("PASS: ARM printf pairs, IA-32 trace, Table VI deltas")
     headers = 0
     for version, group in json.loads((root / "stack-exp.json").read_text()).items():
         for role, expected in group.items():

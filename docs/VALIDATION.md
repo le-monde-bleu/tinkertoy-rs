@@ -22,10 +22,12 @@ python tools/verify_archive.py my-run
 |---|---|
 | `cargo test --test parity` | 4 项通过。块内分配与合并、单字节属性、事件绑定、分级反馈调度 |
 | `python tools/build.py --probes` 和 `python tools/build.py --stack-exp` | 构建生命周期验证镜像和三个栈实验镜像 |
-| `python tools/probes.py` | 动态线程运行六轮。再用两种实现各三套镜像逐一校验启动栈地址，需预先运行 `python tools/cpp.py --eval` |
+| `python tools/probes.py` | 先核对真实 C va_list 调用的四对 UART0 输出及长度，再验证动态线程六轮。需先导出 TinkerLibrary，安装 ARM GCC。再用两种实现各三套镜像逐一校验启动栈地址，需预先运行 `python tools/cpp.py --eval` |
 | `python tools/console.py --test` | 同时连接三台模拟板，检查启动、干湿告警转发、确认回送、缺水、补水、网关请求和有序退出 |
-| `python tools/ia32.py` | 端口 0x3f8 输出 `A>B>A:42 PASS`。A 传入 41，B 恢复 A，A 检查结果和 EBP |
-| `python tools/verify_archive.py 2026-12-18` | 核对 29 份镜像与内存快照的哈希、栈地址布局、12 个栈块头、三组计时统计和文档链接，无需启动模拟器 |
+| `python tools/ia32.py` | 端口 0x3f8 输出 `TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS`。收到 RX? 后脚本向 COM1 发 Z，IRQ4 完成接收 |
+| `python tools/verify_archive.py 2026-12-18-ia32` | 核对 36 份镜像、内存快照和打印记录的哈希、栈地址布局、12 个栈块头、三组计时统计和文档链接，无需启动模拟器 |
+
+单独运行 `python tools/cpp.py --demo` 再运行 `python tools/board.py demo 10` 可核对开启格式化打印的上游配置。扩展流程的 --built 也需要这组镜像。Demo 的 Monitor 与 Actuator 均使用 QEMU 指令计时，后者没有活动定时器，QEMU 会给出提示。Gateway 仍使用宿主时钟。ARM 生命周期镜像中的 C 对照调用只在 tools/build.py --probes 时链接。改动 IA-32 后另运行 `rustfmt --edition 2021 --check ia32/kernel.rs`。
 
 ## 交互控制器
 
