@@ -2,13 +2,17 @@
 
 按 [Tinkertoy](https://github.com/0xTinkertoy) 的自动浇水案例，用 Rust 构建三套 Cortex-M3 裸机内核，在 QEMU 的 LM3S811EVB 上和固定版本的 C++ 原内核对照。内核库使用 no_std，不依赖第三方 Rust 包。板级代码包含汇编和 unsafe。项目用于复现实验，尚未在实物板验证。
 
-**[本轮验收与控制器命令](docs/VALIDATION.md) · [复现追踪与研究点](TRACKING.md) · [执行路径与设计约束](docs/ARCHITECTURE.md) · [测量摘要](results/2026-12-18-ia32/summary.json) · [原始样本](results/2026-12-18-ia32/rtt.csv)**
+**[本轮验收与控制器命令](docs/VALIDATION.md) · [复现追踪与研究点](TRACKING.md) · [执行路径与设计约束](docs/ARCHITECTURE.md) · [第三轮 ARM 测量摘要](results/2026-12-18-ia32/summary.json) · [原始样本](results/2026-12-18-ia32/rtt.csv)**
 
 | 装配入口 | 执行模型 | 观察什么 |
 |---|---|---|
 | [Monitor](examples/sensor.rs) | 共享栈、优先级抢占 | 低于 30% 后告警，直到高于 50% 才解除 |
 | [Actuator](examples/actuator.rs) | 共享栈、协作式先进先出 | 开关阀顺序、关阀确认、缺水告警 |
 | [Gateway](examples/gateway.rs) | 独立栈、三个翻译线程和一个空闲线程 | 32 字节请求、部分接收、唤醒和 HTTP 响应 |
+
+## 第四轮移植
+
+Monitor、Actuator 和 Gateway 现可在 IA-32/v86、FreeRTOS 和 Zephyr 上独立运行。后两套是依据论文重建的 Rust 对照应用。参见[构建和测试](docs/PORTS.md)、[九个镜像的测量摘要](results/2026-12-18-ports/summary.json)、[控制器和协议日志](results/2026-12-18-ports/run.log)以及[三组原始样本](results/2026-12-18-ports/rtt.csv)。运行 `python tools/verify_ports.py` 可离线检查记录。
 
 ## 当前电脑上运行
 

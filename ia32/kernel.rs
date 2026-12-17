@@ -1,6 +1,6 @@
 #![no_std]
 #![no_main]
-use core::arch::{asm, global_asm};
+use core::arch::global_asm;
 use core::mem::MaybeUninit;
 use core::ptr::addr_of_mut;
 use tinkertoy_rs::{
@@ -8,25 +8,12 @@ use tinkertoy_rs::{
     task::{Call, X86Call, X86Frame},
 };
 global_asm!(include_str!("boot.s"), options(raw));
+mod pc;
+use pc::*;
 extern "C" {
-    static vectors: [u32; 49];
-    static mut idt: [u64; 256];
     static stack_a_top: u8;
     static user_top: u8;
     static mut done: u8;
-}
-fn out(port: u16, value: u8) {
-    unsafe { asm!("out dx,al",in("dx")port,in("al")value) }
-}
-fn write(bytes: &[u8]) {
-    for &b in bytes {
-        out(0x3f8, b)
-    }
-}
-fn input(port: u16) -> u8 {
-    let b: u8;
-    unsafe { asm!("in al,dx",in("dx")port,out("al")b) }
-    b
 }
 // All read-only user data in this test is above the saved ESP in the active stack.
 struct List<'a> {
@@ -70,14 +57,7 @@ struct Cpu {
 static mut CPU: MaybeUninit<Cpu> = MaybeUninit::uninit();
 #[no_mangle]
 unsafe extern "C" fn setup(second: u32) {
-    for (index, &entry) in vectors.iter().enumerate() {
-        let (n, flags) = match index {
-            0..=31 => (index, 0x8f),
-            48 => (255, 0xee),
-            _ => (index, 0x8e),
-        };
-        idt[n] = (entry & 65535) as u64 | 8 << 16 | flags << 40 | ((entry >> 16) as u64) << 48;
-    }
+    configure();
     let mut tasks = Multi::new(1);
     tasks.handle(Event::Create(0, 0)).unwrap();
     tasks.handle(Event::Create(1, 0)).unwrap();
@@ -87,27 +67,6 @@ unsafe extern "C" fn setup(second: u32) {
         saved: [0, second],
         ticks: 0,
     }));
-    // Remap both 8259s, enable IRQ0 and COM1 and program PIT channel 0 at ~100 Hz.
-    for (port, byte) in [
-        (0x20, 17),
-        (0xa0, 17),
-        (0x21, 32),
-        (0xa1, 40),
-        (0x21, 4),
-        (0xa1, 2),
-        (0x21, 1),
-        (0xa1, 1),
-        (0xa1, 255),
-        (0x21, 238),
-        (0x3fb, 3),
-        (0x3fc, 11),
-        (0x3f9, 1),
-        (0x43, 0x36),
-        (0x40, 0x9c),
-        (0x40, 0x2e),
-    ] {
-        out(port, byte)
-    }
 }
 #[no_mangle]
 unsafe extern "C" fn route(address: u32, vector: u32) -> u32 {
@@ -220,18 +179,4 @@ unsafe extern "C" fn route(address: u32, vector: u32) -> u32 {
     };
     let next = cpu.tasks.handle(event).unwrap().unwrap();
     cpu.saved[next]
-}
-fn stop() -> ! {
-    loop {
-        unsafe { asm!("cli", "hlt") }
-    }
-}
-#[panic_handler]
-fn panic(_: &core::panic::PanicInfo) -> ! {
-    write(b"PANIC");
-    stop()
-}
-#[no_mangle]
-extern "C" fn rust_eh_personality() {
-    stop()
 }

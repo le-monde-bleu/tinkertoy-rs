@@ -30,6 +30,13 @@ flat_code:
     mov word ptr [tss+102],104
     mov ax,40
     ltr ax
+    .ifdef APP
+    call setup
+    lidt [idtr]
+    mov esp,eax
+    popad
+    iretd
+    .else
     mov ebx,esp
     lea esp,[stack_b_top]
     push 2
@@ -108,6 +115,7 @@ wait_uart:
     ud2
 fail:
     ud2
+    .endif
 
 // Each stub passes its vector separately to preserve Context.hpp layout.
 // Faults carrying an error code never return and do not consume Context.
@@ -139,6 +147,47 @@ enter:
     mov esp,eax
     popad
     iretd
+.global bcmp, memmove
+bcmp:
+    push esi
+    push edi
+    mov esi,[esp+12]
+    mov edi,[esp+16]
+    mov ecx,[esp+20]
+    xor eax,eax
+    repe cmpsb
+    setne al
+    pop edi
+    pop esi
+    ret
+memmove:
+    mov eax,[esp+4]
+    cmp eax,[esp+8]
+    jbe memcpy
+    push esi
+    push edi
+    mov ecx,[esp+20]
+    lea edi,[eax+ecx-1]
+    mov esi,[esp+16]
+    lea esi,[esi+ecx-1]
+    std
+    rep movsb
+    cld
+    pop edi
+    pop esi
+    ret
+.global memcpy
+memcpy:
+    push esi
+    push edi
+    mov edi,[esp+12]
+    mov esi,[esp+16]
+    mov ecx,[esp+20]
+    mov eax,edi
+    rep movsb
+    pop edi
+    pop esi
+    ret
 .global memset
 memset:
     push edi

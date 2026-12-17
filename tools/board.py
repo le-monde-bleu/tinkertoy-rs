@@ -36,7 +36,27 @@ def receive(sock, expected):
 
 
 @contextmanager
+def pc_device(role):
+    with subprocess.Popen(
+        ["node", "ia32/bridge.mjs", role, "0"], stdout=subprocess.PIPE, text=True
+    ) as proc:
+        try:
+            port = int(proc.stdout.readline())
+            with socket.create_connection(("127.0.0.1", port), timeout=15) as sock:
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                yield sock
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+            proc.wait(timeout=5)
+
+
+@contextmanager
 def device(version, role, console=None):
+    if version == "ia32":
+        with pc_device(role) as sock:
+            yield sock
+        return
     qemu = next(
         Path("target").glob("xpack-qemu-*/bin/qemu-system-arm.exe"), "qemu-system-arm"
     )
@@ -51,7 +71,7 @@ def device(version, role, console=None):
         args = [
             qemu,
             "-M",
-            "lm3s811evb",
+            "lm3s6965evb" if version == "zephyr" else "lm3s811evb",
             "-cpu",
             "cortex-m3",
             "-display",

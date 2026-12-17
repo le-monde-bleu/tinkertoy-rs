@@ -1,5 +1,41 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-18 · 第四轮三应用跨平台移植
+
+第三轮基线 [70f42d3](https://github.com/le-monde-bleu/tinkertoy-rs/commit/70f42d3) 已推送。第四轮新增 **9 个可运行的应用镜像**，另有独立的 IA-32 生命周期测试。验证入口见[移植手册](docs/PORTS.md)。本轮证据包括[日志](results/2026-12-18-ports/run.log)、[镜像摘要](results/2026-12-18-ports/summary.json)、[原始样本](results/2026-12-18-ports/rtt.csv)和[Zephyr 最终配置](results/2026-12-18-ports/zephyr.config)。
+
+### 逐项核查与实现取舍
+
+| 依据与原有缺口 | 实现 | 实测边界 |
+|---|---|---|
+| 论文第 VI、IX 节及 Architecture/x86。上轮仅有切换程序 | [事件应用](ia32/app_events.rs)复用 Sensor 与 Valve。Monitor 由 PIT 驱动阈值检测，在父帧下建立抢占帧。Actuator 协作处理开关阀、缺水与确认。COM1 使用 IRQ4 | 三个独立的 v86 实例运行。50、30 保持原状态，51、29 触发转换。验证重复关阀、缺水、补水和 ACK |
+| Gateway 原有三个翻译线程只在 ARM 运行 | [IA-32 Gateway](ia32/app_gateway.rs)使用 Workers 和四条独立任务栈。int 255 保存 EAX、EDX 及返回帧。整帧收齐后写回 32，按等待顺序恢复 | 错帧后恢复，分四段发送、三帧连续发送及含零字节和高位字节的负载均通过。协议沿用控制器支持的短选项子集 |
+| 论文图 12 的创建与回收 | [IA-32 生命周期](ia32/app_lifecycle.rs)使用与 ARM 相同的 Controller。先尝试非法入口，再启动高优先级子线程 | 六轮创建、抢占、阻塞、唤醒、退出，验证局部数据保留及槽号复用。使用固定栈长和事先允许的入口 |
+| 论文第 11 页 XI.D.1 的第三方移植方法 | [FreeRTOS](rtos/free.c)采用 Event Group，[Zephyr](rtos/zephyr.c)采用二值信号量并关闭用户空间。相同的 [Rust 任务](rtos/tasks.rs)调用原有 wire 模块。各自构建 Monitor、Actuator、Gateway | 两套 RTOS 都以真实内核在 QEMU 上运行。版本、板型、输入线程、优先级、缓冲和时钟均为重建时的选择，未取得作者应用工程 |
+| EmulationController 联动 | [控制器](examples/controller.rs)按板型核验栈地址范围。[串口桥](ia32/bridge.mjs)把 v86 对接到原控制器 | 三种新增平台均通过自动联动。协议回归另使用相同输入与预期输出，测试不依赖串口日志中的自报成功标志 |
+
+### 空间与时延
+
+每个平台各 1,000 次网关请求。文件字节数取 PT_LOAD 的 p_filesz 总和。应用顺序均为 Monitor、Actuator、Gateway。IA-32 全部段装入内存，未按 MCU 的 Flash 和 RAM 分类。
+
+| 平台 | 文件字节数 B | 扣除栈后的静态 RAM B | 网关 RTT 中位数 ms |
+|---|---|---|---:|
+| IA-32 / v86 | 12746 / 11986 / 13630 | 不适用 | 3.4382 |
+| FreeRTOS V10.4.3 / LM3S811EVB | 3685 / 3677 / 8396 | 664 / 664 / 752 | 5.3876 |
+| Zephyr v2.7.6 / LM3S6965EVB | 6208 / 5748 / 10468 | 1072 / 1072 / 1168 | 5.0465 |
+
+不同板型、时钟、串口桥和内核配置影响时延。单轮主机测量只用于记录这次运行，不能据此给系统性能排序。表 VII–IX 的作者原值仍与重建结果分开。
+
+### 失败记录和研究点
+
+1. **输入等待与串口配置**。FreeRTOS 初版在 FIFO 为空时延迟一个节拍再读，[探索轮 1,000 个样本](results/2026-12-18-ports/freertos-polling.csv)的中位数为 129.080 ms。启用 FIFO 和 UART1 接收中断后，接收线程改由任务通知唤醒，降至 5.388 ms。前后同时改变两项设置。进一步检验应分别控制 FIFO 开关和等待方式，记录每帧中断次数、唤醒次数、端到端延迟和 CPU 空闲比例。探索轮仅保留数据，代码已更新到中断实现。
+2. **启动时序**。第一次对 IA-32 Gateway 单独采样时首轮接收超时。加入 COM2 首次空闲标志，桥接器在就绪后才提交输入，完整重测通过。COM1 的请求与响应格式不变。
+3. **ARM 回归**。原有 Rust ARM 联动有一次已转发湿告警却未收到关阀确认。测试模式下让 Actuator 与 Monitor 一同启用 QEMU 指令计时，连续三次通过。未确定丢失确认的具体原因，正常交互模式保持原时钟。
+
+### 尚未验证
+
+IA-32 三应用在同特权级运行，Ring 3 仍由独立镜像验证。未覆盖任意 PC 外设、分页隔离或全部故障路径。第三方 RTOS 未重建作者的精确编译环境，未测得这两套内核的动态栈水位。Fast Models、实物板以及论文表 VI 的人工行数口径仍未复原。comp-research 仅余约 3 GB，构建和测试均在本机完成。
+
 ## 2026-12-18 · 第三轮 IA-32、kvprintf 与实验核查
 
 基线为已推送的 [01f6a59](https://github.com/le-monde-bleu/tinkertoy-rs/commit/01f6a59)。前两轮保留为历史记录。下面的结论对应[本轮日志](results/2026-12-18-ia32/parity.log)、[主实验](results/2026-12-18-ia32/compare.log)和[复核步骤](docs/VALIDATION.md)。

@@ -2,6 +2,8 @@
 
 在项目根目录运行。已有环境可以跳过安装。三套应用与动态线程实验共用 Rust 1.82、thumbv7m-none-eabi 和 QEMU LM3S811EVB。IA-32 探针另需 Node.js、npm 及 i686-unknown-linux-gnu 的 core 库。实测 Node.js 26.13.1。安装与 C++ 依赖导出步骤见 [README](../README.md)。
 
+第四轮另见[跨平台验证](PORTS.md)。下列命令仍可重做第三轮的检查项目，IA-32 脚本额外构建三个应用和动态线程实验。
+
 ## 按顺序重做
 
 ```powershell
@@ -31,7 +33,7 @@ python tools/verify_archive.py my-run
 
 ## 交互控制器
 
-运行 `python tools/console.py`，看到 ready 后逐行输入。只使用回环地址，关闭控制器会结束它启动的三台 QEMU。控制器也可独立运行，参数依次为 Monitor、Actuator、Gateway 的 UART1 本机 TCP 端口。手工操作模式使用模拟板的正常时钟，需要等待采样。自动测试仅对 Monitor 启用虚拟时间推进。
+运行 `python tools/console.py`，看到 ready 后逐行输入。只使用回环地址，关闭控制器会结束它启动的三台 QEMU。控制器也可独立运行，参数依次为 Monitor、Actuator、Gateway 的 UART1 本机 TCP 端口。手工操作模式使用模拟板的正常时钟，需要等待采样。默认 ARM 自动测试对 Monitor 和 Actuator 启用指令计时。Gateway 保留正常时钟。
 
 | 命令 | 行为 |
 |---|---|

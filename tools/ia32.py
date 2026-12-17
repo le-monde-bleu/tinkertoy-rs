@@ -1,6 +1,6 @@
 """Run a Multiboot protected-mode switch test using v86."""
 
-import hashlib, subprocess as sp, urllib.request, os
+import sys, hashlib, subprocess as sp, urllib.request, os
 from pathlib import Path
 
 out = Path("target/ia32")
@@ -49,18 +49,26 @@ sp.run(
     ],
     check=True,
 )
-sp.run(
-    flags
-    + [
-        "ia32/kernel.rs",
-        "--extern",
-        "tinkertoy_rs=target/ia32/libtinkertoy_rs.rlib",
-        "-Clinker=rust-lld",
-        "-Clinker-flavor=ld.lld",
-        "-Clink-arg=-Tia32/link.ld",
-        "-o",
-        out / "kernel.elf",
-    ],
-    check=True,
-)
-sp.run(["node", "ia32/test.mjs"], check=True, timeout=40)
+for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
+    opts = (
+        ["ia32/kernel.rs"]
+        if name == "kernel"
+        else ["ia32/apps.rs", "--cfg", name, "-Ctarget-feature=-sse,-sse2"]
+    )
+    sp.run(
+        flags
+        + opts
+        + [
+            "--extern",
+            "tinkertoy_rs=target/ia32/libtinkertoy_rs.rlib",
+            "-Clinker=rust-lld",
+            "-Clinker-flavor=ld.lld",
+            "-Clink-arg=-Tia32/link.ld",
+            "-o",
+            out / (name + ".elf"),
+        ],
+        check=True,
+    )
+if "--build" not in sys.argv:
+    sp.run(["node", "ia32/test.mjs"], check=True, timeout=40)
+    sp.run([sys.executable, "tools/pc_test.py"], check=True, timeout=120)

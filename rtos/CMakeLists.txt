@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(tinkertoy_controls)
+target_sources(app PRIVATE zephyr.c)
+zephyr_link_libraries(${RUST_APP})

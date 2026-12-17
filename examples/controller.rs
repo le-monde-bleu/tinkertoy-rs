@@ -105,7 +105,12 @@ fn main() -> io::Result<()> {
         input.set_read_timeout(Some(Duration::from_secs(10)))?;
         let mut first = [0; 8];
         input.read_exact(&mut first)?;
-        if !matches!(decode(first),Some((kind,0x20000000..=0x20001c00)) if kind==id) {
+        let range = match env::var("TINKERTOY_BOARD").as_deref() {
+            Ok("ia32") => 0x100000..=0x1ffffff,
+            Ok("zephyr") => 0x20000000..=0x2000ffff,
+            _ => 0x20000000..=0x20001c00,
+        };
+        if !matches!(decode(first),Some((kind,sp)) if kind==id && range.contains(&sp)) {
             return Err(io::Error::other("startup frame"));
         }
         input.set_read_timeout(Some(Duration::from_millis(200)))?;

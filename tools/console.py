@@ -1,6 +1,6 @@
 """Launch three LM3S811 boards and the Rust controller. --test drives the CLI."""
 
-import contextlib, socket, subprocess as sp, sys, time, queue, threading
+import os, contextlib, socket, subprocess as sp, sys, time, queue, threading
 from pathlib import Path
 
 
@@ -64,6 +64,10 @@ def stop(proc):
 if __name__ == "__main__":
     sp.run(["cargo", "build", "--example", "controller"], check=True)
     test = "--test" in sys.argv
+    version = next(
+        (v for v in ("ia32", "freertos", "zephyr") if "--" + v in sys.argv), "rust"
+    )
+    env = dict(os.environ, TINKERTOY_BOARD=version)
     args = dict(creationflags=getattr(sp, "CREATE_NO_WINDOW", 0))
     qemu = next(
         Path("target").glob("xpack-qemu-*/bin/qemu-system-arm.exe"), "qemu-system-arm"
@@ -75,11 +79,11 @@ if __name__ == "__main__":
             while p in ports:
                 p = port()
             ports.append(p)
-            image = Path("target/rust") / (role + ".elf")
+            image = Path("target") / version / (role + ".elf")
             cmd = [
                 qemu,
                 "-M",
-                "lm3s811evb",
+                "lm3s6965evb" if version == "zephyr" else "lm3s811evb",
                 "-display",
                 "none",
                 "-monitor",
@@ -91,15 +95,17 @@ if __name__ == "__main__":
                 "-kernel",
                 image,
             ]
-            if test and role == "monitor":
+            if test and (role == "monitor" or (role == "actuator" and version == "rust")):
                 cmd += ["-icount", "shift=3,sleep=off"]
+            if version == "ia32":
+                cmd = ["node", "ia32/bridge.mjs", role, str(p)]
             proc = sp.Popen(cmd, **args)
             stack.callback(stop, proc)
         time.sleep(1)
         cmd = ["target/debug/examples/controller", *map(str, ports)]
         if test:
-            proc = sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE, text=True)
+            proc = sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE, text=True, env=env)
             stack.callback(stop, proc)
             check(proc)
         else:
-            sp.run(cmd, check=True)
+            sp.run(cmd, check=True, env=env)
