@@ -38,7 +38,30 @@ struct Queue {
     head: Option<usize>,
     tail: Option<usize>,
 }
-pub struct Multi<const N: usize, const LEVELS: usize, const PREEMPT: bool> {
+/// Independent per-level ordering, admission and expiry decisions.
+pub trait Rules {
+    fn before(_level: usize, _new: usize, _queued: usize) -> bool {
+        false
+    }
+    fn quantum(_level: usize, default: u16) -> u16 {
+        default
+    }
+    fn demote(_level: usize) -> bool {
+        false
+    }
+    fn tick(_level: usize) -> bool {
+        true
+    }
+    fn preempt(_event: Event, default: bool) -> bool {
+        default
+    }
+    fn on_ready(&mut self, _id: usize) {}
+    fn on_next(&mut self, _id: usize) {}
+}
+pub struct RoundRobin;
+impl Rules for RoundRobin {}
+pub struct Multi<const N: usize, const LEVELS: usize, const PREEMPT: bool, R = RoundRobin> {
+    pub rules: R,
     slots: [Slot; N],
     queues: [Queue; LEVELS],
     running: Option<usize>,
@@ -47,8 +70,14 @@ pub struct Multi<const N: usize, const LEVELS: usize, const PREEMPT: bool> {
 }
 impl<const N: usize, const L: usize, const P: bool> Multi<N, L, P> {
     pub fn new(slice: u16) -> Self {
+        Self::with_rules(slice, RoundRobin)
+    }
+}
+impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> {
+    pub fn with_rules(slice: u16, rules: R) -> Self {
         assert!(L > 0 && slice > 0);
         Self {
+            rules,
             slots: [Slot {
                 state: State::Vacant,
                 level: 0,
@@ -67,13 +96,26 @@ impl<const N: usize, const L: usize, const P: bool> Multi<N, L, P> {
         self.running
     }
     fn ready(&mut self, id: usize) {
-        let q = &mut self.queues[self.slots[id].level];
-        if let Some(tail) = q.tail {
-            self.slots[tail].next = Some(id)
+        self.rules.on_ready(id);
+        let level = self.slots[id].level;
+        let q = &mut self.queues[level];
+        let (mut prev, mut next) = (None, q.head);
+        while let Some(i) = next {
+            if R::before(level, id, i) {
+                break;
+            }
+            prev = next;
+            next = self.slots[i].next;
+        }
+        self.slots[id].next = next;
+        if let Some(i) = prev {
+            self.slots[i].next = Some(id)
         } else {
             q.head = Some(id)
         }
-        q.tail = Some(id);
+        if next.is_none() {
+            q.tail = Some(id)
+        }
         self.slots[id].state = State::Ready;
     }
     fn remove(&mut self, id: usize) {
@@ -103,9 +145,9 @@ impl<const N: usize, const L: usize, const P: bool> Multi<N, L, P> {
             self.ready(id)
         }
     }
-    fn select(&mut self) {
+    fn select(&mut self, event: Event) {
         if let Some(id) = self.running {
-            if !P
+            if !R::preempt(event, P)
                 || !self.queues[self.slots[id].level + 1..]
                     .iter()
                     .any(|q| q.head.is_some())
@@ -118,7 +160,23 @@ impl<const N: usize, const L: usize, const P: bool> Multi<N, L, P> {
             self.remove(id);
             self.running = Some(id);
             self.slots[id].state = State::Running;
-            self.remaining = self.slice;
+            self.rules.on_next(id);
+            self.remaining = R::quantum(self.slots[id].level, self.slice).max(1);
+        }
+    }
+    pub fn level(&self, id: usize) -> Option<usize> {
+        self.slots
+            .get(id)
+            .filter(|s| s.state != State::Vacant)
+            .map(|s| s.level)
+    }
+    fn expire(&mut self) {
+        if let Some(id) = self.running {
+            let l = &mut self.slots[id].level;
+            if R::demote(*l) {
+                *l = l.saturating_sub(1)
+            }
+            self.rotate()
         }
     }
     fn checked(&self, id: usize) -> Result<State, Error> {
@@ -179,16 +237,17 @@ impl<const N: usize, const L: usize, const P: bool> Multi<N, L, P> {
                 }
             }
             Tick => {
-                if self.running.is_some() {
+                if self.running.is_some_and(|id| R::tick(self.slots[id].level)) {
                     self.remaining -= 1;
                     if self.remaining == 0 {
-                        self.rotate()
+                        self.expire()
                     }
                 }
             }
-            Yield | QuantumExpired => self.rotate(),
+            Yield => self.rotate(),
+            QuantumExpired => self.expire(),
         }
-        self.select();
+        self.select(event);
         Ok(self.running)
     }
 }

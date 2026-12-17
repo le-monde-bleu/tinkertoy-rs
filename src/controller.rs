@@ -34,6 +34,16 @@ impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
     pub fn current(&self) -> Option<usize> {
         self.schedule.current()
     }
+    pub fn save_current(&mut self, sp: usize) -> Result<(), Failure> {
+        let id = self.current().ok_or(Failure::NotRunnable)?;
+        let t = self.tasks[id].as_mut().unwrap();
+        let bottom = t.stack.allocation.offset();
+        if sp < bottom || sp >= bottom + t.stack.allocation.size() {
+            return Err(Failure::InvalidEntry);
+        }
+        t.stack.sp = sp;
+        Ok(())
+    }
     pub fn get(&self, id: usize) -> Option<&Dynamic> {
         self.tasks.get(id)?.as_ref()
     }

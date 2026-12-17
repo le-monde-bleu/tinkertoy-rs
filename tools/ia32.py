@@ -1,0 +1,66 @@
+"""Run a Multiboot protected-mode switch test using v86."""
+
+import hashlib, subprocess as sp, urllib.request, os
+from pathlib import Path
+
+out = Path("target/ia32")
+out.mkdir(exist_ok=True, parents=True)
+if not (out / "node_modules/v86/build/v86.wasm").is_file():
+    sp.run(
+        [
+            "npm.cmd" if os.name == "nt" else "npm",
+            "install",
+            "--prefix",
+            out,
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+            "v86@0.5.494",
+        ],
+        check=True,
+    )
+rom = out / "seabios.bin"
+if not rom.is_file():
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/copy/v86/3d290f2/bios/seabios.bin", rom
+    )
+if (
+    hashlib.sha256(rom.read_bytes()).hexdigest()
+    != "73e3f359102e3a9982c35fce98eb7cd08f18303ac7f1ba6ebfbe6cdc1c244d98"
+):
+    raise ValueError("unexpected BIOS hash")
+flags = [
+    "rustc",
+    "--target",
+    "i686-unknown-linux-gnu",
+    "--edition=2021",
+    "-Cpanic=abort",
+    "-Crelocation-model=static",
+    "-Copt-level=s",
+]
+sp.run(
+    flags
+    + [
+        "--crate-type=rlib",
+        "--crate-name=tinkertoy_rs",
+        "src/lib.rs",
+        "-o",
+        out / "libtinkertoy_rs.rlib",
+    ],
+    check=True,
+)
+sp.run(
+    flags
+    + [
+        "ia32/kernel.rs",
+        "--extern",
+        "tinkertoy_rs=target/ia32/libtinkertoy_rs.rlib",
+        "-Clinker=rust-lld",
+        "-Clinker-flavor=ld.lld",
+        "-Clink-arg=-Tia32/link.ld",
+        "-o",
+        out / "kernel.elf",
+    ],
+    check=True,
+)
+sp.run(["node", "ia32/test.mjs"], check=True, timeout=40)

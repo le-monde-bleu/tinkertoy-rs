@@ -2,11 +2,17 @@ import subprocess, shutil, sys
 from pathlib import Path
 
 target = "thumbv7m-none-eabi"
-variant = "fmt" if "--fmt" in sys.argv else "rust"
+variant = next(
+    (key for key in ("fmt", "probes", "stack-exp") if "--" + key in sys.argv), "rust"
+)
 out = Path("target", variant)
 out.mkdir(exist_ok=True)
-for name in ["gateway"] if variant == "fmt" else ["sensor", "actuator", "gateway"]:
-    features = ["--features", "fmt-http"] if variant == "fmt" else []
+targets = {"fmt": ["gateway"], "probes": ["lifecycle"]}.get(
+    variant, ["sensor", "actuator", "gateway"]
+)
+for name in targets:
+    flag = {"fmt": "fmt-http", "stack-exp": "stack-exp"}.get(variant)
+    features = ["--features", flag] if flag else []
     subprocess.run(
         [
             "cargo",

@@ -93,6 +93,13 @@ impl<T, P: Policy<T>, H: OnCreate<T, P>, const N: usize> Kernel<T, P, H, N> {
         self.len += 1;
         Ok(())
     }
+    pub fn contains(&self, task: &T) -> bool
+    where
+        T: PartialEq,
+    {
+        self.running.as_ref() == Some(task)
+            || self.ready[..self.len].iter().flatten().any(|x| x == task)
+    }
     pub fn current(&self) -> Option<&T> {
         self.running.as_ref()
     }

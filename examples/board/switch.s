@@ -10,7 +10,22 @@ reset:
 1:  str r2, [r0], #4
     cmp r0, r1
     blo 1b
-    svc #0
+    ldr r0, =__data
+    ldr r1, =__edata
+    ldr r2, =__load
+4:  cmp r0, r1
+    bhs 5f
+    ldr r3, [r2], #4
+    str r3, [r0], #4
+    b 4b
+5:  ldr r0, =__bss
+    ldr r1, =__ebss
+    movs r2, #0
+6:  cmp r0, r1
+    bhs 7f
+    str r2, [r0], #4
+    b 6b
+7:  svc #0
 .thumb_func
 fault:
     b fault

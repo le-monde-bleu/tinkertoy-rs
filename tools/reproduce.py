@@ -36,6 +36,8 @@ if "--built" not in sys.argv:
         "--target",
         "thumbv7m-none-eabi",
         "--example",
+        "lifecycle",
+        "--example",
         "sensor",
         "--example",
         "actuator",

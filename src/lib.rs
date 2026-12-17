@@ -1,6 +1,9 @@
 #![no_std]
 #![forbid(unsafe_code)]
+pub mod attributes;
 pub mod controller;
+pub mod events;
+pub mod heap;
 pub mod kernel;
 pub mod memory;
 pub mod monitor;

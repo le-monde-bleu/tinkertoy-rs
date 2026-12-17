@@ -1,5 +1,57 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-18 · 第二轮源码核查与补齐
+
+基线为本地 main 的 `a8453f7`。版本锁定与上一轮相同。以下为当前实现，后面的 12 月 17 日记录保留当时状态。范围包括论文第 IV–IX 节机制、公开的三个 ARM 内核与 EmulationController。论文第 XI 节的第三方系统与实验平台另列。
+
+[验收命令](docs/VALIDATION.md) · [板级日志](results/2026-12-18/parity.log) · [功能对照](results/2026-12-18/compare.log) · [空间和时延](results/2026-12-18/summary.json) · [原始样本](results/2026-12-18/rtt.csv) · [栈实验](results/2026-12-18/stack-exp.json) · [镜像及快照哈希](results/2026-12-18/hashes.json)
+
+### 逐项核查
+
+【原文与源码】下表第一列给出检查依据。第二列列出旧实现与本轮改动，最后一列注明验证层次。表中的服务编号 8 至 12 是 Rust 侧的实验选择。
+
+| 依据 | 缺口与改动 | 验证和边界 |
+|---|---|---|
+| PDF 第 4 页表 II、图 5–6。Scheduler 的 PrioritizedMultiQueue、PolicyExtension 和 TimerInterruptHandler | 旧 Multi 所有层只能先进先出，抢占和时间片统一设定。新增 [Rules](src/scheduler.rs)，按层定序、按事件选择抢占、设置时间片、耗尽降级、重装和入队出队回调 | [feedback_and_per_level_order](tests/parity.rs) 验证三层反馈与唤醒后延迟调度。按序插入最坏线性，未穷举上游所有组合。三款原应用只需单队列 |
+| PDF 第 7 页表 III、图 11。TaskControlBlockComponents | 旧 Attributes 占独立字段。新增 [Packed](src/attributes.rs) 与独立标识、优先级、状态接口及可串接初始化器 | 验证 1 字节布局、16 个标识、4 个优先级、状态更新及错误值。为可选构件，未强行替换三个应用的控制块 |
+| PDF 第 5 页图 7。FreeListAllocator.hpp | 原先用外置数组推算栈位置。新增 [Heap](src/heap.rs)，对应寻找空块、标为使用中、转换为区域、反向定位、标为空闲、按地址插回并合并。已接入 Monitor、Actuator 及 Gateway 启动 | 与原版使用相同的 16 字节 ARM 块头及标记值。链表使用区域偏移，便于主机检查。主机覆盖双侧合并、尾部不足、归错池和溢出。两版三套栈实验都通过地址核对。另从 RAM 快照读取全部 12 个块头，对照 FIRE、WOLF、1024、USED 的小端表示，逐字节匹配 |
+| PDF 第 5–6 页、图 9–10。Bootloader.cpp、Architecture/ARM/Syscall.cpp | 复位增加 .data 搬移和 .bss 清零。SVC 从直接寄存器取参改为由 r1 读取参数游标，服务返回写回 r0。对齐检查和范围检查限定在当前栈 | [ARM 入口](examples/board/switch.s)、[分派器](examples/board/mod.rs) 用 QEMU 验证。仅支持本项目整数和指针参数，服务 5 仍为字节输出，未移植完整 kvprintf |
+| PDF 第 8 页第 IX.D 节。TableBasedEventController 与 SyscallSendEvent | 上一版仅允许改读数函数。新 [Registry](src/events.rs) 支持应用允许的事件绑定、查找和注销。拒绝注销活动实例、非法标识和空闲事件 | 主机验证 1 → 3 时又排入 2 的注销保护。QEMU 验证干湿切换时重新绑定。注销的异常分支仅做主机验证 |
+| PDF 第 8 页图 12。SimpleThreadBased/KernelServiceRoutines.hpp | 原 create_from 只在主机调用。新增 [独立 ARM 镜像](examples/lifecycle.rs)，通过 SVC 创建高优先级子线程，校验初始化失败回滚、栈保存、阻塞、唤醒及退出回收 | 一次非法入口后连续六轮返回相同槽号，UART 输出逐字节匹配。常驻 Gateway 仍不需要动态服务。生命周期实验固定 1 KiB 栈及子线程入口 |
+| PDF 第 10–11 页。Gateway 的 ThreadDispatcher 和 ThreadControlBlock | 旧实现阻塞时即预填成功长度。当前只在接收完成时写入对应线程的保存帧，能处理接收中断唤醒和发起接收时已有数据两条路径 | 错帧恢复、分段和连续三个请求、单独 1,000 次逐字节响应检查通过。协议仍限原控制器的短选项格式 |
+| PDF 第 9 页图 13。EmulationController/Controller.cpp | 旧 Python 只做分开测试。增加 [Rust 控制器](examples/controller.rs) 与 [三板启动器](tools/console.py)，补齐 dry、wet、soil、water、coap、gateway、exit 及关阀确认回传 | 三台模拟板同时运行，检查干湿转发、两次确认、缺水、补水、1 次及 10 次网关请求和退出。原控制器对缺水消息只输出状态，未把它直接送入 32 字节翻译通道 |
+| PDF 第 5 页第 VI 节。Architecture/x86 的 GDT、IDT、Context.hpp 与 Syscall.cpp | 旧版本只检查帧结构。补充 [Multiboot 引导与切换](ia32/boot.s) 和 [Rust 服务入口](ia32/kernel.rs)。使用 EAX 传服务号，EDX 传参数地址 | v86 实际输出 A>B>A:42 PASS，覆盖 int 255、两条任务栈、内核栈、寄存器恢复和 iretd。尚未覆盖全部硬件中断、跨特权级切换或将三套 ARM 应用移植至 PC |
+| PDF 第 11 页表 VII–IX。CMakeLists.Kernel.Eval.cmake | 新增 stack-exp 特性。Monitor 停用计时器，Gateway 上报四条栈基址。修复测量代码把块头计入用户栈的风险，兼容旧归档 | [启动探针](tools/probes.py) 核对两版共 12 条地址。C++ 求值配置裁掉打印路径，Rust 仍有控制台写接口。报告分开保留两版数据 |
+
+### 结果及判断
+
+【本机实测】单位为字节。运行镜像按 ELF 节划分，静态 RAM 排除栈区。用户栈逐条列出，Gateway 第一项为空闲线程。最后一列为启用栈实验的 Flash，未将该配置用于功能计时。
+
+| 镜像 | 功能版 Flash | 静态 RAM | 内核栈水位 | 用户栈水位 | 栈实验 Flash |
+|---|---:|---:|---:|---|---:|
+| C++ Monitor | 3265 | 216 | 84 | 320 | 2268 |
+| Rust Monitor | 3827 | 72 | 288 | 280 | 3815 |
+| C++ Actuator | 3055 | 213 | 84 | 360 | 2136 |
+| Rust Actuator | 3147 | 72 | 224 | 184 | 3147 |
+| C++ Gateway | 4272 | 268 | 88 | 128、356、356、356 | 3792 |
+| Rust Gateway | 6028 | 120 | 368 | 72、256、256、256 | 6076 |
+| Rust Gateway，fmt-http | 8344 | 120 | 368 | 72、424、424、424 | 未测 |
+
+【本机实测】控制器联调与独立往返测试分开执行。标准脚本三组各 1,000 次。C++、Rust 默认、Rust fmt-http 的往返中位数为 8.369、7.429、9.327 ms，最大值为 55.494、42.910、35.672 ms。部分测量与本机其他构建、回归进程时间重叠，主机负载未隔离，不能据此排序。记录中的原版与 Rust 均未触发无效帧恢复。
+
+【研究判断】前一轮两个事件内核在 Flash 上占优的观察已不适用于本轮。Monitor 增加 1,183 字节，Actuator 增加 1,219 字节。此次同时改变了启动、分配、参数解析和事件控制，无法从总差值归因到单一构件。Gateway 两个格式化版本间相差 2,316 字节 Flash，每个翻译线程水位相差 168 字节。四个块头共 64 字节另计，Rust Gateway 的静态区、用户栈区和内核栈保留量合计为 120 + 4 × 1040 + 2048 = 6328 字节。与上轮相比静态 RAM 一列未变，实际保留量增加 64 字节。后续需要将布局开销、代码开销和运行水位一起记录。
+
+### 问题记录与剩余边界
+
+- 首次 IA-32 交叉链接遇到运行库引用和 16 位重定位超界。采用 panic abort 的独立入口，改为寄存器压入 32 位地址。最终从 Multiboot 实际启动并返回预期结果。
+- 三板功能输出正确后，Windows 阻塞读取可能让 exit 等待超时。已改成有界读取、保留已收字节并显式停止及回收线程。复跑通过。
+- 默认及 fmt-http 配置分别通过 20 个集成测试和 1 个预期编译失败测试。主机和四个 ARM 入口的 Clippy 通过。动态调度、压缩属性与三板应用的验证层次见上表。
+- [原项目仓库清单](https://github.com/orgs/0xTinkertoy/repositories) 中未找到论文使用的 FreeRTOS 和 Zephyr 应用移植及配置。Fast Model 仓库提供模型工程，本机未找到可运行的对应环境。本轮未重建这两套第三方系统、未在 Fast Models 或实物板复测。表 VI 的[文件统计](results/2026-12-18/lines.csv)继续采用明确的文件范围，作者人工划定的装配行数仍不可等价重算。
+
+---
+
+## 2026-12-17 · 初版记录（历史基线）
+
 **2026-12-17 · ARMv7-M 自动浇水案例已跑通，跨平台与论文全量实验仍有差异。**
 
 本次以作者接受稿 [Tinkertoy: Build Your Own Operating Systems for IoT Devices](https://doi.org/10.1109/TCAD.2022.3198907) 为设计依据，页码按用户提供的 12 页 PDF 顺序。功能以固定版本源码为判据。论文数字、原版重测、Rust 实测、研究推断分开记录。

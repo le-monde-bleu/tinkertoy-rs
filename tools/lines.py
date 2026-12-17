@@ -1,9 +1,13 @@
 """Supplement to paper Table VI. Count inspectable file groups, not developer effort."""
+
 import csv
 from pathlib import Path
 
 groups = {
-    "Rust board + services + applications": ["examples/board/mod.rs", "examples/board/switch.s"],
+    "Rust board + services + applications": [
+        "examples/board/mod.rs",
+        "examples/board/switch.s",
+    ],
     "Rust protocol and application helpers": ["src/wire.rs"],
     "Rust Monitor entry": ["examples/sensor.rs"],
     "Rust Actuator entry": ["examples/actuator.rs"],
@@ -47,4 +51,3 @@ with (out / "lines.csv").open("w", newline="", encoding="utf8") as f:
         for file, size in zip(files, sizes):
             w.writerow([name, file, size])
         print(name, sum(sizes))
-

@@ -67,7 +67,7 @@ def device(version, role):
         ]
         args += ["-qmp", "stdio"]
         # Advance sleeping CPUs directly to the next tick. Keep the timed Gateway on wall time.
-        if role == "monitor":
+        if role == "monitor" and version not in ("eval", "stack-exp"):
             args += ["-icount", "shift=3,sleep=off"]
         if version == "cpp":
             _, _, kernel, _ = layout(image)

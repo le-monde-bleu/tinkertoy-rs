@@ -30,6 +30,9 @@ impl<P: Policy<Id>, H: OnCreate<Id, P>> Events<P, H> {
             depth: 0,
         }
     }
+    pub fn busy(&self, id: Id) -> bool {
+        self.active[..self.depth].contains(&id) || self.pending.contains(&id)
+    }
     pub fn post(&mut self, id: Id, sp: usize) -> Result<Option<Id>, Id> {
         if self.depth == 4 || id.0 == 0 || id.0 > 3 {
             return Err(id);

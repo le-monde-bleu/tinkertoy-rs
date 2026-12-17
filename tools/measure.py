@@ -22,13 +22,11 @@ def layout(image):
         stacks = elf.get_section_by_name(".stacks")
         if stacks is not None:
             kernel = (6144, 8192)
+            stride = 1040 if stacks.data_size % 1040 == 0 else 1024
+            start = stacks["sh_addr"] - BASE
             users = [
-                (i, i + 1024)
-                for i in range(
-                    stacks["sh_addr"] - BASE,
-                    stacks["sh_addr"] - BASE + stacks.data_size,
-                    1024,
-                )
+                (i + stride - 1024, i + stride)
+                for i in range(start, start + stacks.data_size, stride)
             ]
         else:
             sym = elf.get_section_by_name(".symtab")
@@ -108,4 +106,3 @@ if __name__ == "__main__":
         )
         results[version] = summary
     print(json.dumps(results, indent=2))
-

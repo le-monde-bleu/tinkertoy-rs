@@ -5,22 +5,45 @@ use core::{
     mem::MaybeUninit,
     ptr::{addr_of_mut, read_volatile, write_volatile},
 };
-use tinkertoy_rs::{memory::*, runtime::*, task::*, wire::*};
+use tinkertoy_rs::events::Registry;
+use tinkertoy_rs::{
+    heap::{Heap, HEADER},
+    memory::*,
+    runtime::*,
+    task::*,
+    wire::*,
+};
 const MONITOR: u8 = 0;
 const ACTUATOR: u8 = 1;
 const GATEWAY: u8 = 2;
-const COUNT: usize = if ROLE == GATEWAY { 4 } else { 1 };
+const COUNT: usize = if matches!(ROLE, GATEWAY | 3) { 4 } else { 1 };
 const UART: usize = 0x4000_d000;
 const CONSOLE: usize = 0x4000_c000;
 const STACK: usize = 1024;
+const STRIDE: usize = STACK + HEADER;
+pub(super) fn base(id: usize) -> usize {
+    bottom() + id * STRIDE
+}
+/// Only called in boot, before a PSP can point into the arena. Release
+/// the unique arena borrow before writing any execution frame.
+pub(super) fn stack_tops() -> [usize; COUNT] {
+    let arena = unsafe {
+        core::slice::from_raw_parts_mut(addr_of_mut!(SPACE).cast::<u8>(), STRIDE * COUNT)
+    };
+    let mut heap = Heap::<Constant<8>>::new(arena).unwrap();
+    core::array::from_fn(|_| {
+        let region = heap.allocate(STACK).unwrap();
+        addr_of_mut!(SPACE) as usize + region.offset() + STACK
+    })
+}
 global_asm!(include_str!("switch.s"), options(raw));
 
 #[repr(align(8))]
-struct Space([u8; STACK * COUNT]);
+struct Space([u8; STRIDE * COUNT]);
 #[link_section = ".stacks"]
 static mut SPACE: MaybeUninit<Space> = MaybeUninit::uninit();
 pub(super) fn bottom() -> usize {
-    addr_of_mut!(SPACE) as usize
+    addr_of_mut!(SPACE) as usize + HEADER
 }
 fn reg(address: usize) -> u32 {
     unsafe { read_volatile(address as *const u32) }
@@ -42,18 +65,23 @@ fn configure() {
     set(UART + 0x38, 16);
     set(UART + 0x30, 0x301);
     set(0xe000_e100, 1 << 6);
-    if ROLE == MONITOR {
+    if ROLE == MONITOR && !cfg!(feature = "stack-exp") {
         set(0xe000_e014, 24999);
         set(0xe000_e018, 0);
         set(0xe000_e010, 7);
     }
 }
 fn call(id: u32, a: usize, b: usize) -> u32 {
+    service(id, [a, b, 0])
+}
+pub(super) fn service(id: u32, words: [usize; 3]) -> u32 {
+    // AAPCS32 integer va_list: r1 points to the cursor, not the first argument.
+    let cursor = words.as_ptr();
     let ret: u32;
-    unsafe { asm!("svc 0",inout("r0") id=>ret,in("r1") a,in("r2") b,options(nostack)) }
+    unsafe { asm!("svc 0",inout("r0") id=>ret,in("r1") &cursor,clobber_abi("C")) }
     ret
 }
-fn emit(bytes: &[u8]) -> bool {
+pub(super) fn emit(bytes: &[u8]) -> bool {
     call(4, bytes.as_ptr() as usize, bytes.len()) == bytes.len() as u32
 }
 extern "C" fn exit() -> ! {
@@ -124,7 +152,7 @@ fn panic(_: &core::panic::PanicInfo) -> ! {
 
 pub(super) fn frame(top: usize, entry: usize) -> usize {
     let ptr = top - core::mem::size_of::<Frame>();
-    assert!(ptr >= bottom() && top <= bottom() + STACK * COUNT && top % 8 == 0);
+    assert!(ptr >= bottom() && top <= base(COUNT - 1) + STACK && top % 8 == 0);
     // top is either a fresh stack or the base of the interrupted task's saved frame.
     unsafe { (ptr as *mut Frame).write(Frame::entry(entry as u32, exit as usize as u32)) }
     ptr
@@ -132,7 +160,7 @@ pub(super) fn frame(top: usize, entry: usize) -> usize {
 
 pub(super) struct Device {
     scheduler: Schedule,
-    handlers: [Shared; 4],
+    handlers: Registry<4>,
     ticks: u16,
     level: u32,
     gate: Gate,
@@ -141,9 +169,12 @@ pub(super) struct Device {
 }
 impl Device {
     pub(super) fn start(&self, id: Id, top: usize) -> usize {
-        frame(top, self.handlers[id.0 as usize].handler)
+        frame(top, self.handlers.lookup(id).unwrap())
     }
     pub(super) fn post(&mut self, id: Id, sp: usize) -> usize {
+        if self.handlers.lookup(id).is_none() {
+            return sp;
+        }
         match self.scheduler.post(id, sp) {
             Ok(Some(event)) => self.start(event, sp),
             Ok(None) => sp,
@@ -187,14 +218,43 @@ impl Mapper<Frame> for Device {
                     }
                 }
             }
-            Request::Service(0)
-                if ROLE == MONITOR
-                    && a == 1
-                    && (b == reader_wet as usize as u32 || b == reader as usize as u32) =>
-            {
-                self.handlers[1].handler = b as usize
+            Request::Service(0) if ROLE != GATEWAY => {
+                let allowed = if ROLE == MONITOR {
+                    [
+                        reader as usize,
+                        reader_wet as usize,
+                        dry as usize,
+                        wet as usize,
+                    ]
+                } else {
+                    [
+                        open as usize,
+                        close as usize,
+                        alert as usize,
+                        alert as usize,
+                    ]
+                };
+                let ok = a < 4
+                    && allowed.contains(&(b as usize))
+                    && self.handlers.register(Id(a as u8), b as usize).is_ok();
+                f.reply(if ok { 0 } else { u32::MAX });
             }
-            Request::Service(1) => return self.post(Id(a as u8), sp),
+            Request::Service(12) => {
+                let ok = a < 4
+                    && self
+                        .handlers
+                        .unregister(Id(a as u8), |id| self.scheduler.busy(id))
+                        .is_ok();
+                f.reply(if ok { 0 } else { u32::MAX });
+            }
+            Request::Service(1) => {
+                if !(1..=3).contains(&a) || self.handlers.lookup(Id(a as u8)).is_none() {
+                    f.reply(u32::MAX);
+                    return sp;
+                }
+                f.reply(0);
+                return self.post(Id(a as u8), sp);
+            }
             Request::Service(2) => {
                 let (parent, next) = self.scheduler.complete().unwrap();
                 // Return a plan so a sibling never overwrites the live &mut Frame.
@@ -214,12 +274,20 @@ fn valid(addr: usize, n: usize) -> bool {
     addr >= bottom()
         && addr
             .checked_add(n)
-            .is_some_and(|end| end <= bottom() + COUNT * STACK)
+            .is_some_and(|end| end <= base(COUNT - 1) + STACK)
 }
-fn output(r: Request, f: &mut Frame) {
+fn user_region(sp: usize, ptr: usize, len: usize) -> bool {
+    if ptr < sp + core::mem::size_of::<Frame>() || !valid(ptr, len) {
+        return false;
+    }
+    let slot = (sp - bottom()) / STRIDE;
+    ptr + len <= base(slot) + STACK
+}
+pub(super) fn output(r: Request, f: &mut Frame) {
     let [_, ptr, len, _] = f.args;
     let (ptr, len) = (ptr as usize, len as usize);
-    if matches!(r, Request::Service(4 | 5)) && valid(ptr, len) {
+    let sp = f as *mut Frame as usize;
+    if matches!(r, Request::Service(4 | 5)) && user_region(sp, ptr, len) {
         let port = if r == Request::Service(4) {
             UART
         } else {
@@ -241,7 +309,7 @@ impl Mapper<Frame> for Gateway {
         let w = &mut self.0;
         let id = w.current();
         let sp = f as *mut Frame as usize;
-        assert!(sp >= bottom() + id * STACK && sp + 64 <= bottom() + (id + 1) * STACK);
+        assert!(sp >= base(id) && sp + 64 <= base(id) + STACK);
         w.threads[id].stack.save(sp);
         match r {
             Request::Service(3) => {
@@ -250,10 +318,11 @@ impl Mapper<Frame> for Gateway {
                 if addr >= sp + 64
                     && addr
                         .checked_add(n)
-                        .is_some_and(|end| end <= bottom() + (id + 1) * STACK)
+                        .is_some_and(|end| end <= base(id) + STACK)
                     && w.block(addr, n).is_some()
                 {
-                    f.reply(n as u32);
+                    // The result is committed only when the last byte arrives.
+                    f.reply(0);
                 } else {
                     f.reply(u32::MAX)
                 }
@@ -264,7 +333,16 @@ impl Mapper<Frame> for Gateway {
         // Drain only while a receiver owns a buffer. Mask RX until a thread blocks.
         while w.pending() && reg(UART + 0x18) & 16 == 0 {
             let byte = reg(UART) as u8;
-            w.byte(byte, |addr, val| unsafe { (addr as *mut u8).write(val) });
+            if let Some(done) = w.byte(byte, |addr, val| unsafe { (addr as *mut u8).write(val) }) {
+                let t = &w.threads[done];
+                let n = t.io.done as u32;
+                if done == id {
+                    f.reply(n)
+                } else {
+                    // This is a distinct blocked thread's saved exception frame.
+                    unsafe { (*(t.stack.sp() as *mut Frame)).reply(n) }
+                }
+            }
         }
         set(UART + 0x38, if w.pending() { 16 } else { 0 });
         w.threads[w.current()].stack.sp()
@@ -273,10 +351,12 @@ impl Mapper<Frame> for Gateway {
 
 static mut STATE: MaybeUninit<State> = MaybeUninit::uninit();
 pub(super) fn make_gateway() -> Gateway {
-    let mut stacks = Allocator::<_, Constant<8>>::new(FreeList::<4>::new(STACK * COUNT));
+    let tops = stack_tops();
     let threads = core::array::from_fn(|id| {
-        let allocation = stacks.allocate(STACK).unwrap();
-        let top = bottom() + allocation.offset() + allocation.size();
+        let top = tops[id];
+        if cfg!(feature = "stack-exp") {
+            send(UART, &message(2, (top - STACK) as u32))
+        }
         let build = Chain(
             |mut t: Thread| {
                 t.stack.save(top);
@@ -305,6 +385,7 @@ pub(super) fn make_gateway() -> Gateway {
     Gateway(Workers::new(threads))
 }
 pub(super) fn make_device() -> Device {
+    assert_eq!(stack_tops()[0], bottom() + STACK);
     let entries = if ROLE == MONITOR {
         [idle as usize, reader as usize, dry as usize, wet as usize]
     } else {
@@ -313,7 +394,7 @@ pub(super) fn make_device() -> Device {
     send(UART, &message(ROLE as u16, bottom() as u32));
     Device {
         scheduler: Schedule::new(),
-        handlers: entries.map(|handler| Shared { handler }),
+        handlers: Registry::new(entries),
         ticks: 0,
         level: ROLE as u32,
         gate: Gate::default(),
@@ -336,6 +417,29 @@ extern "C" fn handle(sp: usize, exception: u32) -> usize {
     let state = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
     let f = unsafe { &mut *(sp as *mut Frame) };
     let r = identify(exception, f.args[0]);
+    if let Request::Service(code) = r {
+        let n = match code {
+            2 | 6 | 7 | 9 | 10 => 0,
+            1 | 11 | 12 => 1,
+            8 => 3,
+            _ => 2,
+        };
+        if n > 0 {
+            let cursor = f.args[1] as usize;
+            if !user_region(sp, cursor, 4) || cursor % 4 != 0 {
+                f.reply(u32::MAX);
+                return sp;
+            }
+            let words = reg(cursor) as usize;
+            if !user_region(sp, words, 4 * n) || words % 4 != 0 {
+                f.reply(u32::MAX);
+                return sp;
+            }
+            for i in 0..n {
+                f.args[1 + i] = reg(words + 4 * i)
+            }
+        }
+    }
     let next = dispatch(state, f, r, |_, _| {});
     if next & 7 == 0 {
         next

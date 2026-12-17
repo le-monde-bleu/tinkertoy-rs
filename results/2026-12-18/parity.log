@@ -1,0 +1,19 @@
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+ready
+forward dry
+forward wet
+forward ack
+empty
+forward ack
+gateway 1 PASS ms min=20.9720 median=20.9720 mean=20.9720 max=20.9720 sd=0.0000
+gateway 10 PASS ms min=11.5715 median=16.1134 mean=15.5544 max=17.8375 sd=2.1386
+three-board controller PASS
+A>B>A:42 PASS
+
+extended checks PASS

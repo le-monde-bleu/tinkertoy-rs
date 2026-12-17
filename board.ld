@@ -12,10 +12,11 @@ SECTIONS {
  LONG(fault); LONG(fault); LONG(fault); LONG(fault); LONG(fault); LONG(fault); LONG(switch);
  } > FLASH
  .text : { *(.text .text.*) *(.rodata .rodata.*) } > FLASH
- .data : { *(.data .data.*) } > RAM AT> FLASH
- .bss (NOLOAD) : { *(.bss .bss.*) *(COMMON) . = ALIGN(8); } > RAM
+ .data : { __data = .; *(.data .data.*) . = ALIGN(4); __edata = .; } > RAM AT> FLASH
+ __load = LOADADDR(.data);
+ .bss (NOLOAD) : { __bss = .; *(.bss .bss.*) *(COMMON) . = ALIGN(8); __ebss = .; } > RAM
  .stacks (NOLOAD) : { *(.stacks) } > RAM
  /DISCARD/ : { *(.ARM.exidx*) }
 }
-ASSERT(SIZEOF(.data)==0, "startup assumes no initialized data")
+
 ASSERT(ADDR(.stacks)+SIZEOF(.stacks)<=0x20001800, "reserve 2K for MSP")
