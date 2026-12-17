@@ -1,0 +1,60 @@
+# Tinkertoy-RS
+
+按 [Tinkertoy](https://github.com/0xTinkertoy) 的自动浇水案例，用 Rust 构建三套 Cortex-M3 裸机内核，在 QEMU 的 LM3S811EVB 上和固定版本的 C++ 原内核对照。内核库使用 no_std，不依赖第三方 Rust 包。板级代码包含汇编和 unsafe。项目用于复现实验，尚未在实物板验证。
+
+**[复现追踪与研究点](TRACKING.md) · [执行路径与设计约束](docs/ARCHITECTURE.md) · [测量摘要](results/2026-12-17/summary.json) · [原始样本](results/2026-12-17/rtt.csv)**
+
+| 装配入口 | 执行模型 | 观察什么 |
+|---|---|---|
+| [Monitor](examples/sensor.rs) | 共享栈、优先级抢占 | 低于 30% 后告警，直到高于 50% 才解除 |
+| [Actuator](examples/actuator.rs) | 共享栈、协作式先进先出 | 开关阀顺序、关阀确认、缺水告警 |
+| [Gateway](examples/gateway.rs) | 独立栈、三个翻译线程和一个空闲线程 | 32 字节请求、部分接收、唤醒和 HTTP 响应 |
+
+## 当前电脑上运行
+
+在 PowerShell 中进入项目。构建工具和依赖已经放在项目内。
+
+```powershell
+Set-Location ./tinkertoy-rs
+cargo test
+python tools/build.py
+python tools/regression.py
+python tools/board.py rust 1000
+```
+
+看到 dry、wet ack、empty 和成功退出，表示两台模拟板按预期交换了消息。Gateway 每次逐字节校验，任何不匹配都会中止。三个镜像在 target/rust 下。早期的 [单阈值示例](docs/PROTOTYPE.md) 仅供回归，运行 cargo run --example monitor 不会启动整板。
+
+## 完整对照流程
+
+```powershell
+python tools/reproduce.py --offline
+```
+
+使用已经导出的原版源码，重新编译功能版、原版求值配置和两种 Rust Gateway，执行测试、静态检查、伙伴分配器对象尺寸对照及模拟板实验。已构建全部镜像时可用 --built 跳过重新构建和主机测试。结果写入 target/results，已有的 results/2026-12-17 不会被更新。若某次测试中止，请先查退出状态和日志，避免把上次结果当作本次的结果。
+
+## 从新环境构建
+
+本次环境为 Windows x64、PowerShell 7、Git、tar、Python 3.12、Rust 1.82.0 MSVC 和 Visual Studio 2022 C++ 生成工具。新环境有这些基础工具后执行以下命令。首次下载需要网络。脚本在 target 中展开 Windows 版 GCC 和 QEMU，默认使用本机回环地址及临时端口。
+
+```powershell
+rustup target add thumbv7m-none-eabi
+rustup component add rustfmt clippy
+python -m pip install --target .emu pyelftools==0.33 unicorn==2.1.4
+./tools/bootstrap.ps1
+python tools/reproduce.py
+```
+
+tools/reference.py 从公开仓库导出固定版本。target/upstream 是浅克隆缓存，**target/ref 才是 C++ 编译输入**。项目内工具链和原版检出都在 target，cargo clean 会同时移除它们。首次完整构建后可离线重跑。旧版 Unicorn 测试所需的依赖是可选的。
+
+## 复核已归档结果
+
+只需 Python 和 pyelftools 即可执行 `python tools/verify_archive.py`。脚本读取 [归档目录](results/2026-12-17/summary.json) 中的 ELF、内存快照和 CSV，重算 10 个镜像的空间数据，验证其中 7 个运行镜像的哈希、栈水位和三组往返统计。归档 C++ 镜像沿用[原项目许可](results/2026-12-17/UPSTREAM-LICENSE.txt)。`python tools/lines.py` 从已导出的源码生成代码量清单，统计边界见追踪文档。
+
+## 修改入口
+
+- [kernel.rs](src/kernel.rs) 和 [runtime.rs](src/runtime.rs) 定义三套实际内核使用的队列、投递、阻塞和恢复逻辑。
+- [task.rs](src/task.rs)、[scheduler.rs](src/scheduler.rs) 和 [controller.rs](src/controller.rs) 提供可选的任务控制块、初始化、终结、多级调度以及短生命周期线程服务。
+- [memory.rs](src/memory.rs) 和 [overlay.rs](src/overlay.rs) 实现分配账本与对齐方式。
+- [board.ld](board.ld)、[switch.s](examples/board/switch.s) 和 [板级代码](examples/board/mod.rs) 定义异常向量、寄存器保存、串口及服务映射。
+- [wire.rs](src/wire.rs) 是原控制器的协议子集。修改它后用 cargo test 和 cargo test --features fmt-http 检查两种输出方式。
+

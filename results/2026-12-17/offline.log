@@ -1,0 +1,16 @@
+python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+python tools/board.py cpp 1000
+cpp gateway 1000 min/max/median/mean/sd [5.1634, 38.4814, 6.66615, 6.9359409, 1.4161504191988894]
+cpp dry
+cpp wet ack
+cpp empty
+python tools/board.py rust 1000
+rust gateway 1000 min/max/median/mean/sd [5.2215, 41.8698, 6.5944, 6.9150308, 1.8085560357620551]
+rust dry
+rust wet ack
+rust empty
+python tools/board.py fmt 1000 gateway
+fmt gateway 1000 min/max/median/mean/sd [5.8383, 32.3018, 7.4577, 7.9635447, 1.9834395839782744]
+PASS - target/results

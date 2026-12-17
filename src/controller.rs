@@ -1,0 +1,126 @@
+//! Thread creation and cleanup services for short-lived threads (paper Fig. 12).
+//! Gateway uses the smaller permanent Workers table instead.
+use crate::{
+    memory::*,
+    scheduler::{Event, Multi, State},
+    task::*,
+};
+pub type Dynamic = Task<Recyclable<Block>, Attributes, ()>;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Failure {
+    Full,
+    NoStack,
+    InvalidLevel,
+    InvalidEntry,
+    NotFound,
+    NotRunnable,
+}
+pub struct Controller<B, A, const N: usize, const L: usize, const PREEMPT: bool> {
+    stacks: Allocator<B, A>,
+    tasks: [Option<Dynamic>; N],
+    schedule: Multi<N, L, PREEMPT>,
+}
+impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
+    Controller<B, A, N, L, PREEMPT>
+{
+    pub fn new(stacks: Allocator<B, A>, slice: u16) -> Self {
+        assert!(N <= 256 && L <= 256);
+        Self {
+            stacks,
+            tasks: [const { None }; N],
+            schedule: Multi::new(slice),
+        }
+    }
+    pub fn current(&self) -> Option<usize> {
+        self.schedule.current()
+    }
+    pub fn get(&self, id: usize) -> Option<&Dynamic> {
+        self.tasks.get(id)?.as_ref()
+    }
+    /// A frame builder receives the allocated interval and returns an initial
+    /// stack offset. No task becomes visible until all steps have succeeded.
+    pub fn create(
+        &mut self,
+        size: usize,
+        level: u8,
+        build: impl FnOnce(&Block) -> Option<usize>,
+    ) -> Result<usize, Failure> {
+        if level as usize >= L {
+            return Err(Failure::InvalidLevel);
+        }
+        let id = self
+            .tasks
+            .iter()
+            .position(Option::is_none)
+            .ok_or(Failure::Full)?;
+        let allocation = self.stacks.allocate(size).ok_or(Failure::NoStack)?;
+        let Some(sp) = build(&allocation)
+            .filter(|s| *s >= allocation.offset() && *s < allocation.offset() + allocation.size())
+        else {
+            self.stacks.free(allocation).unwrap();
+            return Err(Failure::InvalidEntry);
+        };
+        let task = Task {
+            stack: Recyclable { sp, allocation },
+            properties: Attributes {
+                id: id as u8,
+                priority: level,
+                quantum: 0,
+            },
+            io: (),
+        };
+        self.tasks[id] = Some(task);
+        self.schedule
+            .handle(Event::Create(id, level as usize))
+            .unwrap();
+        Ok(id)
+    }
+    pub fn create_from<C: Call>(
+        &mut self,
+        f: &mut C,
+        build: impl FnOnce(&Block, u32) -> Option<usize>,
+    ) -> Result<usize, Failure> {
+        let args = (f.argument(1), f.argument(2), f.argument(3));
+        let result = match args {
+            (Some(size), Some(level), Some(entry)) if level < 256 => {
+                self.create(size as usize, level as u8, |b| build(b, entry))
+            }
+            _ => Err(Failure::InvalidEntry),
+        };
+        f.reply(result.map_or(u32::MAX, |id| id as u32));
+        result
+    }
+    pub fn kill(&mut self, id: usize) -> Result<(), Failure> {
+        self.schedule
+            .handle(Event::Kill(id))
+            .map_err(|_| Failure::NotFound)?;
+        let t = self.tasks[id].take().unwrap();
+        t.retire(
+            |_| {},
+            |_| {},
+            |s: Recyclable<Block>| self.stacks.free(s.allocation).unwrap(),
+        );
+        Ok(())
+    }
+    pub fn state(&self, id: usize) -> Option<State> {
+        self.schedule.state(id)
+    }
+    pub fn block(&mut self) -> Result<(), Failure> {
+        self.schedule
+            .handle(Event::Block)
+            .map_err(|_| Failure::NotRunnable)?;
+        Ok(())
+    }
+    pub fn wake(&mut self, id: usize) -> Result<(), Failure> {
+        self.schedule
+            .handle(Event::Wake(id))
+            .map_err(|_| Failure::NotRunnable)?;
+        Ok(())
+    }
+    pub fn yield_now(&mut self) {
+        self.schedule.handle(Event::Yield).unwrap();
+    }
+    pub fn tick(&mut self) {
+        self.schedule.handle(Event::Tick).unwrap();
+    }
+}

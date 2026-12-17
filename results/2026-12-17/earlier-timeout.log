@@ -1,0 +1,28 @@
+python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+python tools/board.py cpp 1000
+cpp gateway 1000 min/max/median/mean/sd [5.7509, 57.4579, 11.1114, 11.666446, 3.6838753033814813]
+cpp dry
+Traceback (most recent call last):
+  File "tools\board.py", line 103, in <module>
+    if "gateway" not in sys.argv: irrigation(version)
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "tools\board.py", line 91, in irrigation
+    a.sendall(receive(m,message(6)))
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "tools\board.py", line 17, in receive
+    part=sock.recv(len(expected)-len(data))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "tools\reproduce.py", line 31, in <module>
+    for version in ("cpp","rust","fmt"):
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools\reproduce.py", line 15, in script
+    run(sys.executable,"tools/"+name+".py",*args)
+  File "tools\reproduce.py", line 13, in run
+    sp.run(args,check=True,timeout=limit)
+  File "Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('python', 'tools/board.py', 'cpp', '1000')' returned non-zero exit status 1.
