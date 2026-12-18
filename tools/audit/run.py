@@ -4,7 +4,7 @@ import argparse, csv, hashlib, io, os, re, subprocess
 from collections import Counter
 from pathlib import Path
 
-OUT = Path("results/2026-12-18-ia32-dynamic/audit")
+OUT = Path("results/2026-12-18-safe/audit")
 TOOLS = Path("tools/audit")
 seen = {}
 rows = []
@@ -186,7 +186,10 @@ for role in ["sensor", "actuator", "gateway"]:
     f = Path("examples", role + ".rs")
     add("Rust", "board", f, [(1, 1), (6, len(f.read_text().splitlines()))])
 f = Path("examples/board/mod.rs")
-add("Rust", "board", f, [(1, 90), (142, len(f.read_text().splitlines()))])
+board_lines = f.read_text().splitlines()
+idle = board_lines.index('pub(super) extern "C" fn idle() -> ! {') + 1
+halt = board_lines.index('fn halt() -> ! {') + 1
+add("Rust", "board", f, [(1, idle - 1), (halt, len(board_lines))])
 add("Rust", "board", "examples/board/switch.s")
 add("Rust", "board", "examples/board/arena.rs")
 

@@ -1,4 +1,5 @@
 //! Only this board adapter touches raw registers, stacks and memory.
+#![deny(unsafe_op_in_unsafe_fn)]
 use super::{Schedule, State, ROLE};
 use core::{
     arch::{asm, global_asm},
@@ -17,8 +18,25 @@ const MONITOR: u8 = 0;
 const ACTUATOR: u8 = 1;
 const GATEWAY: u8 = 2;
 const COUNT: usize = if matches!(ROLE, GATEWAY | 3) { 4 } else { 1 };
-const UART: usize = 0x4000_d000;
-const CONSOLE: usize = 0x4000_c000;
+#[derive(Clone, Copy)]
+#[repr(usize)]
+enum Register {
+    Console = 0x4000_c000,
+    ConsoleFlags = 0x4000_c018,
+    Data = 0x4000_d000,
+    Flags = 0x4000_d018,
+    Line = 0x4000_d02c,
+    Control = 0x4000_d030,
+    Mask = 0x4000_d038,
+    Clear = 0x4000_d044,
+    Enable = 0xe000_e100,
+    Reload = 0xe000_e014,
+    Current = 0xe000_e018,
+    Timer = 0xe000_e010,
+    #[cfg(feature = "ram-vectors")]
+    VectorBase = 0xe000_ed08,
+}
+use Register::{Console as CONSOLE, Data as UART};
 const STACK: usize = 1024;
 const STRIDE: usize = STACK + HEADER;
 pub(super) fn base(id: usize) -> usize {
@@ -45,30 +63,35 @@ static mut SPACE: MaybeUninit<Space> = MaybeUninit::uninit();
 pub(super) fn bottom() -> usize {
     addr_of_mut!(SPACE) as usize + HEADER
 }
-fn reg(address: usize) -> u32 {
-    unsafe { read_volatile(address as *const u32) }
+fn reg(address: Register) -> u32 {
+    unsafe { read_volatile(address as usize as *const u32) }
 }
-fn set(address: usize, v: u32) {
-    unsafe { write_volatile(address as *mut u32, v) }
+fn set(address: Register, v: u32) {
+    unsafe { write_volatile(address as usize as *mut u32, v) }
 }
-fn send(port: usize, data: &[u8]) {
+fn send(port: Register, data: &[u8]) {
+    let flags = match port {
+        UART => Register::Flags,
+        CONSOLE => Register::ConsoleFlags,
+        _ => unreachable!(),
+    };
     for b in data {
-        while reg(port + 0x18) & 32 != 0 {}
+        while reg(flags) & 32 != 0 {}
         set(port, *b as u32)
     }
 }
 fn configure() {
     // UART1 receive interrupt, exception 22. Keep SVC, SysTick and UART at equal priority.
-    set(UART + 0x30, 0);
-    set(UART + 0x2c, 0x70);
-    set(UART + 0x44, 0x7ff);
-    set(UART + 0x38, 16);
-    set(UART + 0x30, 0x301);
-    set(0xe000_e100, 1 << 6);
+    set(Register::Control, 0);
+    set(Register::Line, 0x70);
+    set(Register::Clear, 0x7ff);
+    set(Register::Mask, 16);
+    set(Register::Control, 0x301);
+    set(Register::Enable, 1 << 6);
     if ROLE == MONITOR && !cfg!(feature = "stack-exp") {
-        set(0xe000_e014, 24999);
-        set(0xe000_e018, 0);
-        set(0xe000_e010, 7);
+        set(Register::Reload, 24999);
+        set(Register::Current, 0);
+        set(Register::Timer, 7);
     }
 }
 fn call(id: u32, a: usize, b: usize) -> u32 {
@@ -151,18 +174,20 @@ fn panic(_: &core::panic::PanicInfo) -> ! {
 }
 
 pub(super) fn frame(top: usize, entry: usize) -> usize {
-    let ptr = top - core::mem::size_of::<Frame>();
+    let ptr = top.checked_sub(core::mem::size_of::<Frame>()).unwrap();
     assert!(ptr >= bottom() && top <= base(COUNT - 1) + STACK && top % 8 == 0);
-    // top is either a fresh stack or the base of the interrupted task's saved frame.
-    // The size-optimized ARM build used 96 B of scratch space for Frame::entry.
-    // All fields are u32 words. Zero the entire frame before setting PC/LR/xPSR.
-    let dst = ptr as *mut Frame;
-    unsafe {
-        dst.write_bytes(0, 1);
-        (*dst).pc = entry as u32 & !1;
-        (*dst).lr = exit as usize as u32 | 1;
-        (*dst).xpsr = 1 << 24;
+    if COUNT > 1 {
+        assert!((ptr - bottom()) / STRIDE == (top - 1 - bottom()) / STRIDE);
     }
+    // SAFETY: exclusive fresh or suspended stack. All-zero u32 fields are valid.
+    let dst = ptr as *mut Frame;
+    let f = unsafe {
+        dst.write_bytes(0, 1);
+        &mut *dst
+    };
+    f.pc = entry as u32 & !1;
+    f.lr = exit as usize as u32 | 1;
+    f.xpsr = 1 << 24;
     ptr
 }
 
@@ -207,7 +232,7 @@ impl Mapper<Frame> for Device {
                 }
             }
             Request::Receive => {
-                while reg(UART + 0x18) & 16 == 0 {
+                while reg(Register::Flags) & 16 == 0 {
                     self.buf[self.pos] = reg(UART) as u8;
                     self.pos += 1;
                     if self.pos == 8 {
@@ -278,6 +303,13 @@ impl Mapper<Frame> for Device {
     }
 }
 
+fn user_word(sp: usize, ptr: usize) -> Option<u32> {
+    if ptr % 4 != 0 || !user_region(sp, ptr, 4) {
+        return None;
+    }
+    // SAFETY: aligned word above the current exception frame, within this task.
+    Some(unsafe { read_volatile(ptr as *const u32) })
+}
 fn valid(addr: usize, n: usize) -> bool {
     addr >= bottom()
         && addr
@@ -324,10 +356,7 @@ mod print {
     }
     impl Arguments for List {
         fn word(&mut self) -> Option<u32> {
-            if self.next % 4 != 0 || !user_region(self.sp, self.next, 4) {
-                return None;
-            }
-            let v = reg(self.next);
+            let v = user_word(self.sp, self.next)?;
             self.next += 4;
             Some(v)
         }
@@ -353,12 +382,9 @@ mod print {
     // Keep the formatter and its scratch buffers off unrelated IRQ paths.
     #[inline(never)]
     pub(super) fn service(sp: usize, format: usize, cursor: usize) -> Option<u32> {
-        if cursor % 4 != 0 || !user_region(sp, cursor, 4) {
-            return None;
-        }
         let memory = List {
             sp,
-            next: reg(cursor) as usize,
+            next: user_word(sp, cursor)? as usize,
         };
         let fmt = memory.string(format as u32, None)?;
         let mut args = List { ..memory };
@@ -396,9 +422,27 @@ impl Mapper<Frame> for Gateway {
             _ => output(r, f),
         }
         // Drain only while a receiver owns a buffer. Mask RX until a thread blocks.
-        while w.pending() && reg(UART + 0x18) & 16 == 0 {
-            let byte = reg(UART) as u8;
-            if let Some(done) = w.byte(byte, |addr, val| unsafe { (addr as *mut u8).write(val) }) {
+        while w.pending() && reg(Register::Flags) & 16 == 0 {
+            let (owner, addr, len) = w.destination().unwrap();
+            let saved = w.threads[owner].stack.sp();
+            assert!(
+                saved >= base(owner)
+                    && saved <= base(owner) + STACK - 64
+                    && addr >= saved + 64
+                    && addr
+                        .checked_add(len)
+                        .is_some_and(|end| end <= base(owner) + STACK)
+            );
+            // SAFETY: this blocked receiver lent its buffer to SVC. The range
+            // excludes the saved frame and expires before the task resumes.
+            let bytes =
+                unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };
+            if let Some(done) = w
+                .drain_into(bytes, || {
+                    (reg(Register::Flags) & 16 == 0).then(|| reg(UART) as u8)
+                })
+                .unwrap()
+            {
                 let t = &w.threads[done];
                 let n = t.io.done as u32;
                 if done == id {
@@ -409,7 +453,7 @@ impl Mapper<Frame> for Gateway {
                 }
             }
         }
-        set(UART + 0x38, if w.pending() { 16 } else { 0 });
+        set(Register::Mask, if w.pending() { 16 } else { 0 });
         w.threads[w.current()].stack.sp()
     }
 }
@@ -498,17 +542,24 @@ extern "C" fn handle(sp: usize, exception: u32) -> usize {
         };
         if n > 0 {
             let cursor = f.args[1] as usize;
-            if !user_region(sp, cursor, 4) || cursor % 4 != 0 {
+            let Some(words) = user_word(sp, cursor) else {
                 f.reply(u32::MAX);
                 return sp;
-            }
-            let words = reg(cursor) as usize;
+            };
+            let words = words as usize;
             if !user_region(sp, words, 4 * n) || words % 4 != 0 {
                 f.reply(u32::MAX);
                 return sp;
             }
-            for i in 0..n {
-                f.args[1 + i] = reg(words + 4 * i)
+            // SAFETY: checked the entire aligned argument range once.
+            let args = unsafe { core::slice::from_raw_parts(words as *const u32, n) };
+            // Three words at most. A variable-length memcpy costs an extra
+            // 32 bytes of MSP on the Cortex-M3 size-optimized build.
+            match args {
+                [a] => f.args[1] = *a,
+                [a, b] => [f.args[1], f.args[2]] = [*a, *b],
+                [a, b, c] => [f.args[1], f.args[2], f.args[3]] = [*a, *b, *c],
+                _ => unreachable!(),
             }
         }
     }
@@ -528,10 +579,11 @@ extern "C" fn handle(sp: usize, exception: u32) -> usize {
 #[cfg(feature = "ram-vectors")]
 mod vectors {
     use super::*;
-    const VTOR: usize = 0xe000_ed08;
-    #[repr(align(256))]
-    struct Table([u32; 64]);
-    static mut RAM: Table = Table([0; 64]);
+    const VTOR: Register = Register::VectorBase;
+    #[repr(C, align(256))]
+    struct Table([AtomicU32; 64]);
+    use core::sync::atomic::{AtomicU32, Ordering};
+    static RAM: Table = Table([const { AtomicU32::new(0) }; 64]);
     extern "C" {
         fn fault();
         fn switch();
@@ -544,17 +596,12 @@ mod vectors {
         if !matches!(n, 11 | 14..=63) {
             return false;
         }
-        unsafe {
-            addr_of_mut!(RAM.0)
-                .cast::<u32>()
-                .add(n)
-                .write_volatile(handler.unwrap_or(fault) as usize as u32)
-        }
+        RAM.0[n].store(handler.unwrap_or(fault) as usize as u32, Ordering::Relaxed);
         barrier();
         true
     }
     pub(super) fn install() {
-        let table = addr_of_mut!(RAM).cast::<u32>();
+        let table = RAM.0.as_ptr();
         // Address zero is a valid flash address on this board. Read via LDR.
         for i in 0..64 {
             let word: u32;
@@ -563,14 +610,14 @@ mod vectors {
             } else {
                 word = fault as usize as u32
             }
-            unsafe { table.add(i).write_volatile(word) }
+            RAM.0[i].store(word, Ordering::Relaxed);
         }
         barrier();
         set(VTOR, table as u32);
         barrier();
         assert_eq!(reg(VTOR), table as u32);
         assert!(register(11, None));
-        assert_eq!(reg(table as usize + 44), fault as usize as u32);
+        assert_eq!(RAM.0[11].load(Ordering::Relaxed), fault as usize as u32);
         assert!(register(11, Some(switch)));
     }
 }

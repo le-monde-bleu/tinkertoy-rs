@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 use super::*;
 use tinkertoy_rs::{
     runtime::{Thread, Workers},
@@ -56,8 +57,7 @@ impl State {
     }
     fn drain(&mut self) -> usize {
         while self.0.pending() && input(0x3fd) & 1 != 0 {
-            let b = input(0x3f8);
-            if let Some(id) = self.0.byte(b, |p, v| unsafe { (p as *mut u8).write(v) }) {
+            if let Some(id) = receive_bytes(&mut self.0) {
                 let t = &self.0.threads[id];
                 reply(t.stack.sp, t.io.done as u32);
             }

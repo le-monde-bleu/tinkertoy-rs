@@ -1,5 +1,6 @@
 //! Independent multiboot images. Only one role is linked into each ELF.
 #![no_std]
+#![deny(unsafe_op_in_unsafe_fn)]
 #![no_main]
 #[cfg(lifecycle)]
 #[path = "app_lifecycle.rs"]
@@ -43,22 +44,24 @@ fn top(id: usize) -> usize {
 fn frame(limit: usize, entry: usize) -> usize {
     // i386 SysV expects ESP+4 aligned to 16 on function entry. Tasks never return.
     let sp = (limit & !15) - 4 - size_of::<X86Frame>();
-    assert!(sp >= top(0) - SIZE);
-    unsafe {
-        (sp as *mut X86Frame).write(X86Frame {
-            eip: entry as u32,
-            cs: 8,
-            eflags: 0x202,
-            ..Default::default()
-        })
-    }
+    let base = top(0) - SIZE;
+    assert!(sp >= base && limit <= top(COUNT - 1));
+    assert!((sp - base) / SIZE == (limit - 1 - base) / SIZE);
+    let initial = X86Frame {
+        eip: entry as u32,
+        cs: 8,
+        eflags: 0x202,
+        ..Default::default()
+    };
+    // SAFETY: aligned, in one inactive stack, checked above.
+    unsafe { (sp as *mut X86Frame).write(initial) }
     sp
 }
 extern "C" fn idle() -> ! {
     // Signal first idle entry to the host on COM2 without adding protocol bytes to COM1.
     out(0x2f8, b'R');
     loop {
-        unsafe { asm!("hlt") }
+        wait_for_irq()
     }
 }
 fn call(id: u32, a: usize, b: usize) -> u32 {
@@ -97,22 +100,42 @@ impl Request {
     }
 }
 fn region(sp: usize, id: usize, p: usize, n: usize) -> bool {
-    p >= sp + size_of::<X86Frame>() && p.checked_add(n).is_some_and(|end| end <= top(id))
+    sp <= top(id) - size_of::<X86Frame>()
+        && p >= sp + size_of::<X86Frame>()
+        && p.checked_add(n).is_some_and(|end| end <= top(id))
+}
+#[cfg(gateway)]
+fn receive_bytes(workers: &mut tinkertoy_rs::runtime::Workers) -> Option<usize> {
+    let (id, addr, len) = workers.destination()?;
+    let sp = workers.threads[id].stack.sp;
+    assert!(sp >= top(id) - SIZE && region(sp, id, addr, len));
+    // SAFETY: the blocked task lent this buffer to the receive syscall.
+    // Its stack cannot resume during this interrupt, and no frame overlaps it.
+    let bytes = unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };
+    workers
+        .drain_into(bytes, || (input(0x3fd) & 1 != 0).then(|| input(0x3f8)))
+        .unwrap()
 }
 fn reply(sp: usize, n: u32) {
+    assert!(sp % 4 == 0 && sp >= top(0) - SIZE && sp <= top(COUNT - 1) - size_of::<X86Frame>());
+    // SAFETY: called only for a suspended task's saved frame.
     unsafe { (*(sp as *mut X86Frame)).eax = n }
 }
 #[no_mangle]
 unsafe extern "C" fn setup() -> usize {
-    configure();
+    // SAFETY: single initialization with interrupts disabled before LIDT.
+    unsafe { configure() };
+    let (state, sp) = start();
+    unsafe { addr_of_mut!(STATE).write(MaybeUninit::new(state)) };
+    sp
+}
+fn start() -> (app::State, usize) {
     if cfg!(lifecycle) {
         out(0x21, if cfg!(dynamic) { 0xfe } else { 0xff })
     } else if !cfg!(monitor) {
         out(0x21, 0xef)
     }
-    let (state, sp) = app::State::new();
-    addr_of_mut!(STATE).write(MaybeUninit::new(state));
-    sp
+    app::State::new()
 }
 #[no_mangle]
 unsafe extern "C" fn route(sp: usize, vector: u32) -> usize {
@@ -122,14 +145,22 @@ unsafe extern "C" fn route(sp: usize, vector: u32) -> usize {
         out(0x3f8, vector as u8);
         stop()
     }
-    let state = (*addr_of_mut!(STATE)).assume_init_mut();
+    // SAFETY: initialized by setup and serialized by interrupt gates.
+    dispatch(
+        unsafe { (*addr_of_mut!(STATE)).assume_init_mut() },
+        sp,
+        vector,
+    )
+}
+fn dispatch(state: &mut app::State, sp: usize, vector: u32) -> usize {
     let id = state.current();
-    assert!(sp >= top(id) - SIZE && sp + size_of::<X86Frame>() <= top(id));
+    assert!(sp % 4 == 0 && (top(id) - SIZE..=top(id) - size_of::<X86Frame>()).contains(&sp));
     if vector == 255 {
         let r = Request::read(sp, id);
         if r.code == 4 {
             assert!(region(sp, id, r.a, r.b));
-            write(core::slice::from_raw_parts(r.a as *const u8, r.b));
+            // SAFETY: validated output region above the suspended frame.
+            write(unsafe { core::slice::from_raw_parts(r.a as *const u8, r.b) });
             reply(sp, r.b as u32);
             return sp;
         }

@@ -1,0 +1,178 @@
+Selected regression output, 2026-12-18. Times are simulator/host observations.
+
+[6defedb PASS] python tools/ia32.py
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+
+[6defedb PASS] python tools/build.py && python tools/acceptance/applications.py
+Finished `release` profile [optimized] target(s) in 4.45s
+Finished `release` profile [optimized] target(s) in 1.68s
+Finished `release` profile [optimized] target(s) in 1.68s
+Finished `release` profile [optimized] target(s) in 1.80s
+Finished `release` profile [optimized] target(s) in 1.80s
+Finished `release` profile [optimized] target(s) in 1.79s
+cpp-uart gateway 1000 min/max/median/mean/sd [3.484, 10.0224, 4.043150000000001, 4.2782402, 0.6851719577332102]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.3733, 9.9907, 3.9210000000000003, 4.1168352, 0.5809190141155306]
+rust monitor pass
+rust actuator pass
+
+[after PASS] python tools/ia32.py
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+
+[after PASS] python tools/ports.py ia32
+ia32 50/51/30/29 PASS
+ia32 malformed, fragmented, binary and burst PASS
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.95s
+gateway 1 PASS ms min=9.4012 median=9.4012 mean=9.4012 max=9.4012 sd=0.0000
+gateway 10 PASS ms min=4.3030 median=5.6425 mean=5.8260 max=7.5946 sd=1.0736
+three-board controller PASS
+ia32 gateway 1000 min/max/median/mean/sd [2.8652, 8.2553, 3.2709, 3.5417376, 0.6918534535913223]
+
+[after PASS] cargo fmt --check
+
+[after PASS] cargo test --quiet
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+[after PASS] cargo test --all-features --quiet
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+[after PASS] cargo clippy --all-targets --all-features -- -D warnings
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.86s
+
+[after PASS] cargo clippy --release --target thumbv7m-none-eabi --features retain-arm,clockless --example lifecycle -- -D warnings
+Finished `release` profile [optimized] target(s) in 0.50s
+
+[after PASS] cargo clippy --release --target thumbv7m-none-eabi --features print-probe --example lifecycle --example sensor --example actuator --example gateway -- -D warnings
+Finished `release` profile [optimized] target(s) in 0.14s
+
+[after PASS] python tools/assembly/run.py
+
+[after PASS] python tools/audit/run.py --host --write
+
+[after PASS] python tools/audit/run.py --host
+
+[after PASS] python tools/round12/compare.py
+
+[after PASS] python tools/build.py
+Finished `release` profile [optimized] target(s) in 2.05s
+Finished `release` profile [optimized] target(s) in 1.80s
+Finished `release` profile [optimized] target(s) in 2.44s
+
+[after PASS] python tools/acceptance/applications.py
+Finished `release` profile [optimized] target(s) in 2.11s
+Finished `release` profile [optimized] target(s) in 1.72s
+Finished `release` profile [optimized] target(s) in 1.77s
+cpp-uart gateway 1000 min/max/median/mean/sd [3.5058, 15.2932, 4.47525, 4.8310975, 1.1566585034502406]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.77, 12.29, 5.16525, 5.3584562, 0.9349700380234438]
+rust monitor pass
+rust actuator pass
+
+[after PASS] python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+
+[after PASS] python tools/round12/arm.py --write
+Finished `release` profile [optimized] target(s) in 2.66s
+Finished `release` profile [optimized] target(s) in 3.50s
+Finished `release` profile [optimized] target(s) in 3.68s
+Finished `release` profile [optimized] target(s) in 3.61s
+Finished `release` profile [optimized] target(s) in 3.81s
+Finished `release` profile [optimized] target(s) in 3.73s
+
+[after PASS] python tools/build.py --probes
+Finished `release` profile [optimized] target(s) in 2.56s
+
+[after PASS] python tools/build.py --stack-exp
+Finished `release` profile [optimized] target(s) in 1.47s
+Finished `release` profile [optimized] target(s) in 1.39s
+Finished `release` profile [optimized] target(s) in 1.38s
+
+[after PASS] python tools/probes.py
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+
+[after PASS] python tools/active_trace.py --systems rust --rebuilt --series --out target/final-trace
+target\final-trace\boot-1\rust-monitor 761040 153370 PASS
+target\final-trace\boot-2\rust-monitor 767451 154678 PASS
+target\final-trace\boot-3\rust-monitor 780052 157250 PASS
+target\final-trace\boot-1\rust-actuator 10723 393 PASS
+target\final-trace\boot-2\rust-actuator 10725 394 PASS
+target\final-trace\boot-3\rust-actuator 10723 393 PASS
+target\final-trace\boot-1\rust-gateway 2259829 80805 PASS
+target\final-trace\boot-2\rust-gateway 2259983 80849 PASS
+target\final-trace\boot-3\rust-gateway 2263219 81134 PASS
+
+[after PASS] uart_trials.collect / pack / report (rust only)
+rust immediate 0 PASS
+rust immediate 1 PASS
+rust immediate 2 PASS
+rust immediate 3 PASS
+rust immediate 4 PASS
+rust immediate 5 PASS
+rust immediate 6 PASS
+rust immediate 7 PASS
+rust split 0 PASS
+rust split 1 PASS
+rust split 2 PASS
+rust soil 0 PASS
+rust soil 1 PASS
+rust soil 2 PASS
+rust burst 0 PASS
+rust burst 1 PASS
+rust burst 2 PASS
+rust water 0 PASS
+rust water 1 PASS
+rust water 2 PASS
+rust immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+rust split ['pass', 'pass', 'pass']
+rust soil ['pass', 'pass', 'pass']
+rust burst ['pass', 'pass', 'pass']
+rust water ['pass', 'pass', 'pass']

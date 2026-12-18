@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 use super::*;
 use tinkertoy_rs::task::X86Call;
 #[cfg(not(dynamic))]
@@ -73,8 +74,13 @@ impl State {
         match r.code {
             8 if r.a == SIZE => {
                 let args = [r.a as u32, r.b as u32, r.c as u32];
+                // The adapter consumes EAX and the decoded words only.
+                let mut regs = X86Frame {
+                    eax: r.code,
+                    ..Default::default()
+                };
                 let mut call = X86Call {
-                    frame: unsafe { &mut *(sp as *mut X86Frame) },
+                    frame: &mut regs,
                     args: &args,
                 };
                 let _ = self.0.create_from(&mut call, |block, entry| {
@@ -87,6 +93,7 @@ impl State {
                     }
                     Some(frame(bottom() + block.offset() + SIZE, entry as usize) - bottom())
                 });
+                reply(sp, regs.eax);
             }
             #[cfg(dynamic)]
             12 => reply(sp, id as u32),

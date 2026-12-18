@@ -1,5 +1,13 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-18 · Safe Rust 重构
+
+以 6defedb 为基线，将 IA-32 入口与分派拆开，两个平台共用安全的 UART 切片接收逻辑，收窄栈帧、向量表和堆操作边界。src 保持零 unsafe。含移植层和 IA-32 探针的覆盖行由 285/4309（6.614%）降至 103/4448（2.316%），仅显式块由 73 行降至 63 行。最大变化来自缩短 IA-32 探针的 unsafe 函数。
+
+主机、ARM 和 IA-32 回归通过。ARM 20 次 UART 专项通过，9 次执行跟踪的活动内核栈峰值均为 80 B。Monitor、Actuator、Gateway 的 Flash 分别变化 −246、−234、+528 B，静态 RAM 持平。Actuator 活动内核栈增加 8 B，Gateway 减少 16 B。IA-32 生命周期镜像加载段文件大小增加 1144 B，动态策略堆峰值及分配释放记录不变。
+
+参见[逐模块取舍、资源与复核方法](docs/SAFETY.md)、[计数明细](results/2026-12-18-safe/unsafe.csv)、[资源对照](results/2026-12-18-safe/comparison.json)和[回归记录](results/2026-12-18-safe/validation.txt)。
+
 ## 2026-12-18 · IA-32 动态策略补充验收
 
 补齐最终验收中 IA-32 动态堆和动态调度策略的缺口。参见[实现、开销和测试方法](docs/PORTS.md)。原静态应用保留，两种动态生命周期镜像复用 ARM 的 Sparse、Ordered 和板级堆。新增控制器级策略替换接口，调度算法未改。

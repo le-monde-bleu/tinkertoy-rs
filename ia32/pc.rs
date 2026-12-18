@@ -17,14 +17,22 @@ pub fn input(port: u16) -> u8 {
     unsafe { asm!("in al,dx",in("dx")port,out("al")b) }
     b
 }
+/// # Safety
+/// Called once with interrupts masked, before LIDT in boot.s.
 pub unsafe fn configure() {
-    for (index, &entry) in vectors.iter().enumerate() {
+    // SAFETY: the linker supplies 49 immutable entries and 256 exclusive slots.
+    initialize(unsafe { &vectors }, unsafe {
+        &mut *core::ptr::addr_of_mut!(idt)
+    })
+}
+fn initialize(entries: &[u32; 49], table: &mut [u64; 256]) {
+    for (index, &entry) in entries.iter().enumerate() {
         let (n, flags) = match index {
             0..=31 => (index, 0x8f),
             48 => (255, 0xee),
             _ => (index, 0x8e),
         };
-        idt[n] = (entry & 65535) as u64 | 8 << 16 | flags << 40 | ((entry >> 16) as u64) << 48;
+        table[n] = (entry & 65535) as u64 | 8 << 16 | flags << 40 | ((entry >> 16) as u64) << 48;
     }
     // Remap both 8259s, enable IRQ0 and COM1 and program PIT channel 0 at ~100 Hz.
     for (port, byte) in [
@@ -47,6 +55,18 @@ pub unsafe fn configure() {
     ] {
         out(port, byte)
     }
+}
+#[cfg(dynamic)]
+pub fn interrupts_enabled() -> bool {
+    let flags: u32;
+    // SAFETY: balanced flags read on the active kernel stack.
+    unsafe { asm!("pushfd","pop {}",out(reg) flags) };
+    flags & 512 != 0
+}
+#[cfg(any(monitor, actuator, gateway, lifecycle))]
+pub fn wait_for_irq() {
+    // SAFETY: same-privilege application tasks execute at CPL0.
+    unsafe { asm!("hlt") }
 }
 pub fn stop() -> ! {
     loop {

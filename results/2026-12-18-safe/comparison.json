@@ -1,0 +1,250 @@
+{
+  "arm": {
+    "monitor": {
+      "before": {
+        "flash": 6239,
+        "static_ram": 72,
+        "kernel": 232,
+        "users": [
+          280
+        ],
+        "sha256": "94ed2c5d649b73fa3d776c663f76085756d1ef1446cbb46d7333cb43776bc285",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040
+      },
+      "after": {
+        "flash": 5993,
+        "static_ram": 72,
+        "kernel": 184,
+        "users": [
+          280
+        ],
+        "sha256": "f499d639f0afd86b950ba220db599ddea2ceaf4310611f6cce5bfd66a000a324",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040
+      },
+      "active_before": [
+        [
+          80,
+          280
+        ],
+        [
+          80,
+          280
+        ],
+        [
+          80,
+          280
+        ]
+      ],
+      "active_after": [
+        [
+          80,
+          280
+        ],
+        [
+          80,
+          280
+        ],
+        [
+          80,
+          280
+        ]
+      ]
+    },
+    "actuator": {
+      "before": {
+        "flash": 5551,
+        "static_ram": 72,
+        "kernel": 120,
+        "users": [
+          184
+        ],
+        "sha256": "66d98dc80268915d18a64ddaba32e2efa39016186caccd35b061021387d41c3d",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040
+      },
+      "after": {
+        "flash": 5317,
+        "static_ram": 72,
+        "kernel": 120,
+        "users": [
+          184
+        ],
+        "sha256": "416cbadad63a726e5799645fd572feb02b4b98a2150e9b5127da0cbbbe978102",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040
+      },
+      "active_before": [
+        [
+          72,
+          184
+        ],
+        [
+          72,
+          184
+        ],
+        [
+          72,
+          184
+        ]
+      ],
+      "active_after": [
+        [
+          80,
+          184
+        ],
+        [
+          80,
+          184
+        ],
+        [
+          80,
+          184
+        ]
+      ]
+    },
+    "gateway": {
+      "before": {
+        "flash": 8256,
+        "static_ram": 120,
+        "kernel": 320,
+        "users": [
+          72,
+          256,
+          256,
+          256
+        ],
+        "sha256": "824db033ecb2b5ff6a3e110dc998abd59300ebef420c618bde06c04e97fe5d70",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 4160
+      },
+      "after": {
+        "flash": 8784,
+        "static_ram": 120,
+        "kernel": 320,
+        "users": [
+          72,
+          256,
+          256,
+          256
+        ],
+        "sha256": "411f1de1ef45cd951ae0c577699a26ac2f505583c99f5415cf6f26e6816e7a8c",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 4160
+      },
+      "active_before": [
+        [
+          96,
+          840
+        ],
+        [
+          96,
+          840
+        ],
+        [
+          96,
+          840
+        ]
+      ],
+      "active_after": [
+        [
+          80,
+          840
+        ],
+        [
+          80,
+          840
+        ],
+        [
+          80,
+          840
+        ]
+      ]
+    }
+  },
+  "ia32": {
+    "kernel": {
+      "before": [
+        12130,
+        38962
+      ],
+      "after": [
+        12130,
+        38962
+      ]
+    },
+    "lifecycle": {
+      "before": [
+        17394,
+        60794
+      ],
+      "after": [
+        18538,
+        61930
+      ]
+    },
+    "dynamic": {
+      "before": [
+        37926,
+        82272
+      ],
+      "after": [
+        38666,
+        83024
+      ]
+    },
+    "retained": {
+      "before": [
+        38106,
+        82452
+      ],
+      "after": [
+        38830,
+        83188
+      ]
+    },
+    "gateway": {
+      "before": [
+        13646,
+        56910
+      ],
+      "after": [
+        14622,
+        57886
+      ]
+    },
+    "monitor": {
+      "before": [
+        12778,
+        43698
+      ],
+      "after": [
+        12794,
+        43714
+      ]
+    },
+    "actuator": {
+      "before": [
+        12018,
+        42946
+      ],
+      "after": [
+        12050,
+        42978
+      ]
+    }
+  }
+}

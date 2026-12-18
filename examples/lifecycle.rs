@@ -214,11 +214,12 @@ extern "C" fn child() {
 #[cfg(target_os = "none")]
 extern "C" fn parent() -> ! {
     #[cfg(all(feature = "print-probe", not(feature = "stack-exp")))]
-    unsafe {
+    {
         extern "C" {
             fn compare_print() -> i32;
         }
-        assert_eq!(compare_print(), 1);
+        // SAFETY: the linked C probe takes no arguments and returns an int.
+        assert_eq!(unsafe { compare_print() }, 1);
         assert_eq!(board::service(5, [1, 1, 0]), u32::MAX);
     }
     let level = if SINGLE { 0 } else { 3 };

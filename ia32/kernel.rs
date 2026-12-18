@@ -1,4 +1,5 @@
 #![no_std]
+#![deny(unsafe_op_in_unsafe_fn)]
 #![no_main]
 use core::arch::global_asm;
 use core::mem::MaybeUninit;
@@ -58,19 +59,33 @@ struct Cpu {
 static mut CPU: MaybeUninit<Cpu> = MaybeUninit::uninit();
 #[no_mangle]
 unsafe extern "C" fn setup(second: u32) {
-    configure();
+    // SAFETY: assembly calls setup once before LIDT.
+    unsafe { configure() };
+    let initial = initial_cpu(second);
+    unsafe { addr_of_mut!(CPU).write(MaybeUninit::new(initial)) }
+}
+fn initial_cpu(second: u32) -> Cpu {
     let mut tasks = Multi::new(1);
     tasks.handle(Event::Create(0, 0)).unwrap();
     tasks.handle(Event::Create(1, 0)).unwrap();
-    addr_of_mut!(CPU).write(MaybeUninit::new(Cpu {
+    Cpu {
         received: false,
         tasks,
         saved: [0, second],
         ticks: 0,
-    }));
+    }
 }
 #[no_mangle]
 unsafe extern "C" fn route(address: u32, vector: u32) -> u32 {
+    // SAFETY: non-reentrant interrupt stub, after setup. Faults never
+    // dereference an error-code frame as a normal saved context.
+    let cpu = unsafe { (*addr_of_mut!(CPU)).assume_init_mut() };
+    match vector {
+        32 | 255 => dispatch(cpu, unsafe { &mut *(address as *mut X86Frame) }, vector),
+        _ => other_interrupt(cpu, address, vector),
+    }
+}
+fn other_interrupt(cpu: &mut Cpu, address: u32, vector: u32) -> u32 {
     match vector {
         3 => {
             write(b"TRAP ");
@@ -78,12 +93,12 @@ unsafe extern "C" fn route(address: u32, vector: u32) -> u32 {
         }
         36 => {
             if input(0x3fd) & 1 != 0 && input(0x3f8) == b'Z' {
-                (*addr_of_mut!(CPU)).assume_init_mut().received = true;
+                cpu.received = true;
             }
             out(0x20, 32);
             return address;
         }
-        32 | 255 => {}
+
         33..=47 => {
             if vector >= 40 {
                 out(0xa0, 32)
@@ -97,10 +112,12 @@ unsafe extern "C" fn route(address: u32, vector: u32) -> u32 {
             stop()
         }
     }
-    let cpu = (*addr_of_mut!(CPU)).assume_init_mut();
+}
+fn dispatch(cpu: &mut Cpu, frame: &mut X86Frame, vector: u32) -> u32 {
+    let address = frame as *mut X86Frame as u32;
     let id = cpu.tasks.current().unwrap();
     cpu.saved[id] = address;
-    let frame = &mut *(address as *mut X86Frame);
+
     let event = if vector == 32 {
         out(0x20, 32);
         cpu.ticks = cpu.ticks.wrapping_add(1);
@@ -112,14 +129,17 @@ unsafe extern "C" fn route(address: u32, vector: u32) -> u32 {
             let tail = address + core::mem::size_of::<X86Frame>() as u32;
             let (base, top) = if ring == 3 {
                 (
-                    (tail as *const u32).read(),
+                    // SAFETY: the CPU pushes the old ESP after a ring transition.
+                    unsafe { (tail as *const u32).read() },
                     core::ptr::addr_of!(user_top) as u32,
                 )
             } else {
                 (tail, core::ptr::addr_of!(stack_a_top) as u32)
             };
             assert!(base >= top - 4096 && base <= top);
-            let bytes = core::slice::from_raw_parts(base as *const u8, (top - base) as usize);
+            // SAFETY: suspended probe task, within the bounds checked above.
+            let bytes =
+                unsafe { core::slice::from_raw_parts(base as *const u8, (top - base) as usize) };
             let mut list = List {
                 base,
                 bytes,
@@ -159,7 +179,8 @@ unsafe extern "C" fn route(address: u32, vector: u32) -> u32 {
             }
             (0, 1, 4) if cpu.ticks > 0 => {
                 write(b"PIT EXIT ");
-                addr_of_mut!(done).write_volatile(1);
+                // SAFETY: single-byte assembly completion flag in boot.s.
+                unsafe { addr_of_mut!(done).write_volatile(1) };
                 Event::Terminate
             }
             (3, 0, 6) => {

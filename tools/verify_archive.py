@@ -86,6 +86,7 @@ for path in map(
         "docs/ASSEMBLY.md",
         "docs/ROUND12.md",
         "docs/ACCEPTANCE.md",
+        "docs/SAFETY.md",
     ],
 ):
     for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf8")):

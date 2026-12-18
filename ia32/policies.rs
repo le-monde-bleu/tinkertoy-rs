@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! Dynamic lifecycle extension. The service arms one PIT handoff per batch.
 extern crate alloc;
 use super::*;
@@ -29,11 +30,6 @@ pub fn controller() -> Tasks {
         Multi::assemble(SLICE as u16, RoundRobin, queues),
     )
 }
-fn interrupts() -> bool {
-    let flags: u32;
-    unsafe { asm!("pushfd","pop {}",out(reg) flags) };
-    flags & 512 != 0
-}
 pub extern "C" fn worker() -> ! {
     let id = call(12, 0, 0);
     assert!((1..=3).contains(&id));
@@ -49,20 +45,20 @@ pub fn batches() {
             assert_eq!(service(8, [SIZE, 1, worker as usize]), i);
         }
         assert_eq!(service(8, [SIZE, 1, worker as usize]), u32::MAX);
-        assert!(interrupts());
+        assert!(interrupts_enabled());
         let live = arena::stats()[0];
-        assert!(live > 0 && interrupts());
+        assert!(live > 0 && interrupts_enabled());
         assert_eq!(call(13, batch, 0), 1);
         // A tick can arrive before the first poll. Only IRQ0 decrements this count.
         while call(14, 0, 0) != 0 {
-            unsafe { asm!("hlt") }
+            wait_for_irq()
         }
         assert_eq!(core::hint::black_box(guard), [batch as u8; 32]);
         call(15, batch, 0);
     }
 }
 pub fn prepare(tasks: &mut Tasks, batch: usize) {
-    assert!(!interrupts());
+    assert!(!interrupts_enabled());
     assert!(tasks.replace_policy(4, fifo(4)).is_err());
     let mut foreign = fifo(1);
     foreign.push(0);
@@ -74,7 +70,7 @@ pub fn prepare(tasks: &mut Tasks, batch: usize) {
             .unwrap();
         assert!(old.first().is_none());
     }
-    assert!(!interrupts());
+    assert!(!interrupts_enabled());
 }
 fn report() {
     for n in arena::stats() {
@@ -116,7 +112,7 @@ pub fn complete(tasks: &mut Tasks, batch: usize) {
         write(b"DROP");
         report();
         arena::exercise();
-        assert!(!interrupts());
+        assert!(!interrupts_enabled());
         write(b"PASS\n");
         stop()
     }

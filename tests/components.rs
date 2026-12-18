@@ -225,3 +225,63 @@ fn variable_allocators() {
     exercise(FreeList::<32>::new(256));
     exercise(Buddy::<8>::new(8, 32));
 }
+
+#[test]
+fn checked_receive_does_not_advance_on_wrong_destination() {
+    use core::mem::MaybeUninit;
+    let mut w = Workers::new(core::array::from_fn(|_| Task {
+        stack: Dedicated::default(),
+        properties: (),
+        io: Receive::default(),
+    }));
+    let mut a = [MaybeUninit::uninit(); 2];
+    let mut b = [MaybeUninit::uninit(); 2];
+    assert_eq!(
+        w.drain_into(&mut a, || panic!("unexpected read")),
+        Err(ReceiveError::Idle)
+    );
+    assert_eq!(w.block(a.as_mut_ptr() as usize, 2), Some(1));
+    assert_eq!(w.block(b.as_mut_ptr() as usize, 2), Some(2));
+    assert_eq!(
+        w.drain_into(&mut b, || panic!("unexpected read")),
+        Err(ReceiveError::WrongBuffer)
+    );
+    assert_eq!(
+        w.drain_into(&mut a[..1], || panic!("unexpected read")),
+        Err(ReceiveError::WrongBuffer)
+    );
+    assert_eq!(w.threads[1].io.done, 0);
+    assert_eq!(
+        w.drain_into(&mut a, {
+            let mut bytes = [11].into_iter();
+            move || bytes.next()
+        }),
+        Ok(None)
+    );
+    assert_eq!(
+        w.drain_into(&mut a, {
+            let mut bytes = [12].into_iter();
+            move || bytes.next()
+        }),
+        Ok(Some(1))
+    );
+    assert_eq!(
+        w.drain_into(&mut a, || panic!("unexpected read")),
+        Err(ReceiveError::WrongBuffer)
+    );
+    assert_eq!(
+        w.drain_into(&mut b, {
+            let mut bytes = [21].into_iter();
+            move || bytes.next()
+        }),
+        Ok(None)
+    );
+    assert_eq!(
+        w.drain_into(&mut b, {
+            let mut bytes = [22].into_iter();
+            move || bytes.next()
+        }),
+        Ok(Some(2))
+    );
+    assert_eq!(w.destination(), None);
+}

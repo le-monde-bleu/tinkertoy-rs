@@ -82,6 +82,11 @@ pub struct Receive {
 }
 pub type Thread = Task<Dedicated, (), Receive>;
 type Threads = Kernel<usize, Fifo, Cooperative, 2>;
+#[derive(Debug, PartialEq, Eq)]
+pub enum ReceiveError {
+    Idle,
+    WrongBuffer,
+}
 pub struct Workers {
     pub threads: [Thread; 4],
     run: Threads,
@@ -102,6 +107,8 @@ impl Workers {
     pub fn current(&self) -> usize {
         self.run.current().copied().unwrap_or(0)
     }
+    // Avoid nesting an extra service frame above the queue operations on MSP.
+    #[inline(always)]
     pub fn block(&mut self, addr: usize, size: usize) -> Option<usize> {
         if size == 0 || addr.checked_add(size).is_none() {
             return None;
@@ -118,6 +125,36 @@ impl Workers {
     pub fn pending(&self) -> bool {
         self.wait.current().is_some()
     }
+    /// ID and registered destination of the blocked task at the head.
+    pub fn destination(&self) -> Option<(usize, usize, usize)> {
+        let id = *self.wait.current()?;
+        let io = &self.threads[id].io;
+        Some((id, io.addr, io.size))
+    }
+    /// Accept only the exact buffer registered by the head waiter.
+    /// A mismatched slice never consumes a byte or advances the queue.
+    pub fn drain_into(
+        &mut self,
+        buf: &mut [core::mem::MaybeUninit<u8>],
+        mut read: impl FnMut() -> Option<u8>,
+    ) -> Result<Option<usize>, ReceiveError> {
+        let id = *self.wait.current().ok_or(ReceiveError::Idle)?;
+        let io = &mut self.threads[id].io;
+        if buf.as_ptr() as usize != io.addr || buf.len() != io.size || io.done >= io.size {
+            return Err(ReceiveError::WrongBuffer);
+        }
+        for slot in &mut buf[io.done..] {
+            let Some(byte) = read() else { return Ok(None) };
+            slot.write(byte);
+            io.done += 1;
+        }
+        self.finish_receive(id);
+        Ok(Some(id))
+    }
+    fn finish_receive(&mut self, id: usize) {
+        self.wait.leave();
+        self.run.post(id).unwrap();
+    }
     /// The caller supplies the only operation that accesses task memory.
     pub fn byte(&mut self, value: u8, store: impl FnOnce(usize, u8)) -> Option<usize> {
         let id = *self.wait.current()?;
@@ -127,8 +164,7 @@ impl Workers {
         if io.done < io.size {
             return None;
         }
-        self.wait.leave();
-        self.run.post(id).unwrap();
+        self.finish_receive(id);
         Some(id)
     }
 }

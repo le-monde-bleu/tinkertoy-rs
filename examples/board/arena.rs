@@ -7,9 +7,11 @@ use core::{
 };
 use tinkertoy_rs::memory::{Aligner, Book, Constant, FreeList};
 const CAP: usize = 1024;
-#[repr(align(8))]
-struct Arena([u8; CAP]);
-static mut DATA: Arena = Arena([0; CAP]);
+#[repr(C, align(8))]
+struct Arena {
+    _storage: [u8; CAP],
+}
+static mut DATA: Arena = Arena { _storage: [0; CAP] };
 struct State {
     book: FreeList<20>,
     live: usize,
@@ -27,24 +29,31 @@ static mut STATE: State = State {
     failed: 0,
 };
 fn locked<T>(f: impl FnOnce(&mut State) -> T) -> T {
+    let old: u32;
+    // SAFETY: one CPU, no heap users in NMI/fault paths. Restore the
+    // previous mask even when called inside an already masked ISR.
+    #[cfg(target_arch = "x86")]
     unsafe {
-        let old: u32;
-        #[cfg(target_arch = "x86")]
-        asm!("pushfd", "pop {}", "cli", out(reg) old);
-        #[cfg(target_arch = "arm")]
-        asm!("mrs {}, PRIMASK","cpsid i",out(reg)old,options(nostack));
-        let result = f(&mut *addr_of_mut!(STATE));
-        #[cfg(target_arch = "x86")]
-        if old & (1 << 9) != 0 {
-            asm!("sti", options(nostack));
-        }
-        #[cfg(target_arch = "arm")]
-        asm!("msr PRIMASK, {}",in(reg)old,options(nostack));
-        result
+        asm!("pushfd","pop {}","cli",out(reg) old)
     }
+    #[cfg(target_arch = "arm")]
+    unsafe {
+        asm!("mrs {}, PRIMASK","cpsid i",out(reg) old,options(nostack))
+    }
+    // Only private non-allocating operations run under this mask.
+    let result = f(unsafe { &mut *addr_of_mut!(STATE) });
+    #[cfg(target_arch = "x86")]
+    if old & 512 != 0 {
+        unsafe { asm!("sti", options(nostack)) }
+    }
+    #[cfg(target_arch = "arm")]
+    unsafe {
+        asm!("msr PRIMASK, {}",in(reg) old,options(nostack))
+    }
+    result
 }
 fn base() -> *mut u8 {
-    unsafe { addr_of_mut!(DATA.0).cast() }
+    addr_of_mut!(DATA).cast()
 }
 #[no_mangle]
 #[inline(never)]
@@ -66,13 +75,16 @@ extern "C" fn kmalloc(size: usize) -> *mut u8 {
 #[inline(never)]
 unsafe extern "C" fn kfree(p: *mut u8) {
     if let Some(offset) = (p as usize).checked_sub(base() as usize) {
-        locked(|s| {
-            if let Some(n) = s.book.release_offset(offset) {
-                s.live -= n;
-                s.frees = s.frees.wrapping_add(1)
-            }
-        })
+        release(offset)
     }
+}
+fn release(offset: usize) {
+    locked(|s| {
+        if let Some(n) = s.book.release_offset(offset) {
+            s.live -= n;
+            s.frees = s.frees.wrapping_add(1)
+        }
+    })
 }
 struct Kernel;
 #[global_allocator]
@@ -86,7 +98,8 @@ unsafe impl GlobalAlloc for Kernel {
         kmalloc(l.size())
     }
     unsafe fn dealloc(&self, p: *mut u8, _: Layout) {
-        kfree(p)
+        // SAFETY: GlobalAlloc requires the original live allocation.
+        unsafe { kfree(p) }
     }
 }
 #[cfg(target_arch = "x86")]
@@ -95,13 +108,14 @@ pub fn stats() -> [usize; 5] {
 }
 #[cfg(target_arch = "arm")]
 #[no_mangle]
-static mut HEAP_RECORD: [[usize; 5]; 4] = [[0; 5]; 4];
+static HEAP_RECORD: [[core::sync::atomic::AtomicUsize; 5]; 4] =
+    [const { [const { core::sync::atomic::AtomicUsize::new(0) }; 5] }; 4];
 #[cfg(target_arch = "arm")]
 pub fn snapshot(index: usize) -> usize {
     locked(|s| {
-        unsafe {
-            addr_of_mut!(HEAP_RECORD[index])
-                .write_volatile([s.live, s.peak, s.calls, s.frees, s.failed])
+        let values = [s.live, s.peak, s.calls, s.frees, s.failed];
+        for (dst, value) in HEAP_RECORD[index].iter().zip(values) {
+            dst.store(value, core::sync::atomic::Ordering::Relaxed);
         }
         s.live
     })
