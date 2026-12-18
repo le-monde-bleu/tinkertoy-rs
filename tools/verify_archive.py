@@ -73,7 +73,15 @@ for variant, group in summary.items():
 for role, sizes in json.loads((root / "eval_flash_ram.json").read_text()).items():
     assert list(layout(root / f"eval-{role}.elf")[:2]) == sizes
 for path in map(
-    Path, ["README.md", "TRACKING.md", "docs/ARCHITECTURE.md", "docs/VALIDATION.md", "docs/PORTS.md"]
+    Path,
+    [
+        "README.md",
+        "TRACKING.md",
+        "docs/ARCHITECTURE.md",
+        "docs/VALIDATION.md",
+        "docs/PORTS.md",
+        "docs/ACTIVE_STACK.md",
+    ],
 ):
     for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf8")):
         if not link.startswith("https://"):

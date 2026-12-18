@@ -1,0 +1,3530 @@
+{
+  "monitor": {
+    "cpp": [
+      {
+        "system": "cpp",
+        "role": "monitor",
+        "sha256": "7d4863f405267992a0825542b256bc38f1865ae6f38ab7015bfd14aa5bcb77bd",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1440,
+        "icount": "shift=8,sleep=off",
+        "instructions": 895902,
+        "records": 184814,
+        "trace_sha256": "227db59e30e378f19ddff41b2ed01322534fb866c66e4b38759d36608ebecfd8",
+        "source": "retry1",
+        "kernel": 84,
+        "user": 320,
+        "total": 404,
+        "joint": 404,
+        "concurrent_user": 320,
+        "raw_psp_sum": 288,
+        "raw_peaks": {
+          "shared": 288
+        },
+        "peaks": {
+          "shared": 320
+        },
+        "first": 786,
+        "exception_entries": {
+          "11": 64,
+          "15": 15295,
+          "22": 3
+        },
+        "saves": 15362,
+        "witness": {
+          "shared": [
+            293758,
+            "0x5a4",
+            11,
+            32
+          ],
+          "irq": [
+            786,
+            "0x1d8",
+            0,
+            0
+          ],
+          "joint": [
+            293758,
+            "0x5a4",
+            11,
+            84,
+            {
+              "shared": 320
+            }
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "monitor",
+        "sha256": "7d4863f405267992a0825542b256bc38f1865ae6f38ab7015bfd14aa5bcb77bd",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1440,
+        "icount": "shift=8,sleep=off",
+        "instructions": 894521,
+        "records": 184531,
+        "trace_sha256": "46abd3002df895dd193bbe6a243d095bd43b4858be88c482566f2c99d37765e4",
+        "source": "third",
+        "kernel": 84,
+        "user": 320,
+        "total": 404,
+        "joint": 404,
+        "concurrent_user": 320,
+        "raw_psp_sum": 288,
+        "raw_peaks": {
+          "shared": 288
+        },
+        "peaks": {
+          "shared": 320
+        },
+        "first": 786,
+        "exception_entries": {
+          "11": 64,
+          "15": 15272,
+          "22": 3
+        },
+        "saves": 15339,
+        "witness": {
+          "shared": [
+            293758,
+            "0x5a4",
+            11,
+            32
+          ],
+          "irq": [
+            786,
+            "0x1d8",
+            0,
+            0
+          ],
+          "joint": [
+            293758,
+            "0x5a4",
+            11,
+            84,
+            {
+              "shared": 320
+            }
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "monitor",
+        "sha256": "7d4863f405267992a0825542b256bc38f1865ae6f38ab7015bfd14aa5bcb77bd",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1440,
+        "icount": "shift=8,sleep=off",
+        "instructions": 892714,
+        "records": 184154,
+        "trace_sha256": "e2b1e365225cc7ee47473406e3ab7818a926499a69fc6c72b82310f5a40dbf2c",
+        "source": "repeat-monitor-2",
+        "kernel": 84,
+        "user": 320,
+        "total": 404,
+        "joint": 404,
+        "concurrent_user": 320,
+        "raw_psp_sum": 288,
+        "raw_peaks": {
+          "shared": 288
+        },
+        "peaks": {
+          "shared": 320
+        },
+        "first": 786,
+        "exception_entries": {
+          "11": 64,
+          "15": 15240,
+          "22": 3
+        },
+        "saves": 15307,
+        "witness": {
+          "shared": [
+            293758,
+            "0x5a4",
+            11,
+            32
+          ],
+          "irq": [
+            786,
+            "0x1d8",
+            0,
+            0
+          ],
+          "joint": [
+            293758,
+            "0x5a4",
+            11,
+            84,
+            {
+              "shared": 320
+            }
+          ]
+        }
+      }
+    ],
+    "rust": [
+      {
+        "system": "rust",
+        "role": "monitor",
+        "sha256": "ca81b186c2c96ae89ec47f1ecd1f7114af103511546c657648cd8d0285aae136",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 762240,
+        "records": 153663,
+        "trace_sha256": "9341e096a80936e0e660dd2ca614167331add613e475bcb8cd5963efa6168a6e",
+        "source": "first",
+        "kernel": 272,
+        "user": 280,
+        "total": 552,
+        "joint": 448,
+        "concurrent_user": 280,
+        "raw_psp_sum": 248,
+        "raw_peaks": {
+          "shared": 248
+        },
+        "peaks": {
+          "shared": 280
+        },
+        "first": 7025,
+        "exception_entries": {
+          "11": 24,
+          "15": 15315,
+          "22": 3
+        },
+        "saves": 15342,
+        "witness": {
+          "shared": [
+            253733,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            253611,
+            "0x13bc",
+            11,
+            272,
+            {
+              "shared": 176
+            }
+          ],
+          "irq": [
+            7334,
+            "0x13bc",
+            11,
+            0
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "monitor",
+        "sha256": "ca81b186c2c96ae89ec47f1ecd1f7114af103511546c657648cd8d0285aae136",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 768269,
+        "records": 154894,
+        "trace_sha256": "bb6d8c80c49de4a71eb780f39d09533c22412cc8603c2ea82d5618c209c26c66",
+        "source": "second",
+        "kernel": 272,
+        "user": 280,
+        "total": 552,
+        "joint": 448,
+        "concurrent_user": 280,
+        "raw_psp_sum": 248,
+        "raw_peaks": {
+          "shared": 248
+        },
+        "peaks": {
+          "shared": 280
+        },
+        "first": 7025,
+        "exception_entries": {
+          "11": 24,
+          "15": 15438,
+          "22": 3
+        },
+        "saves": 15465,
+        "witness": {
+          "shared": [
+            253733,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            253611,
+            "0x13bc",
+            11,
+            272,
+            {
+              "shared": 176
+            }
+          ],
+          "irq": [
+            7334,
+            "0x13bc",
+            11,
+            0
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "monitor",
+        "sha256": "ca81b186c2c96ae89ec47f1ecd1f7114af103511546c657648cd8d0285aae136",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 768214,
+        "records": 154881,
+        "trace_sha256": "3065101d9e7248e708285a98b2d4daf5fc9e313ce73ab7fe683187133dc251ed",
+        "source": "third",
+        "kernel": 272,
+        "user": 280,
+        "total": 552,
+        "joint": 448,
+        "concurrent_user": 280,
+        "raw_psp_sum": 248,
+        "raw_peaks": {
+          "shared": 248
+        },
+        "peaks": {
+          "shared": 280
+        },
+        "first": 7025,
+        "exception_entries": {
+          "11": 24,
+          "15": 15437,
+          "22": 3
+        },
+        "saves": 15464,
+        "witness": {
+          "shared": [
+            253731,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            253609,
+            "0x13bc",
+            11,
+            272,
+            {
+              "shared": 176
+            }
+          ],
+          "irq": [
+            7334,
+            "0x13bc",
+            11,
+            0
+          ]
+        }
+      }
+    ],
+    "freertos": [
+      {
+        "system": "freertos",
+        "role": "monitor",
+        "sha256": "09a19430b369108ad229b626617a53448527fb7e4e3346cbb7b25307637fae21",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "reader": [
+            536872488,
+            1024
+          ],
+          "dry": [
+            536873512,
+            1024
+          ],
+          "wet": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2924,
+        "icount": "shift=8,sleep=off",
+        "instructions": 6390121,
+        "records": 2451,
+        "trace_sha256": "515122bff8834d976fec75b04700fb9a977bbf271e22202ea87618cce9f021bf",
+        "source": "first",
+        "kernel": 80,
+        "user": 636,
+        "total": 716,
+        "joint": 700,
+        "concurrent_user": 636,
+        "raw_psp_sum": 500,
+        "raw_peaks": {
+          "input": 120,
+          "reader": 112,
+          "dry": 128,
+          "wet": 104,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "idle": 68
+        },
+        "first": 6459,
+        "exception_entries": {
+          "14": 23,
+          "15": 408,
+          "22": 3
+        },
+        "saves": 23,
+        "witness": {
+          "wet": [
+            6653,
+            "0xb70",
+            14,
+            32
+          ],
+          "irq": [
+            22068,
+            "0x4b0",
+            15,
+            0
+          ],
+          "dry": [
+            6893,
+            "0xb70",
+            14,
+            32
+          ],
+          "reader": [
+            1569295,
+            "0xb70",
+            14,
+            32
+          ],
+          "input": [
+            7384,
+            "0xb70",
+            14,
+            32
+          ],
+          "idle": [
+            1569053,
+            "0xb70",
+            14,
+            32
+          ],
+          "joint": [
+            4694556,
+            "0x84c",
+            22,
+            72,
+            {
+              "wet": 136,
+              "dry": 128,
+              "reader": 144,
+              "input": 152,
+              "idle": 68
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "monitor",
+        "sha256": "09a19430b369108ad229b626617a53448527fb7e4e3346cbb7b25307637fae21",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "reader": [
+            536872488,
+            1024
+          ],
+          "dry": [
+            536873512,
+            1024
+          ],
+          "wet": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2924,
+        "icount": "shift=8,sleep=off",
+        "instructions": 6396801,
+        "records": 2449,
+        "trace_sha256": "d305f070070c0ab88c1b9a52360833b083fd8a231fa192784daec9bc9fd745bd",
+        "source": "second",
+        "kernel": 80,
+        "user": 636,
+        "total": 716,
+        "joint": 688,
+        "concurrent_user": 636,
+        "raw_psp_sum": 476,
+        "raw_peaks": {
+          "input": 120,
+          "reader": 112,
+          "dry": 104,
+          "wet": 104,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "idle": 68
+        },
+        "first": 6459,
+        "exception_entries": {
+          "14": 23,
+          "15": 408,
+          "22": 3
+        },
+        "saves": 23,
+        "witness": {
+          "wet": [
+            6653,
+            "0xb70",
+            14,
+            32
+          ],
+          "irq": [
+            22068,
+            "0x4b0",
+            15,
+            0
+          ],
+          "dry": [
+            6893,
+            "0xb70",
+            14,
+            32
+          ],
+          "reader": [
+            1569295,
+            "0xb70",
+            14,
+            32
+          ],
+          "input": [
+            7384,
+            "0xb70",
+            14,
+            32
+          ],
+          "idle": [
+            1569053,
+            "0xb70",
+            14,
+            32
+          ],
+          "joint": [
+            1569302,
+            "0x6c4",
+            14,
+            52,
+            {
+              "wet": 136,
+              "dry": 136,
+              "reader": 144,
+              "input": 152,
+              "idle": 68
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "monitor",
+        "sha256": "09a19430b369108ad229b626617a53448527fb7e4e3346cbb7b25307637fae21",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "reader": [
+            536872488,
+            1024
+          ],
+          "dry": [
+            536873512,
+            1024
+          ],
+          "wet": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2924,
+        "icount": "shift=8,sleep=off",
+        "instructions": 6411894,
+        "records": 2479,
+        "trace_sha256": "392d0381f72d52c8225644d1094066412b23714bfa0826dc585d78e3db38d968",
+        "source": "third",
+        "kernel": 80,
+        "user": 636,
+        "total": 716,
+        "joint": 688,
+        "concurrent_user": 636,
+        "raw_psp_sum": 476,
+        "raw_peaks": {
+          "input": 120,
+          "reader": 112,
+          "dry": 104,
+          "wet": 104,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "idle": 68
+        },
+        "first": 6459,
+        "exception_entries": {
+          "14": 26,
+          "15": 409,
+          "22": 3
+        },
+        "saves": 26,
+        "witness": {
+          "wet": [
+            6653,
+            "0xb70",
+            14,
+            32
+          ],
+          "irq": [
+            22068,
+            "0x4b0",
+            15,
+            0
+          ],
+          "dry": [
+            6893,
+            "0xb70",
+            14,
+            32
+          ],
+          "reader": [
+            1569295,
+            "0xb70",
+            14,
+            32
+          ],
+          "input": [
+            7384,
+            "0xb70",
+            14,
+            32
+          ],
+          "idle": [
+            1569053,
+            "0xb70",
+            14,
+            32
+          ],
+          "joint": [
+            1569302,
+            "0x6c4",
+            14,
+            52,
+            {
+              "wet": 136,
+              "dry": 136,
+              "reader": 144,
+              "input": 152,
+              "idle": 68
+            }
+          ]
+        }
+      }
+    ],
+    "zephyr": [
+      {
+        "system": "zephyr",
+        "role": "monitor",
+        "sha256": "9526a006ceef9ec8ad0c46e5e7e8307fa42bce86f21a311f7c5efbf654b3b7c7",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "reader": [
+            536873008,
+            1024
+          ],
+          "dry": [
+            536874032,
+            1024
+          ],
+          "wet": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 108349,
+        "records": 8733,
+        "trace_sha256": "aa78763ec490ced03fc91b96a9b417cf3869070b48449355b6451ad6f40a0795",
+        "source": "first",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 456,
+        "concurrent_user": 416,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "first": 6174,
+        "exception_entries": {
+          "14": 249,
+          "15": 117,
+          "22": 3
+        },
+        "saves": 0,
+        "witness": {
+          "wet": [
+            6234,
+            "0xca2",
+            0,
+            0
+          ],
+          "dry": [
+            6404,
+            "0xca2",
+            0,
+            0
+          ],
+          "reader": [
+            6837,
+            "0x5ce",
+            0,
+            0
+          ],
+          "input": [
+            7141,
+            "0xca2",
+            0,
+            0
+          ],
+          "idle": [
+            7264,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7517,
+            "0x5ce",
+            15,
+            72,
+            {
+              "wet": 72,
+              "dry": 72,
+              "reader": 80,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7517,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "monitor",
+        "sha256": "9526a006ceef9ec8ad0c46e5e7e8307fa42bce86f21a311f7c5efbf654b3b7c7",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "reader": [
+            536873008,
+            1024
+          ],
+          "dry": [
+            536874032,
+            1024
+          ],
+          "wet": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 154763,
+        "records": 12654,
+        "trace_sha256": "cf4b32e7643d9372c52079be9ee61a16609f2f4e9fbb1d4a610ae800beeff362",
+        "source": "second",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 456,
+        "concurrent_user": 416,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "first": 6174,
+        "exception_entries": {
+          "14": 360,
+          "15": 172,
+          "22": 3
+        },
+        "saves": 0,
+        "witness": {
+          "wet": [
+            6234,
+            "0xca2",
+            0,
+            0
+          ],
+          "dry": [
+            6404,
+            "0xca2",
+            0,
+            0
+          ],
+          "reader": [
+            6837,
+            "0x5ce",
+            0,
+            0
+          ],
+          "input": [
+            7141,
+            "0xca2",
+            0,
+            0
+          ],
+          "idle": [
+            7264,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7517,
+            "0x5ce",
+            15,
+            72,
+            {
+              "wet": 72,
+              "dry": 72,
+              "reader": 80,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7517,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "monitor",
+        "sha256": "9526a006ceef9ec8ad0c46e5e7e8307fa42bce86f21a311f7c5efbf654b3b7c7",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "reader": [
+            536873008,
+            1024
+          ],
+          "dry": [
+            536874032,
+            1024
+          ],
+          "wet": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 136714,
+        "records": 11134,
+        "trace_sha256": "9dd5fad93082716f3cec27e9d77ebc7c732b47817d85ab3500a45bf22c353f74",
+        "source": "third",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 456,
+        "concurrent_user": 416,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "first": 6174,
+        "exception_entries": {
+          "14": 319,
+          "15": 151,
+          "22": 4
+        },
+        "saves": 0,
+        "witness": {
+          "wet": [
+            6234,
+            "0xca2",
+            0,
+            0
+          ],
+          "dry": [
+            6404,
+            "0xca2",
+            0,
+            0
+          ],
+          "reader": [
+            6837,
+            "0x5ce",
+            0,
+            0
+          ],
+          "input": [
+            7141,
+            "0xca2",
+            0,
+            0
+          ],
+          "idle": [
+            7264,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7517,
+            "0x5ce",
+            15,
+            72,
+            {
+              "wet": 72,
+              "dry": 72,
+              "reader": 80,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7517,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "actuator": {
+    "cpp": [
+      {
+        "system": "cpp",
+        "role": "actuator",
+        "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1122,
+        "icount": "shift=8,sleep=off",
+        "instructions": 7875,
+        "records": 1004,
+        "trace_sha256": "dd142f3152ff13eb10bb1e2587412ba090f278c8daf5dd58cf92e4fdf60f5f48",
+        "source": "first",
+        "kernel": 84,
+        "user": 504,
+        "total": 588,
+        "joint": 588,
+        "concurrent_user": 504,
+        "raw_psp_sum": 472,
+        "raw_peaks": {
+          "shared": 472
+        },
+        "peaks": {
+          "shared": 504
+        },
+        "first": 542,
+        "exception_entries": {
+          "22": 7,
+          "11": 47
+        },
+        "saves": 54,
+        "witness": {
+          "irq": [
+            542,
+            "0x1a8",
+            0,
+            0
+          ],
+          "joint": [
+            6883,
+            "0x466",
+            11,
+            84,
+            {
+              "shared": 504
+            }
+          ],
+          "shared": [
+            6883,
+            "0x466",
+            11,
+            32
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "actuator",
+        "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1122,
+        "icount": "shift=8,sleep=off",
+        "instructions": 7875,
+        "records": 1004,
+        "trace_sha256": "b9ed49a833227d6f498914af99d36f9f46ac8a594fb3bad745f199f56f8afa9a",
+        "source": "retry2a",
+        "kernel": 84,
+        "user": 504,
+        "total": 588,
+        "joint": 588,
+        "concurrent_user": 504,
+        "raw_psp_sum": 472,
+        "raw_peaks": {
+          "shared": 472
+        },
+        "peaks": {
+          "shared": 504
+        },
+        "first": 542,
+        "exception_entries": {
+          "22": 7,
+          "11": 47
+        },
+        "saves": 54,
+        "witness": {
+          "irq": [
+            542,
+            "0x1a8",
+            0,
+            0
+          ],
+          "joint": [
+            6883,
+            "0x466",
+            11,
+            84,
+            {
+              "shared": 504
+            }
+          ],
+          "shared": [
+            6883,
+            "0x466",
+            11,
+            32
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "actuator",
+        "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1122,
+        "icount": "shift=8,sleep=off",
+        "instructions": 7875,
+        "records": 1005,
+        "trace_sha256": "cb2bb09d40a2ef2073b5152da694e6992894728b0d3076900ae34fe8970ce328",
+        "source": "repeat-actuator-1",
+        "kernel": 84,
+        "user": 504,
+        "total": 588,
+        "joint": 588,
+        "concurrent_user": 504,
+        "raw_psp_sum": 472,
+        "raw_peaks": {
+          "shared": 472
+        },
+        "peaks": {
+          "shared": 504
+        },
+        "first": 542,
+        "exception_entries": {
+          "22": 7,
+          "11": 47
+        },
+        "saves": 54,
+        "witness": {
+          "irq": [
+            542,
+            "0x1a8",
+            0,
+            0
+          ],
+          "joint": [
+            6883,
+            "0x466",
+            11,
+            84,
+            {
+              "shared": 504
+            }
+          ],
+          "shared": [
+            6883,
+            "0x466",
+            11,
+            32
+          ]
+        }
+      }
+    ],
+    "rust": [
+      {
+        "system": "rust",
+        "role": "actuator",
+        "sha256": "7996a903e48b0bfc7a09e552b09380ad2a083308e7295aec1832362f1cc9d106",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 10790,
+        "records": 422,
+        "trace_sha256": "c05e88b82dc846087102e95c15fd3e44d1a76f79e6b9359c830159b04b96923c",
+        "source": "first",
+        "kernel": 272,
+        "user": 184,
+        "total": 456,
+        "joint": 432,
+        "concurrent_user": 184,
+        "raw_psp_sum": 152,
+        "raw_peaks": {
+          "shared": 152
+        },
+        "peaks": {
+          "shared": 184
+        },
+        "first": 6769,
+        "exception_entries": {
+          "22": 7,
+          "11": 17
+        },
+        "saves": 24,
+        "witness": {
+          "shared": [
+            7693,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            8939,
+            "0x12e4",
+            11,
+            272,
+            {
+              "shared": 160
+            }
+          ],
+          "irq": [
+            6983,
+            "0x12e4",
+            22,
+            0
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "actuator",
+        "sha256": "7996a903e48b0bfc7a09e552b09380ad2a083308e7295aec1832362f1cc9d106",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 10792,
+        "records": 423,
+        "trace_sha256": "7333128a0e08c76efb602bc923d6fb2c59b08aba4b751a540858673a9fd7008c",
+        "source": "second",
+        "kernel": 272,
+        "user": 184,
+        "total": 456,
+        "joint": 432,
+        "concurrent_user": 184,
+        "raw_psp_sum": 152,
+        "raw_peaks": {
+          "shared": 152
+        },
+        "peaks": {
+          "shared": 184
+        },
+        "first": 6769,
+        "exception_entries": {
+          "22": 7,
+          "11": 17
+        },
+        "saves": 24,
+        "witness": {
+          "shared": [
+            7693,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            8941,
+            "0x12e4",
+            11,
+            272,
+            {
+              "shared": 160
+            }
+          ],
+          "irq": [
+            6983,
+            "0x12e4",
+            22,
+            0
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "actuator",
+        "sha256": "7996a903e48b0bfc7a09e552b09380ad2a083308e7295aec1832362f1cc9d106",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 10790,
+        "records": 422,
+        "trace_sha256": "90b751eed4be2c03239b7d411906cbceb19deb08143b05510254ba2bed7e33ca",
+        "source": "third",
+        "kernel": 272,
+        "user": 184,
+        "total": 456,
+        "joint": 432,
+        "concurrent_user": 184,
+        "raw_psp_sum": 152,
+        "raw_peaks": {
+          "shared": 152
+        },
+        "peaks": {
+          "shared": 184
+        },
+        "first": 6769,
+        "exception_entries": {
+          "22": 7,
+          "11": 17
+        },
+        "saves": 24,
+        "witness": {
+          "shared": [
+            7693,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            8939,
+            "0x12e4",
+            11,
+            272,
+            {
+              "shared": 160
+            }
+          ],
+          "irq": [
+            6983,
+            "0x12e4",
+            22,
+            0
+          ]
+        }
+      }
+    ],
+    "freertos": [
+      {
+        "system": "freertos",
+        "role": "actuator",
+        "sha256": "fb8fbb63bb15cfaac31f371e6c422eb9a51694e1ea61b59f7a7b4affca7d6760",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871468,
+            1024
+          ],
+          "open": [
+            536872492,
+            1024
+          ],
+          "empty": [
+            536873516,
+            1024
+          ],
+          "close": [
+            536874540,
+            1024
+          ],
+          "idle": [
+            536870952,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2860,
+        "icount": "shift=8,sleep=off",
+        "instructions": 881328,
+        "records": 763,
+        "trace_sha256": "4af7716771e269252b8174f4c5050e77b292613ecb30411a0a25828892a73417",
+        "source": "first",
+        "kernel": 80,
+        "user": 656,
+        "total": 736,
+        "joint": 708,
+        "concurrent_user": 656,
+        "raw_psp_sum": 496,
+        "raw_peaks": {
+          "input": 148,
+          "open": 108,
+          "empty": 100,
+          "close": 100,
+          "idle": 40
+        },
+        "peaks": {
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "idle": 72
+        },
+        "first": 6460,
+        "exception_entries": {
+          "14": 28,
+          "15": 55,
+          "22": 6
+        },
+        "saves": 28,
+        "witness": {
+          "close": [
+            6654,
+            "0xb30",
+            14,
+            32
+          ],
+          "irq": [
+            22069,
+            "0x4a0",
+            15,
+            0
+          ],
+          "empty": [
+            6894,
+            "0xb30",
+            14,
+            32
+          ],
+          "open": [
+            470494,
+            "0xb30",
+            14,
+            32
+          ],
+          "input": [
+            237806,
+            "0xb30",
+            14,
+            32
+          ],
+          "idle": [
+            237430,
+            "0xb30",
+            14,
+            32
+          ],
+          "joint": [
+            470501,
+            "0x684",
+            14,
+            52,
+            {
+              "close": 132,
+              "empty": 132,
+              "open": 140,
+              "input": 180,
+              "idle": 72
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "actuator",
+        "sha256": "fb8fbb63bb15cfaac31f371e6c422eb9a51694e1ea61b59f7a7b4affca7d6760",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871468,
+            1024
+          ],
+          "open": [
+            536872492,
+            1024
+          ],
+          "empty": [
+            536873516,
+            1024
+          ],
+          "close": [
+            536874540,
+            1024
+          ],
+          "idle": [
+            536870952,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2860,
+        "icount": "shift=8,sleep=off",
+        "instructions": 976004,
+        "records": 771,
+        "trace_sha256": "505479bb4eb0c09c28a37d8ad983f9573f382df6136010e3909ba36ce4f21936",
+        "source": "second",
+        "kernel": 80,
+        "user": 656,
+        "total": 736,
+        "joint": 708,
+        "concurrent_user": 656,
+        "raw_psp_sum": 496,
+        "raw_peaks": {
+          "input": 148,
+          "open": 108,
+          "empty": 100,
+          "close": 100,
+          "idle": 40
+        },
+        "peaks": {
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "idle": 72
+        },
+        "first": 6460,
+        "exception_entries": {
+          "14": 26,
+          "15": 62,
+          "22": 5
+        },
+        "saves": 26,
+        "witness": {
+          "close": [
+            6654,
+            "0xb30",
+            14,
+            32
+          ],
+          "irq": [
+            22069,
+            "0x4a0",
+            15,
+            0
+          ],
+          "empty": [
+            6894,
+            "0xb30",
+            14,
+            32
+          ],
+          "open": [
+            559695,
+            "0xb30",
+            14,
+            32
+          ],
+          "input": [
+            295112,
+            "0xb30",
+            14,
+            32
+          ],
+          "idle": [
+            294736,
+            "0xb30",
+            14,
+            32
+          ],
+          "joint": [
+            559702,
+            "0x684",
+            14,
+            52,
+            {
+              "close": 132,
+              "empty": 132,
+              "open": 140,
+              "input": 180,
+              "idle": 72
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "actuator",
+        "sha256": "fb8fbb63bb15cfaac31f371e6c422eb9a51694e1ea61b59f7a7b4affca7d6760",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871468,
+            1024
+          ],
+          "open": [
+            536872492,
+            1024
+          ],
+          "empty": [
+            536873516,
+            1024
+          ],
+          "close": [
+            536874540,
+            1024
+          ],
+          "idle": [
+            536870952,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2860,
+        "icount": "shift=8,sleep=off",
+        "instructions": 975228,
+        "records": 841,
+        "trace_sha256": "5ae5f876e0459eadc98ac77a9268ec69a9387bd1281d99c40acbf8d9ac414de6",
+        "source": "third",
+        "kernel": 80,
+        "user": 656,
+        "total": 736,
+        "joint": 708,
+        "concurrent_user": 656,
+        "raw_psp_sum": 496,
+        "raw_peaks": {
+          "input": 148,
+          "open": 108,
+          "empty": 100,
+          "close": 100,
+          "idle": 40
+        },
+        "peaks": {
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "idle": 72
+        },
+        "first": 6460,
+        "exception_entries": {
+          "14": 31,
+          "15": 62,
+          "22": 8
+        },
+        "saves": 31,
+        "witness": {
+          "close": [
+            6654,
+            "0xb30",
+            14,
+            32
+          ],
+          "irq": [
+            22069,
+            "0x4a0",
+            15,
+            0
+          ],
+          "empty": [
+            6894,
+            "0xb30",
+            14,
+            32
+          ],
+          "open": [
+            544091,
+            "0xb30",
+            14,
+            32
+          ],
+          "input": [
+            285032,
+            "0xb30",
+            14,
+            32
+          ],
+          "idle": [
+            284656,
+            "0xb30",
+            14,
+            32
+          ],
+          "joint": [
+            544098,
+            "0x684",
+            14,
+            52,
+            {
+              "close": 132,
+              "empty": 132,
+              "open": 140,
+              "input": 180,
+              "idle": 72
+            }
+          ]
+        }
+      }
+    ],
+    "zephyr": [
+      {
+        "system": "zephyr",
+        "role": "actuator",
+        "sha256": "17f74c4e21a1f84166d10349091e84d46c364e5f08056debe9c9b44c3220ca9d",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "open": [
+            536873008,
+            1024
+          ],
+          "empty": [
+            536874032,
+            1024
+          ],
+          "close": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 190148,
+        "records": 15495,
+        "trace_sha256": "1db7e752f3d332962ed3243ea48b021ccc595a8cc76bf8cff2085a53603da92b",
+        "source": "first",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 448,
+        "concurrent_user": 408,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "first": 6178,
+        "exception_entries": {
+          "14": 26,
+          "15": 830,
+          "22": 5
+        },
+        "saves": 0,
+        "witness": {
+          "close": [
+            6238,
+            "0xc16",
+            0,
+            0
+          ],
+          "empty": [
+            6408,
+            "0xc16",
+            0,
+            0
+          ],
+          "open": [
+            6578,
+            "0xc16",
+            0,
+            0
+          ],
+          "input": [
+            6885,
+            "0xc16",
+            0,
+            0
+          ],
+          "idle": [
+            7008,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7140,
+            "0x5ce",
+            15,
+            72,
+            {
+              "close": 72,
+              "empty": 72,
+              "open": 72,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7140,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "actuator",
+        "sha256": "17f74c4e21a1f84166d10349091e84d46c364e5f08056debe9c9b44c3220ca9d",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "open": [
+            536873008,
+            1024
+          ],
+          "empty": [
+            536874032,
+            1024
+          ],
+          "close": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 217586,
+        "records": 17791,
+        "trace_sha256": "afd3eb9bbb6f49fef9aea2e98102599338a4665b4085483db8c7ceeaaf2fb08b",
+        "source": "second",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 448,
+        "concurrent_user": 408,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "first": 6178,
+        "exception_entries": {
+          "14": 26,
+          "15": 957,
+          "22": 5
+        },
+        "saves": 0,
+        "witness": {
+          "close": [
+            6238,
+            "0xc16",
+            0,
+            0
+          ],
+          "empty": [
+            6408,
+            "0xc16",
+            0,
+            0
+          ],
+          "open": [
+            6578,
+            "0xc16",
+            0,
+            0
+          ],
+          "input": [
+            6885,
+            "0xc16",
+            0,
+            0
+          ],
+          "idle": [
+            7008,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7140,
+            "0x5ce",
+            15,
+            72,
+            {
+              "close": 72,
+              "empty": 72,
+              "open": 72,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7140,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "actuator",
+        "sha256": "17f74c4e21a1f84166d10349091e84d46c364e5f08056debe9c9b44c3220ca9d",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "open": [
+            536873008,
+            1024
+          ],
+          "empty": [
+            536874032,
+            1024
+          ],
+          "close": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 205380,
+        "records": 16770,
+        "trace_sha256": "9b51233908e6eeea646d6641739c90568bcc7df996d3ebf540052fa1a2730ea6",
+        "source": "third",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 448,
+        "concurrent_user": 408,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "first": 6178,
+        "exception_entries": {
+          "14": 26,
+          "15": 901,
+          "22": 5
+        },
+        "saves": 0,
+        "witness": {
+          "close": [
+            6238,
+            "0xc16",
+            0,
+            0
+          ],
+          "empty": [
+            6408,
+            "0xc16",
+            0,
+            0
+          ],
+          "open": [
+            6578,
+            "0xc16",
+            0,
+            0
+          ],
+          "input": [
+            6885,
+            "0xc16",
+            0,
+            0
+          ],
+          "idle": [
+            7008,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7140,
+            "0x5ce",
+            15,
+            72,
+            {
+              "close": 72,
+              "empty": 72,
+              "open": 72,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7140,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "gateway": {
+    "cpp": [
+      {
+        "system": "cpp",
+        "role": "gateway",
+        "sha256": "49d8f4577e848052f4244d861cb19300b7f7e76f6485193c1ca16feb003a31ea",
+        "original": true,
+        "stacks": {
+          "idle": [
+            536872224,
+            1024
+          ],
+          "translator1": [
+            536873264,
+            1024
+          ],
+          "translator2": [
+            536874304,
+            1024
+          ],
+          "translator3": [
+            536875344,
+            1024
+          ],
+          "irq": [
+            536871184,
+            1024
+          ]
+        },
+        "save": 1168,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3595885,
+        "records": 192637,
+        "trace_sha256": "7e940f76faeb54f204cfceb2d2c27d728f99b6e414253d3f04df517b678edc5d",
+        "source": "first",
+        "kernel": 84,
+        "user": 1208,
+        "total": 1292,
+        "joint": 1068,
+        "concurrent_user": 984,
+        "raw_psp_sum": 1176,
+        "raw_peaks": {
+          "idle": 96,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "peaks": {
+          "idle": 128,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "first": 1477,
+        "exception_entries": {
+          "11": 8304,
+          "22": 1290
+        },
+        "saves": 9664,
+        "witness": {
+          "irq": [
+            1477,
+            "0x68c",
+            0,
+            0
+          ],
+          "translator1": [
+            4904,
+            "0x862",
+            0,
+            0
+          ],
+          "translator2": [
+            8449,
+            "0x862",
+            0,
+            0
+          ],
+          "translator3": [
+            11994,
+            "0x862",
+            0,
+            0
+          ],
+          "idle": [
+            2696,
+            "0x494",
+            11,
+            32
+          ],
+          "joint": [
+            19219,
+            "0x862",
+            0,
+            84,
+            {
+              "translator1": 248,
+              "translator2": 360,
+              "translator3": 248,
+              "idle": 128
+            }
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "gateway",
+        "sha256": "49d8f4577e848052f4244d861cb19300b7f7e76f6485193c1ca16feb003a31ea",
+        "original": true,
+        "stacks": {
+          "idle": [
+            536872224,
+            1024
+          ],
+          "translator1": [
+            536873264,
+            1024
+          ],
+          "translator2": [
+            536874304,
+            1024
+          ],
+          "translator3": [
+            536875344,
+            1024
+          ],
+          "irq": [
+            536871184,
+            1024
+          ]
+        },
+        "save": 1168,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3599699,
+        "records": 193562,
+        "trace_sha256": "4dd72d66e19936e8e3a03861c3949b206e3d802ac432e8956c5258eca6f13ae9",
+        "source": "second",
+        "kernel": 84,
+        "user": 1208,
+        "total": 1292,
+        "joint": 1068,
+        "concurrent_user": 984,
+        "raw_psp_sum": 1176,
+        "raw_peaks": {
+          "idle": 96,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "peaks": {
+          "idle": 128,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "first": 1477,
+        "exception_entries": {
+          "11": 8334,
+          "22": 1327
+        },
+        "saves": 9713,
+        "witness": {
+          "irq": [
+            1477,
+            "0x68c",
+            0,
+            0
+          ],
+          "translator1": [
+            4904,
+            "0x862",
+            0,
+            0
+          ],
+          "translator2": [
+            8449,
+            "0x862",
+            0,
+            0
+          ],
+          "translator3": [
+            11994,
+            "0x862",
+            0,
+            0
+          ],
+          "idle": [
+            2696,
+            "0x494",
+            11,
+            32
+          ],
+          "joint": [
+            61919,
+            "0x862",
+            0,
+            84,
+            {
+              "translator1": 248,
+              "translator2": 360,
+              "translator3": 248,
+              "idle": 128
+            }
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "gateway",
+        "sha256": "49d8f4577e848052f4244d861cb19300b7f7e76f6485193c1ca16feb003a31ea",
+        "original": true,
+        "stacks": {
+          "idle": [
+            536872224,
+            1024
+          ],
+          "translator1": [
+            536873264,
+            1024
+          ],
+          "translator2": [
+            536874304,
+            1024
+          ],
+          "translator3": [
+            536875344,
+            1024
+          ],
+          "irq": [
+            536871184,
+            1024
+          ]
+        },
+        "save": 1168,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3610944,
+        "records": 196239,
+        "trace_sha256": "d1397c5797ae7ff703328655c42817cc7d0f84b65b46e5f41d1667f57d0cb26c",
+        "source": "retry3g",
+        "kernel": 84,
+        "user": 1208,
+        "total": 1292,
+        "joint": 1068,
+        "concurrent_user": 984,
+        "raw_psp_sum": 1176,
+        "raw_peaks": {
+          "idle": 96,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "peaks": {
+          "idle": 128,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "first": 1477,
+        "exception_entries": {
+          "11": 8428,
+          "22": 1377
+        },
+        "saves": 9867,
+        "witness": {
+          "irq": [
+            1477,
+            "0x68c",
+            0,
+            0
+          ],
+          "translator1": [
+            4904,
+            "0x862",
+            0,
+            0
+          ],
+          "translator2": [
+            8507,
+            "0x862",
+            0,
+            0
+          ],
+          "translator3": [
+            12052,
+            "0x862",
+            0,
+            0
+          ],
+          "idle": [
+            2696,
+            "0x494",
+            11,
+            32
+          ],
+          "joint": [
+            30097,
+            "0x862",
+            0,
+            84,
+            {
+              "translator1": 248,
+              "translator2": 360,
+              "translator3": 248,
+              "idle": 128
+            }
+          ]
+        }
+      }
+    ],
+    "rust": [
+      {
+        "system": "rust",
+        "role": "gateway",
+        "sha256": "3e1d2c4b5422251381ca0e114f3a81a631fa577e084c0f27c95509636ca99c20",
+        "original": true,
+        "stacks": {
+          "idle": [
+            536871048,
+            1024
+          ],
+          "translator1": [
+            536872088,
+            1024
+          ],
+          "translator2": [
+            536873128,
+            1024
+          ],
+          "translator3": [
+            536874168,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2419867,
+        "records": 86283,
+        "trace_sha256": "218411ec9cacfa9242bf84013b7cf4d58eafc773f487cfbeb3b7618b9fa37207",
+        "source": "first",
+        "kernel": 200,
+        "user": 840,
+        "total": 1040,
+        "joint": 1040,
+        "concurrent_user": 840,
+        "raw_psp_sum": 712,
+        "raw_peaks": {
+          "idle": 40,
+          "translator1": 224,
+          "translator2": 224,
+          "translator3": 224
+        },
+        "peaks": {
+          "idle": 72,
+          "translator1": 256,
+          "translator2": 256,
+          "translator3": 256
+        },
+        "first": 8086,
+        "exception_entries": {
+          "11": 2003,
+          "22": 1397
+        },
+        "saves": 3482,
+        "witness": {
+          "translator1": [
+            8180,
+            "0xb6",
+            11,
+            32
+          ],
+          "irq": [
+            8334,
+            "0x19b2",
+            11,
+            0
+          ],
+          "translator2": [
+            8515,
+            "0xb6",
+            11,
+            32
+          ],
+          "translator3": [
+            8845,
+            "0xb6",
+            11,
+            32
+          ],
+          "idle": [
+            9086,
+            "0xb6",
+            22,
+            32
+          ],
+          "joint": [
+            11374,
+            "0x19b2",
+            11,
+            200,
+            {
+              "translator1": 256,
+              "translator2": 256,
+              "translator3": 256,
+              "idle": 72
+            }
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "gateway",
+        "sha256": "3e1d2c4b5422251381ca0e114f3a81a631fa577e084c0f27c95509636ca99c20",
+        "original": true,
+        "stacks": {
+          "idle": [
+            536871048,
+            1024
+          ],
+          "translator1": [
+            536872088,
+            1024
+          ],
+          "translator2": [
+            536873128,
+            1024
+          ],
+          "translator3": [
+            536874168,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2414069,
+        "records": 85586,
+        "trace_sha256": "081af7f1c4c351768d4c3a753b53aa1d0579ed1dc074c456f5e877a727a26213",
+        "source": "second",
+        "kernel": 200,
+        "user": 840,
+        "total": 1040,
+        "joint": 1040,
+        "concurrent_user": 840,
+        "raw_psp_sum": 712,
+        "raw_peaks": {
+          "idle": 40,
+          "translator1": 224,
+          "translator2": 224,
+          "translator3": 224
+        },
+        "peaks": {
+          "idle": 72,
+          "translator1": 256,
+          "translator2": 256,
+          "translator3": 256
+        },
+        "first": 8086,
+        "exception_entries": {
+          "11": 2003,
+          "22": 1360
+        },
+        "saves": 3408,
+        "witness": {
+          "translator1": [
+            8180,
+            "0xb6",
+            11,
+            32
+          ],
+          "irq": [
+            8334,
+            "0x19b2",
+            11,
+            0
+          ],
+          "translator2": [
+            8515,
+            "0xb6",
+            11,
+            32
+          ],
+          "translator3": [
+            8845,
+            "0xb6",
+            11,
+            32
+          ],
+          "idle": [
+            9086,
+            "0xb6",
+            22,
+            32
+          ],
+          "joint": [
+            11374,
+            "0x19b2",
+            11,
+            200,
+            {
+              "translator1": 256,
+              "translator2": 256,
+              "translator3": 256,
+              "idle": 72
+            }
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "gateway",
+        "sha256": "3e1d2c4b5422251381ca0e114f3a81a631fa577e084c0f27c95509636ca99c20",
+        "original": true,
+        "stacks": {
+          "idle": [
+            536871048,
+            1024
+          ],
+          "translator1": [
+            536872088,
+            1024
+          ],
+          "translator2": [
+            536873128,
+            1024
+          ],
+          "translator3": [
+            536874168,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2414967,
+        "records": 85680,
+        "trace_sha256": "436acd5c00af6aa3fdfb51f7a6f6104f0029faa1d743eee6f46527aa9ce10de7",
+        "source": "third",
+        "kernel": 200,
+        "user": 840,
+        "total": 1040,
+        "joint": 1040,
+        "concurrent_user": 840,
+        "raw_psp_sum": 712,
+        "raw_peaks": {
+          "idle": 40,
+          "translator1": 224,
+          "translator2": 224,
+          "translator3": 224
+        },
+        "peaks": {
+          "idle": 72,
+          "translator1": 256,
+          "translator2": 256,
+          "translator3": 256
+        },
+        "first": 8086,
+        "exception_entries": {
+          "11": 2003,
+          "22": 1372
+        },
+        "saves": 3420,
+        "witness": {
+          "translator1": [
+            8180,
+            "0xb6",
+            11,
+            32
+          ],
+          "irq": [
+            8334,
+            "0x19b2",
+            11,
+            0
+          ],
+          "translator2": [
+            8515,
+            "0xb6",
+            11,
+            32
+          ],
+          "translator3": [
+            8845,
+            "0xb6",
+            11,
+            32
+          ],
+          "idle": [
+            9086,
+            "0xb6",
+            22,
+            32
+          ],
+          "joint": [
+            11374,
+            "0x19b2",
+            11,
+            200,
+            {
+              "translator1": 256,
+              "translator2": 256,
+              "translator3": 256,
+              "idle": 72
+            }
+          ]
+        }
+      }
+    ],
+    "freertos": [
+      {
+        "system": "freertos",
+        "role": "gateway",
+        "sha256": "95d00bfe62cba37ed7fef61693e5d1f36d798b94672544578f895d3f8c02e7f3",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "translator1": [
+            536872488,
+            1024
+          ],
+          "translator2": [
+            536873512,
+            1024
+          ],
+          "translator3": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2844,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3489366,
+        "records": 103304,
+        "trace_sha256": "b38eb265a456c9b80c998197b6a13c53a7fb2bd1c04dd6ffb67d0a304b5acc07",
+        "source": "first",
+        "kernel": 112,
+        "user": 1140,
+        "total": 1252,
+        "joint": 1132,
+        "concurrent_user": 1052,
+        "raw_psp_sum": 1084,
+        "raw_peaks": {
+          "input": 216,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 296,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 240,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 296,
+          "idle": 68
+        },
+        "first": 6547,
+        "exception_entries": {
+          "14": 3668,
+          "15": 27,
+          "22": 1070
+        },
+        "saves": 3668,
+        "witness": {
+          "translator3": [
+            3256524,
+            "0xb54",
+            15,
+            0
+          ],
+          "irq": [
+            468926,
+            "0x804",
+            22,
+            0
+          ],
+          "translator2": [
+            252131,
+            "0x12f0",
+            0,
+            0
+          ],
+          "translator1": [
+            249628,
+            "0x12f0",
+            0,
+            0
+          ],
+          "input": [
+            249191,
+            "0xb20",
+            14,
+            32
+          ],
+          "idle": [
+            248283,
+            "0xb20",
+            14,
+            32
+          ],
+          "joint": [
+            3256531,
+            "0x498",
+            15,
+            80,
+            {
+              "translator3": 296,
+              "translator2": 224,
+              "translator1": 224,
+              "input": 240,
+              "idle": 68
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "gateway",
+        "sha256": "95d00bfe62cba37ed7fef61693e5d1f36d798b94672544578f895d3f8c02e7f3",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "translator1": [
+            536872488,
+            1024
+          ],
+          "translator2": [
+            536873512,
+            1024
+          ],
+          "translator3": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2844,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3515493,
+        "records": 100865,
+        "trace_sha256": "609d0a8f578b1647e5dbfaa25dee0d9f655be48c53197e88bcc443532ead8c65",
+        "source": "second",
+        "kernel": 112,
+        "user": 1176,
+        "total": 1288,
+        "joint": 1140,
+        "concurrent_user": 1060,
+        "raw_psp_sum": 1112,
+        "raw_peaks": {
+          "input": 208,
+          "translator1": 304,
+          "translator2": 268,
+          "translator3": 296,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 240,
+          "translator1": 304,
+          "translator2": 268,
+          "translator3": 296,
+          "idle": 68
+        },
+        "first": 6547,
+        "exception_entries": {
+          "14": 3491,
+          "15": 28,
+          "22": 976
+        },
+        "saves": 3490,
+        "witness": {
+          "translator3": [
+            631524,
+            "0xb54",
+            15,
+            0
+          ],
+          "irq": [
+            366912,
+            "0x804",
+            22,
+            0
+          ],
+          "translator2": [
+            320174,
+            "0x12f0",
+            0,
+            0
+          ],
+          "translator1": [
+            2756524,
+            "0xb54",
+            15,
+            0
+          ],
+          "input": [
+            317234,
+            "0xb20",
+            14,
+            32
+          ],
+          "idle": [
+            316602,
+            "0xb20",
+            14,
+            32
+          ],
+          "joint": [
+            2756531,
+            "0x498",
+            15,
+            80,
+            {
+              "translator3": 224,
+              "translator2": 224,
+              "translator1": 304,
+              "input": 240,
+              "idle": 68
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "gateway",
+        "sha256": "95d00bfe62cba37ed7fef61693e5d1f36d798b94672544578f895d3f8c02e7f3",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "translator1": [
+            536872488,
+            1024
+          ],
+          "translator2": [
+            536873512,
+            1024
+          ],
+          "translator3": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2844,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3547156,
+        "records": 102737,
+        "trace_sha256": "71bbc4881283984cdf37600dc2e6efc9c839c518f3e49a442680f53273869a6f",
+        "source": "third",
+        "kernel": 112,
+        "user": 1196,
+        "total": 1308,
+        "joint": 1132,
+        "concurrent_user": 1052,
+        "raw_psp_sum": 1132,
+        "raw_peaks": {
+          "input": 208,
+          "translator1": 296,
+          "translator2": 296,
+          "translator3": 296,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 240,
+          "translator1": 296,
+          "translator2": 296,
+          "translator3": 296,
+          "idle": 68
+        },
+        "first": 6547,
+        "exception_entries": {
+          "14": 3622,
+          "15": 28,
+          "22": 1055
+        },
+        "saves": 3621,
+        "witness": {
+          "translator3": [
+            1006524,
+            "0xb54",
+            15,
+            0
+          ],
+          "irq": [
+            523476,
+            "0x804",
+            22,
+            0
+          ],
+          "translator2": [
+            3006524,
+            "0xb54",
+            15,
+            0
+          ],
+          "translator1": [
+            2131524,
+            "0xb54",
+            15,
+            0
+          ],
+          "input": [
+            301740,
+            "0xb20",
+            14,
+            32
+          ],
+          "idle": [
+            300000,
+            "0xb20",
+            14,
+            32
+          ],
+          "joint": [
+            1006531,
+            "0x498",
+            15,
+            80,
+            {
+              "translator3": 296,
+              "translator2": 224,
+              "translator1": 224,
+              "input": 240,
+              "idle": 68
+            }
+          ]
+        }
+      }
+    ],
+    "zephyr": [
+      {
+        "system": "zephyr",
+        "role": "gateway",
+        "sha256": "b2d6377fe2ee91331e0c183a64ae319c996fab962e9d119bc025ee6fb3ccd6c4",
+        "original": true,
+        "stacks": {
+          "input": [
+            536872080,
+            1024
+          ],
+          "translator1": [
+            536873104,
+            1024
+          ],
+          "translator2": [
+            536874128,
+            1024
+          ],
+          "translator3": [
+            536875152,
+            1024
+          ],
+          "idle": [
+            536877200,
+            256
+          ],
+          "main": [
+            536876176,
+            1024
+          ],
+          "irq": [
+            536877456,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2869523,
+        "records": 127865,
+        "trace_sha256": "d5e4b8074fdf894bfb8dc8f25163536222f67bbfb7c1259dfe92fcd0d1bdd4b5",
+        "source": "first",
+        "kernel": 80,
+        "user": 1052,
+        "total": 1132,
+        "joint": 788,
+        "concurrent_user": 788,
+        "raw_psp_sum": 1052,
+        "raw_peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "first": 6542,
+        "exception_entries": {
+          "14": 3832,
+          "15": 607,
+          "22": 1206
+        },
+        "saves": 0,
+        "witness": {
+          "translator3": [
+            55217,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator2": [
+            51926,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator1": [
+            49485,
+            "0x19fa",
+            0,
+            0
+          ],
+          "input": [
+            7137,
+            "0xc0e",
+            0,
+            0
+          ],
+          "idle": [
+            7260,
+            "0x5f8",
+            15,
+            0
+          ],
+          "joint": [
+            49485,
+            "0x19fa",
+            0,
+            0,
+            {
+              "translator3": 160,
+              "translator2": 160,
+              "translator1": 268,
+              "input": 152,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            59989,
+            "0x1410",
+            22,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "gateway",
+        "sha256": "b2d6377fe2ee91331e0c183a64ae319c996fab962e9d119bc025ee6fb3ccd6c4",
+        "original": true,
+        "stacks": {
+          "input": [
+            536872080,
+            1024
+          ],
+          "translator1": [
+            536873104,
+            1024
+          ],
+          "translator2": [
+            536874128,
+            1024
+          ],
+          "translator3": [
+            536875152,
+            1024
+          ],
+          "idle": [
+            536877200,
+            256
+          ],
+          "main": [
+            536876176,
+            1024
+          ],
+          "irq": [
+            536877456,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2831178,
+        "records": 123830,
+        "trace_sha256": "fadeabacb4b4020d28057e56a3b51cbd9d4b2561cbe23fe58b8ae564f4db1f1e",
+        "source": "second",
+        "kernel": 80,
+        "user": 1052,
+        "total": 1132,
+        "joint": 788,
+        "concurrent_user": 788,
+        "raw_psp_sum": 1052,
+        "raw_peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "first": 6542,
+        "exception_entries": {
+          "14": 3622,
+          "15": 651,
+          "22": 1070
+        },
+        "saves": 0,
+        "witness": {
+          "translator3": [
+            70791,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator2": [
+            68100,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator1": [
+            65751,
+            "0x19fa",
+            0,
+            0
+          ],
+          "input": [
+            7137,
+            "0xc0e",
+            0,
+            0
+          ],
+          "idle": [
+            7260,
+            "0x5f8",
+            15,
+            0
+          ],
+          "joint": [
+            65751,
+            "0x19fa",
+            0,
+            0,
+            {
+              "translator3": 160,
+              "translator2": 160,
+              "translator1": 268,
+              "input": 152,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            94562,
+            "0x1410",
+            22,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "gateway",
+        "sha256": "b2d6377fe2ee91331e0c183a64ae319c996fab962e9d119bc025ee6fb3ccd6c4",
+        "original": true,
+        "stacks": {
+          "input": [
+            536872080,
+            1024
+          ],
+          "translator1": [
+            536873104,
+            1024
+          ],
+          "translator2": [
+            536874128,
+            1024
+          ],
+          "translator3": [
+            536875152,
+            1024
+          ],
+          "idle": [
+            536877200,
+            256
+          ],
+          "main": [
+            536876176,
+            1024
+          ],
+          "irq": [
+            536877456,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2854442,
+        "records": 126218,
+        "trace_sha256": "5ed17bef6059090d1af16854ffbfce3f2fd9a763ac6392078a1149dccbd6d618",
+        "source": "third",
+        "kernel": 80,
+        "user": 1052,
+        "total": 1132,
+        "joint": 788,
+        "concurrent_user": 788,
+        "raw_psp_sum": 1052,
+        "raw_peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "first": 6542,
+        "exception_entries": {
+          "14": 3726,
+          "15": 639,
+          "22": 1142
+        },
+        "saves": 0,
+        "witness": {
+          "translator3": [
+            66560,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator2": [
+            63297,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator1": [
+            60391,
+            "0x19fa",
+            0,
+            0
+          ],
+          "input": [
+            7137,
+            "0xc0e",
+            0,
+            0
+          ],
+          "idle": [
+            7260,
+            "0x5f8",
+            15,
+            0
+          ],
+          "joint": [
+            60391,
+            "0x19fa",
+            0,
+            0,
+            {
+              "translator3": 160,
+              "translator2": 160,
+              "translator1": 268,
+              "input": 152,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            101155,
+            "0x1410",
+            22,
+            0
+          ]
+        }
+      }
+    ]
+  }
+}

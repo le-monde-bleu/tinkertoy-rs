@@ -89,7 +89,9 @@ def device(version, role, console=None, probe=None):
         if probe is not None:
             args += probe.options()
         # Advance sleeping CPUs directly to the next tick. Keep the timed Gateway on wall time.
-        if (role == "monitor" and version not in ("eval", "stack-exp")) or (
+        if hasattr(probe, "icount"):
+            args += ["-icount", probe.icount]
+        elif (role == "monitor" and version not in ("eval", "stack-exp")) or (
             role == "actuator" and version == "demo"
         ):
             args += ["-icount", "shift=3,sleep=off"]
@@ -124,6 +126,8 @@ def device(version, role, console=None, probe=None):
                         if proc.poll() is None:
                             target = image if probe is None else probe.snapshot
                             dump(proc, target, 65536 if version == "zephyr" else 8192)
+                            if hasattr(probe, "finish"):
+                                probe.finish(proc)
             finally:
                 if proc.poll() is None:
                     proc.terminate()
