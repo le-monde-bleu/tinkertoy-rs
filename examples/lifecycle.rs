@@ -8,13 +8,51 @@ fn main() {
 #[allow(dead_code)]
 mod board;
 #[cfg(target_os = "none")]
-use tinkertoy_rs::{controller::Controller, memory::*, task::*};
+use tinkertoy_rs::{
+    controller::Controller,
+    memory::{Allocator, Constant, FreeList},
+    task::*,
+};
 #[cfg(target_os = "none")]
 const ROLE: u8 = 3;
 #[cfg(target_os = "none")]
 type Schedule = tinkertoy_rs::runtime::Sensor;
 #[cfg(target_os = "none")]
-type Tasks = Controller<FreeList<4>, Constant<8>, 4, 4, true>;
+use tinkertoy_rs::scheduler::{assembly::*, Multi, RoundRobin};
+#[cfg(target_os = "none")]
+tinkertoy_rs::schedule_profile!(Lifecycle {
+    Create=>Higher,Wake=>Balance,Block=>Standard,Yield=>Standard,
+    Terminate=>Standard
+});
+#[cfg(target_os = "none")]
+struct Levels;
+#[cfg(target_os = "none")]
+impl PolicyMaker for Levels {
+    fn create(&mut self, l: usize) -> Order {
+        if l == 3 {
+            |_, a, b| a > b
+        } else {
+            |_, _, _| false
+        }
+    }
+}
+#[cfg(target_os = "none")]
+type Engine = Multi<4, 4, true, RoundRobin, Lazy<4, 4, Levels>>;
+#[cfg(target_os = "none")]
+fn check_levels() {
+    let mut queues = Lazy::<4, 4, _>::new(Levels);
+    use tinkertoy_rs::scheduler::Ready;
+    for (l, id) in core::hint::black_box([(1, 0), (1, 1), (3, 2), (3, 3)]) {
+        queues.push(l, id, |_, _, _| false)
+    }
+    for (l, id) in [(3, 3), (3, 2), (1, 0), (1, 1)] {
+        assert_eq!(queues.top(), Some((l, id)));
+        queues.remove(l, id);
+    }
+    assert!(queues.top().is_none());
+}
+#[cfg(target_os = "none")]
+type Tasks = Controller<FreeList<4>, Constant<8>, 4, 4, true, Assembler<Engine, Lifecycle>, ()>;
 #[cfg(target_os = "none")]
 struct State(Tasks);
 #[cfg(target_os = "none")]
@@ -23,8 +61,12 @@ fn sibling(_: &State, _: usize) -> usize {
 }
 #[cfg(target_os = "none")]
 fn init() -> (State, usize) {
+    check_levels();
     let tops = board::stack_tops();
-    let mut c = Tasks::new(Allocator::new(FreeList::new(4096)), 2);
+    let mut c = Tasks::assemble(
+        Allocator::new(FreeList::new(4096)),
+        Assembler::new(Engine::assemble(2, RoundRobin, Lazy::new(Levels))),
+    );
     c.create(1024, 1, |_| {
         Some(board::frame(tops[0], parent as usize) - board::bottom())
     })
@@ -51,7 +93,7 @@ impl Mapper<Frame> for State {
                     Some(b.offset() + board::frame(base + 1024, entry as usize) - base)
                 });
             }
-            Request::Service(2) if id != 0 => self.0.kill(id).unwrap(),
+            Request::Service(2) if id != 0 => self.0.terminate().unwrap(),
             Request::Service(9) => self.0.yield_now(),
             Request::Service(10) if id != 0 => self.0.block().unwrap(),
             Request::Service(11) => {

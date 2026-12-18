@@ -4,7 +4,7 @@ import argparse, csv, hashlib, io, os, re, subprocess
 from collections import Counter
 from pathlib import Path
 
-OUT = Path("results/2026-12-18-compat")
+OUT = Path("results/2026-12-18-assembly")
 TOOLS = Path("tools/audit")
 seen = {}
 rows = []
@@ -59,7 +59,7 @@ def module(group, f):
     if group == "core":
         if f.suffix != ".rs":
             return f.parts[2]
-        if f.stem in ("kernel", "scheduler"):
+        if f.stem in ("kernel", "scheduler", "assembly"):
             return "Scheduler"
         if f.stem in ("memory", "heap", "overlay"):
             return "MemoryAllocator"
@@ -171,7 +171,7 @@ for folder in [
     "Kernel-Gateway/Sources",
 ]:
     cpp("board", folder)
-for f in sorted(Path("src").glob("*.rs")):
+for f in sorted(Path("src").rglob("*.rs")):
     if f.name == "monitor.rs":
         continue
     if f.name == "task.rs":

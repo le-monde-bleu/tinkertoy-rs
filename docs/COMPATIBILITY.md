@@ -1,5 +1,7 @@
 # 第十轮 · 内核构件兼容性与回归
 
+本页保留第十轮记录。复算该版本请使用提交 8a71efa，最新调度与控制器装配实验见[第十一轮](ASSEMBLY.md)。
+
 以[第九轮提交 ba85fa8](https://github.com/le-monde-bleu/tinkertoy-rs/commit/ba85fa8)的[逐模块审计](KERNEL_AUDIT.md)为基线。主机编译 [reference.py](../tools/reference.py) 固定的原版头文件和 Print.c，未修改作者源码。ARM 串口回归单独使用已修复的 C++ 镜像。两类实验回答的问题不同。
 
 ## 直接对照

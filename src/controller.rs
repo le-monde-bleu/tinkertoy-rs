@@ -1,11 +1,63 @@
 //! Thread creation and cleanup services for short-lived threads (paper Fig. 12).
 //! Gateway uses the smaller permanent Workers table instead.
 use crate::{
-    memory::*,
-    scheduler::{Event, Multi, State},
+    memory::{Aligner, Allocator, Block as Allocation, Book},
+    scheduler::{assembly::*, Multi, State},
     task::*,
 };
-pub type Dynamic = Task<Recyclable<Block>, Attributes, ()>;
+pub type Dynamic<T = Attributes> = Task<Recyclable<Allocation>, T, ()>;
+/// Optional identifier and priority words. Unit fields have no storage.
+pub struct Fields<I, L> {
+    pub id: I,
+    pub level: L,
+}
+pub trait Field {
+    fn from_byte(value: u8) -> Self;
+}
+impl Field for () {
+    fn from_byte(_: u8) {}
+}
+impl Field for u32 {
+    fn from_byte(v: u8) -> Self {
+        v.into()
+    }
+}
+impl Field for u8 {
+    fn from_byte(v: u8) -> Self {
+        v
+    }
+}
+impl<I: Field, L: Field> Properties for Fields<I, L> {
+    fn build(id: u8, priority: u8) -> Option<Self> {
+        Some(Self {
+            id: I::from_byte(id),
+            level: L::from_byte(priority),
+        })
+    }
+}
+/// A property rejected by its representation must not publish a task.
+pub trait Properties: Sized {
+    fn build(id: u8, priority: u8) -> Option<Self>;
+}
+impl Properties for Attributes {
+    fn build(id: u8, priority: u8) -> Option<Self> {
+        Some(Self {
+            id,
+            priority,
+            quantum: 0,
+        })
+    }
+}
+impl Properties for () {
+    fn build(_: u8, _: u8) -> Option<Self> {
+        Some(())
+    }
+}
+impl Properties for u8 {
+    fn build(id: u8, _: u8) -> Option<Self> {
+        Some(id)
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Failure {
     Full,
@@ -15,20 +67,43 @@ pub enum Failure {
     NotFound,
     NotRunnable,
 }
-pub struct Controller<B, A, const N: usize, const L: usize, const PREEMPT: bool> {
+pub struct Controller<
+    B,
+    A,
+    const N: usize,
+    const L: usize,
+    const PREEMPT: bool,
+    S = Multi<N, L, PREEMPT>,
+    T = Attributes,
+> {
     stacks: Allocator<B, A>,
-    tasks: [Option<Dynamic>; N],
-    schedule: Multi<N, L, PREEMPT>,
+    tasks: [Option<Dynamic<T>>; N],
+    schedule: S,
 }
 impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
     Controller<B, A, N, L, PREEMPT>
 {
     pub fn new(stacks: Allocator<B, A>, slice: u16) -> Self {
-        assert!(N <= 256 && L <= 256);
+        Self::assemble(stacks, Multi::new(slice))
+    }
+}
+impl<
+        B: Book,
+        A: Aligner,
+        const N: usize,
+        const L: usize,
+        const PREEMPT: bool,
+        S: Schedule<N, L, PREEMPT>,
+        T: Properties,
+    > Controller<B, A, N, L, PREEMPT, S, T>
+{
+    pub fn assemble(stacks: Allocator<B, A>, schedule: S) -> Self {
+        assert!(N <= 256 && L <= 256 && schedule.current().is_none());
+        assert!((0..N).all(|i| schedule.state(i) == Some(State::Vacant)));
         Self {
             stacks,
             tasks: [const { None }; N],
-            schedule: Multi::new(slice),
+            schedule,
         }
     }
     pub fn current(&self) -> Option<usize> {
@@ -44,7 +119,7 @@ impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
         t.stack.sp = sp;
         Ok(())
     }
-    pub fn get(&self, id: usize) -> Option<&Dynamic> {
+    pub fn get(&self, id: usize) -> Option<&Dynamic<T>> {
         self.tasks.get(id)?.as_ref()
     }
     /// A frame builder receives the allocated interval and returns an initial
@@ -53,8 +128,11 @@ impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
         &mut self,
         size: usize,
         level: u8,
-        build: impl FnOnce(&Block) -> Option<usize>,
-    ) -> Result<usize, Failure> {
+        build: impl FnOnce(&Allocation) -> Option<usize>,
+    ) -> Result<usize, Failure>
+    where
+        S: Handle<Create>,
+    {
         if level as usize >= L {
             return Err(Failure::InvalidLevel);
         }
@@ -63,6 +141,7 @@ impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
             .iter()
             .position(Option::is_none)
             .ok_or(Failure::Full)?;
+        let properties = T::build(id as u8, level).ok_or(Failure::InvalidEntry)?;
         let allocation = self.stacks.allocate(size).ok_or(Failure::NoStack)?;
         let Some(sp) = build(&allocation)
             .filter(|s| *s >= allocation.offset() && *s < allocation.offset() + allocation.size())
@@ -70,34 +149,36 @@ impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
             self.stacks.free(allocation).unwrap();
             return Err(Failure::InvalidEntry);
         };
-        let task = Task {
+        if self.schedule.send(Create(id, level as usize)).is_err() {
+            self.stacks.free(allocation).unwrap();
+            return Err(Failure::NotRunnable);
+        }
+        self.tasks[id] = Some(Task {
             stack: Recyclable { sp, allocation },
-            properties: Attributes {
-                id: id as u8,
-                priority: level,
-                quantum: 0,
-            },
+            properties,
             io: (),
-        };
-        self.tasks[id] = Some(task);
-        self.schedule
-            .handle(Event::Create(id, level as usize))
-            .unwrap();
+        });
         Ok(id)
     }
     pub fn create_from<C: Call>(
         &mut self,
         f: &mut C,
-        build: impl FnOnce(&Block, u32) -> Option<usize>,
-    ) -> Result<usize, Failure> {
+        build: impl FnOnce(&Allocation, u32) -> Option<usize>,
+    ) -> Result<usize, Failure>
+    where
+        S: Handle<Create>,
+    {
         self.create_args::<1>(f, |b, [entry]| build(b, entry))
     }
     /// The call adapter validates access to each argument before allocation.
     pub fn create_args<const K: usize>(
         &mut self,
         f: &mut impl Call,
-        build: impl FnOnce(&Block, [u32; K]) -> Option<usize>,
-    ) -> Result<usize, Failure> {
+        build: impl FnOnce(&Allocation, [u32; K]) -> Option<usize>,
+    ) -> Result<usize, Failure>
+    where
+        S: Handle<Create>,
+    {
         let result = (|| {
             let size = f.argument(1).ok_or(Failure::InvalidEntry)?;
             let level = f
@@ -113,41 +194,74 @@ impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
         f.reply(result.map_or(u32::MAX, |id| id as u32));
         result
     }
-    pub fn kill(&mut self, id: usize) -> Result<(), Failure> {
+    pub fn kill(&mut self, id: usize) -> Result<(), Failure>
+    where
+        S: Handle<Kill> + Handle<Terminate>,
+    {
+        if self.get(id).is_none() {
+            return Err(Failure::NotFound);
+        }
+        if self.current() == Some(id) {
+            return self.terminate();
+        }
         self.schedule
-            .handle(if self.current() == Some(id) {
-                Event::Terminate
-            } else {
-                Event::Kill(id)
-            })
+            .send(Kill(id))
             .map_err(|_| Failure::NotFound)?;
+        self.release(id)
+    }
+    pub fn terminate(&mut self) -> Result<(), Failure>
+    where
+        S: Handle<Terminate>,
+    {
+        let id = self.current().ok_or(Failure::NotRunnable)?;
+        self.schedule
+            .send(Terminate)
+            .map_err(|_| Failure::NotRunnable)?;
+        self.release(id)
+    }
+    fn release(&mut self, id: usize) -> Result<(), Failure> {
+        if self.state(id) != Some(State::Vacant) {
+            return Err(Failure::NotRunnable);
+        }
         let t = self.tasks[id].take().unwrap();
         t.retire(
             |_| {},
             |_| {},
-            |s: Recyclable<Block>| self.stacks.free(s.allocation).unwrap(),
+            |s: Recyclable<Allocation>| self.stacks.free(s.allocation).unwrap(),
         );
         Ok(())
     }
     pub fn state(&self, id: usize) -> Option<State> {
         self.schedule.state(id)
     }
-    pub fn block(&mut self) -> Result<(), Failure> {
+    pub fn block(&mut self) -> Result<(), Failure>
+    where
+        S: Handle<Block>,
+    {
         self.schedule
-            .handle(Event::Block)
+            .send(Block)
             .map_err(|_| Failure::NotRunnable)?;
         Ok(())
     }
-    pub fn wake(&mut self, id: usize) -> Result<(), Failure> {
+    pub fn wake(&mut self, id: usize) -> Result<(), Failure>
+    where
+        S: Handle<Wake>,
+    {
         self.schedule
-            .handle(Event::Wake(id))
+            .send(Wake(id))
             .map_err(|_| Failure::NotRunnable)?;
         Ok(())
     }
-    pub fn yield_now(&mut self) {
-        self.schedule.handle(Event::Yield).unwrap();
+    pub fn yield_now(&mut self)
+    where
+        S: Handle<Yield>,
+    {
+        self.schedule.send(Yield).unwrap();
     }
-    pub fn tick(&mut self) {
-        self.schedule.handle(Event::Tick).unwrap();
+    pub fn tick(&mut self)
+    where
+        S: Handle<Tick>,
+    {
+        self.schedule.send(Tick).unwrap();
     }
 }

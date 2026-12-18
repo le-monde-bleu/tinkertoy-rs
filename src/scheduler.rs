@@ -38,6 +38,8 @@ struct Queue {
     head: Option<usize>,
     tail: Option<usize>,
 }
+pub mod assembly;
+use assembly::Selection;
 /// Independent per-level ordering, admission and expiry decisions.
 pub trait Rules {
     fn before(_level: usize, _new: usize, _queued: usize) -> bool {
@@ -66,6 +68,9 @@ pub trait Ready {
     fn remove(&mut self, level: usize, id: usize);
     fn top(&self) -> Option<(usize, usize)>;
 }
+/// Backends promise that all N task IDs and L priority levels fit.
+pub trait Fits<const N: usize, const L: usize>: Ready {}
+impl<const N: usize, const L: usize> Fits<N, L> for Linked<N, L> {}
 pub struct Linked<const N: usize, const L: usize> {
     queues: [Queue; L],
     links: [Option<usize>; N],
@@ -159,7 +164,10 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> 
     }
 }
 impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N, L, P, R, Q> {
-    pub fn assemble(slice: u16, rules: R, queues: Q) -> Self {
+    pub fn assemble(slice: u16, rules: R, queues: Q) -> Self
+    where
+        Q: Fits<N, L>,
+    {
         assert!(queues.top().is_none());
         assert!(L > 0 && slice > 0);
         Self {
@@ -195,13 +203,20 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
         }
     }
     fn select(&mut self, event: Event) {
+        self.choose(event, Selection::Default)
+    }
+    fn choose(&mut self, event: Event, mode: Selection) {
         if let Some(id) = self.running {
-            if !R::preempt(event, P)
-                || (!matches!(event, Event::Wake(_) | Event::SelfPriority(_))
-                    && !self
-                        .queues
-                        .top()
-                        .is_some_and(|(l, _)| l > self.slots[id].level))
+            if mode == Selection::Keep {
+                return;
+            }
+            if mode == Selection::Default
+                && (!R::preempt(event, P)
+                    || (!matches!(event, Event::Wake(_) | Event::SelfPriority(_))
+                        && !self
+                            .queues
+                            .top()
+                            .is_some_and(|(l, _)| l > self.slots[id].level)))
             {
                 return;
             }
@@ -272,6 +287,11 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
         Ok(self.running)
     }
     pub fn handle(&mut self, event: Event) -> Result<Option<usize>, Error> {
+        self.transition(event, Selection::Default)
+    }
+    // Typed handlers pass a known variant. Fold the match before sharing code.
+    #[inline(always)]
+    fn transition(&mut self, event: Event, mode: Selection) -> Result<Option<usize>, Error> {
         use Error::*;
         use Event::*;
         match event {
@@ -284,6 +304,18 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
                 }
                 self.slots[id].level = l;
                 self.slots[id].remaining = R::quantum(l, self.slice).max(1);
+                // RunHigherPriority compares the two tasks directly, even with FIFO.
+                if mode == Selection::Higher {
+                    if self.running.is_some_and(|cur| self.slots[cur].level >= l) {
+                        self.ready(id);
+                    } else {
+                        self.rotate();
+                        self.slots[id].state = State::Running;
+                        self.running = Some(id);
+                        self.rules.on_next(id);
+                    }
+                    return Ok(self.running);
+                }
                 self.ready(id)
             }
             Wake(id) => {
@@ -336,7 +368,7 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
             }
             Tick => {
                 if let Some(id) = self.running.filter(|&id| R::tick(self.slots[id].level)) {
-                    self.slots[id].remaining -= 1;
+                    self.slots[id].remaining = self.slots[id].remaining.saturating_sub(1);
                     if self.slots[id].remaining == 0 {
                         self.expire()
                     }
@@ -345,7 +377,7 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
             Yield => self.rotate(),
             QuantumExpired => self.expire(),
         }
-        self.select(event);
+        self.choose(event, mode);
         Ok(self.running)
     }
 }
@@ -426,6 +458,10 @@ pub mod sparse {
                 make,
             }
         }
+    }
+    impl<const N: usize, const L: usize, F: FnMut(usize) -> Box<dyn Policy>> super::Fits<N, L>
+        for Sparse<F>
+    {
     }
     impl<F: FnMut(usize) -> Box<dyn Policy>> Ready for Sparse<F> {
         fn push(&mut self, l: usize, id: usize, _: fn(usize, usize, usize) -> bool) {

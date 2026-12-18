@@ -1,5 +1,15 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-18 · 第十一轮 组件装配能力与裁剪实验
+
+第十轮已推送到 [8a71efa](https://github.com/le-monde-bleu/tinkertoy-rs/commit/8a71efa)。本轮以组件能否独立替换、错误配置能否在编译期拒绝、移除组件后开销是否消失为验收问题。见[原版设计映射、实验方法、修复与范围](docs/ASSEMBLY.md)。
+
+- **装配**　[调度装配器](src/scheduler/assembly.rs)允许按类型分别绑定十类事件。创建时可直接比较两个任务，保留 FIFO 的出队顺序。[控制器](src/controller.rs)可替换调度器、任务属性和分配器，支持仅绑定自身退出。ARM 生命周期示例只选择五类事件，使用固定存储的按需策略工厂。
+- **原版对照**　[24 种调度组合](results/2026-12-18-assembly/matrix.csv)中，288 个任务选择点、96 个时间片余额逐项一致。[编译实验](results/2026-12-18-assembly/constraints.csv)中 C++ 和 Rust 各通过一个合法配置，分别拒绝 2 和 6 个非法配置。另复跑了[第十轮 24 项边界观察](results/2026-12-18-assembly/cases.csv)。
+- **可替换性**　[18 种 Rust 控制器配置](tests/assembly.rs)共完成 144 轮生命周期。默认和全功能配置分别通过 33 和 34 项集成测试，各另有 1 项文档测试。[验证记录](results/2026-12-18-assembly/validation.txt)包含 Clippy、ARM QEMU、IA-32 v86 和[三应用串口回归](results/2026-12-18-assembly/live.json)。串口 C++ 端沿用修复副本。
+- **裁剪**　[ARM 对象布局](results/2026-12-18-assembly/layout.csv)中两版简化任务均为 4、8、12 字节。Rust 四槽控制器删去两项 u32 属性后由 244 降至 212 字节。双事件路径原先保留通用分派，改为按类型内联后，[ARM 探针 .text](results/2026-12-18-assembly/flash.csv)由 1036 降至 622 字节。仅创建时三种写法均为 478 字节且哈希一致。[源码统计](results/2026-12-18-assembly/modules.csv)中 Rust 核心 2092 行，含打印与 ARM 板级 2995 行。
+- **边界**　这些结论限于所测组合和工具链。调度槽仍有优先级和时间片字段。动态堆策略仅在主机验证，三应用仍沿用各自调度路径。未证明所有原版配置完全等价或所有配置都可零开销装配。
+
 ## 2026-12-18 · 第十轮 内核构件补齐与对照回归
 
 第九轮代码和实验记录已推送到 [ba85fa8](https://github.com/le-monde-bleu/tinkertoy-rs/commit/ba85fa8)。[第十轮逐项核验](docs/COMPATIBILITY.md)记录修改、失败原因、验证边界和复算命令。历史实验保留原结果。
