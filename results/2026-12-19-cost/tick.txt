@@ -1,0 +1,30 @@
+R0 tick median 47 p95 47
+0x1002 movw r0, #0
+0x1006 movw r2, #0x1388
+0x100a movt r0, #0x2000
+0x100e ldrh.w r1, [r0, #0x44]
+0x1012 adds r1, #1
+0x1014 strh.w r1, [r0, #0x44]
+0x1018 uxth r1, r1
+0x101a cmp r1, r2
+0x101c bne #0x1082
+0x1082 lsls r0, r4, #0x1d
+0x1084 beq #0x10dc
+R1 tick median 47 p95 47
+R3 tick median 48.0 p95 48
+R6 tick median 47.0 p95 47
+R7 tick median 47 p95 47
+R7b tick median 47 p95 47
+R9 tick median 48.0 p95 48
+0x0fcc movw r0, #0
+0x0fd0 movw r2, #0x1388
+0x0fd4 movt r0, #0x2000
+0x0fd8 ldrh.w r1, [r0, #0x44]
+0x0fdc adds r1, #1
+0x0fde strh.w r1, [r0, #0x44]
+0x0fe2 uxth r1, r1
+0x0fe4 cmp r1, r2
+0x0fe6 bne #0x1050
+0x1050 lsls r0, r4, #0x1d
+0x1052 cmp r0, #0
+0x1054 beq #0x10ba
