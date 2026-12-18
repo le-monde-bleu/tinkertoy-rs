@@ -24,9 +24,9 @@ tinkertoy_rs::schedule_profile!(Lifecycle {
     Create=>Higher,Wake=>Balance,Block=>Standard,Yield=>Standard,
     Terminate=>Standard
 });
-#[cfg(target_os = "none")]
+#[cfg(all(target_os = "none", not(feature = "dynamic-arm")))]
 struct Levels;
-#[cfg(target_os = "none")]
+#[cfg(all(target_os = "none", not(feature = "dynamic-arm")))]
 impl PolicyMaker for Levels {
     fn create(&mut self, l: usize) -> Order {
         if l == 3 {
@@ -37,10 +37,91 @@ impl PolicyMaker for Levels {
     }
 }
 #[cfg(target_os = "none")]
-type Engine = Multi<4, 4, true, RoundRobin, Lazy<4, 4, Levels>>;
+#[cfg(not(feature = "dynamic-arm"))]
+type Backend = Lazy<4, 4, Levels>;
+#[cfg(all(target_os = "none", feature = "dynamic-arm"))]
+extern crate alloc;
+#[cfg(all(target_os = "none", feature = "dynamic-arm"))]
+use {
+    alloc::boxed::Box,
+    tinkertoy_rs::scheduler::sparse::{Ordered, Policy, Sparse},
+};
+#[cfg(all(target_os = "none", feature = "dynamic-arm"))]
+type Backend = Sparse<fn(usize) -> Box<dyn Policy>>;
+#[cfg(all(target_os = "none", feature = "dynamic-arm"))]
+fn backend() -> Backend {
+    fn factory(l: usize) -> Box<dyn Policy> {
+        if l == 3 {
+            Box::new(Ordered::new(|a, b| a > b))
+        } else {
+            Box::new(Ordered::new(|_, _| false))
+        }
+    }
+    if cfg!(feature = "retain-arm") {
+        Backend::retained(factory)
+    } else {
+        Backend::new(factory)
+    }
+}
+#[cfg(all(target_os = "none", not(feature = "dynamic-arm")))]
+fn backend() -> Backend {
+    Lazy::new(Levels)
+}
+#[cfg(all(target_os = "none", feature = "clockless"))]
+type Clock = ();
+#[cfg(all(target_os = "none", not(feature = "clockless")))]
+type Clock = u16;
+#[cfg(target_os = "none")]
+const SINGLE: bool = cfg!(all(feature = "fifo-arm", not(feature = "dynamic-arm")));
+#[cfg(target_os = "none")]
+const LEVELS: usize = if SINGLE { 1 } else { 4 };
+#[cfg(all(
+    target_os = "none",
+    any(not(feature = "fifo-arm"), feature = "dynamic-arm")
+))]
+type Engine = Multi<4, 4, true, RoundRobin, Backend, usize, Clock>;
+#[cfg(all(
+    target_os = "none",
+    feature = "fifo-arm",
+    not(feature = "dynamic-arm"),
+    not(feature = "flat-arm")
+))]
+type Engine = Multi<4, 1, true, RoundRobin, Fifo<4>, usize, Clock>;
+#[cfg(all(target_os = "none", feature = "flat-arm", not(feature = "dynamic-arm")))]
+type Engine = Multi<4, 1, true, RoundRobin, Fifo<4>, (), Clock>;
+#[cfg(target_os = "none")]
+fn make_engine() -> Engine {
+    #[cfg(all(feature = "fifo-arm", not(feature = "dynamic-arm")))]
+    let queues = Fifo::default();
+    #[cfg(any(not(feature = "fifo-arm"), feature = "dynamic-arm"))]
+    let queues = backend();
+    #[cfg(feature = "clockless")]
+    return Engine::with_storage((), RoundRobin, queues);
+    #[cfg(not(feature = "clockless"))]
+    Engine::with_storage(2, RoundRobin, queues)
+}
+#[cfg(all(target_os = "none", feature = "dynamic-arm"))]
+#[inline(never)]
+fn check_replacement() {
+    use tinkertoy_rs::scheduler::Event::*;
+    let mut s = Multi::<4, 4, false, _, _>::assemble(1, RoundRobin, backend());
+    for i in 0..4 {
+        assert_eq!(s.handle(Create(i, 1)), Ok(Some(0)))
+    }
+    let old = s
+        .replace_policy(1, Box::new(Ordered::new(|a, b| a > b)))
+        .ok()
+        .unwrap();
+    assert_eq!(old.first(), None);
+    drop(old);
+    for i in [3, 2, 1] {
+        assert_eq!(s.handle(Terminate), Ok(Some(i)))
+    }
+    assert_eq!(s.handle(Terminate), Ok(None));
+}
 #[cfg(target_os = "none")]
 fn check_levels() {
-    let mut queues = Lazy::<4, 4, _>::new(Levels);
+    let mut queues = backend();
     use tinkertoy_rs::scheduler::Ready;
     for (l, id) in core::hint::black_box([(1, 0), (1, 1), (3, 2), (3, 3)]) {
         queues.push(l, id, |_, _, _| false)
@@ -50,9 +131,17 @@ fn check_levels() {
         queues.remove(l, id);
     }
     assert!(queues.top().is_none());
+    #[cfg(feature = "dynamic-arm")]
+    {
+        let live = board::arena::snapshot(0);
+        assert_eq!(live != 0, cfg!(feature = "retain-arm"));
+        drop(queues);
+        assert_eq!(board::arena::snapshot(1), 0);
+    }
 }
 #[cfg(target_os = "none")]
-type Tasks = Controller<FreeList<4>, Constant<8>, 4, 4, true, Assembler<Engine, Lifecycle>, ()>;
+type Tasks =
+    Controller<FreeList<4>, Constant<8>, 4, LEVELS, true, Assembler<Engine, Lifecycle>, ()>;
 #[cfg(target_os = "none")]
 struct State(Tasks);
 #[cfg(target_os = "none")]
@@ -61,13 +150,19 @@ fn sibling(_: &State, _: usize) -> usize {
 }
 #[cfg(target_os = "none")]
 fn init() -> (State, usize) {
+    #[cfg(feature = "dynamic-arm")]
+    {
+        check_replacement();
+        assert_eq!(board::arena::snapshot(3), 0);
+        board::arena::exercise();
+    }
     check_levels();
     let tops = board::stack_tops();
     let mut c = Tasks::assemble(
         Allocator::new(FreeList::new(4096)),
-        Assembler::new(Engine::assemble(2, RoundRobin, Lazy::new(Levels))),
+        Assembler::new(make_engine()),
     );
-    c.create(1024, 1, |_| {
+    c.create(1024, if SINGLE { 0 } else { 1 }, |_| {
         Some(board::frame(tops[0], parent as usize) - board::bottom())
     })
     .unwrap();
@@ -126,14 +221,20 @@ extern "C" fn parent() -> ! {
         assert_eq!(compare_print(), 1);
         assert_eq!(board::service(5, [1, 1, 0]), u32::MAX);
     }
-    assert_eq!(board::service(8, [1024, 3, 0]), u32::MAX);
+    let level = if SINGLE { 0 } else { 3 };
+    assert_eq!(board::service(8, [1024, level, 0]), u32::MAX);
     for _ in 0..6 {
-        let id = board::service(8, [1024, 3, child as usize]);
+        let id = board::service(8, [1024, level, child as usize]);
         assert_eq!(id, 1);
+        if SINGLE {
+            board::service(9, [0; 3]);
+        }
         board::emit(&core::hint::black_box(*b"parent "));
         assert_eq!(board::service(11, [id as usize, 0, 0]), 1);
         board::emit(&core::hint::black_box(*b"exit\n"));
     }
+    #[cfg(feature = "dynamic-arm")]
+    assert_eq!(board::arena::snapshot(2) != 0, cfg!(feature = "retain-arm"));
     board::emit(&core::hint::black_box(*b"PASS\n"));
     board::idle()
 }

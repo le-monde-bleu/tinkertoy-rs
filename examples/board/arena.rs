@@ -1,0 +1,110 @@
+//! Single-core Cortex-M allocator. No allocation in NMI or fault handlers.
+//! PRIMASK serializes access. Metadata never borrows the payload.
+use core::{
+    alloc::{GlobalAlloc, Layout},
+    arch::asm,
+    ptr::{addr_of_mut, null_mut},
+};
+use tinkertoy_rs::memory::{Aligner, Book, Constant, FreeList};
+const CAP: usize = 1024;
+#[repr(align(8))]
+struct Arena([u8; CAP]);
+static mut DATA: Arena = Arena([0; CAP]);
+struct State {
+    book: FreeList<20>,
+    live: usize,
+    peak: usize,
+    calls: usize,
+    frees: usize,
+    failed: usize,
+}
+static mut STATE: State = State {
+    book: FreeList::new(CAP),
+    live: 0,
+    peak: 0,
+    calls: 0,
+    frees: 0,
+    failed: 0,
+};
+fn locked<T>(f: impl FnOnce(&mut State) -> T) -> T {
+    unsafe {
+        let old: u32;
+        asm!("mrs {}, PRIMASK","cpsid i",out(reg)old,options(nostack));
+        let result = f(&mut *addr_of_mut!(STATE));
+        asm!("msr PRIMASK, {}",in(reg)old,options(nostack));
+        result
+    }
+}
+fn base() -> *mut u8 {
+    unsafe { addr_of_mut!(DATA.0).cast() }
+}
+#[no_mangle]
+#[inline(never)]
+extern "C" fn kmalloc(size: usize) -> *mut u8 {
+    locked(|s| {
+        if let Some(b) = Constant::<8>::size(size).and_then(|n| s.book.take(n)) {
+            s.live += b.size();
+            s.peak = s.peak.max(s.live);
+            s.calls = s.calls.wrapping_add(1);
+            base().wrapping_add(b.offset())
+        } else {
+            s.failed = s.failed.wrapping_add(1);
+            null_mut()
+        }
+    })
+}
+/// Caller owns this live allocation. A freed address must not be reused.
+#[no_mangle]
+#[inline(never)]
+unsafe extern "C" fn kfree(p: *mut u8) {
+    if let Some(offset) = (p as usize).checked_sub(base() as usize) {
+        locked(|s| {
+            if let Some(n) = s.book.release_offset(offset) {
+                s.live -= n;
+                s.frees = s.frees.wrapping_add(1)
+            }
+        })
+    }
+}
+struct Kernel;
+#[global_allocator]
+static HEAP: Kernel = Kernel;
+// SAFETY: unique, disjoint extents, 8-byte aligned base and lengths, no unwinding.
+unsafe impl GlobalAlloc for Kernel {
+    unsafe fn alloc(&self, l: Layout) -> *mut u8 {
+        if l.align() > 8 {
+            return null_mut();
+        }
+        kmalloc(l.size())
+    }
+    unsafe fn dealloc(&self, p: *mut u8, _: Layout) {
+        kfree(p)
+    }
+}
+#[no_mangle]
+static mut HEAP_RECORD: [[usize; 5]; 4] = [[0; 5]; 4];
+pub fn snapshot(index: usize) -> usize {
+    locked(|s| {
+        unsafe {
+            addr_of_mut!(HEAP_RECORD[index])
+                .write_volatile([s.live, s.peak, s.calls, s.frees, s.failed])
+        }
+        s.live
+    })
+}
+pub fn exercise() {
+    // Test exhaustion and recovery before measuring queue allocations.
+    let p = kmalloc(CAP);
+    assert!(!p.is_null() && kmalloc(1).is_null());
+    unsafe { kfree(p) }
+    let again = kmalloc(CAP);
+    assert_eq!(p, again);
+    unsafe { kfree(again) }
+    locked(|s| {
+        assert!(s.live == 0 && s.failed == 1 && s.calls == s.frees);
+        s.calls = 0;
+        s.frees = 0;
+        s.peak = 0;
+        s.failed = 0;
+    });
+}

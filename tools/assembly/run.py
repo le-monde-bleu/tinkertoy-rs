@@ -8,7 +8,7 @@ from elftools.elf.elffile import ELFFile
 
 src = Path("tools/assembly")
 build = Path("target/assembly")
-out = Path("results/2026-12-18-assembly")
+out = Path("results/2026-12-18-round12")
 build.mkdir(parents=True, exist_ok=True)
 files = {}
 
@@ -97,6 +97,8 @@ for case, diagnostic in [
     ("duplicate", "E0119"),
     ("dimensions", "Schedule<"),
     ("capacity", "Fits<"),
+    ("no_clock", "Handler<"),
+    ("no_rank", "Rank<"),
 ]:
     run(
         rs
@@ -155,11 +157,26 @@ def sizes(name):
 
 c, r = sizes("cpp.o"), sizes("rust.o")
 rows = []
-for key, expected in [("stack_only", 4), ("with_id", 8), ("with_both", 12)]:
+for key, expected in [
+    ("stack_only", 4),
+    ("with_id", 8),
+    ("with_both", 12),
+    ("task_state", 16),
+    ("task_packed", 8),
+]:
     assert c[key] == r[key] == expected
     rows.append([key, c[key], r[key]])
 for key in ["raw", "assembled", "controller_min", "controller_full"]:
     rows.append([key, "", r[key]])
+for key in [
+    "fifo_all",
+    "fifo_no_clock",
+    "fifo_no_rank",
+    "fifo_bare",
+]:
+    rows.append([key, "", r[key]])
+assert r["fifo_all"] > r["fifo_no_clock"] > r["fifo_bare"]
+assert r["fifo_all"] > r["fifo_no_rank"] > r["fifo_bare"]
 assert r["raw"] == r["assembled"] and r["controller_full"] > r["controller_min"]
 record("layout", "object cpp_bytes rust_bytes", rows)
 print(rows, flush=True)

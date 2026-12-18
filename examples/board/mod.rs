@@ -574,3 +574,6 @@ mod vectors {
         assert!(register(11, Some(switch)));
     }
 }
+
+#[cfg(feature = "alloc")]
+pub(super) mod arena;

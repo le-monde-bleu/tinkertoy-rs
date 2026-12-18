@@ -12,9 +12,11 @@ pub struct Fields<I, L> {
     pub level: L,
 }
 pub trait Field {
+    const PRESENT: bool = true;
     fn from_byte(value: u8) -> Self;
 }
 impl Field for () {
+    const PRESENT: bool = false;
     fn from_byte(_: u8) {}
 }
 impl Field for u32 {
@@ -28,6 +30,10 @@ impl Field for u8 {
     }
 }
 impl<I: Field, L: Field> Properties for Fields<I, L> {
+    const MIRROR: bool = L::PRESENT;
+    fn update(&mut self, _: State, p: u8, _: Option<u16>) {
+        self.level = L::from_byte(p)
+    }
     fn build(id: u8, priority: u8) -> Option<Self> {
         Some(Self {
             id: I::from_byte(id),
@@ -38,8 +44,54 @@ impl<I: Field, L: Field> Properties for Fields<I, L> {
 /// A property rejected by its representation must not publish a task.
 pub trait Properties: Sized {
     fn build(id: u8, priority: u8) -> Option<Self>;
+    const MIRROR: bool = false;
+    fn update(&mut self, _state: State, _priority: u8, _remaining: Option<u16>) {}
+    fn accepts(_level: u8) -> bool {
+        true
+    }
+}
+impl<X: Properties, Y: Properties> Properties for (X, Y) {
+    const MIRROR: bool = X::MIRROR || Y::MIRROR;
+    fn build(id: u8, p: u8) -> Option<Self> {
+        Some((X::build(id, p)?, Y::build(id, p)?))
+    }
+    fn accepts(l: u8) -> bool {
+        X::accepts(l) && Y::accepts(l)
+    }
+    fn update(&mut self, s: State, p: u8, q: Option<u16>) {
+        self.0.update(s, p, q);
+        self.1.update(s, p, q)
+    }
+}
+impl Properties for crate::attributes::Packed {
+    const MIRROR: bool = true;
+    fn build(id: u8, p: u8) -> Option<Self> {
+        Self::new(id, p, State::Ready)
+    }
+    fn accepts(l: u8) -> bool {
+        l < 4
+    }
+    fn update(&mut self, s: State, p: u8, _: Option<u16>) {
+        use crate::attributes::{MutableLevel, Status};
+        assert!(self.set_level(p));
+        self.set_state(s)
+    }
+}
+impl Properties for State {
+    const MIRROR: bool = true;
+    fn build(_: u8, _: u8) -> Option<Self> {
+        Some(State::Ready)
+    }
+    fn update(&mut self, s: State, _: u8, _: Option<u16>) {
+        *self = s
+    }
 }
 impl Properties for Attributes {
+    const MIRROR: bool = true;
+    fn update(&mut self, _: State, p: u8, q: Option<u16>) {
+        self.priority = p;
+        self.quantum = q.unwrap_or(0)
+    }
     fn build(id: u8, priority: u8) -> Option<Self> {
         Some(Self {
             id,
@@ -109,6 +161,39 @@ impl<
     pub fn current(&self) -> Option<usize> {
         self.schedule.current()
     }
+    // Only mirrored properties need a scan. The unit configuration folds it away.
+    fn refresh(&mut self) {
+        if T::MIRROR {
+            for (id, t) in self.tasks.iter_mut().enumerate() {
+                if let Some(task) = t {
+                    task.properties.update(
+                        self.schedule.state(id).unwrap(),
+                        self.schedule.level(id).unwrap() as u8,
+                        self.schedule.remaining(id),
+                    )
+                }
+            }
+        }
+    }
+    pub fn set_priority(&mut self, id: usize, level: u8) -> Result<(), Failure>
+    where
+        S: Handle<Priority> + Handle<SelfPriority>,
+    {
+        if self.get(id).is_none() {
+            return Err(Failure::NotFound);
+        }
+        if level as usize >= L || !T::accepts(level) {
+            return Err(Failure::InvalidLevel);
+        }
+        if Some(id) == self.current() {
+            self.schedule.send(SelfPriority(level as usize))
+        } else {
+            self.schedule.send(Priority(id, level as usize))
+        }
+        .map_err(|_| Failure::NotRunnable)?;
+        self.refresh();
+        Ok(())
+    }
     pub fn save_current(&mut self, sp: usize) -> Result<(), Failure> {
         let id = self.current().ok_or(Failure::NotRunnable)?;
         let t = self.tasks[id].as_mut().unwrap();
@@ -133,7 +218,20 @@ impl<
     where
         S: Handle<Create>,
     {
-        if level as usize >= L {
+        self.create_initialized(size, level, |b, _| build(b))
+    }
+    /// The initializer may configure optional fields and construct the frame.
+    /// A rejected frame drops properties and returns its stack before publication.
+    pub fn create_initialized(
+        &mut self,
+        size: usize,
+        level: u8,
+        init: impl FnOnce(&Allocation, &mut T) -> Option<usize>,
+    ) -> Result<usize, Failure>
+    where
+        S: Handle<Create>,
+    {
+        if level as usize >= L || !T::accepts(level) {
             return Err(Failure::InvalidLevel);
         }
         let id = self
@@ -141,9 +239,9 @@ impl<
             .iter()
             .position(Option::is_none)
             .ok_or(Failure::Full)?;
-        let properties = T::build(id as u8, level).ok_or(Failure::InvalidEntry)?;
+        let mut properties = T::build(id as u8, level).ok_or(Failure::InvalidEntry)?;
         let allocation = self.stacks.allocate(size).ok_or(Failure::NoStack)?;
-        let Some(sp) = build(&allocation)
+        let Some(sp) = init(&allocation, &mut properties)
             .filter(|s| *s >= allocation.offset() && *s < allocation.offset() + allocation.size())
         else {
             self.stacks.free(allocation).unwrap();
@@ -158,6 +256,7 @@ impl<
             properties,
             io: (),
         });
+        self.refresh();
         Ok(id)
     }
     pub fn create_from<C: Call>(
@@ -229,6 +328,7 @@ impl<
             |_| {},
             |s: Recyclable<Allocation>| self.stacks.free(s.allocation).unwrap(),
         );
+        self.refresh();
         Ok(())
     }
     pub fn state(&self, id: usize) -> Option<State> {
@@ -241,6 +341,7 @@ impl<
         self.schedule
             .send(Block)
             .map_err(|_| Failure::NotRunnable)?;
+        self.refresh();
         Ok(())
     }
     pub fn wake(&mut self, id: usize) -> Result<(), Failure>
@@ -250,6 +351,7 @@ impl<
         self.schedule
             .send(Wake(id))
             .map_err(|_| Failure::NotRunnable)?;
+        self.refresh();
         Ok(())
     }
     pub fn yield_now(&mut self)
@@ -257,11 +359,13 @@ impl<
         S: Handle<Yield>,
     {
         self.schedule.send(Yield).unwrap();
+        self.refresh();
     }
     pub fn tick(&mut self)
     where
         S: Handle<Tick>,
     {
         self.schedule.send(Tick).unwrap();
+        self.refresh();
     }
 }

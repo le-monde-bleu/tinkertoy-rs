@@ -27,11 +27,42 @@ pub enum Error {
     WrongState,
     Idle,
 }
-#[derive(Clone, Copy)]
-struct Slot {
-    state: State,
-    level: usize,
-    remaining: u16,
+/// Unit storage is available only to a single-priority scheduler.
+pub trait Rank<const L: usize>: Copy {
+    fn store(level: usize) -> Self;
+    fn read(self) -> usize;
+}
+impl<const L: usize> Rank<L> for usize {
+    fn store(level: usize) -> Self {
+        level
+    }
+    fn read(self) -> usize {
+        self
+    }
+}
+impl Rank<1> for () {
+    fn store(_: usize) {}
+    fn read(self) -> usize {
+        0
+    }
+}
+pub trait Budget: Copy {
+    fn store(value: u16) -> Self;
+    fn read(self) -> Option<u16>;
+}
+impl Budget for u16 {
+    fn store(value: u16) -> Self {
+        value
+    }
+    fn read(self) -> Option<u16> {
+        Some(self)
+    }
+}
+impl Budget for () {
+    fn store(_: u16) {}
+    fn read(self) -> Option<u16> {
+        None
+    }
 }
 #[derive(Clone, Copy, Default)]
 struct Queue {
@@ -139,12 +170,16 @@ pub struct Multi<
     const PREEMPT: bool,
     R = RoundRobin,
     Q = Linked<N, LEVELS>,
+    D = usize,
+    B = u16,
 > {
     pub rules: R,
-    slots: [Slot; N],
+    states: [State; N],
+    levels: [D; N],
+    budgets: [B; N],
     queues: Q,
     running: Option<usize>,
-    slice: u16,
+    slice: B,
 }
 impl<const N: usize, const L: usize, const P: bool> Multi<N, L, P> {
     pub fn new(slice: u16) -> Self {
@@ -163,39 +198,44 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> 
         )
     }
 }
-impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N, L, P, R, Q> {
-    pub fn assemble(slice: u16, rules: R, queues: Q) -> Self
+impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Fits<N, L>> Multi<N, L, P, R, Q> {
+    pub fn assemble(slice: u16, rules: R, queues: Q) -> Self {
+        Self::with_storage(slice, rules, queues)
+    }
+}
+impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready, D: Rank<L>, B: Budget>
+    Multi<N, L, P, R, Q, D, B>
+{
+    pub fn with_storage(slice: B, rules: R, queues: Q) -> Self
     where
         Q: Fits<N, L>,
     {
         assert!(queues.top().is_none());
-        assert!(L > 0 && slice > 0);
+        assert!(L > 0 && slice.read() != Some(0));
         Self {
             rules,
-            slots: [Slot {
-                state: State::Vacant,
-                level: 0,
-                remaining: 0,
-            }; N],
+            states: [State::Vacant; N],
+            levels: [D::store(0); N],
+            budgets: [B::store(0); N],
             queues,
             running: None,
             slice,
         }
     }
     pub fn state(&self, id: usize) -> Option<State> {
-        self.slots.get(id).map(|s| s.state)
+        self.states.get(id).copied()
     }
     pub fn current(&self) -> Option<usize> {
         self.running
     }
     fn ready(&mut self, id: usize) {
         self.rules.on_ready(id);
-        let level = self.slots[id].level;
+        let level = self.levels[id].read();
         self.queues.push(level, id, R::before);
-        self.slots[id].state = State::Ready;
+        self.states[id] = State::Ready;
     }
     fn remove(&mut self, id: usize) {
-        self.queues.remove(self.slots[id].level, id)
+        self.queues.remove(self.levels[id].read(), id)
     }
     fn rotate(&mut self) {
         if let Some(id) = self.running.take() {
@@ -216,7 +256,7 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
                         && !self
                             .queues
                             .top()
-                            .is_some_and(|(l, _)| l > self.slots[id].level)))
+                            .is_some_and(|(l, _)| l > self.levels[id].read())))
             {
                 return;
             }
@@ -225,23 +265,25 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
         if let Some((_, id)) = self.queues.top() {
             self.remove(id);
             self.running = Some(id);
-            self.slots[id].state = State::Running;
+            self.states[id] = State::Running;
             self.rules.on_next(id);
         }
     }
     pub fn level(&self, id: usize) -> Option<usize> {
-        self.slots
-            .get(id)
-            .filter(|s| s.state != State::Vacant)
-            .map(|s| s.level)
+        self.state(id)
+            .filter(|s| *s != State::Vacant)
+            .map(|_| self.levels[id].read())
+    }
+    fn assign(&mut self, id: usize, l: usize) {
+        self.levels[id] = D::store(l);
+        if let Some(slice) = self.slice.read() {
+            self.budgets[id] = B::store(R::quantum(l, slice).max(1))
+        }
     }
     fn expire(&mut self) {
         if let Some(id) = self.running {
-            let l = &mut self.slots[id].level;
-            if R::demote(*l) {
-                *l = l.saturating_sub(1)
-            }
-            self.slots[id].remaining = R::quantum(*l, self.slice).max(1);
+            let l = self.levels[id].read();
+            self.assign(id, if R::demote(l) { l.saturating_sub(1) } else { l });
             self.rotate()
         }
     }
@@ -249,7 +291,7 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
         self.state(id).ok_or(Error::InvalidTask)
     }
     pub fn remaining(&self, id: usize) -> Option<u16> {
-        self.level(id).map(|_| self.slots[id].remaining)
+        self.level(id).and_then(|_| self.budgets[id].read())
     }
     pub fn wake_many(&mut self, ids: &[usize]) -> Result<Option<usize>, Error> {
         self.batch(ids, true)
@@ -273,10 +315,10 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
             if wake {
                 self.ready(id)
             } else {
-                if self.slots[id].state == State::Ready {
+                if self.states[id] == State::Ready {
                     self.remove(id)
                 }
-                self.slots[id].state = State::Vacant;
+                self.states[id] = State::Vacant;
             }
         }
         self.select(if wake {
@@ -302,15 +344,14 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
                 if self.checked(id)? != State::Vacant {
                     return Err(WrongState);
                 }
-                self.slots[id].level = l;
-                self.slots[id].remaining = R::quantum(l, self.slice).max(1);
+                self.assign(id, l);
                 // RunHigherPriority compares the two tasks directly, even with FIFO.
                 if mode == Selection::Higher {
-                    if self.running.is_some_and(|cur| self.slots[cur].level >= l) {
+                    if self.running.is_some_and(|cur| self.levels[cur].read() >= l) {
                         self.ready(id);
                     } else {
                         self.rotate();
-                        self.slots[id].state = State::Running;
+                        self.states[id] = State::Running;
                         self.running = Some(id);
                         self.rules.on_next(id);
                     }
@@ -326,7 +367,7 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
             }
             Block | Terminate => {
                 let id = self.running.take().ok_or(Idle)?;
-                self.slots[id].state = if event == Block {
+                self.states[id] = if event == Block {
                     State::Blocked
                 } else {
                     State::Vacant
@@ -339,15 +380,14 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
                     State::Running => return Err(WrongState),
                     State::Blocked => {}
                 }
-                self.slots[id].state = State::Vacant;
+                self.states[id] = State::Vacant;
             }
             SelfPriority(l) => {
                 let id = self.running.ok_or(Idle)?;
                 if l >= L {
                     return Err(InvalidLevel);
                 }
-                self.slots[id].level = l;
-                self.slots[id].remaining = R::quantum(l, self.slice).max(1);
+                self.assign(id, l);
             }
             Priority(id, l) => {
                 if l >= L {
@@ -360,16 +400,18 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N,
                 if state == State::Ready {
                     self.remove(id)
                 }
-                self.slots[id].level = l;
-                self.slots[id].remaining = R::quantum(l, self.slice).max(1);
+                self.assign(id, l);
                 if state == State::Ready {
                     self.ready(id)
                 }
             }
             Tick => {
-                if let Some(id) = self.running.filter(|&id| R::tick(self.slots[id].level)) {
-                    self.slots[id].remaining = self.slots[id].remaining.saturating_sub(1);
-                    if self.slots[id].remaining == 0 {
+                if let Some(id) = self.running.filter(|&id| R::tick(self.levels[id].read())) {
+                    let Some(n) = self.budgets[id].read() else {
+                        return Ok(self.running);
+                    };
+                    self.budgets[id] = B::store(n.saturating_sub(1));
+                    if n <= 1 {
                         self.expire()
                     }
                 }
@@ -446,17 +488,63 @@ pub mod sparse {
             self.0.remove(i);
         }
     }
-    /// Per-level policies replace Rules::before. Empty levels drop immediately.
+    /// Retained levels match the original map lifetime. The default drops empty levels.
     pub struct Sparse<F> {
         levels: BTreeMap<usize, Box<dyn Policy>>,
         make: F,
+        retain: bool,
     }
     impl<F: FnMut(usize) -> Box<dyn Policy>> Sparse<F> {
+        /// Move pending IDs in the old dequeue order. A non-empty replacement
+        /// or missing level is rejected before either queue is changed.
+        fn replace(
+            &mut self,
+            level: usize,
+            mut replacement: Box<dyn Policy>,
+        ) -> Result<Box<dyn Policy>, Box<dyn Policy>> {
+            let Some(old) = self.levels.get_mut(&level) else {
+                return Err(replacement);
+            };
+            if replacement.first().is_some() {
+                return Err(replacement);
+            }
+            while let Some(id) = old.first() {
+                old.remove(id);
+                replacement.push(id)
+            }
+            Ok(core::mem::replace(old, replacement))
+        }
+        pub fn retained(make: F) -> Self {
+            Self {
+                retain: true,
+                ..Self::new(make)
+            }
+        }
         pub fn new(make: F) -> Self {
             Self {
                 levels: BTreeMap::new(),
                 make,
+                retain: false,
             }
+        }
+    }
+    impl<
+            const N: usize,
+            const L: usize,
+            const P: bool,
+            R,
+            F: FnMut(usize) -> Box<dyn Policy>,
+            D,
+            B,
+        > super::Multi<N, L, P, R, Sparse<F>, D, B>
+    {
+        /// Changes only the selected ready level. The running task stays put.
+        pub fn replace_policy(
+            &mut self,
+            level: usize,
+            policy: Box<dyn Policy>,
+        ) -> Result<Box<dyn Policy>, Box<dyn Policy>> {
+            self.queues.replace(level, policy)
         }
     }
     impl<const N: usize, const L: usize, F: FnMut(usize) -> Box<dyn Policy>> super::Fits<N, L>
@@ -471,14 +559,23 @@ pub mod sparse {
                 .push(id)
         }
         fn top(&self) -> Option<(usize, usize)> {
-            let (&l, q) = self.levels.last_key_value()?;
+            let (&l, q) = self
+                .levels
+                .iter()
+                .rev()
+                .find(|(_, q)| q.first().is_some())?;
             Some((l, q.first()?))
         }
         fn remove(&mut self, l: usize, id: usize) {
             let q = self.levels.get_mut(&l).unwrap();
             q.remove(id);
-            if q.first().is_none() {
+            if !self.retain && q.first().is_none() {
                 self.levels.remove(&l);
+                // BTreeMap keeps an empty root until drop. Return it to the
+                // board heap when the last non-retained level disappears.
+                if self.levels.is_empty() {
+                    self.levels = BTreeMap::new()
+                }
             }
         }
     }

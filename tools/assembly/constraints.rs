@@ -19,6 +19,23 @@ fn main() {
         struct Plain;
         let _ = Kernel::<Plain, Highest, Preempt, 2>::new();
     }
+    #[cfg(no_clock)]
+    {
+        use tinkertoy_rs::scheduler::RoundRobin;
+        schedule_profile!(Timed{Tick=>Countdown<Standard>});
+        let mut s = Assembler::<_, Timed>::new(Multi::<2, 2, true, _, _, usize, ()>::with_storage(
+            (),
+            RoundRobin,
+            Fifo::<2>::default(),
+        ));
+        Handle::<Tick>::send(&mut s, Tick).unwrap();
+    }
+    #[cfg(no_rank)]
+    {
+        use tinkertoy_rs::scheduler::RoundRobin;
+        let _ =
+            Multi::<2, 2, true, _, _, (), ()>::with_storage((), RoundRobin, Fifo::<2>::default());
+    }
     #[cfg(capacity)]
     {
         use tinkertoy_rs::scheduler::RoundRobin;

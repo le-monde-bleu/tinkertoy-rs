@@ -1,0 +1,59 @@
+{
+  "empty_releases": 259,
+  "original": [
+    "life0,1312,0323,1312,0320",
+    "life1,1312,0323,1312,0320",
+    "life2,1312,0323,1312,0320",
+    "life3,1312,0323,1312,0320",
+    "life4,1312,0323,1312,0320",
+    "life5,1312,0323,1312,0320",
+    "order0,3201,2,0",
+    "order1,3201,2,0",
+    "drop,2,2",
+    "alloc,0,128,0",
+    "alloc,1,128,128",
+    "alloc,2,64,128"
+  ],
+  "corrected": [
+    "life0,1312,0323,1312,0320",
+    "life1,1312,0323,1312,0320",
+    "life2,1312,0323,1312,0320",
+    "life3,1312,0323,1312,0320",
+    "life4,1312,0323,1312,0320",
+    "life5,1312,0323,1312,0320",
+    "order0,3201,2,0",
+    "order1,3201,2,0",
+    "drop,2,2",
+    "alloc,0,128,0",
+    "alloc,1,128,128",
+    "alloc,2,64,-1"
+  ],
+  "original_header": "a94a924a1db27556b9035a25648cf5ec7cefe974322e8d4902c2b55e709348e7",
+  "test_copy_change": [
+    "range.lowerBound += this->isLeftChild(index) ? 2 : 1;",
+    "range.lowerBound = index + (this->isLeftChild(index) ? 2 : 1);\n                if (range.lowerBound > range.upperBound) {\n                    auto higher = this->getFreeBlockOfOrder(order + 1);\n                    return higher < 0 ? -1 : static_cast<ssize_t>(this->splitBlock(higher));\n                }"
+  ],
+  "operations": 1340,
+  "allocations": 670,
+  "rejected": 259,
+  "matched": 1349,
+  "sha256": "77c353bee52780820ff72e2e80b615a71f8635007b04bae3b964f37f9aae34fb",
+  "sample": [
+    "life0,1312,0323,1312,0320",
+    "life1,1312,0323,1312,0320",
+    "life2,1312,0323,1312,0320",
+    "life3,1312,0323,1312,0320",
+    "life4,1312,0323,1312,0320",
+    "life5,1312,0323,1312,0320",
+    "order0,3201,2,0",
+    "order1,3201,2,0",
+    "drop,2,2",
+    "alloc,0,64,0",
+    "alloc,1,16,64",
+    "free,0",
+    "alloc,2,16,80",
+    "free,1",
+    "free,2"
+  ],
+  "normal_map_diagnostic": "typename Maker::destroy"
+}

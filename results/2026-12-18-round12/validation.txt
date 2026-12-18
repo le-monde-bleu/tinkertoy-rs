@@ -1,0 +1,143 @@
+$ cargo fmt --check
+exit 0
+$ cargo test --quiet
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+.........
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+exit 0
+$ cargo test --all-features --quiet
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+.........
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+exit 0
+$ cargo clippy --all-targets --all-features -- -D warnings
+exit 0
+$ cargo clippy --release --target thumbv7m-none-eabi --features retain-arm,clockless --example lifecycle -- -D warnings
+exit 0
+$ cargo clippy --release --target thumbv7m-none-eabi --features print-probe --example lifecycle --example sensor --example actuator --example gateway -- -D warnings
+exit 0
+$ python tools/build.py --probes
+exit 0
+$ python tools/probes.py
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+AAPCS32 Print.c vs Rust [b'-00123 0x00002a 0X7F 011 0b101 0000ABCD %\n', b'sta    ROM Q 255 1 -22 4 -7 0\n', b'42        \n', b'f F e E g G\n']
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+exit 0
+$ python tools/ia32.py
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+exit 0
+$ python tools/build.py
+exit 0
+$ python tools/uart_trials.py --live target/round12/live.json
+cpp-uart gateway 1000 min/max/median/mean/sd [3.8663, 10.5435, 5.47335, 5.5379092, 0.6925341622875799]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.593, 8.6367, 5.19585, 5.1885033, 0.7187783006735178]
+rust monitor pass
+rust actuator pass
+exit 0

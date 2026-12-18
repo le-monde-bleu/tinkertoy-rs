@@ -71,6 +71,15 @@ impl<const N: usize> FreeList<N> {
         }
     }
 }
+impl<const N: usize> FreeList<N> {
+    /// Adapter for C-style allocators whose callers only return the start.
+    /// Only use this with a book dedicated to the raw allocation interface.
+    pub fn release_offset(&mut self, start: usize) -> Option<usize> {
+        let &(_, len) = self.used[..self.len].iter().find(|(i, _)| *i == start)?;
+        self.put(Block { start, len }).ok()?;
+        Some(len)
+    }
+}
 impl<const N: usize> Book for FreeList<N> {
     fn take(&mut self, len: usize) -> Option<Block> {
         if self.len == N || len == 0 {
@@ -275,23 +284,22 @@ impl<const B: usize> Buddy<B> {
             self.bits[i / 8] &= !mask
         }
     }
-    fn find(&mut self, i: usize, span: usize, want: usize) -> Option<usize> {
-        if span == want {
-            if self.busy(i) {
-                return None;
+    // Prefer a free node of the requested order, then split the smallest
+    // larger node. DFS visits equal-order candidates in address order.
+    fn reserve(&mut self, want: usize) -> Option<usize> {
+        let mut best = None;
+        self.inspect(|offset, span, state| {
+            if state == Node::Free && span >= want && best.map_or(true, |(n, _)| span < n) {
+                best = Some((span, offset))
             }
+        });
+        let (_, start) = best?;
+        let mut i = self.capacity / want + start / want;
+        while i != 0 {
             self.mark(i, true);
-            return Some(0);
+            i /= 2
         }
-        if self.busy(i) && !self.busy(2 * i) && !self.busy(2 * i + 1) {
-            return None;
-        }
-        let half = span / 2;
-        let off = self
-            .find(2 * i, half, want)
-            .or_else(|| self.find(2 * i + 1, half, want).map(|x| x + half))?;
-        self.mark(i, true);
-        Some(off)
+        Some(start)
     }
 }
 impl<const B: usize> Book for Buddy<B> {
@@ -301,7 +309,7 @@ impl<const B: usize> Book for Buddy<B> {
         }
         let len = size.max(self.unit).next_power_of_two();
         Some(Block {
-            start: self.find(1, self.capacity, len)?,
+            start: self.reserve(len)?,
             len,
         })
     }

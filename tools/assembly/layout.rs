@@ -23,3 +23,12 @@ measure!(assembled,Assembler<Raw,Profile>);
 type App<T> = Controller<Fixed<64>, Exact, 4, 4, true, Raw, T>;
 measure!(controller_min, App<Fields<(), ()>>);
 measure!(controller_full, App<Fields<u32, u32>>);
+
+use tinkertoy_rs::scheduler::{assembly::Fifo, RoundRobin, State};
+type Trim<R, B> = Multi<4, 1, false, RoundRobin, Fifo<4>, R, B>;
+measure!(fifo_all,Trim<usize,u16>);
+measure!(fifo_no_clock,Trim<usize,()>);
+measure!(fifo_no_rank,Trim<(),u16>);
+measure!(fifo_bare,Trim<(),()>);
+measure!(task_state,Task<Dedicated,(Fields<u32,u32>,State)>);
+measure!(task_packed,Task<Dedicated,tinkertoy_rs::attributes::Packed>);

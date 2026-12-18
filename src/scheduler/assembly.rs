@@ -78,15 +78,23 @@ where
 pub trait Schedule<const N: usize, const L: usize, const P: bool> {
     fn current(&self) -> Option<usize>;
     fn state(&self, id: usize) -> Option<State>;
+    fn level(&self, id: usize) -> Option<usize>;
+    fn remaining(&self, id: usize) -> Option<u16>;
 }
-impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Schedule<N, L, P>
-    for Multi<N, L, P, R, Q>
+impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready, D: Rank<L>, B: Budget>
+    Schedule<N, L, P> for Multi<N, L, P, R, Q, D, B>
 {
     fn current(&self) -> Option<usize> {
         self.current()
     }
     fn state(&self, id: usize) -> Option<State> {
         self.state(id)
+    }
+    fn level(&self, id: usize) -> Option<usize> {
+        self.level(id)
+    }
+    fn remaining(&self, id: usize) -> Option<u16> {
+        self.remaining(id)
     }
 }
 impl<const N: usize, const L: usize, const P: bool, S: Schedule<N, L, P>, H> Schedule<N, L, P>
@@ -98,9 +106,23 @@ impl<const N: usize, const L: usize, const P: bool, S: Schedule<N, L, P>, H> Sch
     fn state(&self, id: usize) -> Option<State> {
         self.inner.state(id)
     }
+    fn level(&self, id: usize) -> Option<usize> {
+        self.inner.level(id)
+    }
+    fn remaining(&self, id: usize) -> Option<u16> {
+        self.inner.remaining(id)
+    }
 }
-impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready, E: Signal> Handle<E>
-    for Multi<N, L, P, R, Q>
+impl<
+        const N: usize,
+        const L: usize,
+        const P: bool,
+        R: Rules,
+        Q: Ready,
+        D: Rank<L>,
+        B: Budget,
+        E: Signal,
+    > Handle<E> for Multi<N, L, P, R, Q, D, B>
 {
     fn send(&mut self, e: E) -> Outcome {
         self.transition(e.event(), Selection::Default)
@@ -128,10 +150,17 @@ pub struct Ignore;
 pub struct Countdown<X>(PhantomData<X>);
 macro_rules! strategy {
     ($kind:ty,$signal:ty,$mode:ident) => {
-        impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready>
-            Handler<Multi<N, L, P, R, Q>, $signal> for $kind
+        impl<
+                const N: usize,
+                const L: usize,
+                const P: bool,
+                R: Rules,
+                Q: Ready,
+                D: Rank<L>,
+                B: Budget,
+            > Handler<Multi<N, L, P, R, Q, D, B>, $signal> for $kind
         {
-            fn run(s: &mut Multi<N, L, P, R, Q>, e: $signal) -> Outcome {
+            fn run(s: &mut Multi<N, L, P, R, Q, D, B>, e: $signal) -> Outcome {
                 s.transition(e.event(), Selection::$mode)
             }
         }
@@ -149,10 +178,10 @@ impl<S: Handle<Yield>> Handler<S, Tick> for Rotate {
         s.send(Yield)
     }
 }
-impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready>
-    Handler<Multi<N, L, P, R, Q>, Tick> for Ignore
+impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready, D: Rank<L>, B: Budget>
+    Handler<Multi<N, L, P, R, Q, D, B>, Tick> for Ignore
 {
-    fn run(s: &mut Multi<N, L, P, R, Q>, _: Tick) -> Outcome {
+    fn run(s: &mut Multi<N, L, P, R, Q, D, B>, _: Tick) -> Outcome {
         Ok(s.current())
     }
 }
@@ -162,13 +191,14 @@ impl<
         const P: bool,
         R: Rules,
         Q: Ready,
-        X: Handler<Multi<N, L, P, R, Q>, QuantumExpired>,
-    > Handler<Multi<N, L, P, R, Q>, Tick> for Countdown<X>
+        D: Rank<L>,
+        X: Handler<Multi<N, L, P, R, Q, D>, QuantumExpired>,
+    > Handler<Multi<N, L, P, R, Q, D>, Tick> for Countdown<X>
 {
-    fn run(s: &mut Multi<N, L, P, R, Q>, _: Tick) -> Outcome {
+    fn run(s: &mut Multi<N, L, P, R, Q, D>, _: Tick) -> Outcome {
         if let Some(id) = s.running {
-            s.slots[id].remaining = s.slots[id].remaining.saturating_sub(1);
-            if s.slots[id].remaining == 0 {
+            s.budgets[id] = s.budgets[id].saturating_sub(1);
+            if s.budgets[id] == 0 {
                 return X::run(s, QuantumExpired);
             }
         }

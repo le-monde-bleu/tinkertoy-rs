@@ -4,7 +4,7 @@ import argparse, csv, hashlib, io, os, re, subprocess
 from collections import Counter
 from pathlib import Path
 
-OUT = Path("results/2026-12-18-assembly")
+OUT = Path("results/2026-12-18-round12")
 TOOLS = Path("tools/audit")
 seen = {}
 rows = []
@@ -188,6 +188,7 @@ for role in ["sensor", "actuator", "gateway"]:
 f = Path("examples/board/mod.rs")
 add("Rust", "board", f, [(1, 90), (142, len(f.read_text().splitlines()))])
 add("Rust", "board", "examples/board/switch.s")
+add("Rust", "board", "examples/board/arena.rs")
 
 for role in ("Moisture", "Actuator", "Gateway"):
     add("C++", "linker", f"target/ref/Kernel-{role}/Kernel.ld")
