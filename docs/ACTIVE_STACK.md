@@ -6,6 +6,8 @@
 
 ## 重新采集
 
+第七轮优化改变了 Rust 镜像摘要。复跑第六轮时须恢复第六轮对应 ELF，测量新固件请使用[第七轮脚本](../tools/stack_trials.py)或显式选择下述 `--rebuilt`。
+
 沿用[验证环境](VALIDATION.md)和[移植环境](PORTS.md)，准备 target 下 cpp、rust、freertos、zephyr 四组功能版 ELF、pyelftools、Windows x64 原生 rustc 和 xPack QEMU 9.2.4。使用单核、插件 API v4 和动态链接的 GLib。每次请指定全新目录。
 
 ```powershell

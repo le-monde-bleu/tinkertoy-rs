@@ -154,7 +154,15 @@ pub(super) fn frame(top: usize, entry: usize) -> usize {
     let ptr = top - core::mem::size_of::<Frame>();
     assert!(ptr >= bottom() && top <= base(COUNT - 1) + STACK && top % 8 == 0);
     // top is either a fresh stack or the base of the interrupted task's saved frame.
-    unsafe { (ptr as *mut Frame).write(Frame::entry(entry as u32, exit as usize as u32)) }
+    // The size-optimized ARM build used 96 B of scratch space for Frame::entry.
+    // All fields are u32 words. Zero the entire frame before setting PC/LR/xPSR.
+    let dst = ptr as *mut Frame;
+    unsafe {
+        dst.write_bytes(0, 1);
+        (*dst).pc = entry as u32 & !1;
+        (*dst).lr = exit as usize as u32 | 1;
+        (*dst).xpsr = 1 << 24;
+    }
     ptr
 }
 
@@ -342,6 +350,8 @@ mod print {
             Some(&bytes[..len])
         }
     }
+    // Keep the formatter and its scratch buffers off unrelated IRQ paths.
+    #[inline(never)]
     pub(super) fn service(sp: usize, format: usize, cursor: usize) -> Option<u32> {
         if cursor % 4 != 0 || !user_region(sp, cursor, 4) {
             return None;

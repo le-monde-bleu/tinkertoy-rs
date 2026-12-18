@@ -95,7 +95,7 @@ def device(version, role, console=None, probe=None):
             role == "actuator" and version == "demo"
         ):
             args += ["-icount", "shift=3,sleep=off"]
-        if version in ("cpp", "demo"):
+        if version in ("cpp", "cpp-fixed", "demo"):
             _, _, kernel, _ = layout(image)
             marker = image.with_suffix(".marker")
             marker.write_bytes(b"\xa5" * (8192 - kernel[0]))

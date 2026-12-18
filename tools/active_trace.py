@@ -30,8 +30,8 @@ def build():
     )
 
 
-def describe(system, role):
-    image = Path("target", system, role + ".elf")
+def describe(system, role, variant=None):
+    image = Path("target", variant or system, role + ".elf")
     sha = hashlib.sha256(image.read_bytes()).hexdigest()
     if system in ("rust", "cpp"):
         reference = json.loads(Path("results/2026-12-18-ia32/summary.json").read_text())
@@ -98,14 +98,16 @@ class Trace:
             raise RuntimeError("QEMU exited abnormally")
 
 
-def run(system, role, root, rebuilt):
-    meta = describe(system, role)
+def run(system, role, root, rebuilt, variant=None, cycles=0):
+    meta = describe(system, role, variant)
+    if variant:
+        meta.update(variant=variant, cycles=cycles)
     if not meta["original"] and not rebuilt:
         raise ValueError(("ELF changed", system, role))
     root.mkdir(parents=True, exist_ok=False)
     tr = Trace(root, meta)
-    with device(system, role, probe=tr) as sock:
-        sock.settimeout(25)
+    with device(variant or system, role, probe=tr) as sock:
+        sock.settimeout(6 if cycles else 25)
         if role == "gateway":
             for i in range(1000):
                 sock.sendall(request(i))
@@ -116,6 +118,31 @@ def run(system, role, root, rebuilt):
             for v, k in [(65, 6), (25, 5), (65, 6)]:
                 sock.sendall(message(3, v))
                 receive(sock, message(k))
+        elif cycles:
+            import time
+
+            receive(sock, message(1, meta["stacks"]["shared"][0]))
+            for cycle in range(cycles):
+                sock.sendall(message(5))
+                time.sleep(0.06)
+                sock.sendall(message(6))
+                # Only for the separate endurance test. A pending PL011 IRQ
+                # can wait for another message. Never retry a partial response.
+                sock.settimeout(0.5)
+                for attempt in range(4):
+                    try:
+                        first = sock.recv(1)
+                    except TimeoutError:
+                        if attempt == 3:
+                            raise
+                        sock.sendall(bytes(8))
+                        meta.setdefault("padding", []).append(cycle + 1)
+                        continue
+                    if first != message(7)[:1]:
+                        raise ValueError(first)
+                    receive(sock, message(7)[1:])
+                    break
+                time.sleep(0.06)
         else:
             exercise(sock, role, next(iter(meta["stacks"].values()))[0])
     raw = tr.path.read_bytes()

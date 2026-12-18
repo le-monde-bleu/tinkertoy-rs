@@ -1,5 +1,56 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-18 · 第七轮 空闲上下文恢复与 Rust 内核栈优化
+
+基线为[第六轮 526095c](https://github.com/le-monde-bleu/tinkertoy-rs/commit/526095c)。沿用[执行跟踪口径](docs/ACTIVE_STACK.md)和标准输入，独立栈峰值相加，单位 B。保留原始 C++ 镜像，单独构建修复版。第七轮[逐次结果](results/2026-12-18-stack/summary.json)和[轨迹、寄存器与 ELF](results/2026-12-18-stack/traces.zip)包含 17 条成功轨迹及一次正式长测超时的寄存器快照。第六轮数据未改动。
+
+### 原版 Actuator 为什么每次多占 72 B
+
+1. 启动时 Main.cpp 已经为事件 0 构建空闲上下文。空闲处理函数在 WFI 等待，外层 EventHandlerTrampoline 在 0x1a8 执行 push {r4, lr}，保留 8 B。
+2. 唤醒时 Cortex-M3 自动压入 32 B，EventHandlerSwitcher 另存 R4–R11 共 32 B。新事件的入口保存这个 oldStack。处理结束后 SyscallEventHandlerReturn 已将共享栈指针恢复到该位置。
+3. 队列为空时调度器选回空闲任务。CooperativeEventHandlerTrampolineContextInjector 只判断 next != prev，因此又在已保存的空闲上下文下面创建入口。异常返回消耗的是新入口，旧空闲上下文的 64 B 和外层 8 B 留在栈中。重复发生在回到空闲任务时，不能按所有 UART 中断或系统调用次数计数。
+
+[修复构建](tools/cpp.py)只在独立的 Actuator 源码副本替换注入器。启动仍构建一次空闲入口，后续返回事件 0 直接恢复已有上下文，其他事件仍按原条件构建。未改动调度策略、消息、打印或栈大小。
+
+- 对照组连续 4 轮干湿切换，8 次从 WFI 进入 UART 异常时，硬件入栈后 PSP 深度依次为 40、112、184、256、328、400、472、544，用户栈峰值 720。未继续把原版推到 1024 B 边界。
+- 修复版连续 16 轮收到 16 次关阀确认，32 次对应深度均为 40，用户栈峰值 216。首次正式长测在 UART 接收处超时（IPSR 22，PC 0x5e4），重启后完成。长测允许在尚未收到任何响应字节时补发无效帧，两个成功长测均未使用。调试期间另有一次试跑超时。栈修复未解决串口时序问题。
+- 在包含缺水告警、补水、再开关阀的标准负载中，修复版三次均为 K 84、U 216、合计 300，原版为 84、504、588。与论文表 VIII 的 88、192、280 相比，修复版仍高 20 B。Flash 从 3055 增至 3063 B。修复版属于派生实现，不能替代论文原版。
+
+### Rust 内核栈开销来自哪里
+
+[板级实现](examples/board/mod.rs)分两步修改。先对 print::service 使用 #[inline(never)]，使格式化函数的临时空间不再由每次 handle 调用承担。再直接清零目标用户栈上的 64 B Frame 并写入 PC、LR 和 xPSR，保持 Thumb 位规则。原来的地址、对齐检查和寄存器保存均保留。中间版每项一次，最终版每项三次，最终 K、U 及同时峰值都在三次中一致。
+
+| Rust 应用 | 第六轮 K | 仅分离打印 K | 最终 K | U 前后相同 | 合计变化 | 最终同时峰值 | Flash 变化 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Monitor | 272 | 184 | 80 | 280 | 552 → 360 | 328 | 6043 → 6247 |
+| Actuator | 272 | 184 | 72 | 184 | 456 → 256 | 232 | 5335 → 5547 |
+| Gateway | 200 | 96 | 96 | 840 | 1040 → 936 | 936 | 8316 → 8264 |
+
+- 第六轮 Monitor、Actuator 的 handle 各保存 36 B 寄存器并预留 100 B。到达峰值时 post 已退栈，frame 另用 32 B 寄存器和 96 B 局部空间，清零函数再用 8 B，合计 136 + 128 + 8 = 272。Monitor 的 0x316 执行 sub sp, #96，0x342 和 0x34c 分别清零 48 和 32 B，再复制字段到用户栈。不能把 96 B 全部算成两个完整 Frame。
+- 仅分离打印后，两个应用的 handle 都从 136 下降至 48 B，原有构帧开销仍在。原地初始化后，Monitor 峰值转移到 handle 48 + post 32，Actuator 为 handle 48 + start 16 + 清零 8。Gateway 的峰值发生在阻塞调度路径，handle 从 144 降至 40，Workers::block 和 Kernel::next 分别仍占 40、16 B。运行期未在该路径新建线程帧，因此第二步没有继续降低其峰值。
+- 按论文 Tinkertoy 同角色合计对照，最终差值依次为 +68、−24、−208 B。按本地修复版 Actuator 对照，Rust 少 44 B。静态 RAM 仍为 72、72、120 B（不含栈区）。本轮没有缩减栈预留，不能把峰值降幅直接算作已释放的 SRAM。标准工作负载未覆盖任意格式串、启动和故障路径，尤其不应按 96 B 设置内核栈上限。
+
+### 测试和复算
+
+在仓库根目录执行 `python tools/stack_trials.py`，使用标准库核对 SHA-256、CRC、ELF 摘要，回放轨迹并检查空闲深度、内核峰值和用户栈回归。msp_changes 记录首次达到内核峰值前本次异常中的前一条 PC 和 MSP 深度。基线见[第六轮摘要](results/2026-12-18-active/summary.json)和[第三轮镜像摘要](results/2026-12-18-ia32/summary.json)。
+
+准备好原版 target/cpp/actuator.elf 和第三轮工具链后，可用下列命令另行测量。每次指定新的工作目录和输出目录。中间版来自第七轮冻结的 ELF，其源码等价于 526095c 仅给 print::service 添加禁止内联属性。
+
+```powershell
+python tools/cpp.py --resume-idle
+python tools/build.py
+python tools/stack_trials.py --collect --pack --work target/trace/new-seven --out target/new-seven
+python tools/stack_trials.py --out target/new-seven
+```
+
+默认及 fmt-http 各通过 22 项集成测试和 1 项文档测试。主机和 ARM 四个板级示例的 Clippy 通过，生命周期探针通过六轮抢占、阻塞、唤醒和复用，C 与 Rust 四组格式化输出逐字节相同。Rust 灌溉联动、默认和 fmt-http Gateway 各 1000 次请求通过。重新编译后三个功能镜像的摘要与本轮归档一致。第六轮 36 条轨迹仍可离线复算。打印探针验证功能，未测量所有打印路径的栈上限。
+
+### Fast Models 实验的可行条件
+
+作者的[模型工程 aece7cf](https://github.com/0xTinkertoy/ARM-FastModel-LM3S811EVB-Nano/tree/aece7cf7568fa1697be3a3f593131c7a20d1cc3d)提供 M3Sample.lisa、.sgcanvas、.sgproj 和 README。工程引用 $(PVLIB_HOME)/etc/sglib.sgrepo，默认配置为 Linux GCC 9.3 或 Windows VC2017。LISA 指定 ARMCortexM3CT、50 MHz、64 KiB ROM、8 KiB RAM、UART1 地址 0x4000d000、外部中断 6 及 Telnet 起始端口 6000。运行该工程需要能加载这些组件的 Fast Models 构建环境和可用授权，或者取得兼容的已构建模型及其运行依赖。
+
+本机和 comp-research 的已检查路径中没有找到可用的 simgen 和组件库，仓库检出的版本也没有模型可执行文件。虚拟机根分区剩余约 4.4 GB，未安装软件。没有实际执行许可证检出，不能据此判定机构缺少授权。[Arm 官方说明](https://developer.arm.com/Tools%20and%20Software/Fast%20Models)区分自定义平台构建和固定平台，并提供评估申请入口。同为 Cortex-M3 的其他 FVP 需要重新核对外设和中断映射。取得环境后，应先验证时钟、UART 和中断，再以模型自己的执行跟踪接口采集 MSP、PSP 与异常号。QEMU 插件不能直接加载到 Fast Models。本轮没有生成 Fast Models 数据。
+
 ## 2026-12-18 · 第六轮 活动栈执行跟踪与表 VIII 对照
 
 第五轮代码及实验记录已推送至 [1d40e00](https://github.com/le-monde-bleu/tinkertoy-rs/commit/1d40e00)。本轮对第三、四轮的 12 个功能版 ELF 逐个核对 SHA-256，用 QEMU 插件逐指令跟踪栈指针，未改固件。每个组合有三次通过协议校验的独立冷启动。见[采集与离线复算](docs/ACTIVE_STACK.md)、[逐次数据和分项差值](results/2026-12-18-active/comparison.csv)、[各栈峰值和指令位置](results/2026-12-18-active/summary.json)。
