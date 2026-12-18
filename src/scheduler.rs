@@ -164,6 +164,17 @@ impl<const N: usize, const L: usize> Ready for Linked<N, L> {
         self.links[id] = None;
     }
 }
+/// Proof that no transition has occurred since the scheduler was constructed.
+/// No public conversion from an arbitrary scheduler or mutable access.
+pub struct Fresh<S>(S);
+impl<S> Fresh<S> {
+    pub fn profile<H>(self) -> Fresh<assembly::Assembler<S, H>> {
+        Fresh(assembly::Assembler::new(self.0))
+    }
+    pub(crate) fn consume(self) -> S {
+        self.0
+    }
+}
 pub struct Multi<
     const N: usize,
     const LEVELS: usize,
@@ -206,12 +217,21 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Fits<N, L>> Mul
 impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready, D: Rank<L>, B: Budget>
     Multi<N, L, P, R, Q, D, B>
 {
+    pub fn fresh(slice: B, rules: R, queues: Q) -> Fresh<Self>
+    where
+        Q: Fits<N, L>,
+    {
+        Fresh(Self::with_storage(slice, rules, queues))
+    }
     pub fn with_storage(slice: B, rules: R, queues: Q) -> Self
     where
         Q: Fits<N, L>,
     {
         assert!(queues.top().is_none());
-        assert!(L > 0 && slice.read() != Some(0));
+        const {
+            assert!(L > 0);
+        }
+        assert!(slice.read() != Some(0));
         Self {
             rules,
             states: [State::Vacant; N],

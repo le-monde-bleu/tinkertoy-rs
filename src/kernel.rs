@@ -78,7 +78,7 @@ impl<T, P: Policy<T>, H: OnCreate<T, P>, const N: usize> Kernel<T, P, H, N> {
             self.running = Some(event);
             return Ok(());
         };
-        if self.len == N {
+        if self.len >= N {
             return Err(event);
         }
         if H::preempt(&event, current) {
@@ -115,8 +115,13 @@ impl<T, P: Policy<T>, H: OnCreate<T, P>, const N: usize> Kernel<T, P, H, N> {
         }
         let first = self.ready[0].take();
         self.len -= 1;
-        for i in 0..self.len {
-            self.ready[i] = self.ready[i + 1].take()
+        // Both indices are inside the array by construction. Stop at
+        // the active prefix, even for a capacity much larger than len.
+        for i in 1..N {
+            if i > self.len {
+                break;
+            }
+            self.ready[i - 1] = self.ready[i].take()
         }
         first
     }

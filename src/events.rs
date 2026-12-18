@@ -12,7 +12,10 @@ pub struct Registry<const N: usize> {
 }
 impl<const N: usize> Registry<N> {
     pub fn new(entries: [usize; N]) -> Self {
-        assert!(N > 0 && N <= 256 && entries[0] != 0);
+        const {
+            assert!(N > 0 && N <= 256);
+        }
+        assert!(entries[0] != 0);
         Self { entries }
     }
     pub fn lookup(&self, id: Id) -> Option<usize> {

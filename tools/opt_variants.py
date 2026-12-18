@@ -1,5 +1,7 @@
 """One-factor builds against the Safe Rust baseline, in a private target folder."""
 
+import io
+import tarfile
 import json
 import shutil
 import subprocess as sp
@@ -31,8 +33,14 @@ def sizes(image):
 
 
 def build(root):
-    for folder in ("src", "examples", "ia32"):
-        shutil.copytree(folder, root / folder)
+    # The historical ablation must not pick up later firmware changes.
+    revision = "9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3"
+    archive = sp.check_output(["git", "archive", revision, "src", "examples", "ia32"])
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        frozen = {m.name: tar.extractfile(m).read() for m in tar if m.isfile()}
+    for name, data in frozen.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_bytes(data)
     for file in (
         "Cargo.toml",
         "Cargo.lock",
@@ -53,7 +61,7 @@ def build(root):
     result = {}
     board = "examples/board/mod.rs"
     old = original(board)
-    new = Path(board).read_text()
+    new = frozen[board].decode()
     single = new[
         new.index("    // valid() already") : new.index(
             "    let slot = (sp - bottom())"
@@ -107,10 +115,10 @@ def build(root):
         ):
             file = "ia32/" + name + ".rs"
             (root / file).write_text(
-                Path(file).read_text() if use_checks else original(file)
+                frozen[file].decode() if use_checks else original(file)
             )
         file = "src/task.rs"
-        (root / file).write_text(Path(file).read_text() if inline else original(file))
+        (root / file).write_text(frozen[file].decode() if inline else original(file))
         run(root, sys.executable, "tools/ia32.py", "--build")
         result.setdefault(key, {})["ia32"] = {
             p.stem: sizes(p) for p in sorted((root / "target/ia32").glob("*.elf"))

@@ -12,7 +12,11 @@ root.mkdir(exist_ok=True)
 out = Path(
     "results/2026-12-18-safe/arm"
     if "--safe" in sys.argv
-    else "results/2026-12-18-opt/arm"
+    else (
+        "results/2026-12-18-opt/arm"
+        if "--opt" in sys.argv
+        else "results/2026-12-19-checks/arm"
+    )
 )
 rows = {}
 for name, features in [

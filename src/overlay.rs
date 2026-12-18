@@ -21,6 +21,9 @@ pub struct Token<'a, const S: usize> {
 }
 impl<'a, const S: usize> FastList<'a, S> {
     pub fn new(data: &'a mut [u8]) -> Self {
+        const {
+            assert!(S >= 4);
+        }
         Self::try_new(data).expect("invalid fixed pool")
     }
     pub fn try_new(data: &'a mut [u8]) -> Option<Self> {

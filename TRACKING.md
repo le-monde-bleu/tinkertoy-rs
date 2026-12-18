@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-19 · R0–R9 运行时检查来源与资源开销
+
+基线 9dd8b9d。常量配置在编译期验证，复用已验证的任务、绑定和接收者，保留动态状态和外部输入校验。ARM Monitor、Actuator、Gateway 分别节省 50、74、796 B Flash，活动内核栈均从 72 降至 64 B。Gateway 最大单项收益来自应用层避免重复 UTF-8 验证。六种生命周期配置启动栈和活动内核栈均未增加。IA-32 七个镜像 PT_LOAD 文件字节减少 8–1136 B。unsafe 覆盖仍为 103 行。
+
+Monitor 全程指令中位数增加 1.85%。保留 R2、R7 负结果、动态策略启动栈回退及串口提前发送失败记录。详见[实验设计、归因和复核](docs/RUNTIME_CHECKS.md)、[单项结果](results/2026-12-19-checks/sizes.csv)和[验证日志](results/2026-12-19-checks/validation.txt)。
+
 ## 2026-12-18 · Safe Rust 重构后的资源回归优化
 
 以 514cd33 为基线。ARM Gateway 新增的两个断言字符串占 256 B，保留边界检查并复用串口 PANIC 路径后 Flash 从 8784 降到 8172 B。Actuator 单栈配置省去重复的栈槽计算，handle 少保存一个寄存器且局部栈减少 4 B，活动内核栈从 80 恢复到 72 B。IA-32 精简失败路径并内联 X86Call 参数读写，七个镜像的 PT_LOAD 文件大小各减 64–5436 B，均低于重构前。

@@ -1,7 +1,8 @@
 """QEMU LM3S811EVB, UART1 via loopback. No network service is exposed externally."""
 
 import socket, struct, subprocess, time, sys, statistics, json
-from measure import layout, dump
+from measure import layout, dump, connect_qmp, ELFFile
+import re
 from pathlib import Path
 from contextlib import contextmanager
 from time import perf_counter_ns
@@ -49,6 +50,29 @@ def pc_device(role):
             if proc.poll() is None:
                 proc.terminate()
             proc.wait(timeout=5)
+
+
+def wait_gateway(proc, image):
+    # UART1 carries no boot banner on this firmware. Host delay alone may
+    # expire before PL011 initialization, particularly with tracing enabled.
+    with image.open("rb") as file:
+        table = ELFFile(file).get_section_by_name(".symtab")
+        (idle,) = [
+            sym
+            for sym in table.iter_symbols()
+            if "5board4idle" in sym.name and sym["st_info"]["type"] == "STT_FUNC"
+        ]
+        lo = idle["st_value"] & ~1
+        hi = lo + idle["st_size"]
+    command = connect_qmp(proc)
+    until = time.monotonic() + 5
+    while time.monotonic() < until:
+        regs = command("human-monitor-command", **{"command-line": "info registers"})
+        match = re.search(r"R15=([0-9a-fA-F]+)", regs)
+        if match and lo <= int(match[1], 16) < hi:
+            return command
+        time.sleep(0.01)
+    raise TimeoutError("Gateway did not reach its idle loop")
 
 
 @contextmanager
@@ -119,13 +143,23 @@ def device(version, role, console=None, probe=None):
                     time.sleep(getattr(probe, "startup_delay", 0.15))
                     if proc.poll() != None:
                         raise RuntimeError(proc.returncode)
+                    command = (
+                        wait_gateway(proc, image)
+                        if (version, role) == ("rust", "gateway")
+                        else None
+                    )
                     try:
                         yield sock
                     finally:
                         time.sleep(0.05)
                         if proc.poll() is None:
                             target = image if probe is None else probe.snapshot
-                            dump(proc, target, 65536 if version == "zephyr" else 8192)
+                            dump(
+                                proc,
+                                target,
+                                65536 if version == "zephyr" else 8192,
+                                command,
+                            )
                             if hasattr(probe, "finish"):
                                 probe.finish(proc)
             finally:

@@ -25,9 +25,9 @@ pub fn controller() -> Tasks {
     } else {
         Backend::new(fifo)
     };
-    Controller::assemble(
+    Controller::from_fresh(
         Allocator::new(FreeList::new(SIZE * COUNT)),
-        Multi::assemble(SLICE as u16, RoundRobin, queues),
+        Multi::fresh(SLICE as u16, RoundRobin, queues),
     )
 }
 pub extern "C" fn worker() -> ! {

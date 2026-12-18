@@ -4,6 +4,17 @@ use crate::task::{Dedicated, Task};
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub struct Id(pub u8);
+impl Id {
+    /// Static service slots, never truncate a raw syscall argument.
+    pub fn service(n: u32) -> Option<Self> {
+        match n {
+            1 => Some(Self(1)),
+            2 => Some(Self(2)),
+            3 => Some(Self(3)),
+            _ => None,
+        }
+    }
+}
 impl Priority for Id {
     fn priority(&self) -> u8 {
         self.0
@@ -136,20 +147,16 @@ impl Workers {
     pub fn drain_into(
         &mut self,
         buf: &mut [core::mem::MaybeUninit<u8>],
-        mut read: impl FnMut() -> Option<u8>,
+        read: impl FnMut() -> Option<u8>,
     ) -> Result<Option<usize>, ReceiveError> {
-        let id = *self.wait.current().ok_or(ReceiveError::Idle)?;
-        let io = &mut self.threads[id].io;
-        if buf.as_ptr() as usize != io.addr || buf.len() != io.size || io.done >= io.size {
-            return Err(ReceiveError::WrongBuffer);
-        }
-        for slot in &mut buf[io.done..] {
-            let Some(byte) = read() else { return Ok(None) };
-            slot.write(byte);
-            io.done += 1;
-        }
-        self.finish_receive(id);
-        Ok(Some(id))
+        self.receiver()
+            .ok_or(ReceiveError::Idle)?
+            .drain_into(buf, read)
+    }
+    #[inline]
+    pub fn receiver(&mut self) -> Option<Receiver<'_>> {
+        let id = *self.wait.current()?;
+        Some(Receiver { workers: self, id })
     }
     fn finish_receive(&mut self, id: usize) {
         self.wait.leave();
@@ -166,5 +173,37 @@ impl Workers {
         }
         self.finish_receive(id);
         Some(id)
+    }
+}
+
+/// Exclusive, single-use view of the current waiter. No borrow survives an IRQ.
+pub struct Receiver<'a> {
+    workers: &'a mut Workers,
+    id: usize,
+}
+impl Receiver<'_> {
+    #[inline]
+    pub fn destination(&self) -> (usize, usize, usize, usize) {
+        let t = &self.workers.threads[self.id];
+        (self.id, t.stack.sp, t.io.addr, t.io.size)
+    }
+    #[inline]
+    pub fn drain_into(
+        self,
+        buf: &mut [core::mem::MaybeUninit<u8>],
+        mut read: impl FnMut() -> Option<u8>,
+    ) -> Result<Option<usize>, ReceiveError> {
+        let id = self.id;
+        let io = &mut self.workers.threads[id].io;
+        if buf.as_ptr() as usize != io.addr || buf.len() != io.size || io.done >= io.size {
+            return Err(ReceiveError::WrongBuffer);
+        }
+        for slot in &mut buf[io.done..] {
+            let Some(byte) = read() else { return Ok(None) };
+            slot.write(byte);
+            io.done += 1;
+        }
+        self.workers.finish_receive(id);
+        Ok(Some(id))
     }
 }

@@ -7,7 +7,13 @@ base = "6defedb3699375580b0efddd0a2c7b974ac62aee"
 roots = ["src", "examples/board", "ia32"]
 safe = "514cd33f71547ddd0695f52873d47badb975d1af"
 historical = "--safe" in sys.argv
-out = Path("results/2026-12-18-safe" if historical else "results/2026-12-18-opt")
+opt = "9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3"
+previous = "--opt" in sys.argv
+out = Path("results") / (
+    "2026-12-18-safe"
+    if historical
+    else "2026-12-18-opt" if previous else "2026-12-19-checks"
+)
 
 
 def count(raw):
@@ -54,11 +60,6 @@ def record(file, data):
     assert path.read_text(encoding="utf8") == data, path
 
 
-stream = io.StringIO()
-w = csv.writer(stream, lineterminator="\n")
-w.writerow("version path sloc keyword_lines block_lines covered_lines spans".split())
-
-
 def snapshot(revision):
     archive = sp.check_output(["git", "archive", revision, *roots])
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
@@ -69,32 +70,47 @@ def snapshot(revision):
         }
 
 
-if not historical:
-    base = safe
-old = snapshot(base)
-new = (
-    snapshot(safe)
-    if historical
-    else {
-        p.as_posix(): p.read_text(encoding="utf-8-sig")
-        for r in roots
-        for p in Path(r).rglob("*.rs")
-    }
-)
-for version, files in [(base, old), ("after", new)]:
-    rows = []
-    for name, raw in sorted(files.items()):
-        data = count(raw)
-        w.writerow([version, name, *data])
-        rows.append(data[:4])
-    totals = list(map(sum, zip(*rows)))
-    w.writerow([version, "TOTAL", *totals, ""])
-    print(version, totals, round(100 * totals[-1] / totals[0], 3))
-    if files is old:
-        assert totals == ([4309, 45, 73, 285] if historical else [4448, 58, 63, 103])
-        limits = dict(zip(sorted(files), rows))
-    elif not historical:
-        for name, counts in zip(sorted(files), rows):
-            limit = limits.get(name, [0] * 4)
-            assert all(n <= cap for n, cap in zip(counts[1:], limit[1:])), name
-record("unsafe.csv", stream.getvalue())
+if __name__ == "__main__":
+    stream = io.StringIO()
+    w = csv.writer(stream, lineterminator="\n")
+    w.writerow(
+        "version path sloc keyword_lines block_lines covered_lines spans".split()
+    )
+
+    if not historical:
+        base = safe if previous else opt
+    old = snapshot(base)
+    new = (
+        snapshot(safe)
+        if historical
+        else (
+            snapshot(opt)
+            if previous
+            else {
+                p.as_posix(): p.read_text(encoding="utf-8-sig")
+                for r in roots
+                for p in Path(r).rglob("*.rs")
+            }
+        )
+    )
+    for version, files in [(base, old), ("after", new)]:
+        rows = []
+        for name, raw in sorted(files.items()):
+            data = count(raw)
+            w.writerow([version, name, *data])
+            rows.append(data[:4])
+        totals = list(map(sum, zip(*rows)))
+        w.writerow([version, "TOTAL", *totals, ""])
+        print(version, totals, round(100 * totals[-1] / totals[0], 3))
+        if files is old:
+            assert totals == (
+                [4309, 45, 73, 285]
+                if historical
+                else [4448 if previous else 4471, 58, 63, 103]
+            )
+            limits = dict(zip(sorted(files), rows))
+        elif not historical:
+            for name, counts in zip(sorted(files), rows):
+                limit = limits.get(name, [0] * 4)
+                assert all(n <= cap for n, cap in zip(counts[1:], limit[1:])), name
+    record("unsafe.csv" if historical or previous else "modules.csv", stream.getvalue())

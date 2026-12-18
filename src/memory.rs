@@ -177,7 +177,10 @@ pub type Bounded<const S: usize, const F: bool, const W: usize = 1> = Pool<S, F,
 impl<const S: usize, const F: bool, const W: usize, const E: bool> Pool<S, F, W, E> {
     pub fn new(count: u32) -> Self {
         let count = count as usize;
-        assert!(count.div_ceil(32) <= W && S != 0 && S.checked_mul(count).is_some());
+        const {
+            assert!(S != 0);
+        }
+        assert!(count.div_ceil(32) <= W && S.checked_mul(count).is_some());
         Self {
             free: BitVector::new(count, true),
         }
@@ -221,12 +224,15 @@ pub struct Buddy<const BYTES: usize> {
     capacity: usize,
 }
 impl<const B: usize> Buddy<B> {
-    pub fn new(unit: usize, leaves: usize) -> Self {
+    pub const fn new(unit: usize, leaves: usize) -> Self {
         assert!(unit.is_power_of_two() && leaves.is_power_of_two() && leaves <= B * 4);
         Self {
             bits: [0; B],
             unit,
-            capacity: unit.checked_mul(leaves).unwrap(),
+            capacity: match unit.checked_mul(leaves) {
+                Some(n) => n,
+                None => panic!("buddy capacity overflow"),
+            },
         }
     }
     fn status(&self, i: usize, len: usize) -> Node {

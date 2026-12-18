@@ -109,13 +109,13 @@ fn region(sp: usize, id: usize, p: usize, n: usize) -> bool {
 }
 #[cfg(gateway)]
 fn receive_bytes(workers: &mut tinkertoy_rs::runtime::Workers) -> Option<usize> {
-    let (id, addr, len) = workers.destination()?;
-    let sp = workers.threads[id].stack.sp;
+    let receiver = workers.receiver()?;
+    let (id, sp, addr, len) = receiver.destination();
     require(sp >= top(id) - SIZE && region(sp, id, addr, len));
     // SAFETY: the blocked task lent this buffer to the receive syscall.
     // Its stack cannot resume during this interrupt, and no frame overlaps it.
     let bytes = unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };
-    workers
+    receiver
         .drain_into(bytes, || (input(0x3fd) & 1 != 0).then(|| input(0x3f8)))
         .unwrap_or_else(|_| fatal())
 }

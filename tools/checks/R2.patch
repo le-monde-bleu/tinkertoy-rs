@@ -1,0 +1,52 @@
+--- a/src/controller.rs
++++ b/src/controller.rs
+@@ -119,4 +119,15 @@
+     NotFound,
+     NotRunnable,
++}
++// The bound travels with a validated priority. Dynamic task properties can
++// have a stricter range than the scheduling policy.
++struct Level<const L: usize>(u8);
++impl<const L: usize> Level<L> {
++    fn checked<T: Properties>(value: u8) -> Result<Self, Failure> {
++        if value as usize >= L || !T::accepts(value) {
++            return Err(Failure::InvalidLevel);
++        }
++        Ok(Self(value))
++    }
+ }
+ pub struct Controller<
+@@ -183,7 +194,5 @@
+             return Err(Failure::NotFound);
+         }
+-        if level as usize >= L || !T::accepts(level) {
+-            return Err(Failure::InvalidLevel);
+-        }
++        let Level(level) = Level::<L>::checked::<T>(level)?;
+         if Some(id) == self.current() {
+             self.schedule.send(SelfPriority(level as usize))
+@@ -232,11 +241,11 @@
+         S: Handle<Create>,
+     {
+-        if level as usize >= L || !T::accepts(level) {
+-            return Err(Failure::InvalidLevel);
+-        }
+-        let id = self
++        let Level(level) = Level::<L>::checked::<T>(level)?;
++        // Borrow the vacant slot itself. Publication cannot index a different task.
++        let (id, slot) = self
+             .tasks
+-            .iter()
+-            .position(Option::is_none)
++            .iter_mut()
++            .enumerate()
++            .find(|(_, t)| t.is_none())
+             .ok_or(Failure::Full)?;
+         let mut properties = T::build(id as u8, level).ok_or(Failure::InvalidEntry)?;
+@@ -252,5 +261,5 @@
+             return Err(Failure::NotRunnable);
+         }
+-        self.tasks[id] = Some(Task {
++        *slot = Some(Task {
+             stack: Recyclable { sp, allocation },
+             properties,

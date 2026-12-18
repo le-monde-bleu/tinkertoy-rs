@@ -90,15 +90,18 @@ type Engine = Multi<4, 1, true, RoundRobin, Fifo<4>, usize, Clock>;
 #[cfg(all(target_os = "none", feature = "flat-arm", not(feature = "dynamic-arm")))]
 type Engine = Multi<4, 1, true, RoundRobin, Fifo<4>, (), Clock>;
 #[cfg(target_os = "none")]
-fn make_engine() -> Engine {
+// Keep dynamic policy construction out of the boot frame used by the
+// replacement test. Inlining it adds 8 bytes of MSP on Cortex-M3.
+#[cfg_attr(feature = "dynamic-arm", inline(never))]
+fn make_engine() -> tinkertoy_rs::scheduler::Fresh<Engine> {
     #[cfg(all(feature = "fifo-arm", not(feature = "dynamic-arm")))]
     let queues = Fifo::default();
     #[cfg(any(not(feature = "fifo-arm"), feature = "dynamic-arm"))]
     let queues = backend();
     #[cfg(feature = "clockless")]
-    return Engine::with_storage((), RoundRobin, queues);
+    return Engine::fresh((), RoundRobin, queues);
     #[cfg(not(feature = "clockless"))]
-    Engine::with_storage(2, RoundRobin, queues)
+    Engine::fresh(2, RoundRobin, queues)
 }
 #[cfg(all(target_os = "none", feature = "dynamic-arm"))]
 #[inline(never)]
@@ -158,11 +161,9 @@ fn init() -> (State, usize) {
     }
     check_levels();
     let tops = board::stack_tops();
-    let mut c = Tasks::assemble(
-        Allocator::new(FreeList::new(4096)),
-        Assembler::new(make_engine()),
-    );
-    c.create(1024, if SINGLE { 0 } else { 1 }, |_| {
+    let mut c = Tasks::from_fresh(Allocator::new(FreeList::new(4096)), make_engine().profile());
+    const PARENT_LEVEL: u8 = if SINGLE { 0 } else { 1 };
+    c.create_at::<PARENT_LEVEL>(1024, |_| {
         Some(board::frame(tops[0], parent as usize) - board::bottom())
     })
     .unwrap();

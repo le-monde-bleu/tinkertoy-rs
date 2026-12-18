@@ -119,6 +119,33 @@ pub enum Failure {
     NotFound,
     NotRunnable,
 }
+/// Indices come from the vacant-slot search, never from an unchecked syscall.
+struct Slot<const N: usize>(usize);
+impl<const N: usize> Slot<N> {
+    fn vacant<T>(tasks: &[Option<T>; N]) -> Result<Self, Failure> {
+        tasks
+            .iter()
+            .position(Option::is_none)
+            .map(Self)
+            .ok_or(Failure::Full)
+    }
+}
+struct Level<const L: usize>(u8);
+impl<const L: usize> Level<L> {
+    fn checked(n: u8) -> Result<Self, Failure> {
+        if (n as usize) < L {
+            Ok(Self(n))
+        } else {
+            Err(Failure::InvalidLevel)
+        }
+    }
+    const fn fixed<const P: u8>() -> Self {
+        const {
+            assert!((P as usize) < L);
+        }
+        Self(P)
+    }
+}
 pub struct Controller<
     B,
     A,
@@ -136,7 +163,7 @@ impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
     Controller<B, A, N, L, PREEMPT>
 {
     pub fn new(stacks: Allocator<B, A>, slice: u16) -> Self {
-        Self::assemble(stacks, Multi::new(slice))
+        Self::from_empty(stacks, Multi::new(slice))
     }
 }
 impl<
@@ -150,8 +177,17 @@ impl<
     > Controller<B, A, N, L, PREEMPT, S, T>
 {
     pub fn assemble(stacks: Allocator<B, A>, schedule: S) -> Self {
-        assert!(N <= 256 && L <= 256 && schedule.current().is_none());
+        assert!(schedule.current().is_none());
         assert!((0..N).all(|i| schedule.state(i) == Some(State::Vacant)));
+        Self::from_empty(stacks, schedule)
+    }
+    pub fn from_fresh(stacks: Allocator<B, A>, fresh: crate::scheduler::Fresh<S>) -> Self {
+        Self::from_empty(stacks, fresh.consume())
+    }
+    fn from_empty(stacks: Allocator<B, A>, schedule: S) -> Self {
+        const {
+            assert!(N <= 256 && L <= 256);
+        }
         Self {
             stacks,
             tasks: [const { None }; N],
@@ -231,14 +267,32 @@ impl<
     where
         S: Handle<Create>,
     {
-        if level as usize >= L || !T::accepts(level) {
+        self.publish(size, Level::checked(level)?, init)
+    }
+    /// Static priority for the boot task. Properties may impose extra limits.
+    pub fn create_at<const P: u8>(
+        &mut self,
+        size: usize,
+        build: impl FnOnce(&Allocation) -> Option<usize>,
+    ) -> Result<usize, Failure>
+    where
+        S: Handle<Create>,
+    {
+        self.publish(size, Level::fixed::<P>(), |b, _| build(b))
+    }
+    fn publish(
+        &mut self,
+        size: usize,
+        Level(level): Level<L>,
+        init: impl FnOnce(&Allocation, &mut T) -> Option<usize>,
+    ) -> Result<usize, Failure>
+    where
+        S: Handle<Create>,
+    {
+        if !T::accepts(level) {
             return Err(Failure::InvalidLevel);
         }
-        let id = self
-            .tasks
-            .iter()
-            .position(Option::is_none)
-            .ok_or(Failure::Full)?;
+        let Slot(id) = Slot::vacant(&self.tasks)?;
         let mut properties = T::build(id as u8, level).ok_or(Failure::InvalidEntry)?;
         let allocation = self.stacks.allocate(size).ok_or(Failure::NoStack)?;
         let Some(sp) = init(&allocation, &mut properties)

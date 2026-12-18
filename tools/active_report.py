@@ -24,6 +24,12 @@ def replay(meta, raw):
     top = irq + n
     users = {k: a + h for k, (a, h) in stacks.items() if k not in ("irq", "main")}
     table = [(stacks[k][0], end, k) for k, end in users.items()]
+    lifecycle = meta.get("role") == "lifecycle"
+    if lifecycle:
+        # Leave spare slots outside the active map so a switch to one
+        # fails the PSP validation rather than inflating the task count.
+        users = {k: users[k] for k in ("parent", "child")}
+        table = [row for row in table if row[2] in users]
     depth = {}
     peaks = {k: 0 for k in users}
     raw_max = peaks.copy()
@@ -101,7 +107,8 @@ def replay(meta, raw):
         "incomplete trace",
     )
     check(
-        (saves > 0) == (meta["system"] != "zephyr") and counts.get("22", 0) > 0,
+        (saves > 0) == (meta["system"] != "zephyr")
+        and counts.get("11" if lifecycle else "22", 0) > 0,
         "missing IRQ or software saves",
     )
     user = sum(peaks.values())

@@ -1,0 +1,70 @@
+--- a/examples/board/mod.rs
++++ b/examples/board/mod.rs
+@@ -51,5 +51,5 @@
+     let mut heap = Heap::<Constant<8>>::new(arena).unwrap();
+     core::array::from_fn(|_| {
+-        let region = heap.allocate(STACK).unwrap();
++        let region = heap.allocate_fixed::<STACK>().unwrap();
+         addr_of_mut!(SPACE) as usize + region.offset() + STACK
+     })
+--- a/src/heap.rs
++++ b/src/heap.rs
+@@ -133,4 +133,7 @@
+             return None;
+         }
++        self.allocate_aligned(n)
++    }
++    fn allocate_aligned(&mut self, n: usize) -> Option<Region<'a>> {
+         let i = self.get_free(n)?;
+         self.mark_used(i, n);
+@@ -151,2 +154,12 @@
+     }
+ }
++
++impl<'a, const A: usize> Heap<'a, crate::memory::Constant<A>> {
++    /// Exact aligned requests avoid rounding. Capacity is still dynamic.
++    pub fn allocate_fixed<const SIZE: usize>(&mut self) -> Option<Region<'a>> {
++        const {
++            assert!(A > 0 && SIZE > 0 && SIZE % A == 0);
++        }
++        self.allocate_aligned(SIZE)
++    }
++}
+--- a/src/memory.rs
++++ b/src/memory.rs
+@@ -178,5 +178,8 @@
+     pub fn new(count: u32) -> Self {
+         let count = count as usize;
+-        assert!(count.div_ceil(32) <= W && S != 0 && S.checked_mul(count).is_some());
++        const {
++            assert!(S != 0);
++        }
++        assert!(count.div_ceil(32) <= W && S.checked_mul(count).is_some());
+         Self {
+             free: BitVector::new(count, true),
+@@ -222,10 +225,13 @@
+ }
+ impl<const B: usize> Buddy<B> {
+-    pub fn new(unit: usize, leaves: usize) -> Self {
++    pub const fn new(unit: usize, leaves: usize) -> Self {
+         assert!(unit.is_power_of_two() && leaves.is_power_of_two() && leaves <= B * 4);
+         Self {
+             bits: [0; B],
+             unit,
+-            capacity: unit.checked_mul(leaves).unwrap(),
++            capacity: match unit.checked_mul(leaves) {
++                Some(n) => n,
++                None => panic!("buddy capacity overflow"),
++            },
+         }
+     }
+--- a/src/overlay.rs
++++ b/src/overlay.rs
+@@ -22,4 +22,7 @@
+ impl<'a, const S: usize> FastList<'a, S> {
+     pub fn new(data: &'a mut [u8]) -> Self {
++        const {
++            assert!(S >= 4);
++        }
+         Self::try_new(data).expect("invalid fixed pool")
+     }

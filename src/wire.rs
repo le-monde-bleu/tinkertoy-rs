@@ -1,4 +1,5 @@
 //! Wire formats used by the reference EmulationController (little endian ARM).
+#[cfg(feature = "fmt-http")]
 use core::fmt::{self, Write};
 
 pub const MAGIC: u16 = 0x4657;
@@ -41,15 +42,18 @@ impl Gate {
 }
 
 struct Output<'a>(&'a mut [u8], usize);
+impl Output<'_> {
+    fn append(&mut self, bytes: &[u8]) -> Option<()> {
+        let end = self.1.checked_add(bytes.len())?;
+        self.0.get_mut(self.1..end)?.copy_from_slice(bytes);
+        self.1 = end;
+        Some(())
+    }
+}
+#[cfg(feature = "fmt-http")]
 impl Write for Output<'_> {
     fn write_str(&mut self, s: &str) -> fmt::Result {
-        let end = self.1 + s.len();
-        self.0
-            .get_mut(self.1..end)
-            .ok_or(fmt::Error)?
-            .copy_from_slice(s.as_bytes());
-        self.1 = end;
-        Ok(())
+        self.append(s.as_bytes()).ok_or(fmt::Error)
     }
 }
 /// EmulationController places version in the low bits of a C++ bitfield.
@@ -81,9 +85,9 @@ pub fn translate(frame: &[u8; 32], out: &mut [u8]) -> Option<usize> {
             return None;
         }
         match key {
-            3 => host = Some(core::str::from_utf8(bytes).ok()?),
+            3 => host = Some(bytes),
             7 => port = u16::from_be_bytes(bytes.try_into().ok()?),
-            11 => path = Some(core::str::from_utf8(bytes).ok()?),
+            11 => path = Some(bytes),
             _ => return None,
         }
     }
@@ -91,8 +95,16 @@ pub fn translate(frame: &[u8; 32], out: &mut [u8]) -> Option<usize> {
     let mut dst = Output(out, 0);
     #[cfg(not(feature = "fmt-http"))]
     {
-        for part in [method, " ", path?, " HTTP/1.1\r\nHost: ", host?, ":"] {
-            dst.write_str(part).ok()?;
+        // Host and path are already restricted to printable ASCII.
+        for part in [
+            method.as_bytes(),
+            b" ",
+            path?,
+            b" HTTP/1.1\r\nHost: ",
+            host?,
+            b":",
+        ] {
+            dst.append(part)?;
         }
         let mut decimal = [0u8; 5];
         let mut start = decimal.len();
@@ -104,20 +116,19 @@ pub fn translate(frame: &[u8; 32], out: &mut [u8]) -> Option<usize> {
                 break;
             }
         }
-        let n = decimal.len() - start;
-        dst.0
-            .get_mut(dst.1..dst.1 + n)?
-            .copy_from_slice(&decimal[start..]);
-        dst.1 += n;
-        dst.write_str("\r\n\r\n").ok()?;
+        dst.append(&decimal[start..])?;
+        dst.append(b"\r\n\r\n")?;
     }
     #[cfg(feature = "fmt-http")]
     write!(
         dst,
         "{} {} HTTP/1.1\r\nHost: {}:{}\r\n\r\n",
-        method, path?, host?, port
+        method,
+        core::str::from_utf8(path?).ok()?,
+        core::str::from_utf8(host?).ok()?,
+        port
     )
     .ok()?;
-    dst.0.get_mut(dst.1..dst.1 + 4)?.copy_from_slice(payload);
-    Some(dst.1 + 4)
+    dst.append(payload)?;
+    Some(dst.1)
 }

@@ -1,0 +1,171 @@
+2026-12-19 | Rust 1.82.0 | QEMU 9.2.4 Cortex-M3 | v86 IA-32
+Selected terminal output. The ELF files and raw traces are in the per-stage archives.
+R8 original fixed-delay launch attempts (first two timed out, no UART log for these attempts):
+target\r8-gateway-0-0 timeout
+target\r8-gateway-0-1 timeout
+target\r8-gateway-0-2 2103509 74329 PASS
+
+[PASS] cargo fmt --check
+
+[PASS] cargo test --quiet
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+[PASS] cargo test --all-features --quiet
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+[PASS] cargo clippy --all-targets --all-features -- -D warnings
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.31s
+
+[PASS] cargo clippy --release --target thumbv7m-none-eabi --features retain-arm,clockless --example lifecycle -- -D warnings
+Finished `release` profile [optimized] target(s) in 3.37s
+
+[PASS] cargo clippy --release --target thumbv7m-none-eabi --features print-probe --example lifecycle --example sensor --example actuator --example gateway -- -D warnings
+Finished `release` profile [optimized] target(s) in 3.22s
+
+[PASS] python tools/audit/run.py --host --write
+
+[PASS] python tools/audit/run.py --host
+
+[PASS] python tools/round12/compare.py
+
+[PASS] python tools/assembly/run.py
+24 profiles match
+constraints verified
+
+[PASS] python tools/checks/negative.py
+events valid compiled, invalid rejected E0080
+levels valid compiled, invalid rejected E0080
+task capacity valid compiled, invalid rejected E0080
+priority valid compiled, invalid rejected E0080
+pool valid compiled, invalid rejected E0080
+alignment valid compiled, invalid rejected E0080
+fresh valid compiled, invalid rejected E0423
+receiver valid compiled, invalid rejected E0499
+
+[PASS] python tools/opt_report.py
+rust immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+rust split ['pass', 'pass', 'pass']
+rust soil ['pass', 'pass', 'pass']
+rust burst ['pass', 'pass', 'pass']
+rust water ['pass', 'pass', 'pass']
+
+[PASS] python tools/acceptance/verify.py
+PASS matched images and application snapshots
+PASS: 36 instruction traces and Table VIII deltas
+PASS: 36 boots, 180 SRAM snapshots, 234 stack observations
+cpp immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+cpp water ['pass', 'empty-reentry', 'pass']
+cpp-uart immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+cpp-uart split ['pass', 'pass', 'pass']
+cpp-uart soil ['pass', 'pass', 'pass']
+cpp-uart burst ['pass', 'pass', 'pass']
+cpp-uart water ['pass', 'pass', 'pass']
+rust-before split ['pass', 'pass', 'pass']
+rust-before soil ['pass', 'pass', 'pass']
+rust-before burst ['pass', 'pass', 'pass']
+rust-before water ['pass', 'pass', 'pass']
+rust immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+rust split ['pass', 'pass', 'pass']
+rust soil ['pass', 'pass', 'pass']
+rust burst ['pass', 'pass', 'pass']
+rust water ['pass', 'pass', 'pass']
+
+[PASS] python tools/checks/wire.py
+532480 cases, 41333 accepted, 491147 rejected
+532480 cases, 41333 accepted, 491147 rejected
+
+[PASS] cargo clippy --release --target thumbv7m-none-eabi --features retain-arm,clockless --example lifecycle -- -D warnings
+Finished `release` profile [optimized] target(s) in 0.78s
+
+[PASS] python tools/ia32.py
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+
+[PASS] python tools/ports.py ia32
+ia32 50/51/30/29 PASS
+ia32 malformed, fragmented, binary and burst PASS
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.46s
+gateway 1 PASS ms min=11.0910 median=11.0910 mean=11.0910 max=11.0910 sd=0.0000
+gateway 10 PASS ms min=5.9682 median=6.1677 mean=6.2936 max=7.2176 sd=0.3558
+three-board controller PASS
+ia32 gateway 1000 min/max/median/mean/sd [4.2595, 15.2202, 5.0764, 5.4249636, 1.177332194240453]
+
+[PASS] python tools/build.py
+Finished `release` profile [optimized] target(s) in 4.38s
+Finished `release` profile [optimized] target(s) in 2.37s
+Finished `release` profile [optimized] target(s) in 2.42s
+
+[PASS] python tools/acceptance/applications.py
+Finished `release` profile [optimized] target(s) in 1.75s
+Finished `release` profile [optimized] target(s) in 1.77s
+Finished `release` profile [optimized] target(s) in 1.79s
+cpp-uart gateway 1000 min/max/median/mean/sd [3.4829, 9.9966, 4.12875, 4.3635586, 0.7142895046870281]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.4782, 10.5513, 4.0901499999999995, 4.3498642, 0.7806552268052523]
+rust monitor pass
+rust actuator pass
+
+[PASS] python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+
+[PASS] python tools/round12/arm.py --write
+Finished `release` profile [optimized] target(s) in 2.44s
+Finished `release` profile [optimized] target(s) in 2.53s
+Finished `release` profile [optimized] target(s) in 2.54s
+Finished `release` profile [optimized] target(s) in 2.48s
+Finished `release` profile [optimized] target(s) in 3.81s
+Finished `release` profile [optimized] target(s) in 3.86s
+
+[PASS] python tools/build.py --probes
+Finished `release` profile [optimized] target(s) in 2.44s
+
+[PASS] python tools/build.py --stack-exp
+Finished `release` profile [optimized] target(s) in 0.14s
+Finished `release` profile [optimized] target(s) in 0.14s
+Finished `release` profile [optimized] target(s) in 0.13s
+
+[PASS] python tools/probes.py
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+
+[INITIAL] UART, fixed 150 ms Gateway delay, R9: 19/20
+[RETEST] QMP Gateway idle check, R0 and R9: 20/20 each
+rust burst ['pass', 'pass', 'boot-flush']
+[{'name': 'rust-burst-2', 'result': 'boot-flush', 'pc': '0x1e6', 'ipsr': 0, 'tx': 32, 'rx': 0, 'enqueued': 32, 'reads': 31, 'reset': 1, 'final_depth': 0, 'depth_at_last_icr': 0, 'entries': 1, 'exits': 1, 'repend': False}]

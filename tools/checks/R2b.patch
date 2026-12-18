@@ -1,0 +1,95 @@
+--- a/examples/lifecycle.rs
++++ b/examples/lifecycle.rs
+@@ -163,5 +163,11 @@
+         Assembler::new(make_engine()),
+     );
+-    c.create(1024, if SINGLE { 0 } else { 1 }, |_| {
++    c.create_at::<{
++        if SINGLE {
++            0
++        } else {
++            1
++        }
++    }>(1024, |_| {
+         Some(board::frame(tops[0], parent as usize) - board::bottom())
+     })
+--- a/ia32/app_lifecycle.rs
++++ b/ia32/app_lifecycle.rs
+@@ -47,5 +47,5 @@
+         ));
+         let sp = frame(top(0), parent as usize);
+-        s.0.create(SIZE, 1, |_| Some(sp - bottom())).unwrap();
++        s.0.create_at::<1>(SIZE, |_| Some(sp - bottom())).unwrap();
+         (s, sp)
+     }
+--- a/src/controller.rs
++++ b/src/controller.rs
+@@ -119,4 +119,31 @@
+     NotFound,
+     NotRunnable,
++}
++/// Indices come from the vacant-slot search, never from an unchecked syscall.
++struct Slot<const N: usize>(usize);
++impl<const N: usize> Slot<N> {
++    fn vacant<T>(tasks: &[Option<T>; N]) -> Result<Self, Failure> {
++        tasks
++            .iter()
++            .position(Option::is_none)
++            .map(Self)
++            .ok_or(Failure::Full)
++    }
++}
++struct Level<const L: usize>(u8);
++impl<const L: usize> Level<L> {
++    fn checked(n: u8) -> Result<Self, Failure> {
++        if (n as usize) < L {
++            Ok(Self(n))
++        } else {
++            Err(Failure::InvalidLevel)
++        }
++    }
++    const fn fixed<const P: u8>() -> Self {
++        const {
++            assert!((P as usize) < L);
++        }
++        Self(P)
++    }
+ }
+ pub struct Controller<
+@@ -232,12 +259,30 @@
+         S: Handle<Create>,
+     {
+-        if level as usize >= L || !T::accepts(level) {
++        self.publish(size, Level::checked(level)?, init)
++    }
++    /// Static priority for the boot task. Properties may impose extra limits.
++    pub fn create_at<const P: u8>(
++        &mut self,
++        size: usize,
++        build: impl FnOnce(&Allocation) -> Option<usize>,
++    ) -> Result<usize, Failure>
++    where
++        S: Handle<Create>,
++    {
++        self.publish(size, Level::fixed::<P>(), |b, _| build(b))
++    }
++    fn publish(
++        &mut self,
++        size: usize,
++        Level(level): Level<L>,
++        init: impl FnOnce(&Allocation, &mut T) -> Option<usize>,
++    ) -> Result<usize, Failure>
++    where
++        S: Handle<Create>,
++    {
++        if !T::accepts(level) {
+             return Err(Failure::InvalidLevel);
+         }
+-        let id = self
+-            .tasks
+-            .iter()
+-            .position(Option::is_none)
+-            .ok_or(Failure::Full)?;
++        let Slot(id) = Slot::vacant(&self.tasks)?;
+         let mut properties = T::build(id as u8, level).ok_or(Failure::InvalidEntry)?;
+         let allocation = self.stacks.allocate(size).ok_or(Failure::NoStack)?;

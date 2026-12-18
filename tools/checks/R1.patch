@@ -1,0 +1,36 @@
+--- a/src/controller.rs
++++ b/src/controller.rs
+@@ -151,5 +151,8 @@
+ {
+     pub fn assemble(stacks: Allocator<B, A>, schedule: S) -> Self {
+-        assert!(N <= 256 && L <= 256 && schedule.current().is_none());
++        const {
++            assert!(N <= 256 && L <= 256);
++        }
++        assert!(schedule.current().is_none());
+         assert!((0..N).all(|i| schedule.state(i) == Some(State::Vacant)));
+         Self {
+--- a/src/events.rs
++++ b/src/events.rs
+@@ -13,5 +13,8 @@
+ impl<const N: usize> Registry<N> {
+     pub fn new(entries: [usize; N]) -> Self {
+-        assert!(N > 0 && N <= 256 && entries[0] != 0);
++        const {
++            assert!(N > 0 && N <= 256);
++        }
++        assert!(entries[0] != 0);
+         Self { entries }
+     }
+--- a/src/scheduler.rs
++++ b/src/scheduler.rs
+@@ -212,5 +212,8 @@
+     {
+         assert!(queues.top().is_none());
+-        assert!(L > 0 && slice.read() != Some(0));
++        const {
++            assert!(L > 0);
++        }
++        assert!(slice.read() != Some(0));
+         Self {
+             rules,

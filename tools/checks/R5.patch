@@ -1,0 +1,104 @@
+--- a/examples/board/mod.rs
++++ b/examples/board/mod.rs
+@@ -439,7 +439,9 @@
+         }
+         // Drain only while a receiver owns a buffer. Mask RX until a thread blocks.
+-        while w.pending() && reg(Register::Flags) & 16 == 0 {
+-            let (owner, addr, len) = w.destination().unwrap();
+-            let saved = w.threads[owner].stack.sp();
++        while let Some(receiver) = w.receiver() {
++            if reg(Register::Flags) & 16 != 0 {
++                break;
++            }
++            let (owner, saved, addr, len) = receiver.destination();
+             require(
+                 saved >= base(owner)
+@@ -454,5 +456,5 @@
+             let bytes =
+                 unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };
+-            if let Some(done) = w
++            if let Some(done) = receiver
+                 .drain_into(bytes, || {
+                     (reg(Register::Flags) & 16 == 0).then(|| reg(UART) as u8)
+--- a/ia32/apps.rs
++++ b/ia32/apps.rs
+@@ -110,11 +110,11 @@
+ #[cfg(gateway)]
+ fn receive_bytes(workers: &mut tinkertoy_rs::runtime::Workers) -> Option<usize> {
+-    let (id, addr, len) = workers.destination()?;
+-    let sp = workers.threads[id].stack.sp;
++    let receiver = workers.receiver()?;
++    let (id, sp, addr, len) = receiver.destination();
+     require(sp >= top(id) - SIZE && region(sp, id, addr, len));
+     // SAFETY: the blocked task lent this buffer to the receive syscall.
+     // Its stack cannot resume during this interrupt, and no frame overlaps it.
+     let bytes = unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };
+-    workers
++    receiver
+         .drain_into(bytes, || (input(0x3fd) & 1 != 0).then(|| input(0x3f8)))
+         .unwrap_or_else(|_| fatal())
+--- a/src/runtime.rs
++++ b/src/runtime.rs
+@@ -137,18 +137,14 @@
+         &mut self,
+         buf: &mut [core::mem::MaybeUninit<u8>],
+-        mut read: impl FnMut() -> Option<u8>,
++        read: impl FnMut() -> Option<u8>,
+     ) -> Result<Option<usize>, ReceiveError> {
+-        let id = *self.wait.current().ok_or(ReceiveError::Idle)?;
+-        let io = &mut self.threads[id].io;
+-        if buf.as_ptr() as usize != io.addr || buf.len() != io.size || io.done >= io.size {
+-            return Err(ReceiveError::WrongBuffer);
+-        }
+-        for slot in &mut buf[io.done..] {
+-            let Some(byte) = read() else { return Ok(None) };
+-            slot.write(byte);
+-            io.done += 1;
+-        }
+-        self.finish_receive(id);
+-        Ok(Some(id))
++        self.receiver()
++            .ok_or(ReceiveError::Idle)?
++            .drain_into(buf, read)
++    }
++    #[inline]
++    pub fn receiver(&mut self) -> Option<Receiver<'_>> {
++        let id = *self.wait.current()?;
++        Some(Receiver { workers: self, id })
+     }
+     fn finish_receive(&mut self, id: usize) {
+@@ -169,2 +165,34 @@
+     }
+ }
++
++/// Exclusive, single-use view of the current waiter. No borrow survives an IRQ.
++pub struct Receiver<'a> {
++    workers: &'a mut Workers,
++    id: usize,
++}
++impl Receiver<'_> {
++    #[inline]
++    pub fn destination(&self) -> (usize, usize, usize, usize) {
++        let t = &self.workers.threads[self.id];
++        (self.id, t.stack.sp, t.io.addr, t.io.size)
++    }
++    #[inline]
++    pub fn drain_into(
++        self,
++        buf: &mut [core::mem::MaybeUninit<u8>],
++        mut read: impl FnMut() -> Option<u8>,
++    ) -> Result<Option<usize>, ReceiveError> {
++        let id = self.id;
++        let io = &mut self.workers.threads[id].io;
++        if buf.as_ptr() as usize != io.addr || buf.len() != io.size || io.done >= io.size {
++            return Err(ReceiveError::WrongBuffer);
++        }
++        for slot in &mut buf[io.done..] {
++            let Some(byte) = read() else { return Ok(None) };
++            slot.write(byte);
++            io.done += 1;
++        }
++        self.workers.finish_receive(id);
++        Ok(Some(id))
++    }
++}

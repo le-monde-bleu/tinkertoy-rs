@@ -1,0 +1,53 @@
+--- a/examples/board/mod.rs
++++ b/examples/board/mod.rs
+@@ -213,8 +213,12 @@
+     }
+     pub(super) fn post(&mut self, id: Id, sp: usize) -> usize {
+-        if self.handlers.lookup(id).is_none() {
++        let Some(entry) = self.handlers.lookup(id) else {
+             return sp;
+-        }
++        };
++        self.post_bound(id, entry, sp)
++    }
++    fn post_bound(&mut self, id: Id, entry: usize, sp: usize) -> usize {
+         match self.scheduler.post(id, sp) {
++            Ok(Some(event)) if event == id => frame(sp, entry),
+             Ok(Some(event)) => self.start(event, sp),
+             Ok(None) => sp,
+@@ -289,10 +293,14 @@
+             }
+             Request::Service(1) => {
+-                if !(1..=3).contains(&a) || self.handlers.lookup(Id(a as u8)).is_none() {
++                let Some(id) = Id::service(a) else {
+                     f.reply(u32::MAX);
+                     return sp;
+-                }
++                };
++                let Some(entry) = self.handlers.lookup(id) else {
++                    f.reply(u32::MAX);
++                    return sp;
++                };
+                 f.reply(0);
+-                return self.post(Id(a as u8), sp);
++                return self.post_bound(id, entry, sp);
+             }
+             Request::Service(2) => {
+--- a/src/runtime.rs
++++ b/src/runtime.rs
+@@ -5,4 +5,15 @@
+ #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+ pub struct Id(pub u8);
++impl Id {
++    /// Static service slots, never truncate a raw syscall argument.
++    pub fn service(n: u32) -> Option<Self> {
++        match n {
++            1 => Some(Self(1)),
++            2 => Some(Self(2)),
++            3 => Some(Self(3)),
++            _ => None,
++        }
++    }
++}
+ impl Priority for Id {
+     fn priority(&self) -> u8 {

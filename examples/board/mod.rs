@@ -50,7 +50,7 @@ pub(super) fn stack_tops() -> [usize; COUNT] {
     };
     let mut heap = Heap::<Constant<8>>::new(arena).unwrap();
     core::array::from_fn(|_| {
-        let region = heap.allocate(STACK).unwrap();
+        let region = heap.allocate_fixed::<STACK>().unwrap();
         addr_of_mut!(SPACE) as usize + region.offset() + STACK
     })
 }
@@ -212,10 +212,14 @@ impl Device {
         frame(top, self.handlers.lookup(id).unwrap())
     }
     pub(super) fn post(&mut self, id: Id, sp: usize) -> usize {
-        if self.handlers.lookup(id).is_none() {
+        let Some(entry) = self.handlers.lookup(id) else {
             return sp;
-        }
+        };
+        self.post_bound(id, entry, sp)
+    }
+    fn post_bound(&mut self, id: Id, entry: usize, sp: usize) -> usize {
         match self.scheduler.post(id, sp) {
+            Ok(Some(event)) if event == id => frame(sp, entry),
             Ok(Some(event)) => self.start(event, sp),
             Ok(None) => sp,
             Err(_) => {
@@ -288,12 +292,16 @@ impl Mapper<Frame> for Device {
                 f.reply(if ok { 0 } else { u32::MAX });
             }
             Request::Service(1) => {
-                if !(1..=3).contains(&a) || self.handlers.lookup(Id(a as u8)).is_none() {
+                let Some(id) = Id::service(a) else {
                     f.reply(u32::MAX);
                     return sp;
-                }
+                };
+                let Some(entry) = self.handlers.lookup(id) else {
+                    f.reply(u32::MAX);
+                    return sp;
+                };
                 f.reply(0);
-                return self.post(Id(a as u8), sp);
+                return self.post_bound(id, entry, sp);
             }
             Request::Service(2) => {
                 let (parent, next) = self.scheduler.complete().unwrap();
@@ -438,9 +446,11 @@ impl Mapper<Frame> for Gateway {
             _ => output(r, f),
         }
         // Drain only while a receiver owns a buffer. Mask RX until a thread blocks.
-        while w.pending() && reg(Register::Flags) & 16 == 0 {
-            let (owner, addr, len) = w.destination().unwrap();
-            let saved = w.threads[owner].stack.sp();
+        while let Some(receiver) = w.receiver() {
+            if reg(Register::Flags) & 16 != 0 {
+                break;
+            }
+            let (owner, saved, addr, len) = receiver.destination();
             require(
                 saved >= base(owner)
                     && saved <= base(owner) + STACK - 64
@@ -453,7 +463,7 @@ impl Mapper<Frame> for Gateway {
             // excludes the saved frame and expires before the task resumes.
             let bytes =
                 unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };
-            if let Some(done) = w
+            if let Some(done) = receiver
                 .drain_into(bytes, || {
                     (reg(Register::Flags) & 16 == 0).then(|| reg(UART) as u8)
                 })

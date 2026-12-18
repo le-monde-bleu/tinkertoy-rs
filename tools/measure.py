@@ -44,7 +44,7 @@ def layout(image):
         return flash, ram, kernel, users
 
 
-def dump(proc, image, size=8192):
+def connect_qmp(proc):
     def reply():
         while True:
             data = json.loads(proc.stdout.readline())
@@ -62,6 +62,12 @@ def dump(proc, image, size=8192):
 
     reply()
     command("qmp_capabilities")
+    return command
+
+
+def dump(proc, image, size=8192, command=None):
+    if command is None:
+        command = connect_qmp(proc)
     command("stop")
     path = image.with_suffix(".ram")
     command("pmemsave", val=BASE, size=size, filename=path.as_posix())

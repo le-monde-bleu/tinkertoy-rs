@@ -1,0 +1,93 @@
+--- a/examples/lifecycle.rs
++++ b/examples/lifecycle.rs
+@@ -91,5 +91,5 @@
+ type Engine = Multi<4, 1, true, RoundRobin, Fifo<4>, (), Clock>;
+ #[cfg(target_os = "none")]
+-fn make_engine() -> Engine {
++fn make_engine() -> tinkertoy_rs::scheduler::Fresh<Engine> {
+     #[cfg(all(feature = "fifo-arm", not(feature = "dynamic-arm")))]
+     let queues = Fifo::default();
+@@ -97,7 +97,7 @@
+     let queues = backend();
+     #[cfg(feature = "clockless")]
+-    return Engine::with_storage((), RoundRobin, queues);
++    return Engine::fresh((), RoundRobin, queues);
+     #[cfg(not(feature = "clockless"))]
+-    Engine::with_storage(2, RoundRobin, queues)
++    Engine::fresh(2, RoundRobin, queues)
+ }
+ #[cfg(all(target_os = "none", feature = "dynamic-arm"))]
+@@ -159,8 +159,5 @@
+     check_levels();
+     let tops = board::stack_tops();
+-    let mut c = Tasks::assemble(
+-        Allocator::new(FreeList::new(4096)),
+-        Assembler::new(make_engine()),
+-    );
++    let mut c = Tasks::from_fresh(Allocator::new(FreeList::new(4096)), make_engine().profile());
+     c.create(1024, if SINGLE { 0 } else { 1 }, |_| {
+         Some(board::frame(tops[0], parent as usize) - board::bottom())
+--- a/ia32/policies.rs
++++ b/ia32/policies.rs
+@@ -26,7 +26,7 @@
+         Backend::new(fifo)
+     };
+-    Controller::assemble(
++    Controller::from_fresh(
+         Allocator::new(FreeList::new(SIZE * COUNT)),
+-        Multi::assemble(SLICE as u16, RoundRobin, queues),
++        Multi::fresh(SLICE as u16, RoundRobin, queues),
+     )
+ }
+--- a/src/controller.rs
++++ b/src/controller.rs
+@@ -137,5 +137,5 @@
+ {
+     pub fn new(stacks: Allocator<B, A>, slice: u16) -> Self {
+-        Self::assemble(stacks, Multi::new(slice))
++        Self::from_empty(stacks, Multi::new(slice))
+     }
+ }
+@@ -153,4 +153,13 @@
+         assert!(N <= 256 && L <= 256 && schedule.current().is_none());
+         assert!((0..N).all(|i| schedule.state(i) == Some(State::Vacant)));
++        Self::from_empty(stacks, schedule)
++    }
++    pub fn from_fresh(stacks: Allocator<B, A>, fresh: crate::scheduler::Fresh<S>) -> Self {
++        Self::from_empty(stacks, fresh.consume())
++    }
++    fn from_empty(stacks: Allocator<B, A>, schedule: S) -> Self {
++        const {
++            assert!(N <= 256 && L <= 256);
++        }
+         Self {
+             stacks,
+--- a/src/scheduler.rs
++++ b/src/scheduler.rs
+@@ -163,4 +163,15 @@
+         }
+         self.links[id] = None;
++    }
++}
++/// Proof that no transition has occurred since the scheduler was constructed.
++/// No public conversion from an arbitrary scheduler or mutable access.
++pub struct Fresh<S>(S);
++impl<S> Fresh<S> {
++    pub fn profile<H>(self) -> Fresh<assembly::Assembler<S, H>> {
++        Fresh(assembly::Assembler::new(self.0))
++    }
++    pub(crate) fn consume(self) -> S {
++        self.0
+     }
+ }
+@@ -207,4 +218,10 @@
+     Multi<N, L, P, R, Q, D, B>
+ {
++    pub fn fresh(slice: B, rules: R, queues: Q) -> Fresh<Self>
++    where
++        Q: Fits<N, L>,
++    {
++        Fresh(Self::with_storage(slice, rules, queues))
++    }
+     pub fn with_storage(slice: B, rules: R, queues: Q) -> Self
+     where

@@ -41,6 +41,8 @@ def describe(system, role, variant=None):
             if len(users) == 1
             else ["idle", "translator1", "translator2", "translator3"]
         )
+        if role == "lifecycle":
+            labels = ["parent", "child", "unused2", "unused3"]
         regions = {
             k: [BASE + lo, hi - lo]
             for k, (lo, hi) in zip(labels + ["irq"], users + [kernel], strict=True)
@@ -65,7 +67,7 @@ def describe(system, role, variant=None):
         system=system,
         role=role,
         sha256=sha,
-        original=sha == reference[system][role]["sha256"],
+        original=role != "lifecycle" and sha == reference[system][role]["sha256"],
         stacks=regions,
         save=save[0] if save else 0xFFFFFFFF,
     )
@@ -108,7 +110,9 @@ def run(system, role, root, rebuilt, variant=None, cycles=0):
     tr = Trace(root, meta)
     with device(variant or system, role, probe=tr) as sock:
         sock.settimeout(6 if cycles else 25)
-        if role == "gateway":
+        if role == "lifecycle":
+            receive(sock, b"start parent resume exit\n" * 6 + b"PASS\n")
+        elif role == "gateway":
             for i in range(1000):
                 sock.sendall(request(i))
                 receive(sock, response(i))

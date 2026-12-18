@@ -132,6 +132,9 @@ impl<'a, A: Aligner> Heap<'a, A> {
         if n == 0 {
             return None;
         }
+        self.allocate_aligned(n)
+    }
+    fn allocate_aligned(&mut self, n: usize) -> Option<Region<'a>> {
         let i = self.get_free(n)?;
         self.mark_used(i, n);
         Some(self.block_to_region(i))
@@ -148,5 +151,15 @@ impl<'a, A: Aligner> Heap<'a, A> {
         self.mark_free(i);
         self.put_free(i);
         Ok(())
+    }
+}
+
+impl<'a, const A: usize> Heap<'a, crate::memory::Constant<A>> {
+    /// Exact aligned requests avoid rounding. Capacity is still dynamic.
+    pub fn allocate_fixed<const SIZE: usize>(&mut self) -> Option<Region<'a>> {
+        const {
+            assert!(A > 0 && SIZE > 0 && SIZE % A == 0);
+        }
+        self.allocate_aligned(SIZE)
     }
 }

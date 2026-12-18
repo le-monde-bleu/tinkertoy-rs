@@ -46,7 +46,7 @@ impl State {
             2,
         ));
         let sp = frame(top(0), parent as usize);
-        s.0.create(SIZE, 1, |_| Some(sp - bottom())).unwrap();
+        s.0.create_at::<1>(SIZE, |_| Some(sp - bottom())).unwrap();
         (s, sp)
     }
     pub fn current(&self) -> usize {

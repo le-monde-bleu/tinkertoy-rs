@@ -94,7 +94,10 @@ def arm(folder, role):
 
 
 def main():
-    for cmd in [["tools/unsafe_audit.py"], ["tools/round12/arm.py", "--offline"]]:
+    for cmd in [
+        ["tools/unsafe_audit.py", "--opt"],
+        ["tools/round12/arm.py", "--offline", "--opt"],
+    ]:
         subprocess.run([sys.executable, *cmd], check=True, stdout=subprocess.DEVNULL)
     variants = read(opt / "variants.json")
     results = {"arm": {}, "ia32": {}}
