@@ -44,7 +44,7 @@ def layout(image):
         return flash, ram, kernel, users
 
 
-def dump(proc, image):
+def dump(proc, image, size=8192):
     def reply():
         while True:
             data = json.loads(proc.stdout.readline())
@@ -64,7 +64,7 @@ def dump(proc, image):
     command("qmp_capabilities")
     command("stop")
     path = image.with_suffix(".ram")
-    command("pmemsave", val=BASE, size=8192, filename=path.as_posix())
+    command("pmemsave", val=BASE, size=size, filename=path.as_posix())
     image.with_suffix(".regs").write_text(
         command("human-monitor-command", **{"command-line": "info registers"})
     )

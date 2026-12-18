@@ -41,4 +41,35 @@ python tools/ports.py
 - FreeRTOS 使用 LM3S811EVB，静态分配，UART1 中断用任务通知唤醒输入线程，处理线程通过 Event Group 等待事件。Zephyr 使用 qemu_cortex_m3 对应的 LM3S6965EVB，关闭用户空间，输入和处理线程均使用二值信号量。两者共用 [Rust 应用](../rtos/tasks.rs)，C 层负责 RTOS 接口、线程配置及中断注册。
 - 两套 RTOS 各分配四个 1 KiB 应用栈，分别对应一个输入线程和三个处理线程。Monitor 每 100 ms 采样，IA-32 使用约 100 Hz 的 10 个 PIT 节拍。这里加快了采样，未复现 ARM 原始采样周期。模拟器时钟和主机时间不能互换。
 - 网关测量先发送一次预热请求，再依次发送 1,000 个 32 字节请求。逐个校验 54 字节响应，记录主机从发送到读完的毫秒数。只有网关实验用于 RTT 统计。三平台使用不同模拟器或机器型号，结果包含宿主调度、回环传输与串口桥接开销。
-- 汇总按 ELF 的 PT_LOAD 计算文件字节数与装载字节数。RTOS 的静态 RAM 取从 SRAM 起点到最高装载地址末端的跨度，扣除[摘要](../results/2026-12-18-ports/summary.json)列出的栈符号。FreeRTOS 链接脚本保留的 1 KiB MSP 在跨度外。Zephyr 的主线程、空闲、ISR 和应用栈均在跨度内。此处不报告栈实际使用水位。
+- 汇总按 ELF 的 PT_LOAD 计算文件字节数与装载字节数。RTOS 的静态 RAM 取从 SRAM 起点到最高装载地址末端的跨度，扣除[摘要](../results/2026-12-18-ports/summary.json)列出的栈符号。FreeRTOS 链接脚本保留的 1 KiB MSP 在跨度外。Zephyr 的主线程、空闲、ISR 和应用栈均在跨度内。动态栈水位按下一节单独测量。
+
+## 第五轮动态栈水位
+
+复核已归档数据只需 Python 标准库。第一条命令检查正式数据，第二条检查单独归档的试跑数据。
+
+```powershell
+python tools/water_report.py
+python tools/water_report.py --pilot
+```
+
+重做测量需先构建六个 RTOS 镜像，使用项目内 xPack QEMU、arm-none-eabi-gdb 和 .emu 中的 pyelftools。以下命令以新目录为例，已有的完整采样或归档不会被覆盖。
+
+```powershell
+python tools/rtos_water.py --out target/water-new
+python tools/water_report.py --archive target/water-new --out target/water-report
+python tools/water_report.py --out target/water-report
+```
+
+默认核对第四轮的 ELF 哈希。若有意测量另行构建的版本，可给第一条命令加 --rebuilt，汇总会标明各镜像是否匹配。两组测量也可以用 --trial 1 和 --trial 2 分开执行到同一个新目录。各组都包含三种标记和六个镜像，汇总前须完成两组。新构建须保持相同栈大小、符号、启动过程和任务布局。
+
+[采集器](../tools/rtos_water.py)从 ELF 读取栈地址和断点，GDB 经回环地址控制单台 QEMU。GDB 不再自行加载符号，启动日志中的 No executable 提示符合这种用法。FreeRTOS 的 MSP 边界来自向量表首项与 [free.ld](../rtos/free.ld) 预留的 1 KiB。每次保存完整的 8 KiB 或 64 KiB SRAM。
+
+| 快照 | 采集点 |
+|---|---|
+| seed | 任务栈填充后，任务创建前。FreeRTOS 的 MSP 已执行部分启动代码 |
+| boot | 首次进入 run_task，重新填充中断栈之前 |
+| reset | 只重新填充中断栈后，CPU 仍暂停在同一条指令 |
+| ready | 第一次进入空闲线程 |
+| final | 指定负载和响应校验结束，QMP 停机 |
+
+[离线脚本](../tools/water_report.py)检查压缩包 SHA-256 和 CRC、每份快照长度、栈范围和重叠、任务栈初始填充、重新填充前后任务栈内容一致性。stacks.csv 各阶段列为字节跨度。peak 对中断栈取 ready、final 较大值，其他栈取 boot、ready、final 最大值。untouched 为容量减去 peak。summary.json 的 irq_boot 单列重填前的中断栈跨度。原始快照和统计口径见[追踪文档](../TRACKING.md)。

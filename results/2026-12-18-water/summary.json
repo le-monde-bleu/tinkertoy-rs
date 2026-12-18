@@ -1,0 +1,876 @@
+{
+  "freertos": {
+    "monitor": {
+      "sha256": "09a19430b369108ad229b626617a53448527fb7e4e3346cbb7b25307637fae21",
+      "original": true,
+      "regions": {
+        "input": [
+          536871464,
+          1024
+        ],
+        "reader": [
+          536872488,
+          1024
+        ],
+        "dry": [
+          536873512,
+          1024
+        ],
+        "wet": [
+          536874536,
+          1024
+        ],
+        "idle": [
+          536870948,
+          512
+        ],
+        "irq": [
+          536878080,
+          1024
+        ]
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "marker": 165,
+          "idle": 36,
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 568
+        },
+        {
+          "trial": 1,
+          "marker": 90,
+          "idle": 36,
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 568
+        },
+        {
+          "trial": 1,
+          "marker": 195,
+          "idle": 36,
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 568
+        },
+        {
+          "trial": 2,
+          "marker": 165,
+          "idle": 36,
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 568
+        },
+        {
+          "trial": 2,
+          "marker": 90,
+          "idle": 36,
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 568
+        },
+        {
+          "trial": 2,
+          "marker": 195,
+          "idle": 36,
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 568
+        }
+      ],
+      "ranges": {
+        "idle": [
+          36,
+          36
+        ],
+        "input": [
+          152,
+          152
+        ],
+        "reader": [
+          144,
+          144
+        ],
+        "dry": [
+          136,
+          136
+        ],
+        "wet": [
+          136,
+          136
+        ],
+        "irq_boot": [
+          128,
+          128
+        ],
+        "irq": [
+          80,
+          80
+        ],
+        "app_sum": [
+          568,
+          568
+        ]
+      }
+    },
+    "actuator": {
+      "sha256": "fb8fbb63bb15cfaac31f371e6c422eb9a51694e1ea61b59f7a7b4affca7d6760",
+      "original": true,
+      "regions": {
+        "input": [
+          536871468,
+          1024
+        ],
+        "open": [
+          536872492,
+          1024
+        ],
+        "empty": [
+          536873516,
+          1024
+        ],
+        "close": [
+          536874540,
+          1024
+        ],
+        "idle": [
+          536870952,
+          512
+        ],
+        "irq": [
+          536878080,
+          1024
+        ]
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "marker": 165,
+          "idle": 40,
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 584
+        },
+        {
+          "trial": 1,
+          "marker": 90,
+          "idle": 40,
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 584
+        },
+        {
+          "trial": 1,
+          "marker": 195,
+          "idle": 40,
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 584
+        },
+        {
+          "trial": 2,
+          "marker": 165,
+          "idle": 40,
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 584
+        },
+        {
+          "trial": 2,
+          "marker": 90,
+          "idle": 40,
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 584
+        },
+        {
+          "trial": 2,
+          "marker": 195,
+          "idle": 40,
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 584
+        }
+      ],
+      "ranges": {
+        "idle": [
+          40,
+          40
+        ],
+        "input": [
+          180,
+          180
+        ],
+        "open": [
+          140,
+          140
+        ],
+        "empty": [
+          132,
+          132
+        ],
+        "close": [
+          132,
+          132
+        ],
+        "irq_boot": [
+          128,
+          128
+        ],
+        "irq": [
+          80,
+          80
+        ],
+        "app_sum": [
+          584,
+          584
+        ]
+      }
+    },
+    "gateway": {
+      "sha256": "95d00bfe62cba37ed7fef61693e5d1f36d798b94672544578f895d3f8c02e7f3",
+      "original": true,
+      "regions": {
+        "input": [
+          536871464,
+          1024
+        ],
+        "translator1": [
+          536872488,
+          1024
+        ],
+        "translator2": [
+          536873512,
+          1024
+        ],
+        "translator3": [
+          536874536,
+          1024
+        ],
+        "idle": [
+          536870948,
+          512
+        ],
+        "irq": [
+          536878080,
+          1024
+        ]
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "marker": 165,
+          "idle": 36,
+          "input": 240,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 296,
+          "irq_boot": 128,
+          "irq": 84,
+          "app_sum": 1072
+        },
+        {
+          "trial": 1,
+          "marker": 90,
+          "idle": 36,
+          "input": 240,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "irq_boot": 128,
+          "irq": 84,
+          "app_sum": 1044
+        },
+        {
+          "trial": 1,
+          "marker": 195,
+          "idle": 36,
+          "input": 240,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "irq_boot": 128,
+          "irq": 84,
+          "app_sum": 1044
+        },
+        {
+          "trial": 2,
+          "marker": 165,
+          "idle": 36,
+          "input": 240,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "irq_boot": 128,
+          "irq": 84,
+          "app_sum": 1044
+        },
+        {
+          "trial": 2,
+          "marker": 90,
+          "idle": 36,
+          "input": 240,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "irq_boot": 128,
+          "irq": 104,
+          "app_sum": 1044
+        },
+        {
+          "trial": 2,
+          "marker": 195,
+          "idle": 36,
+          "input": 240,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "irq_boot": 128,
+          "irq": 80,
+          "app_sum": 1044
+        }
+      ],
+      "ranges": {
+        "idle": [
+          36,
+          36
+        ],
+        "input": [
+          240,
+          240
+        ],
+        "translator1": [
+          268,
+          268
+        ],
+        "translator2": [
+          268,
+          268
+        ],
+        "translator3": [
+          268,
+          296
+        ],
+        "irq_boot": [
+          128,
+          128
+        ],
+        "irq": [
+          80,
+          104
+        ],
+        "app_sum": [
+          1044,
+          1072
+        ]
+      }
+    }
+  },
+  "zephyr": {
+    "monitor": {
+      "sha256": "9526a006ceef9ec8ad0c46e5e7e8307fa42bce86f21a311f7c5efbf654b3b7c7",
+      "original": true,
+      "regions": {
+        "input": [
+          536871984,
+          1024
+        ],
+        "reader": [
+          536873008,
+          1024
+        ],
+        "dry": [
+          536874032,
+          1024
+        ],
+        "wet": [
+          536875056,
+          1024
+        ],
+        "idle": [
+          536877104,
+          256
+        ],
+        "main": [
+          536876080,
+          1024
+        ],
+        "irq": [
+          536877360,
+          2048
+        ]
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "marker": 165,
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 72,
+          "app_sum": 456
+        },
+        {
+          "trial": 1,
+          "marker": 90,
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 72,
+          "app_sum": 456
+        },
+        {
+          "trial": 1,
+          "marker": 195,
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 72,
+          "app_sum": 456
+        },
+        {
+          "trial": 2,
+          "marker": 165,
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 80,
+          "app_sum": 456
+        },
+        {
+          "trial": 2,
+          "marker": 90,
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 80,
+          "app_sum": 456
+        },
+        {
+          "trial": 2,
+          "marker": 195,
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 72,
+          "app_sum": 456
+        }
+      ],
+      "ranges": {
+        "input": [
+          144,
+          144
+        ],
+        "reader": [
+          104,
+          104
+        ],
+        "dry": [
+          104,
+          104
+        ],
+        "wet": [
+          104,
+          104
+        ],
+        "main": [
+          160,
+          160
+        ],
+        "idle": [
+          48,
+          48
+        ],
+        "irq_boot": [
+          216,
+          216
+        ],
+        "irq": [
+          72,
+          80
+        ],
+        "app_sum": [
+          456,
+          456
+        ]
+      }
+    },
+    "actuator": {
+      "sha256": "17f74c4e21a1f84166d10349091e84d46c364e5f08056debe9c9b44c3220ca9d",
+      "original": true,
+      "regions": {
+        "input": [
+          536871984,
+          1024
+        ],
+        "open": [
+          536873008,
+          1024
+        ],
+        "empty": [
+          536874032,
+          1024
+        ],
+        "close": [
+          536875056,
+          1024
+        ],
+        "idle": [
+          536877104,
+          256
+        ],
+        "main": [
+          536876080,
+          1024
+        ],
+        "irq": [
+          536877360,
+          2048
+        ]
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "marker": 165,
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 80,
+          "app_sum": 456
+        },
+        {
+          "trial": 1,
+          "marker": 90,
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 48,
+          "app_sum": 456
+        },
+        {
+          "trial": 1,
+          "marker": 195,
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 48,
+          "app_sum": 456
+        },
+        {
+          "trial": 2,
+          "marker": 165,
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 48,
+          "app_sum": 456
+        },
+        {
+          "trial": 2,
+          "marker": 90,
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 48,
+          "app_sum": 456
+        },
+        {
+          "trial": 2,
+          "marker": 195,
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 48,
+          "app_sum": 456
+        }
+      ],
+      "ranges": {
+        "input": [
+          144,
+          144
+        ],
+        "open": [
+          104,
+          104
+        ],
+        "empty": [
+          104,
+          104
+        ],
+        "close": [
+          104,
+          104
+        ],
+        "main": [
+          160,
+          160
+        ],
+        "idle": [
+          48,
+          48
+        ],
+        "irq_boot": [
+          216,
+          216
+        ],
+        "irq": [
+          48,
+          80
+        ],
+        "app_sum": [
+          456,
+          456
+        ]
+      }
+    },
+    "gateway": {
+      "sha256": "b2d6377fe2ee91331e0c183a64ae319c996fab962e9d119bc025ee6fb3ccd6c4",
+      "original": true,
+      "regions": {
+        "input": [
+          536872080,
+          1024
+        ],
+        "translator1": [
+          536873104,
+          1024
+        ],
+        "translator2": [
+          536874128,
+          1024
+        ],
+        "translator3": [
+          536875152,
+          1024
+        ],
+        "idle": [
+          536877200,
+          256
+        ],
+        "main": [
+          536876176,
+          1024
+        ],
+        "irq": [
+          536877456,
+          2048
+        ]
+      },
+      "runs": [
+        {
+          "trial": 1,
+          "marker": 165,
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 80,
+          "app_sum": 1004
+        },
+        {
+          "trial": 1,
+          "marker": 90,
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 80,
+          "app_sum": 1004
+        },
+        {
+          "trial": 1,
+          "marker": 195,
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 80,
+          "app_sum": 1004
+        },
+        {
+          "trial": 2,
+          "marker": 165,
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 80,
+          "app_sum": 1004
+        },
+        {
+          "trial": 2,
+          "marker": 90,
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 80,
+          "app_sum": 1004
+        },
+        {
+          "trial": 2,
+          "marker": 195,
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "main": 160,
+          "idle": 48,
+          "irq_boot": 216,
+          "irq": 104,
+          "app_sum": 1004
+        }
+      ],
+      "ranges": {
+        "input": [
+          200,
+          200
+        ],
+        "translator1": [
+          268,
+          268
+        ],
+        "translator2": [
+          268,
+          268
+        ],
+        "translator3": [
+          268,
+          268
+        ],
+        "main": [
+          160,
+          160
+        ],
+        "idle": [
+          48,
+          48
+        ],
+        "irq_boot": [
+          216,
+          216
+        ],
+        "irq": [
+          80,
+          104
+        ],
+        "app_sum": [
+          1004,
+          1004
+        ]
+      }
+    }
+  }
+}

@@ -52,7 +52,7 @@ def pc_device(role):
 
 
 @contextmanager
-def device(version, role, console=None):
+def device(version, role, console=None, probe=None):
     if version == "ia32":
         with pc_device(role) as sock:
             yield sock
@@ -86,6 +86,8 @@ def device(version, role, console=None):
             image,
         ]
         args += ["-qmp", "stdio"]
+        if probe is not None:
+            args += probe.options()
         # Advance sleeping CPUs directly to the next tick. Keep the timed Gateway on wall time.
         if (role == "monitor" and version not in ("eval", "stack-exp")) or (
             role == "actuator" and version == "demo"
@@ -110,6 +112,8 @@ def device(version, role, console=None):
                 with sock:
                     sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
                     sock.settimeout(14)
+                    if probe is not None:
+                        probe.prepare()
                     time.sleep(0.15)
                     if proc.poll() != None:
                         raise RuntimeError(proc.returncode)
@@ -118,7 +122,8 @@ def device(version, role, console=None):
                     finally:
                         time.sleep(0.05)
                         if proc.poll() is None:
-                            dump(proc, image)
+                            target = image if probe is None else probe.snapshot
+                            dump(proc, target, 65536 if version == "zephyr" else 8192)
             finally:
                 if proc.poll() is None:
                     proc.terminate()

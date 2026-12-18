@@ -10,6 +10,10 @@
 | [Actuator](examples/actuator.rs) | 共享栈、协作式先进先出 | 开关阀顺序、关阀确认、缺水告警 |
 | [Gateway](examples/gateway.rs) | 独立栈、三个翻译线程和一个空闲线程 | 32 字节请求、部分接收、唤醒和 HTTP 响应 |
 
+## 第五轮动态栈水位
+
+FreeRTOS 和 Zephyr 的六个应用镜像均已测量。见[逐线程结果](results/2026-12-18-water/stacks.csv)、[水位汇总](results/2026-12-18-water/summary.json)和[复测步骤](docs/PORTS.md)。运行 `python tools/water_report.py` 可直接从归档重算 36 次冷启动的结果。
+
 ## 第四轮移植
 
 Monitor、Actuator 和 Gateway 现可在 IA-32/v86、FreeRTOS 和 Zephyr 上独立运行。后两套是依据论文重建的 Rust 对照应用。参见[构建和测试](docs/PORTS.md)、[九个镜像的测量摘要](results/2026-12-18-ports/summary.json)、[控制器和协议日志](results/2026-12-18-ports/run.log)以及[三组原始样本](results/2026-12-18-ports/rtt.csv)。运行 `python tools/verify_ports.py` 可离线检查记录。
