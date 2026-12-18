@@ -9,7 +9,11 @@ from measure import BASE, ELFFile, report
 
 root = Path("target/round12")
 root.mkdir(exist_ok=True)
-out = Path("results/2026-12-18-safe/arm")
+out = Path(
+    "results/2026-12-18-safe/arm"
+    if "--safe" in sys.argv
+    else "results/2026-12-18-opt/arm"
+)
 rows = {}
 for name, features in [
     ("full", ""),

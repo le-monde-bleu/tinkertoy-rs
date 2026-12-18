@@ -14,12 +14,12 @@ fn bottom() -> usize {
     top(0) - SIZE
 }
 extern "C" fn parent() -> ! {
-    assert_eq!(service(8, [SIZE, 3, 0]), u32::MAX);
+    require(service(8, [SIZE, 3, 0]) == u32::MAX);
     for _ in 0..6 {
         let id = service(8, [SIZE, 3, child as usize]);
-        assert_eq!(id, 1);
+        require(id == 1);
         emit(&core::hint::black_box(*b"parent "));
-        assert_eq!(call(11, id as usize, 0), 1);
+        require(call(11, id as usize, 0) == 1);
         emit(&core::hint::black_box(*b"exit\n"));
     }
     #[cfg(dynamic)]
@@ -31,10 +31,10 @@ extern "C" fn child() -> ! {
     let guard = core::hint::black_box([0x55; 16]);
     emit(&core::hint::black_box(*b"start "));
     call(10, 0, 0);
-    assert_eq!(core::hint::black_box(guard), [0x55; 16]);
+    require(core::hint::black_box(guard) == [0x55; 16]);
     emit(&core::hint::black_box(*b"resume "));
     call(2, 0, 0);
-    panic!()
+    fatal()
 }
 impl State {
     pub fn new() -> (Self, usize) {
@@ -56,11 +56,11 @@ impl State {
         #[cfg(dynamic)]
         if self.1 != 0 {
             self.1 -= 1;
-            assert_eq!(self.current(), 0);
+            require(self.current() == 0);
             self.0.save_current(sp - bottom()).unwrap();
             self.0.tick();
             // Tick one keeps the parent. Tick two expires its quantum.
-            assert_eq!(self.current() == 0, self.1 != 0);
+            require((self.current() == 0) == (self.1 != 0));
             return bottom() + self.0.get(self.current()).unwrap().stack.sp;
         }
         sp

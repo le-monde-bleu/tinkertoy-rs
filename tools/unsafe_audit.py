@@ -5,7 +5,9 @@ from pathlib import Path
 
 base = "6defedb3699375580b0efddd0a2c7b974ac62aee"
 roots = ["src", "examples/board", "ia32"]
-out = Path("results/2026-12-18-safe")
+safe = "514cd33f71547ddd0695f52873d47badb975d1af"
+historical = "--safe" in sys.argv
+out = Path("results/2026-12-18-safe" if historical else "results/2026-12-18-opt")
 
 
 def count(raw):
@@ -55,18 +57,30 @@ def record(file, data):
 stream = io.StringIO()
 w = csv.writer(stream, lineterminator="\n")
 w.writerow("version path sloc keyword_lines block_lines covered_lines spans".split())
-archive = sp.check_output(["git", "archive", base, *roots])
-with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
-    old = {
-        m.name: tar.extractfile(m).read().decode("utf-8-sig")
-        for m in tar
-        if m.name.endswith(".rs")
+
+
+def snapshot(revision):
+    archive = sp.check_output(["git", "archive", revision, *roots])
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        return {
+            m.name: tar.extractfile(m).read().decode("utf-8-sig")
+            for m in tar
+            if m.name.endswith(".rs")
+        }
+
+
+if not historical:
+    base = safe
+old = snapshot(base)
+new = (
+    snapshot(safe)
+    if historical
+    else {
+        p.as_posix(): p.read_text(encoding="utf-8-sig")
+        for r in roots
+        for p in Path(r).rglob("*.rs")
     }
-new = {
-    p.as_posix(): p.read_text(encoding="utf-8-sig")
-    for r in roots
-    for p in Path(r).rglob("*.rs")
-}
+)
 for version, files in [(base, old), ("after", new)]:
     rows = []
     for name, raw in sorted(files.items()):
@@ -77,5 +91,10 @@ for version, files in [(base, old), ("after", new)]:
     w.writerow([version, "TOTAL", *totals, ""])
     print(version, totals, round(100 * totals[-1] / totals[0], 3))
     if files is old:
-        assert totals == [4309, 45, 73, 285]
+        assert totals == ([4309, 45, 73, 285] if historical else [4448, 58, 63, 103])
+        limits = dict(zip(sorted(files), rows))
+    elif not historical:
+        for name, counts in zip(sorted(files), rows):
+            limit = limits.get(name, [0] * 4)
+            assert all(n <= cap for n, cap in zip(counts[1:], limit[1:])), name
 record("unsafe.csv", stream.getvalue())

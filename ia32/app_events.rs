@@ -7,7 +7,7 @@ type Schedule = tinkertoy_rs::runtime::Valve;
 const SENSOR: bool = cfg!(monitor);
 fn complete() -> ! {
     call(2, 0, 0);
-    panic!()
+    fatal()
 }
 extern "C" fn reader() -> ! {
     sample(Watch::ForDry)
@@ -29,7 +29,7 @@ extern "C" fn wet() -> ! {
 }
 fn notify(k: u16, handler: usize) -> ! {
     emit(&message(k, 0));
-    assert_eq!(call(0, 1, handler), 0);
+    require(call(0, 1, handler) == 0);
     complete()
 }
 extern "C" fn open() -> ! {

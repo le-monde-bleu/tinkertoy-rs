@@ -121,6 +121,7 @@ pub struct X86Call<'a> {
     pub args: &'a [u32],
 }
 impl Call for X86Call<'_> {
+    #[inline]
     fn argument(&self, n: usize) -> Option<u32> {
         if n == 0 {
             Some(self.frame.eax)
@@ -128,6 +129,7 @@ impl Call for X86Call<'_> {
             self.args.get(n - 1).copied()
         }
     }
+    #[inline]
     fn reply(&mut self, value: u32) {
         self.frame.eax = value
     }

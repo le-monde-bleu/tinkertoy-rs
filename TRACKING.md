@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-18 · Safe Rust 重构后的资源回归优化
+
+以 514cd33 为基线。ARM Gateway 新增的两个断言字符串占 256 B，保留边界检查并复用串口 PANIC 路径后 Flash 从 8784 降到 8172 B。Actuator 单栈配置省去重复的栈槽计算，handle 少保存一个寄存器且局部栈减少 4 B，活动内核栈从 80 恢复到 72 B。IA-32 精简失败路径并内联 X86Call 参数读写，七个镜像的 PT_LOAD 文件大小各减 64–5436 B，均低于重构前。
+
+逐文件 unsafe 覆盖行和显式块保持 103 行和 63 行。主机、C++ 对照、ARM、IA-32 回归通过，九次 ARM 执行跟踪的活动内核栈均为 72 B，20 次 UART 专项通过。见[定位与设计取舍](docs/OPTIMIZATION.md)、[三版资源对照](results/2026-12-18-opt/comparison.json)、[分项实验](results/2026-12-18-opt/variants.json)和[测试记录](results/2026-12-18-opt/validation.txt)。
+
 ## 2026-12-18 · Safe Rust 重构
 
 以 6defedb 为基线，将 IA-32 入口与分派拆开，两个平台共用安全的 UART 切片接收逻辑，收窄栈帧、向量表和堆操作边界。src 保持零 unsafe。含移植层和 IA-32 探针的覆盖行由 285/4309（6.614%）降至 103/4448（2.316%），仅显式块由 73 行降至 63 行。最大变化来自缩短 IA-32 探针的 unsafe 函数。

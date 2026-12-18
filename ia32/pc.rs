@@ -75,6 +75,13 @@ pub fn stop() -> ! {
 }
 #[panic_handler]
 fn panic(_: &core::panic::PanicInfo) -> ! {
+    fatal()
+}
+// The serial panic handler never formats PanicInfo. Keep checks in release
+// builds without embedding each predicate and its source location.
+#[cold]
+#[inline(never)]
+pub fn fatal() -> ! {
     write(b"PANIC");
     stop()
 }

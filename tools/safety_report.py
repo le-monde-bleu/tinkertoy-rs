@@ -27,7 +27,7 @@ def pc(data):
 
 def main():
     subprocess.run(
-        [sys.executable, "tools/round12/arm.py", "--offline"],
+        [sys.executable, "tools/round12/arm.py", "--offline", "--safe"],
         check=True,
         stdout=subprocess.DEVNULL,
     )

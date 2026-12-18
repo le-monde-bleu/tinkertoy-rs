@@ -1,0 +1,678 @@
+{
+  "arm": {
+    "monitor": [
+      {
+        "flash": 6239,
+        "static_ram": 72,
+        "kernel": 232,
+        "users": [
+          280
+        ],
+        "sha256": "94ed2c5d649b73fa3d776c663f76085756d1ef1446cbb46d7333cb43776bc285",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040,
+        "function_bytes": 5834,
+        "handle": 1096,
+        "active": [
+          [
+            80,
+            280
+          ],
+          [
+            80,
+            280
+          ],
+          [
+            80,
+            280
+          ]
+        ]
+      },
+      {
+        "flash": 5993,
+        "static_ram": 72,
+        "kernel": 184,
+        "users": [
+          280
+        ],
+        "sha256": "f499d639f0afd86b950ba220db599ddea2ceaf4310611f6cce5bfd66a000a324",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040,
+        "function_bytes": 5588,
+        "handle": 1086,
+        "active": [
+          [
+            80,
+            280
+          ],
+          [
+            80,
+            280
+          ],
+          [
+            80,
+            280
+          ]
+        ]
+      },
+      {
+        "flash": 5747,
+        "static_ram": 72,
+        "kernel": 168,
+        "users": [
+          280
+        ],
+        "sha256": "4e1ef513715fe2f620131a826acf35fc0147e0ebcbd7e2a9a374444c481246df",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040,
+        "function_bytes": 5514,
+        "handle": 1050,
+        "active": [
+          [
+            72,
+            280
+          ],
+          [
+            72,
+            280
+          ],
+          [
+            72,
+            280
+          ]
+        ]
+      }
+    ],
+    "actuator": [
+      {
+        "flash": 5551,
+        "static_ram": 72,
+        "kernel": 120,
+        "users": [
+          184
+        ],
+        "sha256": "66d98dc80268915d18a64ddaba32e2efa39016186caccd35b061021387d41c3d",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040,
+        "function_bytes": 5146,
+        "handle": 968,
+        "first_peak_path": [
+          [
+            "0xf1c",
+            "handle",
+            22,
+            20
+          ],
+          [
+            "0xf20",
+            "handle",
+            22,
+            32
+          ],
+          [
+            "0xf24",
+            "handle",
+            22,
+            48
+          ],
+          [
+            "0x3be",
+            "_ZN8actuator5board6Device4post17h8bc2a30f1e7599e9E",
+            22,
+            56
+          ],
+          [
+            "0x34c",
+            "_ZN8actuator5board6Device5start17h93aab70a36bff37bE",
+            22,
+            64
+          ],
+          [
+            "0x1316",
+            "__aeabi_memclr4",
+            22,
+            72
+          ]
+        ],
+        "active": [
+          [
+            72,
+            184
+          ],
+          [
+            72,
+            184
+          ],
+          [
+            72,
+            184
+          ]
+        ]
+      },
+      {
+        "flash": 5317,
+        "static_ram": 72,
+        "kernel": 120,
+        "users": [
+          184
+        ],
+        "sha256": "416cbadad63a726e5799645fd572feb02b4b98a2150e9b5127da0cbbbe978102",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040,
+        "function_bytes": 4912,
+        "handle": 970,
+        "first_peak_path": [
+          [
+            "0xed4",
+            "handle",
+            22,
+            20
+          ],
+          [
+            "0xed8",
+            "handle",
+            22,
+            36
+          ],
+          [
+            "0xedc",
+            "handle",
+            22,
+            56
+          ],
+          [
+            "0x3d4",
+            "_ZN8actuator5board6Device4post17h8bc2a30f1e7599e9E",
+            22,
+            64
+          ],
+          [
+            "0x34c",
+            "_ZN8actuator5board5frame17h380a445a27fd882cE",
+            22,
+            72
+          ],
+          [
+            "0x12d0",
+            "__aeabi_memclr4",
+            22,
+            80
+          ]
+        ],
+        "active": [
+          [
+            80,
+            184
+          ],
+          [
+            80,
+            184
+          ],
+          [
+            80,
+            184
+          ]
+        ]
+      },
+      {
+        "flash": 5073,
+        "static_ram": 72,
+        "kernel": 104,
+        "users": [
+          184
+        ],
+        "sha256": "87e665316cf2e3ca04d115be1b3828c3440c40bb6e0022911aeb2ab1c4c163d7",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 1040,
+        "function_bytes": 4840,
+        "handle": 932,
+        "first_peak_path": [
+          [
+            "0xec4",
+            "handle",
+            22,
+            20
+          ],
+          [
+            "0xec8",
+            "handle",
+            22,
+            32
+          ],
+          [
+            "0xecc",
+            "handle",
+            22,
+            48
+          ],
+          [
+            "0x3c2",
+            "_ZN8actuator5board6Device4post17h8bc2a30f1e7599e9E",
+            22,
+            56
+          ],
+          [
+            "0x346",
+            "_ZN8actuator5board5frame17h380a445a27fd882cE",
+            22,
+            64
+          ],
+          [
+            "0x1288",
+            "__aeabi_memclr4",
+            22,
+            72
+          ]
+        ],
+        "active": [
+          [
+            72,
+            184
+          ],
+          [
+            72,
+            184
+          ],
+          [
+            72,
+            184
+          ]
+        ]
+      }
+    ],
+    "gateway": [
+      {
+        "flash": 8256,
+        "static_ram": 120,
+        "kernel": 320,
+        "users": [
+          72,
+          256,
+          256,
+          256
+        ],
+        "sha256": "824db033ecb2b5ff6a3e110dc998abd59300ebef420c618bde06c04e97fe5d70",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 4160,
+        "assert_text": [
+          [
+            83,
+            "assertion failed: ptr >= bottom() && top <= base(COUNT - 1) + STACK && top % 8 == 0"
+          ],
+          [
+            46,
+            "assertion failed: valid(sp, 64) && sp % 8 == 0"
+          ],
+          [
+            63,
+            "assertion failed: sp >= base(id) && sp + 64 <= base(id) + STACK"
+          ]
+        ],
+        "function_bytes": 7160,
+        "handle": 782,
+        "active": [
+          [
+            96,
+            840
+          ],
+          [
+            96,
+            840
+          ],
+          [
+            96,
+            840
+          ]
+        ]
+      },
+      {
+        "flash": 8784,
+        "static_ram": 120,
+        "kernel": 320,
+        "users": [
+          72,
+          256,
+          256,
+          256
+        ],
+        "sha256": "411f1de1ef45cd951ae0c577699a26ac2f505583c99f5415cf6f26e6816e7a8c",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 4160,
+        "assert_text": [
+          [
+            83,
+            "assertion failed: ptr >= bottom() && top <= base(COUNT - 1) + STACK && top % 8 == 0"
+          ],
+          [
+            76,
+            "assertion failed: (ptr - bottom()) / STRIDE == (top - 1 - bottom()) / STRIDE"
+          ],
+          [
+            46,
+            "assertion failed: valid(sp, 64) && sp % 8 == 0"
+          ],
+          [
+            180,
+            "assertion failed: saved >= base(owner) && saved <= base(owner) + STACK - 64 &&\n        addr >= saved + 64 &&\n    addr.checked_add(len).is_some_and(|end| end <= base(owner) + STACK)"
+          ],
+          [
+            63,
+            "assertion failed: sp >= base(id) && sp + 64 <= base(id) + STACK"
+          ]
+        ],
+        "function_bytes": 7404,
+        "handle": 1082,
+        "active": [
+          [
+            80,
+            840
+          ],
+          [
+            80,
+            840
+          ],
+          [
+            80,
+            840
+          ]
+        ]
+      },
+      {
+        "flash": 8172,
+        "static_ram": 120,
+        "kernel": 320,
+        "users": [
+          72,
+          256,
+          256,
+          256
+        ],
+        "sha256": "fd98ec3ba27266d3378eceaa30885efad2303303ef9706b20eccf6d333f1ee5a",
+        "variant": "rust",
+        "msp_default": 2048,
+        "msp_budget": 1024,
+        "stack_pool": 4160,
+        "assert_text": [],
+        "function_bytes": 7272,
+        "handle": 1018,
+        "active": [
+          [
+            72,
+            840
+          ],
+          [
+            72,
+            840
+          ],
+          [
+            72,
+            840
+          ]
+        ]
+      }
+    ]
+  },
+  "ia32": {
+    "actuator": {
+      "load": [
+        [
+          12018,
+          42946
+        ],
+        [
+          12050,
+          42978
+        ],
+        [
+          10354,
+          41282
+        ]
+      ],
+      "text_rodata": [
+        [
+          10122,
+          1643
+        ],
+        [
+          10026,
+          1771
+        ],
+        [
+          8986,
+          1181
+        ]
+      ],
+      "sha256": [
+        "09c05ee52642b6369a984d55d616bf26b4e1e82712668abb03ce710b59531a49",
+        "070b8d7143547ccbb004214ab930e879da6c965a6a1911300ab7f4f8c5030e9a",
+        "1b12c7b781d8b70367439a2ef40e0828b262c197ca6075bcab6e5a46ea76d80f"
+      ]
+    },
+    "dynamic": {
+      "load": [
+        [
+          37926,
+          82272
+        ],
+        [
+          38666,
+          83024
+        ],
+        [
+          33254,
+          77600
+        ]
+      ],
+      "text_rodata": [
+        [
+          30506,
+          6202
+        ],
+        [
+          30938,
+          6514
+        ],
+        [
+          27258,
+          4787
+        ]
+      ],
+      "sha256": [
+        "c4f29bf1e1d0ba2d3c83e85948450633dbeaa3e28362698819e7b83bc63f181e",
+        "01abe7892b583f67753d6d098ca07202c04d2a9c36f2ca214743efbcb32cd189",
+        "1e796fa4902736bec8bce2baadf921d34f823b5d5475251083fb922ff86c3981"
+      ]
+    },
+    "gateway": {
+      "load": [
+        [
+          13646,
+          56910
+        ],
+        [
+          14622,
+          57886
+        ],
+        [
+          10650,
+          53906
+        ]
+      ],
+      "text_rodata": [
+        [
+          11306,
+          2077
+        ],
+        [
+          11882,
+          2477
+        ],
+        [
+          8906,
+          1568
+        ]
+      ],
+      "sha256": [
+        "3eb85fc7731e3046b6edae7a81e1ddad104d7b185e1f7899e3ca041bb4b9320f",
+        "7c5617b3dbbed195029d093a45c3daaaa475d2ca684ea2ef5c65bdfc66ffdfb9",
+        "10d674198f3f56be739c87a222c9d862d8634b4c8a9e572054d71a3356fbae8d"
+      ]
+    },
+    "kernel": {
+      "load": [
+        [
+          12130,
+          38962
+        ],
+        [
+          12130,
+          38962
+        ],
+        [
+          12066,
+          38898
+        ]
+      ],
+      "text_rodata": [
+        [
+          10250,
+          1727
+        ],
+        [
+          10266,
+          1711
+        ],
+        [
+          10202,
+          1711
+        ]
+      ],
+      "sha256": [
+        "b60d3ad3eb0806e50b730a52a1e2a8346f4bf63c7c7bad0ddc36da79869476a2",
+        "2acbc0f08d4e82ac1df28417710067beea044d47717a40c6e2c449be679db105",
+        "1a2f8a2bab6969cf95d374a50cb92b334301d29ed4742e4dd84e7bf7839c9fe4"
+      ]
+    },
+    "lifecycle": {
+      "load": [
+        [
+          17394,
+          60794
+        ],
+        [
+          18538,
+          61930
+        ],
+        [
+          15138,
+          58538
+        ]
+      ],
+      "text_rodata": [
+        [
+          14202,
+          2905
+        ],
+        [
+          15034,
+          3217
+        ],
+        [
+          12618,
+          2304
+        ]
+      ],
+      "sha256": [
+        "efcb29400e8459d9d53114b0ae2bbfae8ef7e2683ef4170fdaa7a2415baacda0",
+        "aaff6c4afb81ca925d5fedc2a5a5219b90862e9ec42f18752f181ab2528ae83c",
+        "84916b6f73f11cecfdde4392ad49a97badcdb5d6f38f859faf18f0a62abecd3c"
+      ]
+    },
+    "monitor": {
+      "load": [
+        [
+          12778,
+          43698
+        ],
+        [
+          12794,
+          43714
+        ],
+        [
+          11054,
+          41982
+        ]
+      ],
+      "text_rodata": [
+        [
+          10682,
+          1827
+        ],
+        [
+          10570,
+          1955
+        ],
+        [
+          9498,
+          1353
+        ]
+      ],
+      "sha256": [
+        "1d9593634b237a2e5feea88a4db401c822e3b986d1d24efffd2a95a487ba06e9",
+        "cb69a94ab427ac6b8ffdc0ff67ee1f45ebcc145b3687c8c6fa56dac4bc0e8544",
+        "a65a4a4aecbe1a140513376793947476432afee237616708bba2d73d92b54558"
+      ]
+    },
+    "retained": {
+      "load": [
+        [
+          38106,
+          82452
+        ],
+        [
+          38830,
+          83188
+        ],
+        [
+          33394,
+          77748
+        ]
+      ],
+      "text_rodata": [
+        [
+          30666,
+          6222
+        ],
+        [
+          31082,
+          6534
+        ],
+        [
+          27370,
+          4815
+        ]
+      ],
+      "sha256": [
+        "a077f2083fe48ea87869661a48b68c179c113b93f235ef5993beee6871103a07",
+        "811c60d93915884999b50928d5ce0f12e1d813262dc7af66c8b125d38c408add",
+        "c2ee14f09d4d86f6bbb6bd793ce67563a018743a7cecd4e12a936c72de42b9d9"
+      ]
+    }
+  }
+}

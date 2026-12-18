@@ -1,0 +1,212 @@
+{
+  "baseline": {
+    "actuator": {
+      "flash": 5317,
+      "handle": 970,
+      "entry": [
+        "push {r4, r5, r6, r7, lr}",
+        "add r7, sp, #0xc",
+        "push.w {r8, sb, sl, fp}",
+        "sub sp, #0x14"
+      ]
+    },
+    "gateway": {
+      "flash": 8784,
+      "handle": 1082,
+      "entry": [
+        "push {r4, r5, r6, r7, lr}",
+        "add r7, sp, #0xc",
+        "push.w {r8, sb, sl, fp}",
+        "sub sp, #0x1c"
+      ]
+    },
+    "ia32": {
+      "actuator": [
+        12050,
+        42978
+      ],
+      "dynamic": [
+        38666,
+        83024
+      ],
+      "gateway": [
+        14622,
+        57886
+      ],
+      "kernel": [
+        12130,
+        38962
+      ],
+      "lifecycle": [
+        18538,
+        61930
+      ],
+      "monitor": [
+        12794,
+        43714
+      ],
+      "retained": [
+        38830,
+        83188
+      ]
+    }
+  },
+  "single_only": {
+    "actuator": {
+      "flash": 5309,
+      "handle": 942,
+      "entry": [
+        "push {r4, r5, r6, r7, lr}",
+        "add r7, sp, #0xc",
+        "push.w {r8, sb, fp}",
+        "sub sp, #0x10"
+      ]
+    },
+    "gateway": {
+      "flash": 8784,
+      "handle": 1082,
+      "entry": [
+        "push {r4, r5, r6, r7, lr}",
+        "add r7, sp, #0xc",
+        "push.w {r8, sb, sl, fp}",
+        "sub sp, #0x1c"
+      ]
+    }
+  },
+  "checks_only": {
+    "actuator": {
+      "flash": 5081,
+      "handle": 960,
+      "entry": [
+        "push {r4, r5, r6, r7, lr}",
+        "add r7, sp, #0xc",
+        "push.w {r8, sb, sl, fp}",
+        "sub sp, #0x14"
+      ]
+    },
+    "gateway": {
+      "flash": 8172,
+      "handle": 1018,
+      "entry": [
+        "push {r4, r5, r6, r7, lr}",
+        "add r7, sp, #0xc",
+        "push.w {r8, sb, sl, fp}",
+        "sub sp, #0x14"
+      ]
+    },
+    "ia32": {
+      "actuator": [
+        10354,
+        41282
+      ],
+      "dynamic": [
+        33350,
+        77696
+      ],
+      "gateway": [
+        10650,
+        53906
+      ],
+      "kernel": [
+        12130,
+        38962
+      ],
+      "lifecycle": [
+        15362,
+        58762
+      ],
+      "monitor": [
+        11054,
+        41982
+      ],
+      "retained": [
+        33506,
+        77860
+      ]
+    }
+  },
+  "both": {
+    "actuator": {
+      "flash": 5073,
+      "handle": 932,
+      "entry": [
+        "push {r4, r5, r6, r7, lr}",
+        "add r7, sp, #0xc",
+        "push.w {r8, sb, fp}",
+        "sub sp, #0x10"
+      ]
+    },
+    "gateway": {
+      "flash": 8172,
+      "handle": 1018,
+      "entry": [
+        "push {r4, r5, r6, r7, lr}",
+        "add r7, sp, #0xc",
+        "push.w {r8, sb, sl, fp}",
+        "sub sp, #0x14"
+      ]
+    },
+    "ia32": {
+      "actuator": [
+        10354,
+        41282
+      ],
+      "dynamic": [
+        33254,
+        77600
+      ],
+      "gateway": [
+        10650,
+        53906
+      ],
+      "kernel": [
+        12066,
+        38898
+      ],
+      "lifecycle": [
+        15138,
+        58538
+      ],
+      "monitor": [
+        11054,
+        41982
+      ],
+      "retained": [
+        33394,
+        77748
+      ]
+    }
+  },
+  "inline_only": {
+    "ia32": {
+      "actuator": [
+        12050,
+        42978
+      ],
+      "dynamic": [
+        38570,
+        82928
+      ],
+      "gateway": [
+        14622,
+        57886
+      ],
+      "kernel": [
+        12066,
+        38898
+      ],
+      "lifecycle": [
+        18442,
+        61834
+      ],
+      "monitor": [
+        12794,
+        43714
+      ],
+      "retained": [
+        38718,
+        83076
+      ]
+    }
+  }
+}

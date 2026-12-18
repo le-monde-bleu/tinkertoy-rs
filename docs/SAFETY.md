@@ -64,6 +64,6 @@ IA-32 使用同一构建流程的[前后镜像](../results/2026-12-18-safe/pc.zi
 在包含基线提交的仓库根目录执行以下命令。第一项重算代码行并比对 CSV，第二项复核六种 ARM 配置、ELF、九份跟踪、UART 记录及策略快照并比对[资源汇总](../results/2026-12-18-safe/comparison.json)。两者默认只读，无需模拟器。离线复核不重新执行固件。
 
 ```sh
-python tools/unsafe_audit.py
+python tools/unsafe_audit.py --safe
 python tools/safety_report.py
 ```

@@ -169,15 +169,22 @@ fn halt() -> ! {
 }
 #[panic_handler]
 fn panic(_: &core::panic::PanicInfo) -> ! {
+    fatal()
+}
+// The serial panic handler never formats PanicInfo. Keep checks in release
+// builds without embedding each predicate and its source location.
+#[cold]
+#[inline(never)]
+fn fatal() -> ! {
     send(CONSOLE, b"PANIC");
     halt()
 }
 
 pub(super) fn frame(top: usize, entry: usize) -> usize {
     let ptr = top.checked_sub(core::mem::size_of::<Frame>()).unwrap();
-    assert!(ptr >= bottom() && top <= base(COUNT - 1) + STACK && top % 8 == 0);
+    require(ptr >= bottom() && top <= base(COUNT - 1) + STACK && top % 8 == 0);
     if COUNT > 1 {
-        assert!((ptr - bottom()) / STRIDE == (top - 1 - bottom()) / STRIDE);
+        require((ptr - bottom()) / STRIDE == (top - 1 - bottom()) / STRIDE);
     }
     // SAFETY: exclusive fresh or suspended stack. All-zero u32 fields are valid.
     let dst = ptr as *mut Frame;
@@ -310,6 +317,11 @@ fn user_word(sp: usize, ptr: usize) -> Option<u32> {
     // SAFETY: aligned word above the current exception frame, within this task.
     Some(unsafe { read_volatile(ptr as *const u32) })
 }
+fn require(ok: bool) {
+    if !ok {
+        fatal()
+    }
+}
 fn valid(addr: usize, n: usize) -> bool {
     addr >= bottom()
         && addr
@@ -319,6 +331,10 @@ fn valid(addr: usize, n: usize) -> bool {
 fn user_region(sp: usize, ptr: usize, len: usize) -> bool {
     if ptr < sp + core::mem::size_of::<Frame>() || !valid(ptr, len) {
         return false;
+    }
+    // valid() already checks the only stack end on single-stack devices.
+    if COUNT == 1 {
+        return true;
     }
     let slot = (sp - bottom()) / STRIDE;
     ptr + len <= base(slot) + STACK
@@ -400,7 +416,7 @@ impl Mapper<Frame> for Gateway {
         let w = &mut self.0;
         let id = w.current();
         let sp = f as *mut Frame as usize;
-        assert!(sp >= base(id) && sp + 64 <= base(id) + STACK);
+        require(sp >= base(id) && sp + 64 <= base(id) + STACK);
         w.threads[id].stack.save(sp);
         match r {
             Request::Service(3) => {
@@ -425,13 +441,13 @@ impl Mapper<Frame> for Gateway {
         while w.pending() && reg(Register::Flags) & 16 == 0 {
             let (owner, addr, len) = w.destination().unwrap();
             let saved = w.threads[owner].stack.sp();
-            assert!(
+            require(
                 saved >= base(owner)
                     && saved <= base(owner) + STACK - 64
                     && addr >= saved + 64
                     && addr
                         .checked_add(len)
-                        .is_some_and(|end| end <= base(owner) + STACK)
+                        .is_some_and(|end| end <= base(owner) + STACK),
             );
             // SAFETY: this blocked receiver lent its buffer to SVC. The range
             // excludes the saved frame and expires before the task resumes.
@@ -441,7 +457,7 @@ impl Mapper<Frame> for Gateway {
                 .drain_into(bytes, || {
                     (reg(Register::Flags) & 16 == 0).then(|| reg(UART) as u8)
                 })
-                .unwrap()
+                .unwrap_or_else(|_| fatal())
             {
                 let t = &w.threads[done];
                 let n = t.io.done as u32;
@@ -491,7 +507,7 @@ pub(super) fn make_gateway() -> Gateway {
     Gateway(Workers::new(threads))
 }
 pub(super) fn make_device() -> Device {
-    assert_eq!(stack_tops()[0], bottom() + STACK);
+    require(stack_tops()[0] == bottom() + STACK);
     let entries = if ROLE == MONITOR {
         [idle as usize, reader as usize, dry as usize, wet as usize]
     } else {
@@ -528,7 +544,7 @@ extern "C" fn boot() -> usize {
 }
 #[no_mangle]
 extern "C" fn handle(sp: usize, exception: u32) -> usize {
-    assert!(valid(sp, 64) && sp % 8 == 0);
+    require(valid(sp, 64) && sp % 8 == 0);
     // The single core serializes these handlers. Only the current stack is borrowed.
     let state = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
     let f = unsafe { &mut *(sp as *mut Frame) };
@@ -616,9 +632,9 @@ mod vectors {
         set(VTOR, table as u32);
         barrier();
         assert_eq!(reg(VTOR), table as u32);
-        assert!(register(11, None));
+        require(register(11, None));
         assert_eq!(RAM.0[11].load(Ordering::Relaxed), fault as usize as u32);
-        assert!(register(11, Some(switch)));
+        require(register(11, Some(switch)));
     }
 }
 

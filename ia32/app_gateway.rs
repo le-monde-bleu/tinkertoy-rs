@@ -8,7 +8,7 @@ extern "C" fn translator() -> ! {
     let mut buf = [0; 32];
     let mut out = [0; 64];
     loop {
-        assert_eq!(call(3, buf.as_mut_ptr() as usize, 32), 32);
+        require(call(3, buf.as_mut_ptr() as usize, 32) == 32);
         if let Some(n) = translate(&buf, &mut out) {
             emit(&out[..n])
         }
@@ -47,7 +47,7 @@ impl State {
             return sp;
         }
         self.0.threads[id].stack.sp = sp;
-        assert_eq!(self.0.block(r.a, r.b), Some(id));
+        require(self.0.block(r.a, r.b) == Some(id));
         self.drain()
     }
     pub fn receive(&mut self, sp: usize) -> usize {

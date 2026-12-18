@@ -37,16 +37,21 @@ struct Stacks {
 }
 static mut STACKS: MaybeUninit<Stacks> = MaybeUninit::uninit();
 static mut STATE: MaybeUninit<app::State> = MaybeUninit::uninit();
+fn require(ok: bool) {
+    if !ok {
+        fatal()
+    }
+}
 fn top(id: usize) -> usize {
-    assert!(id < COUNT);
+    require(id < COUNT);
     addr_of_mut!(STACKS) as usize + (id + 1) * SIZE
 }
 fn frame(limit: usize, entry: usize) -> usize {
     // i386 SysV expects ESP+4 aligned to 16 on function entry. Tasks never return.
     let sp = (limit & !15) - 4 - size_of::<X86Frame>();
     let base = top(0) - SIZE;
-    assert!(sp >= base && limit <= top(COUNT - 1));
-    assert!((sp - base) / SIZE == (limit - 1 - base) / SIZE);
+    require(sp >= base && limit <= top(COUNT - 1));
+    require((sp - base) / SIZE == (limit - 1 - base) / SIZE);
     let initial = X86Frame {
         eip: entry as u32,
         cs: 8,
@@ -72,10 +77,8 @@ fn service(mut id: u32, words: [usize; 3]) -> u32 {
     id
 }
 fn emit(bytes: &[u8]) {
-    assert_eq!(
-        call(4, bytes.as_ptr() as usize, bytes.len()),
-        bytes.len() as u32
-    )
+    let sent = call(4, bytes.as_ptr() as usize, bytes.len());
+    require(sent == bytes.len() as u32);
 }
 struct Request {
     code: u32,
@@ -88,7 +91,7 @@ impl Request {
     fn read(sp: usize, id: usize) -> Self {
         let f = unsafe { &*(sp as *const X86Frame) };
         let ptr = f.edx as usize;
-        assert!(ptr % 4 == 0 && region(sp, id, ptr, 12));
+        require(ptr % 4 == 0 && region(sp, id, ptr, 12));
         let [a, b, _c] = unsafe { (ptr as *const [usize; 3]).read() };
         Self {
             code: f.eax,
@@ -108,16 +111,16 @@ fn region(sp: usize, id: usize, p: usize, n: usize) -> bool {
 fn receive_bytes(workers: &mut tinkertoy_rs::runtime::Workers) -> Option<usize> {
     let (id, addr, len) = workers.destination()?;
     let sp = workers.threads[id].stack.sp;
-    assert!(sp >= top(id) - SIZE && region(sp, id, addr, len));
+    require(sp >= top(id) - SIZE && region(sp, id, addr, len));
     // SAFETY: the blocked task lent this buffer to the receive syscall.
     // Its stack cannot resume during this interrupt, and no frame overlaps it.
     let bytes = unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };
     workers
         .drain_into(bytes, || (input(0x3fd) & 1 != 0).then(|| input(0x3f8)))
-        .unwrap()
+        .unwrap_or_else(|_| fatal())
 }
 fn reply(sp: usize, n: u32) {
-    assert!(sp % 4 == 0 && sp >= top(0) - SIZE && sp <= top(COUNT - 1) - size_of::<X86Frame>());
+    require(sp % 4 == 0 && sp >= top(0) - SIZE && sp <= top(COUNT - 1) - size_of::<X86Frame>());
     // SAFETY: called only for a suspended task's saved frame.
     unsafe { (*(sp as *mut X86Frame)).eax = n }
 }
@@ -154,11 +157,11 @@ unsafe extern "C" fn route(sp: usize, vector: u32) -> usize {
 }
 fn dispatch(state: &mut app::State, sp: usize, vector: u32) -> usize {
     let id = state.current();
-    assert!(sp % 4 == 0 && (top(id) - SIZE..=top(id) - size_of::<X86Frame>()).contains(&sp));
+    require(sp % 4 == 0 && (top(id) - SIZE..=top(id) - size_of::<X86Frame>()).contains(&sp));
     if vector == 255 {
         let r = Request::read(sp, id);
         if r.code == 4 {
-            assert!(region(sp, id, r.a, r.b));
+            require(region(sp, id, r.a, r.b));
             // SAFETY: validated output region above the suspended frame.
             write(unsafe { core::slice::from_raw_parts(r.a as *const u8, r.b) });
             reply(sp, r.b as u32);

@@ -1,0 +1,150 @@
+2026-12-18. Selected output from final simulation and host regressions.
+
+[PASS] python tools/ia32.py
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+
+[PASS] python tools/ports.py ia32
+ia32 50/51/30/29 PASS
+ia32 malformed, fragmented, binary and burst PASS
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.78s
+gateway 1 PASS ms min=9.6071 median=9.6071 mean=9.6071 max=9.6071 sd=0.0000
+gateway 10 PASS ms min=3.7353 median=4.1450 mean=4.7145 max=8.0201 sd=1.2602
+three-board controller PASS
+ia32 gateway 1000 min/max/median/mean/sd [2.8909, 9.2824, 3.3781499999999998, 3.5979208, 0.6921770770744723]
+
+[PASS] cargo fmt --check
+
+[PASS] cargo test --quiet
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+[PASS] cargo test --all-features --quiet
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+[PASS] cargo clippy --all-targets --all-features -- -D warnings
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.39s
+
+[PASS] cargo clippy --release --target thumbv7m-none-eabi --features retain-arm,clockless --example lifecycle -- -D warnings
+Finished `release` profile [optimized] target(s) in 2.19s
+
+[PASS] cargo clippy --release --target thumbv7m-none-eabi --features print-probe --example lifecycle --example sensor --example actuator --example gateway -- -D warnings
+Finished `release` profile [optimized] target(s) in 2.06s
+
+[PASS] python tools/build.py
+Finished `release` profile [optimized] target(s) in 2.99s
+Finished `release` profile [optimized] target(s) in 1.69s
+Finished `release` profile [optimized] target(s) in 1.76s
+
+[PASS] python tools/active_trace.py --systems rust --rebuilt --series --out target/opt-final
+target\opt-final\boot-1\rust-monitor 780231 157379 PASS
+target\opt-final\boot-2\rust-monitor 782827 157909 PASS
+target\opt-final\boot-3\rust-monitor 789884 159349 PASS
+target\opt-final\boot-1\rust-actuator 10447 380 PASS
+target\opt-final\boot-2\rust-actuator 10447 380 PASS
+target\opt-final\boot-3\rust-actuator 10445 379 PASS
+target\opt-final\boot-1\rust-gateway 2260235 80760 PASS
+target\opt-final\boot-2\rust-gateway 2260512 80841 PASS
+target\opt-final\boot-3\rust-gateway 2259623 80691 PASS
+
+[PASS] uart_trials.collect / pack / report (rust only)
+rust immediate 0 PASS
+rust immediate 1 PASS
+rust immediate 2 PASS
+rust immediate 3 PASS
+rust immediate 4 PASS
+rust immediate 5 PASS
+rust immediate 6 PASS
+rust immediate 7 PASS
+rust split 0 PASS
+rust split 1 PASS
+rust split 2 PASS
+rust soil 0 PASS
+rust soil 1 PASS
+rust soil 2 PASS
+rust burst 0 PASS
+rust burst 1 PASS
+rust burst 2 PASS
+rust water 0 PASS
+rust water 1 PASS
+rust water 2 PASS
+rust immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+rust split ['pass', 'pass', 'pass']
+rust soil ['pass', 'pass', 'pass']
+rust burst ['pass', 'pass', 'pass']
+rust water ['pass', 'pass', 'pass']
+
+[PASS] python tools/acceptance/applications.py
+Finished `release` profile [optimized] target(s) in 1.99s
+Finished `release` profile [optimized] target(s) in 1.68s
+Finished `release` profile [optimized] target(s) in 1.86s
+cpp-uart gateway 1000 min/max/median/mean/sd [3.4783, 11.1552, 4.2090499999999995, 4.5610674, 0.9859105678798864]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.459, 10.17, 4.003, 4.2646467, 0.7162255940757144]
+rust monitor pass
+rust actuator pass
+
+[PASS] python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+
+[PASS] python tools/round12/arm.py --write
+Finished `release` profile [optimized] target(s) in 2.85s
+Finished `release` profile [optimized] target(s) in 3.41s
+Finished `release` profile [optimized] target(s) in 3.58s
+Finished `release` profile [optimized] target(s) in 3.64s
+Finished `release` profile [optimized] target(s) in 5.18s
+Finished `release` profile [optimized] target(s) in 4.98s
+
+[PASS] python tools/build.py --probes
+Finished `release` profile [optimized] target(s) in 3.59s
+
+[PASS] python tools/build.py --stack-exp
+Finished `release` profile [optimized] target(s) in 2.43s
+Finished `release` profile [optimized] target(s) in 1.32s
+Finished `release` profile [optimized] target(s) in 1.41s
+
+[PASS] python tools/probes.py
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+
+[PASS] python tools/audit/run.py --host --write
+
+[PASS] python tools/audit/run.py --host
+
+[PASS] python tools/round12/compare.py
+
+[PASS] python tools/assembly/run.py
