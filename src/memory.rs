@@ -8,10 +8,10 @@ pub struct Constant<const A: usize>;
 pub type Exact = Constant<1>;
 impl<const A: usize> Aligner for Constant<A> {
     fn size(n: usize) -> Option<usize> {
-        if !A.is_power_of_two() || n == 0 {
+        if A == 0 || n == 0 {
             return None;
         }
-        Some(n.checked_add(A - 1)? & !(A - 1))
+        n.checked_add((A - n % A) % A)
     }
 }
 pub struct PowerOfTwo;
@@ -105,51 +105,104 @@ impl<const N: usize> Book for FreeList<N> {
         Ok(())
     }
 }
-/// Bitmap pool, one trailing-zero operation for the fast path.
-pub struct Pool<const SIZE: usize, const FAST: bool> {
-    free: u32,
-    mask: u32,
+/// Bit positions outside the logical length are always zero.
+pub struct BitVector<const WORDS: usize> {
+    words: [u32; WORDS],
+    count: usize,
 }
-pub type Fixed<const S: usize> = Pool<S, false>;
-pub type Fast<const S: usize> = Pool<S, true>;
-impl<const S: usize, const F: bool> Pool<S, F> {
-    pub fn new(count: u32) -> Self {
-        assert!(count <= 32 && S != 0 && S.checked_mul(count as usize).is_some());
-        let mask = if count == 32 {
-            u32::MAX
+impl<const W: usize> BitVector<W> {
+    pub fn new(count: usize, ones: bool) -> Self {
+        assert!(count.div_ceil(32) <= W);
+        Self {
+            count,
+            words: core::array::from_fn(|i| {
+                let bits = count.saturating_sub(i * 32).min(32);
+                if ones {
+                    u32::MAX.checked_shr((32 - bits) as u32).unwrap_or(0)
+                } else {
+                    0
+                }
+            }),
+        }
+    }
+    pub fn contains(&self, i: usize) -> bool {
+        i < self.count && self.words[i / 32] & (1 << (i % 32)) != 0
+    }
+    pub fn set(&mut self, i: usize, value: bool) -> bool {
+        if i >= self.count {
+            return false;
+        }
+        let m = 1 << (i % 32);
+        if value {
+            self.words[i / 32] |= m
         } else {
-            (1 << count) - 1
-        };
-        Self { free: mask, mask }
+            self.words[i / 32] &= !m
+        }
+        true
+    }
+    pub fn indices(
+        &self,
+        range: core::ops::RangeInclusive<usize>,
+    ) -> impl DoubleEndedIterator<Item = usize> + '_ {
+        let end = (*range.end()).min(self.count.saturating_sub(1));
+        (*range.start()..=end).filter(|&i| self.contains(i))
+    }
+    pub fn first(&self) -> Option<usize> {
+        let (i, w) = self.words.iter().enumerate().find(|(_, w)| **w != 0)?;
+        Some(i * 32 + w.trailing_zeros() as usize)
     }
 }
-impl<const S: usize, const F: bool> Book for Pool<S, F> {
+/// Bitmap pool, one trailing-zero operation for the fast path.
+pub struct Pool<
+    const SIZE: usize,
+    const FAST: bool,
+    const WORDS: usize = 1,
+    const STRICT: bool = true,
+> {
+    free: BitVector<WORDS>,
+}
+pub type Fixed<const S: usize, const W: usize = 1> = Pool<S, false, W>;
+pub type Fast<const S: usize, const W: usize = 1> = Pool<S, true, W>;
+/// Optional size class accepting any nonzero request up to S bytes.
+pub type Bounded<const S: usize, const F: bool, const W: usize = 1> = Pool<S, F, W, false>;
+impl<const S: usize, const F: bool, const W: usize, const E: bool> Pool<S, F, W, E> {
+    pub fn new(count: u32) -> Self {
+        let count = count as usize;
+        assert!(count.div_ceil(32) <= W && S != 0 && S.checked_mul(count).is_some());
+        Self {
+            free: BitVector::new(count, true),
+        }
+    }
+}
+impl<const S: usize, const F: bool, const W: usize, const E: bool> Book for Pool<S, F, W, E> {
     fn take(&mut self, size: usize) -> Option<Block> {
-        if size == 0 || size > S || self.free == 0 {
+        if size == 0 || size > S || E && size != S {
             return None;
         }
         let i = if F {
-            self.free.trailing_zeros()
+            self.free.first()?
         } else {
-            (0..32).find(|i| self.free & (1 << i) != 0)?
+            self.free.indices(0..=usize::MAX).next()?
         };
-        self.free &= !(1 << i);
+        self.free.set(i, false);
         Some(Block {
-            start: i as usize * S,
+            start: i * S,
             len: S,
         })
     }
     fn put(&mut self, b: Block) -> Result<(), Block> {
-        if b.len != S || b.start % S != 0 || b.start / S >= 32 {
+        let i = b.start / S;
+        if b.len != S || b.start % S != 0 || self.free.contains(i) || !self.free.set(i, true) {
             return Err(b);
         }
-        let bit = 1 << (b.start / S);
-        if self.mask & !self.free & bit == 0 {
-            return Err(b);
-        }
-        self.free |= bit;
         Ok(())
     }
+}
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+pub enum Node {
+    Free,
+    Split,
+    Used,
 }
 /// A standalone binary tree with one occupied-subtree bit per node.
 /// Only move-only allocation tokens may be returned to this book.
@@ -165,6 +218,50 @@ impl<const B: usize> Buddy<B> {
             bits: [0; B],
             unit,
             capacity: unit.checked_mul(leaves).unwrap(),
+        }
+    }
+    fn status(&self, i: usize, len: usize) -> Node {
+        if !self.busy(i) {
+            Node::Free
+        } else if len > self.unit && (self.busy(i * 2) || self.busy(i * 2 + 1)) {
+            Node::Split
+        } else {
+            Node::Used
+        }
+    }
+    pub fn allocation_at(&self, offset: usize) -> Option<(usize, usize)> {
+        if offset >= self.capacity {
+            return None;
+        }
+        let (mut i, mut len) = (1, self.capacity);
+        loop {
+            match self.status(i, len) {
+                Node::Free => return None,
+                Node::Used => return Some((offset / len * len, len)),
+                Node::Split => {
+                    len /= 2;
+                    i = i * 2 + (offset / len) % 2;
+                }
+            }
+        }
+    }
+    pub fn inspect(&self, mut visit: impl FnMut(usize, usize, Node)) {
+        let mut i = 1usize;
+        loop {
+            let len = self.capacity >> i.ilog2();
+            let state = self.status(i, len);
+            visit((i - (1 << i.ilog2())) * len, len, state);
+            if state == Node::Split {
+                i *= 2;
+                continue;
+            }
+            while i > 1 && i % 2 == 1 {
+                i /= 2
+            }
+            if i == 1 {
+                break;
+            }
+            i += 1;
         }
     }
     fn busy(&self, node: usize) -> bool {

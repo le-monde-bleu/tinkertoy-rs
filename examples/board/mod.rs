@@ -468,6 +468,8 @@ extern "C" fn boot() -> usize {
     // Boot runs once in SVC. No equal-priority exception can enter concurrently.
     let (state, sp) = super::init();
     unsafe { addr_of_mut!(STATE).write(MaybeUninit::new(state)) }
+    #[cfg(feature = "ram-vectors")]
+    vectors::install();
     configure();
     // The controller can reply immediately after seeing the stack address.
     // Changing PL011 FEN afterwards would flush the first received byte.
@@ -510,10 +512,65 @@ extern "C" fn handle(sp: usize, exception: u32) -> usize {
             }
         }
     }
-    let next = dispatch(state, f, r, |_, _| {});
-    if next & 7 == 0 {
-        next
-    } else {
-        super::sibling(state, next)
+    dispatch_with(
+        state,
+        f,
+        r,
+        sp,
+        |state: &mut State, _prev, next: &mut usize| {
+            if *next & 7 != 0 {
+                *next = super::sibling(state, *next)
+            }
+        },
+    )
+}
+
+#[cfg(feature = "ram-vectors")]
+mod vectors {
+    use super::*;
+    const VTOR: usize = 0xe000_ed08;
+    #[repr(align(256))]
+    struct Table([u32; 64]);
+    static mut RAM: Table = Table([0; 64]);
+    extern "C" {
+        fn fault();
+        fn switch();
+    }
+    fn barrier() {
+        unsafe { asm!("dsb", "isb") }
+    }
+    // Only the serialized exception path may modify the active table.
+    pub(super) fn register(n: usize, handler: Option<unsafe extern "C" fn()>) -> bool {
+        if !matches!(n, 11 | 14..=63) {
+            return false;
+        }
+        unsafe {
+            addr_of_mut!(RAM.0)
+                .cast::<u32>()
+                .add(n)
+                .write_volatile(handler.unwrap_or(fault) as usize as u32)
+        }
+        barrier();
+        true
+    }
+    pub(super) fn install() {
+        let table = addr_of_mut!(RAM).cast::<u32>();
+        // Address zero is a valid flash address on this board. Read via LDR.
+        for i in 0..64 {
+            let word: u32;
+            if i < 23 {
+                unsafe { asm!("ldr {}, [{}]",out(reg) word,in(reg) i*4,options(readonly,nostack)) }
+            } else {
+                word = fault as usize as u32
+            }
+            unsafe { table.add(i).write_volatile(word) }
+        }
+        barrier();
+        set(VTOR, table as u32);
+        barrier();
+        assert_eq!(reg(VTOR), table as u32);
+        assert!(register(11, None));
+        assert_eq!(reg(table as usize + 44), fault as usize as u32);
+        assert!(register(11, Some(switch)));
     }
 }

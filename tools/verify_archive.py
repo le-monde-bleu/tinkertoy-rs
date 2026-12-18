@@ -82,6 +82,7 @@ for path in map(
         "docs/PORTS.md",
         "docs/ACTIVE_STACK.md",
         "docs/KERNEL_AUDIT.md",
+        "docs/COMPATIBILITY.md",
     ],
 ):
     for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf8")):

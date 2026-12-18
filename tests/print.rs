@@ -45,3 +45,18 @@ fn limits_and_bad_inputs() {
     assert_eq!(render(b"%4096u!", &[1]), Err(Error::Limit));
     assert_eq!(render(b"%42949672960x", &[1]), Err(Error::Limit));
 }
+
+#[test]
+fn bounded_writes_and_dump() {
+    use tinkertoy_rs::print::*;
+    let mut buf = [0xff; 4];
+    assert_eq!(sprintf(&mut buf, b"%u", &mut Words(&[123])), Ok(3));
+    assert_eq!(&buf, b"123\0");
+    assert_eq!(
+        sprintf(&mut buf, b"1234", &mut Words(&[])),
+        Err(Error::Limit)
+    );
+    let mut out = vec![];
+    dump(&[0, 15, 255], 2, |c| out.push(c));
+    assert_eq!(out, b"00 0F\nFF\n");
+}

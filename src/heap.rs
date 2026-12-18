@@ -25,6 +25,11 @@ pub struct Heap<'a, A> {
     alignment: PhantomData<A>,
 }
 impl<'a, A: Aligner> Heap<'a, A> {
+    pub fn new_aligned(data: &'a mut [u8]) -> Option<Self> {
+        let addr = data.as_ptr() as usize;
+        let skip = A::size(addr)?.checked_sub(addr)?;
+        Self::new(data.get_mut(skip..)?)
+    }
     pub fn new(data: &'a mut [u8]) -> Option<Self> {
         if data.len() <= HEADER || data.len() >= END as usize || A::size(HEADER) != Some(HEADER) {
             return None;

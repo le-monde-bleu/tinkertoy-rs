@@ -31,7 +31,7 @@ pub enum Error {
 struct Slot {
     state: State,
     level: usize,
-    next: Option<usize>,
+    remaining: u16,
 }
 #[derive(Clone, Copy, Default)]
 struct Queue {
@@ -60,13 +60,86 @@ pub trait Rules {
 }
 pub struct RoundRobin;
 impl Rules for RoundRobin {}
-pub struct Multi<const N: usize, const LEVELS: usize, const PREEMPT: bool, R = RoundRobin> {
+/// A policy owns ready IDs only. top returns (priority, task).
+pub trait Ready {
+    fn push(&mut self, level: usize, id: usize, before: fn(usize, usize, usize) -> bool);
+    fn remove(&mut self, level: usize, id: usize);
+    fn top(&self) -> Option<(usize, usize)>;
+}
+pub struct Linked<const N: usize, const L: usize> {
+    queues: [Queue; L],
+    links: [Option<usize>; N],
+}
+impl<const N: usize, const L: usize> Ready for Linked<N, L> {
+    fn top(&self) -> Option<(usize, usize)> {
+        self.queues
+            .iter()
+            .enumerate()
+            .rev()
+            .find_map(|(l, q)| q.head.map(|id| (l, id)))
+    }
+    fn push(&mut self, level: usize, id: usize, before: fn(usize, usize, usize) -> bool) {
+        let q = &mut self.queues[level];
+        if let Some(tail) = q.tail {
+            if !before(level, id, tail) {
+                self.links[tail] = Some(id);
+                q.tail = Some(id);
+                return;
+            }
+        }
+        let (mut prev, mut next) = (None, q.head);
+        while let Some(i) = next {
+            if before(level, id, i) {
+                break;
+            }
+            prev = next;
+            next = self.links[i];
+        }
+        self.links[id] = next;
+        if let Some(i) = prev {
+            self.links[i] = Some(id)
+        } else {
+            q.head = Some(id)
+        }
+        if next.is_none() {
+            q.tail = Some(id)
+        }
+    }
+    fn remove(&mut self, level: usize, id: usize) {
+        let next = self.links[id];
+        let q = &mut self.queues[level];
+        let mut prev = None;
+        let mut ptr = q.head;
+        while let Some(i) = ptr {
+            if i == id {
+                break;
+            }
+            prev = ptr;
+            ptr = self.links[i];
+        }
+        if let Some(i) = prev {
+            self.links[i] = next
+        } else {
+            q.head = next
+        }
+        if q.tail == Some(id) {
+            q.tail = prev
+        }
+        self.links[id] = None;
+    }
+}
+pub struct Multi<
+    const N: usize,
+    const LEVELS: usize,
+    const PREEMPT: bool,
+    R = RoundRobin,
+    Q = Linked<N, LEVELS>,
+> {
     pub rules: R,
     slots: [Slot; N],
-    queues: [Queue; LEVELS],
+    queues: Q,
     running: Option<usize>,
     slice: u16,
-    remaining: u16,
 }
 impl<const N: usize, const L: usize, const P: bool> Multi<N, L, P> {
     pub fn new(slice: u16) -> Self {
@@ -75,18 +148,30 @@ impl<const N: usize, const L: usize, const P: bool> Multi<N, L, P> {
 }
 impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> {
     pub fn with_rules(slice: u16, rules: R) -> Self {
+        Self::assemble(
+            slice,
+            rules,
+            Linked {
+                queues: [Queue::default(); L],
+                links: [None; N],
+            },
+        )
+    }
+}
+impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready> Multi<N, L, P, R, Q> {
+    pub fn assemble(slice: u16, rules: R, queues: Q) -> Self {
+        assert!(queues.top().is_none());
         assert!(L > 0 && slice > 0);
         Self {
             rules,
             slots: [Slot {
                 state: State::Vacant,
                 level: 0,
-                next: None,
+                remaining: 0,
             }; N],
-            queues: [Queue::default(); L],
+            queues,
             running: None,
             slice,
-            remaining: slice,
         }
     }
     pub fn state(&self, id: usize) -> Option<State> {
@@ -98,47 +183,11 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> 
     fn ready(&mut self, id: usize) {
         self.rules.on_ready(id);
         let level = self.slots[id].level;
-        let q = &mut self.queues[level];
-        let (mut prev, mut next) = (None, q.head);
-        while let Some(i) = next {
-            if R::before(level, id, i) {
-                break;
-            }
-            prev = next;
-            next = self.slots[i].next;
-        }
-        self.slots[id].next = next;
-        if let Some(i) = prev {
-            self.slots[i].next = Some(id)
-        } else {
-            q.head = Some(id)
-        }
-        if next.is_none() {
-            q.tail = Some(id)
-        }
+        self.queues.push(level, id, R::before);
         self.slots[id].state = State::Ready;
     }
     fn remove(&mut self, id: usize) {
-        let slot = self.slots[id];
-        let q = &mut self.queues[slot.level];
-        let mut prev = None;
-        let mut ptr = q.head;
-        while let Some(i) = ptr {
-            if i == id {
-                break;
-            }
-            prev = ptr;
-            ptr = self.slots[i].next;
-        }
-        if let Some(i) = prev {
-            self.slots[i].next = slot.next
-        } else {
-            q.head = slot.next
-        }
-        if q.tail == Some(id) {
-            q.tail = prev
-        }
-        self.slots[id].next = None;
+        self.queues.remove(self.slots[id].level, id)
     }
     fn rotate(&mut self) {
         if let Some(id) = self.running.take() {
@@ -148,20 +197,21 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> 
     fn select(&mut self, event: Event) {
         if let Some(id) = self.running {
             if !R::preempt(event, P)
-                || !self.queues[self.slots[id].level + 1..]
-                    .iter()
-                    .any(|q| q.head.is_some())
+                || (!matches!(event, Event::Wake(_) | Event::SelfPriority(_))
+                    && !self
+                        .queues
+                        .top()
+                        .is_some_and(|(l, _)| l > self.slots[id].level))
             {
                 return;
             }
             self.rotate()
         }
-        if let Some(id) = self.queues.iter().rev().find_map(|q| q.head) {
+        if let Some((_, id)) = self.queues.top() {
             self.remove(id);
             self.running = Some(id);
             self.slots[id].state = State::Running;
             self.rules.on_next(id);
-            self.remaining = R::quantum(self.slots[id].level, self.slice).max(1);
         }
     }
     pub fn level(&self, id: usize) -> Option<usize> {
@@ -176,11 +226,50 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> 
             if R::demote(*l) {
                 *l = l.saturating_sub(1)
             }
+            self.slots[id].remaining = R::quantum(*l, self.slice).max(1);
             self.rotate()
         }
     }
     fn checked(&self, id: usize) -> Result<State, Error> {
         self.state(id).ok_or(Error::InvalidTask)
+    }
+    pub fn remaining(&self, id: usize) -> Option<u16> {
+        self.level(id).map(|_| self.slots[id].remaining)
+    }
+    pub fn wake_many(&mut self, ids: &[usize]) -> Result<Option<usize>, Error> {
+        self.batch(ids, true)
+    }
+    pub fn kill_many(&mut self, ids: &[usize]) -> Result<Option<usize>, Error> {
+        self.batch(ids, false)
+    }
+    fn batch(&mut self, ids: &[usize], wake: bool) -> Result<Option<usize>, Error> {
+        let Some(&last) = ids.last() else {
+            return Ok(self.running);
+        };
+        for (n, &id) in ids.iter().enumerate() {
+            let state = self.checked(id)?;
+            if ids[..n].contains(&id)
+                || !(state == State::Blocked || !wake && state == State::Ready)
+            {
+                return Err(Error::WrongState);
+            }
+        }
+        for &id in ids {
+            if wake {
+                self.ready(id)
+            } else {
+                if self.slots[id].state == State::Ready {
+                    self.remove(id)
+                }
+                self.slots[id].state = State::Vacant;
+            }
+        }
+        self.select(if wake {
+            Event::Wake(last)
+        } else {
+            Event::Kill(last)
+        });
+        Ok(self.running)
     }
     pub fn handle(&mut self, event: Event) -> Result<Option<usize>, Error> {
         use Error::*;
@@ -194,6 +283,7 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> 
                     return Err(WrongState);
                 }
                 self.slots[id].level = l;
+                self.slots[id].remaining = R::quantum(l, self.slice).max(1);
                 self.ready(id)
             }
             Wake(id) => {
@@ -214,12 +304,19 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> 
                 match self.checked(id)? {
                     State::Vacant => return Err(WrongState),
                     State::Ready => self.remove(id),
-                    State::Running => self.running = None,
+                    State::Running => return Err(WrongState),
                     State::Blocked => {}
                 }
                 self.slots[id].state = State::Vacant;
             }
-            SelfPriority(l) => return self.handle(Priority(self.running.ok_or(Idle)?, l)),
+            SelfPriority(l) => {
+                let id = self.running.ok_or(Idle)?;
+                if l >= L {
+                    return Err(InvalidLevel);
+                }
+                self.slots[id].level = l;
+                self.slots[id].remaining = R::quantum(l, self.slice).max(1);
+            }
             Priority(id, l) => {
                 if l >= L {
                     return Err(InvalidLevel);
@@ -232,14 +329,15 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> 
                     self.remove(id)
                 }
                 self.slots[id].level = l;
+                self.slots[id].remaining = R::quantum(l, self.slice).max(1);
                 if state == State::Ready {
                     self.ready(id)
                 }
             }
             Tick => {
-                if self.running.is_some_and(|id| R::tick(self.slots[id].level)) {
-                    self.remaining -= 1;
-                    if self.remaining == 0 {
+                if let Some(id) = self.running.filter(|&id| R::tick(self.slots[id].level)) {
+                    self.slots[id].remaining -= 1;
+                    if self.slots[id].remaining == 0 {
                         self.expire()
                     }
                 }
@@ -249,5 +347,103 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> 
         }
         self.select(event);
         Ok(self.running)
+    }
+}
+
+/// Chain stateful delegates without changing the base scheduling rules.
+pub struct Observe<R, F>(pub R, pub F);
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Change {
+    Ready(usize),
+    Next(usize),
+}
+impl<R: Rules, F: FnMut(Change)> Rules for Observe<R, F> {
+    fn before(l: usize, a: usize, b: usize) -> bool {
+        R::before(l, a, b)
+    }
+    fn quantum(l: usize, d: u16) -> u16 {
+        R::quantum(l, d)
+    }
+    fn demote(l: usize) -> bool {
+        R::demote(l)
+    }
+    fn tick(l: usize) -> bool {
+        R::tick(l)
+    }
+    fn preempt(e: Event, d: bool) -> bool {
+        R::preempt(e, d)
+    }
+    fn on_ready(&mut self, id: usize) {
+        self.0.on_ready(id);
+        (self.1)(Change::Ready(id))
+    }
+    fn on_next(&mut self, id: usize) {
+        self.0.on_next(id);
+        (self.1)(Change::Next(id))
+    }
+}
+#[cfg(feature = "alloc")]
+pub mod sparse {
+    extern crate alloc;
+    use super::Ready;
+    use alloc::{
+        boxed::Box,
+        collections::{BTreeMap, VecDeque},
+    };
+    pub trait Policy {
+        fn push(&mut self, id: usize);
+        fn first(&self) -> Option<usize>;
+        fn remove(&mut self, id: usize);
+    }
+    pub struct Ordered<F>(VecDeque<usize>, F);
+    impl<F: Fn(usize, usize) -> bool> Ordered<F> {
+        pub fn new(before: F) -> Self {
+            Self(VecDeque::new(), before)
+        }
+    }
+    impl<F: Fn(usize, usize) -> bool> Policy for Ordered<F> {
+        fn push(&mut self, id: usize) {
+            let i = self.0.partition_point(|&b| !(self.1)(id, b));
+            self.0.insert(i, id)
+        }
+        fn first(&self) -> Option<usize> {
+            self.0.front().copied()
+        }
+        fn remove(&mut self, id: usize) {
+            let i = self.0.iter().position(|&v| v == id).unwrap();
+            self.0.remove(i);
+        }
+    }
+    /// Per-level policies replace Rules::before. Empty levels drop immediately.
+    pub struct Sparse<F> {
+        levels: BTreeMap<usize, Box<dyn Policy>>,
+        make: F,
+    }
+    impl<F: FnMut(usize) -> Box<dyn Policy>> Sparse<F> {
+        pub fn new(make: F) -> Self {
+            Self {
+                levels: BTreeMap::new(),
+                make,
+            }
+        }
+    }
+    impl<F: FnMut(usize) -> Box<dyn Policy>> Ready for Sparse<F> {
+        fn push(&mut self, l: usize, id: usize, _: fn(usize, usize, usize) -> bool) {
+            self.levels
+                .entry(l)
+                .or_insert_with(|| (self.make)(l))
+                .push(id)
+        }
+        fn top(&self) -> Option<(usize, usize)> {
+            let (&l, q) = self.levels.last_key_value()?;
+            Some((l, q.first()?))
+        }
+        fn remove(&mut self, l: usize, id: usize) {
+            let q = self.levels.get_mut(&l).unwrap();
+            q.remove(id);
+            if q.first().is_none() {
+                self.levels.remove(&l);
+            }
+        }
     }
 }

@@ -32,6 +32,17 @@ fn take(s: &mut &[u8], c: u8) -> bool {
 }
 /// Returns the number of bytes formatted. A failing conversion may follow emitted bytes.
 pub fn kvprintf(
+    fmt: &[u8],
+    args: &mut impl Arguments,
+    mut output: impl FnMut(u8),
+) -> Result<usize, Error> {
+    render(fmt, args, |b| {
+        if b != 0 {
+            output(b)
+        }
+    })
+}
+fn render(
     mut fmt: &[u8],
     args: &mut impl Arguments,
     mut output: impl FnMut(u8),
@@ -43,9 +54,7 @@ pub fn kvprintf(
             return Err(Limit);
         }
         count += 1;
-        if b != 0 {
-            output(b)
-        }
+        output(b);
         Ok(())
     };
     while let Some((&ch, rest)) = fmt.split_first() {
@@ -232,4 +241,42 @@ pub fn kvprintf(
         }
     }
     Ok(count)
+}
+
+/// Return the full formatted length, even if the destination was truncated.
+pub fn vsnprintf(dst: &mut [u8], fmt: &[u8], args: &mut impl Arguments) -> Result<usize, Error> {
+    let mut pos = 0;
+    let result = render(fmt, args, |byte| {
+        if pos + 1 < dst.len() {
+            dst[pos] = byte;
+            pos += 1;
+        }
+    });
+    if !dst.is_empty() {
+        dst[pos] = 0;
+    }
+    result
+}
+pub use kvprintf as fctprintf;
+pub use vsnprintf as snprintf;
+pub fn sprintf(dst: &mut [u8], fmt: &[u8], args: &mut impl Arguments) -> Result<usize, Error> {
+    let count = vsnprintf(dst, fmt, args)?;
+    if count >= dst.len() {
+        Err(Error::Limit)
+    } else {
+        Ok(count)
+    }
+}
+pub fn dump(bytes: &[u8], width: usize, mut emit: impl FnMut(u8)) {
+    const HEX: &[u8] = b"0123456789ABCDEF";
+    for row in bytes.chunks(width.max(1)) {
+        for (i, &b) in row.iter().enumerate() {
+            if i != 0 {
+                emit(b' ')
+            }
+            emit(HEX[(b >> 4) as usize]);
+            emit(HEX[(b & 15) as usize]);
+        }
+        emit(b'\n');
+    }
 }

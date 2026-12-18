@@ -11,6 +11,7 @@ fn store(data: &mut [u8], pos: usize, value: u32) {
 pub struct FastList<'a, const S: usize> {
     data: &'a mut [u8],
     head: u32,
+    tail: u32,
 }
 #[derive(Debug)]
 pub struct Token<'a, const S: usize> {
@@ -20,13 +21,19 @@ pub struct Token<'a, const S: usize> {
 }
 impl<'a, const S: usize> FastList<'a, S> {
     pub fn new(data: &'a mut [u8]) -> Self {
-        assert!(S >= 4 && data.len() < END as usize);
+        Self::try_new(data).expect("invalid fixed pool")
+    }
+    pub fn try_new(data: &'a mut [u8]) -> Option<Self> {
+        if S < 4 || data.len() >= END as usize || data.is_empty() || data.len() % S != 0 {
+            return None;
+        }
+        let tail = (data.len() - S) as u32;
         let mut head = END;
         for i in (0..data.len() / S).rev() {
             store(data, i * S, head);
             head = (i * S) as u32
         }
-        Self { data, head }
+        Some(Self { data, head, tail })
     }
     pub fn take(&mut self) -> Option<Token<'a, S>> {
         if self.head == END {
@@ -34,6 +41,9 @@ impl<'a, const S: usize> FastList<'a, S> {
         }
         let index = self.head;
         self.head = word(self.data, index as usize);
+        if self.head == END {
+            self.tail = END;
+        }
         Some(Token {
             index,
             owner: self.data.as_ptr() as usize,
@@ -50,8 +60,13 @@ impl<'a, const S: usize> FastList<'a, S> {
         if self.bytes(&t).is_none() {
             return Err(t);
         }
-        store(self.data, t.index as usize, self.head);
-        self.head = t.index;
+        store(self.data, t.index as usize, END);
+        if self.tail == END {
+            self.head = t.index
+        } else {
+            store(self.data, self.tail as usize, t.index)
+        }
+        self.tail = t.index;
         Ok(())
     }
 }

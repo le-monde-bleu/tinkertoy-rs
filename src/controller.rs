@@ -90,19 +90,36 @@ impl<B: Book, A: Aligner, const N: usize, const L: usize, const PREEMPT: bool>
         f: &mut C,
         build: impl FnOnce(&Block, u32) -> Option<usize>,
     ) -> Result<usize, Failure> {
-        let args = (f.argument(1), f.argument(2), f.argument(3));
-        let result = match args {
-            (Some(size), Some(level), Some(entry)) if level < 256 => {
-                self.create(size as usize, level as u8, |b| build(b, entry))
+        self.create_args::<1>(f, |b, [entry]| build(b, entry))
+    }
+    /// The call adapter validates access to each argument before allocation.
+    pub fn create_args<const K: usize>(
+        &mut self,
+        f: &mut impl Call,
+        build: impl FnOnce(&Block, [u32; K]) -> Option<usize>,
+    ) -> Result<usize, Failure> {
+        let result = (|| {
+            let size = f.argument(1).ok_or(Failure::InvalidEntry)?;
+            let level = f
+                .argument(2)
+                .and_then(|l| u8::try_from(l).ok())
+                .ok_or(Failure::InvalidEntry)?;
+            let mut args = [0; K];
+            for (i, arg) in args.iter_mut().enumerate() {
+                *arg = f.argument(i + 3).ok_or(Failure::InvalidEntry)?;
             }
-            _ => Err(Failure::InvalidEntry),
-        };
+            self.create(size as usize, level, |b| build(b, args))
+        })();
         f.reply(result.map_or(u32::MAX, |id| id as u32));
         result
     }
     pub fn kill(&mut self, id: usize) -> Result<(), Failure> {
         self.schedule
-            .handle(Event::Kill(id))
+            .handle(if self.current() == Some(id) {
+                Event::Terminate
+            } else {
+                Event::Kill(id)
+            })
             .map_err(|_| Failure::NotFound)?;
         let t = self.tasks[id].take().unwrap();
         t.retire(

@@ -50,7 +50,8 @@ impl Arguments for List<'_> {
 }
 struct Cpu {
     received: bool,
-    tasks: Multi<2, 1, true>,
+    // Wake only queues B. A must enable IRQs before the PIT dispatches B.
+    tasks: Multi<2, 1, false>,
     saved: [u32; 2],
     ticks: u32,
 }

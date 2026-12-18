@@ -4,7 +4,7 @@ import argparse, csv, hashlib, io, os, re, subprocess
 from collections import Counter
 from pathlib import Path
 
-OUT = Path("results/2026-12-18-audit")
+OUT = Path("results/2026-12-18-compat")
 TOOLS = Path("tools/audit")
 seen = {}
 rows = []
@@ -221,6 +221,20 @@ def probes():
             ]
         )
         cpp.update(values(exe))
+    libdir = Path("target/ref/TinkerLibrary/TinkerLibrary")
+    exe = out / ("buffer" + ext)
+    run(
+        [
+            os.environ.get("CC", "gcc"),
+            "-I",
+            libdir,
+            TOOLS / "buffer.c",
+            libdir / "Print.c",
+            "-o",
+            exe,
+        ]
+    )
+    cpp.update(values(exe))
     lib = out / "libtinkertoy_rs.rlib"
     exe = out / ("rust_cases" + ext)
     run(
@@ -246,7 +260,7 @@ def probes():
         ]
     )
     rust = values(exe)
-    if cpp.keys() != rust.keys() or len(rust) != 9:
+    if cpp.keys() != rust.keys() or len(rust) != 24:
         raise ValueError((cpp, rust))
     return [[k, cpp[k], rust[k], int(cpp[k] == rust[k])] for k in cpp]
 
@@ -298,10 +312,12 @@ if __name__ == "__main__":
     raw, unique, rust = [sum(r[i] for r in body) for i in (1, 2, 3)]
     reasons["duplicate_files"] = raw - unique
     reasons["unclassified"] = raw - sum(reasons.values())
-    emit("inventory","cpp_source_category sloc",sorted(reasons.items()))
+    emit("inventory", "cpp_source_category sloc", sorted(reasons.items()))
     print(reasons)
-    print("C++, C++ unique, Rust, delta", raw, unique, rust, raw-rust)
+    print("C++, C++ unique, Rust, delta", raw, unique, rust, raw - rust)
     if args.host:
         observed = probes()
+        if any(not row[-1] for row in observed):
+            raise ValueError(observed)
         emit("cases", "case cpp rust same", observed)
         print(observed)

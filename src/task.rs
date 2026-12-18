@@ -38,12 +38,12 @@ impl<B> StackPointer for Recyclable<B> {
     }
 }
 #[derive(Default)]
-pub struct Attributes {
-    pub id: u8,
+pub struct Attributes<I = u8> {
+    pub id: I,
     pub priority: u8,
     pub quantum: u16,
 }
-impl<S, I> Priority for Task<S, Attributes, I> {
+impl<S, I, K> Priority for Task<S, Attributes<K>, I> {
     fn priority(&self) -> u8 {
         self.properties.priority
     }
@@ -172,4 +172,54 @@ pub fn dispatch<C: Call, M: Mapper<C>>(
     let next = mapper.route(request, context);
     common(mapper, context);
     next
+}
+
+/// Each injector sees the same previous context and the updated destination.
+pub trait Injector<M, T> {
+    fn inject(&mut self, mapper: &mut M, previous: T, next: &mut T);
+}
+impl<M, T, F: FnMut(&mut M, T, &mut T)> Injector<M, T> for F {
+    fn inject(&mut self, m: &mut M, p: T, n: &mut T) {
+        self(m, p, n)
+    }
+}
+impl<M, T: Copy, A: Injector<M, T>, B: Injector<M, T>> Injector<M, T> for Chain<A, B> {
+    fn inject(&mut self, m: &mut M, p: T, n: &mut T) {
+        self.0.inject(m, p, n);
+        self.1.inject(m, p, n)
+    }
+}
+pub fn dispatch_with<C: Call, M: Mapper<C>>(
+    mapper: &mut M,
+    context: &mut C,
+    request: Request,
+    previous: M::Next,
+    mut injections: impl Injector<M, M::Next>,
+) -> M::Next {
+    let mut next = mapper.route(request, context);
+    injections.inject(mapper, previous, &mut next);
+    next
+}
+/// Externally assigned storage remains borrowed until the task is retired.
+pub struct Assigned<'a> {
+    data: &'a mut [u8],
+    sp: usize,
+}
+impl<'a> Assigned<'a> {
+    pub fn build(
+        data: &'a mut [u8],
+        init: impl FnOnce(&mut [u8]) -> Option<usize>,
+    ) -> Option<Self> {
+        let sp = init(data)?;
+        (sp < data.len()).then_some(Self { data, sp })
+    }
+}
+impl StackPointer for Assigned<'_> {
+    fn sp(&self) -> usize {
+        self.sp
+    }
+    fn save(&mut self, sp: usize) {
+        assert!(sp < self.data.len());
+        self.sp = sp
+    }
 }

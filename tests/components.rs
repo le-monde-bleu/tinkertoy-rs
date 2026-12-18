@@ -191,8 +191,8 @@ fn pools() {
         b.put(y).unwrap();
         b.put(z).unwrap();
     }
-    run(Fixed::<16>::new(2));
-    run(Fast::<16>::new(2));
+    run(Bounded::<16, false>::new(2));
+    run(Bounded::<16, true>::new(2));
     assert_eq!(PowerOfTwo::size(33), Some(64));
     assert_eq!(Constant::<8>::size(usize::MAX), None);
     assert_eq!(Exact::size(0), None);

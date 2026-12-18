@@ -13,20 +13,22 @@ pub type Sensor = Events<Highest, Preempt>;
 pub type Valve = Events<Fifo, Cooperative>;
 /// Idle is implicit. Suspended event frames nest on a single descending stack.
 /// A cooperative queue never nests two non-idle handlers.
-pub struct Events<P, H> {
-    pending: Kernel<Id, P, Preempt, 3>,
+pub struct Events<P, H, const MAX: u8 = 3, const DEPTH: usize = 4, const WAIT: usize = 3> {
+    pending: Kernel<Id, P, Preempt, WAIT>,
     strategy: core::marker::PhantomData<H>,
-    active: [Id; 4],
-    parents: [usize; 4],
+    active: [Id; DEPTH],
+    parents: [usize; DEPTH],
     depth: usize,
 }
-impl<P: Policy<Id>, H: OnCreate<Id, P>> Events<P, H> {
+impl<P: Policy<Id>, H: OnCreate<Id, P>, const M: u8, const D: usize, const W: usize>
+    Events<P, H, M, D, W>
+{
     pub const fn new() -> Self {
         Self {
             pending: Kernel::new(),
             strategy: core::marker::PhantomData,
-            active: [Id(0); 4],
-            parents: [0; 4],
+            active: [Id(0); D],
+            parents: [0; D],
             depth: 0,
         }
     }
@@ -34,7 +36,7 @@ impl<P: Policy<Id>, H: OnCreate<Id, P>> Events<P, H> {
         self.active[..self.depth].contains(&id) || self.pending.contains(&id)
     }
     pub fn post(&mut self, id: Id, sp: usize) -> Result<Option<Id>, Id> {
-        if self.depth == 4 || id.0 == 0 || id.0 > 3 {
+        if self.depth == D || id.0 == 0 || id.0 > M {
             return Err(id);
         }
         if self.depth > 0 && !H::preempt(&id, &self.active[self.depth - 1]) {
@@ -64,7 +66,9 @@ impl<P: Policy<Id>, H: OnCreate<Id, P>> Events<P, H> {
         Some((parent, None))
     }
 }
-impl<P: Policy<Id>, H: OnCreate<Id, P>> Default for Events<P, H> {
+impl<P: Policy<Id>, H: OnCreate<Id, P>, const M: u8, const D: usize, const W: usize> Default
+    for Events<P, H, M, D, W>
+{
     fn default() -> Self {
         Self::new()
     }

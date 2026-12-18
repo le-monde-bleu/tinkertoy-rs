@@ -6,7 +6,9 @@ edition = "2021"
 [features]
 fmt-http = []
 stack-exp = []
-print-probe = []
+print-probe = ["ram-vectors"]
+ram-vectors = []
+alloc = []
 
 [dependencies]
 
