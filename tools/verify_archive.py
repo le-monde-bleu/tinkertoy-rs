@@ -90,6 +90,7 @@ for path in map(
         "docs/OPTIMIZATION.md",
         "docs/RUNTIME_CHECKS.md",
         "docs/CHECK_COST.md",
+        "docs/SYSTICK.md",
     ],
 ):
     for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf8")):

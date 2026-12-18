@@ -2,7 +2,7 @@
 
 [后续补测](CHECK_COST.md)定位了 Monitor 的 SysTick 性能回退，并给出独立变体、主机周期及编译开销。
 
-2026-12-19。R0 为 9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3。R1–R8 各自从 R0 应用一个[独立补丁](../tools/checks/run.py)，含替代方案 R2b、R7b。R8b 重复运行 R8 同一 ARM 镜像。R9 为本轮工作树，合并 R1、R2b、R3、R4、R5、R6、R7b、R8，另调整动态策略初始化的内联。单项差值都相对 R0，链接、内联和共享失败路径会使差值无法直接相加。
+2026-12-19。R0 为 9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3。R1–R8 各自从 R0 应用一个[独立补丁](../tools/checks/run.py)，含替代方案 R2b、R7b。R8b 重复运行 R8 同一 ARM 镜像。R9 固定为 3abd38a，合并 R1、R2b、R3、R4、R5、R6、R7b、R8，另调整动态策略初始化的内联。单项差值都相对 R0，链接、内联和共享失败路径会使差值无法直接相加。
 
 ## 来源和安全边界
 
@@ -97,9 +97,9 @@ python tools/checks/wire.py
 python tools/checks/report.py
 python tools/checks/boot.py
 python tools/checks/uart.py
-python tools/unsafe_audit.py
+python tools/unsafe_audit.py --checks
 python tools/audit/run.py --host
 python tools/round12/arm.py --offline
 ```
 
-重新测量会覆盖对应归档，应在独立工作副本中使用本轮源码及项目原有交叉工具链、QEMU、v86 环境。run.py arm 和 run.py pc 默认重建所有组，可追加 0 9 只跑两端。report.py --write 重算汇总。boot.py --write 还需要上一轮 opt/arm 参考数据与本轮 arm 目录。uart.py R0 R9 重跑就绪后发送的测试。保留 uart-delay 作为旧时序失败证据。
+重新测量会覆盖对应归档，应在独立工作副本中使用本轮源码及项目原有交叉工具链、QEMU、v86 环境。run.py arm 和 run.py pc 默认重建所有组（含固定提交的 R9），可追加 0 9 只跑两端。report.py --write 重算汇总。boot.py --write 还需要上一轮 opt/arm 参考数据与本轮 arm 目录。uart.py R0 R9 重跑就绪后发送的测试。保留 uart-delay 作为旧时序失败证据。

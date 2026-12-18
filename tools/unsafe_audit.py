@@ -9,10 +9,16 @@ safe = "514cd33f71547ddd0695f52873d47badb975d1af"
 historical = "--safe" in sys.argv
 opt = "9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3"
 previous = "--opt" in sys.argv
+checks = "--checks" in sys.argv
+r9 = "3abd38a3b7487e1a3522cc991fa740f4da0c43f1"
 out = Path("results") / (
     "2026-12-18-safe"
     if historical
-    else "2026-12-18-opt" if previous else "2026-12-19-checks"
+    else (
+        "2026-12-18-opt"
+        if previous
+        else "2026-12-19-checks" if checks else "2026-12-19-tick"
+    )
 )
 
 
@@ -78,7 +84,7 @@ if __name__ == "__main__":
     )
 
     if not historical:
-        base = safe if previous else opt
+        base = safe if previous else opt if checks else r9
     old = snapshot(base)
     new = (
         snapshot(safe)
@@ -86,11 +92,15 @@ if __name__ == "__main__":
         else (
             snapshot(opt)
             if previous
-            else {
-                p.as_posix(): p.read_text(encoding="utf-8-sig")
-                for r in roots
-                for p in Path(r).rglob("*.rs")
-            }
+            else (
+                snapshot(r9)
+                if checks
+                else {
+                    p.as_posix(): p.read_text(encoding="utf-8-sig")
+                    for r in roots
+                    for p in Path(r).rglob("*.rs")
+                }
+            )
         )
     )
     for version, files in [(base, old), ("after", new)]:
@@ -106,7 +116,7 @@ if __name__ == "__main__":
             assert totals == (
                 [4309, 45, 73, 285]
                 if historical
-                else [4448 if previous else 4471, 58, 63, 103]
+                else [4448 if previous else 4471 if checks else 4623, 58, 63, 103]
             )
             limits = dict(zip(sorted(files), rows))
         elif not historical:

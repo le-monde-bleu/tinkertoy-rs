@@ -236,11 +236,13 @@ impl Mapper<Frame> for Device {
         let [_, a, b, _] = f.args;
         match r {
             Request::Tick if ROLE == MONITOR => {
-                self.ticks += 1;
-                if self.ticks == 5000 {
+                // Compare before increment so the common path need not
+                // narrow the sum to u16 before testing the period.
+                if self.ticks == 5000 - 1 {
                     self.ticks = 0;
                     return self.post(Id(1), sp);
                 }
+                self.ticks += 1;
             }
             Request::Receive => {
                 while reg(Register::Flags) & 16 == 0 {

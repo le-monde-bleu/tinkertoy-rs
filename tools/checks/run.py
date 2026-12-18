@@ -27,17 +27,26 @@ ROLES = [
 FILES = ["Cargo.toml", "Cargo.lock", "board.ld", "examples", "src", "ia32", "tests"]
 
 
-def snapshot():
-    raw = sp.check_output(["git", "archive", BASE, *FILES])
+def snapshot(revision=BASE):
+    raw = sp.check_output(["git", "archive", revision, *FILES])
     with tarfile.open(fileobj=io.BytesIO(raw)) as tar:
         return {m.name: tar.extractfile(m).read() for m in tar if m.isfile()}
 
 
-def populate(work, stage, original):
+def populate(work, stage, original, live=False):
+    if stage == 9 and not live:
+        from cost import REVS
+
+        fixed = snapshot(REVS["R9"])
+        for name in fixed.keys() - original.keys():
+            (work / name).parent.mkdir(parents=True, exist_ok=True)
+            (work / name).write_bytes(fixed[name])
     for name, data in original.items():
         file = work / name
         file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_bytes((ROOT / name).read_bytes() if stage == 9 else data)
+        if stage == 9:
+            data = (ROOT / name).read_bytes() if live else fixed[name]
+        file.write_bytes(data)
     if stage not in (0, 9):
         sp.run(
             [
@@ -50,7 +59,7 @@ def populate(work, stage, original):
             check=True,
             cwd=ROOT,
         )
-    if stage == 9:
+    if stage == 9 and live:
         for name in (ROOT / "tests").glob("*.rs"):
             shutil.copyfile(name, work / "tests" / name.name)
     totals = [0] * 4
@@ -106,7 +115,7 @@ def arm(stage, z):
                 z.write(d / file, f"{role}/{i}/{file}")
 
 
-def run(arch, stages):
+def run(arch, stages, live=False):
     assert arch in ("arm", "pc")
     original = snapshot()
     OUT.mkdir(exist_ok=True)
@@ -144,7 +153,7 @@ def run(arch, stages):
                     )
             for stage in stages:
                 print(arch, stage, flush=True)
-                totals = populate(work, stage, original)
+                totals = populate(work, stage, original, live)
                 file = Path(f"R{stage}-{arch}.zip")
                 with zipfile.ZipFile(file, "w", zipfile.ZIP_DEFLATED) as z:
                     z.writestr("unsafe.json", json.dumps(totals))
