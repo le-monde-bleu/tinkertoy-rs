@@ -1,5 +1,22 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-18 · IA-32 动态策略补充验收
+
+补齐最终验收中 IA-32 动态堆和动态调度策略的缺口。参见[实现、开销和测试方法](docs/PORTS.md)。原静态应用保留，两种动态生命周期镜像复用 ARM 的 Sparse、Ordered 和板级堆。新增控制器级策略替换接口，调度算法未改。
+
+- v86 各冷启动 3 次。每次先完成 6 轮抢占、阻塞、唤醒和退出，再执行 8 批三任务实验。真实 PIT 的第二个节拍触发时间片到期。共 48 批、144 次工作任务退出，顺序全部符合预期。[串口与堆记录](results/2026-12-18-ia32-dynamic/policies.json)
+- 即时回收组堆峰值 208 B，保留空层组 240 B。后者将单次启动的申请次数从 119 降至 44，控制器销毁前驻留 192 B，销毁后两组均归零。验证耗尽后可再次分配整池。
+- [回归摘录](results/2026-12-18-ia32-dynamic/validation.txt)含静态 IA-32、1000 次 Gateway 请求、ARM 六种配置和主机测试。[模块清单](results/2026-12-18-ia32-dynamic/audit/modules.csv)沿用原 ARM 统计范围。未在 IA-32 实物机、多核或用户态任务内验证动态堆。
+
+## 2026-12-18 · 最终验收
+
+第十二轮已推送到 [d9edf1c](https://github.com/le-monde-bleu/tinkertoy-rs/commit/d9edf1c1b6461749815ab4b9f3a3bfa58e48c2c0)。[最终验收报告](docs/ACCEPTANCE.md)逐模块列出直接对照、独立验证和未覆盖范围。代表性配置的核心机制复现到此结束。未修改的 C++ 稳定性单独判为失败，保留失败样例。验收未修改 Rust 内核或作者仓库。
+
+- 从空目录导出源码，复用工具和固定依赖，重建 ARM、IA-32、FreeRTOS、Zephyr。修正 Windows 中文路径下 CRT 输出解码。默认和 fmt-http 各 37 项集成测试，全功能 39 项，各加 1 项文档测试。[验证摘录](results/2026-12-18-acceptance/validation.txt)
+- [同配置 FIFO](results/2026-12-18-acceptance/matched/metrics.json)两种任务数、各三次冷启动，504 个返回值全部匹配。Rust 均多 12 B 静态 RAM。三个应用采用相同任务栈和 1 KiB 内核栈预算，[与 C++ 修正副本比较](results/2026-12-18-acceptance/accept-apps/apps.json)，Rust 少用 148–156 B 静态 RAM，多用 2495–3992 B Flash，含启动的 MSP 水位更高。
+- 重新采集[36 条活动栈跟踪](results/2026-12-18-acceptance/active-final/comparison.csv)和[180 份 RTOS 快照](results/2026-12-18-acceptance/water-archive/stacks.csv)。[UART 专项](results/2026-12-18-acceptance/final-eight/summary.json)中原版 10/20、旧 Rust 12/20、修正 C++ 与当前 Rust 各 20/20。原版标准浇水三次超时，显式 --corrected 两次通过。
+- 离线复核运行 python tools/acceptance/verify.py。IA-32 动态策略、真实硬件、FastModel 和全模板枚举不在本次通过范围。
+
 ## 2026-12-18 · 第十二轮 按需裁剪、裸机动态策略、任务生命周期与内存管理
 
 基线为第十一轮 0bbcd2d。见[实现映射、故障复现、资源开销和复查命令](docs/ROUND12.md)。

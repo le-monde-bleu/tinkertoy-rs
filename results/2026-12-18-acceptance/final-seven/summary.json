@@ -1,0 +1,1786 @@
+{
+  "timeouts": [
+    "timeouts/cpp-fixed-actuator-0/3-attempt-1.regs",
+    "timeouts/cpp-fixed-actuator-16/1-attempt-1.regs",
+    "timeouts/cpp-fixed-actuator-16/1-attempt-2.regs",
+    "timeouts/cpp-fixed-actuator-16/1-attempt-3.regs"
+  ],
+  "cpp-fixed-actuator-0": [
+    {
+      "system": "cpp",
+      "role": "actuator",
+      "sha256": "912d5aeaa9b6259a482903dcef7c8824efc0300862ba2ff45a0b39516bb15809",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536872168,
+          1024
+        ],
+        "irq": [
+          536871128,
+          1024
+        ]
+      },
+      "save": 1126,
+      "variant": "cpp-fixed",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 6807,
+      "records": 990,
+      "wfi": 1824,
+      "flash": 3063,
+      "ram": 213,
+      "kernel": 84,
+      "user": 216,
+      "total": 300,
+      "joint": 300,
+      "concurrent_user": 216,
+      "raw_psp_sum": 184,
+      "raw_peaks": {
+        "shared": 184
+      },
+      "peaks": {
+        "shared": 216
+      },
+      "first": 542,
+      "exception_entries": {
+        "22": 7,
+        "11": 47
+      },
+      "saves": 54,
+      "witness": {
+        "irq": [
+          542,
+          "0x1a8",
+          0,
+          0
+        ],
+        "joint": [
+          1906,
+          "0x46a",
+          11,
+          84,
+          {
+            "shared": 216
+          }
+        ],
+        "shared": [
+          1906,
+          "0x46a",
+          11,
+          32
+        ]
+      },
+      "msp_changes": [],
+      "idle_irq": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "system": "cpp",
+      "role": "actuator",
+      "sha256": "912d5aeaa9b6259a482903dcef7c8824efc0300862ba2ff45a0b39516bb15809",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536872168,
+          1024
+        ],
+        "irq": [
+          536871128,
+          1024
+        ]
+      },
+      "save": 1126,
+      "variant": "cpp-fixed",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 6807,
+      "records": 989,
+      "wfi": 1824,
+      "flash": 3063,
+      "ram": 213,
+      "kernel": 84,
+      "user": 216,
+      "total": 300,
+      "joint": 300,
+      "concurrent_user": 216,
+      "raw_psp_sum": 184,
+      "raw_peaks": {
+        "shared": 184
+      },
+      "peaks": {
+        "shared": 216
+      },
+      "first": 542,
+      "exception_entries": {
+        "22": 7,
+        "11": 47
+      },
+      "saves": 54,
+      "witness": {
+        "irq": [
+          542,
+          "0x1a8",
+          0,
+          0
+        ],
+        "joint": [
+          1906,
+          "0x46a",
+          11,
+          84,
+          {
+            "shared": 216
+          }
+        ],
+        "shared": [
+          1906,
+          "0x46a",
+          11,
+          32
+        ]
+      },
+      "msp_changes": [],
+      "idle_irq": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "system": "cpp",
+      "role": "actuator",
+      "sha256": "912d5aeaa9b6259a482903dcef7c8824efc0300862ba2ff45a0b39516bb15809",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536872168,
+          1024
+        ],
+        "irq": [
+          536871128,
+          1024
+        ]
+      },
+      "save": 1126,
+      "variant": "cpp-fixed",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 6807,
+      "records": 989,
+      "wfi": 1824,
+      "flash": 3063,
+      "ram": 213,
+      "kernel": 84,
+      "user": 216,
+      "total": 300,
+      "joint": 300,
+      "concurrent_user": 216,
+      "raw_psp_sum": 184,
+      "raw_peaks": {
+        "shared": 184
+      },
+      "peaks": {
+        "shared": 216
+      },
+      "first": 542,
+      "exception_entries": {
+        "22": 7,
+        "11": 47
+      },
+      "saves": 54,
+      "witness": {
+        "irq": [
+          542,
+          "0x1a8",
+          0,
+          0
+        ],
+        "joint": [
+          1906,
+          "0x46a",
+          11,
+          84,
+          {
+            "shared": 216
+          }
+        ],
+        "shared": [
+          1906,
+          "0x46a",
+          11,
+          32
+        ]
+      },
+      "msp_changes": [],
+      "idle_irq": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "cpp-actuator-4": [
+    {
+      "system": "cpp",
+      "role": "actuator",
+      "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+      "original": true,
+      "stacks": {
+        "shared": [
+          536872168,
+          1024
+        ],
+        "irq": [
+          536871128,
+          1024
+        ]
+      },
+      "save": 1122,
+      "variant": "cpp",
+      "cycles": 4,
+      "icount": "shift=8,sleep=off",
+      "instructions": 10805,
+      "records": 1412,
+      "wfi": 1816,
+      "flash": 3055,
+      "ram": 213,
+      "kernel": 84,
+      "user": 720,
+      "total": 804,
+      "joint": 804,
+      "concurrent_user": 720,
+      "raw_psp_sum": 688,
+      "raw_peaks": {
+        "shared": 688
+      },
+      "peaks": {
+        "shared": 720
+      },
+      "first": 542,
+      "exception_entries": {
+        "22": 8,
+        "11": 68
+      },
+      "saves": 76,
+      "witness": {
+        "irq": [
+          542,
+          "0x1a8",
+          0,
+          0
+        ],
+        "joint": [
+          9813,
+          "0x466",
+          11,
+          84,
+          {
+            "shared": 720
+          }
+        ],
+        "shared": [
+          9813,
+          "0x466",
+          11,
+          32
+        ]
+      },
+      "msp_changes": [],
+      "idle_irq": [
+        40,
+        112,
+        184,
+        256,
+        328,
+        400,
+        472,
+        544
+      ]
+    }
+  ],
+  "cpp-fixed-actuator-16": [
+    {
+      "system": "cpp",
+      "role": "actuator",
+      "sha256": "912d5aeaa9b6259a482903dcef7c8824efc0300862ba2ff45a0b39516bb15809",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536872168,
+          1024
+        ],
+        "irq": [
+          536871128,
+          1024
+        ]
+      },
+      "save": 1126,
+      "variant": "cpp-fixed",
+      "cycles": 16,
+      "icount": "shift=8,sleep=off",
+      "instructions": 34737,
+      "records": 5468,
+      "wfi": 1824,
+      "flash": 3063,
+      "ram": 213,
+      "kernel": 84,
+      "user": 216,
+      "total": 300,
+      "joint": 300,
+      "concurrent_user": 216,
+      "raw_psp_sum": 184,
+      "raw_peaks": {
+        "shared": 184
+      },
+      "peaks": {
+        "shared": 216
+      },
+      "first": 542,
+      "exception_entries": {
+        "22": 32,
+        "11": 272
+      },
+      "saves": 304,
+      "witness": {
+        "irq": [
+          542,
+          "0x1a8",
+          0,
+          0
+        ],
+        "joint": [
+          1906,
+          "0x46a",
+          11,
+          84,
+          {
+            "shared": 216
+          }
+        ],
+        "shared": [
+          1906,
+          "0x46a",
+          11,
+          32
+        ]
+      },
+      "msp_changes": [],
+      "idle_irq": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "rust-split-monitor-0": [
+    {
+      "system": "rust",
+      "role": "monitor",
+      "sha256": "e3f8633da4068fdb122171173b199a0d5aa73efcd67ac221e0cd01006e0d46f3",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536871000,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust-split",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 768168,
+      "records": 154872,
+      "flash": 6075,
+      "ram": 72,
+      "kernel": 184,
+      "user": 280,
+      "total": 464,
+      "joint": 360,
+      "concurrent_user": 280,
+      "raw_psp_sum": 248,
+      "raw_peaks": {
+        "shared": 248
+      },
+      "peaks": {
+        "shared": 280
+      },
+      "first": 7025,
+      "exception_entries": {
+        "11": 24,
+        "15": 15436,
+        "22": 3
+      },
+      "saves": 15463,
+      "witness": {
+        "shared": [
+          253731,
+          "0xb6",
+          11,
+          32
+        ],
+        "joint": [
+          253609,
+          "0x13dc",
+          11,
+          184,
+          {
+            "shared": 176
+          }
+        ],
+        "irq": [
+          7334,
+          "0x13dc",
+          11,
+          0
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x206",
+          0
+        ],
+        [
+          "0xf60",
+          20
+        ],
+        [
+          "0xf64",
+          32
+        ],
+        [
+          "0xf68",
+          48
+        ],
+        [
+          "0x3bc",
+          68
+        ],
+        [
+          "0x3c0",
+          80
+        ],
+        [
+          "0x436",
+          68
+        ],
+        [
+          "0x43a",
+          48
+        ],
+        [
+          "0x30e",
+          68
+        ],
+        [
+          "0x312",
+          80
+        ],
+        [
+          "0x316",
+          176
+        ],
+        [
+          "0x13da",
+          184
+        ]
+      ],
+      "idle_irq": []
+    }
+  ],
+  "rust-split-actuator-0": [
+    {
+      "system": "rust",
+      "role": "actuator",
+      "sha256": "97fd6d79d3936a9c492fe6d2f055ddf577d6a89ce63ec415c064a7cf8675f1b7",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536871000,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust-split",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 10791,
+      "records": 422,
+      "flash": 5387,
+      "ram": 72,
+      "kernel": 184,
+      "user": 184,
+      "total": 368,
+      "joint": 296,
+      "concurrent_user": 184,
+      "raw_psp_sum": 152,
+      "raw_peaks": {
+        "shared": 152
+      },
+      "peaks": {
+        "shared": 184
+      },
+      "first": 6769,
+      "exception_entries": {
+        "22": 7,
+        "11": 17
+      },
+      "saves": 24,
+      "witness": {
+        "shared": [
+          7695,
+          "0xb6",
+          11,
+          32
+        ],
+        "joint": [
+          8944,
+          "0x1318",
+          11,
+          136,
+          {
+            "shared": 160
+          }
+        ],
+        "irq": [
+          6983,
+          "0x1318",
+          22,
+          0
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x260",
+          0
+        ],
+        [
+          "0xf1c",
+          20
+        ],
+        [
+          "0xf20",
+          32
+        ],
+        [
+          "0xf24",
+          48
+        ],
+        [
+          "0x404",
+          56
+        ],
+        [
+          "0x49c",
+          48
+        ],
+        [
+          "0x34c",
+          68
+        ],
+        [
+          "0x350",
+          80
+        ],
+        [
+          "0x354",
+          176
+        ],
+        [
+          "0x1316",
+          184
+        ]
+      ],
+      "idle_irq": []
+    }
+  ],
+  "rust-split-gateway-0": [
+    {
+      "system": "rust",
+      "role": "gateway",
+      "sha256": "1b7ff453c507627c2e53aad01a4eedc88b840cc29447968c154763dbca570bd5",
+      "original": false,
+      "stacks": {
+        "idle": [
+          536871048,
+          1024
+        ],
+        "translator1": [
+          536872088,
+          1024
+        ],
+        "translator2": [
+          536873128,
+          1024
+        ],
+        "translator3": [
+          536874168,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust-split",
+      "cycles": 0,
+      "icount": "shift=5,sleep=off",
+      "instructions": 2388468,
+      "records": 82383,
+      "flash": 8328,
+      "ram": 120,
+      "kernel": 96,
+      "user": 840,
+      "total": 936,
+      "joint": 936,
+      "concurrent_user": 840,
+      "raw_psp_sum": 712,
+      "raw_peaks": {
+        "idle": 40,
+        "translator1": 224,
+        "translator2": 224,
+        "translator3": 224
+      },
+      "peaks": {
+        "idle": 72,
+        "translator1": 256,
+        "translator2": 256,
+        "translator3": 256
+      },
+      "first": 8086,
+      "exception_entries": {
+        "11": 2003,
+        "22": 1043
+      },
+      "saves": 3067,
+      "witness": {
+        "translator1": [
+          8180,
+          "0xb6",
+          11,
+          32
+        ],
+        "irq": [
+          8335,
+          "0x19be",
+          11,
+          0
+        ],
+        "translator2": [
+          8516,
+          "0xb6",
+          11,
+          32
+        ],
+        "translator3": [
+          8847,
+          "0xb6",
+          11,
+          32
+        ],
+        "idle": [
+          9089,
+          "0xb6",
+          22,
+          32
+        ],
+        "joint": [
+          12053,
+          "0x19be",
+          11,
+          96,
+          {
+            "translator1": 256,
+            "translator2": 256,
+            "translator3": 256,
+            "idle": 72
+          }
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x21e",
+          0
+        ],
+        [
+          "0xfc8",
+          20
+        ],
+        [
+          "0xfcc",
+          36
+        ],
+        [
+          "0xfd0",
+          40
+        ],
+        [
+          "0x1a10",
+          60
+        ],
+        [
+          "0x1a14",
+          72
+        ],
+        [
+          "0x1a18",
+          80
+        ],
+        [
+          "0x19bc",
+          96
+        ]
+      ],
+      "idle_irq": []
+    }
+  ],
+  "rust-monitor-0": [
+    {
+      "system": "rust",
+      "role": "monitor",
+      "sha256": "94ed2c5d649b73fa3d776c663f76085756d1ef1446cbb46d7333cb43776bc285",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536871000,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 768018,
+      "records": 154853,
+      "flash": 6239,
+      "ram": 72,
+      "kernel": 80,
+      "user": 280,
+      "total": 360,
+      "joint": 328,
+      "concurrent_user": 280,
+      "raw_psp_sum": 248,
+      "raw_peaks": {
+        "shared": 248
+      },
+      "peaks": {
+        "shared": 280
+      },
+      "first": 7027,
+      "exception_entries": {
+        "11": 24,
+        "15": 15439,
+        "22": 3
+      },
+      "saves": 15466,
+      "witness": {
+        "shared": [
+          253604,
+          "0xb6",
+          11,
+          32
+        ],
+        "joint": [
+          253610,
+          "0xf6a",
+          11,
+          48,
+          {
+            "shared": 280
+          }
+        ],
+        "irq": [
+          7276,
+          "0x380",
+          11,
+          0
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x206",
+          0
+        ],
+        [
+          "0xf60",
+          20
+        ],
+        [
+          "0xf64",
+          32
+        ],
+        [
+          "0xf68",
+          48
+        ],
+        [
+          "0x378",
+          68
+        ],
+        [
+          "0x37c",
+          80
+        ]
+      ],
+      "idle_irq": []
+    },
+    {
+      "system": "rust",
+      "role": "monitor",
+      "sha256": "94ed2c5d649b73fa3d776c663f76085756d1ef1446cbb46d7333cb43776bc285",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536871000,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 767330,
+      "records": 154713,
+      "flash": 6239,
+      "ram": 72,
+      "kernel": 80,
+      "user": 280,
+      "total": 360,
+      "joint": 328,
+      "concurrent_user": 280,
+      "raw_psp_sum": 248,
+      "raw_peaks": {
+        "shared": 248
+      },
+      "peaks": {
+        "shared": 280
+      },
+      "first": 7027,
+      "exception_entries": {
+        "11": 24,
+        "15": 15425,
+        "22": 3
+      },
+      "saves": 15452,
+      "witness": {
+        "shared": [
+          253604,
+          "0xb6",
+          11,
+          32
+        ],
+        "joint": [
+          253610,
+          "0xf6a",
+          11,
+          48,
+          {
+            "shared": 280
+          }
+        ],
+        "irq": [
+          7276,
+          "0x380",
+          11,
+          0
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x206",
+          0
+        ],
+        [
+          "0xf60",
+          20
+        ],
+        [
+          "0xf64",
+          32
+        ],
+        [
+          "0xf68",
+          48
+        ],
+        [
+          "0x378",
+          68
+        ],
+        [
+          "0x37c",
+          80
+        ]
+      ],
+      "idle_irq": []
+    },
+    {
+      "system": "rust",
+      "role": "monitor",
+      "sha256": "94ed2c5d649b73fa3d776c663f76085756d1ef1446cbb46d7333cb43776bc285",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536871000,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 764339,
+      "records": 154101,
+      "flash": 6239,
+      "ram": 72,
+      "kernel": 80,
+      "user": 280,
+      "total": 360,
+      "joint": 328,
+      "concurrent_user": 280,
+      "raw_psp_sum": 248,
+      "raw_peaks": {
+        "shared": 248
+      },
+      "peaks": {
+        "shared": 280
+      },
+      "first": 7027,
+      "exception_entries": {
+        "11": 24,
+        "15": 15364,
+        "22": 3
+      },
+      "saves": 15391,
+      "witness": {
+        "shared": [
+          253604,
+          "0xb6",
+          11,
+          32
+        ],
+        "joint": [
+          253610,
+          "0xf6a",
+          11,
+          48,
+          {
+            "shared": 280
+          }
+        ],
+        "irq": [
+          7276,
+          "0x380",
+          11,
+          0
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x206",
+          0
+        ],
+        [
+          "0xf60",
+          20
+        ],
+        [
+          "0xf64",
+          32
+        ],
+        [
+          "0xf68",
+          48
+        ],
+        [
+          "0x378",
+          68
+        ],
+        [
+          "0x37c",
+          80
+        ]
+      ],
+      "idle_irq": []
+    }
+  ],
+  "rust-actuator-0": [
+    {
+      "system": "rust",
+      "role": "actuator",
+      "sha256": "66d98dc80268915d18a64ddaba32e2efa39016186caccd35b061021387d41c3d",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536871000,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 10472,
+      "records": 377,
+      "flash": 5551,
+      "ram": 72,
+      "kernel": 72,
+      "user": 184,
+      "total": 256,
+      "joint": 232,
+      "concurrent_user": 184,
+      "raw_psp_sum": 152,
+      "raw_peaks": {
+        "shared": 152
+      },
+      "peaks": {
+        "shared": 184
+      },
+      "first": 6716,
+      "exception_entries": {
+        "22": 7,
+        "11": 17
+      },
+      "saves": 24,
+      "witness": {
+        "shared": [
+          7554,
+          "0xb6",
+          11,
+          32
+        ],
+        "joint": [
+          7560,
+          "0xf26",
+          11,
+          48,
+          {
+            "shared": 184
+          }
+        ],
+        "irq": [
+          6923,
+          "0x1318",
+          22,
+          0
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x260",
+          0
+        ],
+        [
+          "0xf1c",
+          20
+        ],
+        [
+          "0xf20",
+          32
+        ],
+        [
+          "0xf24",
+          48
+        ],
+        [
+          "0x3be",
+          56
+        ],
+        [
+          "0x456",
+          48
+        ],
+        [
+          "0x34c",
+          64
+        ],
+        [
+          "0x1316",
+          72
+        ]
+      ],
+      "idle_irq": []
+    },
+    {
+      "system": "rust",
+      "role": "actuator",
+      "sha256": "66d98dc80268915d18a64ddaba32e2efa39016186caccd35b061021387d41c3d",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536871000,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 10472,
+      "records": 377,
+      "flash": 5551,
+      "ram": 72,
+      "kernel": 72,
+      "user": 184,
+      "total": 256,
+      "joint": 232,
+      "concurrent_user": 184,
+      "raw_psp_sum": 152,
+      "raw_peaks": {
+        "shared": 152
+      },
+      "peaks": {
+        "shared": 184
+      },
+      "first": 6716,
+      "exception_entries": {
+        "22": 7,
+        "11": 17
+      },
+      "saves": 24,
+      "witness": {
+        "shared": [
+          7554,
+          "0xb6",
+          11,
+          32
+        ],
+        "joint": [
+          7560,
+          "0xf26",
+          11,
+          48,
+          {
+            "shared": 184
+          }
+        ],
+        "irq": [
+          6923,
+          "0x1318",
+          22,
+          0
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x260",
+          0
+        ],
+        [
+          "0xf1c",
+          20
+        ],
+        [
+          "0xf20",
+          32
+        ],
+        [
+          "0xf24",
+          48
+        ],
+        [
+          "0x3be",
+          56
+        ],
+        [
+          "0x456",
+          48
+        ],
+        [
+          "0x34c",
+          64
+        ],
+        [
+          "0x1316",
+          72
+        ]
+      ],
+      "idle_irq": []
+    },
+    {
+      "system": "rust",
+      "role": "actuator",
+      "sha256": "66d98dc80268915d18a64ddaba32e2efa39016186caccd35b061021387d41c3d",
+      "original": false,
+      "stacks": {
+        "shared": [
+          536871000,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust",
+      "cycles": 0,
+      "icount": "shift=8,sleep=off",
+      "instructions": 10474,
+      "records": 378,
+      "flash": 5551,
+      "ram": 72,
+      "kernel": 72,
+      "user": 184,
+      "total": 256,
+      "joint": 232,
+      "concurrent_user": 184,
+      "raw_psp_sum": 152,
+      "raw_peaks": {
+        "shared": 152
+      },
+      "peaks": {
+        "shared": 184
+      },
+      "first": 6716,
+      "exception_entries": {
+        "22": 7,
+        "11": 17
+      },
+      "saves": 24,
+      "witness": {
+        "shared": [
+          7554,
+          "0xb6",
+          11,
+          32
+        ],
+        "joint": [
+          7560,
+          "0xf26",
+          11,
+          48,
+          {
+            "shared": 184
+          }
+        ],
+        "irq": [
+          6923,
+          "0x1318",
+          22,
+          0
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x260",
+          0
+        ],
+        [
+          "0xf1c",
+          20
+        ],
+        [
+          "0xf20",
+          32
+        ],
+        [
+          "0xf24",
+          48
+        ],
+        [
+          "0x3be",
+          56
+        ],
+        [
+          "0x456",
+          48
+        ],
+        [
+          "0x34c",
+          64
+        ],
+        [
+          "0x1316",
+          72
+        ]
+      ],
+      "idle_irq": []
+    }
+  ],
+  "rust-gateway-0": [
+    {
+      "system": "rust",
+      "role": "gateway",
+      "sha256": "824db033ecb2b5ff6a3e110dc998abd59300ebef420c618bde06c04e97fe5d70",
+      "original": false,
+      "stacks": {
+        "idle": [
+          536871048,
+          1024
+        ],
+        "translator1": [
+          536872088,
+          1024
+        ],
+        "translator2": [
+          536873128,
+          1024
+        ],
+        "translator3": [
+          536874168,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust",
+      "cycles": 0,
+      "icount": "shift=5,sleep=off",
+      "instructions": 2388461,
+      "records": 82428,
+      "flash": 8256,
+      "ram": 120,
+      "kernel": 96,
+      "user": 840,
+      "total": 936,
+      "joint": 936,
+      "concurrent_user": 840,
+      "raw_psp_sum": 712,
+      "raw_peaks": {
+        "idle": 40,
+        "translator1": 224,
+        "translator2": 224,
+        "translator3": 224
+      },
+      "peaks": {
+        "idle": 72,
+        "translator1": 256,
+        "translator2": 256,
+        "translator3": 256
+      },
+      "first": 7927,
+      "exception_entries": {
+        "11": 2003,
+        "22": 1049
+      },
+      "saves": 3068,
+      "witness": {
+        "translator1": [
+          8021,
+          "0xb6",
+          11,
+          32
+        ],
+        "irq": [
+          8176,
+          "0x1976",
+          11,
+          0
+        ],
+        "translator2": [
+          8357,
+          "0xb6",
+          11,
+          32
+        ],
+        "translator3": [
+          8688,
+          "0xb6",
+          11,
+          32
+        ],
+        "idle": [
+          8930,
+          "0xb6",
+          22,
+          32
+        ],
+        "joint": [
+          11296,
+          "0x1976",
+          11,
+          96,
+          {
+            "translator1": 256,
+            "translator2": 256,
+            "translator3": 256,
+            "idle": 72
+          }
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x21e",
+          0
+        ],
+        [
+          "0xf86",
+          20
+        ],
+        [
+          "0xf8a",
+          36
+        ],
+        [
+          "0xf8e",
+          40
+        ],
+        [
+          "0x19c8",
+          60
+        ],
+        [
+          "0x19cc",
+          72
+        ],
+        [
+          "0x19d0",
+          80
+        ],
+        [
+          "0x1974",
+          96
+        ]
+      ],
+      "idle_irq": []
+    },
+    {
+      "system": "rust",
+      "role": "gateway",
+      "sha256": "824db033ecb2b5ff6a3e110dc998abd59300ebef420c618bde06c04e97fe5d70",
+      "original": false,
+      "stacks": {
+        "idle": [
+          536871048,
+          1024
+        ],
+        "translator1": [
+          536872088,
+          1024
+        ],
+        "translator2": [
+          536873128,
+          1024
+        ],
+        "translator3": [
+          536874168,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust",
+      "cycles": 0,
+      "icount": "shift=5,sleep=off",
+      "instructions": 2388644,
+      "records": 82393,
+      "flash": 8256,
+      "ram": 120,
+      "kernel": 96,
+      "user": 840,
+      "total": 936,
+      "joint": 936,
+      "concurrent_user": 840,
+      "raw_psp_sum": 712,
+      "raw_peaks": {
+        "idle": 40,
+        "translator1": 224,
+        "translator2": 224,
+        "translator3": 224
+      },
+      "peaks": {
+        "idle": 72,
+        "translator1": 256,
+        "translator2": 256,
+        "translator3": 256
+      },
+      "first": 7927,
+      "exception_entries": {
+        "11": 2003,
+        "22": 1044
+      },
+      "saves": 3071,
+      "witness": {
+        "translator1": [
+          8021,
+          "0xb6",
+          11,
+          32
+        ],
+        "irq": [
+          8176,
+          "0x1976",
+          11,
+          0
+        ],
+        "translator2": [
+          8357,
+          "0xb6",
+          11,
+          32
+        ],
+        "translator3": [
+          8688,
+          "0xb6",
+          11,
+          32
+        ],
+        "idle": [
+          8930,
+          "0xb6",
+          22,
+          32
+        ],
+        "joint": [
+          11296,
+          "0x1976",
+          11,
+          96,
+          {
+            "translator1": 256,
+            "translator2": 256,
+            "translator3": 256,
+            "idle": 72
+          }
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x21e",
+          0
+        ],
+        [
+          "0xf86",
+          20
+        ],
+        [
+          "0xf8a",
+          36
+        ],
+        [
+          "0xf8e",
+          40
+        ],
+        [
+          "0x19c8",
+          60
+        ],
+        [
+          "0x19cc",
+          72
+        ],
+        [
+          "0x19d0",
+          80
+        ],
+        [
+          "0x1974",
+          96
+        ]
+      ],
+      "idle_irq": []
+    },
+    {
+      "system": "rust",
+      "role": "gateway",
+      "sha256": "824db033ecb2b5ff6a3e110dc998abd59300ebef420c618bde06c04e97fe5d70",
+      "original": false,
+      "stacks": {
+        "idle": [
+          536871048,
+          1024
+        ],
+        "translator1": [
+          536872088,
+          1024
+        ],
+        "translator2": [
+          536873128,
+          1024
+        ],
+        "translator3": [
+          536874168,
+          1024
+        ],
+        "irq": [
+          536877056,
+          2048
+        ]
+      },
+      "save": 178,
+      "variant": "rust",
+      "cycles": 0,
+      "icount": "shift=5,sleep=off",
+      "instructions": 2387169,
+      "records": 82245,
+      "flash": 8256,
+      "ram": 120,
+      "kernel": 96,
+      "user": 840,
+      "total": 936,
+      "joint": 936,
+      "concurrent_user": 840,
+      "raw_psp_sum": 712,
+      "raw_peaks": {
+        "idle": 40,
+        "translator1": 224,
+        "translator2": 224,
+        "translator3": 224
+      },
+      "peaks": {
+        "idle": 72,
+        "translator1": 256,
+        "translator2": 256,
+        "translator3": 256
+      },
+      "first": 7927,
+      "exception_entries": {
+        "11": 2003,
+        "22": 1032
+      },
+      "saves": 3052,
+      "witness": {
+        "translator1": [
+          8021,
+          "0xb6",
+          11,
+          32
+        ],
+        "irq": [
+          8176,
+          "0x1976",
+          11,
+          0
+        ],
+        "translator2": [
+          8357,
+          "0xb6",
+          11,
+          32
+        ],
+        "translator3": [
+          8688,
+          "0xb6",
+          11,
+          32
+        ],
+        "idle": [
+          8930,
+          "0xb6",
+          22,
+          32
+        ],
+        "joint": [
+          11894,
+          "0x1976",
+          11,
+          96,
+          {
+            "translator1": 256,
+            "translator2": 256,
+            "translator3": 256,
+            "idle": 72
+          }
+        ]
+      },
+      "msp_changes": [
+        [
+          "0x21e",
+          0
+        ],
+        [
+          "0xf86",
+          20
+        ],
+        [
+          "0xf8a",
+          36
+        ],
+        [
+          "0xf8e",
+          40
+        ],
+        [
+          "0x19c8",
+          60
+        ],
+        [
+          "0x19cc",
+          72
+        ],
+        [
+          "0x19d0",
+          80
+        ],
+        [
+          "0x1974",
+          96
+        ]
+      ],
+      "idle_irq": []
+    }
+  ]
+}

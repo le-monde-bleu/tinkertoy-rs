@@ -1,0 +1,817 @@
+Source: git archive d9edf1c1b6461749815ab4b9f3a3bfa58e48c2c0
+PYTHONUTF8=1 CARGO_INCREMENTAL=0
+3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]
+rustc 1.82.0 (f6e511eec 2024-10-15)
+cargo 1.82.0 (8f40fc59f 2024-08-21)
+g++ (x86_64-win32-seh-rev0, Built by MinGW-Builds project) 15.2.0
+v26.13.1
+
+--- export ---
+160000 commit 72dc2001db8a540cd04f89c7f0a62dc608892fac	Architecture
+160000 commit 22df9e9ab55ab9e7d325504b614452e038280908	Execution
+160000 commit c7d9655b248e3480f08ccb0663b1416501647118	MemoryAllocator
+160000 commit 1317ef0c04262e49f733f6cdbb097547577c0ac1	Runtime
+160000 commit aeda1941af4f819eed57540ed9b8c55486af6724	Scheduler
+160000 commit c849f0b402e4015ecae6e7c0bfa1017c982d87ef	TinkerLibrary
+
+--- rtos_sources ---
+freertos 9c048e0c71ee43630394981a86f5265bc57131e4
+zephyr 6ed0a3557f9bc6fc20c9381394579c4390a8c3bf
+cmsis b0612c97c1401feeb4160add6462c3627fe90fc7
+
+--- rtos_build ---
+[122/122] Linking C executable zephyr\zephyr.elf
+           FLASH:        6208 B       256 KB      2.37%
+            SRAM:        8496 B        64 KB     12.96%
+[122/122] Linking C executable zephyr\zephyr.elf
+           FLASH:        5748 B       256 KB      2.19%
+            SRAM:        8496 B        64 KB     12.96%
+[122/122] Linking C executable zephyr\zephyr.elf
+           FLASH:       10468 B       256 KB      3.99%
+            SRAM:        8592 B        64 KB     13.11%
+
+--- host ---
+RUN cargo test --all-features
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.59s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test lifecycle_of_per_level_policy ... ok
+test custom_creation_rejection_returns_the_stack ... ok
+test typed_priority_and_expiry ... ok
+test controller_matrix ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test injector_order_and_event_depth ... ok
+test batch_atomic_and_quantum ... ok
+test extended_call_and_assignment ... ok
+test pools_and_tree ... ok
+test logical_bits ... ok
+test lazy_heterogeneous_queues ... ok
+test wake_policy_and_delegates ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test pools ... ok
+test blocked_receive ... ok
+test multi_queue ... ok
+test register_contract ... ok
+test lifecycle ... ok
+test watering ... ok
+test shared_stack ... ok
+test variable_allocators ... ok
+test protocol ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test feedback_and_per_level_order ... ok
+test arm_heap_first_fit_and_two_way_merge ... ok
+test packed_task_properties ... ok
+test registration_protects_suspended_and_waiting_events ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test arm_print_profile ... ok
+test bounded_writes_and_dump ... ok
+test limits_and_bad_inputs ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test fragmented_order_and_full_arena ... ok
+test initialize_and_finalize_once ... ok
+test trim_without_changing_untimed_fifo ... ok
+test live_properties_and_reuse ... ok
+test migration_rejects_foreign_tasks ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test compare ... ok
+test cooperative_priority_defers_until_completion ... ok
+test stable_priority ... ok
+test overflow_preserves_resume_and_queued_event ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test overlay_owners ... ok
+test create_block_preempt_terminate_reuse ... ok
+test x86_call_adapter ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test src\kernel.rs - kernel::Kernel (line 51) - compile fail ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+EXIT 0
+RUN cargo clippy --all-targets --all-features -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.18s
+EXIT 0
+RUN python tools/ia32.py
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+EXIT 0
+RUN python tools/verify_archive.py
+PASS: 10 ELF layouts, 7 digests and SRAM snapshots, 3000 samples, relative links
+EXIT 0
+RUN python tools/verify_archive.py 2026-12-18-ia32
+PASS: ARM printf pairs, IA-32 trace, Table VI deltas
+PASS: 12 allocated ARM stack headers
+PASS: 36 archived ELF and RAM hashes, stack experiment layouts
+PASS: 10 ELF layouts, 7 digests and SRAM snapshots, 3000 samples, relative links
+EXIT 0
+RUN python tools/verify_ports.py
+ia32 3.4382 ms PASS
+freertos 5.38755 ms PASS
+zephyr 5.04645 ms PASS
+PASS: 9 application records, 3 controller runs, 3000 primary and 1000 exploratory samples
+EXIT 0
+RUN python tools/water_report.py
+freertos monitor original {'idle': [36, 36], 'input': [152, 152], 'reader': [144, 144], 'dry': [136, 136], 'wet': [136, 136], 'irq_boot': [128, 128], 'irq': [80, 80], 'app_sum': [568, 568]}
+freertos actuator original {'idle': [40, 40], 'input': [180, 180], 'open': [140, 140], 'empty': [132, 132], 'close': [132, 132], 'irq_boot': [128, 128], 'irq': [80, 80], 'app_sum': [584, 584]}
+freertos gateway original {'idle': [36, 36], 'input': [240, 240], 'translator1': [268, 268], 'translator2': [268, 268], 'translator3': [268, 296], 'irq_boot': [128, 128], 'irq': [80, 104], 'app_sum': [1044, 1072]}
+zephyr monitor original {'input': [144, 144], 'reader': [104, 104], 'dry': [104, 104], 'wet': [104, 104], 'main': [160, 160], 'idle': [48, 48], 'irq_boot': [216, 216], 'irq': [72, 80], 'app_sum': [456, 456]}
+zephyr actuator original {'input': [144, 144], 'open': [104, 104], 'empty': [104, 104], 'close': [104, 104], 'main': [160, 160], 'idle': [48, 48], 'irq_boot': [216, 216], 'irq': [48, 80], 'app_sum': [456, 456]}
+zephyr gateway original {'input': [200, 200], 'translator1': [268, 268], 'translator2': [268, 268], 'translator3': [268, 268], 'main': [160, 160], 'idle': [48, 48], 'irq_boot': [216, 216], 'irq': [80, 104], 'app_sum': [1004, 1004]}
+PASS: 36 boots, 180 SRAM snapshots, 234 stack observations
+EXIT 0
+RUN python tools/active_report.py
+PASS: 36 instruction traces and Table VIII deltas
+EXIT 0
+RUN python tools/stack_trials.py
+rust-split-monitor-0 [(184, 280, 360)] [] [['0x206', 0], ['0xf60', 20], ['0xf64', 32], ['0xf68', 48], ['0x3bc', 68], ['0x3c0', 80], ['0x436', 68], ['0x43a', 48], ['0x30e', 68], ['0x312', 80], ['0x316', 176], ['0x13da', 184]] 6075
+rust-split-actuator-0 [(184, 184, 296)] [] [['0x260', 0], ['0xf1c', 20], ['0xf20', 32], ['0xf24', 48], ['0x404', 56], ['0x49c', 48], ['0x34c', 68], ['0x350', 80], ['0x354', 176], ['0x1316', 184]] 5387
+rust-split-gateway-0 [(96, 840, 936)] [] [['0x21e', 0], ['0xfc8', 20], ['0xfcc', 36], ['0xfd0', 40], ['0x1a10', 60], ['0x1a14', 72], ['0x1a18', 80], ['0x19bc', 96]] 8328
+rust-monitor-0 [(80, 280, 328), (80, 280, 328), (80, 280, 328)] [] [['0x206', 0], ['0xf68', 20], ['0xf6c', 32], ['0xf70', 48], ['0x378', 68], ['0x37c', 80]] 6247
+rust-actuator-0 [(72, 184, 232), (72, 184, 232), (72, 184, 232)] [] [['0x260', 0], ['0xf18', 20], ['0xf1c', 32], ['0xf20', 48], ['0x3be', 56], ['0x456', 48], ['0x34c', 64], ['0x1312', 72]] 5547
+rust-gateway-0 [(96, 840, 936), (96, 840, 936), (96, 840, 936)] [] [['0x21e', 0], ['0xf86', 20], ['0xf8a', 36], ['0xf8e', 40], ['0x19d0', 60], ['0x19d4', 72], ['0x19d8', 80], ['0x197c', 96]] 8264
+EXIT 0
+RUN python tools/uart_trials.py
+cpp immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+cpp split ['empty-reentry', 'empty-reentry', 'empty-reentry']
+cpp soil ['empty-reentry', 'empty-reentry', 'empty-reentry']
+cpp burst ['fifo-stranded', 'fifo-stranded', 'fifo-stranded']
+cpp water ['pass', 'pass', 'pass']
+cpp-uart immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+cpp-uart split ['pass', 'pass', 'pass']
+cpp-uart soil ['pass', 'pass', 'pass']
+cpp-uart burst ['pass', 'pass', 'pass']
+cpp-uart water ['pass', 'pass', 'pass']
+rust-before immediate ['boot-flush', 'boot-flush', 'boot-flush', 'boot-flush', 'boot-flush', 'boot-flush', 'boot-flush', 'boot-flush']
+rust-before split ['pass', 'pass', 'pass']
+rust-before soil ['pass', 'pass', 'pass']
+rust-before burst ['pass', 'pass', 'pass']
+rust-before water ['pass', 'pass', 'pass']
+rust immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+rust split ['pass', 'pass', 'pass']
+rust soil ['pass', 'pass', 'pass']
+rust burst ['pass', 'pass', 'pass']
+rust water ['pass', 'pass', 'pass']
+EXIT 0
+RUN python tools/round12/arm.py --offline
+full {'flash': 13105, 'static_ram': 256, 'kernel': 880, 'users': [120, 136, 0, 0], 'sha256': 'ee03daa0ce9ccdca4693138a0ae8a76651819a9bdd4ad68ff472e8a35ed07327', 'stacks': 4160, 'gap_before_msp': 1728, 'features': '', 'ram_sha256': 'e54818859600b51bd89cc87ec1e63f5b53088372b0e3d4c65ce0677b13518336'}
+trim {'flash': 13073, 'static_ram': 248, 'kernel': 856, 'users': [120, 136, 0, 0], 'sha256': 'ee439a801ae49f8086f764f226fed637f15cc3db85883f4567a39d4e25724364', 'stacks': 4160, 'gap_before_msp': 1736, 'features': 'clockless', 'ram_sha256': '8d52e27eaf39930208c4c3133cfcc207f20681c58eddf5262022a028ecc757ae'}
+fifo {'flash': 13217, 'static_ram': 184, 'kernel': 612, 'users': [120, 136, 0, 0], 'sha256': '264d92a9bfc06698c906a73e08759dbadc15f71db1ed923dd7703724a24d12fa', 'stacks': 4160, 'gap_before_msp': 1800, 'features': 'fifo-arm', 'ram_sha256': '49859e52e49333cf04e8444cff71e7bbffb2fdec2f833d99645e1356e106bca3'}
+flat {'flash': 13193, 'static_ram': 168, 'kernel': 580, 'users': [120, 136, 0, 0], 'sha256': '14bd69e1eaa8ea5cacd9e8dd81e4c15568f685c6f97cfe7472726340c353e961', 'stacks': 4160, 'gap_before_msp': 1816, 'features': 'flat-arm', 'ram_sha256': 'ff68af2a55c85e9f4dfcb359f16c7620573057486eba444a2ac0e3df3b25e81a'}
+dynamic {'flash': 23602, 'static_ram': 1452, 'kernel': 852, 'users': [128, 136, 0, 0], 'sha256': '2604e4fc81b6c2edf3722b1fe6bafa084f8960f1eaf2138c70aaf67ae2fa5b9c', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [0, 208, 5, 5, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [0, 208, 53, 53, 0], 'swap': [0, 208, 8, 8, 0]}, 'features': 'dynamic-arm,clockless', 'ram_sha256': '13c9be5d2dd5532b691f10717dd02aa3bd51b49d93167201bdd990e30968611f'}
+retained {'flash': 23610, 'static_ram': 1452, 'kernel': 836, 'users': [128, 136, 0, 0], 'sha256': '0c28c098420b57005f5ac8458623f9b605791e33a607f8e742b3c2e055f345a3', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [208, 208, 5, 0, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [208, 208, 10, 5, 0], 'swap': [0, 208, 5, 5, 0]}, 'features': 'retain-arm,clockless', 'ram_sha256': '3562c2183ba6a0b1b8c59ce74e163da0cf97de000379a4084734a01bc3b8f9cb'}
+EXIT 0
+
+--- extra ---
+    Finished `release` profile [optimized] target(s) in 4.66s
+    Finished `release` profile [optimized] target(s) in 2.49s
+
+--- audit ---
+[['Scheduler', 1389, 1389, 959], ['Execution', 636, 636, 803], ['MemoryAllocator', 791, 791, 543], ['ModuleIndex', 0, 0, 13], ['Print', 674, 674, 273], ['OtherLibrary', 1308, 1308, 0], ['board', 2145, 1666, 737], ['linker', 180, 60, 21]]
+C++, C++ unique, Rust, delta 6943 6464 3328 3615
+[['tick_first', '1', '1', 1], ['tick_left', '1', '1', 1], ['tick_switch', '1', '1', 1], ['tick_recharge', '2', '2', 1], ['self_lower_equal', '1', '1', 1], ['wake_equal', '1', '1', 1], ['group_first', '1', '1', 1], ['group_second', '2', '2', 1], ['group_third', '0', '0', 1], ['wake_idle', '1', '1', 1], ['fifo', '0', '0', 1], ['align3', '6', '6', 1], ['align8', '16', '16', 1], ['capacity', '65', '65', 1], ['reuse33', '1', '1', 1], ['small', '0', '0', 1], ['exact', '1', '1', 1], ['fast_reuse', '0', '0', 1], ['embedded', '3:41004200', '3:41004200', 1], ['buf0', '6:2121212121212121', '6:2121212121212121', 1], ['buf1', '6:0021212121212121', '6:0021212121212121', 1], ['buf4', '6:2d30300021212121', '6:2d30300021212121', 1], ['buf7', '6:2d30303132330021', '6:2d30303132330021', 1], ['buf8', '6:2d30303132330021', '6:2d30303132330021', 1]]
+
+--- assembly ---
+24 profiles match
+constraints verified
+[['stack_only', 4, 4], ['with_id', 8, 8], ['with_both', 12, 12], ['task_state', 16, 16], ['task_packed', 8, 8], ['raw', '', 136], ['assembled', '', 136], ['controller_min', '', 208], ['controller_full', '', 240], ['fifo_all', '', 88], ['fifo_no_clock', '', 76], ['fifo_no_rank', '', 72], ['fifo_bare', '', 60]]
+[['raw', 478, 'e2db8fd5988b2be52e99f9d7ffdfbe9fa5adeebeccbaddb701727daf8ebf1061'], ['minimal', 478, 'e2db8fd5988b2be52e99f9d7ffdfbe9fa5adeebeccbaddb701727daf8ebf1061'], ['unused', 478, 'e2db8fd5988b2be52e99f9d7ffdfbe9fa5adeebeccbaddb701727daf8ebf1061'], ['ignore_tick', 482, '0a96e7eecbc53a51ae27fae2d79306254fcae394f38cce20cd41fa771fad5fda'], ['used', 600, 'b422eef7429c5ff38e04de926eec50de6b071ba035394047dcc501d49976f95a'], ['shared', 1036, '6a735109104ab9c2b7d9f27d2578f08659290d8c1133d94677003906ca2c6d63']]
+
+--- compare ---
+{'empty_releases': 259, 'original': ['life0,1312,0323,1312,0320', 'life1,1312,0323,1312,0320', 'life2,1312,0323,1312,0320', 'life3,1312,0323,1312,0320', 'life4,1312,0323,1312,0320', 'life5,1312,0323,1312,0320', 'order0,3201,2,0', 'order1,3201,2,0', 'drop,2,2', 'alloc,0,128,0', 'alloc,1,128,128', 'alloc,2,64,128'], 'corrected': ['life0,1312,0323,1312,0320', 'life1,1312,0323,1312,0320', 'life2,1312,0323,1312,0320', 'life3,1312,0323,1312,0320', 'life4,1312,0323,1312,0320', 'life5,1312,0323,1312,0320', 'order0,3201,2,0', 'order1,3201,2,0', 'drop,2,2', 'alloc,0,128,0', 'alloc,1,128,128', 'alloc,2,64,-1'], 'original_header': 'a94a924a1db27556b9035a25648cf5ec7cefe974322e8d4902c2b55e709348e7', 'test_copy_change': ['range.lowerBound += this->isLeftChild(index) ? 2 : 1;', 'range.lowerBound = index + (this->isLeftChild(index) ? 2 : 1);\n                if (range.lowerBound > range.upperBound) {\n                    auto higher = this->getFreeBlockOfOrder(order + 1);\n                    return higher < 0 ? -1 : static_cast<ssize_t>(this->splitBlock(higher));\n                }'], 'operations': 1340, 'allocations': 670, 'rejected': 259, 'matched': 1349, 'sha256': '77c353bee52780820ff72e2e80b615a71f8635007b04bae3b964f37f9aae34fb', 'sample': ['life0,1312,0323,1312,0320', 'life1,1312,0323,1312,0320', 'life2,1312,0323,1312,0320', 'life3,1312,0323,1312,0320', 'life4,1312,0323,1312,0320', 'life5,1312,0323,1312,0320', 'order0,3201,2,0', 'order1,3201,2,0', 'drop,2,2', 'alloc,0,64,0', 'alloc,1,16,64', 'free,0', 'alloc,2,16,80', 'free,1', 'free,2'], 'normal_map_diagnostic': 'typename Maker::destroy'}
+
+--- arm ---
+    Finished `release` profile [optimized] target(s) in 5.92s
+full {'flash': 13105, 'static_ram': 256, 'kernel': 880, 'users': [120, 136, 0, 0], 'sha256': 'ee03daa0ce9ccdca4693138a0ae8a76651819a9bdd4ad68ff472e8a35ed07327', 'stacks': 4160, 'gap_before_msp': 1728, 'features': '', 'ram_sha256': 'e54818859600b51bd89cc87ec1e63f5b53088372b0e3d4c65ce0677b13518336'}
+    Finished `release` profile [optimized] target(s) in 4.81s
+trim {'flash': 13073, 'static_ram': 248, 'kernel': 856, 'users': [120, 136, 0, 0], 'sha256': 'ee439a801ae49f8086f764f226fed637f15cc3db85883f4567a39d4e25724364', 'stacks': 4160, 'gap_before_msp': 1736, 'features': 'clockless', 'ram_sha256': '8d52e27eaf39930208c4c3133cfcc207f20681c58eddf5262022a028ecc757ae'}
+    Finished `release` profile [optimized] target(s) in 4.94s
+fifo {'flash': 13217, 'static_ram': 184, 'kernel': 612, 'users': [120, 136, 0, 0], 'sha256': '264d92a9bfc06698c906a73e08759dbadc15f71db1ed923dd7703724a24d12fa', 'stacks': 4160, 'gap_before_msp': 1800, 'features': 'fifo-arm', 'ram_sha256': '49859e52e49333cf04e8444cff71e7bbffb2fdec2f833d99645e1356e106bca3'}
+    Finished `release` profile [optimized] target(s) in 5.11s
+flat {'flash': 13193, 'static_ram': 168, 'kernel': 580, 'users': [120, 136, 0, 0], 'sha256': '14bd69e1eaa8ea5cacd9e8dd81e4c15568f685c6f97cfe7472726340c353e961', 'stacks': 4160, 'gap_before_msp': 1816, 'features': 'flat-arm', 'ram_sha256': 'ff68af2a55c85e9f4dfcb359f16c7620573057486eba444a2ac0e3df3b25e81a'}
+    Finished `release` profile [optimized] target(s) in 8.39s
+dynamic {'flash': 23602, 'static_ram': 1452, 'kernel': 852, 'users': [128, 136, 0, 0], 'sha256': '2604e4fc81b6c2edf3722b1fe6bafa084f8960f1eaf2138c70aaf67ae2fa5b9c', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [0, 208, 5, 5, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [0, 208, 53, 53, 0], 'swap': [0, 208, 8, 8, 0]}, 'features': 'dynamic-arm,clockless', 'ram_sha256': '13c9be5d2dd5532b691f10717dd02aa3bd51b49d93167201bdd990e30968611f'}
+    Finished `release` profile [optimized] target(s) in 6.90s
+retained {'flash': 23610, 'static_ram': 1452, 'kernel': 836, 'users': [128, 136, 0, 0], 'sha256': '0c28c098420b57005f5ac8458623f9b605791e33a607f8e742b3c2e055f345a3', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [208, 208, 5, 0, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [208, 208, 10, 5, 0], 'swap': [0, 208, 5, 5, 0]}, 'features': 'retain-arm,clockless', 'ram_sha256': '3562c2183ba6a0b1b8c59ce74e163da0cf97de000379a4084734a01bc3b8f9cb'}
+
+--- repro ---
+python tools/cpp.py
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+    stdout, stderr = process.communicate(input, timeout=timeout)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xd1 in position 37: invalid continuation byte
+    sp.run(args, check=True, timeout=limit)
+
+--- standard ---
+python tools/cpp.py
+python tools/cpp.py --eval
+cargo fmt --check
+cargo test
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.75s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test lifecycle_of_per_level_policy ... ok
+test typed_priority_and_expiry ... ok
+test custom_creation_rejection_returns_the_stack ... ok
+test controller_matrix ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test extended_call_and_assignment ... ok
+test batch_atomic_and_quantum ... ok
+test wake_policy_and_delegates ... ok
+test logical_bits ... ok
+test pools_and_tree ... ok
+test injector_order_and_event_depth ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test blocked_receive ... ok
+test multi_queue ... ok
+test lifecycle ... ok
+test pools ... ok
+test shared_stack ... ok
+test watering ... ok
+test register_contract ... ok
+test variable_allocators ... ok
+test protocol ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test arm_heap_first_fit_and_two_way_merge ... ok
+test feedback_and_per_level_order ... ok
+test packed_task_properties ... ok
+test registration_protects_suspended_and_waiting_events ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test bounded_writes_and_dump ... ok
+test arm_print_profile ... ok
+test limits_and_bad_inputs ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test fragmented_order_and_full_arena ... ok
+test initialize_and_finalize_once ... ok
+test trim_without_changing_untimed_fifo ... ok
+test live_properties_and_reuse ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test compare ... ok
+test cooperative_priority_defers_until_completion ... ok
+test overflow_preserves_resume_and_queued_event ... ok
+test stable_priority ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test overlay_owners ... ok
+test create_block_preempt_terminate_reuse ... ok
+test x86_call_adapter ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test src\kernel.rs - kernel::Kernel (line 51) - compile fail ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+cargo test --features fmt-http
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.98s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test lifecycle_of_per_level_policy ... ok
+test typed_priority_and_expiry ... ok
+test custom_creation_rejection_returns_the_stack ... ok
+test controller_matrix ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test batch_atomic_and_quantum ... ok
+test extended_call_and_assignment ... ok
+test injector_order_and_event_depth ... ok
+test logical_bits ... ok
+test pools_and_tree ... ok
+test wake_policy_and_delegates ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test register_contract ... ok
+test lifecycle ... ok
+test shared_stack ... ok
+test blocked_receive ... ok
+test multi_queue ... ok
+test pools ... ok
+test watering ... ok
+test variable_allocators ... ok
+test protocol ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test arm_heap_first_fit_and_two_way_merge ... ok
+test packed_task_properties ... ok
+test feedback_and_per_level_order ... ok
+test registration_protects_suspended_and_waiting_events ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test arm_print_profile ... ok
+test bounded_writes_and_dump ... ok
+test limits_and_bad_inputs ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test fragmented_order_and_full_arena ... ok
+test trim_without_changing_untimed_fifo ... ok
+test initialize_and_finalize_once ... ok
+test live_properties_and_reuse ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test stable_priority ... ok
+test compare ... ok
+test overflow_preserves_resume_and_queued_event ... ok
+test cooperative_priority_defers_until_completion ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test create_block_preempt_terminate_reuse ... ok
+test overlay_owners ... ok
+test x86_call_adapter ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test src\kernel.rs - kernel::Kernel (line 51) - compile fail ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+cargo clippy --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.40s
+cargo clippy --target thumbv7m-none-eabi --example lifecycle --example sensor --example actuator --example gateway -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.72s
+python tools/build.py
+    Finished `release` profile [optimized] target(s) in 2.82s
+    Finished `release` profile [optimized] target(s) in 2.32s
+    Finished `release` profile [optimized] target(s) in 2.35s
+python tools/build.py --fmt
+    Finished `release` profile [optimized] target(s) in 3.81s
+python tools/lines.py
+C++ Moisture top-level Sources 619
+C++ Actuator top-level Sources 625
+C++ Gateway top-level Sources 667
+python tools/buddy.py
+python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+python tools/board.py cpp 1000
+cpp gateway 1000 min/max/median/mean/sd [3.6565, 8.5886, 5.3835, 5.3576569, 0.7791282843745245]
+cpp dry
+event wait: sending invalid-magic padding 1
+event wait: sending invalid-magic padding 2
+event wait: sending invalid-magic padding 3
+    a.sendall(event(m, message(6)))
+TimeoutError: timed out
+    sp.run(args, check=True, timeout=limit)
+
+--- baseline ---
+python tools/lines.py
+C++ Moisture top-level Sources 619
+C++ Actuator top-level Sources 625
+C++ Gateway top-level Sources 667
+python tools/buddy.py
+python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+python tools/board.py cpp 1000
+cpp gateway 1000 min/max/median/mean/sd [3.6597, 8.6265, 5.61585, 5.5424682, 0.8292537070575928]
+cpp dry
+event wait: sending invalid-magic padding 1
+event wait: sending invalid-magic padding 2
+event wait: sending invalid-magic padding 3
+    event(a, message(7))
+TimeoutError: timed out
+    sp.run(args, check=True, timeout=limit)
+
+--- unmodified3 ---
+python tools/lines.py
+C++ Moisture top-level Sources 619
+C++ Actuator top-level Sources 625
+C++ Gateway top-level Sources 667
+python tools/buddy.py
+python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+python tools/board.py cpp 1000
+cpp gateway 1000 min/max/median/mean/sd [3.6423, 8.1387, 5.4648, 5.3730261, 0.9011531778497982]
+cpp dry
+event wait: sending invalid-magic padding 1
+event wait: sending invalid-magic padding 2
+event wait: sending invalid-magic padding 3
+    a.sendall(event(m, message(6), strict))
+TimeoutError: timed out
+    sp.run(args, check=True, timeout=limit)
+
+--- corrected ---
+python tools/cpp.py --uart --resume-idle
+python tools/cpp.py --eval
+cargo fmt --check
+cargo test
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.88s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test lifecycle_of_per_level_policy ... ok
+test typed_priority_and_expiry ... ok
+test custom_creation_rejection_returns_the_stack ... ok
+test controller_matrix ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test batch_atomic_and_quantum ... ok
+test extended_call_and_assignment ... ok
+test injector_order_and_event_depth ... ok
+test logical_bits ... ok
+test pools_and_tree ... ok
+test wake_policy_and_delegates ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test blocked_receive ... ok
+test multi_queue ... ok
+test lifecycle ... ok
+test pools ... ok
+test register_contract ... ok
+test shared_stack ... ok
+test watering ... ok
+test variable_allocators ... ok
+test protocol ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test arm_heap_first_fit_and_two_way_merge ... ok
+test feedback_and_per_level_order ... ok
+test packed_task_properties ... ok
+test registration_protects_suspended_and_waiting_events ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test arm_print_profile ... ok
+test bounded_writes_and_dump ... ok
+test limits_and_bad_inputs ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test fragmented_order_and_full_arena ... ok
+test trim_without_changing_untimed_fifo ... ok
+test live_properties_and_reuse ... ok
+test initialize_and_finalize_once ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test compare ... ok
+test stable_priority ... ok
+test overflow_preserves_resume_and_queued_event ... ok
+test cooperative_priority_defers_until_completion ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test create_block_preempt_terminate_reuse ... ok
+test overlay_owners ... ok
+test x86_call_adapter ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test src\kernel.rs - kernel::Kernel (line 51) - compile fail ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+cargo test --features fmt-http
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.69s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test custom_creation_rejection_returns_the_stack ... ok
+test lifecycle_of_per_level_policy ... ok
+test typed_priority_and_expiry ... ok
+test controller_matrix ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test batch_atomic_and_quantum ... ok
+test injector_order_and_event_depth ... ok
+test extended_call_and_assignment ... ok
+test pools_and_tree ... ok
+test wake_policy_and_delegates ... ok
+test logical_bits ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test blocked_receive ... ok
+test lifecycle ... ok
+test multi_queue ... ok
+test register_contract ... ok
+test shared_stack ... ok
+test watering ... ok
+test pools ... ok
+test protocol ... ok
+test variable_allocators ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test arm_heap_first_fit_and_two_way_merge ... ok
+test registration_protects_suspended_and_waiting_events ... ok
+test packed_task_properties ... ok
+test feedback_and_per_level_order ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test bounded_writes_and_dump ... ok
+test arm_print_profile ... ok
+test limits_and_bad_inputs ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test fragmented_order_and_full_arena ... ok
+test initialize_and_finalize_once ... ok
+test trim_without_changing_untimed_fifo ... ok
+test live_properties_and_reuse ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test compare ... ok
+test cooperative_priority_defers_until_completion ... ok
+test stable_priority ... ok
+test overflow_preserves_resume_and_queued_event ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test create_block_preempt_terminate_reuse ... ok
+test overlay_owners ... ok
+test x86_call_adapter ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test src\kernel.rs - kernel::Kernel (line 51) - compile fail ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+cargo clippy --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.59s
+cargo clippy --target thumbv7m-none-eabi --example lifecycle --example sensor --example actuator --example gateway -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.38s
+python tools/build.py
+    Finished `release` profile [optimized] target(s) in 0.44s
+    Finished `release` profile [optimized] target(s) in 0.20s
+    Finished `release` profile [optimized] target(s) in 0.21s
+python tools/build.py --fmt
+    Finished `release` profile [optimized] target(s) in 0.37s
+python tools/lines.py
+C++ Moisture top-level Sources 619
+C++ Actuator top-level Sources 625
+C++ Gateway top-level Sources 667
+python tools/buddy.py
+python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+python tools/board.py cpp-uart-idle 1000
+cpp-uart-idle gateway 1000 min/max/median/mean/sd [3.898, 9.8818, 5.93855, 6.0215385, 0.8301021942675191]
+cpp-uart-idle dry
+cpp-uart-idle wet ack
+cpp-uart-idle empty
+python tools/board.py rust 1000
+rust gateway 1000 min/max/median/mean/sd [3.7621, 10.5884, 6.04, 6.0628642, 0.8829246733206406]
+rust dry
+rust wet ack
+rust empty
+python tools/board.py fmt 1000 gateway
+fmt gateway 1000 min/max/median/mean/sd [3.7515, 8.491, 5.7938, 5.7766987, 0.7645342831216335]
+PASS - target/results
+
+--- stable2 ---
+python tools/lines.py
+C++ Moisture top-level Sources 619
+C++ Actuator top-level Sources 625
+C++ Gateway top-level Sources 667
+python tools/buddy.py
+python tools/regression.py
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+python tools/board.py cpp-uart-idle 1000
+cpp-uart-idle gateway 1000 min/max/median/mean/sd [3.606, 9.7926, 5.5184, 5.4453478, 0.8437451857493232]
+cpp-uart-idle dry
+cpp-uart-idle wet ack
+cpp-uart-idle empty
+python tools/board.py rust 1000
+rust gateway 1000 min/max/median/mean/sd [3.638, 8.0987, 5.3474, 5.2980877, 0.875119793650395]
+rust dry
+rust wet ack
+rust empty
+python tools/board.py fmt 1000 gateway
+fmt gateway 1000 min/max/median/mean/sd [3.6846, 8.0478, 5.5468, 5.4636098, 0.8772364228780973]
+PASS - target/results-corrected
+
+--- parity ---
+    Finished `release` profile [optimized] target(s) in 4.68s
+    Finished `release` profile [optimized] target(s) in 3.05s
+    Finished `release` profile [optimized] target(s) in 1.75s
+    Finished `release` profile [optimized] target(s) in 1.66s
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+gateway 1 PASS ms min=9.9549 median=9.9549 mean=9.9549 max=9.9549 sd=0.0000
+gateway 10 PASS ms min=4.5698 median=5.8585 mean=5.8903 max=7.0423 sd=0.6250
+three-board controller PASS
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+extended checks PASS
+
+--- pcports ---
+ia32 50/51/30/29 PASS
+ia32 malformed, fragmented, binary and burst PASS
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.17s
+gateway 1 PASS ms min=7.7920 median=7.7920 mean=7.7920 max=7.7920 sd=0.0000
+gateway 10 PASS ms min=5.1190 median=6.0162 mean=5.9548 max=6.7635 sd=0.6524
+three-board controller PASS
+ia32 gateway 1000 min/max/median/mean/sd [3.1249, 13.5, 4.7122, 4.8352754000000004, 0.8420694141190737]
+
+--- ports ---
+freertos 50/51/30/29 PASS
+freertos malformed, fragmented, binary and burst PASS
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.15s
+gateway 1 PASS ms min=11.0766 median=11.0766 mean=11.0766 max=11.0766 sd=0.0000
+gateway 10 PASS ms min=5.3312 median=6.6163 mean=7.7019 max=11.0687 sd=1.9418
+three-board controller PASS
+freertos gateway 1000 min/max/median/mean/sd [3.7367, 9.4413, 5.64825, 5.7242553, 0.7814803796461623]
+zephyr 50/51/30/29 PASS
+zephyr malformed, fragmented, binary and burst PASS
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s
+gateway 1 PASS ms min=12.9361 median=12.9361 mean=12.9361 max=12.9361 sd=0.0000
+gateway 10 PASS ms min=6.8017 median=7.4578 mean=7.4881 max=8.6303 sd=0.5467
+three-board controller PASS
+zephyr gateway 1000 min/max/median/mean/sd [4.3069, 11.7944, 6.29545, 6.3822235, 0.8384982011058522]
+
+--- rematch ---
+cpp2 {'flash': 300, 'static_ram': 32, 'msp': [24, 24, 24], 'steps': 28, 'sha256': 'b35c808c3c7917064b27cde3345613c3c45e3494f3d1b1bee8da133729c5a9a6'}
+rust2 {'flash': 656, 'static_ram': 44, 'msp': [112, 112, 112], 'steps': 28, 'sha256': '1d35e268fce2b090f3305f911f99fa82ff570df7b882045a7cbd5e4fcc2ecdd8'}
+cpp4 {'flash': 480, 'static_ram': 48, 'msp': [36, 36, 36], 'steps': 56, 'sha256': '6b26b8bf17d74ae7fbe88afbdff8df2863cd60cc2128218be735cb03d78bd23a'}
+rust4 {'flash': 704, 'static_ram': 60, 'msp': [144, 144, 144], 'steps': 56, 'sha256': '90bfc5e7567b3ff5aae750060054c165a26a4e5b07d2a00ed83aa913bcbae2bf'}
+
+--- equal ---
+    Finished `release` profile [optimized] target(s) in 2.43s
+    Finished `release` profile [optimized] target(s) in 2.09s
+    Finished `release` profile [optimized] target(s) in 2.17s
+cpp-uart gateway 1000 min/max/median/mean/sd [3.7433, 9.7534, 5.95375, 5.9198623, 0.8501675931066239]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.5254, 9.977, 5.40615, 5.3024108, 0.8911464066826281]
+rust monitor pass
+rust actuator pass
+{'cpp-uart': {'monitor': {'flash': 3265, 'static_ram': 228, 'kernel': 84, 'users': [320], 'sha256': 'c5de1806e2763f19e2331837c1ace180157b4379c747d426cb90e912b6f25dad', 'variant': 'cpp-uart', 'msp_default': 1024, 'msp_budget': 1024, 'stack_pool': 1040}, 'actuator': {'flash': 3056, 'static_ram': 225, 'kernel': 84, 'users': [216], 'sha256': 'b6f60e183a36ee7bd57a3b93fb6899bb197c161a74b63ffda65b5c2df3f88cc6', 'variant': 'cpp-uart-idle', 'msp_default': 1024, 'msp_budget': 1024, 'stack_pool': 1040}, 'gateway': {'flash': 4264, 'static_ram': 268, 'kernel': 88, 'users': [128, 356, 356, 356], 'sha256': '9d22eb11778ed379767b29610c09cd60295feb83ce11c90af0f1f8898e02a53e', 'variant': 'cpp-uart', 'msp_default': 1024, 'msp_budget': 1024, 'stack_pool': 4160}}, 'rust': {'monitor': {'flash': 6239, 'static_ram': 72, 'kernel': 232, 'users': [280], 'sha256': '94ed2c5d649b73fa3d776c663f76085756d1ef1446cbb46d7333cb43776bc285', 'variant': 'rust', 'msp_default': 2048, 'msp_budget': 1024, 'stack_pool': 1040}, 'actuator': {'flash': 5551, 'static_ram': 72, 'kernel': 120, 'users': [184], 'sha256': '66d98dc80268915d18a64ddaba32e2efa39016186caccd35b061021387d41c3d', 'variant': 'rust', 'msp_default': 2048, 'msp_budget': 1024, 'stack_pool': 1040}, 'gateway': {'flash': 8256, 'static_ram': 120, 'kernel': 320, 'users': [72, 256, 256, 256], 'sha256': '824db033ecb2b5ff6a3e110dc998abd59300ebef420c618bde06c04e97fe5d70', 'variant': 'rust', 'msp_default': 2048, 'msp_budget': 1024, 'stack_pool': 4160}}}
+
+--- trace ---
+target\series\boot-1\cpp-monitor 900205 185709 PASS
+target\series\boot-2\cpp-monitor 901238 185918 PASS
+target\series\boot-3\cpp-monitor 897481 185144 PASS
+cpp-actuator boot-1 timeout
+target\series\boot-2\cpp-actuator 7875 1004 PASS
+target\series\boot-3\cpp-actuator 7875 1004 PASS
+target\series\boot-4\cpp-actuator 7875 1004 PASS
+target\series\boot-1\cpp-gateway 3564773 185561 PASS
+target\series\boot-2\cpp-gateway 3568513 186516 PASS
+target\series\boot-3\cpp-gateway 3562909 185057 PASS
+target\series\boot-1\rust-monitor 768112 154872 PASS
+target\series\boot-2\rust-monitor 771203 155504 PASS
+target\series\boot-3\rust-monitor 769243 155104 PASS
+target\series\boot-1\rust-actuator 10472 377 PASS
+target\series\boot-2\rust-actuator 10472 377 PASS
+target\series\boot-3\rust-actuator 10472 377 PASS
+target\series\boot-1\rust-gateway 2387581 82313 PASS
+target\series\boot-2\rust-gateway 2387751 82297 PASS
+target\series\boot-3\rust-gateway 2388284 82395 PASS
+
+--- rttrace ---
+target\rtseries\boot-1\freertos-monitor 6401140 2462 PASS
+target\rtseries\boot-2\freertos-monitor 6412685 2457 PASS
+target\rtseries\boot-3\freertos-monitor 6408972 2454 PASS
+target\rtseries\boot-1\freertos-actuator 1016735 780 PASS
+target\rtseries\boot-2\freertos-actuator 1027094 786 PASS
+target\rtseries\boot-3\freertos-actuator 1022993 803 PASS
+target\rtseries\boot-1\freertos-gateway 3207077 92525 PASS
+target\rtseries\boot-2\freertos-gateway 3196057 90924 PASS
+target\rtseries\boot-3\freertos-gateway 3211232 91852 PASS
+target\rtseries\boot-1\zephyr-monitor 168645 13831 PASS
+target\rtseries\boot-2\zephyr-monitor 164319 13458 PASS
+target\rtseries\boot-3\zephyr-monitor 155474 12717 PASS
+target\rtseries\boot-1\zephyr-actuator 277125 22776 PASS
+target\rtseries\boot-2\zephyr-actuator 266061 21851 PASS
+target\rtseries\boot-3\zephyr-actuator 276640 22735 PASS
+target\rtseries\boot-1\zephyr-gateway 2748121 115633 PASS
+target\rtseries\boot-2\zephyr-gateway 2757157 116562 PASS
+target\rtseries\boot-3\zephyr-gateway 2751115 115968 PASS
+
+--- replay ---
+PASS: 36 instruction traces and Table VIII deltas
+
+--- water2 ---
+target\final-water\freertos-monitor-a5-1 workload PASS
+target\final-water\freertos-actuator-a5-1 workload PASS
+target\final-water\freertos-gateway-a5-1 workload PASS
+target\final-water\zephyr-monitor-a5-1 workload PASS
+target\final-water\zephyr-actuator-a5-1 workload PASS
+target\final-water\zephyr-gateway-a5-1 workload PASS
+target\final-water\freertos-monitor-5a-1 workload PASS
+target\final-water\freertos-actuator-5a-1 workload PASS
+target\final-water\freertos-gateway-5a-1 workload PASS
+target\final-water\zephyr-monitor-5a-1 workload PASS
+target\final-water\zephyr-actuator-5a-1 workload PASS
+target\final-water\zephyr-gateway-5a-1 workload PASS
+target\final-water\freertos-monitor-c3-1 workload PASS
+target\final-water\freertos-actuator-c3-1 workload PASS
+target\final-water\freertos-gateway-c3-1 workload PASS
+target\final-water\zephyr-monitor-c3-1 workload PASS
+target\final-water\zephyr-actuator-c3-1 workload PASS
+target\final-water\zephyr-gateway-c3-1 workload PASS
+target\final-water\freertos-monitor-a5-2 workload PASS
+target\final-water\freertos-actuator-a5-2 workload PASS
+target\final-water\freertos-gateway-a5-2 workload PASS
+target\final-water\zephyr-monitor-a5-2 workload PASS
+target\final-water\zephyr-actuator-a5-2 workload PASS
+target\final-water\zephyr-gateway-a5-2 workload PASS
+target\final-water\freertos-monitor-5a-2 workload PASS
+target\final-water\freertos-actuator-5a-2 workload PASS
+target\final-water\freertos-gateway-5a-2 workload PASS
+target\final-water\zephyr-monitor-5a-2 workload PASS
+target\final-water\zephyr-actuator-5a-2 workload PASS
+target\final-water\zephyr-gateway-5a-2 workload PASS
+target\final-water\freertos-monitor-c3-2 workload PASS
+target\final-water\freertos-actuator-c3-2 workload PASS
+target\final-water\freertos-gateway-c3-2 workload PASS
+target\final-water\zephyr-monitor-c3-2 workload PASS
+target\final-water\zephyr-actuator-c3-2 workload PASS
+target\final-water\zephyr-gateway-c3-2 workload PASS
+freertos monitor original {'idle': [36, 36], 'input': [152, 152], 'reader': [144, 144], 'dry': [136, 136], 'wet': [136, 136], 'irq_boot': [128, 128], 'irq': [80, 80], 'app_sum': [568, 568]}
+freertos actuator original {'idle': [40, 40], 'input': [180, 180], 'open': [140, 140], 'empty': [132, 132], 'close': [132, 132], 'irq_boot': [128, 128], 'irq': [80, 80], 'app_sum': [584, 584]}
+freertos gateway original {'idle': [36, 36], 'input': [240, 240], 'translator1': [268, 268], 'translator2': [268, 268], 'translator3': [268, 268], 'irq_boot': [128, 128], 'irq': [84, 112], 'app_sum': [1044, 1044]}
+zephyr monitor rebuilt {'input': [144, 144], 'reader': [104, 104], 'dry': [104, 104], 'wet': [104, 104], 'main': [160, 160], 'idle': [48, 48], 'irq_boot': [216, 216], 'irq': [72, 80], 'app_sum': [456, 456]}
+zephyr actuator rebuilt {'input': [144, 144], 'open': [104, 104], 'empty': [104, 104], 'close': [104, 104], 'main': [160, 160], 'idle': [48, 48], 'irq_boot': [216, 216], 'irq': [48, 48], 'app_sum': [456, 456]}
+zephyr gateway rebuilt {'input': [200, 200], 'translator1': [268, 268], 'translator2': [268, 268], 'translator3': [268, 268], 'main': [160, 160], 'idle': [48, 48], 'irq_boot': [216, 216], 'irq': [80, 80], 'app_sum': [1004, 1004]}
+PASS: 36 boots, 180 SRAM snapshots, 234 stack observations
+
+--- seven ---
+target\trace\seven\cpp-fixed-actuator-0\1-attempt-1 6807 990 PASS
+target\trace\seven\cpp-fixed-actuator-0\2-attempt-1 6807 989 PASS
+timeout target\trace\seven\cpp-fixed-actuator-0\3-attempt-1
+target\trace\seven\cpp-fixed-actuator-0\3-attempt-2 6807 989 PASS
+target\trace\seven\cpp-actuator-4\1-attempt-1 10805 1412 PASS
+timeout target\trace\seven\cpp-fixed-actuator-16\1-attempt-1
+timeout target\trace\seven\cpp-fixed-actuator-16\1-attempt-2
+timeout target\trace\seven\cpp-fixed-actuator-16\1-attempt-3
+target\trace\seven\cpp-fixed-actuator-16\1-attempt-4 34737 5468 PASS
+target\trace\seven\rust-split-monitor-0\1-attempt-1 768168 154872 PASS
+target\trace\seven\rust-split-actuator-0\1-attempt-1 10791 422 PASS
+target\trace\seven\rust-split-gateway-0\1-attempt-1 2388468 82383 PASS
+target\trace\seven\rust-monitor-0\1-attempt-1 768018 154853 PASS
+target\trace\seven\rust-monitor-0\2-attempt-1 767330 154713 PASS
+target\trace\seven\rust-monitor-0\3-attempt-1 764339 154101 PASS
+target\trace\seven\rust-actuator-0\1-attempt-1 10472 377 PASS
+target\trace\seven\rust-actuator-0\2-attempt-1 10472 377 PASS
+target\trace\seven\rust-actuator-0\3-attempt-1 10474 378 PASS
+target\trace\seven\rust-gateway-0\1-attempt-1 2388461 82428 PASS
+target\trace\seven\rust-gateway-0\2-attempt-1 2388644 82393 PASS
+target\trace\seven\rust-gateway-0\3-attempt-1 2387169 82245 PASS
+rust-split-monitor-0 [(184, 280, 360)] [] [['0x206', 0], ['0xf60', 20], ['0xf64', 32], ['0xf68', 48], ['0x3bc', 68], ['0x3c0', 80], ['0x436', 68], ['0x43a', 48], ['0x30e', 68], ['0x312', 80], ['0x316', 176], ['0x13da', 184]] 6075
+rust-split-actuator-0 [(184, 184, 296)] [] [['0x260', 0], ['0xf1c', 20], ['0xf20', 32], ['0xf24', 48], ['0x404', 56], ['0x49c', 48], ['0x34c', 68], ['0x350', 80], ['0x354', 176], ['0x1316', 184]] 5387
+rust-split-gateway-0 [(96, 840, 936)] [] [['0x21e', 0], ['0xfc8', 20], ['0xfcc', 36], ['0xfd0', 40], ['0x1a10', 60], ['0x1a14', 72], ['0x1a18', 80], ['0x19bc', 96]] 8328
+rust-monitor-0 [(80, 280, 328), (80, 280, 328), (80, 280, 328)] [] [['0x206', 0], ['0xf60', 20], ['0xf64', 32], ['0xf68', 48], ['0x378', 68], ['0x37c', 80]] 6239
+rust-actuator-0 [(72, 184, 232), (72, 184, 232), (72, 184, 232)] [] [['0x260', 0], ['0xf1c', 20], ['0xf20', 32], ['0xf24', 48], ['0x3be', 56], ['0x456', 48], ['0x34c', 64], ['0x1316', 72]] 5551
+rust-gateway-0 [(96, 840, 936), (96, 840, 936), (96, 840, 936)] [] [['0x21e', 0], ['0xf86', 20], ['0xf8a', 36], ['0xf8e', 40], ['0x19c8', 60], ['0x19cc', 72], ['0x19d0', 80], ['0x1974', 96]] 8256
+
+--- eight ---
+cpp immediate 0 PASS
+cpp immediate 1 PASS
+cpp immediate 2 PASS
+cpp immediate 3 PASS
+cpp immediate 4 PASS
+cpp immediate 5 PASS
+cpp immediate 6 PASS
+cpp immediate 7 PASS
+cpp-uart immediate 0 PASS
+cpp-uart immediate 1 PASS
+cpp-uart immediate 2 PASS
+cpp-uart immediate 3 PASS
+cpp-uart immediate 4 PASS
+cpp-uart immediate 5 PASS
+cpp-uart immediate 6 PASS
+cpp-uart immediate 7 PASS
+rust-before immediate 0 timeout
+rust-before immediate 1 timeout
+rust-before immediate 2 timeout
+rust-before immediate 3 timeout
+rust-before immediate 4 timeout
+rust-before immediate 5 timeout
+rust-before immediate 6 timeout
+rust-before immediate 7 timeout
+rust immediate 0 PASS
+rust immediate 1 PASS
+rust immediate 2 PASS
+rust immediate 3 PASS
+rust immediate 4 PASS
+rust immediate 5 PASS
+rust immediate 6 PASS
+rust immediate 7 PASS
+cpp split 0 timeout
+cpp split 1 timeout
+cpp split 2 timeout
+cpp-uart split 0 PASS
+cpp-uart split 1 PASS
+cpp-uart split 2 PASS
+rust-before split 0 PASS
+rust-before split 1 PASS
+rust-before split 2 PASS
+rust split 0 PASS
+rust split 1 PASS
+rust split 2 PASS
+cpp soil 0 timeout
+cpp soil 1 timeout
+cpp soil 2 timeout
+cpp-uart soil 0 PASS
+cpp-uart soil 1 PASS
+cpp-uart soil 2 PASS
+rust-before soil 0 PASS
+rust-before soil 1 PASS
+rust-before soil 2 PASS
+rust soil 0 PASS
+rust soil 1 PASS
+rust soil 2 PASS
+cpp burst 0 timeout
+cpp burst 1 timeout
+cpp burst 2 timeout
+cpp-uart burst 0 PASS
+cpp-uart burst 1 PASS
+cpp-uart burst 2 PASS
+rust-before burst 0 PASS
+rust-before burst 1 PASS
+rust-before burst 2 PASS
+rust burst 0 PASS
+rust burst 1 PASS
+rust burst 2 PASS
+cpp water 0 PASS
+cpp water 1 timeout
+cpp water 2 PASS
+cpp-uart water 0 PASS
+cpp-uart water 1 PASS
+cpp-uart water 2 PASS
+rust-before water 0 PASS
+rust-before water 1 PASS
+rust-before water 2 PASS
+rust water 0 PASS
+rust water 1 PASS
+rust water 2 PASS
+cpp immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+cpp split ['empty-reentry', 'empty-reentry', 'empty-reentry']
+cpp soil ['empty-reentry', 'empty-reentry', 'empty-reentry']
+cpp burst ['fifo-stranded', 'fifo-stranded', 'fifo-stranded']
+cpp water ['pass', 'empty-reentry', 'pass']
+cpp-uart immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+cpp-uart split ['pass', 'pass', 'pass']
+cpp-uart soil ['pass', 'pass', 'pass']
+cpp-uart burst ['pass', 'pass', 'pass']
+cpp-uart water ['pass', 'pass', 'pass']
+rust-before immediate ['boot-flush', 'boot-flush', 'boot-flush', 'boot-flush', 'boot-flush', 'boot-flush', 'boot-flush', 'boot-flush']
+rust-before split ['pass', 'pass', 'pass']
+rust-before soil ['pass', 'pass', 'pass']
+rust-before burst ['pass', 'pass', 'pass']
+rust-before water ['pass', 'pass', 'pass']
+rust immediate ['pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass', 'pass']
+rust split ['pass', 'pass', 'pass']
+rust soil ['pass', 'pass', 'pass']
+rust burst ['pass', 'pass', 'pass']
+rust water ['pass', 'pass', 'pass']

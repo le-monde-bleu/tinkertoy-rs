@@ -1,5 +1,5 @@
-//! Single-core Cortex-M allocator. No allocation in NMI or fault handlers.
-//! PRIMASK serializes access. Metadata never borrows the payload.
+//! Single-core Cortex-M and IA-32 allocator. No allocation in NMI or fault
+//! handlers. Only maskable interrupts can enter the heap. Metadata is separate.
 use core::{
     alloc::{GlobalAlloc, Layout},
     arch::asm,
@@ -29,8 +29,16 @@ static mut STATE: State = State {
 fn locked<T>(f: impl FnOnce(&mut State) -> T) -> T {
     unsafe {
         let old: u32;
+        #[cfg(target_arch = "x86")]
+        asm!("pushfd", "pop {}", "cli", out(reg) old);
+        #[cfg(target_arch = "arm")]
         asm!("mrs {}, PRIMASK","cpsid i",out(reg)old,options(nostack));
         let result = f(&mut *addr_of_mut!(STATE));
+        #[cfg(target_arch = "x86")]
+        if old & (1 << 9) != 0 {
+            asm!("sti", options(nostack));
+        }
+        #[cfg(target_arch = "arm")]
         asm!("msr PRIMASK, {}",in(reg)old,options(nostack));
         result
     }
@@ -81,8 +89,14 @@ unsafe impl GlobalAlloc for Kernel {
         kfree(p)
     }
 }
+#[cfg(target_arch = "x86")]
+pub fn stats() -> [usize; 5] {
+    locked(|s| [s.live, s.peak, s.calls, s.frees, s.failed])
+}
+#[cfg(target_arch = "arm")]
 #[no_mangle]
 static mut HEAP_RECORD: [[usize; 5]; 4] = [[0; 5]; 4];
+#[cfg(target_arch = "arm")]
 pub fn snapshot(index: usize) -> usize {
     locked(|s| {
         unsafe {

@@ -369,3 +369,27 @@ impl<
         self.refresh();
     }
 }
+
+#[cfg(feature = "alloc")]
+mod sparse_controller {
+    extern crate alloc;
+    use super::*;
+    use crate::scheduler::sparse::{Policy, Sparse};
+    use alloc::boxed::Box;
+
+    impl<B, A, const N: usize, const L: usize, const P: bool, R, F, D, C, T>
+        Controller<B, A, N, L, P, Multi<N, L, P, R, Sparse<F>, D, C>, T>
+    where
+        F: FnMut(usize) -> Box<dyn Policy>,
+    {
+        /// Migrate only the ready queue. Never expose mutable scheduling state
+        /// independently of the controller's live task table.
+        pub fn replace_policy(
+            &mut self,
+            level: usize,
+            policy: Box<dyn Policy>,
+        ) -> Result<Box<dyn Policy>, Box<dyn Policy>> {
+            self.schedule.replace_policy(level, policy)
+        }
+    }
+}

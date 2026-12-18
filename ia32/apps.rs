@@ -1,4 +1,4 @@
-//! Three independent multiboot images. Only one role is linked into each ELF.
+//! Independent multiboot images. Only one role is linked into each ELF.
 #![no_std]
 #![no_main]
 #[cfg(lifecycle)]
@@ -10,7 +10,12 @@ mod app;
 #[cfg(any(monitor, actuator))]
 #[path = "app_events.rs"]
 mod app;
+#[cfg(dynamic)]
+#[path = "../examples/board/arena.rs"]
+mod arena;
 mod pc;
+#[cfg(dynamic)]
+mod policies;
 
 use core::{
     arch::{asm, global_asm},
@@ -101,7 +106,7 @@ fn reply(sp: usize, n: u32) {
 unsafe extern "C" fn setup() -> usize {
     configure();
     if cfg!(lifecycle) {
-        out(0x21, 0xff)
+        out(0x21, if cfg!(dynamic) { 0xfe } else { 0xff })
     } else if !cfg!(monitor) {
         out(0x21, 0xef)
     }

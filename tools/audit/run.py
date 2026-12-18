@@ -4,7 +4,7 @@ import argparse, csv, hashlib, io, os, re, subprocess
 from collections import Counter
 from pathlib import Path
 
-OUT = Path("results/2026-12-18-round12")
+OUT = Path("results/2026-12-18-ia32-dynamic/audit")
 TOOLS = Path("tools/audit")
 seen = {}
 rows = []

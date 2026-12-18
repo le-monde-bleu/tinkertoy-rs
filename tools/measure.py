@@ -91,7 +91,11 @@ def report(image):
 
 if __name__ == "__main__":
     results = {}
-    for version in ["cpp", "rust", "fmt"]:
+    for version in [
+        "cpp-uart-idle" if "--corrected" in sys.argv else "cpp",
+        "rust",
+        "fmt",
+    ]:
         root = Path("target", version)
         roles = ["gateway"] if version == "fmt" else ["monitor", "actuator", "gateway"]
         summary = {role: report(root / (role + ".elf")) for role in roles}

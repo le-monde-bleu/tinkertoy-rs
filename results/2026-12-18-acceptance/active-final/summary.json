@@ -1,0 +1,3530 @@
+{
+  "monitor": {
+    "cpp": [
+      {
+        "system": "cpp",
+        "role": "monitor",
+        "sha256": "7d4863f405267992a0825542b256bc38f1865ae6f38ab7015bfd14aa5bcb77bd",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1440,
+        "icount": "shift=8,sleep=off",
+        "instructions": 900205,
+        "records": 185709,
+        "trace_sha256": "a1d95d955625ff3c159115ca8006e0df20d6f8611e76468623a85abca15b8e95",
+        "source": "boot-1",
+        "kernel": 84,
+        "user": 320,
+        "total": 404,
+        "joint": 404,
+        "concurrent_user": 320,
+        "raw_psp_sum": 288,
+        "raw_peaks": {
+          "shared": 288
+        },
+        "peaks": {
+          "shared": 320
+        },
+        "first": 786,
+        "exception_entries": {
+          "11": 64,
+          "22": 3,
+          "15": 15370
+        },
+        "saves": 15437,
+        "witness": {
+          "shared": [
+            293758,
+            "0x5a4",
+            11,
+            32
+          ],
+          "irq": [
+            786,
+            "0x1d8",
+            0,
+            0
+          ],
+          "joint": [
+            293758,
+            "0x5a4",
+            11,
+            84,
+            {
+              "shared": 320
+            }
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "monitor",
+        "sha256": "7d4863f405267992a0825542b256bc38f1865ae6f38ab7015bfd14aa5bcb77bd",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1440,
+        "icount": "shift=8,sleep=off",
+        "instructions": 901238,
+        "records": 185918,
+        "trace_sha256": "a4954fcc7bf279eb93231aad7a8e45ae04894062e45d69105a96bc730a34805e",
+        "source": "boot-2",
+        "kernel": 84,
+        "user": 320,
+        "total": 404,
+        "joint": 404,
+        "concurrent_user": 320,
+        "raw_psp_sum": 288,
+        "raw_peaks": {
+          "shared": 288
+        },
+        "peaks": {
+          "shared": 320
+        },
+        "first": 786,
+        "exception_entries": {
+          "11": 64,
+          "15": 15387,
+          "22": 3
+        },
+        "saves": 15454,
+        "witness": {
+          "shared": [
+            293760,
+            "0x5a4",
+            11,
+            32
+          ],
+          "irq": [
+            786,
+            "0x1d8",
+            0,
+            0
+          ],
+          "joint": [
+            293760,
+            "0x5a4",
+            11,
+            84,
+            {
+              "shared": 320
+            }
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "monitor",
+        "sha256": "7d4863f405267992a0825542b256bc38f1865ae6f38ab7015bfd14aa5bcb77bd",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1440,
+        "icount": "shift=8,sleep=off",
+        "instructions": 897481,
+        "records": 185144,
+        "trace_sha256": "67c4a7bedc9f579c70371e61922f4f3a8e46f496e597ec7ca7c97bccca912727",
+        "source": "boot-3",
+        "kernel": 84,
+        "user": 320,
+        "total": 404,
+        "joint": 404,
+        "concurrent_user": 320,
+        "raw_psp_sum": 288,
+        "raw_peaks": {
+          "shared": 288
+        },
+        "peaks": {
+          "shared": 320
+        },
+        "first": 786,
+        "exception_entries": {
+          "11": 64,
+          "15": 15323,
+          "22": 3
+        },
+        "saves": 15390,
+        "witness": {
+          "shared": [
+            293760,
+            "0x5a4",
+            11,
+            32
+          ],
+          "irq": [
+            786,
+            "0x1d8",
+            0,
+            0
+          ],
+          "joint": [
+            293760,
+            "0x5a4",
+            11,
+            84,
+            {
+              "shared": 320
+            }
+          ]
+        }
+      }
+    ],
+    "rust": [
+      {
+        "system": "rust",
+        "role": "monitor",
+        "sha256": "94ed2c5d649b73fa3d776c663f76085756d1ef1446cbb46d7333cb43776bc285",
+        "original": false,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 768112,
+        "records": 154872,
+        "trace_sha256": "fee4baec5e29956929f6c433a397f92c710d5e6abc888c23ac1990fc2643ac84",
+        "source": "boot-1",
+        "kernel": 80,
+        "user": 280,
+        "total": 360,
+        "joint": 328,
+        "concurrent_user": 280,
+        "raw_psp_sum": 248,
+        "raw_peaks": {
+          "shared": 248
+        },
+        "peaks": {
+          "shared": 280
+        },
+        "first": 7027,
+        "exception_entries": {
+          "11": 24,
+          "15": 15441,
+          "22": 3
+        },
+        "saves": 15468,
+        "witness": {
+          "shared": [
+            253604,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            253610,
+            "0xf6a",
+            11,
+            48,
+            {
+              "shared": 280
+            }
+          ],
+          "irq": [
+            7276,
+            "0x380",
+            11,
+            0
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "monitor",
+        "sha256": "94ed2c5d649b73fa3d776c663f76085756d1ef1446cbb46d7333cb43776bc285",
+        "original": false,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 771203,
+        "records": 155504,
+        "trace_sha256": "5992fe66ae69978b6bf1c3b43b6c8908d0697aa5aeee854e9a7ec7505ae0ac7a",
+        "source": "boot-2",
+        "kernel": 80,
+        "user": 280,
+        "total": 360,
+        "joint": 328,
+        "concurrent_user": 280,
+        "raw_psp_sum": 248,
+        "raw_peaks": {
+          "shared": 248
+        },
+        "peaks": {
+          "shared": 280
+        },
+        "first": 7027,
+        "exception_entries": {
+          "11": 24,
+          "15": 15504,
+          "22": 3
+        },
+        "saves": 15531,
+        "witness": {
+          "shared": [
+            253606,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            253612,
+            "0xf6a",
+            11,
+            48,
+            {
+              "shared": 280
+            }
+          ],
+          "irq": [
+            7276,
+            "0x380",
+            11,
+            0
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "monitor",
+        "sha256": "94ed2c5d649b73fa3d776c663f76085756d1ef1446cbb46d7333cb43776bc285",
+        "original": false,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 769243,
+        "records": 155104,
+        "trace_sha256": "536393589296968806fe43b40e679868eac57888990be75d99f26ab7fcc395bf",
+        "source": "boot-3",
+        "kernel": 80,
+        "user": 280,
+        "total": 360,
+        "joint": 328,
+        "concurrent_user": 280,
+        "raw_psp_sum": 248,
+        "raw_peaks": {
+          "shared": 248
+        },
+        "peaks": {
+          "shared": 280
+        },
+        "first": 7027,
+        "exception_entries": {
+          "11": 24,
+          "15": 15464,
+          "22": 3
+        },
+        "saves": 15491,
+        "witness": {
+          "shared": [
+            253606,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            253612,
+            "0xf6a",
+            11,
+            48,
+            {
+              "shared": 280
+            }
+          ],
+          "irq": [
+            7276,
+            "0x380",
+            11,
+            0
+          ]
+        }
+      }
+    ],
+    "freertos": [
+      {
+        "system": "freertos",
+        "role": "monitor",
+        "sha256": "09a19430b369108ad229b626617a53448527fb7e4e3346cbb7b25307637fae21",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "reader": [
+            536872488,
+            1024
+          ],
+          "dry": [
+            536873512,
+            1024
+          ],
+          "wet": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2924,
+        "icount": "shift=8,sleep=off",
+        "instructions": 6401140,
+        "records": 2462,
+        "trace_sha256": "21b786c7d5bac52dcf5ff7add9276e7297500c67836daef8a3f2b4255f61efe3",
+        "source": "../rtseries/boot-1",
+        "kernel": 80,
+        "user": 636,
+        "total": 716,
+        "joint": 688,
+        "concurrent_user": 636,
+        "raw_psp_sum": 476,
+        "raw_peaks": {
+          "input": 120,
+          "reader": 112,
+          "dry": 104,
+          "wet": 104,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "idle": 68
+        },
+        "first": 6459,
+        "exception_entries": {
+          "14": 24,
+          "15": 409,
+          "22": 3
+        },
+        "saves": 24,
+        "witness": {
+          "wet": [
+            6653,
+            "0xb70",
+            14,
+            32
+          ],
+          "irq": [
+            22068,
+            "0x4b0",
+            15,
+            0
+          ],
+          "dry": [
+            6893,
+            "0xb70",
+            14,
+            32
+          ],
+          "reader": [
+            1569295,
+            "0xb70",
+            14,
+            32
+          ],
+          "input": [
+            7384,
+            "0xb70",
+            14,
+            32
+          ],
+          "idle": [
+            1569053,
+            "0xb70",
+            14,
+            32
+          ],
+          "joint": [
+            1569302,
+            "0x6c4",
+            14,
+            52,
+            {
+              "wet": 136,
+              "dry": 136,
+              "reader": 144,
+              "input": 152,
+              "idle": 68
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "monitor",
+        "sha256": "09a19430b369108ad229b626617a53448527fb7e4e3346cbb7b25307637fae21",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "reader": [
+            536872488,
+            1024
+          ],
+          "dry": [
+            536873512,
+            1024
+          ],
+          "wet": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2924,
+        "icount": "shift=8,sleep=off",
+        "instructions": 6412685,
+        "records": 2457,
+        "trace_sha256": "18814462aa9ab90ce2f07bafdd5eb1339e936fe6e3e9213cda420ca77cf9ff80",
+        "source": "../rtseries/boot-2",
+        "kernel": 80,
+        "user": 636,
+        "total": 716,
+        "joint": 688,
+        "concurrent_user": 636,
+        "raw_psp_sum": 476,
+        "raw_peaks": {
+          "input": 120,
+          "reader": 112,
+          "dry": 104,
+          "wet": 104,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "idle": 68
+        },
+        "first": 6459,
+        "exception_entries": {
+          "14": 23,
+          "15": 409,
+          "22": 3
+        },
+        "saves": 23,
+        "witness": {
+          "wet": [
+            6653,
+            "0xb70",
+            14,
+            32
+          ],
+          "irq": [
+            22068,
+            "0x4b0",
+            15,
+            0
+          ],
+          "dry": [
+            6893,
+            "0xb70",
+            14,
+            32
+          ],
+          "reader": [
+            1569295,
+            "0xb70",
+            14,
+            32
+          ],
+          "input": [
+            7384,
+            "0xb70",
+            14,
+            32
+          ],
+          "idle": [
+            1569053,
+            "0xb70",
+            14,
+            32
+          ],
+          "joint": [
+            1569302,
+            "0x6c4",
+            14,
+            52,
+            {
+              "wet": 136,
+              "dry": 136,
+              "reader": 144,
+              "input": 152,
+              "idle": 68
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "monitor",
+        "sha256": "09a19430b369108ad229b626617a53448527fb7e4e3346cbb7b25307637fae21",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "reader": [
+            536872488,
+            1024
+          ],
+          "dry": [
+            536873512,
+            1024
+          ],
+          "wet": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2924,
+        "icount": "shift=8,sleep=off",
+        "instructions": 6408972,
+        "records": 2454,
+        "trace_sha256": "85225cc812f522538067d124536efb5c828c65f5fe3f494ae53cbd7c15c1b5ab",
+        "source": "../rtseries/boot-3",
+        "kernel": 80,
+        "user": 636,
+        "total": 716,
+        "joint": 688,
+        "concurrent_user": 636,
+        "raw_psp_sum": 476,
+        "raw_peaks": {
+          "input": 120,
+          "reader": 112,
+          "dry": 104,
+          "wet": 104,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 152,
+          "reader": 144,
+          "dry": 136,
+          "wet": 136,
+          "idle": 68
+        },
+        "first": 6459,
+        "exception_entries": {
+          "14": 23,
+          "15": 409,
+          "22": 3
+        },
+        "saves": 23,
+        "witness": {
+          "wet": [
+            6653,
+            "0xb70",
+            14,
+            32
+          ],
+          "irq": [
+            22068,
+            "0x4b0",
+            15,
+            0
+          ],
+          "dry": [
+            6893,
+            "0xb70",
+            14,
+            32
+          ],
+          "reader": [
+            1569295,
+            "0xb70",
+            14,
+            32
+          ],
+          "input": [
+            7384,
+            "0xb70",
+            14,
+            32
+          ],
+          "idle": [
+            1569053,
+            "0xb70",
+            14,
+            32
+          ],
+          "joint": [
+            1569302,
+            "0x6c4",
+            14,
+            52,
+            {
+              "wet": 136,
+              "dry": 136,
+              "reader": 144,
+              "input": 152,
+              "idle": 68
+            }
+          ]
+        }
+      }
+    ],
+    "zephyr": [
+      {
+        "system": "zephyr",
+        "role": "monitor",
+        "sha256": "2f8bf417ea044e47d05fbdcebbc3f9080df1d731edf2e3d06b362e3686893db0",
+        "original": false,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "reader": [
+            536873008,
+            1024
+          ],
+          "dry": [
+            536874032,
+            1024
+          ],
+          "wet": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 168645,
+        "records": 13831,
+        "trace_sha256": "548571ee056363c820ccf3bd3d85ff4cc54910f162ab5025b98bca737eb3dcd7",
+        "source": "../rtseries/boot-1",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 456,
+        "concurrent_user": 416,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "first": 6174,
+        "exception_entries": {
+          "14": 392,
+          "15": 189,
+          "22": 3
+        },
+        "saves": 0,
+        "witness": {
+          "wet": [
+            6234,
+            "0xca2",
+            0,
+            0
+          ],
+          "dry": [
+            6404,
+            "0xca2",
+            0,
+            0
+          ],
+          "reader": [
+            6837,
+            "0x5ce",
+            0,
+            0
+          ],
+          "input": [
+            7141,
+            "0xca2",
+            0,
+            0
+          ],
+          "idle": [
+            7264,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7517,
+            "0x5ce",
+            15,
+            72,
+            {
+              "wet": 72,
+              "dry": 72,
+              "reader": 80,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7517,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "monitor",
+        "sha256": "2f8bf417ea044e47d05fbdcebbc3f9080df1d731edf2e3d06b362e3686893db0",
+        "original": false,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "reader": [
+            536873008,
+            1024
+          ],
+          "dry": [
+            536874032,
+            1024
+          ],
+          "wet": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 164319,
+        "records": 13458,
+        "trace_sha256": "0f944c4b22c7c0f41a22afb3dd3fdc3fc9a9c6f27980ed575d6c1b87605fe693",
+        "source": "../rtseries/boot-2",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 456,
+        "concurrent_user": 416,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "first": 6174,
+        "exception_entries": {
+          "14": 381,
+          "15": 184,
+          "22": 3
+        },
+        "saves": 0,
+        "witness": {
+          "wet": [
+            6234,
+            "0xca2",
+            0,
+            0
+          ],
+          "dry": [
+            6404,
+            "0xca2",
+            0,
+            0
+          ],
+          "reader": [
+            6837,
+            "0x5ce",
+            0,
+            0
+          ],
+          "input": [
+            7141,
+            "0xca2",
+            0,
+            0
+          ],
+          "idle": [
+            7264,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7517,
+            "0x5ce",
+            15,
+            72,
+            {
+              "wet": 72,
+              "dry": 72,
+              "reader": 80,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7517,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "monitor",
+        "sha256": "2f8bf417ea044e47d05fbdcebbc3f9080df1d731edf2e3d06b362e3686893db0",
+        "original": false,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "reader": [
+            536873008,
+            1024
+          ],
+          "dry": [
+            536874032,
+            1024
+          ],
+          "wet": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 155474,
+        "records": 12717,
+        "trace_sha256": "5869dbb90f0b574249d0c9eaad933c19edd8b64045a156e16d82d054940abeaf",
+        "source": "../rtseries/boot-3",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 456,
+        "concurrent_user": 416,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "reader": 104,
+          "dry": 104,
+          "wet": 104,
+          "idle": 48
+        },
+        "first": 6174,
+        "exception_entries": {
+          "14": 360,
+          "15": 173,
+          "22": 3
+        },
+        "saves": 0,
+        "witness": {
+          "wet": [
+            6234,
+            "0xca2",
+            0,
+            0
+          ],
+          "dry": [
+            6404,
+            "0xca2",
+            0,
+            0
+          ],
+          "reader": [
+            6837,
+            "0x5ce",
+            0,
+            0
+          ],
+          "input": [
+            7141,
+            "0xca2",
+            0,
+            0
+          ],
+          "idle": [
+            7264,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7517,
+            "0x5ce",
+            15,
+            72,
+            {
+              "wet": 72,
+              "dry": 72,
+              "reader": 80,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7517,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "actuator": {
+    "cpp": [
+      {
+        "system": "cpp",
+        "role": "actuator",
+        "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1122,
+        "icount": "shift=8,sleep=off",
+        "instructions": 7875,
+        "records": 1004,
+        "trace_sha256": "073e832388a457171023c5681ce8df4f323cbdf81fa9b0465d75c936bccd91db",
+        "source": "boot-2",
+        "kernel": 84,
+        "user": 504,
+        "total": 588,
+        "joint": 588,
+        "concurrent_user": 504,
+        "raw_psp_sum": 472,
+        "raw_peaks": {
+          "shared": 472
+        },
+        "peaks": {
+          "shared": 504
+        },
+        "first": 542,
+        "exception_entries": {
+          "22": 7,
+          "11": 47
+        },
+        "saves": 54,
+        "witness": {
+          "irq": [
+            542,
+            "0x1a8",
+            0,
+            0
+          ],
+          "joint": [
+            6883,
+            "0x466",
+            11,
+            84,
+            {
+              "shared": 504
+            }
+          ],
+          "shared": [
+            6883,
+            "0x466",
+            11,
+            32
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "actuator",
+        "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1122,
+        "icount": "shift=8,sleep=off",
+        "instructions": 7875,
+        "records": 1004,
+        "trace_sha256": "f441617f61b99f5a095ee4207a3ebf76ff5f2ba073de43454c9eb1f97fae0b56",
+        "source": "boot-3",
+        "kernel": 84,
+        "user": 504,
+        "total": 588,
+        "joint": 588,
+        "concurrent_user": 504,
+        "raw_psp_sum": 472,
+        "raw_peaks": {
+          "shared": 472
+        },
+        "peaks": {
+          "shared": 504
+        },
+        "first": 542,
+        "exception_entries": {
+          "22": 7,
+          "11": 47
+        },
+        "saves": 54,
+        "witness": {
+          "irq": [
+            542,
+            "0x1a8",
+            0,
+            0
+          ],
+          "joint": [
+            6883,
+            "0x466",
+            11,
+            84,
+            {
+              "shared": 504
+            }
+          ],
+          "shared": [
+            6883,
+            "0x466",
+            11,
+            32
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "actuator",
+        "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+        "original": true,
+        "stacks": {
+          "shared": [
+            536872168,
+            1024
+          ],
+          "irq": [
+            536871128,
+            1024
+          ]
+        },
+        "save": 1122,
+        "icount": "shift=8,sleep=off",
+        "instructions": 7875,
+        "records": 1004,
+        "trace_sha256": "b9ed49a833227d6f498914af99d36f9f46ac8a594fb3bad745f199f56f8afa9a",
+        "source": "boot-4",
+        "kernel": 84,
+        "user": 504,
+        "total": 588,
+        "joint": 588,
+        "concurrent_user": 504,
+        "raw_psp_sum": 472,
+        "raw_peaks": {
+          "shared": 472
+        },
+        "peaks": {
+          "shared": 504
+        },
+        "first": 542,
+        "exception_entries": {
+          "22": 7,
+          "11": 47
+        },
+        "saves": 54,
+        "witness": {
+          "irq": [
+            542,
+            "0x1a8",
+            0,
+            0
+          ],
+          "joint": [
+            6883,
+            "0x466",
+            11,
+            84,
+            {
+              "shared": 504
+            }
+          ],
+          "shared": [
+            6883,
+            "0x466",
+            11,
+            32
+          ]
+        }
+      }
+    ],
+    "rust": [
+      {
+        "system": "rust",
+        "role": "actuator",
+        "sha256": "66d98dc80268915d18a64ddaba32e2efa39016186caccd35b061021387d41c3d",
+        "original": false,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 10472,
+        "records": 377,
+        "trace_sha256": "9aa77bce27eed54b917ba61dfceac3376190bb64d3657f29f6e0ea3328269666",
+        "source": "boot-1",
+        "kernel": 72,
+        "user": 184,
+        "total": 256,
+        "joint": 232,
+        "concurrent_user": 184,
+        "raw_psp_sum": 152,
+        "raw_peaks": {
+          "shared": 152
+        },
+        "peaks": {
+          "shared": 184
+        },
+        "first": 6716,
+        "exception_entries": {
+          "22": 7,
+          "11": 17
+        },
+        "saves": 24,
+        "witness": {
+          "shared": [
+            7554,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            7560,
+            "0xf26",
+            11,
+            48,
+            {
+              "shared": 184
+            }
+          ],
+          "irq": [
+            6923,
+            "0x1318",
+            22,
+            0
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "actuator",
+        "sha256": "66d98dc80268915d18a64ddaba32e2efa39016186caccd35b061021387d41c3d",
+        "original": false,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 10472,
+        "records": 377,
+        "trace_sha256": "6eb10a52a238ab2b39ef321d2708cd0c7e7fe390da01208abfb7bcc154a86eea",
+        "source": "boot-2",
+        "kernel": 72,
+        "user": 184,
+        "total": 256,
+        "joint": 232,
+        "concurrent_user": 184,
+        "raw_psp_sum": 152,
+        "raw_peaks": {
+          "shared": 152
+        },
+        "peaks": {
+          "shared": 184
+        },
+        "first": 6716,
+        "exception_entries": {
+          "22": 7,
+          "11": 17
+        },
+        "saves": 24,
+        "witness": {
+          "shared": [
+            7554,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            7560,
+            "0xf26",
+            11,
+            48,
+            {
+              "shared": 184
+            }
+          ],
+          "irq": [
+            6923,
+            "0x1318",
+            22,
+            0
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "actuator",
+        "sha256": "66d98dc80268915d18a64ddaba32e2efa39016186caccd35b061021387d41c3d",
+        "original": false,
+        "stacks": {
+          "shared": [
+            536871000,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=8,sleep=off",
+        "instructions": 10472,
+        "records": 377,
+        "trace_sha256": "9aa77bce27eed54b917ba61dfceac3376190bb64d3657f29f6e0ea3328269666",
+        "source": "boot-3",
+        "kernel": 72,
+        "user": 184,
+        "total": 256,
+        "joint": 232,
+        "concurrent_user": 184,
+        "raw_psp_sum": 152,
+        "raw_peaks": {
+          "shared": 152
+        },
+        "peaks": {
+          "shared": 184
+        },
+        "first": 6716,
+        "exception_entries": {
+          "22": 7,
+          "11": 17
+        },
+        "saves": 24,
+        "witness": {
+          "shared": [
+            7554,
+            "0xb6",
+            11,
+            32
+          ],
+          "joint": [
+            7560,
+            "0xf26",
+            11,
+            48,
+            {
+              "shared": 184
+            }
+          ],
+          "irq": [
+            6923,
+            "0x1318",
+            22,
+            0
+          ]
+        }
+      }
+    ],
+    "freertos": [
+      {
+        "system": "freertos",
+        "role": "actuator",
+        "sha256": "fb8fbb63bb15cfaac31f371e6c422eb9a51694e1ea61b59f7a7b4affca7d6760",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871468,
+            1024
+          ],
+          "open": [
+            536872492,
+            1024
+          ],
+          "empty": [
+            536873516,
+            1024
+          ],
+          "close": [
+            536874540,
+            1024
+          ],
+          "idle": [
+            536870952,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2860,
+        "icount": "shift=8,sleep=off",
+        "instructions": 1016735,
+        "records": 780,
+        "trace_sha256": "ddbeba7f0bb0e5a2fb0458659e225a8a98e63a25691c91304016511ed53a7cd3",
+        "source": "../rtseries/boot-1",
+        "kernel": 80,
+        "user": 656,
+        "total": 736,
+        "joint": 708,
+        "concurrent_user": 656,
+        "raw_psp_sum": 496,
+        "raw_peaks": {
+          "input": 148,
+          "open": 108,
+          "empty": 100,
+          "close": 100,
+          "idle": 40
+        },
+        "peaks": {
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "idle": 72
+        },
+        "first": 6460,
+        "exception_entries": {
+          "14": 26,
+          "15": 64,
+          "22": 5
+        },
+        "saves": 26,
+        "witness": {
+          "close": [
+            6654,
+            "0xb30",
+            14,
+            32
+          ],
+          "irq": [
+            22069,
+            "0x4a0",
+            15,
+            0
+          ],
+          "empty": [
+            6894,
+            "0xb30",
+            14,
+            32
+          ],
+          "open": [
+            588459,
+            "0xb30",
+            14,
+            32
+          ],
+          "input": [
+            303829,
+            "0xb30",
+            14,
+            32
+          ],
+          "idle": [
+            303453,
+            "0xb30",
+            14,
+            32
+          ],
+          "joint": [
+            588466,
+            "0x684",
+            14,
+            52,
+            {
+              "close": 132,
+              "empty": 132,
+              "open": 140,
+              "input": 180,
+              "idle": 72
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "actuator",
+        "sha256": "fb8fbb63bb15cfaac31f371e6c422eb9a51694e1ea61b59f7a7b4affca7d6760",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871468,
+            1024
+          ],
+          "open": [
+            536872492,
+            1024
+          ],
+          "empty": [
+            536873516,
+            1024
+          ],
+          "close": [
+            536874540,
+            1024
+          ],
+          "idle": [
+            536870952,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2860,
+        "icount": "shift=8,sleep=off",
+        "instructions": 1027094,
+        "records": 786,
+        "trace_sha256": "c387093069cd643053c5bd93f2f8780cdb87953cc3bd314f8b874f7763d10d67",
+        "source": "../rtseries/boot-2",
+        "kernel": 80,
+        "user": 656,
+        "total": 736,
+        "joint": 708,
+        "concurrent_user": 656,
+        "raw_psp_sum": 496,
+        "raw_peaks": {
+          "input": 148,
+          "open": 108,
+          "empty": 100,
+          "close": 100,
+          "idle": 40
+        },
+        "peaks": {
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "idle": 72
+        },
+        "first": 6460,
+        "exception_entries": {
+          "14": 26,
+          "15": 65,
+          "22": 5
+        },
+        "saves": 26,
+        "witness": {
+          "close": [
+            6654,
+            "0xb30",
+            14,
+            32
+          ],
+          "irq": [
+            22069,
+            "0x4a0",
+            15,
+            0
+          ],
+          "empty": [
+            6894,
+            "0xb30",
+            14,
+            32
+          ],
+          "open": [
+            569919,
+            "0xb30",
+            14,
+            32
+          ],
+          "input": [
+            310463,
+            "0xb30",
+            14,
+            32
+          ],
+          "idle": [
+            310087,
+            "0xb30",
+            14,
+            32
+          ],
+          "joint": [
+            569926,
+            "0x684",
+            14,
+            52,
+            {
+              "close": 132,
+              "empty": 132,
+              "open": 140,
+              "input": 180,
+              "idle": 72
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "actuator",
+        "sha256": "fb8fbb63bb15cfaac31f371e6c422eb9a51694e1ea61b59f7a7b4affca7d6760",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871468,
+            1024
+          ],
+          "open": [
+            536872492,
+            1024
+          ],
+          "empty": [
+            536873516,
+            1024
+          ],
+          "close": [
+            536874540,
+            1024
+          ],
+          "idle": [
+            536870952,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2860,
+        "icount": "shift=8,sleep=off",
+        "instructions": 1022993,
+        "records": 803,
+        "trace_sha256": "f1a5e14817cc2f517cfc21dfd26c3990a91a19f557bd68a853f6fd26b62eeee5",
+        "source": "../rtseries/boot-3",
+        "kernel": 80,
+        "user": 656,
+        "total": 736,
+        "joint": 708,
+        "concurrent_user": 656,
+        "raw_psp_sum": 496,
+        "raw_peaks": {
+          "input": 148,
+          "open": 108,
+          "empty": 100,
+          "close": 100,
+          "idle": 40
+        },
+        "peaks": {
+          "input": 180,
+          "open": 140,
+          "empty": 132,
+          "close": 132,
+          "idle": 72
+        },
+        "first": 6460,
+        "exception_entries": {
+          "14": 27,
+          "15": 65,
+          "22": 6
+        },
+        "saves": 27,
+        "witness": {
+          "close": [
+            6654,
+            "0xb30",
+            14,
+            32
+          ],
+          "irq": [
+            22069,
+            "0x4a0",
+            15,
+            0
+          ],
+          "empty": [
+            6894,
+            "0xb30",
+            14,
+            32
+          ],
+          "open": [
+            579936,
+            "0xb30",
+            14,
+            32
+          ],
+          "input": [
+            309092,
+            "0xb30",
+            14,
+            32
+          ],
+          "idle": [
+            308716,
+            "0xb30",
+            14,
+            32
+          ],
+          "joint": [
+            579943,
+            "0x684",
+            14,
+            52,
+            {
+              "close": 132,
+              "empty": 132,
+              "open": 140,
+              "input": 180,
+              "idle": 72
+            }
+          ]
+        }
+      }
+    ],
+    "zephyr": [
+      {
+        "system": "zephyr",
+        "role": "actuator",
+        "sha256": "b679e2b9603f11310ef2c303dbc89673d3595097c73a4e21d59a48043b8f3656",
+        "original": false,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "open": [
+            536873008,
+            1024
+          ],
+          "empty": [
+            536874032,
+            1024
+          ],
+          "close": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 277125,
+        "records": 22776,
+        "trace_sha256": "2426baa0ef3da4ba91fb20d9a03701820bd077e11d6f9a20b889619d7aa5984c",
+        "source": "../rtseries/boot-1",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 448,
+        "concurrent_user": 408,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "first": 6178,
+        "exception_entries": {
+          "14": 26,
+          "15": 1234,
+          "22": 5
+        },
+        "saves": 0,
+        "witness": {
+          "close": [
+            6238,
+            "0xc16",
+            0,
+            0
+          ],
+          "empty": [
+            6408,
+            "0xc16",
+            0,
+            0
+          ],
+          "open": [
+            6578,
+            "0xc16",
+            0,
+            0
+          ],
+          "input": [
+            6885,
+            "0xc16",
+            0,
+            0
+          ],
+          "idle": [
+            7008,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7140,
+            "0x5ce",
+            15,
+            72,
+            {
+              "close": 72,
+              "empty": 72,
+              "open": 72,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7140,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "actuator",
+        "sha256": "b679e2b9603f11310ef2c303dbc89673d3595097c73a4e21d59a48043b8f3656",
+        "original": false,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "open": [
+            536873008,
+            1024
+          ],
+          "empty": [
+            536874032,
+            1024
+          ],
+          "close": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 266061,
+        "records": 21851,
+        "trace_sha256": "8be282dc562f934d6ed3d5dcc0c43825963f902ece52059ddfe5062e79b354b8",
+        "source": "../rtseries/boot-2",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 448,
+        "concurrent_user": 408,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "first": 6178,
+        "exception_entries": {
+          "14": 26,
+          "15": 1183,
+          "22": 5
+        },
+        "saves": 0,
+        "witness": {
+          "close": [
+            6238,
+            "0xc16",
+            0,
+            0
+          ],
+          "empty": [
+            6408,
+            "0xc16",
+            0,
+            0
+          ],
+          "open": [
+            6578,
+            "0xc16",
+            0,
+            0
+          ],
+          "input": [
+            6885,
+            "0xc16",
+            0,
+            0
+          ],
+          "idle": [
+            7008,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7140,
+            "0x5ce",
+            15,
+            72,
+            {
+              "close": 72,
+              "empty": 72,
+              "open": 72,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7140,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "actuator",
+        "sha256": "b679e2b9603f11310ef2c303dbc89673d3595097c73a4e21d59a48043b8f3656",
+        "original": false,
+        "stacks": {
+          "input": [
+            536871984,
+            1024
+          ],
+          "open": [
+            536873008,
+            1024
+          ],
+          "empty": [
+            536874032,
+            1024
+          ],
+          "close": [
+            536875056,
+            1024
+          ],
+          "idle": [
+            536877104,
+            256
+          ],
+          "main": [
+            536876080,
+            1024
+          ],
+          "irq": [
+            536877360,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=8,sleep=off",
+        "instructions": 276640,
+        "records": 22735,
+        "trace_sha256": "89ca07863b67e9e19be9f6bcfbb60a1d397d9686d9e17ba4ad6dd79a465fa79e",
+        "source": "../rtseries/boot-3",
+        "kernel": 72,
+        "user": 504,
+        "total": 576,
+        "joint": 448,
+        "concurrent_user": 408,
+        "raw_psp_sum": 504,
+        "raw_peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 144,
+          "open": 104,
+          "empty": 104,
+          "close": 104,
+          "idle": 48
+        },
+        "first": 6178,
+        "exception_entries": {
+          "14": 26,
+          "15": 1232,
+          "22": 5
+        },
+        "saves": 0,
+        "witness": {
+          "close": [
+            6238,
+            "0xc16",
+            0,
+            0
+          ],
+          "empty": [
+            6408,
+            "0xc16",
+            0,
+            0
+          ],
+          "open": [
+            6578,
+            "0xc16",
+            0,
+            0
+          ],
+          "input": [
+            6885,
+            "0xc16",
+            0,
+            0
+          ],
+          "idle": [
+            7008,
+            "0x600",
+            15,
+            0
+          ],
+          "joint": [
+            7140,
+            "0x5ce",
+            15,
+            72,
+            {
+              "close": 72,
+              "empty": 72,
+              "open": 72,
+              "input": 112,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            7140,
+            "0x5ce",
+            15,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "gateway": {
+    "cpp": [
+      {
+        "system": "cpp",
+        "role": "gateway",
+        "sha256": "49d8f4577e848052f4244d861cb19300b7f7e76f6485193c1ca16feb003a31ea",
+        "original": true,
+        "stacks": {
+          "idle": [
+            536872224,
+            1024
+          ],
+          "translator1": [
+            536873264,
+            1024
+          ],
+          "translator2": [
+            536874304,
+            1024
+          ],
+          "translator3": [
+            536875344,
+            1024
+          ],
+          "irq": [
+            536871184,
+            1024
+          ]
+        },
+        "save": 1168,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3564773,
+        "records": 185561,
+        "trace_sha256": "4ad60e726bce8013ff3a8b15063083c12321601ec052266be0028295b36b01c4",
+        "source": "boot-1",
+        "kernel": 84,
+        "user": 1208,
+        "total": 1292,
+        "joint": 1068,
+        "concurrent_user": 984,
+        "raw_psp_sum": 1176,
+        "raw_peaks": {
+          "idle": 96,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "peaks": {
+          "idle": 128,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "first": 1477,
+        "exception_entries": {
+          "11": 8127,
+          "22": 1047
+        },
+        "saves": 9199,
+        "witness": {
+          "irq": [
+            1477,
+            "0x68c",
+            0,
+            0
+          ],
+          "translator1": [
+            4904,
+            "0x862",
+            0,
+            0
+          ],
+          "translator2": [
+            8449,
+            "0x862",
+            0,
+            0
+          ],
+          "translator3": [
+            11994,
+            "0x862",
+            0,
+            0
+          ],
+          "idle": [
+            2696,
+            "0x494",
+            11,
+            32
+          ],
+          "joint": [
+            19172,
+            "0x862",
+            0,
+            84,
+            {
+              "translator1": 248,
+              "translator2": 360,
+              "translator3": 248,
+              "idle": 128
+            }
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "gateway",
+        "sha256": "49d8f4577e848052f4244d861cb19300b7f7e76f6485193c1ca16feb003a31ea",
+        "original": true,
+        "stacks": {
+          "idle": [
+            536872224,
+            1024
+          ],
+          "translator1": [
+            536873264,
+            1024
+          ],
+          "translator2": [
+            536874304,
+            1024
+          ],
+          "translator3": [
+            536875344,
+            1024
+          ],
+          "irq": [
+            536871184,
+            1024
+          ]
+        },
+        "save": 1168,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3568513,
+        "records": 186516,
+        "trace_sha256": "621c3c2a83900f2b841c43b630967539afcc0ea398278468b3e9929b83c04107",
+        "source": "boot-2",
+        "kernel": 84,
+        "user": 1208,
+        "total": 1292,
+        "joint": 1068,
+        "concurrent_user": 984,
+        "raw_psp_sum": 1176,
+        "raw_peaks": {
+          "idle": 96,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "peaks": {
+          "idle": 128,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "first": 1477,
+        "exception_entries": {
+          "11": 8161,
+          "22": 1055
+        },
+        "saves": 9241,
+        "witness": {
+          "irq": [
+            1477,
+            "0x68c",
+            0,
+            0
+          ],
+          "translator1": [
+            4904,
+            "0x862",
+            0,
+            0
+          ],
+          "translator2": [
+            8449,
+            "0x862",
+            0,
+            0
+          ],
+          "translator3": [
+            11994,
+            "0x862",
+            0,
+            0
+          ],
+          "idle": [
+            2696,
+            "0x494",
+            11,
+            32
+          ],
+          "joint": [
+            65359,
+            "0x862",
+            0,
+            84,
+            {
+              "translator1": 248,
+              "translator2": 248,
+              "translator3": 360,
+              "idle": 128
+            }
+          ]
+        }
+      },
+      {
+        "system": "cpp",
+        "role": "gateway",
+        "sha256": "49d8f4577e848052f4244d861cb19300b7f7e76f6485193c1ca16feb003a31ea",
+        "original": true,
+        "stacks": {
+          "idle": [
+            536872224,
+            1024
+          ],
+          "translator1": [
+            536873264,
+            1024
+          ],
+          "translator2": [
+            536874304,
+            1024
+          ],
+          "translator3": [
+            536875344,
+            1024
+          ],
+          "irq": [
+            536871184,
+            1024
+          ]
+        },
+        "save": 1168,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3562909,
+        "records": 185057,
+        "trace_sha256": "cb745982d0b5125d21d93e2de5160c2de400be7233b36e2bb588080ac9e11066",
+        "source": "boot-3",
+        "kernel": 84,
+        "user": 1208,
+        "total": 1292,
+        "joint": 1068,
+        "concurrent_user": 984,
+        "raw_psp_sum": 1176,
+        "raw_peaks": {
+          "idle": 96,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "peaks": {
+          "idle": 128,
+          "translator1": 360,
+          "translator2": 360,
+          "translator3": 360
+        },
+        "first": 1477,
+        "exception_entries": {
+          "11": 8105,
+          "22": 1050
+        },
+        "saves": 9179,
+        "witness": {
+          "irq": [
+            1477,
+            "0x68c",
+            0,
+            0
+          ],
+          "translator1": [
+            4904,
+            "0x862",
+            0,
+            0
+          ],
+          "translator2": [
+            8449,
+            "0x862",
+            0,
+            0
+          ],
+          "translator3": [
+            12052,
+            "0x862",
+            0,
+            0
+          ],
+          "idle": [
+            2696,
+            "0x494",
+            11,
+            32
+          ],
+          "joint": [
+            86831,
+            "0x862",
+            0,
+            84,
+            {
+              "translator1": 248,
+              "translator2": 248,
+              "translator3": 360,
+              "idle": 128
+            }
+          ]
+        }
+      }
+    ],
+    "rust": [
+      {
+        "system": "rust",
+        "role": "gateway",
+        "sha256": "824db033ecb2b5ff6a3e110dc998abd59300ebef420c618bde06c04e97fe5d70",
+        "original": false,
+        "stacks": {
+          "idle": [
+            536871048,
+            1024
+          ],
+          "translator1": [
+            536872088,
+            1024
+          ],
+          "translator2": [
+            536873128,
+            1024
+          ],
+          "translator3": [
+            536874168,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2387581,
+        "records": 82313,
+        "trace_sha256": "f57b9f11db5ee709724a4fc7ac33a2946f8cb109ee8678e4fd9a7e8c53495900",
+        "source": "boot-1",
+        "kernel": 96,
+        "user": 840,
+        "total": 936,
+        "joint": 936,
+        "concurrent_user": 840,
+        "raw_psp_sum": 712,
+        "raw_peaks": {
+          "idle": 40,
+          "translator1": 224,
+          "translator2": 224,
+          "translator3": 224
+        },
+        "peaks": {
+          "idle": 72,
+          "translator1": 256,
+          "translator2": 256,
+          "translator3": 256
+        },
+        "first": 7927,
+        "exception_entries": {
+          "11": 2003,
+          "22": 1037
+        },
+        "saves": 3057,
+        "witness": {
+          "translator1": [
+            8021,
+            "0xb6",
+            11,
+            32
+          ],
+          "irq": [
+            8176,
+            "0x1976",
+            11,
+            0
+          ],
+          "translator2": [
+            8357,
+            "0xb6",
+            11,
+            32
+          ],
+          "translator3": [
+            8688,
+            "0xb6",
+            11,
+            32
+          ],
+          "idle": [
+            8930,
+            "0xb6",
+            22,
+            32
+          ],
+          "joint": [
+            11894,
+            "0x1976",
+            11,
+            96,
+            {
+              "translator1": 256,
+              "translator2": 256,
+              "translator3": 256,
+              "idle": 72
+            }
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "gateway",
+        "sha256": "824db033ecb2b5ff6a3e110dc998abd59300ebef420c618bde06c04e97fe5d70",
+        "original": false,
+        "stacks": {
+          "idle": [
+            536871048,
+            1024
+          ],
+          "translator1": [
+            536872088,
+            1024
+          ],
+          "translator2": [
+            536873128,
+            1024
+          ],
+          "translator3": [
+            536874168,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2387751,
+        "records": 82297,
+        "trace_sha256": "46cf9713192935991bdce0f61e25fe08913726ca4575dd1ade7d4fafbf42b1cc",
+        "source": "boot-2",
+        "kernel": 96,
+        "user": 840,
+        "total": 936,
+        "joint": 936,
+        "concurrent_user": 840,
+        "raw_psp_sum": 712,
+        "raw_peaks": {
+          "idle": 40,
+          "translator1": 224,
+          "translator2": 224,
+          "translator3": 224
+        },
+        "peaks": {
+          "idle": 72,
+          "translator1": 256,
+          "translator2": 256,
+          "translator3": 256
+        },
+        "first": 7927,
+        "exception_entries": {
+          "11": 2003,
+          "22": 1043
+        },
+        "saves": 3060,
+        "witness": {
+          "translator1": [
+            8021,
+            "0xb6",
+            11,
+            32
+          ],
+          "irq": [
+            8176,
+            "0x1976",
+            11,
+            0
+          ],
+          "translator2": [
+            8357,
+            "0xb6",
+            11,
+            32
+          ],
+          "translator3": [
+            8688,
+            "0xb6",
+            11,
+            32
+          ],
+          "idle": [
+            8930,
+            "0xb6",
+            22,
+            32
+          ],
+          "joint": [
+            11894,
+            "0x1976",
+            11,
+            96,
+            {
+              "translator1": 256,
+              "translator2": 256,
+              "translator3": 256,
+              "idle": 72
+            }
+          ]
+        }
+      },
+      {
+        "system": "rust",
+        "role": "gateway",
+        "sha256": "824db033ecb2b5ff6a3e110dc998abd59300ebef420c618bde06c04e97fe5d70",
+        "original": false,
+        "stacks": {
+          "idle": [
+            536871048,
+            1024
+          ],
+          "translator1": [
+            536872088,
+            1024
+          ],
+          "translator2": [
+            536873128,
+            1024
+          ],
+          "translator3": [
+            536874168,
+            1024
+          ],
+          "irq": [
+            536877056,
+            2048
+          ]
+        },
+        "save": 178,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2388284,
+        "records": 82395,
+        "trace_sha256": "b97dd5517ed97a6c32e8ac4ac04ae86f5f334479035a947d6f906ebc325e657e",
+        "source": "boot-3",
+        "kernel": 96,
+        "user": 840,
+        "total": 936,
+        "joint": 936,
+        "concurrent_user": 840,
+        "raw_psp_sum": 712,
+        "raw_peaks": {
+          "idle": 40,
+          "translator1": 224,
+          "translator2": 224,
+          "translator3": 224
+        },
+        "peaks": {
+          "idle": 72,
+          "translator1": 256,
+          "translator2": 256,
+          "translator3": 256
+        },
+        "first": 7927,
+        "exception_entries": {
+          "11": 2003,
+          "22": 1045
+        },
+        "saves": 3066,
+        "witness": {
+          "translator1": [
+            8021,
+            "0xb6",
+            11,
+            32
+          ],
+          "irq": [
+            8176,
+            "0x1976",
+            11,
+            0
+          ],
+          "translator2": [
+            8357,
+            "0xb6",
+            11,
+            32
+          ],
+          "translator3": [
+            8688,
+            "0xb6",
+            11,
+            32
+          ],
+          "idle": [
+            8930,
+            "0xb6",
+            22,
+            32
+          ],
+          "joint": [
+            11219,
+            "0x1976",
+            11,
+            96,
+            {
+              "translator1": 256,
+              "translator2": 256,
+              "translator3": 256,
+              "idle": 72
+            }
+          ]
+        }
+      }
+    ],
+    "freertos": [
+      {
+        "system": "freertos",
+        "role": "gateway",
+        "sha256": "95d00bfe62cba37ed7fef61693e5d1f36d798b94672544578f895d3f8c02e7f3",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "translator1": [
+            536872488,
+            1024
+          ],
+          "translator2": [
+            536873512,
+            1024
+          ],
+          "translator3": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2844,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3207077,
+        "records": 92525,
+        "trace_sha256": "9a87cc6565ec60cc369f210a6f6f95bdee619672e881cb767cedfd7f43ca6fa8",
+        "source": "../rtseries/boot-1",
+        "kernel": 112,
+        "user": 1176,
+        "total": 1288,
+        "joint": 1140,
+        "concurrent_user": 1060,
+        "raw_psp_sum": 1120,
+        "raw_peaks": {
+          "input": 216,
+          "translator1": 296,
+          "translator2": 268,
+          "translator3": 304,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 240,
+          "translator1": 296,
+          "translator2": 268,
+          "translator3": 304,
+          "idle": 68
+        },
+        "first": 6547,
+        "exception_entries": {
+          "14": 2833,
+          "15": 25,
+          "22": 715
+        },
+        "saves": 2833,
+        "witness": {
+          "translator3": [
+            881524,
+            "0xb54",
+            15,
+            0
+          ],
+          "irq": [
+            1111464,
+            "0x804",
+            22,
+            0
+          ],
+          "translator2": [
+            319332,
+            "0x12f0",
+            0,
+            0
+          ],
+          "translator1": [
+            1506525,
+            "0xb54",
+            15,
+            0
+          ],
+          "input": [
+            314540,
+            "0xb20",
+            14,
+            32
+          ],
+          "idle": [
+            313908,
+            "0xb20",
+            14,
+            32
+          ],
+          "joint": [
+            881531,
+            "0x498",
+            15,
+            80,
+            {
+              "translator3": 304,
+              "translator2": 224,
+              "translator1": 224,
+              "input": 240,
+              "idle": 68
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "gateway",
+        "sha256": "95d00bfe62cba37ed7fef61693e5d1f36d798b94672544578f895d3f8c02e7f3",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "translator1": [
+            536872488,
+            1024
+          ],
+          "translator2": [
+            536873512,
+            1024
+          ],
+          "translator3": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2844,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3196057,
+        "records": 90924,
+        "trace_sha256": "5ae01e771b1e72da219472c8ef2d9bd4f9a6a68af92f24687e08cf4cac8e94dd",
+        "source": "../rtseries/boot-2",
+        "kernel": 112,
+        "user": 1176,
+        "total": 1288,
+        "joint": 1140,
+        "concurrent_user": 1060,
+        "raw_psp_sum": 1120,
+        "raw_peaks": {
+          "input": 216,
+          "translator1": 268,
+          "translator2": 296,
+          "translator3": 304,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 240,
+          "translator1": 268,
+          "translator2": 296,
+          "translator3": 304,
+          "idle": 68
+        },
+        "first": 6547,
+        "exception_entries": {
+          "14": 2684,
+          "15": 25,
+          "22": 689
+        },
+        "saves": 2684,
+        "witness": {
+          "translator3": [
+            506524,
+            "0xb54",
+            15,
+            0
+          ],
+          "irq": [
+            2665052,
+            "0x804",
+            22,
+            0
+          ],
+          "translator2": [
+            2631524,
+            "0xb54",
+            15,
+            0
+          ],
+          "translator1": [
+            322055,
+            "0x12f0",
+            0,
+            0
+          ],
+          "input": [
+            321618,
+            "0xb20",
+            14,
+            32
+          ],
+          "idle": [
+            319842,
+            "0xb20",
+            14,
+            32
+          ],
+          "joint": [
+            506531,
+            "0x498",
+            15,
+            80,
+            {
+              "translator3": 304,
+              "translator2": 224,
+              "translator1": 224,
+              "input": 240,
+              "idle": 68
+            }
+          ]
+        }
+      },
+      {
+        "system": "freertos",
+        "role": "gateway",
+        "sha256": "95d00bfe62cba37ed7fef61693e5d1f36d798b94672544578f895d3f8c02e7f3",
+        "original": true,
+        "stacks": {
+          "input": [
+            536871464,
+            1024
+          ],
+          "translator1": [
+            536872488,
+            1024
+          ],
+          "translator2": [
+            536873512,
+            1024
+          ],
+          "translator3": [
+            536874536,
+            1024
+          ],
+          "idle": [
+            536870948,
+            512
+          ],
+          "irq": [
+            536878080,
+            1024
+          ]
+        },
+        "save": 2844,
+        "icount": "shift=5,sleep=off",
+        "instructions": 3211232,
+        "records": 91852,
+        "trace_sha256": "f11521927bf29ff472405d3ff88ac64861f29e3c4bd2037bcab873b1d6009137",
+        "source": "../rtseries/boot-3",
+        "kernel": 112,
+        "user": 1184,
+        "total": 1296,
+        "joint": 1140,
+        "concurrent_user": 1060,
+        "raw_psp_sum": 1128,
+        "raw_peaks": {
+          "input": 216,
+          "translator1": 304,
+          "translator2": 268,
+          "translator3": 304,
+          "idle": 36
+        },
+        "peaks": {
+          "input": 240,
+          "translator1": 304,
+          "translator2": 268,
+          "translator3": 304,
+          "idle": 68
+        },
+        "first": 6547,
+        "exception_entries": {
+          "14": 2778,
+          "15": 25,
+          "22": 694
+        },
+        "saves": 2777,
+        "witness": {
+          "translator3": [
+            756524,
+            "0xb54",
+            15,
+            0
+          ],
+          "irq": [
+            506552,
+            "0x804",
+            22,
+            0
+          ],
+          "translator2": [
+            323444,
+            "0x12f0",
+            0,
+            0
+          ],
+          "translator1": [
+            2631524,
+            "0xb54",
+            15,
+            0
+          ],
+          "input": [
+            320504,
+            "0xb20",
+            14,
+            32
+          ],
+          "idle": [
+            319872,
+            "0xb20",
+            14,
+            32
+          ],
+          "joint": [
+            756531,
+            "0x498",
+            15,
+            80,
+            {
+              "translator3": 304,
+              "translator2": 224,
+              "translator1": 224,
+              "input": 240,
+              "idle": 68
+            }
+          ]
+        }
+      }
+    ],
+    "zephyr": [
+      {
+        "system": "zephyr",
+        "role": "gateway",
+        "sha256": "7232d56e2d8a85980aec6a333237cf6f0cdb8f92f4cf73061ff8c1507b8daa4f",
+        "original": false,
+        "stacks": {
+          "input": [
+            536872080,
+            1024
+          ],
+          "translator1": [
+            536873104,
+            1024
+          ],
+          "translator2": [
+            536874128,
+            1024
+          ],
+          "translator3": [
+            536875152,
+            1024
+          ],
+          "idle": [
+            536877200,
+            256
+          ],
+          "main": [
+            536876176,
+            1024
+          ],
+          "irq": [
+            536877456,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2748121,
+        "records": 115633,
+        "trace_sha256": "c7aba42b86ad3d8faa2e8d087a7798c7e65724d054d3201dc6354654a59cc611",
+        "source": "../rtseries/boot-1",
+        "kernel": 80,
+        "user": 1052,
+        "total": 1132,
+        "joint": 788,
+        "concurrent_user": 788,
+        "raw_psp_sum": 1052,
+        "raw_peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "first": 6542,
+        "exception_entries": {
+          "14": 3141,
+          "15": 571,
+          "22": 875
+        },
+        "saves": 0,
+        "witness": {
+          "translator3": [
+            86246,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator2": [
+            83580,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator1": [
+            81231,
+            "0x19fa",
+            0,
+            0
+          ],
+          "input": [
+            7137,
+            "0xc0e",
+            0,
+            0
+          ],
+          "idle": [
+            7260,
+            "0x5f8",
+            15,
+            0
+          ],
+          "joint": [
+            81231,
+            "0x19fa",
+            0,
+            0,
+            {
+              "translator3": 160,
+              "translator2": 160,
+              "translator1": 268,
+              "input": 152,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            101076,
+            "0x1410",
+            22,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "gateway",
+        "sha256": "7232d56e2d8a85980aec6a333237cf6f0cdb8f92f4cf73061ff8c1507b8daa4f",
+        "original": false,
+        "stacks": {
+          "input": [
+            536872080,
+            1024
+          ],
+          "translator1": [
+            536873104,
+            1024
+          ],
+          "translator2": [
+            536874128,
+            1024
+          ],
+          "translator3": [
+            536875152,
+            1024
+          ],
+          "idle": [
+            536877200,
+            256
+          ],
+          "main": [
+            536876176,
+            1024
+          ],
+          "irq": [
+            536877456,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2757157,
+        "records": 116562,
+        "trace_sha256": "102d142969a6dddd931e6a056375485d3f76fecbd8e9ffec0e5251b2fe410063",
+        "source": "../rtseries/boot-2",
+        "kernel": 80,
+        "user": 1052,
+        "total": 1132,
+        "joint": 788,
+        "concurrent_user": 788,
+        "raw_psp_sum": 1052,
+        "raw_peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "first": 6542,
+        "exception_entries": {
+          "14": 3177,
+          "15": 571,
+          "22": 913
+        },
+        "saves": 0,
+        "witness": {
+          "translator3": [
+            88524,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator2": [
+            86175,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator1": [
+            83826,
+            "0x19fa",
+            0,
+            0
+          ],
+          "input": [
+            7137,
+            "0xc0e",
+            0,
+            0
+          ],
+          "idle": [
+            7260,
+            "0x5f8",
+            15,
+            0
+          ],
+          "joint": [
+            83826,
+            "0x19fa",
+            0,
+            0,
+            {
+              "translator3": 160,
+              "translator2": 160,
+              "translator1": 268,
+              "input": 152,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            126944,
+            "0x1410",
+            22,
+            0
+          ]
+        }
+      },
+      {
+        "system": "zephyr",
+        "role": "gateway",
+        "sha256": "7232d56e2d8a85980aec6a333237cf6f0cdb8f92f4cf73061ff8c1507b8daa4f",
+        "original": false,
+        "stacks": {
+          "input": [
+            536872080,
+            1024
+          ],
+          "translator1": [
+            536873104,
+            1024
+          ],
+          "translator2": [
+            536874128,
+            1024
+          ],
+          "translator3": [
+            536875152,
+            1024
+          ],
+          "idle": [
+            536877200,
+            256
+          ],
+          "main": [
+            536876176,
+            1024
+          ],
+          "irq": [
+            536877456,
+            2048
+          ]
+        },
+        "save": 4294967295,
+        "icount": "shift=5,sleep=off",
+        "instructions": 2751115,
+        "records": 115968,
+        "trace_sha256": "8c576c72c884dce578f817611a3f6c8b35722cb8c2ed9b146835444c2b19d8f9",
+        "source": "../rtseries/boot-3",
+        "kernel": 80,
+        "user": 1052,
+        "total": 1132,
+        "joint": 788,
+        "concurrent_user": 788,
+        "raw_psp_sum": 1052,
+        "raw_peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "peaks": {
+          "input": 200,
+          "translator1": 268,
+          "translator2": 268,
+          "translator3": 268,
+          "idle": 48
+        },
+        "first": 6542,
+        "exception_entries": {
+          "14": 3187,
+          "15": 571,
+          "22": 898
+        },
+        "saves": 0,
+        "witness": {
+          "translator3": [
+            83793,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator2": [
+            81127,
+            "0x19fa",
+            0,
+            0
+          ],
+          "translator1": [
+            78221,
+            "0x19fa",
+            0,
+            0
+          ],
+          "input": [
+            7137,
+            "0xc0e",
+            0,
+            0
+          ],
+          "idle": [
+            7260,
+            "0x5f8",
+            15,
+            0
+          ],
+          "joint": [
+            78221,
+            "0x19fa",
+            0,
+            0,
+            {
+              "translator3": 160,
+              "translator2": 160,
+              "translator1": 268,
+              "input": 152,
+              "idle": 48
+            }
+          ],
+          "irq": [
+            85415,
+            "0x1410",
+            22,
+            0
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,10 +1,14 @@
 use super::*;
+use tinkertoy_rs::task::X86Call;
+#[cfg(not(dynamic))]
 use tinkertoy_rs::{
     controller::Controller,
     memory::{Allocator, Constant, FreeList},
-    task::X86Call,
 };
+#[cfg(not(dynamic))]
 pub struct State(Controller<FreeList<4>, Constant<16>, 4, 4, true>);
+#[cfg(dynamic)]
+pub struct State(policies::Tasks, u8);
 fn bottom() -> usize {
     top(0) - SIZE
 }
@@ -17,6 +21,8 @@ extern "C" fn parent() -> ! {
         assert_eq!(call(11, id as usize, 0), 1);
         emit(&core::hint::black_box(*b"exit\n"));
     }
+    #[cfg(dynamic)]
+    policies::batches();
     emit(&core::hint::black_box(*b"PASS\n"));
     idle()
 }
@@ -31,6 +37,9 @@ extern "C" fn child() -> ! {
 }
 impl State {
     pub fn new() -> (Self, usize) {
+        #[cfg(dynamic)]
+        let mut s = Self(policies::controller(), 0);
+        #[cfg(not(dynamic))]
         let mut s = Self(Controller::new(
             Allocator::new(FreeList::new(SIZE * COUNT)),
             2,
@@ -43,6 +52,16 @@ impl State {
         self.0.current().unwrap()
     }
     pub fn tick(&mut self, sp: usize) -> usize {
+        #[cfg(dynamic)]
+        if self.1 != 0 {
+            self.1 -= 1;
+            assert_eq!(self.current(), 0);
+            self.0.save_current(sp - bottom()).unwrap();
+            self.0.tick();
+            // Tick one keeps the parent. Tick two expires its quantum.
+            assert_eq!(self.current() == 0, self.1 != 0);
+            return bottom() + self.0.get(self.current()).unwrap().stack.sp;
+        }
         sp
     }
     pub fn receive(&mut self, sp: usize) -> usize {
@@ -59,12 +78,28 @@ impl State {
                     args: &args,
                 };
                 let _ = self.0.create_from(&mut call, |block, entry| {
-                    if entry != child as usize as u32 {
+                    #[cfg(dynamic)]
+                    let worker = entry == policies::worker as usize as u32;
+                    #[cfg(not(dynamic))]
+                    let worker = false;
+                    if !worker && entry != child as usize as u32 {
                         return None;
                     }
                     Some(frame(bottom() + block.offset() + SIZE, entry as usize) - bottom())
                 });
             }
+            #[cfg(dynamic)]
+            12 => reply(sp, id as u32),
+            #[cfg(dynamic)]
+            13 if id == 0 => {
+                policies::prepare(&mut self.0, r.a);
+                self.1 = policies::SLICE;
+                reply(sp, 1);
+            }
+            #[cfg(dynamic)]
+            14 if id == 0 => reply(sp, self.1 as u32),
+            #[cfg(dynamic)]
+            15 if id == 0 => policies::complete(&mut self.0, r.a),
             2 if id != 0 => self.0.kill(id).unwrap(),
             9 => self.0.yield_now(),
             10 if id != 0 => self.0.block().unwrap(),

@@ -1,0 +1,74 @@
+$ python tools/ia32.py
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+exit 0
+$ python tools/ports.py ia32
+ia32 50/51/30/29 PASS
+ia32 malformed, fragmented, binary and burst PASS
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.54s
+gateway 1 PASS ms min=9.5653 median=9.5653 mean=9.5653 max=9.5653 sd=0.0000
+gateway 10 PASS ms min=4.5132 median=5.6222 mean=5.7353 max=7.9653 sd=0.8489
+three-board controller PASS
+ia32 gateway 1000 min/max/median/mean/sd [3.0394, 10.1152, 4.796849999999999, 4.7555306, 0.8128459214904384]
+exit 0
+$ cargo test --quiet
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+exit 0
+$ cargo test --all-features --quiet
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+exit 0
+$ cargo clippy --all-targets --all-features -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.46s
+exit 0
+$ python tools/round12/arm.py
+    Finished `release` profile [optimized] target(s) in 5.06s
+full {'flash': 13105, 'static_ram': 256, 'kernel': 880, 'users': [120, 136, 0, 0], 'sha256': 'ee03daa0ce9ccdca4693138a0ae8a76651819a9bdd4ad68ff472e8a35ed07327', 'stacks': 4160, 'gap_before_msp': 1728, 'features': '', 'ram_sha256': 'e54818859600b51bd89cc87ec1e63f5b53088372b0e3d4c65ce0677b13518336'}
+    Finished `release` profile [optimized] target(s) in 4.13s
+trim {'flash': 13073, 'static_ram': 248, 'kernel': 856, 'users': [120, 136, 0, 0], 'sha256': 'ee439a801ae49f8086f764f226fed637f15cc3db85883f4567a39d4e25724364', 'stacks': 4160, 'gap_before_msp': 1736, 'features': 'clockless', 'ram_sha256': '8d52e27eaf39930208c4c3133cfcc207f20681c58eddf5262022a028ecc757ae'}
+    Finished `release` profile [optimized] target(s) in 4.26s
+fifo {'flash': 13217, 'static_ram': 184, 'kernel': 612, 'users': [120, 136, 0, 0], 'sha256': '264d92a9bfc06698c906a73e08759dbadc15f71db1ed923dd7703724a24d12fa', 'stacks': 4160, 'gap_before_msp': 1800, 'features': 'fifo-arm', 'ram_sha256': '49859e52e49333cf04e8444cff71e7bbffb2fdec2f833d99645e1356e106bca3'}
+    Finished `release` profile [optimized] target(s) in 4.22s
+flat {'flash': 13193, 'static_ram': 168, 'kernel': 580, 'users': [120, 136, 0, 0], 'sha256': '14bd69e1eaa8ea5cacd9e8dd81e4c15568f685c6f97cfe7472726340c353e961', 'stacks': 4160, 'gap_before_msp': 1816, 'features': 'flat-arm', 'ram_sha256': 'ff68af2a55c85e9f4dfcb359f16c7620573057486eba444a2ac0e3df3b25e81a'}
+    Finished `release` profile [optimized] target(s) in 6.11s
+dynamic {'flash': 23602, 'static_ram': 1452, 'kernel': 852, 'users': [128, 136, 0, 0], 'sha256': '2604e4fc81b6c2edf3722b1fe6bafa084f8960f1eaf2138c70aaf67ae2fa5b9c', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [0, 208, 5, 5, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [0, 208, 53, 53, 0], 'swap': [0, 208, 8, 8, 0]}, 'features': 'dynamic-arm,clockless', 'ram_sha256': '13c9be5d2dd5532b691f10717dd02aa3bd51b49d93167201bdd990e30968611f'}
+    Finished `release` profile [optimized] target(s) in 5.46s
+retained {'flash': 23610, 'static_ram': 1452, 'kernel': 836, 'users': [128, 136, 0, 0], 'sha256': '0c28c098420b57005f5ac8458623f9b605791e33a607f8e742b3c2e055f345a3', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [208, 208, 5, 0, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [208, 208, 10, 5, 0], 'swap': [0, 208, 5, 5, 0]}, 'features': 'retain-arm,clockless', 'ram_sha256': '3562c2183ba6a0b1b8c59ce74e163da0cf97de000379a4084734a01bc3b8f9cb'}
+exit 0
+$ python tools/audit/run.py --host
+[['Scheduler', 1389, 1389, 959], ['Execution', 636, 636, 823], ['MemoryAllocator', 791, 791, 543], ['ModuleIndex', 0, 0, 13], ['Print', 674, 674, 273], ['OtherLibrary', 1308, 1308, 0], ['board', 2145, 1666, 751], ['linker', 180, 60, 21]]
+Counter({'unclassified': 4074, 'containers': 505, 'bits_bytes': 494, 'duplicate_files': 479, 'policy_variants': 380, 'includes': 241, 'disabled_print': 231, 'diagnostics': 147, 'log_starts': 117, 'cpp_runtime': 85, 'type_helpers': 65, 'policy_factory': 33, 'memory_helpers': 32, 'debug_buddy': 31, 'buffer_wrappers': 20, 'callback_wrapper': 9})
+[['tick_first', '1', '1', 1], ['tick_left', '1', '1', 1], ['tick_switch', '1', '1', 1], ['tick_recharge', '2', '2', 1], ['self_lower_equal', '1', '1', 1], ['wake_equal', '1', '1', 1], ['group_first', '1', '1', 1], ['group_second', '2', '2', 1], ['group_third', '0', '0', 1], ['wake_idle', '1', '1', 1], ['fifo', '0', '0', 1], ['align3', '6', '6', 1], ['align8', '16', '16', 1], ['capacity', '65', '65', 1], ['reuse33', '1', '1', 1], ['small', '0', '0', 1], ['exact', '1', '1', 1], ['fast_reuse', '0', '0', 1], ['embedded', '3:41004200', '3:41004200', 1], ['buf0', '6:2121212121212121', '6:2121212121212121', 1], ['buf1', '6:0021212121212121', '6:0021212121212121', 1], ['buf4', '6:2d30300021212121', '6:2d30300021212121', 1], ['buf7', '6:2d30303132330021', '6:2d30303132330021', 1], ['buf8', '6:2d30303132330021', '6:2d30303132330021', 1]]
+exit 0
+$ python tools/round12/compare.py
+   26 |     { context.getSyscallArgumentList() } -> std::same_as<va_list*>;
+   26 |     { context.getSyscallArgumentList() } -> std::same_as<va_list*>;
+{'empty_releases': 259, 'original': ['life0,1312,0323,1312,0320', 'life1,1312,0323,1312,0320', 'life2,1312,0323,1312,0320', 'life3,1312,0323,1312,0320', 'life4,1312,0323,1312,0320', 'life5,1312,0323,1312,0320', 'order0,3201,2,0', 'order1,3201,2,0', 'drop,2,2', 'alloc,0,128,0', 'alloc,1,128,128', 'alloc,2,64,128'], 'corrected': ['life0,1312,0323,1312,0320', 'life1,1312,0323,1312,0320', 'life2,1312,0323,1312,0320', 'life3,1312,0323,1312,0320', 'life4,1312,0323,1312,0320', 'life5,1312,0323,1312,0320', 'order0,3201,2,0', 'order1,3201,2,0', 'drop,2,2', 'alloc,0,128,0', 'alloc,1,128,128', 'alloc,2,64,-1'], 'original_header': 'a94a924a1db27556b9035a25648cf5ec7cefe974322e8d4902c2b55e709348e7', 'test_copy_change': ['range.lowerBound += this->isLeftChild(index) ? 2 : 1;', 'range.lowerBound = index + (this->isLeftChild(index) ? 2 : 1);\n                if (range.lowerBound > range.upperBound) {\n                    auto higher = this->getFreeBlockOfOrder(order + 1);\n                    return higher < 0 ? -1 : static_cast<ssize_t>(this->splitBlock(higher));\n                }'], 'operations': 1340, 'allocations': 670, 'rejected': 259, 'matched': 1349, 'sha256': '77c353bee52780820ff72e2e80b615a71f8635007b04bae3b964f37f9aae34fb', 'sample': ['life0,1312,0323,1312,0320', 'life1,1312,0323,1312,0320', 'life2,1312,0323,1312,0320', 'life3,1312,0323,1312,0320', 'life4,1312,0323,1312,0320', 'life5,1312,0323,1312,0320', 'order0,3201,2,0', 'order1,3201,2,0', 'drop,2,2', 'alloc,0,64,0', 'alloc,1,16,64', 'free,0', 'alloc,2,16,80', 'free,1', 'free,2'], 'normal_map_diagnostic': 'typename Maker::destroy'}
+exit 0

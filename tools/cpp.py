@@ -3,6 +3,7 @@
 import subprocess as sp
 from pathlib import Path
 import sys
+import os
 import shutil
 
 tool = next(Path("target").glob("xpack-arm-*/bin"), None)
@@ -159,7 +160,9 @@ def compile_dirs(paths, tag):
 
 def crt(n):
     return sp.check_output(
-        [exe("gcc"), *cpu, "-print-file-name=crt" + n + ".o"], text=True
+        [exe("gcc"), *cpu, "-print-file-name=crt" + n + ".o"],
+        encoding="mbcs" if os.name == "nt" else None,
+        text=True,
     ).strip()
 
 

@@ -156,7 +156,9 @@ def gateway(version, n):
     Path("target", version, "times.json").write_text(json.dumps(samples))
 
 
-def event(sock, expected):
+def event(sock, expected, strict=False):
+    if strict:
+        return receive(sock, expected)
     # A reference ISR may still be polling the RX register after consuming
     # a complete frame. A zero magic frame has no application semantics.
     # Record this intervention; never retry a partial reply or a timing trial.
@@ -176,6 +178,7 @@ def event(sock, expected):
 
 
 def irrigation(version):
+    strict = version == "cpp-uart-idle"
     with device(version, "actuator") as a, device(version, "monitor") as m:
         for kind, sock in enumerate([m, a]):
             sock.settimeout(35)
@@ -191,17 +194,17 @@ def irrigation(version):
             if base != 0x20000000 + layout(image)[3][0][0]:
                 raise ValueError(hex(base))
         m.sendall(message(3, 25))
-        a.sendall(event(m, message(5)))
+        a.sendall(event(m, message(5), strict))
         print(version, "dry", flush=True)
         time.sleep(0.25)
         m.sendall(message(3, 65))
-        a.sendall(event(m, message(6)))
-        event(a, message(7))
+        a.sendall(event(m, message(6), strict))
+        event(a, message(7), strict)
         print(version, "wet ack", flush=True)
         a.sendall(message(4, 0))
         time.sleep(0.05)
         a.sendall(message(5))
-        event(a, message(8))
+        event(a, message(8), strict)
         print(version, "empty", flush=True)
 
 

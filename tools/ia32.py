@@ -69,6 +69,40 @@ for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
         ],
         check=True,
     )
+# Keep alloc out of the static reference images. Compile both the library
+# and the clients without SSE because the interrupt frames save only GPRs.
+dyn = flags + ["-Ctarget-feature=-sse,-sse2"]
+lib = out / "libdynamic.rlib"
+sp.run(
+    dyn
+    + [
+        "--cfg",
+        'feature="alloc"',
+        "--crate-type=rlib",
+        "--crate-name=tinkertoy_rs",
+        "src/lib.rs",
+        "-o",
+        lib,
+    ],
+    check=True,
+)
+for name in ["dynamic", "retained"]:
+    sp.run(
+        dyn
+        + ["ia32/apps.rs", "--cfg", "lifecycle", "--cfg", "dynamic"]
+        + (["--cfg", "retained"] if name == "retained" else [])
+        + [
+            "--extern",
+            f"tinkertoy_rs={lib}",
+            "-Clinker=rust-lld",
+            "-Clinker-flavor=ld.lld",
+            "-Clink-arg=-Tia32/link.ld",
+            "-o",
+            out / (name + ".elf"),
+        ],
+        check=True,
+    )
 if "--build" not in sys.argv:
+    sp.run(["node", "ia32/policies.mjs"], check=True, timeout=100)
     sp.run(["node", "ia32/test.mjs"], check=True, timeout=40)
     sp.run([sys.executable, "tools/pc_test.py"], check=True, timeout=120)

@@ -8,7 +8,9 @@ import sys
 from pathlib import Path
 from measure import layout
 
-out = Path("target/results")
+corrected = "--corrected" in sys.argv
+baseline = "cpp-uart-idle" if corrected else "cpp"
+out = Path("target/results-corrected" if corrected else "target/results")
 out.mkdir(exist_ok=True, parents=True)
 
 
@@ -24,7 +26,7 @@ def script(name, *args):
 if "--built" not in sys.argv:
     if "--offline" not in sys.argv:
         script("reference")
-    script("cpp")
+    script("cpp", *(["--uart", "--resume-idle"] if corrected else []))
     script("cpp", "--eval")
     run("cargo", "fmt", "--check")
     run("cargo", "test")
@@ -53,9 +55,11 @@ if "--built" not in sys.argv:
 script("lines")
 script("buddy")
 script("regression")
-for version in ("cpp", "rust", "fmt"):
+for version in (baseline, "rust", "fmt"):
     script("board", version, "1000", *(["gateway"] if version == "fmt" else []))
-summary = sp.check_output([sys.executable, "tools/measure.py"])
+summary = sp.check_output(
+    [sys.executable, "tools/measure.py", *(["--corrected"] if corrected else [])]
+)
 data = json.loads(summary)
 with (out / "rtt.csv").open("w", newline="") as f:
     rows = csv.writer(f)
@@ -70,7 +74,7 @@ for version, values in data.items():
             continue
         assert 0 < metrics["flash"] <= 65536
         assert all(0 < x < 1024 for x in metrics["users"])
-        assert 0 < metrics["kernel"] < (1024 if version == "cpp" else 2048)
+        assert 0 < metrics["kernel"] < (1024 if version == baseline else 2048)
         for ext in ("ram", "regs"):
             shutil.copyfile(
                 Path("target", version, role + "." + ext),
@@ -82,4 +86,4 @@ evaluation = {
 }
 (out / "eval_flash_ram.json").write_text(json.dumps(evaluation, indent=2))
 (out / "summary.json").write_bytes(summary)
-print("PASS - target/results")
+print("PASS -", out.as_posix())
