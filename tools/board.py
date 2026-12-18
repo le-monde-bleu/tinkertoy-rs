@@ -95,7 +95,7 @@ def device(version, role, console=None, probe=None):
             role == "actuator" and version == "demo"
         ):
             args += ["-icount", "shift=3,sleep=off"]
-        if version in ("cpp", "cpp-fixed", "demo"):
+        if version in ("cpp", "cpp-fixed", "cpp-uart", "cpp-uart-idle", "demo"):
             _, _, kernel, _ = layout(image)
             marker = image.with_suffix(".marker")
             marker.write_bytes(b"\xa5" * (8192 - kernel[0]))
@@ -116,7 +116,7 @@ def device(version, role, console=None, probe=None):
                     sock.settimeout(14)
                     if probe is not None:
                         probe.prepare()
-                    time.sleep(0.15)
+                    time.sleep(getattr(probe, "startup_delay", 0.15))
                     if proc.poll() != None:
                         raise RuntimeError(proc.returncode)
                     try:

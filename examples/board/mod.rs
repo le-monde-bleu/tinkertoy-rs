@@ -419,9 +419,6 @@ pub(super) fn make_gateway() -> Gateway {
     let tops = stack_tops();
     let threads = core::array::from_fn(|id| {
         let top = tops[id];
-        if cfg!(feature = "stack-exp") {
-            send(UART, &message(2, (top - STACK) as u32))
-        }
         let build = Chain(
             |mut t: Thread| {
                 t.stack.save(top);
@@ -456,7 +453,6 @@ pub(super) fn make_device() -> Device {
     } else {
         [idle as usize, open as usize, alert as usize, close as usize]
     };
-    send(UART, &message(ROLE as u16, bottom() as u32));
     Device {
         scheduler: Schedule::new(),
         handlers: Registry::new(entries),
@@ -473,6 +469,15 @@ extern "C" fn boot() -> usize {
     let (state, sp) = super::init();
     unsafe { addr_of_mut!(STATE).write(MaybeUninit::new(state)) }
     configure();
+    // The controller can reply immediately after seeing the stack address.
+    // Changing PL011 FEN afterwards would flush the first received byte.
+    if matches!(ROLE, MONITOR | ACTUATOR) {
+        send(UART, &message(ROLE as u16, bottom() as u32));
+    } else if ROLE == GATEWAY && cfg!(feature = "stack-exp") {
+        for id in 0..COUNT {
+            send(UART, &message(2, base(id) as u32));
+        }
+    }
     sp
 }
 #[no_mangle]

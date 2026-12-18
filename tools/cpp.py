@@ -3,6 +3,7 @@
 import subprocess as sp
 from pathlib import Path
 import sys
+import shutil
 
 tool = next(Path("target").glob("xpack-arm-*/bin"), None)
 
@@ -14,15 +15,60 @@ def exe(name):
 
 ref = Path("target/ref")
 fixed = "--resume-idle" in sys.argv
-if fixed:
-    import shutil
+uart = "--uart" in sys.argv
+if (fixed or uart) and ("--demo" in sys.argv or "--eval" in sys.argv):
+    raise ValueError("patches require the normal build")
 
-    if "--demo" in sys.argv or "--eval" in sys.argv:
-        raise ValueError("resume-idle requires the normal build")
-    # Patch only an isolated copy of the Actuator. Preserve the upstream baseline.
-    overlay = Path("target/cpp-fixed/Kernel-Actuator")
-    shutil.copytree(ref / "Kernel-Actuator", overlay, dirs_exist_ok=True)
-    header = overlay / "Sources/EventDispatcher.hpp"
+
+def patch_uart(header):
+    text = header.read_text()
+    for old, new in [
+        ('#include "Message.hpp"', '#include "Message.hpp"\n#include "uart_rx.hpp"'),
+        (
+            "PL011::receive(PL011::kUART1, message);",
+            "if (!readMessage(message)) return current;",
+        ),
+        ("PL011::clearRxInterrupt(PL011::kUART1);", ""),
+    ]:
+        if text.count(old) != 1:
+            raise ValueError((header, old))
+        text = text.replace(old, new)
+    shutil.copyfile(
+        Path(__file__).with_name("uart_rx.hpp"), header.with_name("uart_rx.hpp")
+    )
+    header.write_text(text)
+
+
+def patch_gateway(header):
+    # PL011 RX is level-triggered. Clearing ICR when bytes are still queued
+    # can lose the only interrupt for the following request. Mask RX only
+    # when there is no buffer owner and re-arm on enqueue.
+    text = header.read_text()
+    clear = "PL011::clearRxInterrupt(PL011::kUART1);"
+    if text.count(clear) != 2:
+        raise ValueError(header)
+    text = text.replace(clear, "")
+    for old, new in [
+        (
+            "GetTaskController<ThreadController>().getThreadIndex(waitingThread);",
+            "waitingThread ? GetTaskController<ThreadController>().getThreadIndex(waitingThread) : 0;",
+        ),
+        (
+            'pwarning("No translator is available to handle the incoming CoAP message.");',
+            "PL011::writeRegister16(PL011::kUART1, PL011::Registers::rIMSC, 0);",
+        ),
+        (
+            "kTranslators.enqueue(current);",
+            "kTranslators.enqueue(current);\n        PL011::enableRxInterrupt(PL011::kUART1);",
+        ),
+    ]:
+        if text.count(old) != 1:
+            raise ValueError(old)
+        text = text.replace(old, new)
+    header.write_text(text)
+
+
+def patch_idle(header):
     old = "using Injector = CooperativeEventHandlerTrampolineContextInjector<EventControlBlock, EventHandlerTrampolineContextBuilder_ARM>;"
     text = header.read_text()
     if text.count(old) != 1:
@@ -39,12 +85,16 @@ if fixed:
 };""",
         )
     )
+
+
 evaluation = "--eval" in sys.argv
 demo = "--demo" in sys.argv
 if evaluation and demo:
     raise ValueError("select either demo or eval")
 out = Path("target/eval" if evaluation else "target/demo" if demo else "target/cpp")
-if fixed:
+if uart:
+    out = Path("target/cpp-uart-idle" if fixed else "target/cpp-uart")
+elif fixed:
     out = Path("target/cpp-fixed")
 out.mkdir(exist_ok=True)
 cpu = ["-mthumb", "-mcpu=cortex-m3", "-march=armv7-m"]
@@ -122,10 +172,20 @@ for role, folder in zip(
     ("monitor", "actuator", "gateway"), ("Moisture", "Actuator", "Gateway")
 ):
     base = ref / ("Kernel-" + folder)
-    if fixed:
-        if role != "actuator":
+    if uart or fixed:
+        if not uart and role != "actuator":
             continue
+        # Preserve target/ref and the unmodified baseline binaries.
+        overlay = out / base.name
+        shutil.copytree(base, overlay, dirs_exist_ok=True)
         base = overlay
+        header = base / "Sources/EventDispatcher.hpp"
+        if uart and role == "gateway":
+            patch_gateway(base / "Sources/ThreadDispatcher.hpp")
+        elif uart:
+            patch_uart(header)
+        if fixed and role == "actuator":
+            patch_idle(header)
     objects = compile_dirs([base / "Sources"], role)
     image = out / (role + ".elf")
     sp.run(

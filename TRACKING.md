@@ -1,5 +1,51 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-18 · 第八轮 UART1 超时定位与修复
+
+基于[第七轮 33b8eb4](https://github.com/le-monde-bleu/tinkertoy-rs/commit/33b8eb4)。在 xPack QEMU 9.2.4 的 LM3S811EVB 上复现了三条导致主机等待超时的路径。此前仅能看到停机 PC 和异常号。这次同时采集控制端收发、PL011 入队与读出计数、寄存器写入、NVIC 挂起、进入和完成事件，并保存结束时的 SRAM 和寄存器。[逐次摘要](results/2026-12-18-uart/summary.json)和[原始日志及镜像](results/2026-12-18-uart/uart.zip)保留成功与失败样本。以下机制可解释相符的历史停机状态，历史样本没有 UART 日志，不能逐条追认。
+
+### 三种超时的证据
+
+1. **原版 Monitor 与 Actuator 在空 FIFO 上再次等待整帧。** 作者 Main.cpp 预计启用 16 字节 FIFO 后积累 8 字节才产生中断。[QEMU 9.2.4 PL011 实现](https://github.com/qemu/qemu/blob/v9.2.4/hw/char/pl011.c#L309-L321)实际把接收触发值设为 1。拆成 3+5 字节发送时，接收中断读完前三个字节后仍在轮询。后五个字节到达使 NVIC 再次挂起异常 22，当前处理函数已经把它们读走，清除外设中断并不能撤销已经挂起的异常。再次进入时 FIFO 为空，阻塞式 receive 继续等下一帧，无法返回用户任务。cpp-soil-0 的 8 字节全部读完，进入两次、退出一次，停在 0x1f6。cpp-split-0 的干湿两帧 16 字节全部读完，进入三次、退出两次，停在 0x5dc。两者 IPSR 均为 22。Rust 原有接收逻辑会保存半帧并在空 FIFO 时返回，分片测试通过。
+2. **旧 Rust Actuator 启动时丢失第一个字节。** make_device 先发栈地址，boot 随后配置 PL011。控制端一收到地址就发送干燥事件。rust-before-immediate-0 中 0x57 入队后才写 LCRH=0x70。[切换 FEN 会重置 FIFO](https://github.com/qemu/qemu/blob/v9.2.4/hw/char/pl011.c#L414-L419)，下一字节 0x46 入队时深度重新为 1。16 字节入队，固件只读到 15 字节，8 字节分组错位，停在空闲线程 0x262，IPSR 为 0。完整启动后再分片则通过。Monitor 共用该初始化顺序，正常用例先等待初始干燥事件，未单独证明其启动窗口必然丢字节。
+3. **原版 Gateway 在仍有数据时清掉接收中断。** 连发三条 32 字节请求时，ThreadDispatcher 在完成前一条请求后写 ICR。三次最后写入时 FIFO 分别还剩 8、11、16 字节。[ICR 清除中断状态](https://github.com/qemu/qemu/blob/v9.2.4/hw/char/pl011.c#L442-L445)后，没有新的从空到非空的触发，最终三次都滞留 16 字节。线程停在 0x684，IPSR 为 0。Rust Gateway 按等待者控制接收中断，原有版本也通过连发测试。
+
+### 代码取舍
+
+- [C++ 构建脚本](tools/cpp.py)的 --uart 选项为三个应用分别创建副本，保留 target/ref、原版 cpp 和第七轮 cpp-fixed。[新接收函数](tools/uart_rx.hpp)在中断间保留消息和填充位置，不等未来字节。一次最多提交一帧，空中断立即返回。Gateway 有等待线程时保持 RX 中断有效，无接收者时屏蔽，重新入队时恢复。三者均取消接收末尾无条件写 ICR。
+- [Rust 板级代码](examples/board/mod.rs)将启动地址通告移到状态安装和 UART 配置完成后，包括栈实验 Gateway。保留原有分片处理和 8 字节协议。修复不依赖延长超时、补发无效帧或重试。协议仍没有任意丢字节后的自动重同步机制。
+
+### 对照实验
+
+下表为通过次数 / 独立冷启动次数。C++ 对照只打开 UART 修复。Rust 旧镜像来自第七轮归档。各组采用相同协议与跟踪配置，Monitor 等待上限 5 秒，其余 1.2 秒。immediate 从连接起不额外延迟，其他组沿用 150 ms 启动等待。分片间隔 40 ms。每次按字节核对响应，失败整次保留。
+
+| 输入 | 原版 C++ | C++ UART 修复 | 旧 Rust | 新 Rust |
+|---|---:|---:|---:|---:|
+| Actuator 收到启动消息立即发干，再发湿 | 8/8 | 8/8 | 0/8 | 8/8 |
+| Actuator 干燥消息分成 3+5 字节，再发湿 | 0/3 | 3/3 | 3/3 | 3/3 |
+| Monitor 依次分片发送 65、25、65 | 0/3 | 3/3 | 3/3 | 3/3 |
+| Gateway 先三条分片请求，再连发三条 | 0/3 | 3/3 | 3/3 | 3/3 |
+| Actuator 正常开关、缺水告警、补水和再开关 | 3/3 | 3/3 | 3/3 | 3/3 |
+| 合计 | 11/20 | 20/20 | 12/20 | 20/20 |
+
+这是为触发特定时序安排的实验，比例不能外推到实际设备。另在 Gateway 诊断代码加入空指针保护，重新编译后仅 ELF 符号字符串表有一字节变化，所有加载段一致，[追加连发测试](results/2026-12-18-uart/gateway-check.zip)通过 3/3。
+
+[无插件回归](results/2026-12-18-uart/live.json)中两个修复版各通过 Gateway 1000 次串行请求、Monitor 三条逐字节输入、Actuator 连续 32 轮开关阀（遍历 1 至 7 字节切分点）。C++ 长测同时启用第七轮空闲上下文修复，避免共享栈增长干扰。默认及 fmt-http 各通过 22 项集成测试和 1 项文档测试，ARM Clippy、生命周期、格式化输出和栈地址探针通过。未在 Fast Models 或实物板上验证不同 FIFO 阈值及接收超时中断行为。
+
+### 复算与复测
+
+在仓库根目录运行 `python tools/uart_trials.py`，只需 Python 标准库即可校验归档摘要、CRC、镜像哈希、收发字节、FIFO 计数和分类，并检查修复版无超时。解压后以样本名查阅 meta.json、uart.log、end.regs 和 end.ram。主机动作与设备日志按字节顺序对照，主机时间戳不用于计算设备延迟。
+
+重新采集需要[第六轮环境](docs/ACTIVE_STACK.md)、原版 target/cpp 镜像及[第七轮归档](results/2026-12-18-stack/traces.zip)。以下命令使用新的工作和输出目录，旧 Rust 镜像由[实验脚本](tools/uart_trials.py)自动恢复并核对。调度时序会影响旧版复现次数。
+
+```powershell
+python tools/build.py
+python tools/cpp.py --uart
+python tools/cpp.py --uart --resume-idle
+python tools/uart_trials.py --collect target/uart/retest --out target/uart/report
+python tools/uart_trials.py --live target/uart/regression.json
+```
+
 ## 2026-12-18 · 第七轮 空闲上下文恢复与 Rust 内核栈优化
 
 基线为[第六轮 526095c](https://github.com/le-monde-bleu/tinkertoy-rs/commit/526095c)。沿用[执行跟踪口径](docs/ACTIVE_STACK.md)和标准输入，独立栈峰值相加，单位 B。保留原始 C++ 镜像，单独构建修复版。第七轮[逐次结果](results/2026-12-18-stack/summary.json)和[轨迹、寄存器与 ELF](results/2026-12-18-stack/traces.zip)包含 17 条成功轨迹及一次正式长测超时的寄存器快照。第六轮数据未改动。
