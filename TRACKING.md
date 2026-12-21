@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · 路线 A R16 有界 IPC、定时器与 UART
+
+R15 已推送至 [4b5c5ac](https://github.com/le-monde-bleu/tinkertoy-rs/commit/4b5c5ac7cea6c93f26a202a4402544eceb6e86fa)。[R16 报告](docs/route-a/R16.md)和[台账 I1–I6](docs/route-a/INVARIANTS.md)记录 UART 接收中断、SysTick 和 SVC 消费者之间的交互。复用按双客户端共用一条链路解释，双缓冲复用需要允许两个在途等待。24 组中 20 组 QEMU 运行通过，4 组缺少响应身份，编译拒绝。首轮发现立即读取可能早于首个 tick，已增加有界读取并复核 942 对收发帧。OneShot 违反唯一终态假设仍会误投，保留反例。
+
+初次基线脚本误选旧提交，修正后从 R15 重新构建。原 194 个可比资源数值和 40 个构件探针 Flash 不变。新交互镜像 Flash 2583–2825 B，静态 RAM 56/64 B。原有主机、ARM、IA-32、C++、模块和生命周期回归通过。[实验归档](results/2026-12-22-interaction/)保留决策表、运行轨迹、RAM、ELF 和复核记录。当前验证限于软件模型和 QEMU，未测实板 DMA。
+
 ## 2026-12-22 · 路线 A R15 完整模块替换
 
 R14 已推送至 [1f48638](https://github.com/le-monde-bleu/tinkertoy-rs/commit/1f486386ddf18d121fe1a99f0b6b36ebf534d5a2)。[R15 实现与实验](docs/route-a/R15.md)将双任务采样器移入公开库，分别替换注册表、任务控制器、调度器、队列和缓冲池。独立编译五个外部后端，32 组同契约、3 组缩容通过。直接调度差分发现并修复双重非法参数的错误优先级与同级 Wake 选择差异，1,244,160 步重测一致。保留类型正确却反序交付的反例，见 [M1–M6](docs/route-a/INVARIANTS.md)。

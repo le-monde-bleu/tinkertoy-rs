@@ -1,0 +1,25 @@
+queue,protocol,shared,buffers,decision,reason,commands,flash,static_ram,msp,task,sha256
+Shift,Tagged,False,1,allow,session serial,36,2583,56,104,96,1910b83b99789819ad848632491a4e2906eabb1332fa129697582d43183ee8a5
+Shift,Tagged,False,2,allow,session serial,39,2715,64,104,96,ded76010ab50d12e01e2ad94e8a13adaab1780d5b85964f2aef26653e40b773a
+Shift,Tagged,True,1,allow,session serial,37,2595,56,104,96,087d386cee6ddaffbe6d224f8ddeb59c3e214cfa41acdcc8882a5e98548a7885
+Shift,Tagged,True,2,allow,session serial,42,2725,64,104,96,5c9d7d7792a14a7fe5afae85d13a84a7220dc11ac0e10c9589be8621236c20c2
+Shift,OneShot,False,1,allow,one terminal then reuse,40,2589,56,104,96,0f29d0219546ae4f3fb307c3a3a8edaa2b779c090b4653cb1b4f0efa05c56ce1
+Shift,OneShot,False,2,allow,one terminal then reuse,43,2729,64,104,96,7fae0868386f14c92defe010fbe0ffa4e68c4f8477f72fde473b135fef8892b7
+Shift,OneShot,True,1,allow,one terminal then reuse,41,2601,56,104,96,31053c37645a27687917ab7a6d0700bb72c2c98ee68cd1b8c448e853d3986d72
+Shift,OneShot,True,2,reject,E0080: two untagged waits,0,,,,,
+Shift,Draining,False,1,allow,ordered peer barrier,62,2605,56,104,96,92446b1f750673b7312a178fbee3c0fc1448106baf9a9de4bffa4fa8933252dd
+Shift,Draining,False,2,allow,ordered peer barrier,68,2741,64,104,96,f56dc88ac47bf6c6fcb21ed4c1ff87fbd2b8f4c442fdb7b607a96846f1f6832d
+Shift,Draining,True,1,allow,ordered peer barrier,63,2617,56,104,96,43c39629aef6af4278b64af6a8c5e0222f489b7e112628dde56f5dc9a5a909e0
+Shift,Draining,True,2,reject,E0080: two untagged waits,0,,,,,
+Ring,Tagged,False,1,allow,session serial,36,2693,56,104,96,ae7145d580ee4d6d7ef29691f35bb72909d281439a5aee0f3225baed1a588998
+Ring,Tagged,False,2,allow,session serial,39,2799,64,104,96,203a62df9a46ba12d4198013e9f1ac102cd86db80f786af49c39cc9cd8bbf8f2
+Ring,Tagged,True,1,allow,session serial,37,2701,56,104,96,a8abb468ca3a63661d54c6016c73e29894aeb1c5ac535027791340b26ce51f36
+Ring,Tagged,True,2,allow,session serial,42,2809,64,104,96,f641e576c0959e43fe7c34f3272d63b1c32e33daf4b860b21ae2200d4234f29f
+Ring,OneShot,False,1,allow,one terminal then reuse,40,2699,56,104,96,7d914fc2e6a5419e576aee43893c6fe6ceb0338379e6bc2da7d2277392daf3e2
+Ring,OneShot,False,2,allow,one terminal then reuse,43,2813,64,104,96,dc05d8fa65828e5fbce982224efc3272ed9b1621fe9b7c8189d6876f28982906
+Ring,OneShot,True,1,allow,one terminal then reuse,41,2707,56,104,96,20245de0c2b6828370c56eb14050605b3a0a83bf1610e9067181937af58b58fc
+Ring,OneShot,True,2,reject,E0080: two untagged waits,0,,,,,
+Ring,Draining,False,1,allow,ordered peer barrier,62,2715,56,104,96,cd9ef4734aefa1654c79e8d5adaf71aa970cbced2f26dd8370fa24825dc98a61
+Ring,Draining,False,2,allow,ordered peer barrier,68,2825,64,104,96,f401fd280e40d961d606557a0074e037239cd09d317e2bdfff328e72a150f1b4
+Ring,Draining,True,1,allow,ordered peer barrier,63,2723,56,104,96,1f96ba8993c693835ae9db7e0f0e3b74287827d4fb1b6ffc622a6abb8d3d05b8
+Ring,Draining,True,2,reject,E0080: two untagged waits,0,,,,,

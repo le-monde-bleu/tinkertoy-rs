@@ -1,0 +1,6 @@
+command,exit
+python tools/route_a/boundary.py --r15,0
+python tools/route_a/owners.py compare --r15,0
+python tools/route_a/verify_transfers.py --r15,0
+python tools/route_a/verify15.py,0
+python tools/route_a/verify16.py,0

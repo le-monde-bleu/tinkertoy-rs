@@ -5,6 +5,7 @@ pub mod controller;
 pub mod events;
 pub mod heap;
 pub mod identity;
+pub mod interaction;
 pub mod kernel;
 pub mod memory;
 pub mod modules;

@@ -3,6 +3,7 @@
 import sys, struct, subprocess as sp, shutil, json, hashlib
 import zipfile
 from pathlib import Path
+import os
 
 sys.path.insert(0, "tools")
 from board import device, receive
@@ -38,6 +39,8 @@ if r14 or before or owners or "--r12" in sys.argv:
             else "results/2026-12-21-owners" if owners else "results/2026-12-21-machine"
         )
     ) / ("lifecycle-before" if before else "lifecycle")
+    if r15 and os.getenv("ROUTE_R16"):
+        out = Path("results/2026-12-22-interaction") / out.name
     if "--write" in sys.argv:
         out.mkdir(parents=True, exist_ok=True)
 rows = {}

@@ -3,6 +3,7 @@
 import csv, json, re, subprocess as sp, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import os
 from run import FLAGS, TOOLS, sections
 
 OUT = Path("results/2026-12-21-owners")
@@ -11,6 +12,8 @@ if "--r14" in sys.argv:
     OUT = Path("results/2026-12-22-lifecycle")
 if "--r15" in sys.argv:
     OUT = Path("results/2026-12-22-modules")
+if os.getenv("ROUTE_R16"):
+    OUT = Path("results/2026-12-22-interaction")
 TMP = Path("target/owner-probes")
 
 
@@ -170,6 +173,9 @@ def compare():
         if "--r15" in sys.argv
         else "2026-12-21-owners" if TRANSFERS else "2026-12-21-machine"
     )
+
+    if os.getenv("ROUTE_R16"):
+        prior = OUT.parent / "2026-12-22-modules"
 
     def rows(base, name):
         with (base / name).open(encoding="utf8") as fp:

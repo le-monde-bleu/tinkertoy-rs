@@ -2,6 +2,7 @@
 
 import csv, hashlib, io, json, shutil, subprocess as sp, sys, tempfile, zipfile
 from pathlib import Path
+import os
 
 sys.path.insert(0, "tools")
 from measure import ELFFile
@@ -19,6 +20,9 @@ if "--r14" in sys.argv:
 if "--r15" in sys.argv:
     OUT = Path("results/2026-12-22-modules")
     BASE = "1f486386ddf18d121fe1a99f0b6b36ebf534d5a2"
+if os.getenv("ROUTE_R16"):
+    OUT = Path("results/2026-12-22-interaction")
+    BASE = "4b5c5ac7cea6c93f26a202a4402544eceb6e86fa"
 ARM = "thumbv7m-none-eabi"
 FEATURES = dict(
     sensor="",
@@ -44,6 +48,9 @@ FILES = [
 
 
 def build(stage, dest):
+    if os.getenv("ROUTE_R16") and stage == "before":
+        assert BASE == "4b5c5ac7cea6c93f26a202a4402544eceb6e86fa"
+        (OUT / "baseline.txt").write_text(BASE + "\n")
     with tempfile.TemporaryDirectory(dir="target") as folder:
         wd = Path(folder)
         if stage == "before":

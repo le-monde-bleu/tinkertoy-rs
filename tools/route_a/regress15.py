@@ -3,7 +3,13 @@
 import csv, os, subprocess as sp, sys
 from pathlib import Path
 
-out = Path("results/2026-12-22-modules")
+r16 = "--r16" in sys.argv
+if r16:
+    sys.argv.remove("--r16")
+    os.environ["ROUTE_R16"] = "1"
+else:
+    os.environ.pop("ROUTE_R16", None)
+out = Path("results/2026-12-22-interaction" if r16 else "results/2026-12-22-modules")
 out.mkdir(exist_ok=True, parents=True)
 groups = {
     "baseline": """python tools/route_a/machine.py before --r15
@@ -44,6 +50,11 @@ python tools/route_a/owners.py compare --r15
 python tools/route_a/verify_transfers.py --r15
 python tools/route_a/verify15.py""",
 }
+if r16:
+    checks = groups.pop("check")
+    groups["history"] = "python tools/route_a/history16.py"
+    groups["uart"] = "python tools/route_a/interaction16.py"
+    groups["check"] = checks + "\npython tools/route_a/verify16.py"
 for group in sys.argv[1:] or groups:
     with (out / (group + "-run.csv")).open("w", newline="") as f:
         wr = csv.writer(f, lineterminator="\n")

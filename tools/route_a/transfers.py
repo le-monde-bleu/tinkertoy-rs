@@ -3,6 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import csv, io, shutil, subprocess as sp, tempfile, zipfile
 from pathlib import Path
+import os
 import sys
 from run import FLAGS, sections
 
@@ -10,6 +11,8 @@ BASE = "d0be399fdcff9b4dea97f3add5f52099c82d5b7d"
 OUT = Path("results/2026-12-22-lifecycle")
 if "--r15" in sys.argv:
     OUT = Path("results/2026-12-22-modules")
+if os.getenv("ROUTE_R16"):
+    OUT = Path("results/2026-12-22-interaction")
 TOOLS = Path("tools/route_a")
 HOST = ["rustc", "--edition=2021", "-O"]
 

@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import os
 import shutil, subprocess as sp, sys
 
 sys.path.insert(0, "tools")
@@ -11,6 +12,8 @@ from measure import report
 out = Path("results/2026-12-22-lifecycle/probe")
 if "--r15" in sys.argv:
     out = Path("results/2026-12-22-modules/probe")
+if os.getenv("ROUTE_R16"):
+    out = Path("results/2026-12-22-interaction/probe")
 out.mkdir(parents=True, exist_ok=True)
 target = Path("target/r14-live")
 target.mkdir(exist_ok=True)

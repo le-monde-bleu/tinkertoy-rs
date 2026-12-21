@@ -9,6 +9,8 @@ mod services;
 pub(super) use machine::print_test;
 #[allow(unused_imports)]
 pub(super) use machine::{base, bottom, frame, output, service, stack_tops};
+#[cfg(route_interaction)]
+pub(super) mod interaction;
 #[allow(unused_imports)]
 pub(super) use services::{make_device, make_gateway, Device, Gateway};
 use tinkertoy_rs::heap::HEADER;

@@ -1,0 +1,85 @@
+suite,observation
+match,ELFs and SP replay PASS
+match,"R14 QEMU PASS {'flash': 17261, 'static_ram': 264, 'kernel': 880, 'users': [588, 136, 0, 0], 'sha256': 'd526989dd5e1b0483e48e226d8157434f6b8447ec9568eb1dc08ae1487bea5e2'}"
+host,default 81 PASS
+host,fmt-http 81 PASS
+host,all 83 PASS
+host,"paired manager PASS [['fifo', 'central', 732, 0, 52], ['fifo', 'domain', 774, 0, 52], ['priority', 'central', 906, 0, 52], ['priority', 'domain', 930, 0, 52]]"
+full,ELFs and SP replay PASS
+full,"R14 QEMU PASS {'flash': 17261, 'static_ram': 264, 'kernel': 880, 'users': [588, 136, 0, 0], 'sha256': 'd526989dd5e1b0483e48e226d8157434f6b8447ec9568eb1dc08ae1487bea5e2'}"
+full,test e3_same_task_two_reads ... ok
+full,test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+full,test cross_channel_and_backpressure ... ok
+full,test domains_replay_and_exhaustion ... ok
+full,test owners ... ok
+full,test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.29s
+full,route-a-routing/manual0 wet ack
+full,route-a-routing/manual1 wet ack
+full,route-a-routing/manual2 wet ack
+full,route-a-routing/auto0 wet ack
+full,route-a-routing/auto1 wet ack
+full,route-a-routing/auto2 wet ack
+full,route-a-routing/test0 wet ack
+full,route-a-routing/test1 wet ack
+full,route-a-routing/test2 wet ack
+full,24 profiles match
+full,constraints verified
+full,"cpp2 {'flash': 300, 'static_ram': 32, 'msp': [24, 24, 24], 'steps': 28, 'sha256': 'b35c808c3c7917064b27cde3345613c3c45e3494f3d1b1bee8da133729c5a9a6'}"
+full,"rust2 {'flash': 656, 'static_ram': 44, 'msp': [112, 112, 112], 'steps': 28, 'sha256': '18ed8df7fb4f3b0c4c4b244748503a73c56a6e6e8bdf6910a90d890e56d22fd0'}"
+full,"cpp4 {'flash': 480, 'static_ram': 48, 'msp': [36, 36, 36], 'steps': 56, 'sha256': '6b26b8bf17d74ae7fbe88afbdff8df2863cd60cc2128218be735cb03d78bd23a'}"
+full,"rust4 {'flash': 704, 'static_ram': 60, 'msp': [144, 144, 144], 'steps': 56, 'sha256': '3686e4466d0013fa338acbe853f41d6a2c46805a4159f510d2146ca20dd94358'}"
+full,"gateway malformed, fragmented, three-request burst PASS"
+full,monitor 50/51/30/29 PASS
+full,"rust gateway 1000 min/max/median/mean/sd [3.6345, 9.2272, 4.99145, 4.9968253, 0.8753655334372664]"
+full,rust wet ack
+full,"fmt gateway 1000 min/max/median/mean/sd [3.5648, 8.3108, 4.44285, 4.6717852, 0.7849977147488775]"
+full,"cpp-uart gateway 1000 min/max/median/mean/sd [3.6648, 7.8196, 4.51695, 4.6878134, 0.7238447994428363]"
+full,cpp-uart monitor pass
+full,cpp-uart-idle actuator pass
+full,"rust gateway 1000 min/max/median/mean/sd [3.5846, 10.6759, 4.51305, 4.6705205, 0.745637116330558]"
+full,rust monitor pass
+full,rust actuator pass
+full,"demo-uart gateway 10 min/max/median/mean/sd [4.7482, 7.4788, 5.544449999999999, 5.73444, 0.9386611169106771]"
+full,demo-uart wet ack
+full,"demo-uart gateway 10 min/max/median/mean/sd [5.1912, 7.1712, 6.156499999999999, 6.18698, 0.6301037784365364]"
+full,demo-uart wet ack
+full,"SVC rollback, preempt, block, wake, retire and reuse x6 PASS"
+full,"AAPCS32 Print.c vs Rust [b'-00123 0x00002a 0X7F 011 0b101 0000ABCD %\n', b'sta    ROM Q 255 1 -22 4 -7 0\n', b'42        \n', b'f F e E g G\n']"
+full,"eval monitor stack bases PASS [(1256, 2280)]"
+full,"eval actuator stack bases PASS [(1256, 2280)]"
+full,"eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]"
+full,"stack-exp monitor stack bases PASS [(88, 1112)]"
+full,"stack-exp actuator stack bases PASS [(88, 1112)]"
+full,"stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]"
+full,gateway 1 PASS ms min=9.7112 median=9.7112 mean=9.7112 max=9.7112 sd=0.0000
+full,gateway 10 PASS ms min=5.4507 median=6.1061 mean=6.1573 max=6.7119 sd=0.4077
+full,three-board controller PASS
+full,"dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+full,"dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+full,"dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+full,"retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+full,"retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+full,"retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+full,TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+full,"Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS"
+full,Monitor + Actuator boot PASS
+full,"dry -> open, 50/51 -> wet -> close -> ACK PASS"
+full,"duplicate close, 30/29, EMPTY, refill and ACK PASS"
+full,"Gateway malformed, fragments, 3-frame burst and binary payload PASS"
+full,extended checks PASS
+unit,test duplicate_raw_terminal_outside_oneshot_contract ... ok
+unit,test full_mailbox_reverse_and_refill ... ok
+unit,test neither_elapsed_time_nor_wrong_ack_clears_quarantine ... ok
+unit,test shared_out_of_order_and_same_tick ... ok
+unit,test no_session_wrap ... ok
+unit,test mailbox_model ... ok
+unit,test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+check,Machine source inventory PASS
+check,ELFs and SP replay PASS
+check,Matched lifecycle PASS
+check,R10/R11 and routing contracts PASS
+check,baseline and component comparison PASS 40
+check,"R14 model, client probes, negative diagnostics and QEMU evidence PASS"
+check,"R15 matrix, scheduler, contracts, cold starts and ARM snapshots PASS"
+check,"UART archive PASS 20 accepted, 4 rejected, 942 commands"
+check,"Compared 194 metrics, 0 changes"
