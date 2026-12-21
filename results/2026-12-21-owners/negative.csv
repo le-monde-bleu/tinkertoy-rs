@@ -1,0 +1,6 @@
+module,statement,expected,observed
+identity,d.unregister(Id(1));,E0277,E0277
+identity,"let b=Domain::<Valve,_>::bind(table);",E0382,E0382
+identity,"a.unregister(Id(2), |_| false);",E0061,E0061
+runtime,w.save_current(4096),E0499,E0499
+request,"let b=D::bind(Tagged::default(),q,Timer::default());",E0382,E0382

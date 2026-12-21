@@ -1,0 +1,90 @@
+{
+  "cpp-uart": {
+    "monitor": {
+      "flash": 3265,
+      "static_ram": 228,
+      "kernel": 84,
+      "users": [
+        320
+      ],
+      "sha256": "c5de1806e2763f19e2331837c1ace180157b4379c747d426cb90e912b6f25dad",
+      "variant": "cpp-uart",
+      "msp_default": 1024,
+      "msp_budget": 1024,
+      "stack_pool": 1040
+    },
+    "actuator": {
+      "flash": 3056,
+      "static_ram": 225,
+      "kernel": 84,
+      "users": [
+        216
+      ],
+      "sha256": "b6f60e183a36ee7bd57a3b93fb6899bb197c161a74b63ffda65b5c2df3f88cc6",
+      "variant": "cpp-uart-idle",
+      "msp_default": 1024,
+      "msp_budget": 1024,
+      "stack_pool": 1040
+    },
+    "gateway": {
+      "flash": 4264,
+      "static_ram": 268,
+      "kernel": 88,
+      "users": [
+        128,
+        356,
+        356,
+        356
+      ],
+      "sha256": "9d22eb11778ed379767b29610c09cd60295feb83ce11c90af0f1f8898e02a53e",
+      "variant": "cpp-uart",
+      "msp_default": 1024,
+      "msp_budget": 1024,
+      "stack_pool": 4160
+    }
+  },
+  "rust": {
+    "monitor": {
+      "flash": 5675,
+      "static_ram": 72,
+      "kernel": 168,
+      "users": [
+        280
+      ],
+      "sha256": "be90ed618fee1b6f686a5cccc0d1b43edf83e31c8ee7371d4c6c19683706a87e",
+      "variant": "rust",
+      "msp_default": 2048,
+      "msp_budget": 1024,
+      "stack_pool": 1040
+    },
+    "actuator": {
+      "flash": 5175,
+      "static_ram": 72,
+      "kernel": 104,
+      "users": [
+        184
+      ],
+      "sha256": "c4d1329950ba20f2e1fc7f460bdea7bab4b9ed46b699a899fa8996552ec2aea2",
+      "variant": "rust",
+      "msp_default": 2048,
+      "msp_budget": 1024,
+      "stack_pool": 1040
+    },
+    "gateway": {
+      "flash": 7500,
+      "static_ram": 120,
+      "kernel": 376,
+      "users": [
+        72,
+        256,
+        256,
+        256
+      ],
+      "sha256": "657aa9fd16891539b4a19e302e2d50a01136131e88297b45669af25c48e606c2",
+      "variant": "rust",
+      "msp_default": 2048,
+      "msp_budget": 1024,
+      "stack_pool": 4160
+    }
+  }
+}

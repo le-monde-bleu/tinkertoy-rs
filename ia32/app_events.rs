@@ -52,8 +52,7 @@ extern "C" fn close() -> ! {
     complete()
 }
 pub struct State {
-    tasks: Schedule,
-    handlers: Registry<4>,
+    events: tinkertoy_rs::identity::Domain<Schedule, Registry<4>>,
     level: u32,
     gate: Gate,
     ticks: u16,
@@ -70,8 +69,7 @@ impl State {
         write(&message((!SENSOR) as u16, (top(0) - SIZE) as u32));
         (
             Self {
-                tasks: Schedule::new(),
-                handlers: Registry::new(entries),
+                events: tinkertoy_rs::identity::Domain::bind(Registry::new(entries)),
                 level: (!SENSOR) as u32,
                 gate: Gate::default(),
                 ticks: 0,
@@ -85,8 +83,8 @@ impl State {
         0
     }
     fn post(&mut self, sp: usize, id: Id) -> usize {
-        match self.tasks.post(id, sp).unwrap() {
-            Some(k) => frame(sp, self.handlers.lookup(k).unwrap()),
+        match self.events.post(id, sp).unwrap() {
+            Some(k) => frame(sp, k),
             None => sp,
         }
     }
@@ -95,7 +93,7 @@ impl State {
         // 10 PIT ticks at 100 Hz for the emulation run.
         if SENSOR && self.ticks == 10 {
             self.ticks = 0;
-            if !self.tasks.busy(Id(1)) {
+            if !self.events.busy(Id(1)) {
                 return self.post(sp, Id(1));
             }
         }
@@ -125,7 +123,7 @@ impl State {
     pub fn service(&mut self, sp: usize, r: Request) -> usize {
         let result = match r.code {
             0 if SENSOR && r.a == 1 && [reader as usize, reader_wet as usize].contains(&r.b) => {
-                self.handlers.register(Id(1), r.b).unwrap();
+                self.events.register(Id(1), r.b).unwrap();
                 0
             }
             1 if (1..=3).contains(&r.a) => {
@@ -133,10 +131,10 @@ impl State {
                 return self.post(sp, Id(r.a as u8));
             }
             2 => {
-                let (parent, next) = self.tasks.complete().unwrap();
+                let (parent, next) = self.events.complete().unwrap();
                 return match next {
                     None => parent,
-                    Some(id) => frame(parent, self.handlers.lookup(id).unwrap()),
+                    Some(id) => frame(parent, id),
                 };
             }
             3 => self.level,

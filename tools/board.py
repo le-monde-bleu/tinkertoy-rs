@@ -117,10 +117,10 @@ def device(version, role, console=None, probe=None):
         if hasattr(probe, "icount"):
             args += ["-icount", probe.icount]
         elif (role == "monitor" and version not in ("eval", "stack-exp")) or (
-            role == "actuator" and version == "demo"
+            role == "actuator" and version in ("demo", "demo-uart")
         ):
             args += ["-icount", "shift=3,sleep=off"]
-        if version in ("cpp", "cpp-fixed", "cpp-uart", "cpp-uart-idle", "demo"):
+        if version in ("cpp", "cpp-fixed", "cpp-uart", "cpp-uart-idle", "demo", "demo-uart"):
             _, _, kernel, _ = layout(image)
             marker = image.with_suffix(".marker")
             marker.write_bytes(b"\xa5" * (8192 - kernel[0]))
@@ -213,7 +213,7 @@ def event(sock, expected, strict=False):
 
 
 def irrigation(version, *, route_test=False, strict=False):
-    strict = strict or route_test or version == "cpp-uart-idle"
+    strict = strict or route_test or version in ("cpp-uart-idle", "demo-uart")
     with device(version, "actuator") as a, device(version, "monitor") as m:
         for kind, sock in enumerate([m, a]):
             sock.settimeout(35)

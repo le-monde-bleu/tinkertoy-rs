@@ -10,12 +10,13 @@ def script(name, *args):
     sp.run([sys.executable, "tools/" + name + ".py", *args], check=True, timeout=300)
 
 
+demo = "demo-uart" if "--demo-uart" in sys.argv else "demo"
 if "--built" not in sys.argv:
-    script("cpp", "--demo")
+    script("cpp", "--demo", *(["--uart"] if demo == "demo-uart" else []))
     script("build", "--probes")
     script("build", "--stack-exp")
 
-script("board", "demo", "10")
+script("board", demo, "10")
 script("probes")
 script("console", "--test")
 script("ia32")

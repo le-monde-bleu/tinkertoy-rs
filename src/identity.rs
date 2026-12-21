@@ -1,4 +1,5 @@
-//! Optional single-core owners. Serialize mutations with the port's IRQ discipline.
+//! One owner pairs a fresh scheduler with exactly one event table.
+//! No operation accepts an external busy predicate.
 use crate::{
     events::{RegisterError, Registry},
     kernel::{OnCreate, Policy},
@@ -6,39 +7,132 @@ use crate::{
 };
 use core::sync::atomic::{AtomicUsize, Ordering};
 
-/// Neither the registry nor the busy predicate is provided by the caller after construction.
-/// ```compile_fail
+pub trait Lookup {
+    fn lookup(&self, id: Id) -> Option<usize>;
+}
+pub trait Replace: Lookup {
+    fn replace(&mut self, id: Id, entry: usize) -> Result<(), RegisterError>;
+}
+pub trait Remove: Replace {
+    /// Only called by the domain after checking its own scheduler.
+    fn clear(&mut self, id: Id) -> Result<(), RegisterError>;
+}
+impl Lookup for Registry<4> {
+    fn lookup(&self, id: Id) -> Option<usize> {
+        Registry::lookup(self, id)
+    }
+}
+impl Replace for Registry<4> {
+    fn replace(&mut self, id: Id, entry: usize) -> Result<(), RegisterError> {
+        self.register(id, entry)
+    }
+}
+impl Remove for Registry<4> {
+    fn clear(&mut self, id: Id) -> Result<(), RegisterError> {
+        self.clear_idle_checked(id)
+    }
+}
+/// Read-only binding computed from a static entry list.
+pub struct Fixed<F>(pub F);
+impl<F: Fn() -> [usize; 4]> Lookup for Fixed<F> {
+    fn lookup(&self, id: Id) -> Option<usize> {
+        (self.0)().get(id.0 as usize).copied().filter(|x| *x != 0)
+    }
+}
+pub struct Editable(pub Registry<4>);
+impl Lookup for Editable {
+    fn lookup(&self, id: Id) -> Option<usize> {
+        self.0.lookup(id)
+    }
+}
+impl Replace for Editable {
+    fn replace(&mut self, id: Id, entry: usize) -> Result<(), RegisterError> {
+        self.0.register(id, entry)
+    }
+}
+
+/// The scheduling policy and preemption hook are type parameters of Events.
+/// A supplied table must preserve other slots and the reserved idle entry.
+/// ```compile_fail,E0277
+/// use tinkertoy_rs::{identity::{Domain,Editable},events::Registry,runtime::{Valve,Id}};
+/// let mut d=Domain::<Valve,_>::bind(Editable(Registry::new([1;4])));
+/// d.unregister(Id(1));
+/// ```
+/// ```compile_fail,E0382
+/// use tinkertoy_rs::{identity::Domain,events::Registry,runtime::Valve};
+/// let table=Registry::new([1;4]);
+/// let a=Domain::<Valve,_>::bind(table);
+/// let b=Domain::<Valve,_>::bind(table);
+/// ```
+/// ```compile_fail,E0061
 /// use tinkertoy_rs::{identity::EventOwner,kernel::{Fifo,Cooperative},runtime::Id};
 /// let mut a=EventOwner::<Fifo,Cooperative>::new([1,2,3,4]);
 /// a.unregister(Id(2), |_| false);
 /// ```
-pub struct EventOwner<P, H> {
-    table: Registry<4>,
-    events: Events<P, H>,
+pub struct Domain<S, R> {
+    table: R,
+    events: S,
 }
+pub type EventOwner<P, H> = Domain<Events<P, H>, Registry<4>>;
 impl<P: Policy<Id>, H: OnCreate<Id, P>> EventOwner<P, H> {
     pub fn new(entries: [usize; 4]) -> Self {
+        Self::bind(Registry::new(entries))
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum PostError {
+    Missing,
+    Full,
+}
+impl<P: Policy<Id>, H: OnCreate<Id, P>, R: Lookup> Domain<Events<P, H>, R> {
+    pub fn bind(table: R) -> Self {
         Self {
-            table: Registry::new(entries),
+            table,
             events: Events::new(),
         }
     }
-    pub fn register(&mut self, id: Id, entry: usize) -> Result<(), RegisterError> {
-        self.table.register(id, entry)
+    pub fn lookup(&self, id: Id) -> Option<usize> {
+        self.table.lookup(id)
     }
-    pub fn unregister(&mut self, id: Id) -> Result<(), RegisterError> {
-        self.table.unregister(id, |i| self.events.busy(i))
+    pub fn busy(&self, id: Id) -> bool {
+        self.events.busy(id)
     }
-    /// Start immediately or defer. A pending event carries only its ID.
+    pub fn register(&mut self, id: Id, entry: usize) -> Result<(), RegisterError>
+    where
+        R: Replace,
+    {
+        self.table.replace(id, entry)
+    }
+    pub fn unregister(&mut self, id: Id) -> Result<(), RegisterError>
+    where
+        R: Remove,
+    {
+        if self.events.busy(id) {
+            return Err(RegisterError::Busy);
+        }
+        self.table.clear(id)
+    }
+    pub fn try_post(&mut self, id: Id, sp: usize) -> Result<Option<usize>, PostError> {
+        let entry = self.lookup(id).ok_or(PostError::Missing)?;
+        Ok(self
+            .events
+            .post(id, sp)
+            .map_err(|_| PostError::Full)?
+            .map(|_| entry))
+    }
     pub fn post(&mut self, id: Id, sp: usize) -> Result<Option<usize>, Id> {
-        let entry = self.table.lookup(id).ok_or(id)?;
-        Ok(self.events.post(id, sp)?.map(|_| entry))
+        self.try_post(id, sp).map_err(|_| id)
+    }
+    /// ARM must wait until the old frame borrow ends to materialize the sibling.
+    pub fn complete_id(&mut self) -> Option<(usize, Option<Id>)> {
+        self.events.complete()
     }
     pub fn complete(&mut self) -> Option<(usize, Option<usize>)> {
-        let (sp, next) = self.events.complete()?;
+        let (sp, next) = self.complete_id()?;
         Some((
             sp,
-            next.map(|id| self.table.lookup(id).expect("busy event remains bound")),
+            next.map(|id| self.lookup(id).expect("busy event remains bound")),
         ))
     }
 }

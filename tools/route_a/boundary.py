@@ -1,4 +1,4 @@
-"""R12 review gates. Run from the repository root with Python assertions enabled."""
+"""R12 review gates (pass --r13 for the ownership archive). Run from the repository root with Python assertions enabled."""
 
 from pathlib import Path
 import csv
@@ -7,6 +7,7 @@ import json
 import re
 import zipfile
 
+import sys
 import machine
 
 OUT = machine.OUT
@@ -32,6 +33,10 @@ def sources():
         "ia32/policies.rs",
     ):
         assert "#![forbid(unsafe_code)]" in Path(name).read_text(encoding="utf8"), name
+    if "--r13" in sys.argv:
+        assert (
+            "#![forbid(unsafe_code)]" in Path("examples/board/assembly.rs").read_text()
+        )
     # Conservative change detector, including comments. Rustc enforces the lint.
     for root in ("src", "examples", "ia32"):
         for path in Path(root).rglob("*.rs"):
@@ -79,8 +84,24 @@ def measurements():
 def contracts():
     # Keep behavior comparisons separate from firmware sizes and ELF hashes.
     for directory, original, files in [
-        ("identity", "route-a", ("matrix", "shared", "arm")),
-        ("routing", "routing", ("contracts", "edits", "rules", "uniform", "qemu")),
+        (
+            "identity",
+            "route-a",
+            (
+                ("matrix", "shared")
+                if "--r13" in sys.argv
+                else ("matrix", "shared", "arm")
+            ),
+        ),
+        (
+            "routing",
+            "routing",
+            (
+                ("contracts", "edits", "rules", "qemu")
+                if "--r13" in sys.argv
+                else ("contracts", "edits", "rules", "uniform", "qemu")
+            ),
+        ),
     ]:
         baseline = OUT.parent / ("2026-12-21-" + original)
         for stem in files:
@@ -96,6 +117,7 @@ def contracts():
                     key: value
                     for key, value in row.items()
                     if key not in ("flash_B", "sha256")
+                    and not (key == "object_B" and "--r13" in sys.argv)
                 }
                 for row in csv.DictReader(f)
             ]

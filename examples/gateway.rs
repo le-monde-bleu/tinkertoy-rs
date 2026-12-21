@@ -15,7 +15,7 @@ type State = board::Gateway;
 #[cfg(target_os = "none")]
 fn init() -> (State, usize) {
     let g = board::make_gateway();
-    let sp = g.0.threads[1].stack.sp;
+    let sp = g.0.current_sp();
     (g, sp)
 }
 #[cfg(target_os = "none")]

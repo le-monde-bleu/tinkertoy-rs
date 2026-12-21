@@ -17,8 +17,8 @@ def exe(name):
 ref = Path("target/ref")
 fixed = "--resume-idle" in sys.argv
 uart = "--uart" in sys.argv
-if (fixed or uart) and ("--demo" in sys.argv or "--eval" in sys.argv):
-    raise ValueError("patches require the normal build")
+if ((fixed or uart) and "--eval" in sys.argv) or (fixed and "--demo" in sys.argv):
+    raise ValueError("evaluation is unpatched, demo permits only the UART overlay")
 
 
 def patch_uart(header):
@@ -93,7 +93,9 @@ demo = "--demo" in sys.argv
 if evaluation and demo:
     raise ValueError("select either demo or eval")
 out = Path("target/eval" if evaluation else "target/demo" if demo else "target/cpp")
-if uart:
+if uart and demo:
+    out = Path("target/demo-uart")
+elif uart:
     out = Path("target/cpp-uart-idle" if fixed else "target/cpp-uart")
 elif fixed:
     out = Path("target/cpp-fixed")

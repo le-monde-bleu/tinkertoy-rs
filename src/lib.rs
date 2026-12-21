@@ -11,6 +11,7 @@ pub mod monitor;
 pub mod overlay;
 pub mod port;
 pub mod print;
+pub mod request;
 pub mod runtime;
 pub mod scheduler;
 pub mod task;

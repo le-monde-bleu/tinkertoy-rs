@@ -99,7 +99,7 @@ pub enum ReceiveError {
     WrongBuffer,
 }
 pub struct Workers {
-    pub threads: [Thread; 4],
+    threads: [Thread; 4],
     run: Threads,
     wait: Threads,
 }
@@ -114,6 +114,19 @@ impl Workers {
             run,
             wait: Threads::new(),
         }
+    }
+    pub fn completion(&self, id: usize) -> Option<(usize, usize)> {
+        let t = self.threads.get(id)?;
+        (t.io.done > 0 && t.io.done == t.io.size).then_some((t.stack.sp, t.io.done))
+    }
+    pub fn current_sp(&self) -> usize {
+        self.threads[self.current()].stack.sp
+    }
+    pub fn save_current(&mut self, sp: usize) {
+        self.threads[self.current()].stack.sp = sp;
+    }
+    pub fn progress(&self, id: usize) -> Option<usize> {
+        self.threads.get(id).map(|t| t.io.done)
     }
     pub fn current(&self) -> usize {
         self.run.current().copied().unwrap_or(0)
@@ -153,6 +166,15 @@ impl Workers {
             .ok_or(ReceiveError::Idle)?
             .drain_into(buf, read)
     }
+    /// A pending receiver exclusively borrows the task and queue state.
+    /// ```compile_fail,E0499
+    /// use tinkertoy_rs::runtime::Workers;
+    /// fn wrong(w:&mut Workers){
+    ///     let rx=w.receiver().unwrap();
+    ///     w.save_current(4096);
+    ///     let _=rx.destination();
+    /// }
+    /// ```
     #[inline]
     pub fn receiver(&mut self) -> Option<Receiver<'_>> {
         let id = *self.wait.current()?;

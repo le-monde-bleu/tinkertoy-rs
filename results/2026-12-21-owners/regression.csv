@@ -1,0 +1,74 @@
+log,observation
+armfinal,"gateway malformed, fragmented, three-request burst PASS"
+armfinal,monitor 50/51/30/29 PASS
+armfinal,rust dry
+armfinal,rust wet ack
+armfinal,rust empty
+armfinal,cpp-uart monitor pass
+armfinal,cpp-uart-idle actuator pass
+armfinal,rust monitor pass
+armfinal,rust actuator pass
+paritycheck,"SVC rollback, preempt, block, wake, retire and reuse x6 PASS"
+paritycheck,"eval monitor stack bases PASS [(1256, 2280)]"
+paritycheck,"eval actuator stack bases PASS [(1256, 2280)]"
+paritycheck,"eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]"
+paritycheck,"stack-exp monitor stack bases PASS [(88, 1112)]"
+paritycheck,"stack-exp actuator stack bases PASS [(88, 1112)]"
+paritycheck,"stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]"
+paritycheck,gateway 1 PASS ms min=7.7807 median=7.7807 mean=7.7807 max=7.7807 sd=0.0000
+paritycheck,gateway 10 PASS ms min=4.5027 median=5.3849 mean=5.3940 max=6.5970 sd=0.6335
+paritycheck,three-board controller PASS
+paritycheck,"dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+paritycheck,"dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+paritycheck,"dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+paritycheck,"retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+paritycheck,"retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+paritycheck,"retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+paritycheck,TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+paritycheck,"Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS"
+paritycheck,Monitor + Actuator boot PASS
+paritycheck,"dry -> open, 50/51 -> wet -> close -> ACK PASS"
+paritycheck,"duplicate close, 30/29, EMPTY, refill and ACK PASS"
+paritycheck,"Gateway malformed, fragments, 3-frame burst and binary payload PASS"
+paritycheck,extended checks PASS
+paritycheck,"AAPCS32 Print.c vs Rust [b'-00123 0x00002a 0X7F 011 0b101 0000ABCD %\n', b'sta    ROM Q 255 1 -22 4 -7 0\n', b'42        \n', b'f F e E g G\n']"
+assembly,24 profiles match
+assembly,constraints verified
+assembly,"cpp2 {'flash': 300, 'static_ram': 32, 'msp': [24, 24, 24], 'steps': 28, 'sha256': 'b35c808c3c7917064b27cde3345613c3c45e3494f3d1b1bee8da133729c5a9a6'}"
+assembly,"cpp4 {'flash': 480, 'static_ram': 48, 'msp': [36, 36, 36], 'steps': 56, 'sha256': '6b26b8bf17d74ae7fbe88afbdff8df2863cd60cc2128218be735cb03d78bd23a'}"
+assembly,"rust2 {'flash': 656, 'static_ram': 44, 'msp': [112, 112, 112], 'steps': 28, 'sha256': '18ed8df7fb4f3b0c4c4b244748503a73c56a6e6e8bdf6910a90d890e56d22fd0'}"
+assembly,"rust4 {'flash': 704, 'static_ram': 60, 'msp': [144, 144, 144], 'steps': 56, 'sha256': '3686e4466d0013fa338acbe853f41d6a2c46805a4159f510d2146ca20dd94358'}"
+routesfinal,route-a-routing/manual0 dry
+routesfinal,route-a-routing/manual0 wet ack
+routesfinal,route-a-routing/manual0 empty
+routesfinal,route-a-routing/manual1 dry
+routesfinal,route-a-routing/manual1 wet ack
+routesfinal,route-a-routing/manual1 empty
+routesfinal,route-a-routing/manual2 dry
+routesfinal,route-a-routing/manual2 wet ack
+routesfinal,route-a-routing/manual2 empty
+routesfinal,route-a-routing/auto0 dry
+routesfinal,route-a-routing/auto0 wet ack
+routesfinal,route-a-routing/auto0 empty
+routesfinal,route-a-routing/auto1 dry
+routesfinal,route-a-routing/auto1 wet ack
+routesfinal,route-a-routing/auto1 empty
+routesfinal,route-a-routing/auto2 dry
+routesfinal,route-a-routing/auto2 wet ack
+routesfinal,route-a-routing/auto2 empty
+routesfinal,route-a-routing/test0 dry
+routesfinal,route-a-routing/test0 wet ack
+routesfinal,route-a-routing/test0 empty
+routesfinal,route-a-routing/test1 dry
+routesfinal,route-a-routing/test1 wet ack
+routesfinal,route-a-routing/test1 empty
+routesfinal,route-a-routing/test2 dry
+routesfinal,route-a-routing/test2 wet ack
+routesfinal,route-a-routing/test2 empty
+hfinal,"paired manager PASS [['fifo', 'central', 732, 0, 52], ['fifo', 'domain', 774, 0, 52], ['priority', 'central', 906, 0, 52], ['priority', 'domain', 930, 0, 52]]"
+hfinal,default 64 PASS
+hfinal,fmt-http 64 PASS
+hfinal,all 66 PASS
+replay,R12 baseline and R13 component comparison PASS 40
+replay,R10/R11 and routing contracts PASS
+replay,R10/R11 and routing contracts PASS

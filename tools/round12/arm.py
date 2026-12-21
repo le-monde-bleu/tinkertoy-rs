@@ -19,11 +19,14 @@ out = Path(
         else "results/2026-12-19-checks/arm"
     )
 )
-if "--r12-before" in sys.argv or "--r12" in sys.argv:
-    before = "--r12-before" in sys.argv
-    out = Path("results/2026-12-21-machine") / (
-        "lifecycle-before" if before else "lifecycle"
-    )
+before = "--r12-before" in sys.argv or "--r13-before" in sys.argv
+owners = "--r13" in sys.argv or "--r13-before" in sys.argv
+if before or owners or "--r12" in sys.argv:
+    out = Path(
+        "results/2026-12-21-owners"
+        if owners
+        else "results/2026-12-21-machine"
+    ) / ("lifecycle-before" if before else "lifecycle")
     if "--write" in sys.argv:
         out.mkdir(parents=True, exist_ok=True)
 rows = {}
@@ -39,7 +42,7 @@ for name, features in [
         if "--write" in sys.argv:
             raise ValueError("offline is read-only")
         image = out / (name + ".elf")
-    elif "--r12-before" in sys.argv:
+    elif before:
         image = root / (name + ".elf")
         with zipfile.ZipFile(out.parent / "before.zip") as archive:
             image.write_bytes(archive.read(image.name))

@@ -1,5 +1,13 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-21 · 路线 A R13 构件接口与状态所有权
+
+R12 已在 [49bf8d8](https://github.com/le-monde-bleu/tinkertoy-rs/commit/49bf8d882273fdcdc65bcfc5ed3ab1dc2d2ee5d8) 推送至 research/route-a。R13 将 ARM 和 IA-32 事件表及调度状态绑定到同一 Domain，封装 Gateway 任务数组，为采样器引入 RequestDomain。机器层和汇编未改。见[实现与复核](docs/route-a/R13.md)、[安全不变量台账](docs/route-a/INVARIANTS.md)和[归档](results/2026-12-21-owners/)。
+
+五项编译反例错误码符合预期。主机默认与 fmt-http 各 64 项，全特性 66 项。C++ 对照、ARM QEMU、IA-32 v86、24 组调度、22 组路由及 9 组 ARM 组合均已运行。独立记录原版 C++ 打印演示的间歇故障，四次中两次超时，一次快照停在 UART1 中断轮询空 FIFO。独立 demo-uart 仅在构建副本应用已有 UART 修复，严格接收四次通过。未改作者仓库。
+
+与参数化集中管理器对照，FIFO 与优先级两种策略共 524288 条长度六序列未见行为分歧。对象同为 52 B，域方案的 ARM 链接探针多 42 / 24 B Flash。当前证据支持接口约束及复用，尚不支持优于正确封装的集中方案。三应用 ARM Flash 多 66 / 254 / 132 B，静态 RAM 不变，内核活动峰值变化 +8 / +16 / 0 B。IA-32 对应可加载文件多 424 / 348 / 80 B。14 组采样对象首版增加的 4 B 在合并结果归属后消除。R14 继续区分逻辑取消、设备终止和缓冲区归还。
+
 ## 2026-12-21 · 路线 A R12 机器边界
 
 基线 [3412d7e](https://github.com/le-monde-bleu/tinkertoy-rs/commit/3412d7ead9316d9bf6d3d2fb01d83d6e97281a76) 已推送至 `research/route-a`。后续按[修订后的 R12–R19 方案](docs/route-a/R12-R19.md)分阶段验证。原先暂缓的是未区分收益来源的全栈改造。R12 先分离机器操作，保留既有策略与应用，给后续替换实验留下可复测的起点。

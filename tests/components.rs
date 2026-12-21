@@ -250,7 +250,7 @@ fn checked_receive_does_not_advance_on_wrong_destination() {
         w.drain_into(&mut a[..1], || panic!("unexpected read")),
         Err(ReceiveError::WrongBuffer)
     );
-    assert_eq!(w.threads[1].io.done, 0);
+    assert_eq!(w.progress(1), Some(0));
     assert_eq!(
         w.drain_into(&mut a, {
             let mut bytes = [11].into_iter();

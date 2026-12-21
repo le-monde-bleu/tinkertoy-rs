@@ -31,7 +31,7 @@ impl State {
                 io: Default::default(),
             }
         }));
-        let first = workers.threads[workers.current()].stack.sp;
+        let first = workers.current_sp();
         (Self(workers), first)
     }
     pub fn current(&self) -> usize {
@@ -46,24 +46,23 @@ impl State {
             reply(sp, u32::MAX);
             return sp;
         }
-        self.0.threads[id].stack.sp = sp;
+        self.0.save_current(sp);
         require(self.0.block(r.a, r.b) == Some(id));
         self.drain()
     }
     pub fn receive(&mut self, sp: usize) -> usize {
-        let id = self.current();
-        self.0.threads[id].stack.sp = sp;
+        self.0.save_current(sp);
         self.drain()
     }
     fn drain(&mut self) -> usize {
         while self.0.pending() && rx_ready() {
             if let Some(id) = receive_bytes(&mut self.0) {
-                let t = &self.0.threads[id];
-                reply(t.stack.sp, t.io.done as u32);
+                let (sp, len) = self.0.completion(id).unwrap();
+                reply(sp, len as u32);
             }
         }
         // Re-enable receive interrupts as soon as a new buffer is posted.
         arm_rx(self.0.pending());
-        self.0.threads[self.current()].stack.sp
+        self.0.current_sp()
     }
 }
