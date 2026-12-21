@@ -3,10 +3,13 @@
 from concurrent.futures import ThreadPoolExecutor
 import csv, io, shutil, subprocess as sp, tempfile, zipfile
 from pathlib import Path
+import sys
 from run import FLAGS, sections
 
 BASE = "d0be399fdcff9b4dea97f3add5f52099c82d5b7d"
 OUT = Path("results/2026-12-22-lifecycle")
+if "--r15" in sys.argv:
+    OUT = Path("results/2026-12-22-modules")
 TOOLS = Path("tools/route_a")
 HOST = ["rustc", "--edition=2021", "-O"]
 

@@ -11,6 +11,7 @@ import sys
 import machine
 
 OUT = machine.OUT
+OWNERS = bool({"--r13", "--r14", "--r15"}.intersection(sys.argv))
 TRUSTED = {
     "examples/board/machine.rs",
     "examples/board/arena.rs",
@@ -33,7 +34,7 @@ def sources():
         "ia32/policies.rs",
     ):
         assert "#![forbid(unsafe_code)]" in Path(name).read_text(encoding="utf8"), name
-    if "--r13" in sys.argv or "--r14" in sys.argv:
+    if OWNERS:
         assert (
             "#![forbid(unsafe_code)]" in Path("examples/board/assembly.rs").read_text()
         )
@@ -87,18 +88,14 @@ def contracts():
         (
             "identity",
             "route-a",
-            (
-                ("matrix", "shared")
-                if ("--r13" in sys.argv or "--r14" in sys.argv)
-                else ("matrix", "shared", "arm")
-            ),
+            (("matrix", "shared") if OWNERS else ("matrix", "shared", "arm")),
         ),
         (
             "routing",
             "routing",
             (
                 ("contracts", "edits", "rules", "qemu")
-                if ("--r13" in sys.argv or "--r14" in sys.argv)
+                if OWNERS
                 else ("contracts", "edits", "rules", "uniform", "qemu")
             ),
         ),
@@ -117,10 +114,7 @@ def contracts():
                     key: value
                     for key, value in row.items()
                     if key not in ("flash_B", "sha256")
-                    and not (
-                        key == "object_B"
-                        and ("--r13" in sys.argv or "--r14" in sys.argv)
-                    )
+                    and not (key == "object_B" and OWNERS)
                 }
                 for row in csv.DictReader(f)
             ]

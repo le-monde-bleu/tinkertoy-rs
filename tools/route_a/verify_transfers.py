@@ -7,6 +7,8 @@ sys.path.insert(0, "tools")
 from measure import report
 
 OUT = Path("results/2026-12-22-lifecycle")
+if "--r15" in sys.argv:
+    OUT = Path("results/2026-12-22-modules")
 
 
 def rows(name):

@@ -19,18 +19,24 @@ out = Path(
         else "results/2026-12-19-checks/arm"
     )
 )
-r14 = "--r14" in sys.argv or "--r14-before" in sys.argv
+r15 = "--r15" in sys.argv or "--r15-before" in sys.argv
+r14 = r15 or "--r14" in sys.argv or "--r14-before" in sys.argv
 before = (
-    "--r14-before" in sys.argv
+    "--r15-before" in sys.argv
+    or "--r14-before" in sys.argv
     or "--r12-before" in sys.argv
     or "--r13-before" in sys.argv
 )
 owners = "--r13" in sys.argv or "--r13-before" in sys.argv
 if r14 or before or owners or "--r12" in sys.argv:
     out = Path(
-        "results/2026-12-22-lifecycle"
-        if r14
-        else "results/2026-12-21-owners" if owners else "results/2026-12-21-machine"
+        "results/2026-12-22-modules"
+        if r15
+        else (
+            "results/2026-12-22-lifecycle"
+            if r14
+            else "results/2026-12-21-owners" if owners else "results/2026-12-21-machine"
+        )
     ) / ("lifecycle-before" if before else "lifecycle")
     if "--write" in sys.argv:
         out.mkdir(parents=True, exist_ok=True)

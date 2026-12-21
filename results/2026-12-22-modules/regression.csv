@@ -1,0 +1,69 @@
+suite,observation
+cross,ELFs and SP replay PASS
+cross,"R14 QEMU PASS {'flash': 17261, 'static_ram': 264, 'kernel': 880, 'users': [588, 136, 0, 0], 'sha256': 'd526989dd5e1b0483e48e226d8157434f6b8447ec9568eb1dc08ae1487bea5e2'}"
+cross,test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+cross,test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.81s
+cross,route-a-routing/manual0 wet ack
+cross,route-a-routing/manual1 wet ack
+cross,route-a-routing/manual2 wet ack
+cross,route-a-routing/auto0 wet ack
+cross,route-a-routing/auto1 wet ack
+cross,route-a-routing/auto2 wet ack
+cross,route-a-routing/test0 wet ack
+cross,route-a-routing/test1 wet ack
+cross,route-a-routing/test2 wet ack
+cross,24 profiles match
+cross,constraints verified
+cross,"cpp2 {'flash': 300, 'static_ram': 32, 'msp': [24, 24, 24], 'steps': 28, 'sha256': 'b35c808c3c7917064b27cde3345613c3c45e3494f3d1b1bee8da133729c5a9a6'}"
+cross,"rust2 {'flash': 656, 'static_ram': 44, 'msp': [112, 112, 112], 'steps': 28, 'sha256': '18ed8df7fb4f3b0c4c4b244748503a73c56a6e6e8bdf6910a90d890e56d22fd0'}"
+cross,"cpp4 {'flash': 480, 'static_ram': 48, 'msp': [36, 36, 36], 'steps': 56, 'sha256': '6b26b8bf17d74ae7fbe88afbdff8df2863cd60cc2128218be735cb03d78bd23a'}"
+cross,"rust4 {'flash': 704, 'static_ram': 60, 'msp': [144, 144, 144], 'steps': 56, 'sha256': '3686e4466d0013fa338acbe853f41d6a2c46805a4159f510d2146ca20dd94358'}"
+cross,"gateway malformed, fragmented, three-request burst PASS"
+cross,monitor 50/51/30/29 PASS
+cross,"rust gateway 1000 min/max/median/mean/sd [3.5397, 9.0531, 4.77685, 4.9021852, 0.8349139435540408]"
+cross,rust wet ack
+cross,"fmt gateway 1000 min/max/median/mean/sd [3.5012, 10.214, 4.8603000000000005, 4.9044910999999995, 0.8309320049383042]"
+cross,"cpp-uart gateway 1000 min/max/median/mean/sd [3.6595, 10.4689, 5.1903500000000005, 5.1729958, 0.8868457606497084]"
+cross,cpp-uart monitor pass
+cross,cpp-uart-idle actuator pass
+cross,"rust gateway 1000 min/max/median/mean/sd [3.5777, 13.7366, 5.0321, 5.0237583, 0.8654150798265016]"
+cross,rust monitor pass
+cross,rust actuator pass
+cross,"demo-uart gateway 10 min/max/median/mean/sd [4.3497, 6.5704, 5.33155, 5.35077, 0.6336317574901056]"
+cross,demo-uart wet ack
+cross,"demo-uart gateway 10 min/max/median/mean/sd [4.2961, 7.1248, 5.11895, 5.22165, 0.8228949036784708]"
+cross,demo-uart wet ack
+cross,"SVC rollback, preempt, block, wake, retire and reuse x6 PASS"
+cross,"AAPCS32 Print.c vs Rust [b'-00123 0x00002a 0X7F 011 0b101 0000ABCD %\n', b'sta    ROM Q 255 1 -22 4 -7 0\n', b'42        \n', b'f F e E g G\n']"
+cross,"eval monitor stack bases PASS [(1256, 2280)]"
+cross,"eval actuator stack bases PASS [(1256, 2280)]"
+cross,"eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]"
+cross,"stack-exp monitor stack bases PASS [(88, 1112)]"
+cross,"stack-exp actuator stack bases PASS [(88, 1112)]"
+cross,"stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]"
+cross,gateway 1 PASS ms min=7.6059 median=7.6059 mean=7.6059 max=7.6059 sd=0.0000
+cross,gateway 10 PASS ms min=4.3551 median=5.9512 mean=6.3207 max=8.9248 sd=1.4104
+cross,three-board controller PASS
+cross,"dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+cross,"dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+cross,"dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+cross,"retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+cross,"retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+cross,"retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+cross,TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+cross,"Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS"
+cross,Monitor + Actuator boot PASS
+cross,"dry -> open, 50/51 -> wet -> close -> ACK PASS"
+cross,"duplicate close, 30/29, EMPTY, refill and ACK PASS"
+cross,"Gateway malformed, fragments, 3-frame burst and binary payload PASS"
+cross,extended checks PASS
+host,default 75 PASS
+host,fmt-http 75 PASS
+host,all 77 PASS
+host,"paired manager PASS [['fifo', 'central', 732, 0, 52], ['fifo', 'domain', 774, 0, 52], ['priority', 'central', 906, 0, 52], ['priority', 'domain', 930, 0, 52]]"
+checks,Machine source inventory PASS
+checks,ELFs and SP replay PASS
+checks,Matched lifecycle PASS
+checks,R10/R11 and routing contracts PASS
+checks,baseline and component comparison PASS 40
+checks,"R14 model, client probes, negative diagnostics and QEMU evidence PASS"

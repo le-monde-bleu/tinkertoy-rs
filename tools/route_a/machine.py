@@ -16,6 +16,9 @@ if "--r13" in sys.argv:
 if "--r14" in sys.argv:
     BASE = "d0be399fdcff9b4dea97f3add5f52099c82d5b7d"
     OUT = Path("results/2026-12-22-lifecycle")
+if "--r15" in sys.argv:
+    OUT = Path("results/2026-12-22-modules")
+    BASE = "1f486386ddf18d121fe1a99f0b6b36ebf534d5a2"
 ARM = "thumbv7m-none-eabi"
 FEATURES = dict(
     sensor="",

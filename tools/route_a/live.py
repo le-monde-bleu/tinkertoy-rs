@@ -9,6 +9,8 @@ from board import device, receive
 from measure import report
 
 out = Path("results/2026-12-22-lifecycle/probe")
+if "--r15" in sys.argv:
+    out = Path("results/2026-12-22-modules/probe")
 out.mkdir(parents=True, exist_ok=True)
 target = Path("target/r14-live")
 target.mkdir(exist_ok=True)

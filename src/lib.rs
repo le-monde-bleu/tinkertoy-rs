@@ -7,6 +7,7 @@ pub mod heap;
 pub mod identity;
 pub mod kernel;
 pub mod memory;
+pub mod modules;
 pub mod monitor;
 pub mod overlay;
 pub mod port;

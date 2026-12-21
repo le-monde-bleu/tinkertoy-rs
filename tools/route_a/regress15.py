@@ -1,0 +1,59 @@
+"""R15. Run from the repository root, with the R12 toolchains installed."""
+
+import csv, os, subprocess as sp, sys
+from pathlib import Path
+
+out = Path("results/2026-12-22-modules")
+out.mkdir(exist_ok=True, parents=True)
+groups = {
+    "baseline": """python tools/route_a/machine.py before --r15
+python tools/round12/arm.py --r15-before --write""",
+    "images": """python tools/route_a/machine.py after --r15
+python tools/round12/arm.py --r15 --write
+python tools/route_a/live.py --r15""",
+    "routes": """python tools/route_a/run.py
+python tools/route_a/compare.py""",
+    "arm": """python tools/assembly/run.py
+python tools/round12/compare.py
+python tools/buddy.py
+python tools/acceptance/run.py
+python tools/build.py
+python tools/build.py --fmt
+python tools/build.py --probes
+python tools/build.py --stack-exp
+python tools/regression.py
+python tools/board.py rust 1000
+python tools/board.py fmt 1000 gateway
+python tools/acceptance/applications.py
+python tools/cpp.py --demo --uart
+python tools/board.py demo-uart 10
+python tools/parity.py --built --demo-uart""",
+    "host": """cargo fmt --check
+cargo clippy --offline --all-targets -- -D warnings
+cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --example sensor --example actuator --example gateway -- -D warnings
+cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --features transfer-probe -- -D warnings
+python tools/route_a/owners.py host --r15
+python tools/route_a/owners.py probe --r15
+python tools/route_a/transfers.py --r15""",
+    "modules": """python tools/route_a/modules15.py
+python tools/route_a/board15.py""",
+    "extra": """python tools/route_a/contracts15.py
+python tools/route_a/cold15.py""",
+    "check": """python tools/route_a/boundary.py --r15
+python tools/route_a/owners.py compare --r15
+python tools/route_a/verify_transfers.py --r15
+python tools/route_a/verify15.py""",
+}
+for group in sys.argv[1:] or groups:
+    with (out / (group + "-run.csv")).open("w", newline="") as f:
+        wr = csv.writer(f, lineterminator="\n")
+        wr.writerow(["command", "exit"])
+        for i, cmd in enumerate(groups[group].splitlines()):
+            env = os.environ.copy()
+            if group == "routes":
+                env["ROUTE_RESULTS"] = str(out / ["identity", "routing"][i])
+            print(cmd, flush=True)
+            r = sp.run(cmd.split(), env=env)
+            wr.writerow([cmd, r.returncode])
+            f.flush()
+            r.check_returncode()

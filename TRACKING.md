@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · 路线 A R15 完整模块替换
+
+R14 已推送至 [1f48638](https://github.com/le-monde-bleu/tinkertoy-rs/commit/1f486386ddf18d121fe1a99f0b6b36ebf534d5a2)。[R15 实现与实验](docs/route-a/R15.md)将双任务采样器移入公开库，分别替换注册表、任务控制器、调度器、队列和缓冲池。独立编译五个外部后端，32 组同契约、3 组缩容通过。直接调度差分发现并修复双重非法参数的错误优先级与同级 Wake 选择差异，1,244,160 步重测一致。保留类型正确却反序交付的反例，见 [M1–M6](docs/route-a/INVARIANTS.md)。
+
+[实验归档](results/2026-12-22-modules/)包含 ARM 和 IA-32 干净重建、主机三配置、原 24 组调度、路由、生命周期、C++ 和 v86 对照。16 个默认镜像资源指标不变。同一 R14 探针 Flash +40 B、父任务水位 −160 B。R15 内部全外部相对全内置 Flash −2104 B、任务水位 −276 B。外部任务槽固定且无时间片，结果限于采样器契约。首次板端测试遗漏 Monitor 启动帧，已按 ELF 核对帧后再验证输出。
+
 ## 2026-12-22 · 路线 A R14 异步资源生命周期
 
 R13 代码、实验记录和追踪文档已推送到 [d0be399](https://github.com/le-monde-bleu/tinkertoy-rs/commit/d0be399fdcff9b4dea97f3add5f52099c82d5b7d)。R14 保留按值采样路径，增加独占缓冲借用、停写凭证、归还检查与三类复用条件。已接入任务控制器和 ARM 可选探针。见 [R14 实现及对照](docs/route-a/R14.md)、[不变量 L1–L7](docs/route-a/INVARIANTS.md)和[实验归档](results/2026-12-22-lifecycle/)。
