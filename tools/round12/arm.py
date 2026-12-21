@@ -1,6 +1,7 @@
 """Build and exercise identical lifecycle workloads on the 8 KiB board."""
 
 import sys, struct, subprocess as sp, shutil, json, hashlib
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, "tools")
@@ -18,6 +19,13 @@ out = Path(
         else "results/2026-12-19-checks/arm"
     )
 )
+if "--r12-before" in sys.argv or "--r12" in sys.argv:
+    before = "--r12-before" in sys.argv
+    out = Path("results/2026-12-21-machine") / (
+        "lifecycle-before" if before else "lifecycle"
+    )
+    if "--write" in sys.argv:
+        out.mkdir(parents=True, exist_ok=True)
 rows = {}
 for name, features in [
     ("full", ""),
@@ -31,6 +39,10 @@ for name, features in [
         if "--write" in sys.argv:
             raise ValueError("offline is read-only")
         image = out / (name + ".elf")
+    elif "--r12-before" in sys.argv:
+        image = root / (name + ".elf")
+        with zipfile.ZipFile(out.parent / "before.zip") as archive:
+            image.write_bytes(archive.read(image.name))
     else:
         cmd = [
             "cargo",
@@ -46,6 +58,7 @@ for name, features in [
         sp.run(cmd + ["--", "-C", "link-arg=-Tboard.ld"], check=True)
         image = root / (name + ".elf")
         shutil.copyfile("target/thumbv7m-none-eabi/release/examples/lifecycle", image)
+    if "--offline" not in sys.argv:
         with device("round12", name) as sock:
             receive(sock, b"start parent resume exit\n" * 6 + b"PASS\n")
     stats = report(image)

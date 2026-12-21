@@ -1,0 +1,88 @@
+suite,observation
+assembly,24 profiles match
+assembly,constraints verified
+assembly,"cpp2 {'flash': 300, 'static_ram': 32, 'msp': [24, 24, 24], 'steps': 28, 'sha256': 'b35c808c3c7917064b27cde3345613c3c45e3494f3d1b1bee8da133729c5a9a6'}"
+assembly,"rust2 {'flash': 656, 'static_ram': 44, 'msp': [112, 112, 112], 'steps': 28, 'sha256': '18ed8df7fb4f3b0c4c4b244748503a73c56a6e6e8bdf6910a90d890e56d22fd0'}"
+assembly,"cpp4 {'flash': 480, 'static_ram': 48, 'msp': [36, 36, 36], 'steps': 56, 'sha256': '6b26b8bf17d74ae7fbe88afbdff8df2863cd60cc2128218be735cb03d78bd23a'}"
+assembly,"rust4 {'flash': 704, 'static_ram': 60, 'msp': [144, 144, 144], 'steps': 56, 'sha256': '3686e4466d0013fa338acbe853f41d6a2c46805a4159f510d2146ca20dd94358'}"
+arm,"gateway malformed, fragmented, three-request burst PASS"
+arm,monitor 50/51/30/29 PASS
+arm,rust dry
+arm,rust wet ack
+arm,rust empty
+parity2,"SVC rollback, preempt, block, wake, retire and reuse x6 PASS"
+parity2,"AAPCS32 Print.c vs Rust [b'-00123 0x00002a 0X7F 011 0b101 0000ABCD %\n', b'sta    ROM Q 255 1 -22 4 -7 0\n', b'42        \n', b'f F e E g G\n']"
+parity2,"eval monitor stack bases PASS [(1256, 2280)]"
+parity2,"eval actuator stack bases PASS [(1256, 2280)]"
+parity2,"eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]"
+parity2,"stack-exp monitor stack bases PASS [(88, 1112)]"
+parity2,"stack-exp actuator stack bases PASS [(88, 1112)]"
+parity2,"stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]"
+parity2,gateway 1 PASS ms min=6.4732 median=6.4732 mean=6.4732 max=6.4732 sd=0.0000
+parity2,gateway 10 PASS ms min=4.0349 median=4.5129 mean=4.6030 max=5.4439 sd=0.4620
+parity2,three-board controller PASS
+parity2,"dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+parity2,"dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+parity2,"dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+parity2,"retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+parity2,"retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+parity2,"retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+parity2,TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+parity2,"Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS"
+parity2,Monitor + Actuator boot PASS
+parity2,"dry -> open, 50/51 -> wet -> close -> ACK PASS"
+parity2,"duplicate close, 30/29, EMPTY, refill and ACK PASS"
+parity2,"Gateway malformed, fragments, 3-frame burst and binary payload PASS"
+parity2,extended checks PASS
+vectors,"RAM vector install, SVC, reuse x6 PASS"
+audit,Machine source inventory PASS
+audit,ELFs and SP replay PASS
+audit,"before gateway [8112, '0x460', 11, 0]"
+audit,"after gateway [8131, '0x1fa', 11, 0]"
+audit,Matched lifecycle PASS
+audit,R10/R11 and routing contracts PASS
+routes2,route-a-routing/manual0 dry
+routes2,route-a-routing/manual0 wet ack
+routes2,route-a-routing/manual0 empty
+routes2,route-a-routing/manual1 dry
+routes2,route-a-routing/manual1 wet ack
+routes2,route-a-routing/manual1 empty
+routes2,route-a-routing/manual2 dry
+routes2,route-a-routing/manual2 wet ack
+routes2,route-a-routing/manual2 empty
+routes2,route-a-routing/auto0 dry
+routes2,route-a-routing/auto0 wet ack
+routes2,route-a-routing/auto0 empty
+routes2,route-a-routing/auto1 dry
+routes2,route-a-routing/auto1 wet ack
+routes2,route-a-routing/auto1 empty
+routes2,route-a-routing/auto2 dry
+routes2,route-a-routing/auto2 wet ack
+routes2,route-a-routing/auto2 empty
+routes2,route-a-routing/test0 dry
+routes2,route-a-routing/test0 wet ack
+routes2,route-a-routing/test0 empty
+routes2,route-a-routing/test1 dry
+routes2,route-a-routing/test1 wet ack
+routes2,route-a-routing/test1 empty
+routes2,route-a-routing/test2 dry
+routes2,route-a-routing/test2 wet ack
+routes2,route-a-routing/test2 empty
+retirement,repeat detected on SCTSTD; missing terminal blocked 1024 retries
+retirement,"queue,ticks,retire,words,divergent"
+retirement,"shift,1,false,390625,7600"
+retirement,"shift,1,true,390625,0"
+retirement,"ring,1,false,390625,7600"
+retirement,"ring,1,true,390625,0"
+retirement,"shift,3,false,390625,200"
+retirement,"shift,3,true,390625,0"
+retirement,"ring,3,false,390625,200"
+retirement,"ring,3,true,390625,0"
+arm,rust gateway 1000
+arm,fmt gateway 1000
+apps2,cpp-uart gateway 1000
+apps2,rust gateway 1000
+apps2,fmt gateway 1000
+identity,matrix: 20 rows identical
+identity,shared: 2 rows identical
+identity,arm: 20 rows identical

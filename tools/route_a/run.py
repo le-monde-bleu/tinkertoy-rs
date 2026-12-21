@@ -9,7 +9,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from itertools import product
 
-OUT = Path("results/2026-12-21-route-a")
+OUT = Path(os.environ.get("ROUTE_RESULTS", "results/2026-12-21-route-a"))
 TOOLS = Path("tools/route_a")
 RULES = dict(slot="Slot", task="Generation", local="Local", request="Tagged", drain="Drain")
 TARGET = "thumbv7m-none-eabi"

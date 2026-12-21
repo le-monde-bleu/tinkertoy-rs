@@ -1,0 +1,27 @@
+//! Checked stack geometry shared by machine ports. Range checks do not prove
+//! exclusivity, initialization or stack liveness. Those belong to the port.
+#[derive(Copy, Clone)]
+pub struct Stack<const SIZE: usize, const FRAME: usize, const ALIGN: usize> {
+    bottom: usize,
+}
+impl<const S: usize, const F: usize, const A: usize> Stack<S, F, A> {
+    #[inline(always)]
+    pub const fn new(bottom: usize) -> Self {
+        const {
+            assert!(F > 0 && F <= S && A.is_power_of_two() && F % A == 0);
+        }
+        Self { bottom }
+    }
+    #[inline(always)]
+    pub fn frame(self, sp: usize) -> bool {
+        sp % A == 0 && self.bottom <= usize::MAX - S && sp.wrapping_sub(self.bottom) <= S - F
+    }
+    #[inline(always)]
+    pub fn payload(self, sp: usize, addr: usize, len: usize) -> bool {
+        self.frame(sp)
+            && addr >= sp + F
+            && addr
+                .checked_add(len)
+                .is_some_and(|end| end <= self.bottom + S)
+    }
+}

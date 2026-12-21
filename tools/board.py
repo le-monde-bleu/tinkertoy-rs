@@ -60,7 +60,8 @@ def wait_gateway(proc, image):
         (idle,) = [
             sym
             for sym in table.iter_symbols()
-            if "5board4idle" in sym.name and sym["st_info"]["type"] == "STT_FUNC"
+            if ("5board4idle" in sym.name or sym.name == "_Z10idleThreadv")
+            and sym["st_info"]["type"] == "STT_FUNC"
         ]
         lo = idle["st_value"] & ~1
         hi = lo + idle["st_size"]
@@ -145,7 +146,7 @@ def device(version, role, console=None, probe=None):
                         raise RuntimeError(proc.returncode)
                     command = (
                         wait_gateway(proc, image)
-                        if (version, role) == ("rust", "gateway")
+                        if role == "gateway" and version in ("rust", "cpp-uart", "fmt")
                         else None
                     )
                     try:

@@ -56,14 +56,14 @@ impl State {
         self.drain()
     }
     fn drain(&mut self) -> usize {
-        while self.0.pending() && input(0x3fd) & 1 != 0 {
+        while self.0.pending() && rx_ready() {
             if let Some(id) = receive_bytes(&mut self.0) {
                 let t = &self.0.threads[id];
                 reply(t.stack.sp, t.io.done as u32);
             }
         }
         // Re-enable receive interrupts as soon as a new buffer is posted.
-        out(0x3f9, self.0.pending() as u8);
+        arm_rx(self.0.pending());
         self.0.threads[self.current()].stack.sp
     }
 }

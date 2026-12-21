@@ -17,7 +17,7 @@ from run import FLAGS, TOOLS, sections
 sys.path.insert(0, str(TOOLS.parent.resolve()))
 from board import irrigation, layout
 
-OUT = Path("results/2026-12-21-routing")
+OUT = Path(os.environ.get("ROUTE_RESULTS", "results/2026-12-21-routing"))
 BUILD = Path("target/route-a-routing")
 ARM = BUILD / "libtinkertoy_rs.rlib"
 HOST = BUILD / "host/libtinkertoy_rs.rlib"
