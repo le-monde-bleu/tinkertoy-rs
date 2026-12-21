@@ -1,5 +1,13 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · 路线 A R14 异步资源生命周期
+
+R13 代码、实验记录和追踪文档已推送到 [d0be399](https://github.com/le-monde-bleu/tinkertoy-rs/commit/d0be399fdcff9b4dea97f3add5f52099c82d5b7d)。R14 保留按值采样路径，增加独占缓冲借用、停写凭证、归还检查与三类复用条件。已接入任务控制器和 ARM 可选探针。见 [R14 实现及对照](docs/route-a/R14.md)、[不变量 L1–L7](docs/route-a/INVARIANTS.md)和[实验归档](results/2026-12-22-lifecycle/)。
+
+三协议 × 两队列共检查 3188646 条长度六序列，无分歧。缺少终态时主动背压，只有在原缓冲返回并可关源时才允许重置恢复。定向覆盖迟到写入、错误归还、重复、丢失、重入及序号耗尽。主机默认和 fmt-http 各 72 项，全特性 74 项，ARM QEMU、IA-32 v86、C++ 对照和原路由矩阵通过。C++ 演示沿用 R13 的 UART 补丁副本。
+
+16 个默认镜像资源指标不变。启用通道后，ARM 客户端探针相对按值传递多用 1234–1334 B Flash。Tagged 每实例含单字节缓冲多 5 B，另外两种协议少 15 B，依赖专用端点及更强的设备约定。独立设备状态改为互斥枚举后比初版少 8 B。当前证据限于单缓冲、串行调用与软件设备。未验证物理 DMA、真实复位屏障或多个在途缓冲。
+
 ## 2026-12-21 · 路线 A R13 构件接口与状态所有权
 
 R12 已在 [49bf8d8](https://github.com/le-monde-bleu/tinkertoy-rs/commit/49bf8d882273fdcdc65bcfc5ed3ab1dc2d2ee5d8) 推送至 research/route-a。R13 将 ARM 和 IA-32 事件表及调度状态绑定到同一 Domain，封装 Gateway 任务数组，为采样器引入 RequestDomain。机器层和汇编未改。见[实现与复核](docs/route-a/R13.md)、[安全不变量台账](docs/route-a/INVARIANTS.md)和[归档](results/2026-12-21-owners/)。

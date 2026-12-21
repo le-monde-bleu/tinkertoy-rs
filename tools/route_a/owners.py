@@ -6,6 +6,8 @@ from pathlib import Path
 from run import FLAGS, TOOLS, sections
 
 OUT = Path("results/2026-12-21-owners")
+if "--r14" in sys.argv:
+    OUT = Path("results/2026-12-22-lifecycle")
 TMP = Path("target/owner-probes")
 
 
@@ -69,7 +71,9 @@ def probe():
 
 def diagnostics(lib):
     rows = []
-    for module in ["identity", "runtime", "request"]:
+    for module in ["identity", "runtime", "request"] + (
+        ["transfer"] if "--r14" in sys.argv else []
+    ):
         text = Path(f"src/{module}.rs").read_text(encoding="utf8")
         for code, block in re.findall(
             r"```compile_fail,(E\d+)\n(.*?)\s*/// ```", text, re.S
@@ -97,19 +101,24 @@ def diagnostics(lib):
                 if item.get("code") and item["level"] == "error"
             ]
             assert p.returncode and ids == [code], (module, code, ids, p.stderr)
+            span = next(
+                span
+                for item in map(json.loads, p.stderr.splitlines())
+                if item.get("code") and item["level"] == "error"
+                for span in item["spans"]
+                if span["is_primary"]
+            )
             rows.append(
                 [
                     module,
-                    (
-                        "w.save_current(4096)"
-                        if module == "runtime"
-                        else body.strip().splitlines()[-1].strip()
-                    ),
+                    path.read_text(encoding="utf8")
+                    .splitlines()[span["line_start"] - 1]
+                    .strip(),
                     code,
                     ids[0],
                 ]
             )
-    assert len(rows) == 5
+    assert len(rows) == (7 if "--r14" in sys.argv else 5)
     save("negative.csv", "module,statement,expected,observed", rows)
 
 
@@ -153,7 +162,9 @@ def host():
 
 def compare():
     """Compare behavior without assuming cross-version binary identity."""
-    prior = OUT.parent / "2026-12-21-machine"
+    prior = OUT.parent / (
+        "2026-12-21-owners" if "--r14" in sys.argv else "2026-12-21-machine"
+    )
 
     def rows(base, name):
         with (base / name).open(encoding="utf8") as fp:
@@ -212,12 +223,12 @@ def compare():
         "probe,configuration,before_flash_B,after_flash_B,delta_flash_B,static_B,before_object_B,after_object_B,delta_object_B",
         delta,
     )
-    assert len(rows(OUT, "negative.csv")) == 5
+    assert len(rows(OUT, "negative.csv")) == (7 if "--r14" in sys.argv else 5)
     assert all(r["expected"] == r["observed"] for r in rows(OUT, "negative.csv"))
     assert len(rows(OUT, "pairs.csv")) == 2
     assert all(int(r["divergent"]) == 0 for r in rows(OUT, "pairs.csv"))
     assert len(rows(OUT, "probe.csv")) == 4
-    print("R12 baseline and R13 component comparison PASS", len(delta))
+    print("baseline and component comparison PASS", len(delta))
 
 
 if __name__ == "__main__":

@@ -212,8 +212,43 @@ extern "C" fn child() {
     assert_eq!(core::hint::black_box(guard), [0x55u8; 16]);
     board::emit(&core::hint::black_box(*b"resume "));
 }
+#[cfg(all(target_os = "none", feature = "transfer-probe"))]
+#[path = "../tools/route_a/lease.rs"]
+#[allow(dead_code)]
+mod lease;
+#[cfg(all(target_os = "none", feature = "transfer-probe"))]
+#[inline(never)]
+fn transfer_probe() {
+    use tinkertoy_rs::{
+        request::Ring,
+        transfer::{Notice, OneShot, Phase, Refusal},
+    };
+    let mut storage = [0];
+    let mut a = lease::Sampler::<OneShot, Ring<()>>::new(&mut storage);
+    a.start().unwrap();
+    a.restart();
+    assert!(a.write(core::hint::black_box(41)) && a.stop() && a.release());
+    assert!(a.start() == Err(Refusal::Busy));
+    assert!(a.signal() == Notice::Queued);
+    assert!(!a.dispatch(|_, _| panic!()));
+    assert!(a.state() == (1, Phase::Free, None));
+    a.start().unwrap();
+    assert!(a.write(core::hint::black_box(42)));
+    assert!(a.signal() == Notice::Queued);
+    assert!(!a.dispatch(|_, _| panic!()));
+    assert!(a.stop() && a.release());
+    assert!(a.dispatch(|app, v| {
+        assert!(v == 42 && app.state() == (1, Phase::Free, Some(42)));
+        app.start().unwrap();
+    }));
+    assert!(a.cancel() && a.stop() && a.release() && a.reset());
+    board::emit(&core::hint::black_box(*b"R14 PASS\n"));
+}
+
 #[cfg(target_os = "none")]
 extern "C" fn parent() -> ! {
+    #[cfg(feature = "transfer-probe")]
+    transfer_probe();
     #[cfg(all(feature = "print-probe", not(feature = "stack-exp")))]
     {
         assert_eq!(board::print_test(), 1);

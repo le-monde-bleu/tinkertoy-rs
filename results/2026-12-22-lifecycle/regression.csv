@@ -1,0 +1,85 @@
+suite,observation
+arm,"gateway malformed, fragmented, three-request burst PASS"
+arm,monitor 50/51/30/29 PASS
+arm,rust dry
+arm,rust wet ack
+arm,rust empty
+arm,cpp-uart monitor pass
+arm,cpp-uart-idle actuator pass
+arm,rust monitor pass
+arm,rust actuator pass
+arm,"gateway malformed, fragmented, three-request burst PASS"
+arm,monitor 50/51/30/29 PASS
+arm,"SVC rollback, preempt, block, wake, retire and reuse x6 PASS"
+arm,"eval monitor stack bases PASS [(1256, 2280)]"
+arm,"eval actuator stack bases PASS [(1256, 2280)]"
+arm,"eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]"
+arm,"stack-exp monitor stack bases PASS [(88, 1112)]"
+arm,"stack-exp actuator stack bases PASS [(88, 1112)]"
+arm,"stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]"
+arm,gateway 1 PASS ms min=8.4584 median=8.4584 mean=8.4584 max=8.4584 sd=0.0000
+arm,gateway 10 PASS ms min=4.0749 median=5.4121 mean=5.4732 max=6.4396 sd=0.6836
+arm,three-board controller PASS
+arm,"dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+arm,"dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+arm,"dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+arm,"retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+arm,"retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+arm,"retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+arm,TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+arm,"Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS"
+arm,Monitor + Actuator boot PASS
+arm,"dry -> open, 50/51 -> wet -> close -> ACK PASS"
+arm,"duplicate close, 30/29, EMPTY, refill and ACK PASS"
+arm,"Gateway malformed, fragments, 3-frame burst and binary payload PASS"
+arm,extended checks PASS
+arm,"AAPCS32 Print.c vs Rust [b'-00123 0x00002a 0X7F 011 0b101 0000ABCD %\n', b'sta    ROM Q 255 1 -22 4 -7 0\n', b'42        \n', b'f F e E g G\n']"
+assembly,24 profiles match
+assembly,constraints verified
+assembly,"cpp2 {'flash': 300, 'static_ram': 32, 'msp': [24, 24, 24], 'steps': 28, 'sha256': 'b35c808c3c7917064b27cde3345613c3c45e3494f3d1b1bee8da133729c5a9a6'}"
+assembly,"cpp4 {'flash': 480, 'static_ram': 48, 'msp': [36, 36, 36], 'steps': 56, 'sha256': '6b26b8bf17d74ae7fbe88afbdff8df2863cd60cc2128218be735cb03d78bd23a'}"
+assembly,"rust2 {'flash': 656, 'static_ram': 44, 'msp': [112, 112, 112], 'steps': 28, 'sha256': '18ed8df7fb4f3b0c4c4b244748503a73c56a6e6e8bdf6910a90d890e56d22fd0'}"
+assembly,"rust4 {'flash': 704, 'static_ram': 60, 'msp': [144, 144, 144], 'steps': 56, 'sha256': '3686e4466d0013fa338acbe853f41d6a2c46805a4159f510d2146ca20dd94358'}"
+routes,route-a-routing/manual0 dry
+routes,route-a-routing/manual0 wet ack
+routes,route-a-routing/manual0 empty
+routes,route-a-routing/manual1 dry
+routes,route-a-routing/manual1 wet ack
+routes,route-a-routing/manual1 empty
+routes,route-a-routing/manual2 dry
+routes,route-a-routing/manual2 wet ack
+routes,route-a-routing/manual2 empty
+routes,route-a-routing/auto0 dry
+routes,route-a-routing/auto0 wet ack
+routes,route-a-routing/auto0 empty
+routes,route-a-routing/auto1 dry
+routes,route-a-routing/auto1 wet ack
+routes,route-a-routing/auto1 empty
+routes,route-a-routing/auto2 dry
+routes,route-a-routing/auto2 wet ack
+routes,route-a-routing/auto2 empty
+routes,route-a-routing/test0 dry
+routes,route-a-routing/test0 wet ack
+routes,route-a-routing/test0 empty
+routes,route-a-routing/test1 dry
+routes,route-a-routing/test1 wet ack
+routes,route-a-routing/test1 empty
+routes,route-a-routing/test2 dry
+routes,route-a-routing/test2 wet ack
+routes,route-a-routing/test2 empty
+host,default 72 PASS
+host,fmt-http 72 PASS
+host,all 74 PASS
+host,"paired manager PASS [['fifo', 'central', 732, 0, 52], ['fifo', 'domain', 774, 0, 52], ['priority', 'central', 906, 0, 52], ['priority', 'domain', 930, 0, 52]]"
+checks,Machine source inventory PASS
+checks,ELFs and SP replay PASS
+checks,Matched lifecycle PASS
+checks,R10/R11 and routing contracts PASS
+checks,baseline and component comparison PASS 40
+checks,"R14 model, client probes, negative diagnostics and QEMU evidence PASS"
+finalprobe,"R14 QEMU PASS {'flash': 17221, 'static_ram': 264, 'kernel': 880, 'users': [748, 136, 0, 0], 'sha256': '38aa7691af4739be3c7b23d94908373b52a02b3b03bfa3256887a7788eb239cb'}"
+transfer0,test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+transfer1,test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+transfer2,test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+lintfinal,Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.18s
+lintfinal,Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.86s

@@ -1,4 +1,4 @@
-"""From repo root: python tools/route_a/machine.py before|after|verify [--r13]."""
+"""From repo root: python tools/route_a/machine.py before|after|verify [--r13|--r14]."""
 
 import csv, hashlib, io, json, shutil, subprocess as sp, sys, tempfile, zipfile
 from pathlib import Path
@@ -13,6 +13,9 @@ OUT = Path("results/2026-12-21-machine")
 if "--r13" in sys.argv:
     BASE = "49bf8d882273fdcdc65bcfc5ed3ab1dc2d2ee5d8"
     OUT = Path("results/2026-12-21-owners")
+if "--r14" in sys.argv:
+    BASE = "d0be399fdcff9b4dea97f3add5f52099c82d5b7d"
+    OUT = Path("results/2026-12-22-lifecycle")
 ARM = "thumbv7m-none-eabi"
 FEATURES = dict(
     sensor="",
