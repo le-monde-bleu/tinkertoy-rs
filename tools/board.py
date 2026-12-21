@@ -211,8 +211,8 @@ def event(sock, expected, strict=False):
         return first + receive(sock, expected[1:])
 
 
-def irrigation(version):
-    strict = version == "cpp-uart-idle"
+def irrigation(version, *, route_test=False, strict=False):
+    strict = strict or route_test or version == "cpp-uart-idle"
     with device(version, "actuator") as a, device(version, "monitor") as m:
         for kind, sock in enumerate([m, a]):
             sock.settimeout(35)
@@ -227,6 +227,8 @@ def irrigation(version):
             image = Path("target", version, ("monitor", "actuator")[kind] + ".elf")
             if base != 0x20000000 + layout(image)[3][0][0]:
                 raise ValueError(hex(base))
+            if route_test:
+                receive(sock, b"R11+")
         m.sendall(message(3, 25))
         a.sendall(event(m, message(5), strict))
         print(version, "dry", flush=True)
@@ -235,6 +237,13 @@ def irrigation(version):
         a.sendall(event(m, message(6), strict))
         event(a, message(7), strict)
         print(version, "wet ack", flush=True)
+        if route_test:
+            m.sendall(message(3, 25))
+            a.sendall(receive(m, message(5)))
+            time.sleep(0.25)
+            m.sendall(message(3, 65))
+            a.sendall(receive(m, message(6)))
+            receive(a, message(7))
         a.sendall(message(4, 0))
         time.sleep(0.05)
         a.sendall(message(5))

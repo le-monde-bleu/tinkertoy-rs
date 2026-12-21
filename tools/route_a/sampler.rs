@@ -274,6 +274,17 @@ impl<R: Rule, Q: Queue<Packet<R::Key>>, S: Source<Packet<R::Key>>> Sampler<R, Q,
         let Some(p) = self.queue.pop() else {
             return false;
         };
+        self.commit(p)
+    }
+    // Test a shared completion path with the packet of another live instance.
+    #[allow(dead_code)]
+    pub fn forward_to(&mut self, target: &mut Self) -> bool {
+        let Some(p) = self.queue.pop() else {
+            return false;
+        };
+        target.commit(p)
+    }
+    fn commit(&mut self, p: Packet<R::Key>) -> bool {
         if !self.waiting || !self.rule.accept(p.key) {
             return false;
         }

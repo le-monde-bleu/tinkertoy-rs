@@ -6,6 +6,7 @@ use core::{
     mem::MaybeUninit,
     ptr::{addr_of_mut, read_volatile, write_volatile},
 };
+#[cfg(not(route_fixed))]
 use tinkertoy_rs::events::Registry;
 use tinkertoy_rs::{
     heap::{Heap, HEADER},
@@ -17,6 +18,11 @@ use tinkertoy_rs::{
 const MONITOR: u8 = 0;
 const ACTUATOR: u8 = 1;
 const GATEWAY: u8 = 2;
+// A closed event interface must be explicitly requested. The default ABI stays open.
+#[cfg(route_fixed)]
+const _: () = assert!(ROLE == ACTUATOR && !cfg!(route_replace));
+#[cfg(route_replace)]
+const _: () = assert!(ROLE == MONITOR || ROLE == ACTUATOR);
 const COUNT: usize = if matches!(ROLE, GATEWAY | 3) { 4 } else { 1 };
 #[derive(Clone, Copy)]
 #[repr(usize)]
@@ -112,6 +118,23 @@ extern "C" fn exit() -> ! {
     halt()
 }
 pub(super) extern "C" fn idle() -> ! {
+    #[cfg(route_test)]
+    {
+        // Only in separate test images. Slot 3 is idle at startup.
+        let entry = entries()[3];
+        require(call(0, 3, 1) == u32::MAX);
+        require(
+            call(12, 3, 0)
+                == if cfg!(any(route_replace, route_fixed)) {
+                    u32::MAX
+                } else {
+                    0
+                },
+        );
+        require(call(0, 3, entry) == if cfg!(route_fixed) { u32::MAX } else { 0 });
+        let marker = core::hint::black_box(*b"R11+");
+        require(emit(&marker));
+    }
     loop {
         unsafe { asm!("wfi") }
     }
@@ -137,6 +160,8 @@ extern "C" fn wet() {
     }
 }
 extern "C" fn open() {
+    #[cfg(route_test)]
+    require(call(12, 1, 0) == u32::MAX);
     if call(3, 0, 0) == 0 {
         call(1, 2, 0);
     } else {
@@ -200,6 +225,7 @@ pub(super) fn frame(top: usize, entry: usize) -> usize {
 
 pub(super) struct Device {
     scheduler: Schedule,
+    #[cfg(not(route_fixed))]
     handlers: Registry<4>,
     ticks: u16,
     level: u32,
@@ -208,11 +234,22 @@ pub(super) struct Device {
     pos: usize,
 }
 impl Device {
+    #[inline]
+    fn lookup(&self, id: Id) -> Option<usize> {
+        #[cfg(route_fixed)]
+        {
+            entries().get(id.0 as usize).copied()
+        }
+        #[cfg(not(route_fixed))]
+        {
+            self.handlers.lookup(id)
+        }
+    }
     pub(super) fn start(&self, id: Id, top: usize) -> usize {
-        frame(top, self.handlers.lookup(id).unwrap())
+        frame(top, self.lookup(id).unwrap())
     }
     pub(super) fn post(&mut self, id: Id, sp: usize) -> usize {
-        let Some(entry) = self.handlers.lookup(id) else {
+        let Some(entry) = self.lookup(id) else {
             return sp;
         };
         self.post_bound(id, entry, sp)
@@ -234,6 +271,8 @@ impl Mapper<Frame> for Device {
     fn route(&mut self, r: Request, f: &mut Frame) -> usize {
         let sp = f as *mut Frame as usize;
         let [_, a, b, _] = f.args;
+        #[cfg(route_fixed)]
+        let _ = b;
         match r {
             Request::Tick if ROLE == MONITOR => {
                 // Compare before increment so the common path need not
@@ -264,6 +303,9 @@ impl Mapper<Frame> for Device {
                     }
                 }
             }
+            #[cfg(route_fixed)]
+            Request::Service(0) => f.reply(u32::MAX),
+            #[cfg(not(route_fixed))]
             Request::Service(0) if ROLE != GATEWAY => {
                 let allowed = if ROLE == MONITOR {
                     [
@@ -285,6 +327,9 @@ impl Mapper<Frame> for Device {
                     && self.handlers.register(Id(a as u8), b as usize).is_ok();
                 f.reply(if ok { 0 } else { u32::MAX });
             }
+            #[cfg(any(route_fixed, route_replace))]
+            Request::Service(12) => f.reply(u32::MAX),
+            #[cfg(not(any(route_fixed, route_replace)))]
             Request::Service(12) => {
                 let ok = a < 4
                     && self
@@ -298,7 +343,7 @@ impl Mapper<Frame> for Device {
                     f.reply(u32::MAX);
                     return sp;
                 };
-                let Some(entry) = self.handlers.lookup(id) else {
+                let Some(entry) = self.lookup(id) else {
                     f.reply(u32::MAX);
                     return sp;
                 };
@@ -518,18 +563,26 @@ pub(super) fn make_gateway() -> Gateway {
     });
     Gateway(Workers::new(threads))
 }
-pub(super) fn make_device() -> Device {
-    require(stack_tops()[0] == bottom() + STACK);
-    let entries = if ROLE == MONITOR {
+fn entries() -> [usize; 4] {
+    if ROLE == MONITOR {
         [idle as usize, reader as usize, dry as usize, wet as usize]
     } else {
         [idle as usize, open as usize, alert as usize, close as usize]
-    };
+    }
+}
+pub(super) fn make_device() -> Device {
+    require(stack_tops()[0] == bottom() + STACK);
     Device {
         scheduler: Schedule::new(),
-        handlers: Registry::new(entries),
+        #[cfg(not(route_fixed))]
+        handlers: Registry::new(entries()),
         ticks: 0,
-        level: ROLE as u32,
+        // In SVC test images let idle issue its self-test before the first dry report.
+        level: if cfg!(route_test) && ROLE == MONITOR {
+            40
+        } else {
+            ROLE as u32
+        },
         gate: Gate::default(),
         buf: [0; 8],
         pos: 0,
