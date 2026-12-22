@@ -13,7 +13,7 @@ mod irq;
 use super::State;
 use crate::COUNT;
 #[cfg(event_image)]
-use crate::{Schedule, ROLE};
+use crate::{Control, Dispatch, ROLE};
 use core::{mem::MaybeUninit, ptr::addr_of_mut};
 use cpu::user_region;
 #[cfg(not(feature = "stack-exp"))]
@@ -22,7 +22,7 @@ pub(super) use cpu::{frame, idle, service};
 use hardware::{console, DataPort};
 use io::Serial;
 #[cfg(event_image)]
-use tt_event::events::Registry;
+use tt_execution::composition::{Controller, Dispatcher};
 #[cfg(not(lifecycle))]
 use tt_execution::runtime::*;
 use tt_memory::heap::HEADER;
@@ -40,10 +40,18 @@ pub(super) fn stack_tops() -> [usize; COUNT] {
     let arena = unsafe {
         core::slice::from_raw_parts_mut(addr_of_mut!(SPACE).cast::<u8>(), STRIDE * COUNT)
     };
-    let mut heap = crate::StackHeap::new(arena).unwrap();
-    core::array::from_fn(|_| {
-        let region = heap.allocate_fixed::<STACK>().unwrap();
-        addr_of_mut!(SPACE) as usize + region.offset() + STACK
+    reserve_stacks::<crate::StackHeap>(arena)
+}
+fn reserve_stacks<'a, P: tt_memory::heap::StackPool<'a, STACK>>(
+    arena: &'a mut [u8],
+) -> [usize; COUNT] {
+    let mut heap = P::open(arena).unwrap();
+    core::array::from_fn(|id| {
+        let region = heap.reserve().unwrap();
+        let offset = P::offset(&region);
+        // The port requires disjoint stack frames in task-index order.
+        require(offset == id * STRIDE + HEADER);
+        addr_of_mut!(SPACE) as usize + offset + STACK
     })
 }
 

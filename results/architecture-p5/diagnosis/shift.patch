@@ -1,0 +1,32 @@
+--- a/extensions/compact/src/lib.rs
++++ b/extensions/compact/src/lib.rs
+@@ -26,2 +26 @@
+-    active: [Id; 4],
+-    parents: [usize; 4],
++    frames: [(Id, usize); 4],
+@@ -36,2 +35 @@
+-            active: [Id(0); 4],
+-            parents: [0; 4],
++            frames: [(Id(0), 0); 4],
+@@ -47 +45 @@
+-        self.depth == 0 || (B && P::ahead(id, self.active[self.depth - 1]))
++        self.depth == 0 || (B && P::ahead(id, self.frames[self.depth - 1].0))
+@@ -52 +50,2 @@
+-        self.active[..self.depth].contains(&id) || self.waiting[..self.len].contains(&id)
++        self.frames[..self.depth].iter().any(|x| x.0 == id)
++            || self.waiting[..self.len].contains(&id)
+@@ -66,2 +65 @@
+-        self.active[self.depth] = id;
+-        self.parents[self.depth] = sp;
++        self.frames[self.depth] = (id, sp);
+@@ -73 +71 @@
+-        let parent = self.parents[self.depth];
++        let parent = self.frames[self.depth].1;
+@@ -86,3 +84 @@
+-            if i > best && i < self.len {
+-                self.waiting[i - 1] = self.waiting[i];
+-            }
++            if i>best && i<self.len {self.waiting[i-1]=self.waiting[i];}
+@@ -91 +87 @@
+-        self.active[self.depth] = id;
++        self.frames[self.depth] = (id, parent);

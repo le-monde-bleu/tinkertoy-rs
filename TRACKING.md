@@ -1,5 +1,9 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · P5 模块替换
+
+Monitor 和 Actuator 接入第二套下游实现，ARM 替换事件调度器、控制器、注册表、事件派发器和启动栈分配器，IA-32 保留静态栈。见[下游接入](docs/architecture/MODULES.md)、[追踪与回归](docs/architecture/TRACKING.md)、[P4 与 P5 对照](results/architecture-p5/delta.csv)及[两套实现对照](results/architecture-p5/compact/delta.csv)。
+
 ## 2026-12-22 · P4 独立系统组装
 
 四个系统独立选择应用与内核构件，脱离根包通过 ARM 和 IA-32 构建。20 个镜像的 73 项资源指标中 61 项不变、11 项降低、1 项因段填充增加 4 B。见[系统组装指南](docs/architecture/SYSTEMS.md)、[工程追踪与复测](docs/architecture/TRACKING.md)和[配对数据](results/architecture-p4/delta.csv)。

@@ -27,16 +27,18 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def live():
+def live(versions=("cpp-uart","rust"), *, include_gateway=True):
     """Without plugins or icount override. No padding, no retries."""
     from board import device, gateway, message, receive
     from measure import layout
 
     out = {}
 
-    for v in ["cpp-uart", "rust"]:
-        gateway(v, 1000)
-        out[v] = {"gateway": 1000}
+    for v in versions:
+        out[v] = {}
+        if include_gateway:
+            gateway(v, 1000)
+            out[v]["gateway"]=1000
         for role in ["monitor", "actuator"]:
             version = "cpp-uart-idle" if role == "actuator" and v == "cpp-uart" else v
             image = Path("target", version, role + ".elf")

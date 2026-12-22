@@ -71,10 +71,15 @@ if __name__ == "__main__":
     parser.add_argument("role", nargs="?", choices=roles)
     parser.add_argument("--arch", choices=("arm", "ia32"))
     parser.add_argument("--lint", action="store_true")
+    parser.add_argument(
+        "--compact", action="store_true", help="select the external event modules"
+    )
     args = parser.parse_args()
+    if args.compact and args.role not in ("monitor", "actuator"):
+        parser.error("--compact requires monitor or actuator")
     targets = {"arm": ARM, "ia32": PC}
     for name in [args.role] if args.role else roles:
         for arch in [targets[args.arch]] if args.arch else targets.values():
-            image = build(name, arch, lint=args.lint)
+            image = build(name, arch, "compact" if args.compact else "", lint=args.lint)
             if not args.lint:
                 print(image, flush=True)

@@ -7,6 +7,7 @@ name = "image-monitor"
 version = "0.1.0"
 dependencies = [
  "tt-api",
+ "tt-compact",
  "tt-event",
  "tt-execution",
  "tt-memory",
@@ -18,6 +19,14 @@ dependencies = [
 [[package]]
 name = "tt-api"
 version = "0.1.0"
+
+[[package]]
+name = "tt-compact"
+version = "0.1.0"
+dependencies = [
+ "tt-interfaces",
+ "tt-memory",
+]
 
 [[package]]
 name = "tt-event"

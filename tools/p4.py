@@ -37,9 +37,13 @@ def run(write):
     p1.compare(write, OUT, BASE, old, ("p3_B", "p4_B"))
     check(OUT / "after/ia32")
     p3.acceptance(write, OUT, "P4", p3.OUT / "acceptance/ports")
+    symbols(write, OUT, "P4")
+
+
+def symbols(write, out, phase):
     rows = ["image,application,heap,arm_print"]
 
-    for image in (OUT / "after").rglob("*.elf"):
+    for image in (out / "after").rglob("*.elf"):
         with image.open("rb") as f:
             elf = p1.ELFFile(f)
             symbols = {
@@ -71,16 +75,16 @@ def run(write):
             printing = image.parent.name not in ("ia32", "stack-exp")
             assert any("5print7service" in sym for sym in symbols) == printing, image
             rows.append(
-                f"{image.relative_to(OUT / 'after').as_posix()},{role},{int(heap)},{int(printing)}"
+                f"{image.relative_to(out / 'after').as_posix()},{role},{int(heap)},{int(printing)}"
             )
     assert len(rows) == 21
     report = "\n".join(rows[:1] + sorted(rows[1:])) + "\n"
-    path = OUT / "symbols.csv"
+    path = out / "symbols.csv"
     if write:
         path.write_text(report, encoding="utf8", newline="\n")
     assert path.read_text() == report
     print(
-        "P4 PASS: 20 images, entry points, selected callbacks, heap and ARM print service"
+        f"{phase} PASS: 20 images, entry points, selected callbacks, heap and ARM print service"
     )
 
 

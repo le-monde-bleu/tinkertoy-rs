@@ -1,6 +1,6 @@
 use super::*;
-use crate::{Schedule, ROLE};
-use tt_event::events::Registry;
+use crate::{Control, Dispatch, ROLE};
+use tt_execution::composition::{Controller, Dispatcher};
 use tt_execution::runtime::Id;
 fn finish_event() -> ! {
     call(2, 0, 0);
@@ -19,8 +19,7 @@ mod events;
 #[cfg(event_image)]
 use events::*;
 pub struct State {
-    tasks: Schedule,
-    handlers: Registry<4>,
+    tasks: Control,
     level: u32,
     #[cfg(actuator)]
     gate: Gate,
@@ -34,8 +33,7 @@ impl State {
         write(&message(ROLE as u16, (top(0) - SIZE) as u32));
         (
             Self {
-                tasks: Schedule::new(),
-                handlers: Registry::new(entries),
+                tasks: Control::new(entries),
                 level: ROLE as u32,
                 #[cfg(actuator)]
                 gate: Gate::default(),
@@ -50,9 +48,9 @@ impl State {
         0
     }
     fn post(&mut self, sp: usize, id: Id) -> usize {
-        match self.tasks.post(id, sp).unwrap() {
-            Some(k) => frame(sp, self.handlers.lookup(k).unwrap()),
-            None => sp,
+        match Dispatch::post(&mut self.tasks, id, sp) {
+            Ok(Some(entry)) => frame(sp, entry),
+            _ => sp,
         }
     }
     pub fn tick(&mut self, sp: usize) -> usize {
@@ -86,18 +84,23 @@ impl State {
         let result = match r.code {
             #[cfg(monitor)]
             0 if r.a == 1 && [reader as usize, reader_wet as usize].contains(&r.b) => {
-                self.handlers.register(Id(1), r.b).unwrap();
+                self.tasks.replace(Id(1), r.b).unwrap();
                 0
             }
             1 if (1..=3).contains(&r.a) => {
-                reply(sp, 0);
-                return self.post(sp, Id(r.a as u8));
+                match Dispatch::post(&mut self.tasks, Id(r.a as u8), sp) {
+                    Ok(entry) => {
+                        reply(sp, 0);
+                        return entry.map_or(sp, |e| frame(sp, e));
+                    }
+                    Err(_) => u32::MAX,
+                }
             }
             2 => {
                 let (parent, next) = self.tasks.complete().unwrap();
                 return match next {
                     None => parent,
-                    Some(id) => frame(parent, self.handlers.lookup(id).unwrap()),
+                    Some(id) => frame(parent, Dispatch::resume(&self.tasks, id)),
                 };
             }
             3 => self.level,

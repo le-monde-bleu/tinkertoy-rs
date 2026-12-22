@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "tt-compact"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+tt-interfaces = { path = "../../interfaces" }
+tt-memory = { path = "../../components/memory" }
+
+[dev-dependencies]
+tt-scheduler = { path = "../../components/scheduler" }
+tt-execution = { path = "../../components/execution" }
+tt-event = { path = "../../components/event" }
+tt-task = { path = "../../components/task" }

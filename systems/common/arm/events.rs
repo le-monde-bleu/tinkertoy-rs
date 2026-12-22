@@ -1,8 +1,7 @@
 //! Shared-stack event service map and controller.
 use super::*;
 pub(crate) struct Device {
-    scheduler: Schedule,
-    handlers: Registry<4>,
+    control: Control,
     #[cfg(monitor)]
     ticks: u16,
     level: u32,
@@ -13,18 +12,11 @@ pub(crate) struct Device {
 }
 impl Device {
     pub(crate) fn start(&self, id: Id, top: usize) -> usize {
-        frame(top, self.handlers.lookup(id).unwrap())
+        frame(top, Dispatch::resume(&self.control, id))
     }
     pub(crate) fn post(&mut self, id: Id, sp: usize) -> usize {
-        let Some(entry) = self.handlers.lookup(id) else {
-            return sp;
-        };
-        self.post_bound(id, entry, sp)
-    }
-    fn post_bound(&mut self, id: Id, entry: usize, sp: usize) -> usize {
-        match self.scheduler.post(id, sp) {
-            Ok(Some(event)) if event == id => frame(sp, entry),
-            Ok(Some(event)) => self.start(event, sp),
+        match Dispatch::post(&mut self.control, id, sp) {
+            Ok(Some(entry)) => frame(sp, entry),
             Ok(None) => sp,
             Err(_) => {
                 console(b"FULL");
@@ -85,15 +77,11 @@ impl Mapper<Frame> for Device {
                 };
                 let ok = a < 4
                     && allowed.contains(&(b as usize))
-                    && self.handlers.register(Id(a as u8), b as usize).is_ok();
+                    && self.control.replace(Id(a as u8), b as usize).is_ok();
                 f.reply(if ok { 0 } else { u32::MAX });
             }
             Request::Service(12) => {
-                let ok = a < 4
-                    && self
-                        .handlers
-                        .unregister(Id(a as u8), |id| self.scheduler.busy(id))
-                        .is_ok();
+                let ok = a < 4 && self.control.remove(Id(a as u8)).is_ok();
                 f.reply(if ok { 0 } else { u32::MAX });
             }
             Request::Service(1) => {
@@ -101,15 +89,19 @@ impl Mapper<Frame> for Device {
                     f.reply(u32::MAX);
                     return sp;
                 };
-                let Some(entry) = self.handlers.lookup(id) else {
-                    f.reply(u32::MAX);
-                    return sp;
+                return match Dispatch::post(&mut self.control, id, sp) {
+                    Ok(entry) => {
+                        f.reply(0);
+                        entry.map_or(sp, |e| frame(sp, e))
+                    }
+                    Err(_) => {
+                        f.reply(u32::MAX);
+                        sp
+                    }
                 };
-                f.reply(0);
-                return self.post_bound(id, entry, sp);
             }
             Request::Service(2) => {
-                let (parent, next) = self.scheduler.complete().unwrap();
+                let (parent, next) = self.control.complete().unwrap();
                 // Return a plan so a sibling never overwrites the live &mut Frame.
                 return parent | next.map_or(0, |id| id.0 as usize);
             }
@@ -126,8 +118,7 @@ pub(crate) fn make_device() -> Device {
     require(stack_tops()[0] == bottom() + STACK);
     let entries = entries(idle as usize);
     Device {
-        scheduler: Schedule::new(),
-        handlers: Registry::new(entries),
+        control: Control::new(entries),
         #[cfg(monitor)]
         ticks: 0,
         level: ROLE as u32,

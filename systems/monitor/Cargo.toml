@@ -15,6 +15,7 @@ test = false
 bench = false
 
 [dependencies]
+tt-compact = { path = "../../extensions/compact", optional = true }
 tt-api = { path = "../../api" }
 tt-monitor = { path = "../../applications/monitor" }
 tt-memory = { path = "../../components/memory" }
@@ -24,6 +25,7 @@ tt-execution = { path = "../../components/execution" }
 tt-event = { path = "../../components/event" }
 
 [features]
+compact = ["dep:tt-compact"]
 stack-exp = []
 ram-vectors = []
 alloc = ["tt-task/alloc"]

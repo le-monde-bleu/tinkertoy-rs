@@ -38,6 +38,12 @@ for role in sorted(roles):
             shutil.copytree(
                 folder, root / folder, ignore=shutil.ignore_patterns("target")
             )
+        if "tt-compact" in packages:
+            shutil.copytree(
+                "extensions/compact",
+                root / "extensions/compact",
+                ignore=shutil.ignore_patterns("target"),
+            )
         for path in [
             "bindings/" + role + ".rs",
             "tools/system_build.py",

@@ -1,5 +1,64 @@
 # 构件化架构重构追踪
 
+## 2026-12-22 · P5 模块替换
+
+基线为已推送的 [P4 提交 627ce25](https://github.com/le-monde-bleu/tinkertoy-rs/commit/627ce259c1adf965e46047d9c3cea8cab6c7e174)。[接口与接入指南](MODULES.md) · [测试摘录](../../results/architecture-p5/acceptance/checks.txt) · [P4 与 P5 默认配置](../../results/architecture-p5/delta.csv) · [P5 两套实现](../../results/architecture-p5/compact/delta.csv)
+
+### 过程、所有权与行为
+
+1. P4 的事件系统直接持有具体调度器和 Registry，ARM 启动代码直接调用 Heap。P5 用 const 泛型把调度器、注册表和控制器的槽数关联起来，两个端口选择同一组类型。下游 [tt-compact](../../extensions/compact/src/lib.rs) 通过正常 Cargo 依赖接入。仅在开发依赖中引用默认事件引擎进行对照。
+2. 默认系统组合 Managed、Registry、Sensor 或 Valve、Direct、Heap。第二套组合 Counted、Slots、Scan、Eager、Bitmap。默认调度在入队时维护次序，Scan 在完成事件时扫描等待槽。默认控制器查询调度器，Counted 缓存忙位。Direct 在调度后解析回调，Eager 先取候选入口，排队事件在执行前重新解析。容量统一为包含 idle 的 4 个注册槽、4 个等待位置、最多 4 层活动帧。
+3. 修正拒绝语义。原 ARM 的投递服务可先回复成功再发现等待队列已满，IA-32 同一路径对拒绝结果调用 unwrap。现在两端的服务 1 对拒绝返回 u32::MAX，不创建帧。中断投递失败保留原栈指针。正常负载行为沿用 P4。两端服务号、白名单和异常入口保持原有平台差异。
+4. ARM 启动栈使用 StackPool。默认四个系统都经过栈布局检查，替换实现实际用于 Monitor 和 Actuator。Bitmap 保留原头部布局，验证偏移后再交给平台。IA-32 原本静态预留栈，本阶段在该端口替换四个事件模块。下游队列与任务属性另在主机线程控制器测试中验证。Gateway 的 Workers、Lifecycle 的动态线程控制器和动态堆没有整套替换。
+5. [unsafe 审计](../../results/architecture-p5/audit/unsafe.csv)从 P4 的 5481 行扩至 5874 行，含下游库源码。unsafe 关键字行、块覆盖行和总覆盖行保持 59、56、90。事件模块能影响回调和恢复计划，仍需信任其遵守行为契约。容量匹配和 Safe Rust 不保证实现自身的调度正确性。
+
+### 回归与问题定位
+
+- 根工作区四组测试累计 211 次通过，含重复用例。另有两个外部实例、15 包依赖核对、28 次独立检查、7 个未声明依赖反例，以及无根包和无其他应用的 8 次独立构建。默认和 compact 镜像均通过 Clippy，两个工作区和系统入口通过格式检查。
+- [下游测试](../../extensions/compact/tests/conformance.rs)六项通过。两种整套组合对照和四种单模块对照各执行 128 轮，每轮 256 步，共 196608 步。每一步对照返回值、注册项和忙状态。覆盖满队列、重复事件、忙注销、回调替换、初始化回滚、跨池释放及复用。另以相同输入单换排序策略，确认协作调度下下一事件分别是 2 和 3。线程测试固定调度器，逐项替换就绪队列和任务属性，检查运行、就绪、阻塞及回收状态。
+- [四个下游编译反例](../../tools/p5_negative.py)各有可编译正例，缺调度器、缺派发器、注册容量不匹配触发 E0277，重复释放同一凭据触发 E0382。原 9 组编译反例及其对照也通过。修正审计脚本迁移时遗留的语法错误后完整重跑组合、FIFO、编译反例及协议检查。
+- 原 C++ 24 组调度对照、[24 项行为探针](../../results/architecture-p5/audit/cases.csv)、2/4 任务 FIFO、生命周期对照均通过。两条协议路径各 532480 项，接受 41333、拒绝 491147。复用已构建的 C++ UART 与 idle 修正版及 eval 对照。默认镜像严格负载每侧 3 次读数、32 个阀门周期和 1000 次网关请求。ARM 六种生命周期、堆记录、打印和向量探针通过。IA-32 七个镜像经指令检查并在 v86 运行，动态和保留策略各三次。
+- FreeRTOS 和 Zephyr 重建并逐字节核对 P3 存档，连同 IA-32 通过边界、三板联动及各 1000 次请求。compact 在 ARM 复用相同的 3 次读数、32 周期及严格灌溉联动。PC 复用同一串口用例，仅替换两个事件镜像。历史活动栈归档仅回放，本轮用模拟器 SRAM 水位，不推断实板时延。
+
+### 资源与优化
+
+按 P4 相同的目标、编译档位、栈预算和应用输入，直接回放已提交的 P4 镜像。20 个默认镜像 73 项指标中 55 项不变、16 项增大、2 项减小。下表单位均为字节。ARM 的静态 RAM、预留栈区和 PSP 最大值在 P4、P5 默认和对应下游实现间一致。
+
+| ARM | Flash P4 → P5 默认 → compact | 静态 RAM | 栈区 | MSP P4 → 默认 → compact | 最大 PSP |
+|---|---:|---:|---:|---:|---:|
+| Monitor | 5663 → 5717 → 5353 | 72 | 1040 | 168 → 184 → 144 | 280 |
+| Actuator | 5007 → 5239 → 4541 | 72 | 1040 | 104 → 104 → 80 | 184 |
+| Gateway | 7412 → 7424 | 120 | 4160 | 320 → 320 | 256 |
+| Gateway fmt | 10584 → 10596 | 120 | 4160 | 320 → 320 | 432 |
+
+ARM 的 stack-exp 三镜像 Flash 分别增加 28、210、12 B，六种 Lifecycle 增加 16–20 B，堆记录与 P4 一致。默认 Actuator 的 Flash 增加 232 B，Monitor 的 MSP 增加 16 B。默认构建保留原调度策略供比较。此次还改变了投递拒绝处理和栈布局校验，不能把所有增量都归因于 trait。
+
+| IA-32 | PT_LOAD 文件字节 P4 → 默认 → compact | PT_LOAD 装载字节 P4 → 默认 → compact |
+|---|---:|---:|
+| Monitor | 6630 → 3961 → 3873 | 37554 → 34885 → 34805 |
+| Actuator | 3537 → 3649 → 3689 | 34469 → 34581 → 34613 |
+
+其余五个 IA-32 默认镜像的两项指标均不变。Monitor 默认版的 .text 减少 2272 B，.rodata 减少 397 B。P4 符号表中可见 Id 的 Debug 和格式化函数，本轮拒绝路径显式处理错误后这些符号消失。未对该默认版变化逐函数消融。
+
+[下游 IA-32 Monitor 消融](../../results/architecture-p5/diagnosis/stages.csv)保留了三版数据。第一版使用 copy_within 移动等待区，文件段 8264 B，检测到 5 个 core 格式化函数。仅改为四槽有界移动降至 3889 B，相关符号归零。随后将活动编号和父栈指针分开存放，降至 3873 B。两步合计使 ARM 两个事件镜像的静态 RAM 从初版 88 B 回到 72 B。中间版只做构建和分段诊断。首版和最终版均跑过应用回归。复建诊断版本时，在两份独立的 P5 副本各自用 git apply --unidiff-zero 应用该目录的 initial.patch 或 shift.patch，再构建 monitor --arch ia32 --compact。
+
+### 复测方法
+
+沿用 P4 下节的默认回归命令，生命周期的写入和离线复核均改用 --p5，跳过末尾的 P4 capture 及路径消融。此次把 parity 拆成相同的 demo-corrected、probes、console 和 ia32 子命令。完成默认测试后执行以下步骤。最后三行可离线复核已保存结果。capture 会写入当前 P5 存档。
+
+~~~powershell
+cargo fmt --manifest-path extensions/compact/Cargo.toml --check
+cargo test --manifest-path extensions/compact/Cargo.toml --offline --locked
+cargo clippy --manifest-path extensions/compact/Cargo.toml --all-targets --offline --locked -- -D warnings
+python tools/p5_negative.py
+python tools/p5.py capture
+python tools/p5_variants.py build
+python tools/p5_variants.py capture
+python tools/p5.py check
+python tools/p5_variants.py check
+python tools/p5_diagnosis.py check
+~~~
+
 ## 2026-12-22 · P4 独立系统组装工程
 
 基线为 [P3 提交 6d9075e](https://github.com/le-monde-bleu/tinkertoy-rs/commit/6d9075ecea77bd0b63fa785204cecf5ff82a8205)。[组装指南](SYSTEMS.md) · [测试摘录](../../results/architecture-p4/acceptance/checks.txt) · [资源对照](../../results/architecture-p4/delta.csv) · [链接检查](../../results/architecture-p4/symbols.csv)

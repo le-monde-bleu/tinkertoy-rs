@@ -222,7 +222,7 @@ def event(sock, expected, strict=False):
 
 
 def irrigation(version):
-    strict = version in ("cpp-uart-idle", "demo-corrected", "rust")
+    strict = version in ("cpp-uart-idle", "demo-corrected", "rust", "p5-arm")
     with device(version, "actuator") as a, device(version, "monitor") as m:
         for kind, sock in enumerate([m, a]):
             sock.settimeout(35)

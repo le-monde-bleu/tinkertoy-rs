@@ -1,12 +1,7 @@
 //! Static event registration with idle reserved at zero.
 //! Changing the binding of a running event affects its next invocation.
+pub use tt_interfaces::modules::RegisterError;
 use tt_interfaces::Id;
-#[derive(Debug, PartialEq, Eq)]
-pub enum RegisterError {
-    Invalid,
-    Busy,
-    Missing,
-}
 pub struct Registry<const N: usize> {
     entries: [usize; N],
 }
@@ -47,5 +42,20 @@ impl<const N: usize> Registry<N> {
         }
         self.entries[id.0 as usize] = 0;
         Ok(())
+    }
+}
+
+impl<const N: usize> tt_interfaces::modules::Table<N> for Registry<N> {
+    fn new(entries: [usize; N]) -> Self {
+        Self::new(entries)
+    }
+    fn lookup(&self, id: Id) -> Option<usize> {
+        self.lookup(id)
+    }
+    fn register(&mut self, id: Id, entry: usize) -> Result<(), RegisterError> {
+        self.register(id, entry)
+    }
+    fn unregister(&mut self, id: Id, busy: impl FnOnce(Id) -> bool) -> Result<(), RegisterError> {
+        self.unregister(id, busy)
     }
 }

@@ -163,3 +163,43 @@ impl<'a, const A: usize> Heap<'a, crate::memory::Constant<A>> {
         self.allocate_aligned(SIZE)
     }
 }
+
+/// Fixed-size boot stacks. Offsets are relative to the supplied arena.
+/// Tickets are consumed on release, and a foreign ticket must be returned.
+pub trait StackPool<'a, const SIZE: usize>: Sized {
+    type Ticket;
+    fn open(arena: &'a mut [u8]) -> Option<Self>;
+    fn reserve(&mut self) -> Option<Self::Ticket>;
+    fn offset(ticket: &Self::Ticket) -> usize;
+    fn release(&mut self, ticket: Self::Ticket) -> Result<(), Self::Ticket>;
+    fn initialize<T>(
+        &mut self,
+        init: impl FnOnce(usize) -> Option<T>,
+    ) -> Option<(Self::Ticket, T)> {
+        let ticket = self.reserve()?;
+        match init(Self::offset(&ticket)) {
+            Some(value) => Some((ticket, value)),
+            None => {
+                assert!(self.release(ticket).is_ok());
+                None
+            }
+        }
+    }
+}
+impl<'a, const SIZE: usize, const A: usize> StackPool<'a, SIZE>
+    for Heap<'a, crate::memory::Constant<A>>
+{
+    type Ticket = Region<'a>;
+    fn open(arena: &'a mut [u8]) -> Option<Self> {
+        Self::new(arena)
+    }
+    fn reserve(&mut self) -> Option<Self::Ticket> {
+        self.allocate_fixed::<SIZE>()
+    }
+    fn offset(ticket: &Self::Ticket) -> usize {
+        ticket.offset()
+    }
+    fn release(&mut self, ticket: Self::Ticket) -> Result<(), Self::Ticket> {
+        self.free(ticket)
+    }
+}
