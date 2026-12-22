@@ -12,19 +12,16 @@ OUT = Path("results/2026-12-22-modules")
 if os.getenv("ROUTE_R16"):
     OUT = archive_stage.OUT
 SRC = Path("tools/route_a/modules")
-names = ["table", "fixed", "scan", "fifo", "pool"]
+import sys
+
+sys.path.insert(0, "sdk")
+from catalog import MODULES, module_types
+
+names = list(MODULES)
 
 
 def assembly(bits, q, p):
-    r, t, s, f, b = bits
-    sel = [
-        "table::Sparse" if r else "tinkertoy_rs::events::Registry<3>",
-        "fixed::Fixed" if t else "Dynamic",
-        "scan::Scan" if s else "tinkertoy_rs::scheduler::Multi<2,4,true>",
-        f"fifo::Circular<Job,{q}>" if f else "tinkertoy_rs::request::Shift<Job>",
-        f"pool::Bitmap<{p}>" if b else "Slots",
-    ]
-    reg, ctrl, sched, fifo, buf = sel
+    reg, ctrl, sched, fifo, buf = module_types(bits, q, p)
     return f"""type Input=Inbox<{reg},{fifo},{buf}>;
 type Control={ctrl}<{sched}>;
 #[cfg(not(target_os="none"))]const QUEUE:usize={q};
@@ -39,7 +36,15 @@ def build(flags, folder):
     base = flags + ["-Dwarnings", "--extern", f"tinkertoy_rs={lib}", "-L", folder]
     for name in names:
         sp.run(
-            base + ["--crate-type=rlib", SRC / (name + ".rs"), "--out-dir", folder],
+            base
+            + [
+                "--crate-type=rlib",
+                "--crate-name",
+                name,
+                Path("components") / name / "src/lib.rs",
+                "--out-dir",
+                folder,
+            ],
             check=True,
         )
     return base

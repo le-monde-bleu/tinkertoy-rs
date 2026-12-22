@@ -98,7 +98,7 @@ if __name__ == "__main__":
             if test and (role == "monitor" or (role == "actuator" and version == "rust")):
                 cmd += ["-icount", "shift=3,sleep=off"]
             if version == "ia32":
-                cmd = ["node", "ia32/bridge.mjs", role, str(p)]
+                cmd = ["node", "platforms/ia32/bridge.mjs", role, str(p)]
             proc = sp.Popen(cmd, **args)
             stack.callback(stop, proc)
         time.sleep(1)

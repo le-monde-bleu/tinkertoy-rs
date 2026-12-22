@@ -51,9 +51,9 @@ sp.run(
 )
 for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
     opts = (
-        ["ia32/kernel.rs"]
+        ["platforms/ia32/kernel.rs"]
         if name == "kernel"
-        else ["ia32/apps.rs", "--cfg", name, "-Ctarget-feature=-sse,-sse2"]
+        else ["platforms/ia32/apps.rs", "--cfg", name, "-Ctarget-feature=-sse,-sse2"]
     )
     sp.run(
         flags
@@ -63,7 +63,7 @@ for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
             "tinkertoy_rs=target/ia32/libtinkertoy_rs.rlib",
             "-Clinker=rust-lld",
             "-Clinker-flavor=ld.lld",
-            "-Clink-arg=-Tia32/link.ld",
+            "-Clink-arg=-Tplatforms/ia32/link.ld",
             "-o",
             out / (name + ".elf"),
         ],
@@ -89,20 +89,20 @@ sp.run(
 for name in ["dynamic", "retained"]:
     sp.run(
         dyn
-        + ["ia32/apps.rs", "--cfg", "lifecycle", "--cfg", "dynamic"]
+        + ["platforms/ia32/apps.rs", "--cfg", "lifecycle", "--cfg", "dynamic"]
         + (["--cfg", "retained"] if name == "retained" else [])
         + [
             "--extern",
             f"tinkertoy_rs={lib}",
             "-Clinker=rust-lld",
             "-Clinker-flavor=ld.lld",
-            "-Clink-arg=-Tia32/link.ld",
+            "-Clink-arg=-Tplatforms/ia32/link.ld",
             "-o",
             out / (name + ".elf"),
         ],
         check=True,
     )
 if "--build" not in sys.argv:
-    sp.run(["node", "ia32/policies.mjs"], check=True, timeout=100)
-    sp.run(["node", "ia32/test.mjs"], check=True, timeout=40)
+    sp.run(["node", "platforms/ia32/policies.mjs"], check=True, timeout=100)
+    sp.run(["node", "platforms/ia32/test.mjs"], check=True, timeout=40)
     sp.run([sys.executable, "tools/pc_test.py"], check=True, timeout=120)

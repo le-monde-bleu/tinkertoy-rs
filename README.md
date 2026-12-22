@@ -1,5 +1,9 @@
 # Tinkertoy-RS
 
+[当前项目架构与验收](docs/route-a/ARCHITECTURE.md) · [五类应用](apps/) · [独立构件库](components/) · [统一配置入口](sdk/catalog.py) · [平台适配](platforms/)
+
+在仓库根目录用 `python sdk/compose.py catalog` 查看可选构件，用 `python sdk/compose.py plan apps/pipeline --platform ia32` 查看组装结果。目标可选 arm、ia32，默认 arm。
+
 [从独立应用包构建内核](docs/route-a/DEVELOPER.md) · [应用示例](apps/) · [R17 独立开发验收](docs/route-a/R17.md)
 
 [路线 A 的研究问题与 R10–R19 工程方案](docs/route-a/研究相关工作综述.md) · [文献证据](docs/route-a/文献阅读索引.md) · [动机实验](docs/route-a/工程工作索引.md)
@@ -10,9 +14,9 @@
 
 | 装配入口 | 执行模型 | 观察什么 |
 |---|---|---|
-| [Monitor](examples/sensor.rs) | 共享栈、优先级抢占 | 低于 30% 后告警，直到高于 50% 才解除 |
-| [Actuator](examples/actuator.rs) | 共享栈、协作式先进先出 | 开关阀顺序、关阀确认、缺水告警 |
-| [Gateway](examples/gateway.rs) | 独立栈、三个翻译线程和一个空闲线程 | 32 字节请求、部分接收、唤醒和 HTTP 响应 |
+| [Monitor](platforms/arm/sensor.rs) | 共享栈、优先级抢占 | 低于 30% 后告警，直到高于 50% 才解除 |
+| [Actuator](platforms/arm/actuator.rs) | 共享栈、协作式先进先出 | 开关阀顺序、关阀确认、缺水告警 |
+| [Gateway](platforms/arm/gateway.rs) | 独立栈、三个翻译线程和一个空闲线程 | 32 字节请求、部分接收、唤醒和 HTTP 响应 |
 
 ## 第五轮动态栈水位
 
@@ -37,7 +41,7 @@ python tools/console.py --test
 
 看到 dry、wet ack、empty 和成功退出，表示两台模拟板按预期交换了消息。Gateway 每次逐字节校验，任何不匹配都会中止。三个镜像在 target/rust 下。早期的 [单阈值示例](docs/PROTOTYPE.md) 仅供回归，运行 cargo run --example monitor 不会启动整板。
 
-手工操作用 `python tools/console.py`。该命令启动三台模拟板与 [Rust 控制器](examples/controller.rs)，输入 `exit` 退出。动态线程和 IA-32 验证分别使用独立镜像。运行扩展测试前按 [验证手册](docs/VALIDATION.md) 准备 i686 目标与 Node.js。
+手工操作用 `python tools/console.py`。该命令启动三台模拟板与 [Rust 控制器](platforms/arm/controller.rs)，输入 `exit` 退出。动态线程和 IA-32 验证分别使用独立镜像。运行扩展测试前按 [验证手册](docs/VALIDATION.md) 准备 i686 目标与 Node.js。
 
 ## 标准对照流程
 
@@ -67,12 +71,12 @@ tools/reference.py 从公开仓库导出固定版本。target/upstream 是浅克
 
 ## 修改入口
 
-- [服务 5](src/print.rs) 按上游 Print.h 的配置实现格式化输出。原版 Print.c 只用于对照，见[打印库许可](results/2026-12-18-ia32/PRINT-LICENSE.txt)。
-- [IA-32 内核](ia32/kernel.rs) 与 [入口](ia32/boot.s) 使用共享调度器和格式化器。运行 `python tools/ia32.py` 验证时钟抢占、用户态返回、串口中断和[动态调度策略](docs/PORTS.md)。
+- [服务 5](src/services/print.rs) 按上游 Print.h 的配置实现格式化输出。原版 Print.c 只用于对照，见[打印库许可](results/2026-12-18-ia32/PRINT-LICENSE.txt)。
+- [IA-32 内核](platforms/ia32/kernel.rs) 与 [入口](platforms/ia32/boot.s) 使用共享调度器和格式化器。运行 `python tools/ia32.py` 验证时钟抢占、用户态返回、串口中断和[动态调度策略](docs/PORTS.md)。
 
-- [kernel.rs](src/kernel.rs) 和 [runtime.rs](src/runtime.rs) 定义三套实际内核使用的队列、投递、阻塞和恢复逻辑。
-- [task.rs](src/task.rs)、[scheduler.rs](src/scheduler.rs) 和 [controller.rs](src/controller.rs) 提供可选的任务控制块、初始化、终结、多级调度以及短生命周期线程服务。
-- [memory.rs](src/memory.rs)、[overlay.rs](src/overlay.rs) 和 [heap.rs](src/heap.rs) 实现分配账本与对齐方式。
-- [board.ld](board.ld)、[switch.s](examples/board/switch.s) 和 [板级代码](examples/board/mod.rs) 定义异常向量、寄存器保存、串口及服务映射。
-- [wire.rs](src/wire.rs) 是原控制器的协议子集。修改它后用 cargo test 和 cargo test --features fmt-http 检查两种输出方式。
+- [kernel.rs](src/system/kernel.rs) 和 [runtime.rs](src/system/runtime.rs) 定义三套实际内核使用的队列、投递、阻塞和恢复逻辑。
+- [task.rs](src/tasks/task.rs)、[scheduler.rs](src/scheduling/scheduler.rs) 和 [controller.rs](src/tasks/controller.rs) 提供可选的任务控制块、初始化、终结、多级调度以及短生命周期线程服务。
+- [memory.rs](src/storage/memory.rs)、[overlay.rs](src/storage/overlay.rs) 和 [heap.rs](src/storage/heap.rs) 实现分配账本与对齐方式。
+- [board.ld](board.ld)、[switch.s](platforms/arm/board/switch.s) 和 [板级代码](platforms/arm/board/mod.rs) 定义异常向量、寄存器保存、串口及服务映射。
+- [wire.rs](src/services/wire.rs) 是原控制器的协议子集。修改它后用 cargo test 和 cargo test --features fmt-http 检查两种输出方式。
 

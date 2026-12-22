@@ -3,7 +3,7 @@
 import csv, os, subprocess as sp, sys
 from pathlib import Path
 
-options = {f"--r{i}": i for i in range(16, 20)}
+options = {f"--r{i}": i for i in range(16, 21)}
 selected = [a for a in sys.argv[1:] if a in options]
 if len(selected) > 1:
     raise SystemExit("choose one regression stage")
@@ -85,6 +85,10 @@ python tools/route_a/attribute18.py"""
 if level >= 19:
     checks = groups.pop("check")
     groups["exceptions"] = "python tools/route_a/trace19.py"
+    if level >= 20:
+        groups["platforms"] = "python tools/route_a/platform20.py"
+        groups["extension"] = "python tools/route_a/extension20.py"
+        checks += "\npython tools/route_a/platform20.py --check\npython tools/route_a/extension20.py --check"
     groups["delivery"] = "python tools/route_a/deliver19.py"
     groups["check"] = checks + "\npython tools/route_a/deliver19.py --check"
 for group in sys.argv[1:] or groups:

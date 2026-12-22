@@ -12,7 +12,7 @@ results.mkdir(exist_ok=True)
 gcc = next(root.glob("xpack-arm-*/bin/arm-none-eabi-g++.exe"), "arm-none-eabi-g++")
 cpp = "#include <sys/types.h>\n#include <cstring>\n#include <MemoryAllocator/BinaryBuddyAllocator.hpp>\n"
 rust = '#![no_std]\n#[path="memory_probe.rs"] mod memory;\n'
-(root / "memory_probe.rs").write_bytes(Path("src/memory.rs").read_bytes())
+(root / "memory_probe.rs").write_bytes(Path("src/storage/memory.rs").read_bytes())
 for levels in range(3, 12):
     nodes = 2**levels - 1
     bits = (nodes + 7) // 8

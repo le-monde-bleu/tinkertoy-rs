@@ -1,5 +1,7 @@
 # Safe Rust 重构与回归记录
 
+[R20 统一架构](route-a/ARCHITECTURE.md)与[台账 U1–U5](route-a/INVARIANTS.md)记录组件依赖、平台时钟和串口恢复条件。当前机器边界在 platforms，早期路径对应历史提交。
+
 [R19 仿真验收](route-a/R19.md)与[台账 V1–V4](route-a/INVARIANTS.md)记录恢复条件、中断计量和设备边界。未测实板时延或真实 DMA 停止。
 
 [R18 归因评估](route-a/R18.md)和[台账 A1–A5](route-a/INVARIANTS.md)记录共享域、借用和延迟复用的成立条件。实验负例与生产内核分开构建。

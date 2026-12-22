@@ -1,5 +1,14 @@
 # Tinkertoy Rust 复现追踪
 
+## 路线 A R20 · 统一平台与构件组装
+
+基线为已推送的 R19 42d8a69。见[架构与复现](docs/route-a/ARCHITECTURE.md)、[开发指南](docs/route-a/DEVELOPER.md)、[原始数据](results/route-a-architecture/)和[安全不变量](docs/route-a/INVARIANTS.md)。
+
+- src 按系统、任务、调度、存储、合同和服务归类。ARM、IA-32 和共享适配归入 platforms。应用进入 apps，五个独立模块移入 components。SDK 配置目录统一驱动构建和实验类型选择。
+- 新 Pipeline 直接组合注册表、任务控制器、调度器、队列和存储池。跨平台 10 对配置业务轨迹相同。外部队列另行通过两端测试，非法配置及缺失 trait 被拒绝。
+- 修复 IA-32 Sampler 的 PIT 被屏蔽和 Actuator 连续命令可能滞留的问题。56 条回归命令通过。194 项资源指标有 17 项变化，详见分平台对照。保留 IA-32 开销增加及 Gateway 波动。未测实板。
+- 新入口为 `python sdk/compose.py catalog`，复核命令为 `python tools/route_a/regress15.py --r20 check`。旧记录的文件位置和提交按当时源码解释。
+
 ## 2026-12-22 · 路线 A R19 仿真验收与交付
 
 R18 已提交并推送到 research/route-a 的 ebb4d86。R19 按可用设备条件完成[仿真交付](docs/route-a/R19.md)，附[论文实验材料](docs/route-a/R19-paper.md)、[原始归档](results/2026-12-22-delivery/)和[安全不变量](docs/route-a/INVARIANTS.md)。本机与虚拟机均未发现可用实板，硬件时间、真实设备停止和能耗未测。

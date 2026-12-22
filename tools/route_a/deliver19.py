@@ -3,13 +3,19 @@
 import csv, hashlib, json, platform, subprocess as sp, sys, gzip
 from pathlib import Path
 import io, re, zipfile
-from stage import R18, R19
+from stage import R18, R19, R20, OUT
 from trace19 import ROOT, CASES, IRQ, summarize, segments
 
 from measure import ELFFile
 
-PAPER = R19 / "paper"
-PIN = "ebb4d865347d8163c8aa159064131ad084471675"
+REFACTOR = OUT == R20
+ARCHIVE, PREVIOUS = (R20, R19) if REFACTOR else (R19, R18)
+PAPER = ARCHIVE / "paper"
+PIN = (
+    "42d8a695bdc4b6ababe2c19547e84f0f19a05b09"
+    if REFACTOR
+    else "ebb4d865347d8163c8aa159064131ad084471675"
+)
 CHECK = "--check" in sys.argv
 
 
@@ -47,7 +53,7 @@ def table(path, fields, rows):
 
 def manifests():
     for target, base, paths in [
-        ("images-and-traces.json", R19, R19.rglob("*")),
+        ("images-and-traces.json", ARCHIVE, ARCHIVE.rglob("*")),
         (
             "tools.json",
             Path("."),
@@ -59,6 +65,9 @@ def manifests():
                     "board.py",
                     "measure.py",
                     "acceptance/run.py",
+                    "ia32.py",
+                    "pc_test.py",
+                    "console.py",
                 ]
             ]
             + list(Path("tools/route_a").rglob("*.py"))
@@ -70,7 +79,7 @@ def manifests():
             for p in paths
             if p.is_file()
             and (
-                base != R19
+                base != ARCHIVE
                 or p.suffix in {".elf", ".ram", ".bin", ".zip", ".json", ".gz"}
                 and PAPER not in p.parents
             )
@@ -111,13 +120,13 @@ def versions():
             icount="shift=3,sleep=off",
             plugin="tools/trace_sp.rs",
             hardware=False,
-            fifo=json.loads((R19 / "fifo/pins.json").read_bytes()),
+            fifo=json.loads((ARCHIVE / "fifo/pins.json").read_bytes()),
         )
         dest.write_text(json.dumps(info, indent=2) + "\n")
     info = json.loads(dest.read_bytes())
-    assert info["baseline"] == (R19 / "baseline.txt").read_text().strip() == PIN
+    assert info["baseline"] == (ARCHIVE / "baseline.txt").read_text().strip() == PIN
     assert info["hardware"] is False and info["fifo"] == json.loads(
-        (R19 / "fifo/pins.json").read_bytes()
+        (ARCHIVE / "fifo/pins.json").read_bytes()
     )
 
 
@@ -144,8 +153,8 @@ def compare_sections():
             )
         return sections
 
-    with zipfile.ZipFile(R19 / "before.zip") as a, zipfile.ZipFile(
-        R19 / "after.zip"
+    with zipfile.ZipFile(ARCHIVE / "before.zip") as a, zipfile.ZipFile(
+        ARCHIVE / "after.zip"
     ) as b:
         names = sorted(n for n in a.namelist() if n.endswith(".elf"))
         assert len(names) == 16 and names == sorted(
@@ -155,19 +164,28 @@ def compare_sections():
             x, y = inspect(a, name), inspect(b, name)
             assert x.keys() == y.keys() and ".text" in x
             for k in sorted(x):
-                assert x[k][:2] == y[k][:2] and x[k][3] == y[k][3], (name, k)
+                if not REFACTOR:
+                    assert x[k][:2] == y[k][:2] and x[k][3] == y[k][3], (name, k)
+                elif k == ".text":
+                    assert x[k][1] and y[k][1]
+
                 rows.append(
                     [
                         name,
                         k,
                         *x[k][:2],
+                        *(y[k][:2] if REFACTOR else []),
                         int(x[k][2] == y[k][2]),
                         int(x[k][3] == y[k][3]),
                     ]
                 )
     table(
         PAPER / "sections.csv",
-        "image section address bytes raw_equal normalized_equal",
+        (
+            "image section before_address before_bytes after_address after_bytes raw_equal normalized_equal"
+            if REFACTOR
+            else "image section address bytes raw_equal normalized_equal"
+        ),
         rows,
     )
 
@@ -175,7 +193,7 @@ def compare_sections():
 def layouts():
     rows = []
     for case in ["sdk-package", "repeat18-0", "repeat18-1", "repeat18-2"]:
-        with (R19 / "sdk" / case / "gateway.elf").open("rb") as f:
+        with (ARCHIVE / "sdk" / case / "gateway.elf").open("rb") as f:
             elf = ELFFile(f)
             text = elf.get_section_by_name(".text")
             for sym in elf.get_section_by_name(".symtab").iter_symbols():
@@ -210,8 +228,9 @@ def run():
         attribution=3,
         repeat=1,
         exceptions=1,
+        **({"extension": 1, "platforms": 1} if REFACTOR else {}),
     ).items():
-        assert [r["exit"] for r in csvrows(R19 / (group + "-run.csv"))] == [
+        assert [r["exit"] for r in csvrows(ARCHIVE / (group + "-run.csv"))] == [
             "0"
         ] * size, group
     versions()
@@ -235,8 +254,8 @@ def run():
     )
     pairs = []
     for a, b in zip(
-        csvrows(R18 / "pairs18/cost.csv"),
-        csvrows(R19 / "pairs18/cost.csv"),
+        csvrows(PREVIOUS / "pairs18/cost.csv"),
+        csvrows(ARCHIVE / "pairs18/cost.csv"),
         strict=True,
     ):
         assert all(
@@ -258,7 +277,7 @@ def run():
         "queue protocol version flash static_ram msp task same_elf",
         pairs,
     )
-    data = csvrows(R19 / "images.csv")
+    data = csvrows(ARCHIVE / "images.csv")
     assert len(data) == 32
     images = []
     for a, b in zip(data[:16], data[16:], strict=True):
@@ -284,7 +303,7 @@ def run():
     layouts()
     manifests()
     print(
-        "R19 PASS: 18 boots, 36 recovery cases, 54 exception samplesets, 34 attribution pairs and 16 image pairs"
+        "Delivery PASS: 18 boots, 36 recovery cases, 54 exception samplesets, 34 attribution pairs and 16 image pairs"
     )
 
 

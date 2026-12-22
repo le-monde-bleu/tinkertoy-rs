@@ -81,7 +81,7 @@ def diagnostics(lib):
     for module in ["identity", "runtime", "request"] + (
         ["transfer"] if TRANSFERS else []
     ):
-        text = Path(f"src/{module}.rs").read_text(encoding="utf8")
+        text = next(Path("src").glob(f"*/{module}.rs")).read_text(encoding="utf8")
         for code, block in re.findall(
             r"```compile_fail,(E\d+)\n(.*?)\s*/// ```", text, re.S
         ):

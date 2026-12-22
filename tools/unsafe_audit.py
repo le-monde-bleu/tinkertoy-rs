@@ -4,7 +4,7 @@ import csv, io, re, subprocess as sp, sys, tarfile
 from pathlib import Path
 
 base = "6defedb3699375580b0efddd0a2c7b974ac62aee"
-roots = ["src", "examples/board", "ia32"]
+roots = ["src", "platforms", "apps", "components"]
 safe = "514cd33f71547ddd0695f52873d47badb975d1af"
 historical = "--safe" in sys.argv
 opt = "9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3"

@@ -183,15 +183,15 @@ for f in sorted(Path("src").rglob("*.rs")):
     else:
         add("Rust", "support" if f.name == "print.rs" else "core", f)
 for role in ["sensor", "actuator", "gateway"]:
-    f = Path("examples", role + ".rs")
+    f = Path("platforms/arm", role + ".rs")
     add("Rust", "board", f, [(1, 1), (6, len(f.read_text().splitlines()))])
-f = Path("examples/board/mod.rs")
+f = Path("platforms/arm/board/mod.rs")
 board_lines = f.read_text().splitlines()
 idle = board_lines.index('pub(super) extern "C" fn idle() -> ! {') + 1
 halt = board_lines.index('fn halt() -> ! {') + 1
 add("Rust", "board", f, [(1, idle - 1), (halt, len(board_lines))])
-add("Rust", "board", "examples/board/switch.s")
-add("Rust", "board", "examples/board/arena.rs")
+add("Rust", "board", "platforms/arm/board/switch.s")
+add("Rust", "board", "platforms/shared/arena.rs")
 
 for role in ("Moisture", "Actuator", "Gateway"):
     add("C++", "linker", f"target/ref/Kernel-{role}/Kernel.ld")

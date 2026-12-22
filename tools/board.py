@@ -39,7 +39,7 @@ def receive(sock, expected):
 @contextmanager
 def pc_device(role):
     with subprocess.Popen(
-        ["node", "ia32/bridge.mjs", role, "0"], stdout=subprocess.PIPE, text=True
+        ["node", "platforms/ia32/bridge.mjs", role, "0"], stdout=subprocess.PIPE, text=True
     ) as proc:
         try:
             port = int(proc.stdout.readline())

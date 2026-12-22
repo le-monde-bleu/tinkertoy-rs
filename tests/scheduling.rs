@@ -1,7 +1,7 @@
-use tinkertoy_rs::{
-    kernel::*,
-    monitor::{Event::*, *},
-};
+#[path = "../apps/reference/monitor.rs"]
+mod monitor;
+use monitor::{Event::*, *};
+use tinkertoy_rs::kernel::*;
 #[test]
 fn compare() {
     let mut trace = vec![];

@@ -2,13 +2,15 @@
 
 import csv, gzip, itertools, json, shutil, struct, sys
 from pathlib import Path
-from stage import R19
+from stage import R19, R20, OUT
+
+ARCHIVE = R20 if OUT == R20 else R19
 from verify16 import Replay
 from board import device, receive, message
 from measure import BASE, layout
 from active_trace import Trace, build
 
-ROOT = R19 / "exceptions"
+ROOT = ARCHIVE / "exceptions"
 CASES = list(
     itertools.product(
         ("Tagged", "OneShot", "Draining"), ("endpoint", "manual"), (0, 4, 16)
@@ -91,7 +93,7 @@ def capture(case, folder):
     work = Path("target/trace19")
     work.mkdir(exist_ok=True)
     image = work / "monitor.elf"
-    shutil.copyfile(R19 / "pairs18" / f"Shift-{p}-{v}" / image.name, image)
+    shutil.copyfile(ARCHIVE / "pairs18" / f"Shift-{p}-{v}" / image.name, image)
     tr = Trace(work, {"role": "monitor", "save": 0xFFFFFFFF})
     tr.icount = "shift=3,sleep=off"
     tr.startup_delay = 0.01
@@ -113,7 +115,7 @@ def summarize():
     recover = []
     for p, v, d in CASES:
         folder = ROOT / f"{p}-{v}-{d}"
-        image = R19 / "pairs18" / f"Shift-{p}-{v}" / "monitor.elf"
+        image = ARCHIVE / "pairs18" / f"Shift-{p}-{v}" / "monitor.elf"
         data = json.loads((folder / "frames.json").read_bytes())
         assert data["header"] == message(0, BASE + layout(image)[3][0][0]).hex()
         peer = Replay(data["frames"])

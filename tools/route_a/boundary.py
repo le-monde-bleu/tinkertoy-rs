@@ -13,33 +13,43 @@ import machine
 OUT = machine.OUT
 OWNERS = bool({"--r13", "--r14", "--r15"}.intersection(sys.argv))
 TRUSTED = {
-    "examples/board/machine.rs",
-    "examples/board/arena.rs",
-    "ia32/machine.rs",
-    "ia32/pc.rs",
+    "platforms/arm/board/machine.rs",
+    "platforms/shared/arena.rs",
+    "platforms/ia32/machine.rs",
+    "platforms/ia32/pc.rs",
     # Separate diagnostic images.
-    "examples/firmware.rs",
-    "ia32/kernel.rs",
+    "platforms/arm/firmware.rs",
+    "platforms/ia32/kernel.rs",
 }
 
 
 def sources():
     for name in (
         "src/lib.rs",
-        "examples/board/applications.rs",
-        "examples/board/services.rs",
-        "ia32/app_events.rs",
-        "ia32/app_gateway.rs",
-        "ia32/app_lifecycle.rs",
-        "ia32/policies.rs",
+        "platforms/arm/board/applications.rs",
+        "platforms/arm/board/services.rs",
+        "platforms/ia32/app_events.rs",
+        "platforms/ia32/app_gateway.rs",
+        "platforms/ia32/app_lifecycle.rs",
+        "platforms/ia32/policies.rs",
+        "platforms/ia32/app_sampler.rs",
+        "platforms/ia32/app_pipeline.rs",
+        "platforms/shared/callbacks.rs",
+        "platforms/shared/session.rs",
+        *(
+            str(p)
+            for root in ("components", "apps")
+            for p in Path(root).glob("*/src/lib.rs")
+        ),
     ):
         assert "#![forbid(unsafe_code)]" in Path(name).read_text(encoding="utf8"), name
     if OWNERS:
         assert (
-            "#![forbid(unsafe_code)]" in Path("examples/board/assembly.rs").read_text()
+            "#![forbid(unsafe_code)]"
+            in Path("platforms/arm/board/assembly.rs").read_text()
         )
     # Conservative change detector, including comments. Rustc enforces the lint.
-    for root in ("src", "examples", "ia32"):
+    for root in ("src", "platforms", "apps", "components"):
         for path in Path(root).rglob("*.rs"):
             if path.as_posix() not in TRUSTED:
                 assert not re.search(

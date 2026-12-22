@@ -18,13 +18,12 @@ CASES = list(
 )
 
 
+sys.path.insert(0, "sdk")
+from catalog import endpoint
+
+
 def recipe(case):
-    q, p, m, b = case
-    return f"""type Link = tinkertoy_rs::interaction::Endpoint<
-    tinkertoy_rs::transfer::{p},
-    tinkertoy_rs::request::{q}<tinkertoy_rs::interaction::Message>,
-    {str(m).lower()}, {b}>;
-"""
+    return endpoint(*case)
 
 
 def exercise(sock, mode, shared, buffers):
@@ -144,7 +143,7 @@ def run(case, base):
     cmd = base + [
         "--cfg",
         "route_interaction",
-        "tools/route_a/interaction/client.rs",
+        "platforms/arm/sampler.rs",
         "-Clto",
         "-Clink-arg=-Tboard.ld",
         "-o",

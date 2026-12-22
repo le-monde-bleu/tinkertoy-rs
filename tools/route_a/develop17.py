@@ -41,10 +41,10 @@ def export(root):
             "Cargo.lock",
             "board.ld",
             "src",
-            "examples",
+            "platforms",
+            "components",
             "apps",
             "sdk",
-            "tools/route_a/interaction/client.rs",
         ],
         check=True,
     )

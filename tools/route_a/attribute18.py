@@ -79,7 +79,7 @@ def main():
                         f"tinkertoy_rs={lib}",
                         "--cfg",
                         "route_interaction",
-                        "tools/route_a/interaction/client.rs",
+                        "platforms/arm/sampler.rs",
                         "-Clto",
                         "-Clink-arg=-Tboard.ld",
                         "-o",

@@ -5,14 +5,14 @@ from pathlib import Path
 
 groups = {
     "Rust board + services + applications": [
-        "examples/board/mod.rs",
-        "examples/board/switch.s",
+        "platforms/arm/board/mod.rs",
+        "platforms/arm/board/switch.s",
     ],
-    "Rust formatted printing": ["src/print.rs"],
-    "Rust protocol and application helpers": ["src/wire.rs"],
-    "Rust Monitor entry": ["examples/sensor.rs"],
-    "Rust Actuator entry": ["examples/actuator.rs"],
-    "Rust Gateway entry": ["examples/gateway.rs"],
+    "Rust formatted printing": ["src/services/print.rs"],
+    "Rust protocol and application helpers": ["src/services/wire.rs"],
+    "Rust Monitor entry": ["platforms/arm/sensor.rs"],
+    "Rust Actuator entry": ["platforms/arm/actuator.rs"],
+    "Rust Gateway entry": ["platforms/arm/gateway.rs"],
 }
 for name in ("Moisture", "Actuator", "Gateway"):
     base = Path("target/ref/Kernel-" + name + "/Sources")

@@ -59,7 +59,7 @@ def build(stage, dest):
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 z.extractall(wd)
         else:
-            for name in FILES:
+            for name in [*FILES[:4],"platforms","apps", "tools/ia32.py"]:
                 dst = wd / name
                 dst.parent.mkdir(exist_ok=True, parents=True)
                 if Path(name).is_dir():

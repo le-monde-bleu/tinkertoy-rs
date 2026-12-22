@@ -1,69 +1,8 @@
-"""Build an offline ARM image from a downstream Cargo package and system.toml."""
+"""Check, assemble and run an offline application package on ARM or IA-32."""
 
-import argparse, json, os, re, shutil, subprocess as sp, sys, tempfile, tomllib
+import argparse, json, os, re, shutil, subprocess as sp, sys, tempfile
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-TARGET = "thumbv7m-none-eabi"
-ROLES = {
-    "monitor": "examples/sensor.rs",
-    "actuator": "examples/actuator.rs",
-    "gateway": "examples/gateway.rs",
-    "sampler": "tools/route_a/interaction/client.rs",
-}
-SCHEMA = {
-    "monitor": {"registry": ("full", "replace")},
-    "actuator": {"registry": ("full", "fixed", "replace")},
-    "gateway": {"formatter": ("compact", "fmt")},
-    "sampler": {
-        "protocol": ("Tagged", "OneShot", "Draining"),
-        "queue": ("Shift", "Ring"),
-        "shared": (True, False),
-        "buffers": (1, 2),
-        "pool": ("slots", "external"),
-    },
-}
-
-
-def package(path):
-    info = tomllib.loads((path / "Cargo.toml").read_text(encoding="utf8"))
-    name = info.get("package", {}).get("name")
-    if not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", name):
-        raise ValueError(f"package.name invalid in {path}")
-    if not (path / "src/lib.rs").is_file():
-        raise ValueError(f"missing {path}/src/lib.rs")
-    return name
-
-
-def config(path):
-    c = tomllib.loads((path / "system.toml").read_text(encoding="utf8"))
-    role = c.get("role")
-    if not isinstance(role, str) or role not in ROLES:
-        raise ValueError("role: choose " + ", ".join(ROLES))
-    fields = SCHEMA[role]
-    extra = c.keys() - fields.keys() - {"role"}
-    if role == "sampler" and c.get("pool") == "external":
-        extra.discard("backend")
-        if not isinstance(c.get("backend"), str) or not c["backend"]:
-            raise ValueError("pool=external requires backend path")
-        package(path / c["backend"])
-    if extra:
-        raise ValueError("unexpected fields: " + ", ".join(sorted(extra)))
-    for k, choices in fields.items():
-        v = c.get(k)
-        if type(v) is not type(choices[0]) or v not in choices:
-            raise ValueError(f"{role}.{k}: expected one of {choices}, got {v!r}")
-    if (
-        role == "sampler"
-        and c["shared"]
-        and c["buffers"] == 2
-        and c["protocol"] != "Tagged"
-    ):
-        raise ValueError(
-            "sampler.protocol: overlapping clients require wire tags (Tagged)"
-        )
-    package(path)
-    return c
+from catalog import ROOT, TARGET, TARGETS, ROLES, SCHEMA, package, plan
 
 
 def create(kind, dest):
@@ -96,9 +35,9 @@ tinkertoy-rs = {{ path = {json.dumps(dep.as_posix())} }}
     )
 
 
-def build(path, output):
-    c = config(path)
-    role = c["role"]
+def build(path, output, platform="arm"):
+    spec = plan(path, platform)
+    target = spec["target"]
     quote = lambda p: json.dumps(p.resolve().as_posix(), ensure_ascii=False)
 
     def dep(key, folder, features=""):
@@ -111,7 +50,7 @@ edition = "2021"
 [workspace]
 [[bin]]
 name = "iot-image"
-path = {quote(ROOT/ROLES[role])}
+path = {quote(ROOT/spec['entry'])}
 [profile.release]
 lto = true
 codegen-units = 1
@@ -119,29 +58,27 @@ opt-level = "s"
 panic = "abort"
 [dependencies]
 """
-    features = ', features = ["fmt-http"]' if c.get("formatter") == "fmt" else ""
+    features = ", features = " + json.dumps(spec["features"])
     manifest += dep("tinkertoy-rs", ROOT, features) + dep("application", path)
-    flags = ["--cfg", "app_" + role]
-    if c.get("registry") in ("fixed", "replace"):
-        flags += ["--cfg", "route_" + c["registry"]]
+    for name, folder in spec["dependencies"].items():
+        manifest += dep(name, Path(folder))
+    flags = [arg for cfg in spec["flags"] for arg in ("--cfg", cfg)]
     with tempfile.TemporaryDirectory(prefix="iot-") as tmp:
         work = Path(tmp)
         env = dict(os.environ)
-        if role == "sampler":
-            flags += ["--cfg", "route_interaction"]
-            storage = "tinkertoy_rs::modules::Slots"
-            if c["pool"] == "external":
-                manifest += dep("backend", path / c["backend"])
-                storage = "backend::Storage"
-            link = work / "link.rs"
-            link.write_text(
-                f"""type Storage={storage};
-type Link=tinkertoy_rs::interaction::Endpoint<
-    tinkertoy_rs::transfer::{c["protocol"]},
-    tinkertoy_rs::request::{c["queue"]}<tinkertoy_rs::interaction::Message>,
-    {str(c["shared"]).lower()},{c["buffers"]}>;
-"""
+        if platform == "ia32":
+            env["CARGO_TARGET_I686_UNKNOWN_LINUX_GNU_RUSTFLAGS"] = (
+                "-Crelocation-model=static -Ctarget-feature=-sse,-sse2"
             )
+            flags += [
+                "-Clinker=rust-lld",
+                "-Clinker-flavor=ld.lld",
+                "-Crelocation-model=static",
+                "-Ctarget-feature=-sse,-sse2",
+            ]
+        if spec["assembly"]:
+            link = work / "assembly.rs"
+            link.write_text(spec["assembly"], encoding="utf8")
             env["ASSEMBLY"] = str(link)
         (work / "Cargo.toml").write_text(manifest, encoding="utf8")
         dest = work / "build"
@@ -153,46 +90,56 @@ type Link=tinkertoy_rs::interaction::Endpoint<
                 "--target-dir",
                 dest,
                 "--target",
-                TARGET,
+                target,
                 "--release",
                 "--bin",
                 "iot-image",
                 "--",
                 "-Aunexpected_cfgs",
                 *flags,
-                "-Clink-arg=-T" + str(ROOT / "board.ld"),
+                "-Clink-arg=-T" + str(ROOT / spec["linker"]),
             ],
             check=True,
             cwd=work,
             env=env,
         )
         output.parent.mkdir(exist_ok=True, parents=True)
-        shutil.copyfile(dest / TARGET / "release/iot-image", output)
+        shutil.copyfile(dest / target / "release/iot-image", output)
         print(output, flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="action", required=True)
+    cmds.add_parser("catalog")
     new = cmds.add_parser("new")
     new.add_argument("kind", choices=[*ROLES, "pool"])
     new.add_argument("path", type=Path)
-    for op in ["check", "build", "run"]:
+    for op in ["check", "plan", "build", "run"]:
         sub = cmds.add_parser(op)
         sub.add_argument("path", type=Path)
-        if op != "check":
+        sub.add_argument("--platform", choices=TARGETS, default="arm")
+        if op in ("build", "run"):
             sub.add_argument("-o", type=Path)
     a = parser.parse_args()
+    if a.action == "catalog":
+        return print(json.dumps(dict(targets=TARGETS, roles=SCHEMA), indent=2))
     path = a.path.resolve()
     if a.action == "new":
         return create(a.kind, path)
     if a.action == "check":
-        return print(config(path))
+        return print(plan(path, a.platform)["config"])
+    if a.action == "plan":
+        return print(json.dumps(plan(path, a.platform), indent=2))
     elf = (a.o or path / "target" / "image.elf").resolve()
     if elf.suffix != ".elf":
         raise ValueError("output must end in .elf")
-    build(path, elf)
+    build(path, elf, a.platform)
     if a.action == "run":
+        if a.platform == "ia32":
+            return sp.run(
+                ["node", "platforms/ia32/stdio.mjs", str(elf)], cwd=ROOT, check=True
+            )
         qemu = next(
             (ROOT / "target").glob("xpack-qemu-*/bin/qemu-system-arm.exe"),
             "qemu-system-arm",

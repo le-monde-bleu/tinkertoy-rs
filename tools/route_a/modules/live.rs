@@ -1,7 +1,7 @@
 #![no_std]
 #![no_main]
 #[allow(dead_code)]
-#[path = "../../../examples/board/mod.rs"]
+#[path = "../../../platforms/arm/board/mod.rs"]
 mod board;
 const ROLE: u8 = 0;
 type Schedule = tinkertoy_rs::runtime::Sensor;

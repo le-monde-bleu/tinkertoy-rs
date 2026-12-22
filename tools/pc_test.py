@@ -13,7 +13,7 @@ vectors = {
     "replies": [response(i).hex() for i in [0, 1, 2, 3, 4, 5, 0xFF0080FF]],
 }
 sp.run(
-    ["node", "ia32/network.mjs"],
+    ["node", "platforms/ia32/network.mjs"],
     input=json.dumps(vectors),
     text=True,
     check=True,

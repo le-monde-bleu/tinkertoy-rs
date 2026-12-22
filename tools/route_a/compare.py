@@ -47,7 +47,7 @@ def firmware(route, policy, path, test=False):
     run(
         FLAGS
         + [
-            f"examples/{src}.rs",
+            f"platforms/arm/{src}.rs",
             "-Clto",
             "-Clink-arg=-Tboard.ld",
             "--extern",
@@ -285,7 +285,7 @@ def main():
     bad = subprocess.run(
         FLAGS
         + [
-            "examples/sensor.rs",
+            "platforms/arm/sensor.rs",
             "--cfg",
             "route_fixed",
             "--extern",

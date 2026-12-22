@@ -34,6 +34,12 @@ def main():
             z.extractall(old)
         link = work / "link.rs"
         link.write_text(recipe(("Ring", "Tagged", True, 2)))
+        legacy = dict(
+            monitor="examples/sensor.rs",
+            actuator="examples/actuator.rs",
+            gateway="examples/gateway.rs",
+            sampler="tools/route_a/interaction/client.rs",
+        )
         for version, root in [("sdk-cargo16", old), ("sdk-cargo17", ROOT)]:
             dest = Path("target") / version
             dest.mkdir(exist_ok=True)
@@ -48,7 +54,7 @@ edition = "2021"
 [workspace]
 [[bin]]
 name = "iot-image"
-path = {json.dumps((root/ENTRY[task]).as_posix())}
+path = {json.dumps((root/(legacy if root==old else ENTRY)[task]).as_posix())}
 [profile.release]
 lto = true
 codegen-units = 1
