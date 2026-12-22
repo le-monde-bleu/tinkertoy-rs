@@ -3,13 +3,22 @@
 import csv, os, subprocess as sp, sys
 from pathlib import Path
 
-r16 = "--r16" in sys.argv
+r17 = "--r17" in sys.argv
+if r17:
+    sys.argv.remove("--r17")
+    os.environ["ROUTE_R17"] = "1"
+else:
+    os.environ.pop("ROUTE_R17", None)
+r16 = r17 or "--r16" in sys.argv
 if r16:
-    sys.argv.remove("--r16")
+    if not r17:
+        sys.argv.remove("--r16")
     os.environ["ROUTE_R16"] = "1"
 else:
     os.environ.pop("ROUTE_R16", None)
-out = Path("results/2026-12-22-interaction" if r16 else "results/2026-12-22-modules")
+from stage import R15, R16, R17
+
+out = R17 if r17 else R16 if r16 else R15
 out.mkdir(exist_ok=True, parents=True)
 groups = {
     "baseline": """python tools/route_a/machine.py before --r15
@@ -55,6 +64,14 @@ if r16:
     groups["history"] = "python tools/route_a/history16.py"
     groups["uart"] = "python tools/route_a/interaction16.py"
     groups["check"] = checks + "\npython tools/route_a/verify16.py"
+if r17:
+    checks = groups.pop("check")
+    groups[
+        "sdk"
+    ] = """python tools/route_a/develop17.py
+python tools/route_a/board17.py
+python tools/route_a/matched17.py"""
+    groups["check"] = checks + "\npython tools/route_a/verify17.py"
 for group in sys.argv[1:] or groups:
     with (out / (group + "-run.csv")).open("w", newline="") as f:
         wr = csv.writer(f, lineterminator="\n")

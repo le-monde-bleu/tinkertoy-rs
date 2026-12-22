@@ -1,0 +1,113 @@
+suite,observation
+full,ELFs and SP replay PASS
+full,"R14 QEMU PASS {'flash': 17261, 'static_ram': 264, 'kernel': 880, 'users': [588, 136, 0, 0], 'sha256': 'd526989dd5e1b0483e48e226d8157434f6b8447ec9568eb1dc08ae1487bea5e2'}"
+full,test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+full,test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.60s
+full,route-a-routing/manual0 wet ack
+full,route-a-routing/manual1 wet ack
+full,route-a-routing/manual2 wet ack
+full,route-a-routing/auto0 wet ack
+full,route-a-routing/auto1 wet ack
+full,route-a-routing/auto2 wet ack
+full,route-a-routing/test0 wet ack
+full,route-a-routing/test1 wet ack
+full,route-a-routing/test2 wet ack
+full,24 profiles match
+full,constraints verified
+full,"cpp2 {'flash': 300, 'static_ram': 32, 'msp': [24, 24, 24], 'steps': 28, 'sha256': 'b35c808c3c7917064b27cde3345613c3c45e3494f3d1b1bee8da133729c5a9a6'}"
+full,"rust2 {'flash': 656, 'static_ram': 44, 'msp': [112, 112, 112], 'steps': 28, 'sha256': '18ed8df7fb4f3b0c4c4b244748503a73c56a6e6e8bdf6910a90d890e56d22fd0'}"
+full,"cpp4 {'flash': 480, 'static_ram': 48, 'msp': [36, 36, 36], 'steps': 56, 'sha256': '6b26b8bf17d74ae7fbe88afbdff8df2863cd60cc2128218be735cb03d78bd23a'}"
+full,"rust4 {'flash': 704, 'static_ram': 60, 'msp': [144, 144, 144], 'steps': 56, 'sha256': '3686e4466d0013fa338acbe853f41d6a2c46805a4159f510d2146ca20dd94358'}"
+full,"gateway malformed, fragmented, three-request burst PASS"
+full,monitor 50/51/30/29 PASS
+full,"rust gateway 1000 min/max/median/mean/sd [3.6683, 10.609, 5.17345, 5.2893614, 0.9824243852989603]"
+full,rust wet ack
+full,"fmt gateway 1000 min/max/median/mean/sd [3.5913, 11.1149, 5.0939, 5.1961939, 0.93403957999262]"
+full,"cpp-uart gateway 1000 min/max/median/mean/sd [3.6931, 9.9413, 5.13365, 5.2057204, 0.9190488902903045]"
+full,cpp-uart monitor pass
+full,cpp-uart-idle actuator pass
+full,"rust gateway 1000 min/max/median/mean/sd [3.7239, 10.2833, 5.26205, 5.316036, 0.8850736649929203]"
+full,rust monitor pass
+full,rust actuator pass
+full,"demo-uart gateway 10 min/max/median/mean/sd [4.8802, 9.4838, 6.2196, 6.54474, 1.3074269403679886]"
+full,demo-uart wet ack
+full,"demo-uart gateway 10 min/max/median/mean/sd [4.0456, 6.6477, 5.13795, 5.24661, 0.8851272320406823]"
+full,demo-uart wet ack
+full,"SVC rollback, preempt, block, wake, retire and reuse x6 PASS"
+full,"AAPCS32 Print.c vs Rust [b'-00123 0x00002a 0X7F 011 0b101 0000ABCD %\n', b'sta    ROM Q 255 1 -22 4 -7 0\n', b'42        \n', b'f F e E g G\n']"
+full,"eval monitor stack bases PASS [(1256, 2280)]"
+full,"eval actuator stack bases PASS [(1256, 2280)]"
+full,"eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]"
+full,"stack-exp monitor stack bases PASS [(88, 1112)]"
+full,"stack-exp actuator stack bases PASS [(88, 1112)]"
+full,"stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]"
+full,gateway 1 PASS ms min=5.9026 median=5.9026 mean=5.9026 max=5.9026 sd=0.0000
+full,gateway 10 PASS ms min=4.1860 median=5.1014 mean=5.2744 max=7.1022 sd=0.9457
+full,three-board controller PASS
+full,"dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+full,"dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+full,"dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]"
+full,"retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+full,"retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+full,"retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]"
+full,TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+full,"Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS"
+full,Monitor + Actuator boot PASS
+full,"dry -> open, 50/51 -> wet -> close -> ACK PASS"
+full,"duplicate close, 30/29, EMPTY, refill and ACK PASS"
+full,"Gateway malformed, fragments, 3-frame burst and binary payload PASS"
+full,extended checks PASS
+full,"cpp-uart gateway 1000 min/max/median/mean/sd [3.6512, 10.3119, 5.0055, 5.0977224, 0.886572838800197]"
+full,"rust gateway 1000 min/max/median/mean/sd [3.5773, 9.5128, 5.027749999999999, 5.0950969, 0.8965151068110285]"
+full,"fmt gateway 1000 min/max/median/mean/sd [3.5527, 10.5635, 5.1465, 5.2308404, 0.9840618577954539]"
+full,"cpp-uart gateway 1000 min/max/median/mean/sd [3.6549, 10.4447, 5.25475, 5.3249213, 0.8841577058739634]"
+full,"rust gateway 1000 min/max/median/mean/sd [3.5998, 10.5147, 5.016299999999999, 5.1219694, 0.9411466434534206]"
+full,"fmt gateway 1000 min/max/median/mean/sd [3.6322, 9.5582, 5.012700000000001, 5.0913513, 0.8932594749893841]"
+full,"cpp-uart gateway 1000 min/max/median/mean/sd [3.6455, 13.9347, 5.24555, 5.2980133, 0.9316077881990414]"
+full,"rust gateway 1000 min/max/median/mean/sd [3.6102, 11.7963, 5.0014, 5.0532158, 0.8950181654415512]"
+full,"fmt gateway 1000 min/max/median/mean/sd [3.6865, 10.6654, 5.272550000000001, 5.370148, 0.9459644277117402]"
+host,default 81 PASS
+host,fmt-http 81 PASS
+host,all 83 PASS
+host,"paired manager PASS [['fifo', 'central', 732, 0, 52], ['fifo', 'domain', 774, 0, 52], ['priority', 'central', 906, 0, 52], ['priority', 'domain', 930, 0, 52]]"
+sdk,building monitor
+sdk,building monitor-alt
+sdk,building actuator
+sdk,building actuator-alt
+sdk,building gateway
+sdk,building gateway-alt
+sdk,building sampler
+sdk,building peak
+sdk,building peak-slots
+sdk,SDK clean development PASS 58 files unchanged
+board,"sdk-baseline monitor {'flash': 5675, 'static_ram': 72, 'kernel': 168, 'users': [280], 'sha256': 'be90ed618fee1b6f686a5cccc0d1b43edf83e31c8ee7371d4c6c19683706a87e'}"
+board,"sdk-baseline actuator {'flash': 5175, 'static_ram': 72, 'kernel': 104, 'users': [184], 'sha256': 'c4d1329950ba20f2e1fc7f460bdea7bab4b9ed46b699a899fa8996552ec2aea2'}"
+board,"sdk-baseline gateway {'flash': 7500, 'static_ram': 120, 'kernel': 376, 'users': [72, 256, 256, 256], 'sha256': 'a970f1237eceb145adfc5f244fce0eedc069393c5b8245cd0ee68ee1018e8e35'}"
+board,"sdk-baseline sampler {'flash': 2809, 'static_ram': 64, 'kernel': 104, 'users': [96], 'sha256': 'f641e576c0959e43fe7c34f3272d63b1c32e33daf4b860b21ae2200d4234f29f'}"
+board,"sdk-package monitor {'flash': 5607, 'static_ram': 72, 'kernel': 168, 'users': [280], 'sha256': 'a9cb37036d86040a3590906edaf957235b5b1039d3f09dc351aaaa2809dd5ded'}"
+board,"sdk-package actuator {'flash': 5175, 'static_ram': 72, 'kernel': 104, 'users': [184], 'sha256': 'bc11e0fd303bbef5d8c272de403d7fe63f772a4d9b891e870fd64bcf7f47cbc9'}"
+board,"sdk-package gateway {'flash': 7500, 'static_ram': 120, 'kernel': 376, 'users': [72, 256, 256, 256], 'sha256': '56e4baa2b4e9d6c6d60bd346b61c188c245236a4038dc0df596b59ab7f4dd9a1'}"
+board,"sdk-package sampler {'flash': 2876, 'static_ram': 64, 'kernel': 104, 'users': [96], 'sha256': 'd03b5ef639524e85e83f9ae1b0578c135f984fd00e32c1efc5f49e1bef0fdc55'}"
+board,"sdk-variant monitor {'flash': 5483, 'static_ram': 72, 'kernel': 168, 'users': [280], 'sha256': '256d97da425659d65722fadcfce42137658c01caa2eeffea702c18d5d95720d9'}"
+board,"sdk-variant actuator {'flash': 4811, 'static_ram': 56, 'kernel': 128, 'users': [184], 'sha256': '6d528e38c255fa785dd1d244e08d4f5a9b3b9d5c38cda292c083c184201f8a17'}"
+board,"sdk-variant gateway {'flash': 10672, 'static_ram': 120, 'kernel': 376, 'users': [72, 432, 432, 432], 'sha256': 'dc9363eb98348fdfa0e28d9ae149667c9a14dadf5c8bf8221d2b7d7642eb5931'}"
+board,"sdk-custom peak-slots {'flash': 2971, 'static_ram': 64, 'kernel': 104, 'users': [112], 'sha256': '4409178a7a6527fcc784caadd65609f79e3cfa148ab43a5cbf2fd553949065b3'}"
+board,"sdk-custom peak {'flash': 2999, 'static_ram': 64, 'kernel': 104, 'users': [112], 'sha256': 'a184a6eee0963c1e7c095dfae3f6f0db2d22b26db6f4b188689ea1bf0909380f'}"
+pair,"sdk-cargo16 monitor {'flash': 5675, 'static_ram': 72, 'kernel': 168, 'users': [280], 'sha256': '56e95e4af3d0814b7f89a57506578b1c1a591d18555619851bae0283be12c93b'}"
+pair,"sdk-cargo16 actuator {'flash': 5175, 'static_ram': 72, 'kernel': 104, 'users': [184], 'sha256': 'eeb76f26881719b56fb0a0730010f4e8d79c677f1b3f96f5d2d3020d35ee520e'}"
+pair,"sdk-cargo16 gateway {'flash': 7500, 'static_ram': 120, 'kernel': 376, 'users': [72, 256, 256, 256], 'sha256': '98d30e9f242e770bf0bc5cf96c5966d862614430b36256d4805dbc4ccea9e5c3'}"
+pair,"sdk-cargo16 sampler {'flash': 2809, 'static_ram': 64, 'kernel': 104, 'users': [96], 'sha256': '783509be58ae8477a37d6b29a9360b1bb73c3dee8b97dbb8e2f3e5c0ead675f8'}"
+pair,"sdk-cargo17 monitor {'flash': 5675, 'static_ram': 72, 'kernel': 168, 'users': [280], 'sha256': 'd08b2db8a466d99c94c5eb037ef77f43e0392bdba2facb5276673697bf7e64ca'}"
+pair,"sdk-cargo17 actuator {'flash': 5175, 'static_ram': 72, 'kernel': 104, 'users': [184], 'sha256': 'ba2706bca9e6b337b1203847409865b13443882499d9bd9c160f1f2d081dd98e'}"
+pair,"sdk-cargo17 gateway {'flash': 7504, 'static_ram': 120, 'kernel': 376, 'users': [72, 256, 256, 256], 'sha256': '9bf569be0f1e8d7869afa6f1b60888f2a3e6b942651a5375f42bccea6b9d2f3a'}"
+pair,"sdk-cargo17 sampler {'flash': 2795, 'static_ram': 64, 'kernel': 104, 'users': [96], 'sha256': 'a33bdb31a601c4ddbb7384ecd03fd08b91eaf0ec00acf5d77159376ed6cb8347'}"
+check,Machine source inventory PASS
+check,ELFs and SP replay PASS
+check,Matched lifecycle PASS
+check,R10/R11 and routing contracts PASS
+check,baseline and component comparison PASS 40
+check,"R14 model, client probes, negative diagnostics and QEMU evidence PASS"
+check,"R15 matrix, scheduler, contracts, cold starts and ARM snapshots PASS"
+check,"UART archive PASS 20 accepted, 4 rejected, 942 commands"
+check,"Compared 194 metrics, 0 changes"
+check,"R17 SDK PASS: 21 ARM runs, matching traces, measured edits and seven diagnostics"

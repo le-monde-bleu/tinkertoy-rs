@@ -2,6 +2,7 @@
 
 import csv, itertools, json, struct, subprocess as sp, sys, os, tempfile
 from pathlib import Path
+import stage as archive_stage
 from transfers import compile_lib
 from run import FLAGS
 
@@ -9,7 +10,7 @@ sys.path.insert(0, "tools")
 from board import device, receive, message
 from measure import report, layout, BASE
 
-OUT = Path("results/2026-12-22-interaction") / "uart"
+OUT = archive_stage.OUT / "uart"
 CASES = list(
     itertools.product(
         ["Shift", "Ring"], ["Tagged", "OneShot", "Draining"], [False, True], [1, 2]

@@ -1,5 +1,6 @@
 #![no_std]
 #![forbid(unsafe_code)]
+pub mod app;
 pub mod attributes;
 pub mod controller;
 pub mod events;

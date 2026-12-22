@@ -1,6 +1,6 @@
 # Safe Rust 重构与回归记录
 
-路线 A 当前保证和限制见[安全不变量台账](route-a/INVARIANTS.md)，机器操作、状态所有权及异步缓冲归还分别见 [R12](route-a/R12.md)、[R13](route-a/R13.md)、[R14](route-a/R14.md)。整模块替换及外部实现的行为约束见 [R15](route-a/R15.md)。有界 IPC、UART 和超时复用条件见 [R16](route-a/R16.md)。下文保留历史版本的统计与假设。
+路线 A 当前保证和限制见[安全不变量台账](route-a/INVARIANTS.md)，机器操作、状态所有权及异步缓冲归还分别见 [R12](route-a/R12.md)、[R13](route-a/R13.md)、[R14](route-a/R14.md)。整模块替换及外部实现的行为约束见 [R15](route-a/R15.md)。有界 IPC、UART 和超时复用条件见 [R16](route-a/R16.md)。外部应用接口与构件接入假设见 [R17](route-a/R17.md)。下文保留历史版本的统计与假设。
 
 2026-12-18，基线为 6defedb3699375580b0efddd0a2c7b974ac62aee。目标是把任务、缓冲区和分配簿操作交给编译器检查，并将依赖硬件或 ABI 的操作限制在移植层。
 

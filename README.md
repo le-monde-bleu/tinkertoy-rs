@@ -1,5 +1,7 @@
 # Tinkertoy-RS
 
+[从独立应用包构建内核](docs/route-a/DEVELOPER.md) · [应用示例](apps/) · [R17 独立开发验收](docs/route-a/R17.md)
+
 [路线 A 的研究问题与 R10–R19 工程方案](docs/route-a/研究相关工作综述.md) · [文献证据](docs/route-a/文献阅读索引.md) · [动机实验](docs/route-a/工程工作索引.md)
 
 按 [Tinkertoy](https://github.com/0xTinkertoy) 的自动浇水案例，用 Rust 构建三套 Cortex-M3 裸机内核，在 QEMU 的 LM3S811EVB 上和固定版本的 C++ 原内核对照。内核库使用 no_std，不依赖第三方 Rust 包。板级代码包含汇编和 unsafe。项目用于复现实验，尚未在实物板验证。

@@ -121,10 +121,25 @@ impl Mapper<Frame> for State {
     }
 }
 pub(crate) extern "C" fn consumer() -> ! {
+    #[cfg(app_sampler)]
+    let (mut app, mut pool) = (application::App::default(), crate::Storage::default());
     loop {
         let reply = machine::service(3, [0; 3]);
         if reply != 0 {
-            assert!(emit(&core::hint::black_box(reply.to_le_bytes())))
+            #[cfg(app_sampler)]
+            let bytes = {
+                use tinkertoy_rs::app::Sampler;
+                let [kind, lo, hi, value] = reply.to_le_bytes();
+                let byte = if matches!(kind, 16 | 17) {
+                    app.sample(&mut pool, kind - 16, u16::from_le_bytes([lo, hi]), value)
+                } else {
+                    value
+                };
+                [kind, lo, hi, byte]
+            };
+            #[cfg(not(app_sampler))]
+            let bytes = reply.to_le_bytes();
+            assert!(emit(&core::hint::black_box(bytes)))
         }
         machine::wait();
     }

@@ -3,6 +3,7 @@
 import csv, json, re, subprocess as sp, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import stage as archive_stage
 import os
 from run import FLAGS, TOOLS, sections
 
@@ -13,7 +14,7 @@ if "--r14" in sys.argv:
 if "--r15" in sys.argv:
     OUT = Path("results/2026-12-22-modules")
 if os.getenv("ROUTE_R16"):
-    OUT = Path("results/2026-12-22-interaction")
+    OUT = archive_stage.OUT
 TMP = Path("target/owner-probes")
 
 
@@ -175,7 +176,7 @@ def compare():
     )
 
     if os.getenv("ROUTE_R16"):
-        prior = OUT.parent / "2026-12-22-modules"
+        prior = archive_stage.PRIOR
 
     def rows(base, name):
         with (base / name).open(encoding="utf8") as fp:

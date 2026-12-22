@@ -2,6 +2,7 @@
 
 import csv, json, sys
 from pathlib import Path
+import stage as archive_stage
 import os
 
 sys.path.insert(0, "tools")
@@ -11,7 +12,7 @@ OUT = Path("results/2026-12-22-lifecycle")
 if "--r15" in sys.argv:
     OUT = Path("results/2026-12-22-modules")
 if os.getenv("ROUTE_R16"):
-    OUT = Path("results/2026-12-22-interaction")
+    OUT = archive_stage.OUT
 
 
 def rows(name):

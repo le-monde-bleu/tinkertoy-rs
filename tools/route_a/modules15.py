@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import stage as archive_stage
 import os
 import csv, itertools, subprocess as sp, tempfile
 from run import FLAGS, sections
@@ -9,7 +10,7 @@ from transfers import HOST, compile_lib
 
 OUT = Path("results/2026-12-22-modules")
 if os.getenv("ROUTE_R16"):
-    OUT = Path("results/2026-12-22-interaction")
+    OUT = archive_stage.OUT
 SRC = Path("tools/route_a/modules")
 names = ["table", "fixed", "scan", "fifo", "pool"]
 

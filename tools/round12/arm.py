@@ -40,7 +40,8 @@ if r14 or before or owners or "--r12" in sys.argv:
         )
     ) / ("lifecycle-before" if before else "lifecycle")
     if r15 and os.getenv("ROUTE_R16"):
-        out = Path("results/2026-12-22-interaction") / out.name
+        from route_a.stage import OUT
+        out = OUT / out.name
     if "--write" in sys.argv:
         out.mkdir(parents=True, exist_ok=True)
 rows = {}

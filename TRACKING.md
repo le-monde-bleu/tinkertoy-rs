@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · 路线 A R17 独立开发验收
+
+R16 已推送到 [f82b06e](https://github.com/le-monde-bleu/tinkertoy-rs/commit/f82b06e2f1080eaa5eb785d2bb4f09988b988a29)。新增[独立开发指南](docs/route-a/DEVELOPER.md)、[公共接口](src/app.rs)、四个应用包、可替换缓冲池模板和统一清单工具。详见 [R17 验收报告](docs/route-a/R17.md)、[D1–D6](docs/route-a/INVARIANTS.md)与[实验归档](results/2026-12-22-developer/)。
+
+在临时 Git 检出之外新建峰值应用与位图池，修改三个生成文件和两个清单字段。框架 58 个输入文件哈希不变，7 个非法用例均被拒绝。21 次 ARM QEMU 对照通过。同一 Cargo 配置下，相对 R16，Monitor、Actuator、Gateway、采样器独立包的 Flash 分别变化 −68、0、0、+67 B，静态 RAM 和栈水位相同。原有 ARM、IA-32、C++ 及历轮回归通过。验收为自动化开发任务，未招募独立开发者，不据此估算工时。
+
 ## 2026-12-22 · 路线 A R16 有界 IPC、定时器与 UART
 
 R15 已推送至 [4b5c5ac](https://github.com/le-monde-bleu/tinkertoy-rs/commit/4b5c5ac7cea6c93f26a202a4402544eceb6e86fa)。[R16 报告](docs/route-a/R16.md)和[台账 I1–I6](docs/route-a/INVARIANTS.md)记录 UART 接收中断、SysTick 和 SVC 消费者之间的交互。复用按双客户端共用一条链路解释，双缓冲复用需要允许两个在途等待。24 组中 20 组 QEMU 运行通过，4 组缺少响应身份，编译拒绝。首轮发现立即读取可能早于首个 tick，已增加有界读取并复核 942 对收发帧。OneShot 违反唯一终态假设仍会误投，保留反例。

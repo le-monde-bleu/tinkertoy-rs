@@ -1,12 +1,13 @@
 """Offline validation and resource comparison for the R16 archive."""
 
 import csv, json, sys
+import stage as archive_stage
 from interaction16 import OUT as UART, CASES, recipe, exercise
 from measure import BASE, layout, report
 from board import message
 
 OUT = UART.parent
-PRIOR = OUT.parent / "2026-12-22-modules"
+PRIOR = archive_stage.PRIOR
 
 
 def rows(path):
@@ -96,7 +97,7 @@ def compare():
 
     assert (
         OUT / "baseline.txt"
-    ).read_text().strip() == "4b5c5ac7cea6c93f26a202a4402544eceb6e86fa"
+    ).read_text().strip() == archive_stage.BASE
     assert all(r["exit"] == "0" for r in rows(OUT / "baseline-run.csv"))
     assert all(
         len(
