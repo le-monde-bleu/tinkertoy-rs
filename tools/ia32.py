@@ -2,6 +2,7 @@
 
 import sys, hashlib, subprocess as sp, urllib.request, os
 from pathlib import Path
+from workspace import library
 
 out = Path("target/ia32")
 out.mkdir(exist_ok=True, parents=True)
@@ -38,17 +39,11 @@ flags = [
     "-Crelocation-model=static",
     "-Copt-level=s",
 ]
-sp.run(
-    flags
-    + [
-        "--crate-type=rlib",
-        "--crate-name=tinkertoy_rs",
-        "src/lib.rs",
-        "-o",
-        out / "libtinkertoy_rs.rlib",
-    ],
-    check=True,
-)
+if "--original-paths" not in sys.argv:
+    from image_paths import remap
+
+    flags += remap()
+static_link = library(flags)
 for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
     opts = (
         ["ia32/kernel.rs"]
@@ -58,9 +53,8 @@ for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
     sp.run(
         flags
         + opts
+        + static_link
         + [
-            "--extern",
-            "tinkertoy_rs=target/ia32/libtinkertoy_rs.rlib",
             "-Clinker=rust-lld",
             "-Clinker-flavor=ld.lld",
             "-Clink-arg=-Tia32/link.ld",
@@ -72,28 +66,14 @@ for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
 # Keep alloc out of the static reference images. Compile both the library
 # and the clients without SSE because the interrupt frames save only GPRs.
 dyn = flags + ["-Ctarget-feature=-sse,-sse2"]
-lib = out / "libdynamic.rlib"
-sp.run(
-    dyn
-    + [
-        "--cfg",
-        'feature="alloc"',
-        "--crate-type=rlib",
-        "--crate-name=tinkertoy_rs",
-        "src/lib.rs",
-        "-o",
-        lib,
-    ],
-    check=True,
-)
+dynamic_link = library(dyn, alloc=True)
 for name in ["dynamic", "retained"]:
     sp.run(
         dyn
         + ["ia32/apps.rs", "--cfg", "lifecycle", "--cfg", "dynamic"]
         + (["--cfg", "retained"] if name == "retained" else [])
+        + dynamic_link
         + [
-            "--extern",
-            f"tinkertoy_rs={lib}",
             "-Clinker=rust-lld",
             "-Clinker-flavor=ld.lld",
             "-Clink-arg=-Tia32/link.ld",

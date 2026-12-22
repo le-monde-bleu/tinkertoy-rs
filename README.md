@@ -1,5 +1,7 @@
 # Tinkertoy-RS
 
+本分支从 main 的 ad77ef9 开始拆分 Cargo Workspace。请先读[分阶段计划](docs/architecture/PLAN.md)和[P1 工程追踪](docs/architecture/TRACKING.md)。旧实验按对应提交解释。
+
 [路线 A 的研究问题与 R10–R19 工程方案](docs/route-a/研究相关工作综述.md) · [文献证据](docs/route-a/文献阅读索引.md) · [动机实验](docs/route-a/工程工作索引.md)
 
 按 [Tinkertoy](https://github.com/0xTinkertoy) 的自动浇水案例，用 Rust 构建三套 Cortex-M3 裸机内核，在 QEMU 的 LM3S811EVB 上和固定版本的 C++ 原内核对照。内核库使用 no_std，不依赖第三方 Rust 包。板级代码包含汇编和 unsafe。项目用于复现实验，尚未在实物板验证。
@@ -65,12 +67,12 @@ tools/reference.py 从公开仓库导出固定版本。target/upstream 是浅克
 
 ## 修改入口
 
-- [服务 5](src/print.rs) 按上游 Print.h 的配置实现格式化输出。原版 Print.c 只用于对照，见[打印库许可](results/2026-12-18-ia32/PRINT-LICENSE.txt)。
+- [服务 5](components/services/src/print.rs) 按上游 Print.h 的配置实现格式化输出。原版 Print.c 只用于对照，见[打印库许可](results/2026-12-18-ia32/PRINT-LICENSE.txt)。
 - [IA-32 内核](ia32/kernel.rs) 与 [入口](ia32/boot.s) 使用共享调度器和格式化器。运行 `python tools/ia32.py` 验证时钟抢占、用户态返回、串口中断和[动态调度策略](docs/PORTS.md)。
 
-- [kernel.rs](src/kernel.rs) 和 [runtime.rs](src/runtime.rs) 定义三套实际内核使用的队列、投递、阻塞和恢复逻辑。
-- [task.rs](src/task.rs)、[scheduler.rs](src/scheduler.rs) 和 [controller.rs](src/controller.rs) 提供可选的任务控制块、初始化、终结、多级调度以及短生命周期线程服务。
-- [memory.rs](src/memory.rs)、[overlay.rs](src/overlay.rs) 和 [heap.rs](src/heap.rs) 实现分配账本与对齐方式。
+- [kernel.rs](components/scheduler/src/kernel.rs) 和 [runtime.rs](components/execution/src/runtime.rs) 定义三套实际内核使用的队列、投递、阻塞和恢复逻辑。
+- [task.rs](components/task/src/task.rs)、[scheduler.rs](components/scheduler/src/scheduler.rs) 和 [controller.rs](components/task/src/controller.rs) 提供可选的任务控制块、初始化、终结、多级调度以及短生命周期线程服务。
+- [memory.rs](components/memory/src/memory.rs)、[overlay.rs](components/memory/src/overlay.rs) 和 [heap.rs](components/memory/src/heap.rs) 实现分配账本与对齐方式。
 - [board.ld](board.ld)、[switch.s](examples/board/switch.s) 和 [板级代码](examples/board/mod.rs) 定义异常向量、寄存器保存、串口及服务映射。
-- [wire.rs](src/wire.rs) 是原控制器的协议子集。修改它后用 cargo test 和 cargo test --features fmt-http 检查两种输出方式。
+- [wire.rs](components/services/src/wire.rs) 是原控制器的协议子集。修改它后用 cargo test 和 cargo test --features fmt-http 检查两种输出方式。
 

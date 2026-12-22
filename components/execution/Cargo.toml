@@ -1,0 +1,10 @@
+[package]
+name = "tt-execution"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+tt-task = { path = "../task" }
+tt-scheduler = { path = "../scheduler" }
+tt-interfaces = { path = "../../interfaces" }

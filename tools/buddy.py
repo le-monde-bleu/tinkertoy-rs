@@ -12,7 +12,7 @@ results.mkdir(exist_ok=True)
 gcc = next(root.glob("xpack-arm-*/bin/arm-none-eabi-g++.exe"), "arm-none-eabi-g++")
 cpp = "#include <sys/types.h>\n#include <cstring>\n#include <MemoryAllocator/BinaryBuddyAllocator.hpp>\n"
 rust = '#![no_std]\n#[path="memory_probe.rs"] mod memory;\n'
-(root / "memory_probe.rs").write_bytes(Path("src/memory.rs").read_bytes())
+(root / "memory_probe.rs").write_bytes(Path("components/memory/src/memory.rs").read_bytes())
 for levels in range(3, 12):
     nodes = 2**levels - 1
     bits = (nodes + 7) // 8
@@ -37,9 +37,12 @@ sp.run(
     ],
     check=True,
 )
+sp.run(["rustc","--edition=2021","--target","thumbv7m-none-eabi",
+        "--crate-type=rlib","--crate-name=tt_foundation","foundation/src/lib.rs",
+        "-o","target/libtt_foundation.rlib"],check=True)
 sp.run(
     [
-        "rustc",
+        "rustc","--extern","tt_foundation=target/libtt_foundation.rlib",
         "--edition=2021",
         "--crate-type=lib",
         "--target",

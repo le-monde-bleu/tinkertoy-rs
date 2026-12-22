@@ -10,15 +10,15 @@
 
 | 原版模块 | 本轮核对的 Rust 实现和结果 | 等价边界 |
 |---|---|---|
-| Scheduler 装配与约束 | [类型装配器](../src/scheduler/assembly.rs)可分别绑定十类事件。[24 组配置](../results/2026-12-18-round12/matrix.csv)直接对照 288 个选择点和 96 个时间片余额，一致。两端各一组合法配置通过，分别拒绝 2、8 组非法配置 | 代表性组合，未穷举模板。保留动态事件入口 |
-| 调度策略与扩展 | [Multi](../src/scheduler.rs)支持 FIFO、优先级、静态多级、按需工厂、稀疏映射和委托。直接对照保留空层时的出队、创建与销毁。ARM 独立验证非空队列换策略和空层回收 | 索引、Rust 容器与 C++ 侵入链表或 STL 实现不同。未修改的 Normal::StlMapImp 有实例化错误，动态直接对照使用 Virtual 版本 |
+| Scheduler 装配与约束 | [类型装配器](../components/scheduler/src/scheduler/assembly.rs)可分别绑定十类事件。[24 组配置](../results/2026-12-18-round12/matrix.csv)直接对照 288 个选择点和 96 个时间片余额，一致。两端各一组合法配置通过，分别拒绝 2、8 组非法配置 | 代表性组合，未穷举模板。保留动态事件入口 |
+| 调度策略与扩展 | [Multi](../components/scheduler/src/scheduler.rs)支持 FIFO、优先级、静态多级、按需工厂、稀疏映射和委托。直接对照保留空层时的出队、创建与销毁。ARM 独立验证非空队列换策略和空层回收 | 索引、Rust 容器与 C++ 侵入链表或 STL 实现不同。未修改的 Normal::StlMapImp 有实例化错误，动态直接对照使用 Virtual 版本 |
 | 调度事件 | [边界观察](../results/2026-12-18-round12/cases.csv)覆盖同级抢占、批量唤醒、时间片重装等。[调度测试](../tests/scheduling.rs)和[兼容测试](../tests/compat.rs)覆盖排序、委托及批量处理 | 批处理用切片，非法输入返回错误。24 项边界观察跨多个模块 |
-| Execution 任务与属性 | [任务](../src/task.rs)、[属性](../src/attributes.rs)、[控制器](../src/controller.rs)支持共享、专用、可回收栈以及初始化、优先级调整、阻塞、退出和复用。五种 ARM 控制块布局一致，六轮父子任务选择和属性值一致 | C++ 探针手动更新状态。Rust 自动同步、失败回滚及析构独立验证。控制器最多 256 槽 |
-| 调度分派、事件和线程 | [运行时](../src/runtime.rs)、[事件](../src/events.rs)、[内核](../src/kernel.rs)与板级注入器覆盖抢占、协作、嵌套、挂起、接收及唤醒。六种生命周期镜像各跑六轮 | ARM SVC 外层最多三个参数。保留输入检查，未逐项复制用户跳板和致命错误约定 |
-| MemoryAllocator | [分配器](../src/memory.rs)、[堆](../src/heap.rs)、[块内链表](../src/overlay.rs)覆盖对齐、位图、固定池、空闲链表、分裂及合并。Buddy 的 1340 条命令与修正副本一致 | [未修改原版](../results/2026-12-18-round12/paired.json)在 256 B 池分配 128、128、64 B 时返回重叠地址。修正仅在临时头文件中。板级动态堆单独验证，1024 B、20 个记录槽，Box 分配失败仍可能终止 |
-| TinkerLibrary、Print 和运行库 | [打印](../src/print.rs)与原版 Print.c 的四对 ARM 输出一致，验证有界写入、回调、转储。core、alloc 和借用类型承接基础容器及字节操作 | 4096 字节限制，未实现完整 C 可变参数 ABI、通用 C++ 运行库及全部调试宏 |
+| Execution 任务与属性 | [任务](../components/task/src/task.rs)、[属性](../components/task/src/attributes.rs)、[控制器](../components/task/src/controller.rs)支持共享、专用、可回收栈以及初始化、优先级调整、阻塞、退出和复用。五种 ARM 控制块布局一致，六轮父子任务选择和属性值一致 | C++ 探针手动更新状态。Rust 自动同步、失败回滚及析构独立验证。控制器最多 256 槽 |
+| 调度分派、事件和线程 | [运行时](../components/execution/src/runtime.rs)、[事件](../components/event/src/events.rs)、[内核](../components/scheduler/src/kernel.rs)与板级注入器覆盖抢占、协作、嵌套、挂起、接收及唤醒。六种生命周期镜像各跑六轮 | ARM SVC 外层最多三个参数。保留输入检查，未逐项复制用户跳板和致命错误约定 |
+| MemoryAllocator | [分配器](../components/memory/src/memory.rs)、[堆](../components/memory/src/heap.rs)、[块内链表](../components/memory/src/overlay.rs)覆盖对齐、位图、固定池、空闲链表、分裂及合并。Buddy 的 1340 条命令与修正副本一致 | [未修改原版](../results/2026-12-18-round12/paired.json)在 256 B 池分配 128、128、64 B 时返回重叠地址。修正仅在临时头文件中。板级动态堆单独验证，1024 B、20 个记录槽，Box 分配失败仍可能终止 |
+| TinkerLibrary、Print 和运行库 | [打印](../components/services/src/print.rs)与原版 Print.c 的四对 ARM 输出一致，验证有界写入、回调、转储。core、alloc 和借用类型承接基础容器及字节操作 | 4096 字节限制，未实现完整 C 可变参数 ABI、通用 C++ 运行库及全部调试宏 |
 | Architecture、Runtime 与板级服务 | [ARM 板级实现](../examples/board/mod.rs)验证启动、向量重定位、SVC、上下文切换和 PL011。[IA-32](../ia32/kernel.rs)验证保护模式、PIT、IRQ4、用户态与切换 | QEMU 和 v86 限定。动态堆及动态策略只在 ARM 裸机和主机验证。无真机和 FastModel 周期结论 |
-| 应用和控制端 | [协议](../src/wire.rs)、[传感器](../src/monitor.rs)及三个示例通过阈值、缺水、补水、确认、分片、突发及二进制负载测试。[移植摘要](../results/2026-12-18-acceptance/ports/summary.json)覆盖 IA-32、FreeRTOS、Zephyr 各三套应用 | 串口稳定对照使用修正副本。控制端复现协议和自动化场景，未追求作者界面一致 |
+| 应用和控制端 | [协议](../components/services/src/wire.rs)、[传感器](../src/monitor.rs)及三个示例通过阈值、缺水、补水、确认、分片、突发及二进制负载测试。[移植摘要](../results/2026-12-18-acceptance/ports/summary.json)覆盖 IA-32、FreeRTOS、Zephyr 各三套应用 | 串口稳定对照使用修正副本。控制端复现协议和自动化场景，未追求作者界面一致 |
 
 ## 2. 同配置调度器实验
 

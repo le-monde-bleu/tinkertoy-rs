@@ -1,14 +1,19 @@
+[workspace]
+resolver = "2"
+exclude = ["target"]
+members = ["foundation", "interfaces", "components/*"]
+
 [package]
 name = "tinkertoy-rs"
 version = "0.1.0"
 edition = "2021"
 
 [features]
-fmt-http = []
+fmt-http = ["tt-services/fmt-http"]
 stack-exp = []
 print-probe = ["ram-vectors"]
 ram-vectors = []
-alloc = []
+alloc = ["tt-task/alloc"]
 clockless = []
 fifo-arm = ["clockless"]
 flat-arm = ["fifo-arm"]
@@ -16,6 +21,12 @@ dynamic-arm = ["alloc"]
 retain-arm = ["dynamic-arm"]
 
 [dependencies]
+tt-memory = { path = "components/memory" }
+tt-scheduler = { path = "components/scheduler" }
+tt-task = { path = "components/task" }
+tt-event = { path = "components/event" }
+tt-execution = { path = "components/execution" }
+tt-services = { path = "components/services" }
 
 [profile.release]
 opt-level = 's'

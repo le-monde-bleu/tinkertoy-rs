@@ -2,6 +2,8 @@
 
 import csv, io, hashlib, os, subprocess as sp, sys
 from pathlib import Path
+sys.path.insert(0, "tools")
+from workspace import library
 
 sys.path.insert(0, str(Path(".emu").resolve()))
 from elftools.elf.elffile import ELFFile
@@ -32,13 +34,8 @@ def run(args, expected=None):
 
 
 def compile_lib(name, opts):
-    lib = build / ("lib" + name + ".rlib")
-    cmd = ["rustc", "--edition=2021", *opts]
-    run(
-        cmd
-        + ["--crate-type=rlib", "--crate-name=tinkertoy_rs", "src/lib.rs", "-o", lib]
-    )
-    return cmd + ["--extern", f"tinkertoy_rs={lib}"]
+    cmd=["rustc","--edition=2021",*opts]
+    return cmd + library(cmd)
 
 
 cpp = [

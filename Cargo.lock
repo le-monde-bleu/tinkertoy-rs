@@ -5,3 +5,62 @@ version = 3
 [[package]]
 name = "tinkertoy-rs"
 version = "0.1.0"
+dependencies = [
+ "tt-event",
+ "tt-execution",
+ "tt-memory",
+ "tt-scheduler",
+ "tt-services",
+ "tt-task",
+]
+
+[[package]]
+name = "tt-event"
+version = "0.1.0"
+dependencies = [
+ "tt-interfaces",
+]
+
+[[package]]
+name = "tt-execution"
+version = "0.1.0"
+dependencies = [
+ "tt-interfaces",
+ "tt-scheduler",
+ "tt-task",
+]
+
+[[package]]
+name = "tt-foundation"
+version = "0.1.0"
+
+[[package]]
+name = "tt-interfaces"
+version = "0.1.0"
+
+[[package]]
+name = "tt-memory"
+version = "0.1.0"
+dependencies = [
+ "tt-foundation",
+]
+
+[[package]]
+name = "tt-scheduler"
+version = "0.1.0"
+dependencies = [
+ "tt-interfaces",
+]
+
+[[package]]
+name = "tt-services"
+version = "0.1.0"
+
+[[package]]
+name = "tt-task"
+version = "0.1.0"
+dependencies = [
+ "tt-interfaces",
+ "tt-memory",
+ "tt-scheduler",
+]

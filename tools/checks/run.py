@@ -24,6 +24,7 @@ ROLES = [
     ["gateway"],
     ALL,
 ]
+TICK = "ad77ef9d2fe47e25de93db5ba83b12c7c1a23e56"
 FILES = ["Cargo.toml", "Cargo.lock", "board.ld", "examples", "src", "ia32", "tests"]
 
 
@@ -33,11 +34,11 @@ def snapshot(revision=BASE):
         return {m.name: tar.extractfile(m).read() for m in tar if m.isfile()}
 
 
-def populate(work, stage, original, live=False):
-    if stage == 9 and not live:
+def populate(work, stage, original, tick_revision=False):
+    if stage == 9:
         from cost import REVS
 
-        fixed = snapshot(REVS["R9"])
+        fixed = snapshot(TICK if tick_revision else REVS["R9"])
         for name in fixed.keys() - original.keys():
             (work / name).parent.mkdir(parents=True, exist_ok=True)
             (work / name).write_bytes(fixed[name])
@@ -45,7 +46,7 @@ def populate(work, stage, original, live=False):
         file = work / name
         file.parent.mkdir(parents=True, exist_ok=True)
         if stage == 9:
-            data = (ROOT / name).read_bytes() if live else fixed[name]
+            data = fixed[name]
         file.write_bytes(data)
     if stage not in (0, 9):
         sp.run(
@@ -59,9 +60,6 @@ def populate(work, stage, original, live=False):
             check=True,
             cwd=ROOT,
         )
-    if stage == 9 and live:
-        for name in (ROOT / "tests").glob("*.rs"):
-            shutil.copyfile(name, work / "tests" / name.name)
     totals = [0] * 4
     for name, data in original.items():
         if not name.endswith(".rs"):
@@ -115,7 +113,7 @@ def arm(stage, z):
                 z.write(d / file, f"{role}/{i}/{file}")
 
 
-def run(arch, stages, live=False):
+def run(arch, stages, tick_revision=False):
     assert arch in ("arm", "pc")
     original = snapshot()
     OUT.mkdir(exist_ok=True)
@@ -153,14 +151,20 @@ def run(arch, stages, live=False):
                     )
             for stage in stages:
                 print(arch, stage, flush=True)
-                totals = populate(work, stage, original, live)
+                totals = populate(work, stage, original, tick_revision)
                 file = Path(f"R{stage}-{arch}.zip")
                 with zipfile.ZipFile(file, "w", zipfile.ZIP_DEFLATED) as z:
                     z.writestr("unsafe.json", json.dumps(totals))
                     if arch == "arm":
                         arm(stage, z)
                     else:
-                        cmd = [sys.executable, ROOT / "tools/ia32.py"]
+                        # Historical single-crate builds require the matching driver.
+                        Path("tools/ia32.py").write_bytes(
+                            sp.check_output(
+                                ["git", "show", TICK + ":tools/ia32.py"], cwd=ROOT
+                            )
+                        )
+                        cmd = [sys.executable, "tools/ia32.py"]
                         for args in (
                             [*cmd],
                             ["cargo", "test", "--quiet", "--all-features"],

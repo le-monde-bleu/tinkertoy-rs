@@ -10,6 +10,7 @@ historical = "--safe" in sys.argv
 opt = "9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3"
 previous = "--opt" in sys.argv
 checks = "--checks" in sys.argv
+p1_base = "ad77ef9d2fe47e25de93db5ba83b12c7c1a23e56"
 r9 = "3abd38a3b7487e1a3522cc991fa740f4da0c43f1"
 out = Path("results") / (
     "2026-12-18-safe"
@@ -20,6 +21,10 @@ out = Path("results") / (
         else "2026-12-19-checks" if checks else "2026-12-19-tick"
     )
 )
+
+
+if not (historical or previous or checks):
+    out = Path("results/architecture-p1/audit")
 
 
 def count(raw):
@@ -84,7 +89,7 @@ if __name__ == "__main__":
     )
 
     if not historical:
-        base = safe if previous else opt if checks else r9
+        base = safe if previous else opt if checks else p1_base
     old = snapshot(base)
     new = (
         snapshot(safe)
@@ -97,7 +102,7 @@ if __name__ == "__main__":
                 if checks
                 else {
                     p.as_posix(): p.read_text(encoding="utf-8-sig")
-                    for r in roots
+                    for r in [*roots, "components", "foundation", "interfaces"]
                     for p in Path(r).rglob("*.rs")
                 }
             )

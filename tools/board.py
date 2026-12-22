@@ -76,7 +76,7 @@ def wait_gateway(proc, image):
 
 
 @contextmanager
-def device(version, role, console=None, probe=None):
+def device(version, role, console=None, probe=None, *, rust_gateway=False):
     if version == "ia32":
         with pc_device(role) as sock:
             yield sock
@@ -145,7 +145,7 @@ def device(version, role, console=None, probe=None):
                         raise RuntimeError(proc.returncode)
                     command = (
                         wait_gateway(proc, image)
-                        if (version, role) == ("rust", "gateway")
+                        if role == "gateway" and (version == "rust" or rust_gateway)
                         else None
                     )
                     try:

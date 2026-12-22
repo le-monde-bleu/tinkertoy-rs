@@ -1,0 +1,157 @@
+[host]
+54 groups, 90 passed
+
+[p1-first]
+27 groups, 46 passed
+
+[startup]
+532480 cases, 41333 accepted, 491147 rejected
+532480 cases, 41333 accepted, 491147 rejected
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+
+[probes1]
+24 profiles match
+events valid compiled, invalid rejected E0080
+levels valid compiled, invalid rejected E0080
+task capacity valid compiled, invalid rejected E0080
+priority valid compiled, invalid rejected E0080
+pool valid compiled, invalid rejected E0080
+alignment valid compiled, invalid rejected E0080
+fresh valid compiled, invalid rejected E0423
+receiver valid compiled, invalid rejected E0499
+
+[arm]
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+rust gateway 1000 min/max/median/mean/sd [3.6088, 14.3831, 4.149850000000001, 4.425169, 0.8295368054155283]
+fmt gateway 1000 min/max/median/mean/sd [3.5693, 12.2674, 4.17595, 4.4817786, 0.8300882168071295]
+gateway 1 PASS ms min=6.9858 median=6.9858 mean=6.9858 max=6.9858 sd=0.0000
+gateway 10 PASS ms min=3.8190 median=4.7825 mean=5.0953 max=6.5476 sd=0.8004
+three-board controller PASS
+
+[life]
+
+[verified]
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+cpp-uart-idle gateway 1000 min/max/median/mean/sd [3.6597, 17.0598, 4.3763000000000005, 4.7710047, 1.0088129406921336]
+rust gateway 1000 min/max/median/mean/sd [3.6306, 11.0922, 4.2551, 4.5091151, 0.7339505027057275]
+fmt gateway 1000 min/max/median/mean/sd [3.5409, 10.1713, 4.15835, 4.3964321, 0.7060599580769257]
+PASS - target/results-corrected
+cpp-uart gateway 1000 min/max/median/mean/sd [3.5887, 12.2945, 4.317, 4.6236732, 0.8923668148815037]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.6307, 13.4469, 4.16085, 4.4355881, 0.8468602991688712]
+rust monitor pass
+rust actuator pass
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+gateway 1 PASS ms min=8.1710 median=8.1710 mean=8.1710 max=8.1710 sd=0.0000
+gateway 10 PASS ms min=4.3187 median=5.6550 mean=6.0497 max=10.7254 sd=1.7233
+three-board controller PASS
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+extended checks PASS
+
+[concurrent]
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+PASS 3 pairs of concurrent regression jobs
+
+[normalized]
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+PASS 73 metrics, 8 changes
+PASS 73 metrics, 8 changes
+
+[ports]
+ia32 50/51/30/29 PASS
+ia32 malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=8.7000 median=8.7000 mean=8.7000 max=8.7000 sd=0.0000
+gateway 10 PASS ms min=3.8968 median=4.6347 mean=4.6479 max=5.1947 sd=0.4425
+three-board controller PASS
+ia32 gateway 1000 min/max/median/mean/sd [3.0228, 9.2001, 3.6939, 3.9374657, 0.7482570642857373]
+freertos 50/51/30/29 PASS
+freertos malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=10.0681 median=10.0681 mean=10.0681 max=10.0681 sd=0.0000
+gateway 10 PASS ms min=5.0236 median=5.8213 mean=5.8181 max=6.5685 sd=0.4449
+three-board controller PASS
+freertos gateway 1000 min/max/median/mean/sd [3.586, 14.6866, 4.2903, 4.6268711, 0.9388942415175364]
+zephyr 50/51/30/29 PASS
+zephyr malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=8.9281 median=8.9281 mean=8.9281 max=8.9281 sd=0.0000
+gateway 10 PASS ms min=3.9415 median=4.7019 mean=4.9167 max=7.1212 sd=0.9096
+three-board controller PASS
+zephyr gateway 1000 min/max/median/mean/sd [3.5842, 9.5183, 4.31475, 4.6122199, 0.8752477828215219]
+
+[archives-final]
+PASS: ARM printf pairs, IA-32 trace, Table VI deltas
+PASS: 12 allocated ARM stack headers
+PASS: 36 archived ELF and RAM hashes, stack experiment layouts
+PASS: 10 ELF layouts, 7 digests and SRAM snapshots, 3000 samples, relative links
+PASS: 10 ELF layouts, 7 digests and SRAM snapshots, 3000 samples, relative links
+IA-32 image and policy records PASS
+
+[final-check]
+1 groups, 1 passed
+after [4645, 58, 63, 103] 2.217
+after [4645, 58, 63, 103] 2.217
+PASS 73 metrics, 8 changes
+PASS 9 packages, 16 standalone checks
+PASS downstream composition without tinkertoy-rs on host, Cortex-M3 and IA-32

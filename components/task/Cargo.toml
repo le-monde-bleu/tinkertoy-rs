@@ -1,0 +1,13 @@
+[package]
+name = "tt-task"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+tt-memory = { path = "../memory" }
+tt-scheduler = { path = "../scheduler" }
+tt-interfaces = { path = "../../interfaces" }
+
+[features]
+alloc = ["tt-scheduler/alloc"]

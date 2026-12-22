@@ -6,10 +6,10 @@
 
 | 原版机制 | Rust 实现 | 可替换范围 |
 |---|---|---|
-| [Scheduler.hpp](https://github.com/0xTinkertoy/Scheduler/blob/aeda1941af4f819eed57540ed9b8c55486af6724/Sources/Scheduler/Scheduler.hpp) 中的 Assembler 继承一个策略及多个事件处理器 | [Assembler、Route、Handle、Handler](../src/scheduler/assembly.rs) 把事件类型映射到处理器，编译时选择实现 | 创建、阻塞、唤醒、终止、杀死、让出、调整自身或他人优先级、计时器、配额耗尽均可单独绑定。Countdown<X> 显式指定到期回调 X，直接发送 QuantumExpired 则使用该事件自己的绑定 |
+| [Scheduler.hpp](https://github.com/0xTinkertoy/Scheduler/blob/aeda1941af4f819eed57540ed9b8c55486af6724/Sources/Scheduler/Scheduler.hpp) 中的 Assembler 继承一个策略及多个事件处理器 | [Assembler、Route、Handle、Handler](../components/scheduler/src/scheduler/assembly.rs) 把事件类型映射到处理器，编译时选择实现 | 创建、阻塞、唤醒、终止、杀死、让出、调整自身或他人优先级、计时器、配额耗尽均可单独绑定。Countdown<X> 显式指定到期回调 X，直接发送 QuantumExpired 则使用该事件自己的绑定 |
 | SchedulerTraits、Provides…、TaskConstraints | 处理器必须满足 Handler<S,E>，调用方要求 Handle<E>。Schedule 和 Fits 检查任务槽与优先级层数 | 未绑定服务无法通过装配接口调用。错误的处理器在要求该能力时被拒绝。重复绑定直接冲突。旧 Multi::handle 仍供已有系统使用 |
-| [PolicyMaker](https://github.com/0xTinkertoy/Scheduler/blob/aeda1941af4f819eed57540ed9b8c55486af6724/Sources/Scheduler/Policy/PolicyMaker.hpp) 创建和销毁各层策略 | [Multi](../src/scheduler.rs) 可用单 FIFO、静态多级、Lazy 或启用 alloc 的 Sparse。Lazy 在一层首次入队时向工厂请求比较函数，清空或整体释放时通知销毁 | Lazy 在裸机保留固定索引和每层函数指针，支持运行时异构排序。Sparse 的堆分配、虚接口和稀疏映射仍只在主机验证 |
-| [TaskControlBlockComponents](https://github.com/0xTinkertoy/Execution/blob/22df9e9ab55ab9e7d325504b614452e038280908/Sources/Execution/Common/TaskControlBlockComponents.hpp) 组合栈、标识和优先级 | [Controller](../src/controller.rs) 接受调度器和 Properties 类型，Fields<I,L> 可选两个整数域或空类型，保留原有默认类型 | 控制块可裁剪附加字段。调度槽仍维护级别和时间片。u32 字段用于比较布局，控制器输入仍为 u8 |
+| [PolicyMaker](https://github.com/0xTinkertoy/Scheduler/blob/aeda1941af4f819eed57540ed9b8c55486af6724/Sources/Scheduler/Policy/PolicyMaker.hpp) 创建和销毁各层策略 | [Multi](../components/scheduler/src/scheduler.rs) 可用单 FIFO、静态多级、Lazy 或启用 alloc 的 Sparse。Lazy 在一层首次入队时向工厂请求比较函数，清空或整体释放时通知销毁 | Lazy 在裸机保留固定索引和每层函数指针，支持运行时异构排序。Sparse 的堆分配、虚接口和稀疏映射仍只在主机验证 |
+| [TaskControlBlockComponents](https://github.com/0xTinkertoy/Execution/blob/22df9e9ab55ab9e7d325504b614452e038280908/Sources/Execution/Common/TaskControlBlockComponents.hpp) 组合栈、标识和优先级 | [Controller](../components/task/src/controller.rs) 接受调度器和 Properties 类型，Fields<I,L> 可选两个整数域或空类型，保留原有默认类型 | 控制块可裁剪附加字段。调度槽仍维护级别和时间片。u32 字段用于比较布局，控制器输入仍为 u8 |
 
 [ARM 生命周期示例](../examples/lifecycle.rs)采用以下配置。创建时比较两任务优先级，唤醒时重新选择。应用只需自行退出，因此新增 terminate()，无需为了退出同时绑定外部 Kill。
 

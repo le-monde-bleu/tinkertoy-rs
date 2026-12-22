@@ -32,7 +32,7 @@
 
 ### 调度与策略装配
 
-对照 [原版 Scheduler](https://github.com/0xTinkertoy/Scheduler/tree/aeda1941af4f819eed57540ed9b8c55486af6724/Sources/Scheduler)、[kernel.rs](../src/kernel.rs)、[scheduler.rs](../src/scheduler.rs)、[runtime.rs](../src/runtime.rs)。
+对照 [原版 Scheduler](https://github.com/0xTinkertoy/Scheduler/tree/aeda1941af4f819eed57540ed9b8c55486af6724/Sources/Scheduler)、[kernel.rs](../components/scheduler/src/kernel.rs)、[scheduler.rs](../components/scheduler/src/scheduler.rs)、[runtime.rs](../components/execution/src/runtime.rs)。
 
 | 原版构件 | Rust 实现与核对结论 |
 |---|---|
@@ -48,7 +48,7 @@
 
 ### 执行、任务控制块和系统调用
 
-对照 [原版 Execution](https://github.com/0xTinkertoy/Execution/tree/22df9e9ab55ab9e7d325504b614452e038280908/Sources/Execution)、[任务接口](../src/task.rs)、[属性](../src/attributes.rs)、[注册表](../src/events.rs)、[控制器](../src/controller.rs)。
+对照 [原版 Execution](https://github.com/0xTinkertoy/Execution/tree/22df9e9ab55ab9e7d325504b614452e038280908/Sources/Execution)、[任务接口](../components/task/src/task.rs)、[属性](../components/task/src/attributes.rs)、[注册表](../components/event/src/events.rs)、[控制器](../components/task/src/controller.rs)。
 
 | 原版构件 | Rust 实现与核对结论 |
 |---|---|
@@ -60,7 +60,7 @@
 
 ### 内存管理
 
-对照 [原版 MemoryAllocator](https://github.com/0xTinkertoy/MemoryAllocator/tree/c7d9655b248e3480f08ccb0663b1416501647118/Sources/MemoryAllocator)、[memory.rs](../src/memory.rs)、[heap.rs](../src/heap.rs)、[overlay.rs](../src/overlay.rs)。
+对照 [原版 MemoryAllocator](https://github.com/0xTinkertoy/MemoryAllocator/tree/c7d9655b248e3480f08ccb0663b1416501647118/Sources/MemoryAllocator)、[memory.rs](../components/memory/src/memory.rs)、[heap.rs](../components/memory/src/heap.rs)、[overlay.rs](../components/memory/src/overlay.rs)。
 
 | 原版构件 | Rust 实现与核对结论 |
 |---|---|
@@ -75,7 +75,7 @@
 | 模块 | 核对结果 |
 |---|---|
 | [TinkerLibrary](https://github.com/0xTinkertoy/TinkerLibrary/tree/c849f0b402e4015ecae6e7c0bfa1017c982d87ef/TinkerLibrary) 类型、内存、数值工具 | Rust 使用固定宽度整数、切片、字节序转换、位运算等完成所用路径。原版 ByteSwapper、StaticBitVector、ClosedRange、LinkedList 等没有一对一的通用接口。Rust Fast 用 trailing_zeros 找空位，不能从这一处推断完整实现了原版全部位向量操作。 |
-| Print、Debug、BytesPrinter | [kvprintf](../src/print.rs) 的整数、进制、宽度、精度、字符串和指针子集通过 ARM 输出对照。Rust 有 4096 字节限制和参数地址检查，未提供同名 sprintf/snprintf/vsnprintf C 接口和完整调试宏、字节转储体系。原版 Print.h 默认也禁用浮点、指数和 long long。普通 cpp 镜像又把 kvprintf 宏置空，打印功能应以原版 demo 或 Print.c 探针比较。 |
+| Print、Debug、BytesPrinter | [kvprintf](../components/services/src/print.rs) 的整数、进制、宽度、精度、字符串和指针子集通过 ARM 输出对照。Rust 有 4096 字节限制和参数地址检查，未提供同名 sprintf/snprintf/vsnprintf C 接口和完整调试宏、字节转储体系。原版 Print.h 默认也禁用浮点、指数和 long long。普通 cpp 镜像又把 kvprintf 宏置空，打印功能应以原版 demo 或 Print.c 探针比较。 |
 | [Architecture/ARM](https://github.com/0xTinkertoy/Architecture/tree/72dc2001db8a540cd04f89c7f0a62dc608892fac/ARM)、Runtime、Bootloader | [switch.s](../examples/board/switch.s) 加 [板级模块](../examples/board/mod.rs) 验证了复位、SVC、MSP/PSP 和异常返回。原版有 RAM 向量表、VTOR 迁移和运行期注册/注销。Rust 固定链接向量，故障入口自旋，未提供原版动态 ISR 接口或 C++ 全局构造析构链。 |
 | Monitor | 周期采样、干湿转换、优先级事件、处理器重绑通过。C++ 以控制块地址比较优先级，Rust 使用事件 ID，等价依赖表顺序。Rust 限制可注册入口并新增注销。原版 0–5、15、22 的路径有对应实现，UART 半帧处理故意改为非阻塞。 |
 | Actuator | 协作 FIFO、开关阀、缺水告警与补水确认通过。C++ 映射 1–7、22，Rust 额外支持 0、12。原版重复创建空闲上下文与 UART 空中断等待均不作为需要保留的行为。 |

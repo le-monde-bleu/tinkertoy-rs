@@ -2,6 +2,8 @@
 
 import os, random, sys, subprocess as sp, hashlib, json
 from pathlib import Path
+sys.path.insert(0, "tools")
+from workspace import library
 
 src = Path("tools/round12")
 build = Path("target/round12")
@@ -22,27 +24,8 @@ flags = [
 p = sp.run(flags + ["-DNORMAL", "-fsyntax-only"], capture_output=True)
 assert p.returncode and b"typename Maker::destroy" in p.stderr, p.stderr[:1000]
 sp.run(flags + ["-o", cpp], check=True)
-lib = build / "libkernel.rlib"
 sp.run(
-    [
-        "rustc",
-        "--edition=2021",
-        "--crate-type=rlib",
-        "--crate-name=tinkertoy_rs",
-        "--cfg",
-        'feature="alloc"',
-        "src/lib.rs",
-        "-o",
-        lib,
-    ],
-    check=True,
-)
-sp.run(
-    [
-        "rustc",
-        "--edition=2021",
-        "--extern",
-        f"tinkertoy_rs={lib}",
+    ["rustc","--edition=2021",*library([],alloc=True),
         src / "probe.rs",
         "-o",
         rust,

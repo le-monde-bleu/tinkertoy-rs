@@ -4,7 +4,10 @@ import argparse, csv, hashlib, io, os, re, subprocess
 from collections import Counter
 from pathlib import Path
 
-OUT = Path("results/2026-12-19-checks/audit")
+import sys
+sys.path.insert(0,"tools")
+from workspace import library
+OUT = Path("results/architecture-p1/audit")
 TOOLS = Path("tools/audit")
 seen = {}
 rows = []
@@ -61,7 +64,7 @@ def module(group, f):
             return f.parts[2]
         if f.stem in ("kernel", "scheduler", "assembly"):
             return "Scheduler"
-        if f.stem in ("memory", "heap", "overlay"):
+        if f.stem in ("memory", "heap", "overlay", "bitmap"):
             return "MemoryAllocator"
         if f.stem == "lib":
             return "ModuleIndex"
@@ -171,15 +174,15 @@ for folder in [
     "Kernel-Gateway/Sources",
 ]:
     cpp("board", folder)
-for f in sorted(Path("src").rglob("*.rs")):
+for f in sorted(p for root in ["src","components","foundation","interfaces"] for p in Path(root).rglob("*.rs")):
     if f.name == "monitor.rs":
         continue
     if f.name == "task.rs":
         add("Rust", "core", f, [(1, 101), (135, len(f.read_text().splitlines()))])
     elif f.name == "wire.rs":
         add("Rust", "board", f, [(4, 20), (35, 42)])
-    elif f.name == "lib.rs":
-        add("Rust", "core", f, [(1, 7), (9, 14)])
+    elif f.name == "lib.rs" and f.parent==Path("src"):
+        add("Rust", "core", f, [(1, len(f.read_text().splitlines())-1)])
     else:
         add("Rust", "support" if f.name == "print.rs" else "core", f)
 for role in ["sensor", "actuator", "gateway"]:
@@ -239,26 +242,9 @@ def probes():
         ]
     )
     cpp.update(values(exe))
-    lib = out / "libtinkertoy_rs.rlib"
     exe = out / ("rust_cases" + ext)
     run(
-        [
-            "rustc",
-            "--edition=2021",
-            "--crate-type=rlib",
-            "--crate-name=tinkertoy_rs",
-            "src/lib.rs",
-            "-o",
-            lib,
-        ]
-    )
-    run(
-        [
-            "rustc",
-            "--edition=2021",
-            TOOLS / "cases.rs",
-            "--extern",
-            f"tinkertoy_rs={lib}",
+        ["rustc","--edition=2021",TOOLS/"cases.rs",*library([]),
             "-o",
             exe,
         ]

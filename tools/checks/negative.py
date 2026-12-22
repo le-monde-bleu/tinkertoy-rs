@@ -3,6 +3,8 @@
 import sys, subprocess as sp, tempfile, json
 from pathlib import Path
 
+sys.path.insert(0,"tools")
+from workspace import library
 prefix = """
 use tinkertoy_rs::{
     controller::Controller, events::Registry, heap::Heap, runtime::Workers,
@@ -49,20 +51,12 @@ cases = [
 ]
 with tempfile.TemporaryDirectory(dir="target") as tmp:
     root = Path(tmp)
-    lib = root / "libtinkertoy_rs.rlib"
-    cmd = ["rustc", "--edition=2021", "--cap-lints", "allow"]
-    sp.run(
-        cmd
-        + ["--crate-name=tinkertoy_rs", "--crate-type=rlib", "src/lib.rs", "-o", lib],
-        check=True,
-    )
+    cmd = ["rustc", "--edition=2021", "--cap-lints", "allow", *library([])]
     for name, valid, invalid, expected in cases:
         for source, code in ((valid, None), (invalid, expected)):
             result = sp.run(
                 cmd
                 + [
-                    "--extern",
-                    f"tinkertoy_rs={lib}",
                     "--emit=llvm-ir",
                     "--error-format=json",
                     "-o",

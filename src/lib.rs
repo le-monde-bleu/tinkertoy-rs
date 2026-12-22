@@ -1,15 +1,11 @@
 #![no_std]
 #![forbid(unsafe_code)]
-pub mod attributes;
-pub mod controller;
-pub mod events;
-pub mod heap;
-pub mod kernel;
-pub mod memory;
+
+//! Compatibility facade for the original applications and downstream imports.
+pub use tt_event::events;
+pub use tt_execution::runtime;
+pub use tt_memory::{heap, memory, overlay};
+pub use tt_scheduler::{kernel, schedule_profile, scheduler};
+pub use tt_services::{print, wire};
+pub use tt_task::{attributes, controller, task};
 pub mod monitor;
-pub mod overlay;
-pub mod print;
-pub mod runtime;
-pub mod scheduler;
-pub mod task;
-pub mod wire;

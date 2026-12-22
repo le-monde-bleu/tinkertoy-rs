@@ -18,6 +18,9 @@ out = Path(
         else "results/2026-12-19-checks/arm"
     )
 )
+if "--p1" in sys.argv:
+    out = Path("results/architecture-p1/after/lifecycle")
+    out.mkdir(parents=True,exist_ok=True)
 rows = {}
 for name, features in [
     ("full", ""),

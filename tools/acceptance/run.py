@@ -2,8 +2,8 @@
 
 import hashlib, json, subprocess as sp, sys
 from pathlib import Path
-
 sys.path.insert(0, "tools")
+from workspace import library
 from board import device, receive
 from measure import ELFFile
 
@@ -60,8 +60,7 @@ def trace(n):
 
 
 run(*flags, "-c", src / "driver.c", "-o", out / "driver.o")
-lib = out / "libtinkertoy_rs.rlib"
-run(*rs, "--crate-name=tinkertoy_rs", "--crate-type=rlib", "src/lib.rs", "-o", lib)
+link=library(rs)
 data = {}
 for n in (2, 4):
     seq = list(trace(n))
@@ -89,8 +88,7 @@ for n in (2, 4):
                 *rs,
                 "--crate-type=staticlib",
                 "-Clto=yes",
-                "--extern",
-                f"tinkertoy_rs={lib}",
+                *link,
                 "--cfg",
                 "two" if n == 2 else "four",
                 src / "pair.rs",

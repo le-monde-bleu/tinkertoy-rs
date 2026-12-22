@@ -1,5 +1,9 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · P1 构件化工程结构
+
+从 main 的 ad77ef9 建立独立工作树，拆分为两个基础库、六个功能库及兼容根包。[分阶段方案](docs/architecture/PLAN.md) · [P1 追踪及资源对照](docs/architecture/TRACKING.md)
+
 ## 2026-12-19 · 修复 Monitor 的 SysTick 性能回退
 
 保留 R9 的全部检查，将计数判断移到递增之前。每轮前 15000 次 SysTick 的指令数从 720306 降至 705300，低于 R0 的 705333。普通路径 48→47，投递路径 150→147。三次冷启动均在 5000、10000、15000 次投递。Monitor 的 UART 每次接收增加一条跳转，3 次合计多 3 条。Flash 5697 B、静态 RAM 72 B、启动栈 168 B、活动内核栈 64 B 和用户栈 280 B 均与 R9 相同。unsafe 覆盖仍为 103 行。
@@ -63,7 +67,7 @@ Monitor 全程指令中位数增加 1.85%。保留 R2、R7 负结果、动态策
 
 第十轮已推送到 [8a71efa](https://github.com/le-monde-bleu/tinkertoy-rs/commit/8a71efa)。本轮以组件能否独立替换、错误配置能否在编译期拒绝、移除组件后开销是否消失为验收问题。见[原版设计映射、实验方法、修复与范围](docs/ASSEMBLY.md)。
 
-- **装配**　[调度装配器](src/scheduler/assembly.rs)允许按类型分别绑定十类事件。创建时可直接比较两个任务，保留 FIFO 的出队顺序。[控制器](src/controller.rs)可替换调度器、任务属性和分配器，支持仅绑定自身退出。ARM 生命周期示例只选择五类事件，使用固定存储的按需策略工厂。
+- **装配**　[调度装配器](components/scheduler/src/scheduler/assembly.rs)允许按类型分别绑定十类事件。创建时可直接比较两个任务，保留 FIFO 的出队顺序。[控制器](components/task/src/controller.rs)可替换调度器、任务属性和分配器，支持仅绑定自身退出。ARM 生命周期示例只选择五类事件，使用固定存储的按需策略工厂。
 - **原版对照**　[24 种调度组合](results/2026-12-18-assembly/matrix.csv)中，288 个任务选择点、96 个时间片余额逐项一致。[编译实验](results/2026-12-18-assembly/constraints.csv)中 C++ 和 Rust 各通过一个合法配置，分别拒绝 2 和 6 个非法配置。另复跑了[第十轮 24 项边界观察](results/2026-12-18-assembly/cases.csv)。
 - **可替换性**　[18 种 Rust 控制器配置](tests/assembly.rs)共完成 144 轮生命周期。默认和全功能配置分别通过 33 和 34 项集成测试，各另有 1 项文档测试。[验证记录](results/2026-12-18-assembly/validation.txt)包含 Clippy、ARM QEMU、IA-32 v86 和[三应用串口回归](results/2026-12-18-assembly/live.json)。串口 C++ 端沿用修复副本。
 - **裁剪**　[ARM 对象布局](results/2026-12-18-assembly/layout.csv)中两版简化任务均为 4、8、12 字节。Rust 四槽控制器删去两项 u32 属性后由 244 降至 212 字节。双事件路径原先保留通用分派，改为按类型内联后，[ARM 探针 .text](results/2026-12-18-assembly/flash.csv)由 1036 降至 622 字节。仅创建时三种写法均为 478 字节且哈希一致。[源码统计](results/2026-12-18-assembly/modules.csv)中 Rust 核心 2092 行，含打印与 ARM 板级 2995 行。
@@ -306,12 +310,12 @@ IA-32 三应用在同特权级运行，Ring 3 仍由独立镜像验证。未覆�
 |---|---|
 | 论文第 VI 节、Architecture/x86 的 GlobalDescriptorTable、InterruptDescriptorTable、GateDescriptor | [引导](ia32/boot.s)安装内核和用户段、异常 0–31 的陷阱门、IRQ 32–47 的中断门及向量 255。实际触发 int3，其他未处理故障输出向量并停机。没有逐个注入全部异常 |
 | Context.hpp、Syscall.cpp | 同级保存 pushad 和处理器返回帧，EAX 传服务号并返回结果，EDX 指向任务栈参数。A 传入 41，B 阻塞后 A 检查 42 和 EBP。原来固定地址的参数和手动交换两个 ESP 已移除 |
-| [内核](ia32/kernel.rs)与[共享调度器](src/scheduler.rs) | 重映射双 8259，PIT 约 100 Hz。A 唤醒 B 后执行 hlt，只有 IRQ0 令时间片耗尽，B 才能恢复并退出。A 继续执行。COM1 收到 [v86 脚本](ia32/test.mjs)发送的 Z 后，由 IRQ4 确认 |
+| [内核](ia32/kernel.rs)与[共享调度器](components/scheduler/src/scheduler.rs) | 重映射双 8259，PIT 约 100 Hz。A 唤醒 B 后执行 hlt，只有 IRQ0 令时间片耗尽，B 才能恢复并退出。A 继续执行。COM1 收到 [v86 脚本](ia32/test.mjs)发送的 Z 后，由 IRQ4 确认 |
 | 扩展验证 | 上游 Context.hpp 明确限定同级帧。本轮另外加载 TSS，经 iretd 进入 Ring 3，打印 R3:43，检查返回长度和第二次系统调用结果。仍为平坦地址空间，未验证进程内存隔离、任意 PC 外设或三个 ARM 应用在 PC 上的运行 |
 
 ### 服务 5 的源码差异与修复
 
-上游三个 Dispatcher 的 kPrintRoutine 取得格式串与 va_list 指针，Debug.hpp 把 kvprintf 映射到 vprintf_。Print.c 虽包含浮点和长整数分支，Print.h 明确关闭浮点、指数和 long long。第一次对照还发现 ARM GCC 的 plain char 为无符号，%hhd 输入 255 时上游输出 255。现有[实现](src/print.rs)保留以上配置，包括禁用的浮点格式只输出说明符、ll 和 j 整数跳过且不消耗参数、左对齐整数忽略精度。支持 d/i/u、x/X、o、b、p、c、s、%%，以及标志、动态宽度与精度、h/hh/l/t/z。stack-exp 移除格式化路径。
+上游三个 Dispatcher 的 kPrintRoutine 取得格式串与 va_list 指针，Debug.hpp 把 kvprintf 映射到 vprintf_。Print.c 虽包含浮点和长整数分支，Print.h 明确关闭浮点、指数和 long long。第一次对照还发现 ARM GCC 的 plain char 为无符号，%hhd 输入 255 时上游输出 255。现有[实现](components/services/src/print.rs)保留以上配置，包括禁用的浮点格式只输出说明符、ll 和 j 整数跳过且不消耗参数、左对齐整数忽略精度。支持 d/i/u、x/X、o、b、p、c、s、%%，以及标志、动态宽度与精度、h/hh/l/t/z。stack-exp 移除格式化路径。
 
 [测试调用](tools/print_probe.c)用 ARM GCC 实际建立 va_list，一份交原版 Print.c，另一份经 SVC 交 Rust。四组[原始输出](results/2026-12-18-ia32/print.bin)按原版、Rust 交替排列，字节与长度均相等。另测非法指针、参数缺失、超长输出和整数边界。Rust 增加输出上限及错误码，未穷举所有格式组合。混合测试镜像的内核栈水位为 776 B，包含线程生命周期测试，无法单独归因于格式化。
 
@@ -345,11 +349,11 @@ IA-32 三应用在同特权级运行，Ring 3 仍由独立镜像验证。未覆�
 
 | 依据 | 缺口与改动 | 验证和边界 |
 |---|---|---|
-| PDF 第 4 页表 II、图 5–6。Scheduler 的 PrioritizedMultiQueue、PolicyExtension 和 TimerInterruptHandler | 旧 Multi 所有层只能先进先出，抢占和时间片统一设定。新增 [Rules](src/scheduler.rs)，按层定序、按事件选择抢占、设置时间片、耗尽降级、重装和入队出队回调 | [feedback_and_per_level_order](tests/parity.rs) 验证三层反馈与唤醒后延迟调度。按序插入最坏线性，未穷举上游所有组合。三款原应用只需单队列 |
-| PDF 第 7 页表 III、图 11。TaskControlBlockComponents | 旧 Attributes 占独立字段。新增 [Packed](src/attributes.rs) 与独立标识、优先级、状态接口及可串接初始化器 | 验证 1 字节布局、16 个标识、4 个优先级、状态更新及错误值。为可选构件，未强行替换三个应用的控制块 |
-| PDF 第 5 页图 7。FreeListAllocator.hpp | 原先用外置数组推算栈位置。新增 [Heap](src/heap.rs)，对应寻找空块、标为使用中、转换为区域、反向定位、标为空闲、按地址插回并合并。已接入 Monitor、Actuator 及 Gateway 启动 | 与原版使用相同的 16 字节 ARM 块头及标记值。链表使用区域偏移，便于主机检查。主机覆盖双侧合并、尾部不足、归错池和溢出。两版三套栈实验都通过地址核对。另从 RAM 快照读取全部 12 个块头，对照 FIRE、WOLF、1024、USED 的小端表示，逐字节匹配 |
+| PDF 第 4 页表 II、图 5–6。Scheduler 的 PrioritizedMultiQueue、PolicyExtension 和 TimerInterruptHandler | 旧 Multi 所有层只能先进先出，抢占和时间片统一设定。新增 [Rules](components/scheduler/src/scheduler.rs)，按层定序、按事件选择抢占、设置时间片、耗尽降级、重装和入队出队回调 | [feedback_and_per_level_order](tests/parity.rs) 验证三层反馈与唤醒后延迟调度。按序插入最坏线性，未穷举上游所有组合。三款原应用只需单队列 |
+| PDF 第 7 页表 III、图 11。TaskControlBlockComponents | 旧 Attributes 占独立字段。新增 [Packed](components/task/src/attributes.rs) 与独立标识、优先级、状态接口及可串接初始化器 | 验证 1 字节布局、16 个标识、4 个优先级、状态更新及错误值。为可选构件，未强行替换三个应用的控制块 |
+| PDF 第 5 页图 7。FreeListAllocator.hpp | 原先用外置数组推算栈位置。新增 [Heap](components/memory/src/heap.rs)，对应寻找空块、标为使用中、转换为区域、反向定位、标为空闲、按地址插回并合并。已接入 Monitor、Actuator 及 Gateway 启动 | 与原版使用相同的 16 字节 ARM 块头及标记值。链表使用区域偏移，便于主机检查。主机覆盖双侧合并、尾部不足、归错池和溢出。两版三套栈实验都通过地址核对。另从 RAM 快照读取全部 12 个块头，对照 FIRE、WOLF、1024、USED 的小端表示，逐字节匹配 |
 | PDF 第 5–6 页、图 9–10。Bootloader.cpp、Architecture/ARM/Syscall.cpp | 复位增加 .data 搬移和 .bss 清零。SVC 从直接寄存器取参改为由 r1 读取参数游标，服务返回写回 r0。对齐检查和范围检查限定在当前栈 | [ARM 入口](examples/board/switch.s)、[分派器](examples/board/mod.rs) 用 QEMU 验证。仅支持本项目整数和指针参数，服务 5 仍为字节输出，未移植完整 kvprintf |
-| PDF 第 8 页第 IX.D 节。TableBasedEventController 与 SyscallSendEvent | 上一版仅允许改读数函数。新 [Registry](src/events.rs) 支持应用允许的事件绑定、查找和注销。拒绝注销活动实例、非法标识和空闲事件 | 主机验证 1 → 3 时又排入 2 的注销保护。QEMU 验证干湿切换时重新绑定。注销的异常分支仅做主机验证 |
+| PDF 第 8 页第 IX.D 节。TableBasedEventController 与 SyscallSendEvent | 上一版仅允许改读数函数。新 [Registry](components/event/src/events.rs) 支持应用允许的事件绑定、查找和注销。拒绝注销活动实例、非法标识和空闲事件 | 主机验证 1 → 3 时又排入 2 的注销保护。QEMU 验证干湿切换时重新绑定。注销的异常分支仅做主机验证 |
 | PDF 第 8 页图 12。SimpleThreadBased/KernelServiceRoutines.hpp | 原 create_from 只在主机调用。新增 [独立 ARM 镜像](examples/lifecycle.rs)，通过 SVC 创建高优先级子线程，校验初始化失败回滚、栈保存、阻塞、唤醒及退出回收 | 一次非法入口后连续六轮返回相同槽号，UART 输出逐字节匹配。常驻 Gateway 仍不需要动态服务。生命周期实验固定 1 KiB 栈及子线程入口 |
 | PDF 第 10–11 页。Gateway 的 ThreadDispatcher 和 ThreadControlBlock | 旧实现阻塞时即预填成功长度。当前只在接收完成时写入对应线程的保存帧，能处理接收中断唤醒和发起接收时已有数据两条路径 | 错帧恢复、分段和连续三个请求、单独 1,000 次逐字节响应检查通过。协议仍限原控制器的短选项格式 |
 | PDF 第 9 页图 13。EmulationController/Controller.cpp | 旧 Python 只做分开测试。增加 [Rust 控制器](examples/controller.rs) 与 [三板启动器](tools/console.py)，补齐 dry、wet、soil、water、coap、gateway、exit 及关阀确认回传 | 三台模拟板同时运行，检查干湿转发、两次确认、缺水、补水、1 次及 10 次网关请求和退出。原控制器对缺水消息只输出状态，未把它直接送入 32 字节翻译通道 |
@@ -407,12 +411,12 @@ IA-32 三应用在同特权级运行，Ring 3 仍由独立镜像验证。未覆�
 
 | 阶段及论文位置 | 实现与已验证行为 | 仍有区别的地方 |
 |---|---|---|
-| 1 调度器，PDF 第 4 页表 II、图 5–6 | [核心](src/kernel.rs) 使用 Policy、OnCreate 和 Priority。优先级单队列及先进先出进入整板。[多级队列](src/scheduler.rs) 覆盖创建、终止、让出、阻塞、唤醒、杀死、两种改优先级、计时、时间片耗尽 | 多级队列是按优先级分组的轮转实现，未移植每层任意策略及全部处理器排列 |
-| 2 任务控制块，PDF 第 7–8 页表 III、图 11 | [Task](src/task.rs) 组合栈、属性和输入输出状态。Chain 顺序初始化，retire 逆序终结。实际 Gateway 用常驻栈，短生命周期线程可回收 | 属性采用普通结构体，未照搬所有 C++ 混入类和压缩字段 |
+| 1 调度器，PDF 第 4 页表 II、图 5–6 | [核心](components/scheduler/src/kernel.rs) 使用 Policy、OnCreate 和 Priority。优先级单队列及先进先出进入整板。[多级队列](components/scheduler/src/scheduler.rs) 覆盖创建、终止、让出、阻塞、唤醒、杀死、两种改优先级、计时、时间片耗尽 | 多级队列是按优先级分组的轮转实现，未移植每层任意策略及全部处理器排列 |
+| 2 任务控制块，PDF 第 7–8 页表 III、图 11 | [Task](components/task/src/task.rs) 组合栈、属性和输入输出状态。Chain 顺序初始化，retire 逆序终结。实际 Gateway 用常驻栈，短生命周期线程可回收 | 属性采用普通结构体，未照搬所有 C++ 混入类和压缩字段 |
 | 3 分派器与服务，PDF 第 5–7 页第 VI–VIII 节 | [汇编](examples/board/switch.s) 保存与恢复上下文。identify、Mapper、dispatch 分离识别、具体服务与公共步骤。实际 SVC 和中断均经此路径 | r1、r2 传固定参数。控制台接口写字节。IA-32 仅验证帧布局和参数适配，未实现整套 x86 启动与中断环境 |
-| 4 分配器，PDF 第 5 页图 7–8 | [账本](src/memory.rs) 提供空隙查找、固定池、位图快池与二叉伙伴。[就地空闲链](src/overlay.rs) 复用空块。三种对齐策略。Gateway 启动以 8 字节对齐分配四个栈 | 空隙查找记录已占区间，未逐项复刻原版块头和六个原语。位图、伙伴、回收路径在主机测试，另做 ARM 对象尺寸测量 |
+| 4 分配器，PDF 第 5 页图 7–8 | [账本](components/memory/src/memory.rs) 提供空隙查找、固定池、位图快池与二叉伙伴。[就地空闲链](components/memory/src/overlay.rs) 复用空块。三种对齐策略。Gateway 启动以 8 字节对齐分配四个栈 | 空隙查找记录已占区间，未逐项复刻原版块头和六个原语。位图、伙伴、回收路径在主机测试，另做 ARM 对象尺寸测量 |
 | 5 驱动，PDF 第 10 页表 IV–V | [板级实现](examples/board/mod.rs) 处理异常 11、15、22。UART1 接收和发送、系统计时器、传感器与水阀状态均通过整板模拟 | 湿度与水量由控制器模拟，未连接实际电路。没有实物实时性结论 |
-| 6 线程，PDF 第 8 页图 12、第 10–11 页 | [Workers](src/runtime.rs) 实现三个翻译线程及空闲线程。分段接收、阻塞唤醒和连续三帧均通过。[动态控制器](src/controller.rs) 在主机验证创建失败回滚、阻塞、唤醒、终止和复用 | 动态线程服务未装入常驻 Gateway。未验证任意应用线程在实物板上的切换 |
+| 6 线程，PDF 第 8 页图 12、第 10–11 页 | [Workers](components/execution/src/runtime.rs) 实现三个翻译线程及空闲线程。分段接收、阻塞唤醒和连续三帧均通过。[动态控制器](components/task/src/controller.rs) 在主机验证创建失败回滚、阻塞、唤醒、终止和复用 | 动态线程服务未装入常驻 Gateway。未验证任意应用线程在实物板上的切换 |
 | 7 三种内核，PDF 第 9–11 页图 13、表 IV–VI | 三个独立 ELF 在 LM3S811EVB 运行。控制器在两块板间转发干湿告警，另向网关注入协议请求，检查 54 字节响应 | Python 提供可重复的测试控制器，未复刻交互控制台和整个家庭网络。协议仅覆盖参考报文子集 |
 | 8 对照实验，PDF 第 11 页表 VI–IX | 同一模拟器构建并运行原版与 Rust，获取 Flash、静态 RAM、栈水位和 1,000 次往返。另测 C++ 求值配置及 Rust 格式化变体 | 未按作者人工边界重计装配代码行数，未重跑 FreeRTOS、Zephyr 和 Fast Models，不能声称完整重现论文各表 |
 

@@ -2,6 +2,7 @@
 
 import os, shutil, sys, subprocess as sp
 from pathlib import Path
+from workspace import library
 
 root = Path("target/rtos")
 gcc = next(Path("target").glob("xpack-arm-*/bin/arm-none-eabi-gcc.exe"))
@@ -20,8 +21,7 @@ flags = [
     "-Copt-level=s",
     "-Ccodegen-units=1",
 ]
-lib = root / "libtinkertoy_rs.rlib"
-run(*flags, "--crate-type=rlib", "--crate-name=tinkertoy_rs", "src/lib.rs", "-o", lib)
+link=library(flags)
 
 
 def free(archive, image):
@@ -95,8 +95,7 @@ for role in ["monitor", "actuator", "gateway"]:
         "--crate-type=staticlib",
         "--cfg",
         role,
-        "--extern",
-        "tinkertoy_rs=" + str(lib),
+        *link,
         "rtos/tasks.rs",
         "-o",
         archive

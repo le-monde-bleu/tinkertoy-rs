@@ -161,6 +161,6 @@ if __name__ == "__main__":
     if "--run" in sys.argv:
         run.OUT = OUT
         for arch in ["arm", "pc"]:
-            run.run(arch, [9], live=True)
+            run.run(arch, [9], tick_revision=True)
             (OUT / f"R9-{arch}.zip").replace(OUT / f"tick-{arch}.zip")
     compare()

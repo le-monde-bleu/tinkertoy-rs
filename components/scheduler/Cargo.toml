@@ -1,0 +1,11 @@
+[package]
+name = "tt-scheduler"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+tt-interfaces = { path = "../../interfaces" }
+
+[features]
+alloc = []

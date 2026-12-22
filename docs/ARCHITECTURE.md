@@ -6,7 +6,7 @@
 
 1. [中断向量表](../board.ld) 的第 1 项指向 reset。复位时给 8 KiB SRAM 填充水位标记 0xA5，通过 SVC 进入处理器模式。进入 SVC 前将 .data 从 Flash 复制到 RAM，并清零 .bss。栈区单独放在 .stacks 中，保留水位标记。
 2. [sensor.rs](../examples/sensor.rs) 构造空闲上下文，在它下方压入第一个读数任务。与原版相同，启动时湿度默认为 0，初次干告警可能先于控制器写入 25。因此首次告警单独不能证明输入驱动有效，另有切换阈值回归。
-3. [switch.s](../examples/board/switch.s) 用 EXC_RETURN 0xFFFFFFFD 返回线程模式。内核使用主栈指针 MSP，任务使用进程栈指针 PSP。中断硬件压入 r0–r3、r12、lr、pc 和 xPSR。入口额外保存 r4–r11，交给 [Frame](../src/task.rs) 处理。硬件可能另有对齐填充。SVC、SysTick 和 UART1 使用相同优先级，内核处理过程中不会相互嵌套。
+3. [switch.s](../examples/board/switch.s) 用 EXC_RETURN 0xFFFFFFFD 返回线程模式。内核使用主栈指针 MSP，任务使用进程栈指针 PSP。中断硬件压入 r0–r3、r12、lr、pc 和 xPSR。入口额外保存 r4–r11，交给 [Frame](../components/task/src/task.rs) 处理。硬件可能另有对齐填充。SVC、SysTick 和 UART1 使用相同优先级，内核处理过程中不会相互嵌套。
 4. 应用以 SVC 0 进入内核，r0 为服务号，r1 指向参数游标，游标指向栈上的参数字。入口按服务号读取 0 至 3 个 32 位字，再交给 Mapper。返回值放回 r0。该子集对齐原版整数参数的间接取参方式，未做任意 C 可变参数和跨语言混链接验证。
 5. 串口中断 22 接收一条 8 字节消息。SysTick 异常 15 每累计 5,000 次投递读数任务。源码使用 XTAL / 2 得到 25 MHz，重装值设 24,999。模拟板的实际时钟与宿主机计时分开处理。
 6. 低于 30 时读数任务以服务 1 投递事件 2。优先级较高的干告警在同一个用户栈上压入新帧，发送成功后以服务 0 将读数处理函数切到等待湿状态。处理函数返回时通过服务 2 恢复被抢占任务。高于 50 时执行相反过程。调度器分别保存嵌套帧和待处理事件，避免新到达的同级事件覆盖父任务。
@@ -14,9 +14,9 @@
 
 ## 一次网关请求如何执行
 
-[Gateway](../examples/gateway.rs) 使用启动期间构造的空闲线程和三个翻译线程。每个线程独占 1,024 字节栈。启动时用 [Heap](../src/heap.rs) 依次分配，块头 16 字节，间距 1,040 字节。堆借用结束后才写入首帧。空闲线程不占就绪队列。线程通过服务 3 提供栈上缓冲区和长度，接收请求按先进先出排队。串口接收时只写入队首线程的缓冲区，凑满一帧才写回对应线程的 r0 并唤醒。没有接收者时暂时屏蔽接收中断，线程再次阻塞后重新启用。三个线程是单核并发，当前翻译线程主动阻塞才让出处理器。
+[Gateway](../examples/gateway.rs) 使用启动期间构造的空闲线程和三个翻译线程。每个线程独占 1,024 字节栈。启动时用 [Heap](../components/memory/src/heap.rs) 依次分配，块头 16 字节，间距 1,040 字节。堆借用结束后才写入首帧。空闲线程不占就绪队列。线程通过服务 3 提供栈上缓冲区和长度，接收请求按先进先出排队。串口接收时只写入队首线程的缓冲区，凑满一帧才写回对应线程的 r0 并唤醒。没有接收者时暂时屏蔽接收中断，线程再次阻塞后重新启用。三个线程是单核并发，当前翻译线程主动阻塞才让出处理器。
 
-原控制器的请求以 05 02 57 46 开头，版本位在低两位，选项为 localhost、10086、/moisture，末尾为标记 FF 和 4 字节负载。响应为 54 字节，含原样复制的二进制负载。[wire.rs](../src/wire.rs) 支持样例用的短选项和 GET、POST、PUT，拒绝不支持的选项。这个协议子集不支持任意标准 CoAP 报文。监测与执行之间使用另一套 8 字节小端消息，不会把缺水告警直接当作网关的 32 字节请求。
+原控制器的请求以 05 02 57 46 开头，版本位在低两位，选项为 localhost、10086、/moisture，末尾为标记 FF 和 4 字节负载。响应为 54 字节，含原样复制的二进制负载。[wire.rs](../components/services/src/wire.rs) 支持样例用的短选项和 GET、POST、PUT，拒绝不支持的选项。这个协议子集不支持任意标准 CoAP 报文。监测与执行之间使用另一套 8 字节小端消息，不会把缺水告警直接当作网关的 32 字节请求。
 
 | 服务号 | Monitor | Actuator | Gateway |
 |---|---|---|---|
@@ -38,14 +38,14 @@
 
 ### 格式化打印
 
-服务 4 保留二进制 UART1 写入。服务 5 接收格式串地址和 va_list 地址，经过[格式化器](../src/print.rs)同步逐字节写入 UART0。ARM 的外层参数从 r1 所指游标取得，内层再解引用一次。格式串和 %s 指向当前任务栈或链接器标出的 Flash 范围，参数字必须位于当前栈。IA-32 从 EDX 直接读外层参数，内层 va_list 为栈上的连续参数地址。通过 Arguments 接口把地址解析限制在板级代码中。
+服务 4 保留二进制 UART1 写入。服务 5 接收格式串地址和 va_list 地址，经过[格式化器](../components/services/src/print.rs)同步逐字节写入 UART0。ARM 的外层参数从 r1 所指游标取得，内层再解引用一次。格式串和 %s 指向当前任务栈或链接器标出的 Flash 范围，参数字必须位于当前栈。IA-32 从 EDX 直接读外层参数，内层 va_list 为栈上的连续参数地址。通过 Arguments 接口把地址解析限制在板级代码中。
 
 默认配置对齐 TinkerLibrary 的 Print.h。格式化器使用 32 字节逆序整数缓冲，输出上限 4096 字节。异常时返回 u32::MAX，已经发出的前缀无法回滚。ARM 栈实验编译时移除服务 5 的格式化路径。
 
 ## 增加一套装配时要检查的约束
 
-- [kernel.rs](../src/kernel.rs) 负责策略和创建事件。使用 Highest 必须提供 Priority。修改调度策略时先验证控制块约束，再验证任务顺序。多级队列与十种调度事件通过 [scheduler.rs](../src/scheduler.rs) 单独组合。
-- [runtime.rs](../src/runtime.rs) 管理恢复关系。[controller.rs](../src/controller.rs) 提供运行时创建、失败回滚和回收，供短生命周期线程使用。Gateway 的线程常驻，未将这条可选路径编入服务表。
-- [memory.rs](../src/memory.rs) 以偏移量描述区域，调用方保证基地址对齐且令牌归还原账本。通用 Block 不含分配器实例标识。固定池上限 32 块。需要就地存储空闲链时可用 [overlay.rs](../src/overlay.rs) 的 FastList，它另外检查池地址。跨实例误用、重复初始化和区域寿命应作为独立测试目标。
+- [kernel.rs](../components/scheduler/src/kernel.rs) 负责策略和创建事件。使用 Highest 必须提供 Priority。修改调度策略时先验证控制块约束，再验证任务顺序。多级队列与十种调度事件通过 [scheduler.rs](../components/scheduler/src/scheduler.rs) 单独组合。
+- [runtime.rs](../components/execution/src/runtime.rs) 管理恢复关系。[controller.rs](../components/task/src/controller.rs) 提供运行时创建、失败回滚和回收，供短生命周期线程使用。Gateway 的线程常驻，未将这条可选路径编入服务表。
+- [memory.rs](../components/memory/src/memory.rs) 以偏移量描述区域，调用方保证基地址对齐且令牌归还原账本。通用 Block 不含分配器实例标识。固定池上限 32 块。需要就地存储空闲链时可用 [overlay.rs](../components/memory/src/overlay.rs) 的 FastList，它另外检查池地址。跨实例误用、重复初始化和区域寿命应作为独立测试目标。
 - [板级适配](../examples/board/mod.rs) 中的裸指针和汇编依赖单核、不可重入、受信应用、无浮点扩展帧等条件。当前在线程特权模式运行，没有配置内存保护单元。栈范围检查在异常入口之后执行，不能阻止异常入栈时已发生的覆盖。不能由核心库的 forbid(unsafe_code) 推导整机内存安全。
 
