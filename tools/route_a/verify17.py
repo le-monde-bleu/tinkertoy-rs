@@ -63,7 +63,15 @@ def main():
             assert traces[v, task] == traces["sdk-baseline", task]
     assert traces["sdk-custom", "peak-slots"] == traces["sdk-custom", "peak"]
     variants = []
-    old = OUT.parents[1] / "2026-12-22-interaction" / "uart/matrix.csv"
+    old = (
+        OUT.parents[1]
+        / (
+            "2026-12-22-developer"
+            if OUT.parent.name.endswith("-attribution")
+            else "2026-12-22-interaction"
+        )
+        / "uart/matrix.csv"
+    )
     new = OUT.parent / "uart/matrix.csv"
     for x, y in zip(
         csv.DictReader(old.read_text().splitlines()),
@@ -106,7 +114,11 @@ def main():
             diff.append([task, key, x, y, z, y - x, z - y, z - x])
     table(
         "delta.csv",
-        "task,metric,r16,r17_legacy,r17_app,legacy_delta,app_delta,total_delta",
+        (
+            "task,metric,r17,r18_legacy,r18_app,legacy_delta,app_delta,total_delta"
+            if OUT.parent.name.endswith("-attribution")
+            else "task,metric,r16,r17_legacy,r17_app,legacy_delta,app_delta,total_delta"
+        ),
         diff,
     )
     print(

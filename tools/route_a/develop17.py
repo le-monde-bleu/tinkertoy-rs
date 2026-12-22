@@ -3,7 +3,9 @@
 import csv, difflib, hashlib, json, os, shutil, subprocess as sp, sys, tempfile, tomllib
 from pathlib import Path
 
-OUT = Path("results/2026-12-22-developer") / "sdk"
+from stage import R17, R18
+
+OUT = (R18 if os.getenv("ROUTE_R18") else R17) / "sdk"
 ROOT = Path.cwd()
 ROLES = ["monitor", "actuator", "gateway", "sampler"]
 BUILD = Path("target/r17-sdk").resolve()

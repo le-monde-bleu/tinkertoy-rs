@@ -1,5 +1,13 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · 路线 A R18 归因评估
+
+R17 已推送到 research/route-a 的 3164739。以该提交为基线完成[归因评估](docs/route-a/R18.md)，[实验归档](results/2026-12-22-attribution/)和[安全不变量](docs/route-a/INVARIANTS.md)同步更新。生产代码保持不变，按相同服务范围分开比较原版 FIFO 和 UART 所有者。
+
+- 全部 49 条分组命令通过。194 项资源指标、40 行构件对照及 20 个 UART 配置未变化。Gateway 独立包首次多 4 B Flash、最大任务水位多 32 B，三次重建未稳定重现，保留 288 B 观测峰值。
+- 18 组差分共 4,718,592 次历史比较无差异。规则表与 Endpoint 六对 ELF 一致。单槽通用实现比手写实现多 554–634 B Flash。四个提前复用负例均把旧值交给新请求。
+- 新增工具位于 tools/route_a/attribution 和同目录上级的 *18.py。完整复现用 `python tools/route_a/regress15.py --r18`，离线复核追加 `check`。R19 需保留手写和规则表强基线，区分正确性、开放接口及资源成本。
+
 ## 2026-12-22 · 路线 A R17 独立开发验收
 
 R16 已推送到 [f82b06e](https://github.com/le-monde-bleu/tinkertoy-rs/commit/f82b06e2f1080eaa5eb785d2bb4f09988b988a29)。新增[独立开发指南](docs/route-a/DEVELOPER.md)、[公共接口](src/app.rs)、四个应用包、可替换缓冲池模板和统一清单工具。详见 [R17 验收报告](docs/route-a/R17.md)、[D1–D6](docs/route-a/INVARIANTS.md)与[实验归档](results/2026-12-22-developer/)。

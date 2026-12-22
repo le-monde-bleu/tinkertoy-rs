@@ -3,9 +3,16 @@
 import csv, os, subprocess as sp, sys
 from pathlib import Path
 
-r17 = "--r17" in sys.argv
+r18 = "--r18" in sys.argv
+if r18:
+    sys.argv.remove("--r18")
+    os.environ["ROUTE_R18"] = "1"
+else:
+    os.environ.pop("ROUTE_R18", None)
+r17 = r18 or "--r17" in sys.argv
 if r17:
-    sys.argv.remove("--r17")
+    if not r18:
+        sys.argv.remove("--r17")
     os.environ["ROUTE_R17"] = "1"
 else:
     os.environ.pop("ROUTE_R17", None)
@@ -16,9 +23,9 @@ if r16:
     os.environ["ROUTE_R16"] = "1"
 else:
     os.environ.pop("ROUTE_R16", None)
-from stage import R15, R16, R17
+from stage import R15, R16, R17, R18
 
-out = R17 if r17 else R16 if r16 else R15
+out = R18 if r18 else R17 if r17 else R16 if r16 else R15
 out.mkdir(exist_ok=True, parents=True)
 groups = {
     "baseline": """python tools/route_a/machine.py before --r15
@@ -72,6 +79,15 @@ if r17:
 python tools/route_a/board17.py
 python tools/route_a/matched17.py"""
     groups["check"] = checks + "\npython tools/route_a/verify17.py"
+if r18:
+    checks = groups.pop("check")
+    groups[
+        "attribution"
+    ] = """python tools/acceptance/run.py --r18
+python tools/route_a/history18.py
+python tools/route_a/attribute18.py"""
+    groups["repeat"] = "python tools/route_a/repeat18.py"
+    groups["check"] = checks + "\npython tools/route_a/verify18.py"
 for group in sys.argv[1:] or groups:
     with (out / (group + "-run.csv")).open("w", newline="") as f:
         wr = csv.writer(f, lineterminator="\n")

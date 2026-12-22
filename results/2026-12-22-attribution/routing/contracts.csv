@@ -1,0 +1,10 @@
+change,wire,explicit_frozen,table_frozen,inferred
+callback_added,actuator>svc>app,fixed,fixed,replace
+revoke_exported,actuator>svc>app+editor,replace,replace,full
+revoke_exported,monitor>svc>app+editor,replace,replace,full
+cookie_removed,adc>ring>a,local,local,drain
+cookie_removed,adc>ring>a+b,request,request,reject
+cookie_removed,adc>shift>a,local,local,drain
+cookie_removed,adc>shift>a+b,request,request,reject
+barrier_lost,raw>ring>a,drain,drain,reject
+barrier_lost,raw>shift>a,drain,drain,reject

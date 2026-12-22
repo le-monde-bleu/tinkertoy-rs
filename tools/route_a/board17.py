@@ -122,7 +122,12 @@ def main():
                 if label == "sampler":
                     shutil.copyfile(
                         OUT.parents[1]
-                        / "2026-12-22-interaction/uart/Ring-Tagged-1-2/monitor.elf",
+                        / (
+                            "2026-12-22-developer"
+                            if OUT.parent.name.endswith("-attribution")
+                            else "2026-12-22-interaction"
+                        )
+                        / "uart/Ring-Tagged-1-2/monitor.elf",
                         image,
                     )
                 else:
