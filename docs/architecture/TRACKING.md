@@ -1,5 +1,49 @@
 # 构件化架构重构追踪
 
+## 2026-12-22 · P7 独立开发者验收
+
+从 [P6 a53a478](https://github.com/le-monde-bleu/tinkertoy-rs/commit/a53a4780de91956c0d045cb0721c129e457f9736) 干净检出开始。[开发者指南](DEVELOPER.md) · [接入及复测文件清单](../../results/architecture-p7/inputs.json) · [完整重建命令](../../tools/p7_rebuild.py) · [测试摘录](../../results/architecture-p7/acceptance/checks.txt)
+
+### 验收结论与修改范围
+
+通过四槽共享栈事件系统的工程验收。本轮由同一开发者模拟下游接入，没有招募独立受试者，没有测量学习成本。P6 原样接入会遇到限制。旧 ARM 与 PC 共享入口只认识 Monitor 和 Actuator，命令行及 v86 桥接器也限定了角色名。本轮先修正这些限制，保留旧绑定及处理函数白名单。新事件系统从自己的工程目录提供禁止 unsafe 的绑定，未启用旧的处理函数替换服务。两平台启动代码仍是可信边界，接入工程和 build.rs 需要审查。
+
+| 变更归属 | 接入范围与验证 |
+|---|---|
+| [应用](../../extensions/developer/temperature/src/lib.rs) | 新增温度探头样本校验与阈值判断，无内核依赖 |
+| [构件](../../extensions/developer/urgent/src/lib.rs) | 新增 Urgent，实现 Scheduler<4>，仅依赖 tt-interfaces。位图保存等待者，保存一个父栈指针。非法和重复请求不改变顺序 |
+| [系统](../../systems/thermal/main.rs) | 独立清单、锁文件、构建选项、类型组合、启动与[服务绑定](../../systems/thermal/bindings.rs)。复用现有事件注册表、控制器、派发器和板级端口 |
+| 一次性框架改动 | systems/common 下四个文件、tools/system_build.py、ia32/bridge.mjs。原应用、通用构件库、接口、平台和板级源码均未改动 |
+
+实测在仅含所需依赖的临时树中重新链接 Thermal，两平台均无需根 Cargo.toml、原应用、原绑定或原系统，锁文件共 12 个包。初次严格比较 ELF 失败，定位到符号字符串表。现检查 .strtab 没有分配标志且不与任何 PT_LOAD 文件区间相交，屏蔽它后其余字节必须完全一致。新绑定未使用旧的 ARM 服务参数，Clippy 拒绝后改为条件读取。
+
+两平台分别注入 5 组请求，每组在有效样本前发送 3 个无效帧。0、79、30 只返回遥测，80、125 先告警后遥测。系统先投递遥测，告警后投递却优先执行。该现象验证了新构件实际参与调度。[ARM 原始记录](../../results/architecture-p7/client/thermal/record.json)与 [IA-32 原始记录](../../results/architecture-p7/client/ia32/record.json)同时保存了输入与输出。使用单请求应答协议，未验证多个有效样本连续覆盖同一数据槽的语义。
+
+### 重建与回归
+
+- 本机 Windows 从无项目构建产物的检出启动，沿用安装好的 [Rust 与 Cargo 1.82.0](../../results/architecture-p7/environment.json)、Python 包、xPack 工具、v86、BIOS、作者及 RTOS 源码。没有复用旧系统镜像或旧 Zephyr 构建目录。Git 本地克隆在沙箱内启动失败，改用获准的本地克隆。各测试组可分开运行，本次部分并行，重建脚本按依赖串行排列。Zephyr 的调试信息带有检出路径，归档前去掉调试信息，比对三个镜像全部装载段，再复跑端口测试。
+- 工作区和下游共 213 次测试通过，含配置重复。Compact 6 次，新增应用和构件 2 次。格式、Clippy、15 包 28 项独立检查、未声明依赖反例、24 个组合、9 组编译反例、4 组构件反例、两种编码各 532480 例通过。原四系统独立重建 8 个镜像。两平台的 [Compact 14 项对照](../../results/architecture-p7/compact/delta.csv)通过。
+- Cortex-M3 QEMU 与 IA-32 v86 覆盖默认应用、生命周期、动态和保留策略、串口边界、三板联动、Gateway 分片和连续帧。20 个默认镜像符号检查和 7 个 IA-32 默认镜像指令扫描通过。另验 Thermal、原版 C++ 与修正对照、FreeRTOS 和 Zephyr。[端口数据](../../results/architecture-p7/acceptance/ports/summary.json)含独立的 1000 次 Gateway 往返。表 VIII 等历史实验仅离线复核，未作为新测量。
+- [P6 的 Cortex-M3 组合矩阵](../../results/architecture-p7/matrix/resources.csv)重新构建并执行，14 个合法组合通过，7 个冲突组合被预期拒绝，42 对 RAM 与服务跟踪通过，140 项散列复核。IA-32 跑对应平台套件，未将 ARM 服务跟踪外推至 IA-32。
+- [Rust 词法审计](../../results/architecture-p7/audit/unsafe.csv)统计范围包含新增应用、构件及系统。源码 6210 → 6360 行，unsafe 关键字行、块内行、覆盖行仍为 59、56、90。逐文件未增加 unsafe，词法计数不能证明运行期安全。
+
+### 资源开销
+
+[原始 main 对照](../../results/architecture-p7/delta.csv)使用 ad77ef9 和原本的构建选项。[受控对照](../../results/architecture-p7/p1/delta.csv)使用 P1 a859222 的源码，IA-32 复用 P2 构建驱动，使 LTO 和禁用 SSE 的设置一致。两组基线各 20 个 ELF 与对应历史归档逐字节相同。ARM 使用相同内存区域、栈预留和负载，链接脚本沿用各阶段版本。下面列受控结果，单位 B。
+
+| 系统 | ARM Flash P1 → P7 | 静态 RAM P1 → P7 | MSP 水位 P1 → P7 | 最大 PSP 水位 P1 → P7 | IA-32 文件段 P1 → P7 |
+|---|---:|---:|---:|---:|---:|
+| Monitor | 5697 → 5717 | 72 → 72 | 168 → 184 | 280 → 280 | 6510 → 3961 |
+| Actuator | 4999 → 5239 | 72 → 72 | 104 → 104 | 184 → 184 | 3401 → 3649 |
+| Gateway | 7376 → 7424 | 120 → 120 | 320 → 320 | 256 → 256 | 5775 → 5843 |
+| Thermal | 4701 | 40 | 96 | 176 | 3181 |
+
+Thermal 为新增系统，ARM 另预留 1040 B 栈池，IA-32 装载段共 34085 B。静态 RAM 排除栈池。水位来自运行后填充值，比对同负载的高水位，不代表最坏上界。IA-32 文件段为 PT_LOAD 的 p_filesz 之和。
+
+受控比较 73 项中 34 项变化。六种 ARM Lifecycle 的 Flash 减少 538–1174 B，最大 PSP 均减少 8 B，堆记录相同。P5 引入的拒绝处理及布局检查伴随 Actuator 增加 232 B 和 Monitor 的 MSP 增加 16 B。IA-32 Monitor 的缩小主要出现在 P5，当时格式化相关符号消失。未做逐函数因果归因。若直接使用 main，IA-32 Actuator 文件段看似减少 6481 B，统一编译选项后反而增加 248 B。不可将编译选项的收益归于构件化。
+
+[P6 → P7](../../results/architecture-p7/p6/delta.csv) 的 73 项开销均不变。[二进制复核](../../results/architecture-p7/identity.csv)另列逐镜像差异，资源相同不保证指令与只读数据完全相同。Gateway 的 ARM 模拟器 1000 次往返中位数为 main 5.788 ms、受控 P1 5.539 ms、P7 5.238 ms。宿主并行负载和模拟器调度未受控，不据此声称提速，无实板时延数据。
+
 ## 2026-12-22 · P6 构件组合实验
 
 基线为 [P5 提交 73b1234](https://github.com/le-monde-bleu/tinkertoy-rs/commit/73b12348b80e199af90c89808b87fd7fec8ddf80)。[实验方法与复测](EXPERIMENTS.md) · [实际配置](../../systems/matrix/profiles.toml) · [结果总表](../../results/architecture-p6/matrix/resources.csv) · [逐项差值](../../results/architecture-p6/matrix/delta.csv) · [服务路径](../../results/architecture-p6/matrix/services.csv) · [测试摘录](../../results/architecture-p6/acceptance/checks.txt)

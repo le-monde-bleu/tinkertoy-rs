@@ -10,6 +10,12 @@ fn send_packet(bytes: &[u8]) -> bool {
     emit(bytes);
     true
 }
+// A standalone event image supplies its own safe service bindings.
+#[cfg(all(event_image, not(any(monitor, actuator))))]
+mod events {
+    #![forbid(unsafe_code)]
+    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/bindings.rs"));
+}
 #[cfg(monitor)]
 #[path = "../../../bindings/monitor.rs"]
 mod events;

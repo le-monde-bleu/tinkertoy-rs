@@ -37,9 +37,12 @@ if "--p5" in sys.argv:
 if "--p6" in sys.argv:
     out = Path("results/architecture-p6/after/lifecycle")
     out.mkdir(parents=True, exist_ok=True)
-if "--write" in sys.argv and "--p6" not in sys.argv:
+if "--p7" in sys.argv:
+    out = Path("results/architecture-p7/after/lifecycle")
+    out.mkdir(parents=True, exist_ok=True)
+if "--write" in sys.argv and "--p7" not in sys.argv:
     raise SystemExit(
-        "Use --p6 --write for current images. Replay older snapshots with --offline."
+        "Use --p7 --write for current images. Replay older snapshots with --offline."
     )
 rows = {}
 for name, features in [

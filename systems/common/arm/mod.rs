@@ -81,6 +81,12 @@ use emit as send_packet;
 fn receive_packet(frame: &mut [u8; 32]) -> bool {
     call(3, frame.as_mut_ptr() as usize, frame.len()) == 32
 }
+// A standalone event image supplies its own safe service bindings.
+#[cfg(all(event_image, not(any(monitor, actuator))))]
+mod events {
+    #![forbid(unsafe_code)]
+    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/bindings.rs"));
+}
 #[cfg(monitor)]
 #[path = "../../../bindings/monitor.rs"]
 mod events;

@@ -68,7 +68,8 @@ if __name__ == "__main__":
 
     roles = ("monitor", "actuator", "gateway", "lifecycle")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("role", nargs="?", choices=roles)
+    available = sorted(p.parent.name for p in Path("systems").glob("*/Cargo.toml"))
+    parser.add_argument("role", nargs="?", choices=available)
     parser.add_argument("--arch", choices=("arm", "ia32"))
     parser.add_argument("--lint", action="store_true")
     parser.add_argument(

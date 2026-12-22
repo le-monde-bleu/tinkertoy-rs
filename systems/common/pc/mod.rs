@@ -4,7 +4,7 @@ mod app;
 #[cfg(gateway)]
 #[path = "../../gateway/pc.rs"]
 mod app;
-#[cfg(any(monitor, actuator))]
+#[cfg(event_image)]
 #[path = "app_events.rs"]
 mod app;
 #[cfg(dynamic)]
@@ -37,7 +37,7 @@ mod policies;
 
 use core::{arch::global_asm, mem::MaybeUninit, ptr::addr_of_mut};
 use pc::*;
-#[cfg(any(monitor, actuator))]
+#[cfg(event_image)]
 use tt_services::wire::*;
 global_asm!(
     include_str!("../../../platforms/ia32/boot.s"),

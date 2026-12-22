@@ -29,7 +29,9 @@ impl Mapper<Frame> for Device {
     type Next = usize;
     fn route(&mut self, r: Request, f: &mut Frame) -> usize {
         let sp = f as *mut Frame as usize;
-        let [_, a, b, _] = f.args;
+        let a = f.args[1];
+        #[cfg(any(monitor, actuator))]
+        let b = f.args[2];
         match r {
             #[cfg(monitor)]
             Request::Tick => {
@@ -56,6 +58,7 @@ impl Mapper<Frame> for Device {
                     }
                 }
             }
+            #[cfg(any(monitor, actuator))]
             Request::Service(0) => {
                 #[cfg(monitor)]
                 let allowed = {

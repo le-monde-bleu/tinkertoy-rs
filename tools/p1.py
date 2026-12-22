@@ -174,7 +174,7 @@ def metrics(image):
     return result
 
 
-def compare(write, out=OUT, base=BASE, before_dir=None, labels=("main_B", "p1_B")):
+def compare(write, out=OUT, base=BASE, before_dir=None, labels=("main_B", "p1_B"), after_dir=None):
     def record(name, content):
         path = out / name
         if write:
@@ -182,7 +182,7 @@ def compare(write, out=OUT, base=BASE, before_dir=None, labels=("main_B", "p1_B"
         assert path.read_text(encoding="utf8") == content, path
 
     assert json.loads((out / "environment.json").read_bytes())["base"] == base
-    a, b = before_dir or out / "before", out / "after"
+    a, b = before_dir or out / "before", after_dir or out / "after"
     hashes = {}
     for stage, root in [("before", a), ("after", b)]:
         for p in sorted(root.rglob("*")):
