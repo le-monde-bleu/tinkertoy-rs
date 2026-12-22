@@ -1,7 +1,7 @@
 """Replay downstream evidence independently of the build directory."""
 
 import csv, hashlib, json
-from develop17 import OUT, ROLES, ROOT, table
+from develop17 import SDK_PRIOR, SDK_STAGE, OUT, ROLES, ROOT, table
 from board17 import BASE, layout, report, message
 from verify16 import Replay, exercise
 
@@ -63,15 +63,7 @@ def main():
             assert traces[v, task] == traces["sdk-baseline", task]
     assert traces["sdk-custom", "peak-slots"] == traces["sdk-custom", "peak"]
     variants = []
-    old = (
-        OUT.parents[1]
-        / (
-            "2026-12-22-developer"
-            if OUT.parent.name.endswith("-attribution")
-            else "2026-12-22-interaction"
-        )
-        / "uart/matrix.csv"
-    )
+    old = SDK_PRIOR / "uart/matrix.csv"
     new = OUT.parent / "uart/matrix.csv"
     for x, y in zip(
         csv.DictReader(old.read_text().splitlines()),
@@ -114,11 +106,7 @@ def main():
             diff.append([task, key, x, y, z, y - x, z - y, z - x])
     table(
         "delta.csv",
-        (
-            "task,metric,r17,r18_legacy,r18_app,legacy_delta,app_delta,total_delta"
-            if OUT.parent.name.endswith("-attribution")
-            else "task,metric,r16,r17_legacy,r17_app,legacy_delta,app_delta,total_delta"
-        ),
+        f"task,metric,r{SDK_STAGE-1},r{SDK_STAGE}_legacy,r{SDK_STAGE}_app,legacy_delta,app_delta,total_delta",
         diff,
     )
     print(

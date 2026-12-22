@@ -14,10 +14,10 @@ from interaction16 import (
     layout,
     report,
 )
-from stage import R18
+from stage import ATTR_ROOT
 
 SRC = Path("tools/route_a/attribution")
-OUT = R18 / "pairs18"
+OUT = ATTR_ROOT / "pairs18"
 WORK = Path("target/attribute18")
 TABLE = {
     (

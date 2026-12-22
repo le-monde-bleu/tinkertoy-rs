@@ -1,0 +1,8 @@
+case,stage,message
+field,manifest,compose: unexpected fields: extra
+type,manifest,"compose: sampler.buffers: expected one of (1, 2), got True"
+no-pool,manifest,compose: pool=external requires backend path
+overlap,manifest,compose: sampler.protocol: overlapping clients require wire tags (Tagged)
+role,manifest,"compose: monitor.registry: expected one of ('full', 'replace'), got 'fixed'"
+queue,manifest,"compose: sampler.queue: expected one of ('Shift', 'Ring'), got 'unknown'"
+missing trait,rustc,error[E0277]: the trait bound `bitmap::Storage: tinkertoy_rs::app::Pool` is not satisfied

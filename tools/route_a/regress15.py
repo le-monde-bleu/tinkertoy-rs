@@ -3,29 +3,23 @@
 import csv, os, subprocess as sp, sys
 from pathlib import Path
 
-r18 = "--r18" in sys.argv
-if r18:
-    sys.argv.remove("--r18")
-    os.environ["ROUTE_R18"] = "1"
-else:
-    os.environ.pop("ROUTE_R18", None)
-r17 = r18 or "--r17" in sys.argv
-if r17:
-    if not r18:
-        sys.argv.remove("--r17")
-    os.environ["ROUTE_R17"] = "1"
-else:
-    os.environ.pop("ROUTE_R17", None)
-r16 = r17 or "--r16" in sys.argv
-if r16:
-    if not r17:
-        sys.argv.remove("--r16")
-    os.environ["ROUTE_R16"] = "1"
-else:
-    os.environ.pop("ROUTE_R16", None)
-from stage import R15, R16, R17, R18
+options = {f"--r{i}": i for i in range(16, 20)}
+selected = [a for a in sys.argv[1:] if a in options]
+if len(selected) > 1:
+    raise SystemExit("choose one regression stage")
+level = 15
+if selected:
+    sys.argv.remove(selected[0])
+    level = options[selected[0]]
+for i in options.values():
+    key = f"ROUTE_R{i}"
+    if level >= i:
+        os.environ[key] = "1"
+    else:
+        os.environ.pop(key, None)
+from stage import R15, OUT
 
-out = R18 if r18 else R17 if r17 else R16 if r16 else R15
+out = R15 if level == 15 else OUT
 out.mkdir(exist_ok=True, parents=True)
 groups = {
     "baseline": """python tools/route_a/machine.py before --r15
@@ -66,12 +60,12 @@ python tools/route_a/owners.py compare --r15
 python tools/route_a/verify_transfers.py --r15
 python tools/route_a/verify15.py""",
 }
-if r16:
+if level >= 16:
     checks = groups.pop("check")
     groups["history"] = "python tools/route_a/history16.py"
     groups["uart"] = "python tools/route_a/interaction16.py"
     groups["check"] = checks + "\npython tools/route_a/verify16.py"
-if r17:
+if level >= 17:
     checks = groups.pop("check")
     groups[
         "sdk"
@@ -79,7 +73,7 @@ if r17:
 python tools/route_a/board17.py
 python tools/route_a/matched17.py"""
     groups["check"] = checks + "\npython tools/route_a/verify17.py"
-if r18:
+if level >= 18:
     checks = groups.pop("check")
     groups[
         "attribution"
@@ -88,6 +82,11 @@ python tools/route_a/history18.py
 python tools/route_a/attribute18.py"""
     groups["repeat"] = "python tools/route_a/repeat18.py"
     groups["check"] = checks + "\npython tools/route_a/verify18.py"
+if level >= 19:
+    checks = groups.pop("check")
+    groups["exceptions"] = "python tools/route_a/trace19.py"
+    groups["delivery"] = "python tools/route_a/deliver19.py"
+    groups["check"] = checks + "\npython tools/route_a/deliver19.py --check"
 for group in sys.argv[1:] or groups:
     with (out / (group + "-run.csv")).open("w", newline="") as f:
         wr = csv.writer(f, lineterminator="\n")

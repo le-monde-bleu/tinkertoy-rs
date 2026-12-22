@@ -2,7 +2,7 @@
 
 import json, sys, shutil, struct, time, zipfile
 from pathlib import Path
-from develop17 import BUILD, OUT, ROLES, table
+from develop17 import SDK_PRIOR, BUILD, OUT, ROLES, table
 from interaction16 import exercise
 from board import device, receive, message, request, response
 from measure import layout, BASE, report
@@ -121,13 +121,7 @@ def main():
             if version == "baseline":
                 if label == "sampler":
                     shutil.copyfile(
-                        OUT.parents[1]
-                        / (
-                            "2026-12-22-developer"
-                            if OUT.parent.name.endswith("-attribution")
-                            else "2026-12-22-interaction"
-                        )
-                        / "uart/Ring-Tagged-1-2/monitor.elf",
+                        SDK_PRIOR / "uart/Ring-Tagged-1-2/monitor.elf",
                         image,
                     )
                 else:

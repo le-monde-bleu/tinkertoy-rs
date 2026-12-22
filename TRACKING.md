@@ -1,5 +1,13 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · 路线 A R19 仿真验收与交付
+
+R18 已提交并推送到 research/route-a 的 ebb4d86。R19 按可用设备条件完成[仿真交付](docs/route-a/R19.md)，附[论文实验材料](docs/route-a/R19-paper.md)、[原始归档](results/2026-12-22-delivery/)和[安全不变量](docs/route-a/INVARIANTS.md)。本机与虚拟机均未发现可用实板，硬件时间、真实设备停止和能耗未测。
+
+- 完整回归及归档复核共 52 条命令通过。18 次额外 QEMU 启动覆盖两种实现、三种协议和三种迟到条件。36 个恢复用例均拒绝旧值并交付新值。统计 UART1、SysTick 和 SVC 的完整异常段。
+- 194 项资源指标、40 行构件对照、20 组串口和 34 个归因镜像未变化。IA-32 原始摘要差异定位到临时目录及符号表。Gateway 复验观察到常量排列与 4 B 波动，保留 288 B 历史任务栈峰值。
+- 新增 `python tools/route_a/regress15.py --r19 check`。工具统一选取阶段和对照归档。正确手写方案同样通过，贡献限定为系统实现与可复现实证。
+
 ## 2026-12-22 · 路线 A R18 归因评估
 
 R17 已推送到 research/route-a 的 3164739。以该提交为基线完成[归因评估](docs/route-a/R18.md)，[实验归档](results/2026-12-22-attribution/)和[安全不变量](docs/route-a/INVARIANTS.md)同步更新。生产代码保持不变，按相同服务范围分开比较原版 FIFO 和 UART 所有者。

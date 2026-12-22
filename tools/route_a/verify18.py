@@ -2,7 +2,7 @@
 
 import csv, json, hashlib
 from attribute18 import OUT, TABLE, VARIANTS, exercise, stale, report
-from stage import R17
+from stage import R17, R18, R19
 from verify16 import Replay
 from measure import ELFFile
 
@@ -61,7 +61,9 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["task", "flash", "static_ram", "msp", "max_task"])
         for a, b in zip(
-            rows(R17 / "sdk/images.csv"), rows(sdk / "images.csv"), strict=True
+            rows((R18 if OUT.parent == R19 else R17) / "sdk/images.csv"),
+            rows(sdk / "images.csv"),
+            strict=True,
         ):
             assert (a["build"], a["task"]) == (b["build"], b["task"])
             if a["build"] == "sdk-package":

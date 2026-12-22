@@ -1,5 +1,7 @@
 # Safe Rust 重构与回归记录
 
+[R19 仿真验收](route-a/R19.md)与[台账 V1–V4](route-a/INVARIANTS.md)记录恢复条件、中断计量和设备边界。未测实板时延或真实 DMA 停止。
+
 [R18 归因评估](route-a/R18.md)和[台账 A1–A5](route-a/INVARIANTS.md)记录共享域、借用和延迟复用的成立条件。实验负例与生产内核分开构建。
 
 路线 A 当前保证和限制见[安全不变量台账](route-a/INVARIANTS.md)，机器操作、状态所有权及异步缓冲归还分别见 [R12](route-a/R12.md)、[R13](route-a/R13.md)、[R14](route-a/R14.md)。整模块替换及外部实现的行为约束见 [R15](route-a/R15.md)。有界 IPC、UART 和超时复用条件见 [R16](route-a/R16.md)。外部应用接口与构件接入假设见 [R17](route-a/R17.md)。下文保留历史版本的统计与假设。

@@ -67,7 +67,10 @@ data = {}
 if r18:
     import io, time, zipfile, tarfile, shutil
 
-    dest = Path("results/2026-12-22-attribution/fifo")
+    sys.path.insert(0, "tools/route_a")
+    from stage import ATTR_ROOT
+
+    dest = ATTR_ROOT / "fifo"
     dest.mkdir(parents=True, exist_ok=True)
     prior = "ad77ef9d2fe47e25de93db5ba83b12c7c1a23e56"
     pins = {
