@@ -1,0 +1,22 @@
+features,result,profile_or_reason,source_edits,config_edits
+,linked,cooperative,0,0
+preempt,linked,preemptive,0,0
+bitmap,linked,event_bitmap,0,0
+threads,linked,thread,0,0
+"threads,linked",linked,linked,0,0
+"threads,one",linked,slice1,0,0
+"threads,four",linked,slice4,0,0
+"threads,untimed",linked,clockless,0,0
+"threads,packed",linked,packed,0,0
+"threads,attributes",linked,attributes,0,0
+"threads,bitmap",linked,thread_bitmap,0,0
+"threads,freelist",linked,freelist,0,0
+"threads,sparse",linked,sparse,0,0
+"threads,retain",linked,retained,0,0
+"threads,preempt",rejected,event preemption cannot be selected for threads,0,0
+one,rejected,thread controls require threads,0,0
+"threads,linked,sparse",rejected,select only one ready queue,0,0
+"threads,attributes,packed",rejected,select only one task representation,0,0
+"threads,one,four",rejected,incompatible quantum choices,0,0
+"threads,untimed,one",rejected,incompatible quantum choices,0,0
+"threads,linked,untimed",rejected,linked constructor requires a clock,0,0

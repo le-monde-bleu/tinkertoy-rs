@@ -10,7 +10,7 @@ historical = "--safe" in sys.argv
 opt = "9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3"
 previous = "--opt" in sys.argv
 checks = "--checks" in sys.argv
-p5_base = "627ce259c1adf965e46047d9c3cea8cab6c7e174"
+p6_base = "73b12348b80e199af90c89808b87fd7fec8ddf80"
 libs = ["components", "foundation", "interfaces"]
 r9 = "3abd38a3b7487e1a3522cc991fa740f4da0c43f1"
 out = Path("results") / (
@@ -25,7 +25,7 @@ out = Path("results") / (
 
 
 if not (historical or previous or checks):
-    out = Path("results/architecture-p5/audit")
+    out = Path("results/architecture-p6/audit")
 
 
 def count(raw):
@@ -83,6 +83,7 @@ def snapshot(revision):
                     "src",
                     "ia32",
                     "systems",
+                    "extensions/compact/src",
                     *libs,
                     "platforms",
                     "boards",
@@ -91,7 +92,7 @@ def snapshot(revision):
                     "applications",
                     "bindings",
                 ]
-                if revision == p5_base
+                if revision == p6_base
                 else roots
             ),
         ]
@@ -112,7 +113,7 @@ if __name__ == "__main__":
     )
 
     if not historical:
-        base = safe if previous else opt if checks else p5_base
+        base = safe if previous else opt if checks else p6_base
     old = snapshot(base)
     new = (
         snapshot(safe)
@@ -158,8 +159,8 @@ if __name__ == "__main__":
                 [4309, 45, 73, 285]
                 if historical
                 else (
-                    [5481, 59, 56, 90]
-                    if base == p5_base
+                    [5874, 59, 56, 90]
+                    if base == p6_base
                     else [4448 if previous else 4471, 58, 63, 103]
                 )
             )
@@ -169,6 +170,6 @@ if __name__ == "__main__":
                 limit = limits.get(name, [0] * 4)
                 assert all(n <= cap for n, cap in zip(counts[1:], limit[1:])), name
     record(
-        "unsafe.csv" if historical or previous or base == p5_base else "modules.csv",
+        "unsafe.csv" if historical or previous or base == p6_base else "modules.csv",
         stream.getvalue(),
     )

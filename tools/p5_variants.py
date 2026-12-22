@@ -9,11 +9,11 @@ from ia32_abi import vector_count
 from p1 import metrics, ELFFile
 
 root = Path("results/architecture-p5")
-alt = root / "compact"
 roles = ("monitor", "actuator")
 
 
-def capture():
+def capture(root=root):
+    alt = root / "compact"
     for target, group, temp in [(ARM, "rust", "p5-arm"), (PC, "ia32", "p5-pc")]:
         dst = Path("target", temp)
         dst.mkdir(exist_ok=True)
@@ -39,7 +39,8 @@ def capture():
     )
 
 
-def compare(write):
+def compare(write, root=root):
+    alt = root / "compact"
     rows = io.StringIO()
     writer = csv.writer(rows, lineterminator="\n")
     writer.writerow(["profile", "metric", "default_B", "compact_B", "delta_B"])
@@ -77,10 +78,14 @@ def compare(write):
     print("PASS compact ARM and IA-32 images, 14 paired metrics")
 
 
-if __name__ == "__main__":
+def main(root):
     if not __debug__ or sys.argv[1:] not in (["build"], ["capture"], ["check"]):
         raise SystemExit("use build, capture or check")
     if sys.argv[1] == "build":
-        capture()
+        capture(root)
     else:
-        compare(sys.argv[1] == "capture")
+        compare(sys.argv[1] == "capture", root)
+
+
+if __name__ == "__main__":
+    main(root)

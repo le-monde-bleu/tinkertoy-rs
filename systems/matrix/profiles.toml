@@ -1,0 +1,25 @@
+# Each row is a complete feature list for one binary.
+[valid]
+cooperative = ""
+preemptive = "preempt"
+event_bitmap = "bitmap"
+thread = "threads"
+linked = "threads,linked"
+slice1 = "threads,one"
+slice4 = "threads,four"
+clockless = "threads,untimed"
+packed = "threads,packed"
+attributes = "threads,attributes"
+thread_bitmap = "threads,bitmap"
+freelist = "threads,freelist"
+sparse = "threads,sparse"
+retained = "threads,retain"
+
+[reject]
+"threads,preempt" = "event preemption cannot be selected for threads"
+"one" = "thread controls require threads"
+"threads,linked,sparse" = "select only one ready queue"
+"threads,attributes,packed" = "select only one task representation"
+"threads,one,four" = "incompatible quantum choices"
+"threads,untimed,one" = "incompatible quantum choices"
+"threads,linked,untimed" = "linked constructor requires a clock"

@@ -1,4 +1,5 @@
 //! QEMU 9.2 plugin API v4, Windows x64, one Cortex-M vCPU per process.
+//! With --cfg p6_services, record exception edges and R0 instead of MSP.
 //! Loaded by QEMU only. Callbacks run on the sole TCG thread.
 use std::ffi::{c_char, c_void, CStr};
 use std::fs::File;
@@ -57,7 +58,15 @@ unsafe extern "C" fn init(_: u64, cpu: u32) {
     )();
     for r in std::slice::from_raw_parts((*a).data.cast::<Reg>(), (*a).len as usize) {
         let name = CStr::from_ptr(r.name).to_str().unwrap();
-        if let Some(index) = ["sp", "msp", "psp", "xpsr"].iter().position(|s| *s == name) {
+        if let Some(index) = [
+            "sp",
+            if cfg!(p6_services) { "r0" } else { "msp" },
+            "psp",
+            "xpsr",
+        ]
+        .iter()
+        .position(|s| *s == name)
+        {
             t.registers[index] = r.handle
         }
     }
@@ -77,7 +86,12 @@ unsafe extern "C" fn sample(cpu: u32, addr: P) {
     state[3] &= 511;
     t.count += 1;
     // Emit both edges of the software push even when it leaves architectural PSP unchanged.
-    if state != t.last || pc == t.save || t.pc == t.save {
+    let emit = if cfg!(p6_services) {
+        state[3] != t.last[3]
+    } else {
+        state != t.last || pc == t.save || t.pc == t.save
+    };
+    if emit {
         t.file.write_all(&t.count.to_le_bytes()).unwrap();
         for v in [t.pc, pc, state[0], state[1], state[2], state[3]] {
             t.file.write_all(&v.to_le_bytes()).unwrap()

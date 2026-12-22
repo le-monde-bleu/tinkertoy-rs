@@ -1,5 +1,9 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · P6 组合实验
+
+固定 Monitor 的输入，比较三种执行模型和 14 个合法组合，核对七个冲突配置。P5 的 20 个默认镜像在本次重建中 73 项资源指标均不变。见[工程追踪](docs/architecture/TRACKING.md)、[实验方法](docs/architecture/EXPERIMENTS.md)、[资源数据](results/architecture-p6/matrix/resources.csv)和[逐服务指令记录](results/architecture-p6/matrix/services.csv)。
+
 ## 2026-12-22 · P5 模块替换
 
 Monitor 和 Actuator 接入第二套下游实现，ARM 替换事件调度器、控制器、注册表、事件派发器和启动栈分配器，IA-32 保留静态栈。见[下游接入](docs/architecture/MODULES.md)、[追踪与回归](docs/architecture/TRACKING.md)、[P4 与 P5 对照](results/architecture-p5/delta.csv)及[两套实现对照](results/architecture-p5/compact/delta.csv)。

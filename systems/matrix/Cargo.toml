@@ -1,0 +1,49 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "image-matrix"
+edition = "2021"
+version = "0.1.0"
+publish = false
+build = "../common/build.rs"
+
+[[bin]]
+name = "matrix"
+path = "main.rs"
+test = false
+bench = false
+
+[dependencies]
+tt-api = { path = "../../api" }
+tt-monitor = { path = "../../applications/monitor" }
+tt-task = { path = "../../components/task" }
+tt-memory = { path = "../../components/memory" }
+tt-scheduler = { path = "../../components/scheduler" }
+tt-services = { path = "../../components/services" }
+tt-event = { path = "../../components/event" }
+tt-execution = { path = "../../components/execution" }
+tt-compact = { path = "../../extensions/compact", optional = true }
+
+[features]
+ram-vectors = []
+stack-exp = []
+alloc = ["tt-task/alloc"]
+threads = []
+freelist = []
+preempt = []
+bitmap = ["dep:tt-compact"]
+linked = []
+sparse = ["alloc"]
+retain = ["sparse"]
+one = []
+four = []
+untimed = []
+packed = []
+attributes = []
+
+[profile.release]
+opt-level = 's'
+lto = true
+codegen-units = 1
+panic = 'abort'

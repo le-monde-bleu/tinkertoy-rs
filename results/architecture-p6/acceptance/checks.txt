@@ -1,0 +1,232 @@
+P6 against P5 73b12348b80e199af90c89808b87fd7fec8ddf80
+Selected local regression lines. Rebuild procedure in docs/architecture/TRACKING.md.
+Workspace and root 211 passes incl repeats plus two downstream examples.
+PASS 15 packages, 28 standalone checks
+PASS downstream composition without tinkertoy-rs on host, Cortex-M3 and IA-32
+PASS standalone client and 4 applications, two target builds without kernel
+PASS undeclared dependency rejected E0432 tinkertoy_rs
+PASS undeclared dependency rejected E0432 tt_scheduler
+PASS undeclared dependency rejected E0432 tt_memory
+PASS undeclared dependency rejected E0432 tt_task
+PASS undeclared dependency rejected E0432 tt_execution
+PASS undeclared dependency rejected E0432 tt_event
+PASS undeclared dependency rejected E0432 tt_services
+
+Downstream module suite, compile controls and isolated builds
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test busy_removal_and_capacity ... ok
+test independent_queue_and_attributes ... ok
+test policy_only ... ok
+test rollback_foreign_release_and_reuse ... ok
+test complete_sets ... ok
+test independent_swaps ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS missing scheduler valid compiled, invalid rejected E0277
+PASS missing dispatcher valid compiled, invalid rejected E0277
+PASS registry capacity valid compiled, invalid rejected E0277
+PASS duplicate release valid compiled, invalid rejected E0382
+PASS isolated actuator ARM + IA-32 13 packages
+PASS isolated gateway ARM + IA-32 11 packages
+PASS isolated lifecycle ARM + IA-32 10 packages
+PASS isolated monitor ARM + IA-32 13 packages
+
+Scheduler, FIFO, compile controls and wire
+24 profiles match
+cpp2 {'flash': 300, 'static_ram': 32, 'msp': [24, 24, 24], 'steps': 28, 'sha256': 'b35c808c3c7917064b27cde3345613c3c45e3494f3d1b1bee8da133729c5a9a6'}
+rust2 {'flash': 656, 'static_ram': 44, 'msp': [112, 112, 112], 'steps': 28, 'sha256': '6da4b2bb86efc104da86cdb9d2ebafd837661a90833f1caa34baf6ddea41f5d7'}
+cpp4 {'flash': 480, 'static_ram': 48, 'msp': [36, 36, 36], 'steps': 56, 'sha256': '6b26b8bf17d74ae7fbe88afbdff8df2863cd60cc2128218be735cb03d78bd23a'}
+rust4 {'flash': 704, 'static_ram': 60, 'msp': [144, 144, 144], 'steps': 56, 'sha256': '6bd128b99d1e13ebf15f7aba531ee0bf389f8986410f2653c56ee3f50dff7621'}
+IRQ collision valid compiled, invalid rejected E0080
+events valid compiled, invalid rejected E0080
+levels valid compiled, invalid rejected E0080
+task capacity valid compiled, invalid rejected E0080
+priority valid compiled, invalid rejected E0080
+pool valid compiled, invalid rejected E0080
+alignment valid compiled, invalid rejected E0080
+fresh valid compiled, invalid rejected E0423
+receiver valid compiled, invalid rejected E0499
+bytes
+532480 cases, 41333 accepted, 491147 rejected
+fmt-http
+532480 cases, 41333 accepted, 491147 rejected
+
+ARM applications, lifecycle and probes
+full {'flash': 11679, 'static_ram': 256, 'kernel': 880, 'users': [96, 128, 0, 0], 'sha256': 'a6efd05bc5ee8143dad8d8b766c7820b95f7c536b3df7d275f7c5fe7387810b3', 'stacks': 4160, 'gap_before_msp': 1728, 'features': '', 'ram_sha256': '7d3b116e7fe8d74d09bd77ea6b5894da3e3cbd3b3c32a7be4470f11748003b9b'}
+trim {'flash': 11663, 'static_ram': 248, 'kernel': 856, 'users': [96, 128, 0, 0], 'sha256': 'b1412b235f714774712a884fa4ab5f90ef4c9c48f73b87f6ff67cfb18ccf23b5', 'stacks': 4160, 'gap_before_msp': 1736, 'features': 'clockless', 'ram_sha256': '62b3489c41d35ef93a919f5eee5613735f360c607453c8c828dde976da4363f3'}
+fifo {'flash': 11879, 'static_ram': 184, 'kernel': 612, 'users': [96, 128, 0, 0], 'sha256': '60e715499df277b5a81733812c47cbd90da1c13ad8fe39616c5d3189d85601a2', 'stacks': 4160, 'gap_before_msp': 1800, 'features': 'fifo-arm', 'ram_sha256': '435476ccbcbf6ab2210fb9e2ac04b3ebc61704c57a73f726c64b3fd9d883f96d'}
+flat {'flash': 11819, 'static_ram': 168, 'kernel': 580, 'users': [96, 128, 0, 0], 'sha256': 'a631de3536f58958bbca88d7e551a98cb4a41c55be12e04b59ef126b26ee981f', 'stacks': 4160, 'gap_before_msp': 1816, 'features': 'flat-arm', 'ram_sha256': 'e7f477e66362d8898b4024d75624a4983ece2bececfaa74c41cf4fa526b90b61'}
+dynamic {'flash': 22808, 'static_ram': 1452, 'kernel': 852, 'users': [112, 128, 0, 0], 'sha256': '663f273eed41f837cb3c9b762d0dae8f4ddc522d52458e539c82b98c1bfce999', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [0, 208, 5, 5, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [0, 208, 53, 53, 0], 'swap': [0, 208, 8, 8, 0]}, 'features': 'dynamic-arm,clockless', 'ram_sha256': '3632547992edfb01eefcaa76eba47a45fe2c780d8fd6b50fb477e53bcb24c776'}
+retained {'flash': 22812, 'static_ram': 1452, 'kernel': 836, 'users': [112, 128, 0, 0], 'sha256': '94dff032878685ed5559fb3fc77bc18544427a19a0a92b0dca57c9abc65d8f8a', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [208, 208, 5, 0, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [208, 208, 10, 5, 0], 'swap': [0, 208, 5, 5, 0]}, 'features': 'retain-arm,clockless', 'ram_sha256': '3055b0898ff9f6f3319a9c9d187734cf78ee39766cb5e6bb1c76dcf72e490235'}
+full {'flash': 11679, 'static_ram': 256, 'kernel': 880, 'users': [96, 128, 0, 0], 'sha256': 'a6efd05bc5ee8143dad8d8b766c7820b95f7c536b3df7d275f7c5fe7387810b3', 'stacks': 4160, 'gap_before_msp': 1728, 'features': '', 'ram_sha256': '7d3b116e7fe8d74d09bd77ea6b5894da3e3cbd3b3c32a7be4470f11748003b9b'}
+trim {'flash': 11663, 'static_ram': 248, 'kernel': 856, 'users': [96, 128, 0, 0], 'sha256': 'b1412b235f714774712a884fa4ab5f90ef4c9c48f73b87f6ff67cfb18ccf23b5', 'stacks': 4160, 'gap_before_msp': 1736, 'features': 'clockless', 'ram_sha256': '62b3489c41d35ef93a919f5eee5613735f360c607453c8c828dde976da4363f3'}
+fifo {'flash': 11879, 'static_ram': 184, 'kernel': 612, 'users': [96, 128, 0, 0], 'sha256': '60e715499df277b5a81733812c47cbd90da1c13ad8fe39616c5d3189d85601a2', 'stacks': 4160, 'gap_before_msp': 1800, 'features': 'fifo-arm', 'ram_sha256': '435476ccbcbf6ab2210fb9e2ac04b3ebc61704c57a73f726c64b3fd9d883f96d'}
+flat {'flash': 11819, 'static_ram': 168, 'kernel': 580, 'users': [96, 128, 0, 0], 'sha256': 'a631de3536f58958bbca88d7e551a98cb4a41c55be12e04b59ef126b26ee981f', 'stacks': 4160, 'gap_before_msp': 1816, 'features': 'flat-arm', 'ram_sha256': 'e7f477e66362d8898b4024d75624a4983ece2bececfaa74c41cf4fa526b90b61'}
+dynamic {'flash': 22808, 'static_ram': 1452, 'kernel': 852, 'users': [112, 128, 0, 0], 'sha256': '663f273eed41f837cb3c9b762d0dae8f4ddc522d52458e539c82b98c1bfce999', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [0, 208, 5, 5, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [0, 208, 53, 53, 0], 'swap': [0, 208, 8, 8, 0]}, 'features': 'dynamic-arm,clockless', 'ram_sha256': '3632547992edfb01eefcaa76eba47a45fe2c780d8fd6b50fb477e53bcb24c776'}
+retained {'flash': 22812, 'static_ram': 1452, 'kernel': 836, 'users': [112, 128, 0, 0], 'sha256': '94dff032878685ed5559fb3fc77bc18544427a19a0a92b0dca57c9abc65d8f8a', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [208, 208, 5, 0, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [208, 208, 10, 5, 0], 'swap': [0, 208, 5, 5, 0]}, 'features': 'retain-arm,clockless', 'ram_sha256': '3055b0898ff9f6f3319a9c9d187734cf78ee39766cb5e6bb1c76dcf72e490235'}
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+cpp-uart-idle gateway 1000 min/max/median/mean/sd [3.8694, 15.0751, 5.762449999999999, 5.9183388, 0.9820497186469532]
+cpp-uart-idle dry
+cpp-uart-idle wet ack
+cpp-uart-idle empty
+rust gateway 1000 min/max/median/mean/sd [3.7834, 12.9501, 5.6584, 5.7539868, 0.885957359259327]
+rust dry
+rust wet ack
+rust empty
+fmt gateway 1000 min/max/median/mean/sd [3.7593, 13.0136, 5.84615, 5.9171377, 1.0005249141769084]
+PASS - target/results-corrected
+cpp-uart gateway 1000 min/max/median/mean/sd [3.5532, 8.86, 4.6701, 4.8081749, 0.8281856990192417]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.5444, 9.7263, 4.91155, 4.9268458, 0.8305562617200354]
+rust monitor pass
+rust actuator pass
+demo-corrected gateway 10 min/max/median/mean/sd [5.0555, 8.5618, 5.8801, 6.30498, 1.0332152145608386]
+demo-corrected dry
+demo-corrected wet ack
+demo-corrected empty
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+gateway 1 PASS ms min=7.6461 median=7.6461 mean=7.6461 max=7.6461 sd=0.0000
+gateway 10 PASS ms min=4.7833 median=6.2553 mean=6.5612 max=9.0518 sd=1.3486
+three-board controller PASS
+rust gateway 1000 min/max/median/mean/sd [3.6384, 10.2919, 5.269500000000001, 5.2678912, 0.7929392236877679]
+rust dry
+rust wet ack
+rust empty
+fmt gateway 1000 min/max/median/mean/sd [3.621, 11.1356, 5.25775, 5.3151327, 0.9079995905729858]
+
+IA-32, FreeRTOS, Zephyr
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+PASS IA-32 instruction scan (7 images)
+ia32 50/51/30/29 PASS
+ia32 malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=9.0039 median=9.0039 mean=9.0039 max=9.0039 sd=0.0000
+gateway 10 PASS ms min=5.0036 median=6.0872 mean=6.1536 max=7.7086 sd=0.8360
+three-board controller PASS
+ia32 gateway 1000 min/max/median/mean/sd [3.1346, 11.336, 4.6015999999999995, 4.6596664, 0.7544638368610121]
+freertos 50/51/30/29 PASS
+freertos malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=10.8041 median=10.8041 mean=10.8041 max=10.8041 sd=0.0000
+gateway 10 PASS ms min=6.0905 median=6.6320 mean=6.8925 max=8.2679 sd=0.7302
+three-board controller PASS
+freertos gateway 1000 min/max/median/mean/sd [3.7742, 11.3508, 5.89225, 6.013366, 0.889676207158537]
+zephyr 50/51/30/29 PASS
+zephyr malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=12.2131 median=12.2131 mean=12.2131 max=12.2131 sd=0.0000
+gateway 10 PASS ms min=5.4913 median=6.0468 mean=6.2206 max=7.3480 sd=0.5347
+three-board controller PASS
+zephyr gateway 1000 min/max/median/mean/sd [3.9803, 12.4753, 6.0047999999999995, 6.1055212, 0.9657188937628589]
+
+P5/P6 controls and historical replay
+PASS 73 metrics, 0 changes
+P6 PASS: 9 port hashes, 3 application hashes and paired workloads
+P6 PASS: 20 images, entry points, selected callbacks, heap and ARM print service
+PASS 73 metrics, 0 changes
+P6 PASS: 9 port hashes, 3 application hashes and paired workloads
+P6 PASS: 20 images, entry points, selected callbacks, heap and ARM print service
+p5-arm monitor pass
+p5-arm actuator pass
+p5-arm dry
+p5-arm wet ack
+p5-arm empty
+PASS compact ARM and IA-32 images, 14 paired metrics
+PASS compact ARM and IA-32 images, 14 paired metrics
+PASS matched images and application snapshots
+PASS: 36 instruction traces and Table VIII deltas
+PASS: 36 boots, 180 SRAM snapshots, 234 stack observations
+PASS: 9 application records, 3 controller runs, 3000 primary and 1000 exploratory samples
+PASS: 10 ELF layouts, 7 digests and SRAM snapshots, 3000 samples, relative links
+PASS: ARM printf pairs, IA-32 trace, Table VI deltas
+PASS: 12 allocated ARM stack headers
+PASS: 36 archived ELF and RAM hashes, stack experiment layouts
+PASS: 10 ELF layouts, 7 digests and SRAM snapshots, 3000 samples, relative links
+IA-32 image and policy records PASS
+
+Matrix build, cold boots, service traces, rejection reasons, lint and audit
+PASS build cooperative
+PASS build preemptive
+PASS build event_bitmap
+PASS build thread
+PASS build linked
+PASS build slice1
+PASS build slice4
+PASS build clockless
+PASS build packed
+PASS build attributes
+PASS build thread_bitmap
+PASS build freelist
+PASS build sparse
+PASS build retained
+PASS run cooperative
+PASS run preemptive
+PASS run event_bitmap
+PASS run thread
+PASS run linked
+PASS run slice1
+PASS run slice4
+PASS run clockless
+PASS run packed
+PASS run attributes
+PASS run thread_bitmap
+PASS run freelist
+PASS run sparse
+PASS run retained
+PASS trace cooperative
+PASS trace preemptive
+PASS trace event_bitmap
+PASS trace thread
+PASS trace linked
+PASS trace slice1
+PASS trace slice4
+PASS trace clockless
+PASS trace packed
+PASS trace attributes
+PASS trace thread_bitmap
+PASS trace freelist
+PASS trace sparse
+PASS trace retained
+PASS reject threads,preempt event preemption cannot be selected for threads
+PASS reject one thread controls require threads
+PASS reject threads,linked,sparse select only one ready queue
+PASS reject threads,attributes,packed select only one task representation
+PASS reject threads,one,four incompatible quantum choices
+PASS reject threads,untimed,one incompatible quantum choices
+PASS reject threads,linked,untimed linked constructor requires a clock
+PASS 14 images, 7 rejected, 42 RAM/trace pairs, 140 hashes
+PASS 14 images, 7 rejected, 42 RAM/trace pairs, 140 hashes
+73b12348b80e199af90c89808b87fd7fec8ddf80 [5874, 59, 56, 90] 1.532
+after [6210, 59, 56, 90] 1.449
+73b12348b80e199af90c89808b87fd7fec8ddf80 [5874, 59, 56, 90] 1.532
+after [6210, 59, 56, 90] 1.449
+PASS lint cooperative
+PASS lint preemptive
+PASS lint event_bitmap
+PASS lint thread
+PASS lint linked
+PASS lint slice1
+PASS lint slice4
+PASS lint clockless
+PASS lint packed
+PASS lint attributes
+PASS lint thread_bitmap
+PASS lint freelist
+PASS lint sparse
+PASS lint retained

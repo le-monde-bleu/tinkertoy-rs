@@ -1,6 +1,8 @@
 # Tinkertoy-RS
 
-本分支从 main 的 ad77ef9 开始拆分 Cargo Workspace。请先读[分阶段计划](docs/architecture/PLAN.md)和[P1–P5 工程追踪](docs/architecture/TRACKING.md)。P2 的处理器代码见 [Cortex-M3](platforms/cortex_m3/mod.rs) 和 [IA-32](platforms/ia32/mod.rs)，设备接线见 [LM3S811](boards/lm3s811/mod.rs) 和 [PC](boards/pc/mod.rs)。旧实验按对应提交解释。
+本分支从 main 的 ad77ef9 开始拆分 Cargo Workspace。请先读[分阶段计划](docs/architecture/PLAN.md)和[P1–P6 工程追踪](docs/architecture/TRACKING.md)。P2 的处理器代码见 [Cortex-M3](platforms/cortex_m3/mod.rs) 和 [IA-32](platforms/ia32/mod.rs)，设备接线见 [LM3S811](boards/lm3s811/mod.rs) 和 [PC](boards/pc/mod.rs)。旧实验按对应提交解释。
+
+P6 固定 Monitor 输入，在 Cortex-M3 上对照协作事件、抢占事件和线程的 14 种构件组合。见[实验指南](docs/architecture/EXPERIMENTS.md)、[配置表](systems/matrix/profiles.toml)及[资源与指令统计](results/architecture-p6/matrix/resources.csv)。
 
 P5 支持在 Monitor 和 Actuator 上选择下游事件模块。使用 `python tools/system_build.py monitor --compact` 构建两种架构，见[模块替换指南](docs/architecture/MODULES.md)和[资源对照](results/architecture-p5/compact/delta.csv)。
 

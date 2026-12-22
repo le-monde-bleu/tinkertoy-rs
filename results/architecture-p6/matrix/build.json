@@ -1,0 +1,145 @@
+{
+  "inputs": {
+    "api/Cargo.toml": "bb0198fb0038196f929f09bb2d80532b540214616af56dc134321c38aaff8ee5",
+    "api/src/lib.rs": "2d99089ab6bf6213258a38222a77412516d1f28b7224cde3d23b74ffed90d23e",
+    "applications/monitor/Cargo.toml": "706882abe2ab1d9232ea5890bf5726081547dc57aae04c22e95c505d243bc70c",
+    "applications/monitor/src/lib.rs": "e25184016d249ce97dbb0909f0a59f7afc90701298ddaba89e55a9bdef8c3653",
+    "boards/lm3s811/link.ld": "2f9cdf0ade632533262a844d249b42186068192825e9e18dcdf5ce5569a5ce0a",
+    "boards/lm3s811/mod.rs": "1c7a80f295f5386afb732450d9a77d24f421a9c0ada3a7feff83d2e33e3755f2",
+    "components/event/Cargo.toml": "a174224fa99add1cb72ddb5c0241908c986811d630c871dd6d301c025e333036",
+    "components/event/src/events.rs": "e551cb7884ab4e8d80e8ecea7f3709069e6db344271fb2f56cf26fd640099549",
+    "components/event/src/lib.rs": "939d484c1e9b07c7bc88743976fc1c57be0f604e405762d77d06728f78fd2f96",
+    "components/execution/Cargo.toml": "e3128c9005de7246732c78c4255aa7c0c746f21e491038368f8e9af5cf1f39c8",
+    "components/execution/src/composition.rs": "02d02c9e3195a99e6c9d6b513d461e8352eece01975d7abd283088525d363294",
+    "components/execution/src/lib.rs": "b5ebf4229b10ae5a8aecec4e6dfd36870767dd564c53df41412c26b174338665",
+    "components/execution/src/runtime.rs": "dbcc342691e6d49b568bcca7777363d26424488dd3f95e134a4a7e5fcd687448",
+    "components/memory/Cargo.toml": "92679dc19847664c57ac7f19c9cbe218a9733f73e1c5a4843ad4fa63fae171d0",
+    "components/memory/src/heap.rs": "9745c9c7c936c10ca39c2276eb21bcb03cbcf50065747f8e88644733afd71b17",
+    "components/memory/src/lib.rs": "874922d515708a97088d0ff72b11679b0712a5899a98e9494b81e9ff3933c6e5",
+    "components/memory/src/memory.rs": "f718fb510fdcbcb0592fc39f89f5d881be1b916b6ccfd7def2d3b3c08307911e",
+    "components/memory/src/overlay.rs": "0808e3e0af024b327722b35c20ebd601866aac952620cc2cdef75391a3add259",
+    "components/scheduler/Cargo.toml": "4d17364fe5b33e2103a7f835518b3aa55e2e9013e7dd8ab666025340950f7cbd",
+    "components/scheduler/src/kernel.rs": "874a562bcdc89f413b89e07018a2c00516d3929ffe80aa4567c256b9a6f97bb9",
+    "components/scheduler/src/lib.rs": "0959613a1fd9bc29ecd08898d3c2869c3e5de778779b9906752d4006595468ef",
+    "components/scheduler/src/scheduler.rs": "726f15504d3074a007a9bf01e3c7762bd92be90e6493ffcbac76e42eef7609b8",
+    "components/scheduler/src/scheduler/assembly.rs": "aab57bd9ed5f21613596554473dab48d1e428b3f418bff6c824f1212bcc5dd5a",
+    "components/services/Cargo.toml": "23c33887a0d16fae917a1ff330027fed6ed5da323e09be88c870ca3710391171",
+    "components/services/src/lib.rs": "81e853d8434a12037fd63a73823beb352cb568f5dd0479912c2f1b98e359849c",
+    "components/services/src/print.rs": "5f1b9dacc13026c8350f7515fad2fb2a392a5cd2f2ae076ccfacd50bbb563dbe",
+    "components/task/Cargo.toml": "ce352b9fb3fda9a24bf82324872a9d5e4447a01f0f44b3ebc8ad5822f1c08dc5",
+    "components/task/src/attributes.rs": "5eb59e0ac76a4088740d9c09e73c5df395b3a5815e959e39ae8420ccd7a65880",
+    "components/task/src/controller.rs": "a885796962d5893bba180b4ba2fa201fd6cedfc90d49e4f48c4f3e820cccd0d2",
+    "components/task/src/lib.rs": "1954409e736f19173ced1537de48704a69def8e8793af346f7d39c195804c30a",
+    "components/task/src/task.rs": "d0a8f22cd1795512f4a5422c90010960717a83d025d5f581cf58dc15bc04db05",
+    "extensions/compact/Cargo.lock": "37c7daab3a469af5546d8d4c4d59fcd3e0f5c6ab6990d3d534d0a8678bd0ec17",
+    "extensions/compact/Cargo.toml": "78d7d5ee7cad8c1ef8a26d8eda2e0913c1f5437f1cdffc66f4ebca955c1449c7",
+    "extensions/compact/src/lib.rs": "327731683ef68cd29e5ea8bb987c08af8cf704ed1621174679546b94202a48cf",
+    "extensions/compact/tests/conformance.rs": "7f185d5b551b6cb5a4d09b2f06293f25f2ca37de3540e45ad65c344539b23b55",
+    "foundation/Cargo.toml": "5f436feda53a20337ea1a3d7aac4d176be4cbb4afc7b1c07d5c270354e8d5bb1",
+    "foundation/src/bitmap.rs": "5889007e65b763da9bcf7b3d3df3833161f28bafde3b8a9a4fcee6179b08fcd1",
+    "foundation/src/lib.rs": "c7b0fea2c31d0a8385071ddb532b15296a14d9e10844d1d30e69fa89366bf4d7",
+    "interfaces/Cargo.toml": "24e6b6ef991db57496e15e8765517bcdd563a4cfbe58e897be7a20beebbbe5d9",
+    "interfaces/src/lib.rs": "9de4849ff99b77e9225de635bcf0bb206300b59b0f349f5f447449f5c6c61243",
+    "interfaces/src/modules.rs": "645cea4bb54541cd34b12d4ec2ed4134032b244b8b6d78a062b38a8ee5a22c5f",
+    "platforms/arena.rs": "2b66ad80d40d90ac3e84039ed8945490b2d709c1d4724c051d100eaa22f42781",
+    "platforms/bounds.rs": "fef68889c4e58cb0c106ae156d81ff9193340e461485609b0dea9a34493088ef",
+    "platforms/cortex_m3/mask.rs": "0a6ef963f74023fc9c32ef7f9cf2162ca5e3334c7a9687edff70435242f852be",
+    "platforms/cortex_m3/mod.rs": "7cda57df5587e0ca6e42e7eb40c559a6daadab7539ee65b25ff101c9a0bf70b4",
+    "platforms/cortex_m3/switch.s": "4eaadb619b6dd82430fba98fa2a348a2502709bcc07968afa3de239935180a94",
+    "platforms/host.rs": "1b929ba975309828dbcd7fd290b8d4268292e285428523692bd94702d8ff5141",
+    "platforms/ia32/boot.s": "7ea2a8d4ec755373ad8832d75a47a3570aa0470da8475f358a912e446561fd13",
+    "platforms/ia32/context.rs": "22fa9cbd8713635a3d5e26fdff0285333a8d239cbe3467569e5c2d267b4a2192",
+    "platforms/ia32/mask.rs": "2ea9ca6448af0dd01825e2b7936d7a57bd1a90089fb311f1f7d640b1a753904f",
+    "platforms/ia32/mod.rs": "406f24f8dc5586cfcdfeecc1c123675b175d6bbae2c3040fdd79daf6a9c8176d",
+    "platforms/ia32/restore.s": "6deff9d1f7a4e1d1742e552f99d70e1d09b6739d245140592b54972e78123a1c",
+    "platforms/ia32/traps.s": "ac57da32b45ab4ffd96211870a051b1d2d2da4df2e2ca8d4daf52dd8b98000ff",
+    "platforms/io.rs": "3c949019a081a611ca4c4cd857d6b984153ef46862e0957004b72574931d0a00",
+    "platforms/irq.rs": "4f81f7969933e2139f2285daa8105ec69092eb9a8241f8e0de8aa0bdcb9e0e11",
+    "protocol/Cargo.toml": "a821251f3253a14e8fdd941846c8461ff7bc38b34c7e1640f4fbdd2c0876a6ec",
+    "protocol/src/lib.rs": "b7ec4c775f67ffa25d1b13556ef68f4fa802943de5b3317ecee36dca9e4ec430",
+    "protocol/src/wire.rs": "e8ed22c6af4f6b555a6e1780fa57440f075dc3dd180af3bc4de3cdc75940525d",
+    "systems/common/arm/events.rs": "fa26828c375905307eab0f9eedadfa7c3cea781db4707905ca6df20c80eb20bb",
+    "systems/common/arm/mod.rs": "f39376af48fe7e4f842b62238ed0f8d4053163f9ea69d7d24b0e04973d39e61e",
+    "systems/common/build.rs": "ceedddc0ece2a7072c01995bec168a0a6f739e6e5c17e21cf40f6d70fb391ee4",
+    "systems/common/pc/app_events.rs": "a518a53d9992a29d936f4d477d825d4ae1e87d4e25dba623f23445e0f482a8be",
+    "systems/common/pc/mod.rs": "d05069d89cd89e0ad015d331abf5393e2c848cac761d5fe4580cd0b2b5e2c226",
+    "systems/matrix/Cargo.lock": "fe4584c06d1c3cfe3fd435760c051b05255eca73a36bac16e3163b09af960d8f",
+    "systems/matrix/Cargo.toml": "a3728782fcf2f067351091f6d725ca6c49c2d59ea7b1e38714faaa16243970e6",
+    "systems/matrix/events.rs": "87d2af20831a92678945e3a752d38aa7a32eb7c876c6ab0ad4e370692d6dd068",
+    "systems/matrix/main.rs": "6e1b4fc73d2dfa93a5bbf432fd52952c2c6e4153712b381e4122a8718030eb54",
+    "systems/matrix/profiles.toml": "22f33f44d597589e0f49250ae65fcc6d4605adcde95ef3b2c92662a1a77ebe66",
+    "systems/matrix/threads.rs": "f26728360cb5571ad121e504e791230f8a9447af601e30ad155835da1f883f53"
+  },
+  "linked": {
+    "attributes": {
+      "edits": [],
+      "features": "threads,attributes",
+      "sha256": "02ead1c84dd367c8dfbd5dab63a1c691d2f51ed26a280c35b3fa9ea6f9592df7"
+    },
+    "clockless": {
+      "edits": [],
+      "features": "threads,untimed",
+      "sha256": "a6b49507dec2560db72e96157f6344f5ec6f0f1738878a5c9f8c6ad3fb4cf69f"
+    },
+    "cooperative": {
+      "edits": [],
+      "features": "",
+      "sha256": "39e64ebd8b189eb80b3fab769bc85c16c4c8ea01ef364166983627fe49106f80"
+    },
+    "event_bitmap": {
+      "edits": [],
+      "features": "bitmap",
+      "sha256": "91941ded65712ba4992fab2ac77d03f8748b964850148fe7ce829477ab0aa1e0"
+    },
+    "freelist": {
+      "edits": [],
+      "features": "threads,freelist",
+      "sha256": "5834b9a172c348bba7e9ded67fc718751e37ebf3559dc180baa73cd813cd5f8f"
+    },
+    "linked": {
+      "edits": [],
+      "features": "threads,linked",
+      "sha256": "2d30fd5423f5960bd0959fb58be30ffbfaf4d16770cdec22d20f70e1ca25d388"
+    },
+    "packed": {
+      "edits": [],
+      "features": "threads,packed",
+      "sha256": "6d20869051c55ce84b5dad32f0c1caad6d8e2ac8e432f28fa48ff58f0a9eb368"
+    },
+    "preemptive": {
+      "edits": [],
+      "features": "preempt",
+      "sha256": "e32703db5fa27143ada3eb186c9855000bab28a9f69fca7e17092710e9437a0a"
+    },
+    "retained": {
+      "edits": [],
+      "features": "threads,retain",
+      "sha256": "a40180bf970912526fa53ab3e239cec0fc5ad9394ce6d90030b726b9176e1bd2"
+    },
+    "slice1": {
+      "edits": [],
+      "features": "threads,one",
+      "sha256": "fa912155627d774522577e86582af4b1c91f62ca52e6e7666904cb773fe843b3"
+    },
+    "slice4": {
+      "edits": [],
+      "features": "threads,four",
+      "sha256": "90e295573ba3469e39221a28519d85b39ab58ac854d1ef7427ac476a3b471754"
+    },
+    "sparse": {
+      "edits": [],
+      "features": "threads,sparse",
+      "sha256": "defddc3f971a09af4409703951c48b9e899e02944bcf918b2c157259fdaa7082"
+    },
+    "thread": {
+      "edits": [],
+      "features": "threads",
+      "sha256": "66216fe5f47cebac85c4f304b96d6e78c4518a74cc94492c8a69704e7d4778fd"
+    },
+    "thread_bitmap": {
+      "edits": [],
+      "features": "threads,bitmap",
+      "sha256": "371cb304f748f986e37b55243c153b952a54f4b1b2d03e9f07af6741195d2e73"
+    }
+  }
+}
