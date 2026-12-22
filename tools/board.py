@@ -95,6 +95,8 @@ def device(version, role, console=None, probe=None, *, rust_gateway=False):
         port = server.getsockname()[1]
         args = [
             qemu,
+            "-accel",
+            "tcg,tb-size=32",
             "-M",
             "lm3s6965evb" if version == "zephyr" else "lm3s811evb",
             "-cpu",

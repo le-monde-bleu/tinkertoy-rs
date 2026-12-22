@@ -1,0 +1,175 @@
+P4 / P3 6d9075ecea77bd0b63fa785204cecf5ff82a8205
+Selected local log lines. Rebuild commands in docs/architecture/TRACKING.md.
+Workspace default, alloc, all features, root fmt-http + downstream and client
+213 test passes incl. repeats and the two external tests. Zero failures.
+PASS 15 packages, 28 standalone checks
+PASS downstream composition without tinkertoy-rs on host, Cortex-M3 and IA-32
+PASS standalone client and 4 applications, two target builds without kernel
+PASS undeclared dependency rejected E0432 tinkertoy_rs
+PASS undeclared dependency rejected E0432 tt_scheduler
+PASS undeclared dependency rejected E0432 tt_memory
+PASS undeclared dependency rejected E0432 tt_task
+PASS undeclared dependency rejected E0432 tt_execution
+PASS undeclared dependency rejected E0432 tt_event
+PASS undeclared dependency rejected E0432 tt_services
+
+Isolated builds
+PASS isolated actuator ARM + IA-32 12 packages
+PASS isolated gateway ARM + IA-32 11 packages
+PASS isolated lifecycle ARM + IA-32 10 packages
+PASS isolated monitor ARM + IA-32 12 packages
+
+Scheduler profiles, FIFO, lifecycle, compile controls and protocol
+24 profiles match
+[['stack_only', 4, 4], ['with_id', 8, 8], ['with_both', 12, 12], ['task_state', 16, 16], ['task_packed', 8, 8], ['raw', '', 136], ['assembled', '', 136], ['controller_min', '', 208], ['controller_full', '', 240], ['fifo_all', '', 88], ['fifo_no_clock', '', 76], ['fifo_no_rank', '', 72], ['fifo_bare', '', 60]]
+[['raw', 478, 'e2db8fd5988b2be52e99f9d7ffdfbe9fa5adeebeccbaddb701727daf8ebf1061'], ['minimal', 478, 'e2db8fd5988b2be52e99f9d7ffdfbe9fa5adeebeccbaddb701727daf8ebf1061'], ['unused', 478, 'e2db8fd5988b2be52e99f9d7ffdfbe9fa5adeebeccbaddb701727daf8ebf1061'], ['ignore_tick', 482, '0a96e7eecbc53a51ae27fae2d79306254fcae394f38cce20cd41fa771fad5fda'], ['used', 600, 'b422eef7429c5ff38e04de926eec50de6b071ba035394047dcc501d49976f95a'], ['shared', 1036, '6a735109104ab9c2b7d9f27d2578f08659290d8c1133d94677003906ca2c6d63']]
+{'empty_releases': 259, 'original': ['life0,1312,0323,1312,0320', 'life1,1312,0323,1312,0320', 'life2,1312,0323,1312,0320', 'life3,1312,0323,1312,0320', 'life4,1312,0323,1312,0320', 'life5,1312,0323,1312,0320', 'order0,3201,2,0', 'order1,3201,2,0', 'drop,2,2', 'alloc,0,128,0', 'alloc,1,128,128', 'alloc,2,64,128'], 'corrected': ['life0,1312,0323,1312,0320', 'life1,1312,0323,1312,0320', 'life2,1312,0323,1312,0320', 'life3,1312,0323,1312,0320', 'life4,1312,0323,1312,0320', 'life5,1312,0323,1312,0320', 'order0,3201,2,0', 'order1,3201,2,0', 'drop,2,2', 'alloc,0,128,0', 'alloc,1,128,128', 'alloc,2,64,-1'], 'original_header': 'a94a924a1db27556b9035a25648cf5ec7cefe974322e8d4902c2b55e709348e7', 'test_copy_change': ['range.lowerBound += this->isLeftChild(index) ? 2 : 1;', 'range.lowerBound = index + (this->isLeftChild(index) ? 2 : 1);\n                if (range.lowerBound > range.upperBound) {\n                    auto higher = this->getFreeBlockOfOrder(order + 1);\n                    return higher < 0 ? -1 : static_cast<ssize_t>(this->splitBlock(higher));\n                }'], 'operations': 1340, 'allocations': 670, 'rejected': 259, 'matched': 1349, 'sha256': '77c353bee52780820ff72e2e80b615a71f8635007b04bae3b964f37f9aae34fb', 'sample': ['life0,1312,0323,1312,0320', 'life1,1312,0323,1312,0320', 'life2,1312,0323,1312,0320', 'life3,1312,0323,1312,0320', 'life4,1312,0323,1312,0320', 'life5,1312,0323,1312,0320', 'order0,3201,2,0', 'order1,3201,2,0', 'drop,2,2', 'alloc,0,64,0', 'alloc,1,16,64', 'free,0', 'alloc,2,16,80', 'free,1', 'free,2'], 'normal_map_diagnostic': 'typename Maker::destroy'}
+cpp2 {'flash': 300, 'static_ram': 32, 'msp': [24, 24, 24], 'steps': 28, 'sha256': 'b35c808c3c7917064b27cde3345613c3c45e3494f3d1b1bee8da133729c5a9a6'}
+rust2 {'flash': 656, 'static_ram': 44, 'msp': [112, 112, 112], 'steps': 28, 'sha256': '6da4b2bb86efc104da86cdb9d2ebafd837661a90833f1caa34baf6ddea41f5d7'}
+cpp4 {'flash': 480, 'static_ram': 48, 'msp': [36, 36, 36], 'steps': 56, 'sha256': '6b26b8bf17d74ae7fbe88afbdff8df2863cd60cc2128218be735cb03d78bd23a'}
+rust4 {'flash': 704, 'static_ram': 60, 'msp': [144, 144, 144], 'steps': 56, 'sha256': '6bd128b99d1e13ebf15f7aba531ee0bf389f8986410f2653c56ee3f50dff7621'}
+IRQ collision valid compiled, invalid rejected E0080
+events valid compiled, invalid rejected E0080
+levels valid compiled, invalid rejected E0080
+task capacity valid compiled, invalid rejected E0080
+priority valid compiled, invalid rejected E0080
+pool valid compiled, invalid rejected E0080
+alignment valid compiled, invalid rejected E0080
+fresh valid compiled, invalid rejected E0423
+receiver valid compiled, invalid rejected E0499
+bytes
+532480 cases, 41333 accepted, 491147 rejected
+fmt-http
+532480 cases, 41333 accepted, 491147 rejected
+
+ARM applications, print/IRQ probe, stack bases
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+cpp-uart-idle gateway 1000 min/max/median/mean/sd [3.8806, 23.8306, 5.7871, 5.9109851, 1.2791270493613955]
+cpp-uart-idle dry
+cpp-uart-idle wet ack
+cpp-uart-idle empty
+rust gateway 1000 min/max/median/mean/sd [3.6225, 14.5859, 4.864850000000001, 5.067008, 1.0586782137628035]
+rust dry
+rust wet ack
+rust empty
+fmt gateway 1000 min/max/median/mean/sd [3.6188, 10.5074, 4.741099999999999, 4.9445645, 0.9414834711080965]
+PASS - target/results-corrected
+cpp-uart gateway 1000 min/max/median/mean/sd [3.6487, 11.2463, 4.60375, 4.8660447, 0.8733868611857577]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.5802, 9.9036, 4.1315, 4.3786385, 0.716576960422082]
+rust monitor pass
+rust actuator pass
+demo-corrected gateway 10 min/max/median/mean/sd [3.9882, 5.611, 4.77515, 4.7029, 0.5304977455183009]
+demo-corrected dry
+demo-corrected wet ack
+demo-corrected empty
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+gateway 1 PASS ms min=6.0397 median=6.0397 mean=6.0397 max=6.0397 sd=0.0000
+gateway 10 PASS ms min=3.9115 median=5.0329 mean=4.8920 max=6.0347 sd=0.6172
+three-board controller PASS
+rust gateway 1000 min/max/median/mean/sd [3.5501, 11.4918, 4.16265, 4.458047, 0.8706130576616686]
+rust dry
+rust wet ack
+rust empty
+fmt gateway 1000 min/max/median/mean/sd [3.4753, 10.1446, 4.13015, 4.3895035, 0.7562344559709971]
+
+QEMU retry after limiting TCG buffer to 32 MiB and retrying refused connections
+full {'flash': 11663, 'static_ram': 256, 'kernel': 880, 'users': [96, 128, 0, 0], 'sha256': '73771da9105542f74cf221da688a774f44d76793f1bbf44ec44e68c01a6c7792', 'stacks': 4160, 'gap_before_msp': 1728, 'features': '', 'ram_sha256': '9f10bc09535e47cc65d4a151b895973393ba6980781b7c332513537439fc48b7'}
+trim {'flash': 11643, 'static_ram': 248, 'kernel': 856, 'users': [96, 128, 0, 0], 'sha256': '87f4d996024f45d832b2479045dd98453bb3fa418e19915664fe46a29857aa57', 'stacks': 4160, 'gap_before_msp': 1736, 'features': 'clockless', 'ram_sha256': '39da44b2c380749c3f1a9fb0d9fb01c203db7ddb87f8d538e366b37f203fadb9'}
+fifo {'flash': 11859, 'static_ram': 184, 'kernel': 612, 'users': [96, 128, 0, 0], 'sha256': '69cdbfe9db98537c303f4647df2df21b3e84f2e08901d9b0149ef7482b588596', 'stacks': 4160, 'gap_before_msp': 1800, 'features': 'fifo-arm', 'ram_sha256': 'a521633a5b4edea8d1e3df46201d4b6da834881c50a41ca503241f1b9c39ea86'}
+flat {'flash': 11799, 'static_ram': 168, 'kernel': 580, 'users': [96, 128, 0, 0], 'sha256': 'dd2859d3948568d0542a178de2025c673f5110ea3a9a32e33d7394a6ccd0d9fc', 'stacks': 4160, 'gap_before_msp': 1816, 'features': 'flat-arm', 'ram_sha256': 'ed51db6faebe9a24f5292c8e465766672feb100dcfe0ed7c7217bdc772a829d9'}
+dynamic {'flash': 22788, 'static_ram': 1452, 'kernel': 852, 'users': [112, 128, 0, 0], 'sha256': 'e4101dd5f35d5412700195af6f39ac692574e7622c31298d134062a15357fffe', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [0, 208, 5, 5, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [0, 208, 53, 53, 0], 'swap': [0, 208, 8, 8, 0]}, 'features': 'dynamic-arm,clockless', 'ram_sha256': 'cdf66e9d00ab69d01652b6668d068533e4cf117cbe8c6fed6d6e0219cde68308'}
+retained {'flash': 22796, 'static_ram': 1452, 'kernel': 836, 'users': [112, 128, 0, 0], 'sha256': '9e8dc500b11f616b954e6926e298db14e9da7f8b4681b956d7b1a1eb2b8f0bb8', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [208, 208, 5, 0, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [208, 208, 10, 5, 0], 'swap': [0, 208, 5, 5, 0]}, 'features': 'retain-arm,clockless', 'ram_sha256': 'e39d8aed397d48a8b29d2b4e5cacb1326fe4771d1feee7ca588537968d085503'}
+three-board controller PASS
+three-board controller PASS
+three-board controller PASS
+three-board controller PASS
+full {'flash': 11663, 'static_ram': 256, 'kernel': 880, 'users': [96, 128, 0, 0], 'sha256': '73771da9105542f74cf221da688a774f44d76793f1bbf44ec44e68c01a6c7792', 'stacks': 4160, 'gap_before_msp': 1728, 'features': '', 'ram_sha256': '9f10bc09535e47cc65d4a151b895973393ba6980781b7c332513537439fc48b7'}
+trim {'flash': 11643, 'static_ram': 248, 'kernel': 856, 'users': [96, 128, 0, 0], 'sha256': '87f4d996024f45d832b2479045dd98453bb3fa418e19915664fe46a29857aa57', 'stacks': 4160, 'gap_before_msp': 1736, 'features': 'clockless', 'ram_sha256': '39da44b2c380749c3f1a9fb0d9fb01c203db7ddb87f8d538e366b37f203fadb9'}
+fifo {'flash': 11859, 'static_ram': 184, 'kernel': 612, 'users': [96, 128, 0, 0], 'sha256': '69cdbfe9db98537c303f4647df2df21b3e84f2e08901d9b0149ef7482b588596', 'stacks': 4160, 'gap_before_msp': 1800, 'features': 'fifo-arm', 'ram_sha256': 'a521633a5b4edea8d1e3df46201d4b6da834881c50a41ca503241f1b9c39ea86'}
+flat {'flash': 11799, 'static_ram': 168, 'kernel': 580, 'users': [96, 128, 0, 0], 'sha256': 'dd2859d3948568d0542a178de2025c673f5110ea3a9a32e33d7394a6ccd0d9fc', 'stacks': 4160, 'gap_before_msp': 1816, 'features': 'flat-arm', 'ram_sha256': 'ed51db6faebe9a24f5292c8e465766672feb100dcfe0ed7c7217bdc772a829d9'}
+dynamic {'flash': 22788, 'static_ram': 1452, 'kernel': 852, 'users': [112, 128, 0, 0], 'sha256': 'e4101dd5f35d5412700195af6f39ac692574e7622c31298d134062a15357fffe', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [0, 208, 5, 5, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [0, 208, 53, 53, 0], 'swap': [0, 208, 8, 8, 0]}, 'features': 'dynamic-arm,clockless', 'ram_sha256': 'cdf66e9d00ab69d01652b6668d068533e4cf117cbe8c6fed6d6e0219cde68308'}
+retained {'flash': 22796, 'static_ram': 1452, 'kernel': 836, 'users': [112, 128, 0, 0], 'sha256': '9e8dc500b11f616b954e6926e298db14e9da7f8b4681b956d7b1a1eb2b8f0bb8', 'stacks': 4160, 'gap_before_msp': 528, 'heap': {'empty': [208, 208, 5, 0, 0], 'drop': [0, 208, 5, 5, 0], 'after6': [208, 208, 10, 5, 0], 'swap': [0, 208, 5, 5, 0]}, 'features': 'retain-arm,clockless', 'ram_sha256': 'e39d8aed397d48a8b29d2b4e5cacb1326fe4771d1feee7ca588537968d085503'}
+
+IA-32 final, port comparison and archive checks
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+PASS IA-32 instruction scan (7 images)
+ia32 50/51/30/29 PASS
+ia32 malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=8.6282 median=8.6282 mean=8.6282 max=8.6282 sd=0.0000
+gateway 10 PASS ms min=3.7728 median=4.6490 mean=4.7678 max=5.8919 sd=0.7201
+three-board controller PASS
+ia32 gateway 1000 min/max/median/mean/sd [2.9454, 11.2283, 3.5876, 3.8336076, 0.7300436669146854]
+freertos 50/51/30/29 PASS
+freertos malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=9.3986 median=9.3986 mean=9.3986 max=9.3986 sd=0.0000
+gateway 10 PASS ms min=4.2119 median=5.0137 mean=5.3249 max=7.6080 sd=1.0031
+three-board controller PASS
+freertos gateway 1000 min/max/median/mean/sd [3.6635, 12.1309, 4.387549999999999, 4.7639357, 0.9972036341668185]
+zephyr 50/51/30/29 PASS
+zephyr malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=13.4415 median=13.4415 mean=13.4415 max=13.4415 sd=0.0000
+gateway 10 PASS ms min=5.5615 median=6.2560 mean=6.2742 max=6.7875 sd=0.3769
+three-board controller PASS
+zephyr gateway 1000 min/max/median/mean/sd [3.7159, 9.1874, 4.493550000000001, 4.8531807, 0.9236021246497379]
+PASS 73 metrics, 8 changes
+PASS IA-32 full .text scan, 14 controlled images, 7 historical controls
+PASS 73 metrics, 27 changes
+P2 PASS: 20 image entry points, pinned baseline, toolchain, heaps and sizes
+PASS 73 metrics, 26 changes
+PASS IA-32 instruction scan (7 images)
+P3 PASS: 9 port hashes, 3 application hashes and paired workloads
+P3 PASS: image entry points, pinned P2 baseline, toolchain, heaps and sizes
+PASS 73 metrics, 12 changes
+PASS IA-32 instruction scan (7 images)
+P4 PASS: 9 port hashes, 3 application hashes and paired workloads
+P4 PASS: 20 images, entry points, selected callbacks, heap and ARM print service
+PASS six IA-32 path controls, code and writable section sizes unchanged
+PASS 73 metrics, 8 changes
+PASS IA-32 full .text scan, 14 controlled images, 7 historical controls
+PASS 73 metrics, 27 changes
+P2 PASS: 20 image entry points, pinned baseline, toolchain, heaps and sizes
+PASS 73 metrics, 26 changes
+PASS IA-32 instruction scan (7 images)
+P3 PASS: 9 port hashes, 3 application hashes and paired workloads
+P3 PASS: image entry points, pinned P2 baseline, toolchain, heaps and sizes
+PASS 73 metrics, 12 changes
+PASS IA-32 instruction scan (7 images)
+P4 PASS: 9 port hashes, 3 application hashes and paired workloads
+P4 PASS: 20 images, entry points, selected callbacks, heap and ARM print service
+PASS six IA-32 path controls, code and writable section sizes unchanged
+
+Source audit, behavior and historical replay
+6d9075ecea77bd0b63fa785204cecf5ff82a8205 [5431, 59, 56, 90] 1.657
+after [5481, 59, 56, 90] 1.642
+6d9075ecea77bd0b63fa785204cecf5ff82a8205 [5431, 59, 56, 90] 1.657
+after [5481, 59, 56, 90] 1.642
+PASS matched images and application snapshots
+PASS: 36 instruction traces and Table VIII deltas
+PASS: 36 boots, 180 SRAM snapshots, 234 stack observations
+PASS: 9 application records, 3 controller runs, 3000 primary and 1000 exploratory samples
+PASS: 10 ELF layouts, 7 digests and SRAM snapshots, 3000 samples, relative links
+PASS: ARM printf pairs, IA-32 trace, Table VI deltas
+PASS: 12 allocated ARM stack headers
+PASS: 36 archived ELF and RAM hashes, stack experiment layouts
+PASS: 10 ELF layouts, 7 digests and SRAM snapshots, 3000 samples, relative links
+IA-32 image and policy records PASS

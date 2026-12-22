@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "image-gateway"
+edition = "2021"
+version = "0.1.0"
+publish = false
+build = "../common/build.rs"
+
+[[bin]]
+name = "gateway"
+path = "main.rs"
+test = false
+bench = false
+
+[dependencies]
+tt-api = { path = "../../api" }
+tt-gateway = { path = "../../applications/gateway" }
+tt-memory = { path = "../../components/memory" }
+tt-task = { path = "../../components/task" }
+tt-services = { path = "../../components/services" }
+tt-execution = { path = "../../components/execution" }
+
+[features]
+fmt-http = ["tt-services/fmt-http"]
+stack-exp = []
+ram-vectors = []
+alloc = ["tt-task/alloc"]
+
+[profile.release]
+opt-level = 's'
+lto = true
+codegen-units = 1
+panic = 'abort'

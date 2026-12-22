@@ -32,23 +32,7 @@ if "--built" not in sys.argv:
     run("cargo", "test")
     run("cargo", "test", "--features", "fmt-http")
     run("cargo", "clippy", "--all-targets", "--", "-D", "warnings")
-    run(
-        "cargo",
-        "clippy",
-        "--target",
-        "thumbv7m-none-eabi",
-        "--example",
-        "lifecycle",
-        "--example",
-        "sensor",
-        "--example",
-        "actuator",
-        "--example",
-        "gateway",
-        "--",
-        "-D",
-        "warnings",
-    )
+    script("system_build", "--lint")
     script("build")
     script("build", "--fmt")
 

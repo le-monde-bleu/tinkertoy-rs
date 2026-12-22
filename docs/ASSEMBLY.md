@@ -11,7 +11,7 @@
 | [PolicyMaker](https://github.com/0xTinkertoy/Scheduler/blob/aeda1941af4f819eed57540ed9b8c55486af6724/Sources/Scheduler/Policy/PolicyMaker.hpp) 创建和销毁各层策略 | [Multi](../components/scheduler/src/scheduler.rs) 可用单 FIFO、静态多级、Lazy 或启用 alloc 的 Sparse。Lazy 在一层首次入队时向工厂请求比较函数，清空或整体释放时通知销毁 | Lazy 在裸机保留固定索引和每层函数指针，支持运行时异构排序。Sparse 的堆分配、虚接口和稀疏映射仍只在主机验证 |
 | [TaskControlBlockComponents](https://github.com/0xTinkertoy/Execution/blob/22df9e9ab55ab9e7d325504b614452e038280908/Sources/Execution/Common/TaskControlBlockComponents.hpp) 组合栈、标识和优先级 | [Controller](../components/task/src/controller.rs) 接受调度器和 Properties 类型，Fields<I,L> 可选两个整数域或空类型，保留原有默认类型 | 控制块可裁剪附加字段。调度槽仍维护级别和时间片。u32 字段用于比较布局，控制器输入仍为 u8 |
 
-[ARM 生命周期示例](../examples/lifecycle.rs)采用以下配置。创建时比较两任务优先级，唤醒时重新选择。应用只需自行退出，因此新增 terminate()，无需为了退出同时绑定外部 Kill。
+[ARM 生命周期示例](../systems/lifecycle/arm.rs)采用以下配置。创建时比较两任务优先级，唤醒时重新选择。应用只需自行退出，因此新增 terminate()，无需为了退出同时绑定外部 Kill。
 
 ```rust
 tinkertoy_rs::schedule_profile!(Lifecycle {

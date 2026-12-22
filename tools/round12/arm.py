@@ -5,10 +5,11 @@ from pathlib import Path
 
 sys.path.insert(0, "tools")
 from board import device, receive
+from system_build import build
 from measure import BASE, ELFFile, report
 
 root = Path("target/round12")
-root.mkdir(exist_ok=True)
+root.mkdir(parents=True, exist_ok=True)
 out = Path(
     "results/2026-12-18-safe/arm"
     if "--safe" in sys.argv
@@ -27,6 +28,13 @@ if "--p2" in sys.argv:
 if "--p3" in sys.argv:
     out = Path("results/architecture-p3/after/lifecycle")
     out.mkdir(parents=True, exist_ok=True)
+if "--p4" in sys.argv:
+    out = Path("results/architecture-p4/after/lifecycle")
+    out.mkdir(parents=True, exist_ok=True)
+if "--write" in sys.argv and "--p4" not in sys.argv:
+    raise SystemExit(
+        "Use --p4 --write for current images. Replay older snapshots with --offline."
+    )
 rows = {}
 for name, features in [
     ("full", ""),
@@ -41,20 +49,8 @@ for name, features in [
             raise ValueError("offline is read-only")
         image = out / (name + ".elf")
     else:
-        cmd = [
-            "cargo",
-            "rustc",
-            "--release",
-            "--target",
-            "thumbv7m-none-eabi",
-            "--example",
-            "lifecycle",
-        ]
-        if features:
-            cmd += ["--features", features]
-        sp.run(cmd + ["--", "-C", "link-arg=-Tboards/lm3s811/link.ld"], check=True)
         image = root / (name + ".elf")
-        shutil.copyfile("target/thumbv7m-none-eabi/release/examples/lifecycle", image)
+        shutil.copyfile(build("lifecycle", features=features), image)
         with device("round12", name) as sock:
             receive(sock, b"start parent resume exit\n" * 6 + b"PASS\n")
     stats = report(image)

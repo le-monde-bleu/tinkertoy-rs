@@ -1,6 +1,8 @@
 # Tinkertoy-RS
 
-本分支从 main 的 ad77ef9 开始拆分 Cargo Workspace。请先读[分阶段计划](docs/architecture/PLAN.md)和[P1–P3 工程追踪](docs/architecture/TRACKING.md)。P2 的处理器代码见 [Cortex-M3](platforms/cortex_m3/mod.rs) 和 [IA-32](platforms/ia32/mod.rs)，设备接线见 [LM3S811](boards/lm3s811/mod.rs) 和 [PC](boards/pc/mod.rs)。旧实验按对应提交解释。
+本分支从 main 的 ad77ef9 开始拆分 Cargo Workspace。请先读[分阶段计划](docs/architecture/PLAN.md)和[P1–P4 工程追踪](docs/architecture/TRACKING.md)。P2 的处理器代码见 [Cortex-M3](platforms/cortex_m3/mod.rs) 和 [IA-32](platforms/ia32/mod.rs)，设备接线见 [LM3S811](boards/lm3s811/mod.rs) 和 [PC](boards/pc/mod.rs)。旧实验按对应提交解释。
+
+P4 可通过 `python tools/system_build.py monitor --arch arm` 单独构建 Monitor。见[系统组装指南](docs/architecture/SYSTEMS.md)和[P3 与 P4 资源对照](results/architecture-p4/delta.csv)。
 
 P3 从[应用接口](api/src/lib.rs)开始。应用入口为 [Monitor](applications/monitor/src/lib.rs)、[Actuator](applications/actuator/src/lib.rs)、[Gateway](applications/gateway/src/lib.rs) 和 [Lifecycle](applications/lifecycle/src/lib.rs)。见[应用编写、绑定及独立测试](docs/architecture/APPLICATIONS.md)。
 
@@ -12,9 +14,9 @@ P3 从[应用接口](api/src/lib.rs)开始。应用入口为 [Monitor](applicati
 
 | 装配入口 | 执行模型 | 观察什么 |
 |---|---|---|
-| [Monitor](examples/sensor.rs) | 共享栈、优先级抢占 | 低于 30% 后告警，直到高于 50% 才解除 |
-| [Actuator](examples/actuator.rs) | 共享栈、协作式先进先出 | 开关阀顺序、关阀确认、缺水告警 |
-| [Gateway](examples/gateway.rs) | 独立栈、三个翻译线程和一个空闲线程 | 32 字节请求、部分接收、唤醒和 HTTP 响应 |
+| [Monitor](systems/monitor/arm.rs) | 共享栈、优先级抢占 | 低于 30% 后告警，直到高于 50% 才解除 |
+| [Actuator](systems/actuator/arm.rs) | 共享栈、协作式先进先出 | 开关阀顺序、关阀确认、缺水告警 |
+| [Gateway](systems/gateway/arm.rs) | 独立栈、三个翻译线程和一个空闲线程 | 32 字节请求、部分接收、唤醒和 HTTP 响应 |
 
 ## 第五轮动态栈水位
 
@@ -75,6 +77,6 @@ tools/reference.py 从公开仓库导出固定版本。target/upstream 是浅克
 - [kernel.rs](components/scheduler/src/kernel.rs) 和 [runtime.rs](components/execution/src/runtime.rs) 定义三套实际内核使用的队列、投递、阻塞和恢复逻辑。
 - [task.rs](components/task/src/task.rs)、[scheduler.rs](components/scheduler/src/scheduler.rs) 和 [controller.rs](components/task/src/controller.rs) 提供可选的任务控制块、初始化、终结、多级调度以及短生命周期线程服务。
 - [memory.rs](components/memory/src/memory.rs)、[overlay.rs](components/memory/src/overlay.rs) 和 [heap.rs](components/memory/src/heap.rs) 实现分配账本与对齐方式。
-- [board.ld](board.ld)、[switch.s](platforms/cortex_m3/switch.s) 和 [板级代码](examples/board/mod.rs) 定义异常向量、寄存器保存、串口及服务映射。
+- [board.ld](board.ld)、[switch.s](platforms/cortex_m3/switch.s) 和 [板级代码](systems/common/arm/mod.rs) 定义异常向量、寄存器保存、串口及服务映射。
 - [wire.rs](protocol/src/wire.rs) 是原控制器的协议子集。修改它后用 cargo test 和 cargo test --features fmt-http 检查两种输出方式。
 

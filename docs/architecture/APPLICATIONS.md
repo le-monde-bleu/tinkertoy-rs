@@ -4,10 +4,10 @@
 
 | 应用 | 可直接调用的函数 | 服务接口 | 镜像中的入口 |
 |---|---|---|---|
-| [Monitor](../../applications/monitor/src/lib.rs) | input、sample、notify | Sensor、Output | [reader、reader_wet、dry、wet](../../bindings/events.rs) |
-| [Actuator](../../applications/actuator/src/lib.rs) | input、open、alert、close | Valve、Output | [open、alert、close](../../bindings/events.rs) |
+| [Monitor](../../applications/monitor/src/lib.rs) | input、sample、notify | Sensor、Output | [reader、reader_wet、dry、wet](../../bindings/monitor.rs) |
+| [Actuator](../../applications/actuator/src/lib.rs) | input、open、alert、close | Valve、Output | [open、alert、close](../../bindings/actuator.rs) |
 | [Gateway](../../applications/gateway/src/lib.rs) | step 处理一帧，run 循环接收 | Packets、Output | [translator](../../bindings/gateway.rs) |
-| [Lifecycle](../../applications/lifecycle/src/lib.rs) | parent、child、worker、batches | Tasks、Batch、Output | [parent_body、child_body](../../bindings/lifecycle.rs) 和 [IA-32 动态批次](../../ia32/policies.rs) |
+| [Lifecycle](../../applications/lifecycle/src/lib.rs) | parent、child、worker、batches | Tasks、Batch、Output | [parent_body、child_body](../../bindings/lifecycle.rs) 和 [IA-32 动态批次](../../systems/lifecycle/policies.rs) |
 
 ## 以 Monitor 为例
 
@@ -41,6 +41,6 @@ fn main() {
 
 新增应用时可以参考现有包的 Cargo.toml，声明所需的接口，实现普通泛型函数，在主机端用自定义服务对象测试。要求包级 no_std 和 forbid(unsafe_code)。只有新应用需要额外能力时才需要扩展接口。独立目录里没有平台入口、内核服务和链接脚本，编译产物为应用库。
 
-要生成可启动镜像，还需把回调接入 bindings，选择任务、栈和事件表。当前 [ARM](../../examples/board/mod.rs) 和 [IA-32](../../ia32/apps.rs) 仍需分别接入新角色。服务号、裸地址、返回约定、失败终止、栈边界和堆检查由绑定或镜像负责。事件回调在 ARM 通过 LR 返回到 exit，IA-32 显式发出任务完成服务。任务状态、执行队列和设备对象不进入应用包。
+要生成可启动镜像，还需把回调接入 bindings，选择任务、栈和事件表。当前 [ARM](../../systems/common/arm/mod.rs) 和 [IA-32](../../systems/common/pc/mod.rs) 仍需分别接入新角色。服务号、裸地址、返回约定、失败终止、栈边界和堆检查由绑定或镜像负责。事件回调在 ARM 通过 LR 返回到 exit，IA-32 显式发出任务完成服务。任务状态、执行队列和设备对象不进入应用包。
 
-接口和 Cargo 依赖限制用于防止误用。可以改写 Cargo.toml 或镜像入口的开发者仍然能够改变依赖关系。应用与内核运行在同一地址空间，不能用这些测试证明恶意代码隔离。P4 将进一步提取系统组装工程。
+接口和 Cargo 依赖限制用于防止误用。可以改写 Cargo.toml 或镜像入口的开发者仍然能够改变依赖关系。应用与内核运行在同一地址空间，不能用这些测试证明恶意代码隔离。独立镜像的入口和构建方法见 [P4 系统组装指南](SYSTEMS.md)。

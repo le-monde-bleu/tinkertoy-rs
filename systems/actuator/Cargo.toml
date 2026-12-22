@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "image-actuator"
+edition = "2021"
+version = "0.1.0"
+publish = false
+build = "../common/build.rs"
+
+[[bin]]
+name = "actuator"
+path = "main.rs"
+test = false
+bench = false
+
+[dependencies]
+tt-api = { path = "../../api" }
+tt-actuator = { path = "../../applications/actuator" }
+tt-memory = { path = "../../components/memory" }
+tt-task = { path = "../../components/task" }
+tt-services = { path = "../../components/services" }
+tt-execution = { path = "../../components/execution" }
+tt-event = { path = "../../components/event" }
+
+[features]
+stack-exp = []
+ram-vectors = []
+alloc = ["tt-task/alloc"]
+
+[profile.release]
+opt-level = 's'
+lto = true
+codegen-units = 1
+panic = 'abort'

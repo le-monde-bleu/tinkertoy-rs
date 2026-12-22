@@ -10,7 +10,18 @@ use std::{
 use tinkertoy_rs::wire::*;
 static STOP: AtomicBool = AtomicBool::new(false);
 fn connect(port: &str) -> io::Result<TcpStream> {
-    let stream = TcpStream::connect(("127.0.0.1", port.parse::<u16>().map_err(io::Error::other)?))?;
+    // Three emulator processes may start listening at different times.
+    let addr = ("127.0.0.1", port.parse::<u16>().map_err(io::Error::other)?);
+    let deadline = Instant::now() + Duration::from_secs(5);
+    let stream = loop {
+        match TcpStream::connect(addr) {
+            Ok(stream) => break stream,
+            Err(e) if e.kind() == io::ErrorKind::ConnectionRefused && Instant::now() < deadline => {
+                thread::sleep(Duration::from_millis(50));
+            }
+            Err(e) => return Err(e),
+        }
+    };
     stream.set_nodelay(true)?;
     stream.set_write_timeout(Some(Duration::from_secs(10)))?;
     Ok(stream)

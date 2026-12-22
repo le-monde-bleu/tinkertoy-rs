@@ -36,7 +36,7 @@ Rust 另支持立即释放空层。初测发现删除最后一个元素后 BTree
 
 ## 5. 整机资源开销
 
-[六种固件及 RAM 快照](../results/2026-12-18-round12/arm.json)来自 QEMU LM3S811EVB，thumbv7m-none-eabi release。[生命周期示例](../examples/lifecycle.rs)每种输出六次 start parent resume exit 后输出 PASS。单层组父子均为优先级 0，创建后显式让出。各镜像还运行独立的队列检查，动态组额外运行策略替换、堆耗尽及统计逻辑。
+[六种固件及 RAM 快照](../results/2026-12-18-round12/arm.json)来自 QEMU LM3S811EVB，thumbv7m-none-eabi release。[生命周期示例](../systems/lifecycle/arm.rs)每种输出六次 start parent resume exit 后输出 PASS。单层组父子均为优先级 0，创建后显式让出。各镜像还运行独立的队列检查，动态组额外运行策略替换、堆耗尽及统计逻辑。
 
 | 配置 | Flash（B） | 静态 RAM（B） | 内核栈水位（B） | 两个用户栈水位（B） |
 |---|---:|---:|---:|---:|

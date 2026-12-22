@@ -82,6 +82,8 @@ if __name__ == "__main__":
             image = Path("target") / version / (role + ".elf")
             cmd = [
                 qemu,
+                "-accel",
+                "tcg,tb-size=32",
                 "-M",
                 "lm3s6965evb" if version == "zephyr" else "lm3s811evb",
                 "-display",

@@ -1,7 +1,7 @@
 //! Same-privilege task frames. Only the serialized trap path borrows saved stacks.
 use super::{bounds, require, top, COUNT, SIZE};
 use core::{arch::asm, mem::size_of};
-use tinkertoy_rs::task::X86Frame;
+use tt_task::task::X86Frame;
 pub(super) fn frame(limit: usize, entry: usize) -> usize {
     // i386 SysV expects ESP+4 aligned to 16 on function entry. Tasks never return.
     let sp = (limit & !15)

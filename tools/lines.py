@@ -5,7 +5,9 @@ from pathlib import Path
 
 groups = {
     "Rust board + services + applications": [
-        "examples/board/mod.rs",
+        "systems/common/arm/mod.rs",
+        "systems/common/arm/events.rs",
+        "systems/gateway/workers.rs",
         "platforms/bounds.rs",
         "platforms/irq.rs",
         "platforms/io.rs",
@@ -22,11 +24,11 @@ groups = {
         for n in ("monitor", "actuator", "gateway", "lifecycle")
     ],
     "Rust application bindings": [
-        f"bindings/{n}.rs" for n in ("events", "gateway", "lifecycle")
+        f"bindings/{n}.rs" for n in ("monitor", "actuator", "gateway", "lifecycle")
     ],
-    "Rust Monitor entry": ["examples/sensor.rs"],
-    "Rust Actuator entry": ["examples/actuator.rs"],
-    "Rust Gateway entry": ["examples/gateway.rs"],
+    "Rust Monitor entry": ["systems/monitor/main.rs", "systems/monitor/arm.rs"],
+    "Rust Actuator entry": ["systems/actuator/main.rs", "systems/actuator/arm.rs"],
+    "Rust Gateway entry": ["systems/gateway/main.rs", "systems/gateway/arm.rs"],
 }
 for name in ("Moisture", "Actuator", "Gateway"):
     base = Path("target/ref/Kernel-" + name + "/Sources")

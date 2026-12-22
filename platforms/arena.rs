@@ -4,7 +4,7 @@ use core::{
     alloc::{GlobalAlloc, Layout},
     ptr::{addr_of_mut, null_mut},
 };
-use tinkertoy_rs::memory::{Aligner, Book, Constant, FreeList};
+use tt_memory::memory::{Aligner, Book, Constant, FreeList};
 const CAP: usize = 1024;
 #[repr(C, align(8))]
 struct Arena {

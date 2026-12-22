@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "image-lifecycle"
+edition = "2021"
+version = "0.1.0"
+publish = false
+build = "../common/build.rs"
+
+[[bin]]
+name = "lifecycle"
+path = "main.rs"
+test = false
+bench = false
+
+[dependencies]
+tt-api = { path = "../../api" }
+tt-lifecycle = { path = "../../applications/lifecycle" }
+tt-memory = { path = "../../components/memory" }
+tt-task = { path = "../../components/task" }
+tt-services = { path = "../../components/services" }
+tt-scheduler = { path = "../../components/scheduler" }
+
+[features]
+stack-exp = []
+print-probe = ["ram-vectors"]
+ram-vectors = []
+alloc = ["tt-task/alloc"]
+clockless = []
+fifo-arm = ["clockless"]
+flat-arm = ["fifo-arm"]
+dynamic-arm = ["alloc"]
+retain-arm = ["dynamic-arm"]
+dynamic = ["alloc"]
+retained = ["dynamic"]
+
+[profile.release]
+opt-level = 's'
+lto = true
+codegen-units = 1
+panic = 'abort'

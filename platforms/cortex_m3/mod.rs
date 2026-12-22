@@ -5,7 +5,7 @@ use core::{
     arch::{asm, global_asm},
     ptr::read_volatile,
 };
-use tinkertoy_rs::task::*;
+use tt_task::task::*;
 global_asm!(include_str!("switch.s"), options(raw));
 pub(crate) fn service(id: u32, words: [usize; 3]) -> u32 {
     // AAPCS32 integer va_list: r1 points to the cursor, not the first argument.

@@ -1,7 +1,9 @@
 """Run a Multiboot protected-mode switch test using v86."""
 
 import sys, hashlib, subprocess as sp, urllib.request, os
+import shutil
 from pathlib import Path
+from system_build import build, PC
 from workspace import library
 from ia32_abi import check
 
@@ -48,39 +50,29 @@ if "--original-paths" not in sys.argv:
 # Precompiled core can contain SIMD even when all local crates disable it.
 # Whole-program optimization removes unused formatting paths in these images.
 final = flags + ["-Clto=fat", "-Ccodegen-units=1"]
-static_link = library(flags, applications=True)
-for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
-    opts = ["ia32/kernel.rs"] if name == "kernel" else ["ia32/apps.rs", "--cfg", name]
-    sp.run(
-        final
-        + opts
-        + static_link
-        + [
-            "-Clinker=rust-lld",
-            "-Clinker-flavor=ld.lld",
-            "-Clink-arg=-Tboards/pc/link.ld",
-            "-o",
-            out / (name + ".elf"),
-        ],
-        check=True,
-    )
-# Keep alloc out of the static reference images. Compile both the library
-# and the clients without SSE because the interrupt frames save only GPRs.
-dynamic_link = library(flags, alloc=True, applications=True)
-for name in ["dynamic", "retained"]:
-    sp.run(
-        final
-        + ["ia32/apps.rs", "--cfg", "lifecycle", "--cfg", "dynamic"]
-        + (["--cfg", "retained"] if name == "retained" else [])
-        + dynamic_link
-        + [
-            "-Clinker=rust-lld",
-            "-Clinker-flavor=ld.lld",
-            "-Clink-arg=-Tboards/pc/link.ld",
-            "-o",
-            out / (name + ".elf"),
-        ],
-        check=True,
+sp.run(
+    final
+    + ["ia32/kernel.rs"]
+    + library(flags)
+    + [
+        "-Clinker=rust-lld",
+        "-Clinker-flavor=ld.lld",
+        "-Clink-arg=-Tboards/pc/link.ld",
+        "-o",
+        out / "kernel.elf",
+    ],
+    check=True,
+)
+for name in ["monitor", "actuator", "gateway", "lifecycle", "dynamic", "retained"]:
+    feature = name if name in ("dynamic", "retained") else ""
+    shutil.copyfile(
+        build(
+            "lifecycle" if feature else name,
+            PC,
+            feature,
+            normalize="--original-paths" not in sys.argv,
+        ),
+        out / (name + ".elf"),
     )
 check(out)
 if "--build" not in sys.argv:

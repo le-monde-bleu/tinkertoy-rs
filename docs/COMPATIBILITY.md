@@ -30,7 +30,7 @@
 | 事件与切换 | [Events](../components/execution/src/runtime.rs) 可配置最大 ID、深度和等待槽，测试嵌套六层。ARM 将兄弟事件构帧放在 route 后、异常返回前的注入器内 | 三应用继续使用原先配置和错误返回，未引入 C++ 用户 trampoline、未知服务致命停机或取消参数检查 |
 | 内存 | 可复用 BitVector，支持闭区间内双向搜索。Buddy 可由偏移查询占用块并遍历空闲、分裂、已用节点。[Heap](../components/memory/src/heap.rs) 可按基址跳过未对齐前缀，偏移相对调整后的切片 | 保留令牌、显式分配器及 Rust 切片。未提供全局裸指针 kmalloc/kfree，未证明碎片选择顺序一致。Book 的 Block 仍需调用方归还到原分配器 |
 | 基础库 | 增加有界打印、回调、十六进制转储，见[测试](../tests/print.rs)。字节序、范围和切片操作使用 core | 保留 4096 字节上限，无 C 可变参数 ABI、全套调试宏或通用 C++ 运行时 |
-| ARM | [板级模块](../examples/board/mod.rs) 的 ram-vectors 功能将 23 个初始向量迁到 256 字节对齐的 64 项 RAM 表，其余填故障入口。写回 VTOR，注销 SVC、读回并重注册，随后执行六轮生命周期。print-probe 自动启用 | 默认三应用不支付 RAM 表开销。仅允许更新 11 和 14–63，未遍历所有外设 IRQ。没有真实硬件或 FastModel 新结果 |
+| ARM | [板级模块](../systems/common/arm/mod.rs) 的 ram-vectors 功能将 23 个初始向量迁到 256 字节对齐的 64 项 RAM 表，其余填故障入口。写回 VTOR，注销 SVC、读回并重注册，随后执行六轮生命周期。print-probe 自动启用 | 默认三应用不支付 RAM 表开销。仅允许更新 11 和 14–63，未遍历所有外设 IRQ。没有真实硬件或 FastModel 新结果 |
 
 ### 回归中发现的 IA-32 问题
 

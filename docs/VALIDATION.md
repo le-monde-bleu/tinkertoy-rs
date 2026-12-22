@@ -49,6 +49,6 @@ python tools/verify_archive.py my-run
 ## 失败如何定位
 
 - 等待转发超时时先看启动消息、串口消息类型和最后一次接收位置。交互控制器不注入恢复数据。标准对照脚本如有填充会写出 invalid-magic padding。
-- 线程验证先检查 [lifecycle.rs](../examples/lifecycle.rs) 的输出序列。子线程启动后主动阻塞，父线程才能打印 parent，子线程恢复并返回后才会出现 exit。槽号必须回到 1。
+- 线程验证先检查 [lifecycle.rs](../systems/lifecycle/arm.rs) 的输出序列。子线程启动后主动阻塞，父线程才能打印 parent，子线程恢复并返回后才会出现 exit。槽号必须回到 1。
 - 栈水位异常先核对 .stacks 节。旧版每个栈占 1,024 字节，新版每个栈另有 16 字节块头。工具按本项目两种固定布局解码，改变栈大小后要同步调整测量脚本。
 

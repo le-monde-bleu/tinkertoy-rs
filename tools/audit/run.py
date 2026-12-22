@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, "tools")
 from workspace import library
 
-OUT = Path("results/architecture-p3/audit")
+OUT = Path("results/architecture-p4/audit")
 TOOLS = Path("tools/audit")
 seen = {}
 rows = []
@@ -191,13 +191,15 @@ for f in sorted(
         add("Rust", "core", f, [(1, len(f.read_text().splitlines()) - 1)])
     else:
         add("Rust", "support" if f.name == "print.rs" else "core", f)
-for role in ["sensor", "actuator", "gateway"]:
-    f = Path("examples", role + ".rs")
-    add("Rust", "board", f, [(1, 1), (6, len(f.read_text().splitlines()))])
-f = Path("examples/board/mod.rs")
-add("Rust", "board", f)
+for role in ["monitor", "actuator", "gateway"]:
+    for file in ["main.rs", "arm.rs"]:
+        add("Rust", "board", Path("systems", role, file))
 for path in [
-    "bindings/events.rs",
+    "systems/common/arm/mod.rs",
+    "systems/common/arm/events.rs",
+    "systems/gateway/workers.rs",
+    "bindings/monitor.rs",
+    "bindings/actuator.rs",
     "bindings/gateway.rs",
     "platforms/bounds.rs",
     "platforms/irq.rs",

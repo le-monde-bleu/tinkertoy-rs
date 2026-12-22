@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, "tools")
 from measure import layout, report, ELFFile
 from uart_trials import live
+from system_build import build
 
 out = Path("target/accept-apps")
 out.mkdir(exist_ok=True)
@@ -17,24 +18,8 @@ script = out / "one-k.ld"
 script.write_text(
     link.replace("0x20001800", "0x20001C00").replace("reserve 2K", "reserve 1K")
 )
-for example in ("sensor", "actuator", "gateway"):
-    role = "monitor" if example == "sensor" else example
-    subprocess.run(
-        [
-            "cargo",
-            "rustc",
-            "--release",
-            "--target",
-            "thumbv7m-none-eabi",
-            "--example",
-            example,
-            "--",
-            "-C",
-            f"link-arg=-T{script.as_posix()}",
-        ],
-        check=True,
-    )
-    built = Path("target/thumbv7m-none-eabi/release/examples", example)
+for role in ("monitor", "actuator", "gateway"):
+    built = build(role, link=script)
     assert built.read_bytes() == Path("target/rust", role + ".elf").read_bytes()
 runs = live()
 data = {}

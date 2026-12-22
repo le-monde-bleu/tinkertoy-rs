@@ -10,7 +10,7 @@ historical = "--safe" in sys.argv
 opt = "9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3"
 previous = "--opt" in sys.argv
 checks = "--checks" in sys.argv
-p3_base = "4472a4dc5c0f346b370779cc369096288bbf60bc"
+p4_base = "6d9075ecea77bd0b63fa785204cecf5ff82a8205"
 libs = ["components", "foundation", "interfaces"]
 r9 = "3abd38a3b7487e1a3522cc991fa740f4da0c43f1"
 out = Path("results") / (
@@ -25,7 +25,7 @@ out = Path("results") / (
 
 
 if not (historical or previous or checks):
-    out = Path("results/architecture-p3/audit")
+    out = Path("results/architecture-p4/audit")
 
 
 def count(raw):
@@ -79,7 +79,23 @@ def snapshot(revision):
             "archive",
             revision,
             *roots,
-            *([*libs, "platforms", "boards"] if revision == p3_base else []),
+            *(
+                [
+                    *libs,
+                    "platforms",
+                    "boards",
+                    "api",
+                    "protocol",
+                    "applications",
+                    "bindings",
+                    "examples/lifecycle.rs",
+                    "examples/gateway.rs",
+                    "examples/sensor.rs",
+                    "examples/actuator.rs",
+                ]
+                if revision == p4_base
+                else []
+            ),
         ]
     )
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
@@ -98,7 +114,7 @@ if __name__ == "__main__":
     )
 
     if not historical:
-        base = safe if previous else opt if checks else p3_base
+        base = safe if previous else opt if checks else p4_base
     old = snapshot(base)
     new = (
         snapshot(safe)
@@ -112,7 +128,9 @@ if __name__ == "__main__":
                 else {
                     p.as_posix(): p.read_text(encoding="utf-8-sig")
                     for r in [
-                        *roots,
+                        "src",
+                        "ia32",
+                        "systems",
                         *libs,
                         "platforms",
                         "boards",
@@ -122,6 +140,7 @@ if __name__ == "__main__":
                         "bindings",
                     ]
                     for p in Path(r).rglob("*.rs")
+                    if "target" not in p.parts
                 }
             )
         )
@@ -140,17 +159,37 @@ if __name__ == "__main__":
                 [4309, 45, 73, 285]
                 if historical
                 else (
-                    [4865, 58, 55, 89]
-                    if base == p3_base
+                    [5431, 59, 56, 90]
+                    if base == p4_base
                     else [4448 if previous else 4471, 58, 63, 103]
                 )
             )
             limits = dict(zip(sorted(files), rows))
         elif not historical:
+            if base == p4_base:
+                for dest, src in [
+                    ("common/arm/mod", "examples/board/mod"),
+                    ("common/pc/mod", "ia32/apps"),
+                    ("lifecycle/arm", "examples/lifecycle"),
+                ]:
+                    limits["systems/" + dest + ".rs"] = limits[src + ".rs"]
+                # The Gateway mapper moved out of board/mod.rs. Cap the sum.
+                shared = [
+                    counts
+                    for name, counts in zip(sorted(files), rows)
+                    if name
+                    in ("systems/common/arm/mod.rs", "systems/gateway/workers.rs")
+                ]
+                limits["systems/gateway/workers.rs"] = cap = limits[
+                    "examples/board/mod.rs"
+                ]
+                assert all(
+                    n <= c for n, c in zip(list(map(sum, zip(*shared)))[1:], cap[1:])
+                )
             for name, counts in zip(sorted(files), rows):
                 limit = limits.get(name, [0] * 4)
                 assert all(n <= cap for n, cap in zip(counts[1:], limit[1:])), name
     record(
-        "unsafe.csv" if historical or previous or base == p3_base else "modules.csv",
+        "unsafe.csv" if historical or previous or base == p4_base else "modules.csv",
         stream.getvalue(),
     )

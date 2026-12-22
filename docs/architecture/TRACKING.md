@@ -1,12 +1,110 @@
 # 构件化架构重构追踪
 
+## 2026-12-22 · P4 独立系统组装工程
+
+基线为 [P3 提交 6d9075e](https://github.com/le-monde-bleu/tinkertoy-rs/commit/6d9075ecea77bd0b63fa785204cecf5ff82a8205)。[组装指南](SYSTEMS.md) · [测试摘录](../../results/architecture-p4/acceptance/checks.txt) · [资源对照](../../results/architecture-p4/delta.csv) · [链接检查](../../results/architecture-p4/symbols.csv)
+
+### 实现与取舍
+
+- 参照 Kernel-Moisture 的 EventScheduler.hpp、EventDispatcher.hpp 和 Main.cpp，把调度与任务表示、服务映射、启动连接放到系统工程。Monitor、Actuator、Gateway、Lifecycle 各用一份独立 Cargo 清单和锁文件。各自按需直接引用内核构件及单个应用。保留共享派发器以复用参数校验、栈帧边界和异常返回协议。系统选择映射类型，构建脚本把包名转换为编译条件，板卡代码无需识别应用。
+- 原事件绑定同时引用 Monitor 和 Actuator。拆分后只有 Monitor 引用读数替换入口，只有 Actuator 包含阀门控制。Gateway 独立管理阻塞接收，Lifecycle 选择静态或动态调度。两平台八个默认镜像完成链接后移除旧裸机入口，保留根库兼容导出、主机控制器和内核探针。移植层直接使用任务与内存库。
+- [隔离构建](../../tools/p4_isolated.py)每轮仅复制选定系统、单个应用与绑定、所需构件和公共目录，不复制根包或其他应用。四套工程在 ARM 和 IA-32 均从空目标目录构建成功。含自身的包数依次是 12、12、11、10。Gateway 不引入事件库，Lifecycle 也不引入执行库。
+- [镜像检查](../../tools/p4.py)验证 20 个 ELF 的入口、对应业务回调、kmalloc/kfree 和 ARM 打印服务。两种动态配置保留分配入口，静态镜像不含这些符号，stack-exp 不含 ARM 打印服务。检查依赖当前编译器的符号命名，内联代码需结合依赖图与功能测试判断。新角色仍需登记，完整模块替换接口留给 P5。
+- [unsafe 对照](../../results/architecture-p4/audit/unsafe.csv)将两侧的四个 ARM 入口和 print-probe 的 C 调用纳入统计。P3 与 P4 同口径分别为 5431、5481 行，unsafe 关键字、块覆盖、全部覆盖均为 59、56、90 行。原 board 拆出的 Gateway 模块和公共入口合并核对上限。与前一节 P3 的范围不同。依赖约束不提供运行时地址空间隔离。
+
+### 问题与复测
+
+1. 切换 Cargo 工程后链接器按包目录查找脚本，首次链接失败。驱动改为显式解析脚本与 C 探针对象的绝对路径。1 KiB MSP 断言重链接仍与默认三个 ARM 镜像逐字节相同。
+2. 并行验证时出现 QEMU 申请 1 GiB JIT 缓存失败、控制器连接被拒。将板级和联动测试的 TCG 缓存限制为每进程 32 MiB，控制器仅在本机端口拒绝连接时限时重试，不重发业务请求。六种生命周期配置及离线复核、Rust 三板联动和三个移植对照均重新通过。模拟器缓存不计入目标机内存。
+3. 第一版 IA-32 的 .rodata 增加 20–60 B。检查发现源位置字符串含多层父目录。仅改变路径映射重建六个镜像，.rodata 减少 28–60 B，.text、.data、.bss 长度不变。采用归一化路径，保留[未归一化镜像与分段对照](../../results/architecture-p4/path-control/sections.csv)。文件段差值包含路径与布局影响，不能全部归因于组装机制。
+
+### 资源对照
+
+相同工具链，沿用 P3 的 release 优化、栈预算及负载。P4 将 IA-32 应用入口由直接 rustc 切换到 Cargo 驱动。基线从已提交的 ELF、RAM 和哈希回放。20 个镜像共 73 项指标，61 项相同，11 项减少，1 项增加。单位为字节。
+
+| Cortex-M3 | Flash P3 → P4 | 静态 RAM | 预留任务栈区 | MSP 水位 | 最大 PSP 水位 |
+|---|---:|---:|---:|---:|---:|
+| Monitor | 5667 → 5663 | 72 | 1040 | 168 | 280 |
+| Actuator | 5035 → 5007 | 72 | 1040 | 104 | 184 |
+| Gateway | 7412 → 7412 | 120 | 4160 | 320 | 256 |
+| Gateway fmt | 10584 → 10584 | 120 | 4160 | 320 | 432 |
+
+ARM 已测 RAM、栈预算及水位均未变。stack-exp 的 Monitor、Actuator 分别减少 4、20 B Flash，Gateway 不变。六种[生命周期配置](../../results/architecture-p4/after/lifecycle/arm.json)各项不变，动态堆峰值 208 B，释放和保留策略的快照与 P3 一致。
+
+| IA-32 | PT_LOAD 文件字节 P3 → P4 | PT_LOAD 装载字节 P3 → P4 |
+|---|---:|---:|
+| Monitor | 6658 → 6630 | 37590 → 37554 |
+| Actuator | 3549 → 3537 | 34481 → 34469 |
+| Gateway | 5847 → 5843 | 49107 → 49111 |
+| Lifecycle | 12929 → 12921 | 56333 → 56317 |
+| dynamic | 27357 → 27357 | 71702 → 71702 |
+| retained | 27501 → 27501 | 71846 → 71846 |
+| kernel 探针 | 7513 → 7513 | 34341 → 34341 |
+
+[分段结果](../../results/architecture-p4/ia32-sections.csv)中只有 Monitor 的 .text 减少 16 B，其余 .text 均不变。Gateway 的 .rodata 缩小 4 B，.data 起点提前 8 B，.bss 起点不变。可写段内部填充从 4 增至 12 B，装载段求和净增 4 B，实际可写对象大小不变。
+
+### 回归与复现
+
+工作区 fmt、Clippy、四轮 Cargo 测试累计 211 次通过，另有两个外部实例。15 包依赖核对、28 次独立检查、7 个未声明依赖反例、8 个独立系统镜像的格式与 Clippy 检查通过。原版 C++ 24 组调度组合、[24 项行为探针](../../results/architecture-p4/audit/cases.csv)、2/4 任务 FIFO、生命周期和 9 组编译反例通过。两种协议实现各验证 532480 项，接受 41333、拒绝 491147。
+
+沿用已构建的 C++ 修正版及 eval 镜像。[严格串口对照](../../results/architecture-p4/acceptance/accept-apps/workload.json)每侧验证 Monitor 3 次、Actuator 32 周期和 Gateway 1000 次。ARM 的 Print.c、RAM 向量、回收和栈基址探针通过。IA-32 七个镜像通过指令扫描和 v86 功能回归，动态与保留各三次。FreeRTOS、Zephyr 重建后与 IA-32 一起逐项验证[九个移植镜像](../../results/architecture-p4/acceptance/ports/summary.json)，每套通过边界、三板联动和 1000 次 Gateway 请求。重建的六个 RTOS 对照与 P3 逐字节相同，直接引用 P3 存档，避免重复保存带本地调试路径的 Zephyr ELF。历史验收、逐指令活动栈和移植记录只回放。本轮未做实板测试，模拟器 RTT 仅留档。
+
+在 P3 同一工具环境和对照缓存下按以下顺序执行。首次准备环境见 P2 的对照构建说明。仅复核归档时运行最后两行。写入模式更新 P4 目录。
+
+~~~powershell
+cargo fmt --all --check
+rustfmt --edition 2021 --check systems/common/build.rs systems/monitor/main.rs systems/actuator/main.rs systems/gateway/main.rs systems/lifecycle/main.rs
+cargo clippy --workspace --all-targets --all-features --offline --locked -- -D warnings
+cargo test --workspace --offline --locked
+cargo test --workspace --offline --locked --features alloc
+cargo test --workspace --offline --locked --all-features
+cargo test --offline --locked --features fmt-http
+python tools/p1_workspace.py
+python tools/p3_client.py
+python tools/p4_isolated.py
+python tools/system_build.py --lint
+python tools/build.py
+python tools/build.py --fmt
+python tools/build.py --stack-exp
+python tools/build.py --probes
+python tools/round12/arm.py --p4 --write
+python tools/round12/arm.py --p4 --offline
+python tools/reproduce.py --offline --corrected --built
+python tools/acceptance/applications.py
+python tools/parity.py --corrected --built
+python tools/board.py rust 1000
+python tools/board.py fmt 1000 gateway
+python tools/assembly/run.py
+python tools/round12/compare.py
+python tools/acceptance/run.py
+python tools/checks/negative.py
+python tools/checks/wire.py
+python tools/unsafe_audit.py --write
+python tools/audit/run.py --write --host
+python tools/unsafe_audit.py
+python tools/audit/run.py --host
+python tools/rtos_build.py
+python tools/ports.py
+python tools/acceptance/verify.py
+python tools/verify_ports.py
+python tools/verify_archive.py
+python tools/verify_archive.py 2026-12-18-ia32
+python tools/ia32_metrics.py
+python tools/p4.py capture
+python tools/p4_paths.py capture
+python tools/p4.py check
+python tools/p4_paths.py check
+~~~
+
+本轮分开运行 parity 中的 demo-corrected、probes、console 和 ia32，最终 IA-32 使用归一化路径。历史章节里的旧路径及命令对应各自提交。
+
 ## 2026-12-22 · P3 应用程序与应用接口独立化
 
 基线为已推送的 [P2 提交 4472a4d](https://github.com/le-monde-bleu/tinkertoy-rs/commit/4472a4dc5c0f346b370779cc369096288bbf60bc)。[应用指南](APPLICATIONS.md) · [测试摘录](../../results/architecture-p3/acceptance/checks.txt) · [最终资源表](../../results/architecture-p3/delta.csv)
 
 ### 重构过程与边界
 
-1. 对照两个平台的事件、线程和生命周期路径，提取读数、干湿告警、处理函数切换、阀门开闭、缺水、协议转换和生命周期工作函数。四个应用各自成为独立 no_std crate。两端通过相同的[事件](../../bindings/events.rs)、[网关](../../bindings/gateway.rs)和[生命周期](../../bindings/lifecycle.rs)绑定进入回调。
+1. 对照两个平台的事件、线程和生命周期路径，提取读数、干湿告警、处理函数切换、阀门开闭、缺水、协议转换和生命周期工作函数。四个应用各自成为独立 no_std crate。两端通过相同的[事件](../../bindings/monitor.rs)、[网关](../../bindings/gateway.rs)和[生命周期](../../bindings/lifecycle.rs)绑定进入回调。
 2. [tt-api](../../api/src/lib.rs) 按能力定义 Output、Sensor、Valve、Packets、Tasks 和 Batch，采用泛型静态分发。四个应用只引用该接口，前三个还依赖纯 Rust [协议库](../../protocol/src/wire.rs)。原 tt-services 和根包重导出 wire，保留控制器和 RTOS 对照的旧路径。
 3. 初版从根库重导出应用，导致只使用内核的下游也编译四个应用。最终根包用开发依赖支持示例和测试。IA-32 驱动显式请求 Cargo 产物。新角色的任务表、服务路由和镜像装配仍由入口负责，P4 继续拆分。
 4. 动态批次仅在 IA-32 原有路径运行。工作函数、申请数量、守卫检查和批次循环在应用包，PIT、堆和策略检查在适配器。ARM 单级调度让出、栈大小与任务返回方式由绑定处理。应用没有操作寄存器或传递裸入口地址的接口。
@@ -84,7 +182,7 @@ python tools/p3.py check
 | [共享接口](../../platforms/io.rs) | Serial 提供读、写和接收中断开关。[主机实现](../../platforms/host.rs)模拟输入排队与屏蔽 | 屏蔽接收中断不清空缓冲。模拟器只验证接口语义，实际寄存器接线由 QEMU、v86 验证 |
 | [中断分类](../../platforms/irq.rs) | 编译期约束服务、时钟、接收向量互异，其他向量进入故障或未知分支 | 当前部署分别绑定 11/15/22 和 255/32/36。旧 identify 保留给兼容调用，当前两种应用入口使用板卡提供的绑定 |
 
-以 Gateway 为例，启动文件选择任务数和 Workers。板卡负责收字节，CPU 入口检查保存的栈帧，组装代码根据请求唤醒等待者，Workers 决定下一线程，最后由汇编恢复寄存器。通用构件没有新增设备依赖。当前 [ARM 组装入口](../../examples/board/mod.rs) 和 [IA-32 组装入口](../../ia32/apps.rs) 仍管理状态、缓冲区借用和服务路由，业务回调仍待 P3 提取。该分层没有引入地址空间隔离。
+以 Gateway 为例，启动文件选择任务数和 Workers。板卡负责收字节，CPU 入口检查保存的栈帧，组装代码根据请求唤醒等待者，Workers 决定下一线程，最后由汇编恢复寄存器。通用构件没有新增设备依赖。当前 [ARM 组装入口](../../systems/common/arm/mod.rs) 和 [IA-32 组装入口](../../systems/common/pc/mod.rs) 仍管理状态、缓冲区借用和服务路由，业务回调仍待 P3 提取。该分层没有引入地址空间隔离。
 
 ### 发现的问题与安全前提
 
