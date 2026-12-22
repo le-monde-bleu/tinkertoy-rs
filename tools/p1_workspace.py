@@ -13,7 +13,13 @@ edges = {
     "event": ["interfaces"],
     "task": ["interfaces", "memory", "scheduler"],
     "execution": ["interfaces", "scheduler", "task"],
-    "services": [],
+    "services": ["protocol"],
+    "api": [],
+    "protocol": [],
+    "monitor": ["api", "protocol"],
+    "actuator": ["api", "protocol"],
+    "gateway": ["api", "protocol"],
+    "lifecycle": ["api"],
 }
 targets = ["thumbv7m-none-eabi", "i686-unknown-linux-gnu"]
 locks = ["--offline", "--locked"]
@@ -33,7 +39,18 @@ def check():
     for name, p in members.items():
         dependencies = {d["name"] for d in p["dependencies"]}
         if name == "tinkertoy-rs":
-            assert dependencies == expected - {"tt-foundation", "tt-interfaces"}
+            assert dependencies == expected - {
+                "tt-foundation",
+                "tt-interfaces",
+                "tt-protocol",
+            }
+            assert {d["name"] for d in p["dependencies"] if d["kind"] == "dev"} == {
+                "tt-api",
+                "tt-monitor",
+                "tt-actuator",
+                "tt-gateway",
+                "tt-lifecycle",
+            }
         else:
             assert dependencies == {"tt-" + n for n in edges[name[3:]]}, name
         code = Path(p["manifest_path"]).parent.joinpath("src/lib.rs").read_text()
@@ -53,7 +70,7 @@ def check():
                 ],
                 check=True,
             )
-    print("PASS 9 packages, 16 standalone checks")
+    print("PASS 15 packages, 28 standalone checks")
     with tempfile.TemporaryDirectory(dir="target") as tmp:
         client = Path(tmp)
         deps = ""

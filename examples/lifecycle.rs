@@ -205,12 +205,19 @@ impl Mapper<Frame> for State {
     }
 }
 #[cfg(target_os = "none")]
+use board::{emit as send_packet, require, service};
+#[cfg(target_os = "none")]
+const CHILD_LEVEL: usize = if SINGLE { 0 } else { 3 };
+#[cfg(target_os = "none")]
+const CHILD_SIZE: usize = 1024;
+#[cfg(target_os = "none")]
+const COOPERATIVE: bool = SINGLE;
+#[cfg(target_os = "none")]
+#[path = "../bindings/lifecycle.rs"]
+mod work;
+#[cfg(target_os = "none")]
 extern "C" fn child() {
-    let guard = [0x55u8; 16];
-    board::emit(&core::hint::black_box(*b"start "));
-    board::service(10, [0; 3]);
-    assert_eq!(core::hint::black_box(guard), [0x55u8; 16]);
-    board::emit(&core::hint::black_box(*b"resume "));
+    work::child_body()
 }
 #[cfg(target_os = "none")]
 extern "C" fn parent() -> ! {
@@ -223,18 +230,7 @@ extern "C" fn parent() -> ! {
         assert_eq!(unsafe { compare_print() }, 1);
         assert_eq!(board::service(5, [1, 1, 0]), u32::MAX);
     }
-    let level = if SINGLE { 0 } else { 3 };
-    assert_eq!(board::service(8, [1024, level, 0]), u32::MAX);
-    for _ in 0..6 {
-        let id = board::service(8, [1024, level, child as usize]);
-        assert_eq!(id, 1);
-        if SINGLE {
-            board::service(9, [0; 3]);
-        }
-        board::emit(&core::hint::black_box(*b"parent "));
-        assert_eq!(board::service(11, [id as usize, 0, 0]), 1);
-        board::emit(&core::hint::black_box(*b"exit\n"));
-    }
+    work::parent_body();
     #[cfg(feature = "dynamic-arm")]
     assert_eq!(board::arena::snapshot(2) != 0, cfg!(feature = "retain-arm"));
     board::emit(&core::hint::black_box(*b"PASS\n"));

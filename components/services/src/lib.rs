@@ -2,4 +2,4 @@
 #![forbid(unsafe_code)]
 
 pub mod print;
-pub mod wire;
+pub use tt_protocol::wire;

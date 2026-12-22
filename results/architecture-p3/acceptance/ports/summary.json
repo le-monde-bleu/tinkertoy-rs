@@ -1,0 +1,98 @@
+{
+  "ia32": {
+    "monitor": {
+      "sha256": "fdac7b4cf10f7e8132d68a23d24fe90eba5cfff0c6b667d06b1a16a6268e00cd",
+      "file_bytes": 6658,
+      "loaded_bytes": 37590
+    },
+    "actuator": {
+      "sha256": "874800ee82cd0ff01fe9f8547b1f49d7c3bab7f3d48fd946e9ae9b4c83586d8d",
+      "file_bytes": 3549,
+      "loaded_bytes": 34481
+    },
+    "gateway": {
+      "sha256": "19865e4e4589ac28d4276b3b1c7417ec95aa47acb3cd77ecb7c03874fe056921",
+      "file_bytes": 5847,
+      "loaded_bytes": 49107
+    },
+    "median_ms": 3.59425
+  },
+  "freertos": {
+    "monitor": {
+      "sha256": "ff82050acfe2b00a23b23cfca07a8352ae57d714febc60b9bec448e8066bfa3e",
+      "file_bytes": 3685,
+      "loaded_bytes": 8949,
+      "ram_span": 5272,
+      "stack_symbols": {
+        "stacks": 4096,
+        "idle": 512
+      },
+      "ram_excluding_stacks": 664
+    },
+    "actuator": {
+      "sha256": "4d73460a57f8284f7fb16d33aaa06a6ff432cceb378392d0b7fcb8ad8e8631bd",
+      "file_bytes": 3677,
+      "loaded_bytes": 8937,
+      "ram_span": 5272,
+      "stack_symbols": {
+        "stacks": 4096,
+        "idle": 512
+      },
+      "ram_excluding_stacks": 664
+    },
+    "gateway": {
+      "sha256": "3cf9184deed0a068fde4b635d776369e6b778c43149f49cba19fd5404ceaf2d7",
+      "file_bytes": 7536,
+      "loaded_bytes": 12888,
+      "ram_span": 5360,
+      "stack_symbols": {
+        "stacks": 4096,
+        "idle": 512
+      },
+      "ram_excluding_stacks": 752
+    },
+    "median_ms": 4.29565
+  },
+  "zephyr": {
+    "monitor": {
+      "sha256": "74c61d0f46b301b934017794afbfb8dab74b0704a201fb652037d674ff3d807d",
+      "file_bytes": 6208,
+      "loaded_bytes": 14688,
+      "ram_span": 8496,
+      "stack_symbols": {
+        "stacks": 4096,
+        "z_idle_stacks": 256,
+        "z_interrupt_stacks": 2048,
+        "z_main_stack": 1024
+      },
+      "ram_excluding_stacks": 1072
+    },
+    "actuator": {
+      "sha256": "2483c119c9e0b43a16fd99aa8797a0f222b0d4598c0ec754b7eacb04fc21526e",
+      "file_bytes": 5748,
+      "loaded_bytes": 14228,
+      "ram_span": 8496,
+      "stack_symbols": {
+        "stacks": 4096,
+        "z_idle_stacks": 256,
+        "z_interrupt_stacks": 2048,
+        "z_main_stack": 1024
+      },
+      "ram_excluding_stacks": 1072
+    },
+    "gateway": {
+      "sha256": "cdcf5ad797c8c3a6807ae1036c7959dbfd86f5af246c6761f612c032d3a89405",
+      "file_bytes": 9608,
+      "loaded_bytes": 18184,
+      "ram_span": 8592,
+      "stack_symbols": {
+        "stacks": 4096,
+        "z_idle_stacks": 256,
+        "z_interrupt_stacks": 2048,
+        "z_main_stack": 1024
+      },
+      "ram_excluding_stacks": 1168
+    },
+    "median_ms": 4.82375
+  }
+}

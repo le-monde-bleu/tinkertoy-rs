@@ -14,26 +14,24 @@ pub struct State(policies::Tasks, u8);
 fn bottom() -> usize {
     top(0) - SIZE
 }
+const CHILD_SIZE: usize = SIZE;
+const CHILD_LEVEL: usize = 3;
+const COOPERATIVE: bool = false;
+fn send_packet(bytes: &[u8]) -> bool {
+    emit(bytes);
+    true
+}
+#[path = "../bindings/lifecycle.rs"]
+mod work;
 extern "C" fn parent() -> ! {
-    require(service(8, [SIZE, 3, 0]) == u32::MAX);
-    for _ in 0..6 {
-        let id = service(8, [SIZE, 3, child as usize]);
-        require(id == 1);
-        emit(&core::hint::black_box(*b"parent "));
-        require(call(11, id as usize, 0) == 1);
-        emit(&core::hint::black_box(*b"exit\n"));
-    }
+    work::parent_body();
     #[cfg(dynamic)]
     policies::batches();
     emit(&core::hint::black_box(*b"PASS\n"));
     idle()
 }
 extern "C" fn child() -> ! {
-    let guard = core::hint::black_box([0x55; 16]);
-    emit(&core::hint::black_box(*b"start "));
-    call(10, 0, 0);
-    require(core::hint::black_box(guard) == [0x55; 16]);
-    emit(&core::hint::black_box(*b"resume "));
+    work::child_body();
     call(2, 0, 0);
     fatal()
 }

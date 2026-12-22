@@ -6,10 +6,21 @@ import os
 import subprocess
 
 
-def library(flags, *, alloc=False):
+def library(flags, *, alloc=False, applications=False):
     """Return rustc linkage arguments, keeping the probe's target and codegen flags."""
     args = list(flags)
     cmd = ["cargo", "build", "--offline", "--locked", "--lib", "-p", "tinkertoy-rs"]
+    names = ["tinkertoy_rs"]
+    if applications:
+        for package in [
+            "tt-api",
+            "tt-monitor",
+            "tt-actuator",
+            "tt-gateway",
+            "tt-lifecycle",
+        ]:
+            cmd.extend(["-p", package])
+            names.append(package.replace("-", "_"))
     out = Path("target/probe-libs")
     cmd += ["--target-dir", out]
     if "--target" in args:
@@ -18,7 +29,7 @@ def library(flags, *, alloc=False):
         cmd += ["--target", target]
         out /= target
     if alloc:
-        cmd += ["--features", "alloc"]
+        cmd += ["--features", "tinkertoy-rs/alloc"]
     # Cargo hashes the artifacts by features and rustflags. Use the exact
     # hashed rlib reported by this build, even for concurrent probe builds.
     cmd += ["--message-format=json-render-diagnostics"]
@@ -38,17 +49,16 @@ def library(flags, *, alloc=False):
             CARGO_PROFILE_DEV_OVERFLOW_CHECKS="false",
         )
     records = subprocess.check_output(cmd, env=env)
+    artifacts = {}
     for line in records.splitlines():
         record = json.loads(line)
         if (
             record.get("reason") == "compiler-artifact"
-            and record["target"]["name"] == "tinkertoy_rs"
+            and record["target"]["name"] in names
         ):
             (lib,) = [f for f in record["filenames"] if f.endswith(".rlib")]
-            return [
-                "-L",
-                f"dependency={out/'debug/deps'}",
-                "--extern",
-                f"tinkertoy_rs={lib}",
-            ]
-    raise RuntimeError("missing workspace library")
+            artifacts[record["target"]["name"]] = lib
+    link = ["-L", f"dependency={out/'debug/deps'}"]
+    for name in names:
+        link += ["--extern", f"{name}={artifacts[name]}"]
+    return link

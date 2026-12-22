@@ -1,5 +1,74 @@
 # 构件化架构重构追踪
 
+## 2026-12-22 · P3 应用程序与应用接口独立化
+
+基线为已推送的 [P2 提交 4472a4d](https://github.com/le-monde-bleu/tinkertoy-rs/commit/4472a4dc5c0f346b370779cc369096288bbf60bc)。[应用指南](APPLICATIONS.md) · [测试摘录](../../results/architecture-p3/acceptance/checks.txt) · [最终资源表](../../results/architecture-p3/delta.csv)
+
+### 重构过程与边界
+
+1. 对照两个平台的事件、线程和生命周期路径，提取读数、干湿告警、处理函数切换、阀门开闭、缺水、协议转换和生命周期工作函数。四个应用各自成为独立 no_std crate。两端通过相同的[事件](../../bindings/events.rs)、[网关](../../bindings/gateway.rs)和[生命周期](../../bindings/lifecycle.rs)绑定进入回调。
+2. [tt-api](../../api/src/lib.rs) 按能力定义 Output、Sensor、Valve、Packets、Tasks 和 Batch，采用泛型静态分发。四个应用只引用该接口，前三个还依赖纯 Rust [协议库](../../protocol/src/wire.rs)。原 tt-services 和根包重导出 wire，保留控制器和 RTOS 对照的旧路径。
+3. 初版从根库重导出应用，导致只使用内核的下游也编译四个应用。最终根包用开发依赖支持示例和测试。IA-32 驱动显式请求 Cargo 产物。新角色的任务表、服务路由和镜像装配仍由入口负责，P4 继续拆分。
+4. 动态批次仅在 IA-32 原有路径运行。工作函数、申请数量、守卫检查和批次循环在应用包，PIT、堆和策略检查在适配器。ARM 单级调度让出、栈大小与任务返回方式由绑定处理。应用没有操作寄存器或传递裸入口地址的接口。
+
+### 安全与回归
+
+- 应用、接口、协议和绑定均禁止 unsafe。入口白名单、缓冲区借用、栈帧范围和中断屏蔽仍由系统入口及移植层维护。沿用 P2 文件上限，[unsafe 统计](../../results/architecture-p3/audit/unsafe.csv)保持 58 行关键字、55 行块覆盖、89 行全部覆盖。统计范围增加多个包，不能把总行数变化直接当作内核增量。
+- 15 个包依赖方向正确，14 个库在两目标共 28 次独立检查通过。只复制 api、protocol 和四个应用，在无内核、平台源码的临时目录运行主机实例并完成双目标构建。直接引用根库和六个构件库的七个反例均触发 E0432。这只验证既定依赖图，不提供运行时保护域。
+- fmt、Clippy、默认、alloc、全特性和根包 fmt-http 测试通过。四轮累计通过 211 次，含重复测试，另有独立下游实例。[五个主机用例](../../tests/applications.rs)覆盖 29/30、50/51、发送失败时不替换读数回调、缺水补水、重复关闭、二进制载荷、过期缓冲和生命周期失败。
+- 原版调度组合 24 组、行为探针 24 项、2/4 任务 FIFO、9 组编译反例及其对照通过。两条协议路径各检查 532480 个输入，均接受 41333 个、拒绝 491147 个。严格负载每侧 3 次 Monitor 输入、32 次 Actuator 周期、1000 次 Gateway 请求。采用已有 UART 和空闲任务修正版作严格 C++ 对照，未修正演示的历史失败仍见 P2。
+- ARM 六种生命周期配置和堆快照通过。IA-32 七个镜像通过指令检查及 v86 测试。FreeRTOS 和 Zephyr 重新构建，连同 IA-32 通过边界、三板联动和各 1000 次请求。[九个移植镜像](../../results/architecture-p3/acceptance/ports/summary.json)和[三个 ARM 应用](../../results/architecture-p3/acceptance/accept-apps/apps.json)哈希均已核对。旧活动栈和移植归档仅回放校验。
+
+### 问题与资源取舍
+
+初版通用生命周期回调直接 unwrap 和 assert，IA-32 三种生命周期镜像比 P2 增加 724–800 B，其中只读段增加 368–484 B。改为返回类型化错误，由绑定使用已有失败路径处理，同时检查创建、编号、唤醒、守卫及输出错误。Gateway 两种 ARM 配置的用户栈水位曾增加 8 B，内联循环后恢复。生命周期守卫通过引用传入 black_box，避免临时副本。保留[初版资源表](../../results/architecture-p3/first-delta.csv)及[初版分段](../../results/architecture-p3/first-ia32-sections.csv)，最终版保存镜像。多项调整一起复测，未单独分摊每一项的贡献。
+
+相同编译参数和负载下对比 20 个镜像、73 项指标，26 项变化，单位 B。ARM 所有配置静态 RAM、预留栈与已测 MSP 不变。PSP 是填充值水位，stack-exp 只比较静态布局。
+
+| Cortex-M3 | Flash P2→P3 | 静态 RAM | MSP | 最大 PSP P2→P3 |
+|---|---:|---:|---:|---:|
+| Monitor | 5731→5667 | 72 | 168 | 280→280 |
+| Actuator | 5035→5035 | 72 | 104 | 184→184 |
+| Gateway | 7412→7412 | 120 | 320 | 256→256 |
+| Gateway fmt-http | 10584→10584 | 120 | 320 | 432→432 |
+| Lifecycle full | 12905→11663 | 256 | 880 | 136→128 |
+| Lifecycle trim | 12889→11643 | 248 | 856 | 136→128 |
+| Lifecycle FIFO | 13101→11859 | 184 | 612 | 136→128 |
+| Lifecycle flat | 13041→11799 | 168 | 580 | 136→128 |
+| Lifecycle dynamic | 23402→22788 | 1452 | 852 | 136→128 |
+| Lifecycle retained | 23406→22796 | 1452 | 836 | 136→128 |
+
+IA-32 沿用 P2 禁用 SSE、整程序 LTO 的参数。汇总 PT_LOAD 文件段和装载后占用，[分段数据](../../results/architecture-p3/ia32-sections.csv)显示 Gateway 只读段增加 4 B，装载后受布局对齐影响减少 4 B。
+
+| IA-32 | 文件段 P2→P3 | 差值 | 装载后 P2→P3 | 差值 |
+|---|---:|---:|---:|---:|
+| kernel | 7513→7513 | 0 | 34341→34341 | 0 |
+| Monitor | 6674→6658 | −16 | 37606→37590 | −16 |
+| Actuator | 3533→3549 | +16 | 34465→34481 | +16 |
+| Gateway | 5843→5847 | +4 | 49111→49107 | −4 |
+| Lifecycle | 13025→12929 | −96 | 56429→56333 | −96 |
+| Dynamic | 27377→27357 | −20 | 71730→71702 | −28 |
+| Retained | 27537→27501 | −36 | 71890→71846 | −44 |
+
+仅在主机、QEMU 和 v86 上测试。模拟器往返时间受并发任务影响，仅记录样本。未测实板功耗、硬件时延或新的逐指令活动栈。
+
+### 复核与重建
+
+仓库根目录运行 python tools/p3.py check 可从归档重算表格并核对哈希。重建依赖 P2 环境。依次执行下方 P2 复建清单的 fmt、Clippy、四组 Cargo 测试、p1_workspace、reproduce、cpp、acceptance/applications、parity、assembly、round12/compare、acceptance/run、negative、wire、两项审计、rtos_build 和 ports。跳过 P2 的 baseline 与 capture，随后执行以下命令。写入模式只更新 P3 归档。
+
+~~~powershell
+rustfmt --edition 2021 --check ia32/apps.rs
+cargo clippy --target thumbv7m-none-eabi --example lifecycle --example sensor --example actuator --example gateway -- -D warnings
+python tools/p3_client.py
+python tools/round12/arm.py --p3 --write
+python tools/board.py rust 1000
+python tools/board.py fmt 1000 gateway
+python tools/p3.py capture
+python tools/p3.py check
+~~~
+
+本次复用 P2 中未修改的 C++ 镜像，分步构建后使用 --built 执行对照。优化后重跑受影响的 Rust 构建、主机四组、生命周期、串口、Print.c、栈布局、联动、IA-32 和移植实验。checks.txt 是本次命令日志摘录。
+
 ## 2026-12-22 · P2 硬件移植层
 
 从已推送的 [P1 提交 a859222](https://github.com/le-monde-bleu/tinkertoy-rs/commit/a8592225f04f4407f09c362520fbcd2f5a72cc42) 出发。沿用单核、静态装配和 no_std。目标是让处理器机制、板级设备和应用选择分别有明确归属。此阶段仍通过私有 Rust 模块在最终镜像中静态绑定，各系统选择入口保留到 P4。

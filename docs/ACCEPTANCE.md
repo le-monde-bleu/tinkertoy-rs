@@ -18,7 +18,7 @@
 | MemoryAllocator | [分配器](../components/memory/src/memory.rs)、[堆](../components/memory/src/heap.rs)、[块内链表](../components/memory/src/overlay.rs)覆盖对齐、位图、固定池、空闲链表、分裂及合并。Buddy 的 1340 条命令与修正副本一致 | [未修改原版](../results/2026-12-18-round12/paired.json)在 256 B 池分配 128、128、64 B 时返回重叠地址。修正仅在临时头文件中。板级动态堆单独验证，1024 B、20 个记录槽，Box 分配失败仍可能终止 |
 | TinkerLibrary、Print 和运行库 | [打印](../components/services/src/print.rs)与原版 Print.c 的四对 ARM 输出一致，验证有界写入、回调、转储。core、alloc 和借用类型承接基础容器及字节操作 | 4096 字节限制，未实现完整 C 可变参数 ABI、通用 C++ 运行库及全部调试宏 |
 | Architecture、Runtime 与板级服务 | [ARM 板级实现](../examples/board/mod.rs)验证启动、向量重定位、SVC、上下文切换和 PL011。[IA-32](../ia32/kernel.rs)验证保护模式、PIT、IRQ4、用户态与切换 | QEMU 和 v86 限定。动态堆及动态策略只在 ARM 裸机和主机验证。无真机和 FastModel 周期结论 |
-| 应用和控制端 | [协议](../components/services/src/wire.rs)、[传感器](../src/monitor.rs)及三个示例通过阈值、缺水、补水、确认、分片、突发及二进制负载测试。[移植摘要](../results/2026-12-18-acceptance/ports/summary.json)覆盖 IA-32、FreeRTOS、Zephyr 各三套应用 | 串口稳定对照使用修正副本。控制端复现协议和自动化场景，未追求作者界面一致 |
+| 应用和控制端 | [协议](../protocol/src/wire.rs)、[传感器](../src/monitor.rs)及三个示例通过阈值、缺水、补水、确认、分片、突发及二进制负载测试。[移植摘要](../results/2026-12-18-acceptance/ports/summary.json)覆盖 IA-32、FreeRTOS、Zephyr 各三套应用 | 串口稳定对照使用修正副本。控制端复现协议和自动化场景，未追求作者界面一致 |
 
 ## 2. 同配置调度器实验
 

@@ -4,16 +4,17 @@ use tinkertoy_rs::{
     runtime::{Thread, Workers},
     task::Dedicated,
 };
-extern "C" fn translator() -> ! {
-    let mut buf = [0; 32];
-    let mut out = [0; 64];
-    loop {
-        require(call(3, buf.as_mut_ptr() as usize, 32) == 32);
-        if let Some(n) = translate(&buf, &mut out) {
-            emit(&out[..n])
-        }
-    }
+fn send_packet(bytes: &[u8]) -> bool {
+    emit(bytes);
+    true
 }
+fn receive_packet(buf: &mut [u8; 32]) -> bool {
+    require(call(3, buf.as_mut_ptr() as usize, buf.len()) == 32);
+    true
+}
+#[path = "../bindings/gateway.rs"]
+mod gateway_app;
+use gateway_app::translator;
 pub struct State(Workers);
 impl State {
     pub fn new() -> (Self, usize) {

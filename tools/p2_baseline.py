@@ -29,10 +29,14 @@ def main():
         for dep in [".emu", "target/ia32/node_modules"]:
             shutil.copytree(dep, root / dep)
         shutil.copyfile("target/ia32/seabios.bin", root / "target/ia32/seabios.bin")
-        shutil.copyfile("tools/ia32_abi.py", root / "tools/ia32_abi.py")
+        # Keep the historical build independent of later application packages.
+        rev = "4472a4dc5c0f346b370779cc369096288bbf60bc"
+        (root / "tools/ia32_abi.py").write_bytes(
+            sp.check_output(["git", "show", rev + ":tools/ia32_abi.py"])
+        )
         driver = (
-            Path("tools/ia32.py")
-            .read_text(encoding="utf8")
+            sp.check_output(["git", "show", rev + ":tools/ia32.py"])
+            .decode("utf8")
             .replace("boards/pc/link.ld", "ia32/link.ld")
         )
         (root / "tools/ia32.py").write_text(driver, encoding="utf8")

@@ -6,13 +6,30 @@ version = 3
 name = "tinkertoy-rs"
 version = "0.1.0"
 dependencies = [
+ "tt-actuator",
+ "tt-api",
  "tt-event",
  "tt-execution",
+ "tt-gateway",
+ "tt-lifecycle",
  "tt-memory",
+ "tt-monitor",
  "tt-scheduler",
  "tt-services",
  "tt-task",
 ]
+
+[[package]]
+name = "tt-actuator"
+version = "0.1.0"
+dependencies = [
+ "tt-api",
+ "tt-protocol",
+]
+
+[[package]]
+name = "tt-api"
+version = "0.1.0"
 
 [[package]]
 name = "tt-event"
@@ -35,8 +52,23 @@ name = "tt-foundation"
 version = "0.1.0"
 
 [[package]]
+name = "tt-gateway"
+version = "0.1.0"
+dependencies = [
+ "tt-api",
+ "tt-protocol",
+]
+
+[[package]]
 name = "tt-interfaces"
 version = "0.1.0"
+
+[[package]]
+name = "tt-lifecycle"
+version = "0.1.0"
+dependencies = [
+ "tt-api",
+]
 
 [[package]]
 name = "tt-memory"
@@ -44,6 +76,18 @@ version = "0.1.0"
 dependencies = [
  "tt-foundation",
 ]
+
+[[package]]
+name = "tt-monitor"
+version = "0.1.0"
+dependencies = [
+ "tt-api",
+ "tt-protocol",
+]
+
+[[package]]
+name = "tt-protocol"
+version = "0.1.0"
 
 [[package]]
 name = "tt-scheduler"
@@ -55,6 +99,9 @@ dependencies = [
 [[package]]
 name = "tt-services"
 version = "0.1.0"
+dependencies = [
+ "tt-protocol",
+]
 
 [[package]]
 name = "tt-task"

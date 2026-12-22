@@ -40,7 +40,7 @@ mod policies;
 
 use core::{arch::global_asm, mem::MaybeUninit, ptr::addr_of_mut};
 use pc::*;
-#[cfg(not(lifecycle))]
+#[cfg(any(monitor, actuator))]
 use tinkertoy_rs::wire::*;
 global_asm!(
     include_str!("../platforms/ia32/boot.s"),

@@ -24,6 +24,9 @@ if "--p1" in sys.argv:
 if "--p2" in sys.argv:
     out = Path("results/architecture-p2/after/lifecycle")
     out.mkdir(parents=True, exist_ok=True)
+if "--p3" in sys.argv:
+    out = Path("results/architecture-p3/after/lifecycle")
+    out.mkdir(parents=True, exist_ok=True)
 rows = {}
 for name, features in [
     ("full", ""),

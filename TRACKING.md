@@ -1,5 +1,9 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · P3 应用独立化
+
+四个应用共用类型化服务接口，独立于具体内核和平台构建。见[应用指南](docs/architecture/APPLICATIONS.md)、[P3 追踪](docs/architecture/TRACKING.md)和[配对资源表](results/architecture-p3/delta.csv)。
+
 ## 2026-12-22 · P2 硬件移植层
 
 将处理器与板级实现分离。新增中断映射、单栈帧边界、串口模拟和 IA-32 指令检查。见[移植追踪](docs/architecture/TRACKING.md)、[资源对照](results/architecture-p2/delta.csv)和[相同编译选项对照](results/architecture-p2/controlled.csv)。

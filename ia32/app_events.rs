@@ -5,51 +5,17 @@ type Schedule = tinkertoy_rs::runtime::Sensor;
 #[cfg(actuator)]
 type Schedule = tinkertoy_rs::runtime::Valve;
 const SENSOR: bool = cfg!(monitor);
-fn complete() -> ! {
+fn finish_event() -> ! {
     call(2, 0, 0);
     fatal()
 }
-extern "C" fn reader() -> ! {
-    sample(Watch::ForDry)
+fn send_packet(bytes: &[u8]) -> bool {
+    emit(bytes);
+    true
 }
-extern "C" fn reader_wet() -> ! {
-    sample(Watch::ForWet)
-}
-fn sample(w: Watch) -> ! {
-    if let Some(k) = w.sample(call(3, 0, 0)) {
-        call(1, if k == DRY { 2 } else { 3 }, 0);
-    }
-    complete()
-}
-extern "C" fn dry() -> ! {
-    notify(DRY, reader_wet as usize)
-}
-extern "C" fn wet() -> ! {
-    notify(WET, reader as usize)
-}
-fn notify(k: u16, handler: usize) -> ! {
-    emit(&message(k, 0));
-    require(call(0, 1, handler) == 0);
-    complete()
-}
-extern "C" fn open() -> ! {
-    if call(3, 0, 0) == 0 {
-        call(1, 2, 0);
-    } else {
-        call(6, 0, 0);
-    }
-    complete()
-}
-extern "C" fn alert() -> ! {
-    emit(&message(EMPTY, 0));
-    complete()
-}
-extern "C" fn close() -> ! {
-    if call(7, 0, 0) != 0 {
-        emit(&message(ACK, 0))
-    }
-    complete()
-}
+#[path = "../bindings/events.rs"]
+mod events;
+use events::*;
 pub struct State {
     tasks: Schedule,
     handlers: Registry<4>,
@@ -61,11 +27,7 @@ pub struct State {
 }
 impl State {
     pub fn new() -> (Self, usize) {
-        let entries = if SENSOR {
-            [idle as usize, reader as usize, dry as usize, wet as usize]
-        } else {
-            [idle as usize, open as usize, alert as usize, close as usize]
-        };
+        let entries = entries(SENSOR, idle as usize);
         write(&message((!SENSOR) as u16, (top(0) - SIZE) as u32));
         (
             Self {
@@ -106,16 +68,11 @@ impl State {
             self.pos += 1;
             if self.pos == 8 {
                 self.pos = 0;
-                match decode(self.buf) {
-                    Some((MOISTURE, v)) if SENSOR => self.level = v,
-                    Some((WATER, v)) if !SENSOR => self.level = v,
-                    Some((k @ (DRY | WET), _)) if !SENSOR => {
-                        let next = self.post(sp, Id(if k == DRY { 1 } else { 3 }));
-                        if next != sp {
-                            return next;
-                        }
+                if let Some(id) = incoming(SENSOR, self.buf, &mut self.level) {
+                    let next = self.post(sp, Id(id));
+                    if next != sp {
+                        return next;
                     }
-                    _ => {}
                 }
             }
         }

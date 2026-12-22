@@ -48,7 +48,7 @@ if "--original-paths" not in sys.argv:
 # Precompiled core can contain SIMD even when all local crates disable it.
 # Whole-program optimization removes unused formatting paths in these images.
 final = flags + ["-Clto=fat", "-Ccodegen-units=1"]
-static_link = library(flags)
+static_link = library(flags, applications=True)
 for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
     opts = ["ia32/kernel.rs"] if name == "kernel" else ["ia32/apps.rs", "--cfg", name]
     sp.run(
@@ -66,7 +66,7 @@ for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
     )
 # Keep alloc out of the static reference images. Compile both the library
 # and the clients without SSE because the interrupt frames save only GPRs.
-dynamic_link = library(flags, alloc=True)
+dynamic_link = library(flags, alloc=True, applications=True)
 for name in ["dynamic", "retained"]:
     sp.run(
         final

@@ -1,0 +1,147 @@
+[p3finalhost]
+211 passes across four configurations (including repeats), plus one external component client
+test empty_refill_and_duplicate_close ... ok
+test lifecycle_stops_when_output_fails ... ok
+test reader_switches_only_after_delivery ... ok
+test gateway_never_replays_stale_buffer ... ok
+test lifecycle_and_batch_callbacks ... ok
+test empty_refill_and_duplicate_close ... ok
+test gateway_never_replays_stale_buffer ... ok
+test lifecycle_and_batch_callbacks ... ok
+test reader_switches_only_after_delivery ... ok
+test lifecycle_stops_when_output_fails ... ok
+test empty_refill_and_duplicate_close ... ok
+test lifecycle_stops_when_output_fails ... ok
+test lifecycle_and_batch_callbacks ... ok
+test gateway_never_replays_stale_buffer ... ok
+test reader_switches_only_after_delivery ... ok
+test empty_refill_and_duplicate_close ... ok
+test lifecycle_and_batch_callbacks ... ok
+test reader_switches_only_after_delivery ... ok
+test lifecycle_stops_when_output_fails ... ok
+test gateway_never_replays_stale_buffer ... ok
+PASS 15 packages, 28 standalone checks
+PASS downstream composition without tinkertoy-rs on host, Cortex-M3 and IA-32
+
+[p3recheck]
+PASS standalone client and 4 applications, two target builds without kernel
+PASS undeclared dependency rejected E0432 tinkertoy_rs
+PASS undeclared dependency rejected E0432 tt_scheduler
+PASS undeclared dependency rejected E0432 tt_memory
+PASS undeclared dependency rejected E0432 tt_task
+PASS undeclared dependency rejected E0432 tt_execution
+PASS undeclared dependency rejected E0432 tt_event
+PASS undeclared dependency rejected E0432 tt_services
+
+[p3checks]
+24 profiles match
+IRQ collision valid compiled, invalid rejected E0080
+events valid compiled, invalid rejected E0080
+levels valid compiled, invalid rejected E0080
+task capacity valid compiled, invalid rejected E0080
+priority valid compiled, invalid rejected E0080
+pool valid compiled, invalid rejected E0080
+alignment valid compiled, invalid rejected E0080
+fresh valid compiled, invalid rejected E0423
+receiver valid compiled, invalid rejected E0499
+532480 cases, 41333 accepted, 491147 rejected
+532480 cases, 41333 accepted, 491147 rejected
+PASS 15 packages, 28 standalone checks
+PASS downstream composition without tinkertoy-rs on host, Cortex-M3 and IA-32
+
+[p3armopt]
+gateway malformed, fragmented, three-request burst PASS
+monitor 50/51/30/29 PASS
+cpp-uart-idle gateway 1000 min/max/median/mean/sd [3.6902, 10.6318, 4.33225, 4.632264, 0.8424151454858821]
+rust gateway 1000 min/max/median/mean/sd [3.6808, 11.6445, 4.29045, 4.5558919, 0.7917632748520166]
+rust dry
+rust wet ack
+rust empty
+fmt gateway 1000 min/max/median/mean/sd [3.6109, 11.6182, 4.26145, 4.5491441, 0.8566601819538422]
+PASS - target/results-corrected
+cpp-uart gateway 1000 min/max/median/mean/sd [3.628, 8.2957, 4.21185, 4.5282624, 0.8085212800577608]
+cpp-uart monitor pass
+cpp-uart-idle actuator pass
+rust gateway 1000 min/max/median/mean/sd [3.5728, 11.8414, 4.2225, 4.458952, 0.7741082572973886]
+rust monitor pass
+rust actuator pass
+SVC rollback, preempt, block, wake, retire and reuse x6 PASS
+eval monitor stack bases PASS [(1256, 2280)]
+eval actuator stack bases PASS [(1256, 2280)]
+eval gateway stack bases PASS [(1312, 2336), (2352, 3376), (3392, 4416), (4432, 5456)]
+stack-exp monitor stack bases PASS [(88, 1112)]
+stack-exp actuator stack bases PASS [(88, 1112)]
+stack-exp gateway stack bases PASS [(136, 1160), (1176, 2200), (2216, 3240), (3256, 4280)]
+gateway 1 PASS ms min=6.5495 median=6.5495 mean=6.5495 max=6.5495 sd=0.0000
+gateway 10 PASS ms min=4.0685 median=4.4078 mean=4.6188 max=5.4568 sd=0.4625
+three-board controller PASS
+rust gateway 1000 min/max/median/mean/sd [3.6086, 11.1005, 4.2049, 4.4950557, 0.8296872989431079]
+rust dry
+rust wet ack
+rust empty
+fmt gateway 1000 min/max/median/mean/sd [3.5907, 12.8439, 4.20375, 4.4808757, 0.8503226581477822]
+
+[p3pcopt]
+dynamic 1 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 2 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+dynamic 3 PASS [ 0, 208, 119, 119, 0 ] [ 0, 208, 119, 119, 0 ]
+retained 1 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 2 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+retained 3 PASS [ 192, 240, 44, 40, 0 ] [ 0, 240, 44, 44, 0 ]
+TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS
+Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS
+Monitor + Actuator boot PASS
+dry -> open, 50/51 -> wet -> close -> ACK PASS
+duplicate close, 30/29, EMPTY, refill and ACK PASS
+Gateway malformed, fragments, 3-frame burst and binary payload PASS
+PASS IA-32 instruction scan (7 images)
+ia32 50/51/30/29 PASS
+ia32 malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=8.7876 median=8.7876 mean=8.7876 max=8.7876 sd=0.0000
+gateway 10 PASS ms min=3.8287 median=5.1419 mean=4.9370 max=5.4993 sd=0.5610
+three-board controller PASS
+ia32 gateway 1000 min/max/median/mean/sd [3.0613, 21.8393, 3.59425, 3.8732905, 0.9335801171831746]
+freertos 50/51/30/29 PASS
+freertos malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=11.3012 median=11.3012 mean=11.3012 max=11.3012 sd=0.0000
+gateway 10 PASS ms min=5.4841 median=5.9504 mean=5.9539 max=6.3967 sd=0.2715
+three-board controller PASS
+freertos gateway 1000 min/max/median/mean/sd [3.6825, 9.3637, 4.29565, 4.5407162, 0.7691580208887898]
+zephyr 50/51/30/29 PASS
+zephyr malformed, fragmented, binary and burst PASS
+gateway 1 PASS ms min=10.5150 median=10.5150 mean=10.5150 max=10.5150 sd=0.0000
+gateway 10 PASS ms min=5.2758 median=5.7415 mean=5.8122 max=6.5513 sd=0.3650
+three-board controller PASS
+zephyr gateway 1000 min/max/median/mean/sd [3.7527, 11.8976, 4.82375, 5.0022366, 0.8920494635054942]
+
+[p3audit]
+PASS matched images and application snapshots
+PASS: 36 instruction traces and Table VIII deltas
+PASS: 36 boots, 180 SRAM snapshots, 234 stack observations
+ia32 3.4382 ms PASS
+freertos 5.38755 ms PASS
+zephyr 5.04645 ms PASS
+PASS: 9 application records, 3 controller runs, 3000 primary and 1000 exploratory samples
+IA-32 image and policy records PASS
+PASS 73 metrics, 8 changes
+PASS IA-32 full .text scan, 14 controlled images, 7 historical controls
+PASS 73 metrics, 27 changes
+P2 PASS: 20 image entry points, pinned baseline, toolchain, heaps and sizes
+
+[p3archive]
+PASS 73 metrics, 8 changes
+PASS IA-32 full .text scan, 14 controlled images, 7 historical controls
+PASS 73 metrics, 27 changes
+P2 PASS: 20 image entry points, pinned baseline, toolchain, heaps and sizes
+PASS 73 metrics, 26 changes
+PASS IA-32 instruction scan (7 images)
+P3 PASS: 9 port hashes, 3 application hashes and paired workloads
+P3 PASS: image entry points, pinned P2 baseline, toolchain, heaps and sizes
+PASS 73 metrics, 8 changes
+PASS IA-32 full .text scan, 14 controlled images, 7 historical controls
+PASS 73 metrics, 27 changes
+P2 PASS: 20 image entry points, pinned baseline, toolchain, heaps and sizes
+PASS 73 metrics, 26 changes
+PASS IA-32 instruction scan (7 images)
+P3 PASS: 9 port hashes, 3 application hashes and paired workloads
+P3 PASS: image entry points, pinned P2 baseline, toolchain, heaps and sizes

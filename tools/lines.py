@@ -15,7 +15,15 @@ groups = {
         "boards/lm3s811/mod.rs",
     ],
     "Rust formatted printing": ["components/services/src/print.rs"],
-    "Rust protocol and application helpers": ["components/services/src/wire.rs"],
+    "Rust protocol and application helpers": ["protocol/src/wire.rs"],
+    "Rust application API": ["api/src/lib.rs"],
+    "Rust application callbacks": [
+        f"applications/{n}/src/lib.rs"
+        for n in ("monitor", "actuator", "gateway", "lifecycle")
+    ],
+    "Rust application bindings": [
+        f"bindings/{n}.rs" for n in ("events", "gateway", "lifecycle")
+    ],
     "Rust Monitor entry": ["examples/sensor.rs"],
     "Rust Actuator entry": ["examples/actuator.rs"],
     "Rust Gateway entry": ["examples/gateway.rs"],

@@ -30,32 +30,43 @@ pub fn controller() -> Tasks {
         Multi::fresh(SLICE as u16, RoundRobin, queues),
     )
 }
-pub extern "C" fn worker() -> ! {
-    let id = call(12, 0, 0);
-    require((1..=3).contains(&id));
-    emit(&core::hint::black_box([b'0' + id as u8]));
-    call(2, 0, 0);
-    fatal()
+use tt_api::{Batch, Output};
+use tt_lifecycle::{self as lifecycle, BATCHES};
+struct BatchPort;
+impl Output for BatchPort {
+    fn send(&mut self, bytes: &[u8]) -> bool {
+        emit(bytes);
+        true
+    }
 }
-const BATCHES: usize = 8;
-pub fn batches() {
-    for batch in 0..BATCHES {
-        let guard = core::hint::black_box([batch as u8; 32]);
-        for i in 1..=3 {
-            require(service(8, [SIZE, 1, worker as usize]) == i);
-        }
-        require(service(8, [SIZE, 1, worker as usize]) == u32::MAX);
+impl Batch for BatchPort {
+    fn current(&mut self) -> u32 {
+        call(12, 0, 0)
+    }
+    fn spawn_worker(&mut self) -> Option<u32> {
+        let id = service(8, [SIZE, 1, worker as usize]);
+        (id != u32::MAX).then_some(id)
+    }
+    fn handoff(&mut self, batch: usize) {
         require(interrupts_enabled());
         let live = arena::stats()[0];
         require(live > 0 && interrupts_enabled());
         require(call(13, batch, 0) == 1);
-        // A tick can arrive before the first poll. Only IRQ0 decrements this count.
         while call(14, 0, 0) != 0 {
             wait_for_irq()
         }
-        require(core::hint::black_box(guard) == [batch as u8; 32]);
+    }
+    fn finish(&mut self, batch: usize) {
         call(15, batch, 0);
     }
+}
+pub extern "C" fn worker() -> ! {
+    require(lifecycle::worker(&mut BatchPort).is_ok());
+    call(2, 0, 0);
+    fatal()
+}
+pub fn batches() {
+    require(lifecycle::batches(&mut BatchPort).is_ok())
 }
 pub fn prepare(tasks: &mut Tasks, batch: usize) {
     require(!interrupts_enabled());

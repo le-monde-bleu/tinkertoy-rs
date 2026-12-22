@@ -65,52 +65,18 @@ extern "C" fn exit() -> ! {
     call(2, 0, 0);
     halt()
 }
-extern "C" fn reader() {
-    if Watch::ForDry.sample(call(3, 0, 0)).is_some() {
-        call(1, 2, 0);
-    }
+// Cortex-M returns via the exit trampoline in LR.
+fn finish_event() {}
+use emit as send_packet;
+fn receive_packet(frame: &mut [u8; 32]) -> bool {
+    call(3, frame.as_mut_ptr() as usize, frame.len()) == 32
 }
-extern "C" fn reader_wet() {
-    if Watch::ForWet.sample(call(3, 0, 0)).is_some() {
-        call(1, 3, 0);
-    }
-}
-extern "C" fn dry() {
-    if emit(&message(DRY, 0)) {
-        call(0, 1, reader_wet as usize);
-    }
-}
-extern "C" fn wet() {
-    if emit(&message(WET, 0)) {
-        call(0, 1, reader as usize);
-    }
-}
-extern "C" fn open() {
-    if call(3, 0, 0) == 0 {
-        call(1, 2, 0);
-    } else {
-        call(6, 0, 0);
-    }
-}
-extern "C" fn close() {
-    if call(7, 0, 0) != 0 {
-        emit(&message(ACK, 0));
-    }
-}
-extern "C" fn alert() {
-    emit(&message(EMPTY, 0));
-}
-extern "C" fn translator() -> ! {
-    let mut input = [0u8; 32];
-    let mut output = [0u8; 64];
-    loop {
-        if call(3, input.as_mut_ptr() as usize, 32) == 32 {
-            if let Some(n) = translate(&input, &mut output) {
-                emit(&output[..n]);
-            }
-        }
-    }
-}
+#[path = "../../bindings/events.rs"]
+mod events;
+use events::*;
+#[path = "../../bindings/gateway.rs"]
+mod gateway_app;
+use gateway_app::translator;
 fn halt() -> ! {
     loop {
         core::hint::spin_loop()
@@ -181,16 +147,11 @@ impl Mapper<Frame> for Device {
                     self.pos += 1;
                     if self.pos == 8 {
                         self.pos = 0;
-                        match decode(self.buf) {
-                            Some((MOISTURE, v)) if ROLE == MONITOR => self.level = v,
-                            Some((WATER, v)) if ROLE == ACTUATOR => self.level = v,
-                            Some((kind @ (DRY | WET), _)) if ROLE == ACTUATOR => {
-                                let target = self.post(Id(if kind == DRY { 1 } else { 3 }), sp);
-                                if target != sp {
-                                    return target;
-                                }
+                        if let Some(id) = incoming(ROLE == MONITOR, self.buf, &mut self.level) {
+                            let next = self.post(Id(id), sp);
+                            if next != sp {
+                                return next;
                             }
-                            _ => {}
                         }
                     }
                 }
@@ -251,7 +212,7 @@ impl Mapper<Frame> for Device {
     }
 }
 
-fn require(ok: bool) {
+pub(super) fn require(ok: bool) {
     if !ok {
         fatal()
     }
@@ -423,11 +384,7 @@ pub(super) fn make_gateway() -> Gateway {
 }
 pub(super) fn make_device() -> Device {
     require(stack_tops()[0] == bottom() + STACK);
-    let entries = if ROLE == MONITOR {
-        [idle as usize, reader as usize, dry as usize, wet as usize]
-    } else {
-        [idle as usize, open as usize, alert as usize, close as usize]
-    };
+    let entries = entries(ROLE == MONITOR, idle as usize);
     Device {
         scheduler: Schedule::new(),
         handlers: Registry::new(entries),

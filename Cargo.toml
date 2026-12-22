@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
 exclude = ["target"]
-members = ["foundation", "interfaces", "components/*"]
+members = ["foundation", "interfaces", "components/*", "api", "protocol", "applications/*"]
 
 [package]
 name = "tinkertoy-rs"
@@ -19,6 +19,13 @@ fifo-arm = ["clockless"]
 flat-arm = ["fifo-arm"]
 dynamic-arm = ["alloc"]
 retain-arm = ["dynamic-arm"]
+
+[dev-dependencies]
+tt-api = { path = "api" }
+tt-monitor = { path = "applications/monitor" }
+tt-actuator = { path = "applications/actuator" }
+tt-gateway = { path = "applications/gateway" }
+tt-lifecycle = { path = "applications/lifecycle" }
 
 [dependencies]
 tt-memory = { path = "components/memory" }

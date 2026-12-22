@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, "tools")
 from workspace import library
 
-OUT = Path("results/architecture-p2/audit")
+OUT = Path("results/architecture-p3/audit")
 TOOLS = Path("tools/audit")
 seen = {}
 rows = []
@@ -178,7 +178,7 @@ for folder in [
     cpp("board", folder)
 for f in sorted(
     p
-    for root in ["src", "components", "foundation", "interfaces"]
+    for root in ["src", "components", "foundation", "interfaces", "protocol", "api"]
     for p in Path(root).rglob("*.rs")
 ):
     if f.name == "monitor.rs":
@@ -195,11 +195,10 @@ for role in ["sensor", "actuator", "gateway"]:
     f = Path("examples", role + ".rs")
     add("Rust", "board", f, [(1, 1), (6, len(f.read_text().splitlines()))])
 f = Path("examples/board/mod.rs")
-board_lines = f.read_text().splitlines()
-reader = board_lines.index('extern "C" fn reader() {') + 1
-halt = board_lines.index("fn halt() -> ! {") + 1
-add("Rust", "board", f, [(1, reader - 1), (halt, len(board_lines))])
+add("Rust", "board", f)
 for path in [
+    "bindings/events.rs",
+    "bindings/gateway.rs",
     "platforms/bounds.rs",
     "platforms/irq.rs",
     "platforms/io.rs",

@@ -36,7 +36,7 @@ fn main() {
 with tempfile.TemporaryDirectory(dir="target") as path:
     root = Path(path)
     (root / "old.rs").write_bytes(snapshot()["src/wire.rs"])
-    (root / "new.rs").write_bytes(Path("components/services/src/wire.rs").read_bytes())
+    (root / "new.rs").write_bytes(Path("protocol/src/wire.rs").read_bytes())
     (root / "main.rs").write_text(driver)
     for fmt in (False, True):
         exe = root / "diff.exe"
