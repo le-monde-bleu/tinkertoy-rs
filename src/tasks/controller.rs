@@ -351,18 +351,32 @@ impl<
     where
         S: Handle<Kill> + Handle<Terminate>,
     {
+        self.kill_with(id, |_| {})
+    }
+    /// Finish properties after scheduler removal and before stack reuse.
+    pub fn kill_with(&mut self, id: usize, finish: impl Finalize<T>) -> Result<(), Failure>
+    where
+        S: Handle<Kill> + Handle<Terminate>,
+    {
         if self.get(id).is_none() {
             return Err(Failure::NotFound);
         }
         if self.current() == Some(id) {
-            return self.terminate();
+            return self.terminate_with(finish);
         }
         self.schedule
             .send(Kill(id))
             .map_err(|_| Failure::NotFound)?;
-        self.release(id)
+        self.release(id, finish)
     }
     pub fn terminate(&mut self) -> Result<(), Failure>
+    where
+        S: Handle<Terminate>,
+    {
+        self.terminate_with(|_| {})
+    }
+    /// Finish properties after scheduler removal and before stack reuse.
+    pub fn terminate_with(&mut self, finish: impl Finalize<T>) -> Result<(), Failure>
     where
         S: Handle<Terminate>,
     {
@@ -370,16 +384,16 @@ impl<
         self.schedule
             .send(Terminate)
             .map_err(|_| Failure::NotRunnable)?;
-        self.release(id)
+        self.release(id, finish)
     }
-    fn release(&mut self, id: usize) -> Result<(), Failure> {
+    fn release(&mut self, id: usize, finish: impl Finalize<T>) -> Result<(), Failure> {
         if self.state(id) != Some(State::Vacant) {
             return Err(Failure::NotRunnable);
         }
         let t = self.tasks[id].take().unwrap();
         t.retire(
             |_| {},
-            |_| {},
+            finish,
             |s: Recyclable<Allocation>| self.stacks.free(s.allocation).unwrap(),
         );
         self.refresh();

@@ -2,7 +2,7 @@
 
 ## 统一入口与平台选择
 
-五类角色共用同一个 system.toml。ARM 默认使用 thumbv7m-none-eabi 和 QEMU，IA-32 需要 i686-unknown-linux-gnu、rust-lld、Node 和 target/ia32 下的 v86 与 BIOS，可先执行 `python tools/ia32.py --build` 准备。下文原四个应用约定实现 App，新增 Pipeline 使用泛型函数 run。run 子命令通过标准输入输出传输原始二进制帧，自动化交互示例见 [platform20.py](../../tools/route_a/platform20.py)。
+六类角色共用同一配置入口。回收任务的 worker 接口、三张配置表及生命周期示例见 [R21 组装指南](R21.md)。ARM 默认使用 thumbv7m-none-eabi 和 QEMU，IA-32 需要 i686-unknown-linux-gnu、rust-lld、Node 和 target/ia32 下的 v86 与 BIOS，可先执行 `python tools/ia32.py --build` 准备。下文原四个应用约定实现 App，新增 Pipeline 使用泛型函数 run。run 子命令通过标准输入输出传输原始二进制帧，自动化交互示例见 [platform20.py](../../tools/route_a/platform20.py)。
 
 ~~~powershell
 python sdk/compose.py catalog

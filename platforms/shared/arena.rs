@@ -5,7 +5,16 @@ use core::{
     arch::asm,
     ptr::{addr_of_mut, null_mut},
 };
-use tinkertoy_rs::memory::{Aligner, Book, Constant, FreeList};
+use tinkertoy_rs::memory::{Aligner, Constant};
+#[cfg(not(heap_buddy))]
+use tinkertoy_rs::memory::{Book, FreeList};
+#[cfg(heap_buddy)]
+#[path = "buddy.rs"]
+mod buddy;
+#[cfg(heap_buddy)]
+type Index = buddy::Index;
+#[cfg(not(heap_buddy))]
+type Index = FreeList<20>;
 const CAP: usize = 1024;
 #[repr(C, align(8))]
 struct Arena {
@@ -13,7 +22,7 @@ struct Arena {
 }
 static mut DATA: Arena = Arena { _storage: [0; CAP] };
 struct State {
-    book: FreeList<20>,
+    book: Index,
     live: usize,
     peak: usize,
     calls: usize,
@@ -21,7 +30,7 @@ struct State {
     failed: usize,
 }
 static mut STATE: State = State {
-    book: FreeList::new(CAP),
+    book: Index::new(CAP),
     live: 0,
     peak: 0,
     calls: 0,
@@ -59,11 +68,21 @@ fn base() -> *mut u8 {
 #[inline(never)]
 extern "C" fn kmalloc(size: usize) -> *mut u8 {
     locked(|s| {
-        if let Some(b) = Constant::<8>::size(size).and_then(|n| s.book.take(n)) {
-            s.live += b.size();
+        let extent = Constant::<8>::size(size).and_then(|n| {
+            #[cfg(heap_buddy)]
+            {
+                s.book.take(n)
+            }
+            #[cfg(not(heap_buddy))]
+            {
+                s.book.take(n).map(|b| (b.offset(), b.size()))
+            }
+        });
+        if let Some((offset, len)) = extent {
+            s.live += len;
             s.peak = s.peak.max(s.live);
             s.calls = s.calls.wrapping_add(1);
-            base().wrapping_add(b.offset())
+            base().wrapping_add(offset)
         } else {
             s.failed = s.failed.wrapping_add(1);
             null_mut()

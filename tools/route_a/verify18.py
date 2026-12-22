@@ -2,13 +2,33 @@
 
 import csv, json, hashlib
 from attribute18 import OUT, TABLE, VARIANTS, exercise, stale, report
-from stage import R17, R18, R19, R20
+from stage import R17, R18, R19, R20, R21
 from verify16 import Replay
 from measure import ELFFile
 
 
 def rows(path):
     return list(csv.DictReader(path.read_text().splitlines()))
+
+
+def fifo_image(path):
+    # Rust symbol hashes can change when the crate gains a generic impl.
+    # Compare every load and all sections other than the symbol name table.
+    with path.open("rb") as f:
+        elf = ELFFile(f)
+        return (
+            elf.header["e_entry"],
+            [
+                (s.header, s.data())
+                for s in elf.iter_segments()
+                if s["p_type"] == "PT_LOAD"
+            ],
+            [
+                (s.name, s.header, s.data())
+                for s in elf.iter_sections()
+                if s.name != ".strtab"
+            ],
+        )
 
 
 def inspect(path, digest):
@@ -62,7 +82,11 @@ def main():
         w.writerow(["task", "flash", "static_ram", "msp", "max_task"])
         for a, b in zip(
             rows(
-                (R19 if OUT.parent == R20 else R18 if OUT.parent == R19 else R17)
+                (
+                    R20
+                    if OUT.parent == R21
+                    else R19 if OUT.parent == R20 else R18 if OUT.parent == R19 else R17
+                )
                 / "sdk/images.csv"
             ),
             rows(sdk / "images.csv"),
@@ -158,7 +182,12 @@ def main():
             assert seq == json.loads((folder / f"cpp{n}.json").read_bytes()) and len(
                 seq
             ) == 14 * int(n)
-            assert metrics["rust" + n]["sha256"] == metrics["pre" + n]["sha256"]
+            if OUT.parent == R21:
+                assert fifo_image(folder / f"rust{n}.elf") == fifo_image(
+                    folder / f"pre{n}.elf"
+                )
+            else:
+                assert metrics["rust" + n]["sha256"] == metrics["pre" + n]["sha256"]
         else:
             assert seq == [
                 [

@@ -3,14 +3,14 @@
 import csv, hashlib, json, socket, struct, subprocess as sp, sys, tempfile, shutil
 from contextlib import contextmanager
 from pathlib import Path
-from stage import R20
+from stage import R20, R21, OUT as STAGE
 from interaction16 import exercise, device, receive, message, layout, BASE, report
 from board import request, response
 from measure import ELFFile
 from verify16 import Replay
 from catalog import plan, SCHEMA
 
-OUT = R20 / "platforms"
+OUT = (R21 if STAGE == R21 else R20) / "platforms"
 CASES = (
     "pipeline",
     "pipeline-builtin",

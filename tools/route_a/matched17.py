@@ -26,8 +26,11 @@ def main():
                 "Cargo.lock",
                 "src",
                 "board.ld",
-                "examples",
-                "tools/route_a/interaction/client.rs",
+                *(
+                    ["platforms", "apps"]
+                    if os.getenv("ROUTE_R21")
+                    else ["examples", "tools/route_a/interaction/client.rs"]
+                ),
             ]
         )
         with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -54,7 +57,7 @@ edition = "2021"
 [workspace]
 [[bin]]
 name = "iot-image"
-path = {json.dumps((root/(legacy if root==old else ENTRY)[task]).as_posix())}
+path = {json.dumps((root/(legacy if root==old and not os.getenv("ROUTE_R21") else ENTRY)[task]).as_posix())}
 [profile.release]
 lto = true
 codegen-units = 1

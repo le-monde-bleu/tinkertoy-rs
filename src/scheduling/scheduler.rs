@@ -107,6 +107,14 @@ pub struct Linked<const N: usize, const L: usize> {
     queues: [Queue; L],
     links: [Option<usize>; N],
 }
+impl<const N: usize, const L: usize> Default for Linked<N, L> {
+    fn default() -> Self {
+        Self {
+            queues: [Queue::default(); L],
+            links: [None; N],
+        }
+    }
+}
 impl<const N: usize, const L: usize> Ready for Linked<N, L> {
     fn top(&self) -> Option<(usize, usize)> {
         self.queues
@@ -200,14 +208,7 @@ impl<const N: usize, const L: usize, const P: bool> Multi<N, L, P> {
 }
 impl<const N: usize, const L: usize, const P: bool, R: Rules> Multi<N, L, P, R> {
     pub fn with_rules(slice: u16, rules: R) -> Self {
-        Self::assemble(
-            slice,
-            rules,
-            Linked {
-                queues: [Queue::default(); L],
-                links: [None; N],
-            },
-        )
+        Self::assemble(slice, rules, Linked::default())
     }
 }
 impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Fits<N, L>> Multi<N, L, P, R, Q> {

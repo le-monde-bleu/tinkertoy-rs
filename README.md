@@ -1,6 +1,6 @@
 # Tinkertoy-RS
 
-[当前项目架构与验收](docs/route-a/ARCHITECTURE.md) · [五类应用](apps/) · [独立构件库](components/) · [统一配置入口](sdk/catalog.py) · [平台适配](platforms/)
+[当前项目架构与验收](docs/route-a/ARCHITECTURE.md) · [六类应用](apps/) · [R21 构件模型与 TOML](docs/route-a/R21.md) · [独立构件库](components/) · [统一配置入口](sdk/catalog.py) · [平台适配](platforms/)
 
 在仓库根目录用 `python sdk/compose.py catalog` 查看可选构件，用 `python sdk/compose.py plan apps/pipeline --platform ia32` 查看组装结果。目标可选 arm、ia32，默认 arm。
 

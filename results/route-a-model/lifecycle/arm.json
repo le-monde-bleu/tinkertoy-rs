@@ -1,0 +1,158 @@
+{
+  "full": {
+    "flash": 12765,
+    "static_ram": 256,
+    "kernel": 880,
+    "users": [
+      120,
+      136,
+      0,
+      0
+    ],
+    "sha256": "1a04ecacc159f3758295cec4b57be5a71041bfd29b1a0741987af1b2b2ea4a61",
+    "stacks": 4160,
+    "gap_before_msp": 1728,
+    "features": "",
+    "ram_sha256": "1ece7040cfbe8059c44ebac4de9c4c4a7d7c1ad957ecbf7a63353e49e5daa3d0"
+  },
+  "trim": {
+    "flash": 12745,
+    "static_ram": 248,
+    "kernel": 856,
+    "users": [
+      120,
+      136,
+      0,
+      0
+    ],
+    "sha256": "3b5fcf72693b117b09ac0b4b79854b2a5d23eb88f6f71151b4cca8440d783418",
+    "stacks": 4160,
+    "gap_before_msp": 1736,
+    "features": "clockless",
+    "ram_sha256": "10a37b66ad232110cfde30e8558fa2d64b9ab0a9694fde34e9b2f8c95219e520"
+  },
+  "fifo": {
+    "flash": 12961,
+    "static_ram": 184,
+    "kernel": 612,
+    "users": [
+      120,
+      136,
+      0,
+      0
+    ],
+    "sha256": "dece0417e17311bc2d3a50664e737847c404ca4df776a52d15a9bf6b67f08d54",
+    "stacks": 4160,
+    "gap_before_msp": 1800,
+    "features": "fifo-arm",
+    "ram_sha256": "b55d9a21da5b0eea7f04aefc3e9d12507c50701f7cc48a941dfa42606fe85dce"
+  },
+  "flat": {
+    "flash": 12901,
+    "static_ram": 168,
+    "kernel": 580,
+    "users": [
+      120,
+      136,
+      0,
+      0
+    ],
+    "sha256": "759fcafb671b79c7eb6fff2bf1343056ac4a9e40a7098b102952131813c789aa",
+    "stacks": 4160,
+    "gap_before_msp": 1816,
+    "features": "flat-arm",
+    "ram_sha256": "251618140837651b3d0998753b792c30d4d60acf876dae7c2a06514e828bcc8c"
+  },
+  "dynamic": {
+    "flash": 23254,
+    "static_ram": 1452,
+    "kernel": 852,
+    "users": [
+      128,
+      136,
+      0,
+      0
+    ],
+    "sha256": "829d97dc5aa163708917d43628b9537e3fab0196b00cb42b3b5c9a515ca4cc01",
+    "stacks": 4160,
+    "gap_before_msp": 528,
+    "heap": {
+      "empty": [
+        0,
+        208,
+        5,
+        5,
+        0
+      ],
+      "drop": [
+        0,
+        208,
+        5,
+        5,
+        0
+      ],
+      "after6": [
+        0,
+        208,
+        53,
+        53,
+        0
+      ],
+      "swap": [
+        0,
+        208,
+        8,
+        8,
+        0
+      ]
+    },
+    "features": "dynamic-arm,clockless",
+    "ram_sha256": "a101f60efdc2041822c7b378c236b6617d605da89a6e8c0bd922b7ff0dffeec4"
+  },
+  "retained": {
+    "flash": 23262,
+    "static_ram": 1452,
+    "kernel": 836,
+    "users": [
+      128,
+      136,
+      0,
+      0
+    ],
+    "sha256": "4cfcd111c2eb150dfa647598e0631ffc0f967212fd236a1a9f2e0c9693e84c2e",
+    "stacks": 4160,
+    "gap_before_msp": 528,
+    "heap": {
+      "empty": [
+        208,
+        208,
+        5,
+        0,
+        0
+      ],
+      "drop": [
+        0,
+        208,
+        5,
+        5,
+        0
+      ],
+      "after6": [
+        208,
+        208,
+        10,
+        5,
+        0
+      ],
+      "swap": [
+        0,
+        208,
+        5,
+        5,
+        0
+      ]
+    },
+    "features": "retain-arm,clockless",
+    "ram_sha256": "c1220604abf981ccce261b797f8be691e984450571622d720e26a4c30606c4cc"
+  }
+}

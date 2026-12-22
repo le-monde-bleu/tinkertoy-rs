@@ -1,0 +1,10 @@
+build,actuator,monitor,dry,wet_ack,empty,svc
+manual,actuator>svc>app,monitor>svc>app,pass,pass,pass,n/a
+manual,actuator>svc>app+editor,monitor>svc>app+editor,pass,pass,pass,n/a
+manual,actuator>svc>app+admin,monitor>svc>app+admin,pass,pass,pass,n/a
+auto,actuator>svc>app,monitor>svc>app,pass,pass,pass,n/a
+auto,actuator>svc>app+editor,monitor>svc>app+editor,pass,pass,pass,n/a
+auto,actuator>svc>app+admin,monitor>svc>app+admin,pass,pass,pass,n/a
+test,actuator>svc>app,monitor>svc>app,pass,pass,pass,pass
+test,actuator>svc>app+editor,monitor>svc>app+editor,pass,pass,pass,pass
+test,actuator>svc>app+admin,monitor>svc>app+admin,pass,pass,pass,pass

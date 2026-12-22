@@ -3,19 +3,23 @@
 import csv, hashlib, json, platform, subprocess as sp, sys, gzip
 from pathlib import Path
 import io, re, zipfile
-from stage import R18, R19, R20, OUT
+from stage import R18, R19, R20, R21, OUT, BASE
 from trace19 import ROOT, CASES, IRQ, summarize, segments
 
 from measure import ELFFile
 
-REFACTOR = OUT == R20
+REFACTOR = OUT in (R20, R21)
 ARCHIVE, PREVIOUS = (R20, R19) if REFACTOR else (R19, R18)
+if OUT == R21:
+    ARCHIVE, PREVIOUS = R21, R20
 PAPER = ARCHIVE / "paper"
 PIN = (
     "42d8a695bdc4b6ababe2c19547e84f0f19a05b09"
     if REFACTOR
     else "ebb4d865347d8163c8aa159064131ad084471675"
 )
+if OUT == R21:
+    PIN = BASE
 CHECK = "--check" in sys.argv
 
 
@@ -228,6 +232,7 @@ def run():
         attribution=3,
         repeat=1,
         exceptions=1,
+        **({"model": 2} if ARCHIVE == R21 else {}),
         **({"extension": 1, "platforms": 1} if REFACTOR else {}),
     ).items():
         assert [r["exit"] for r in csvrows(ARCHIVE / (group + "-run.csv"))] == [
@@ -299,6 +304,33 @@ def run():
         "arch role before_file after_file before_static_or_loaded after_static_or_loaded same_image",
         images,
     )
+    if ARCHIVE == R21:
+        delta = []
+        for a, b in zip(
+            csvrows(PREVIOUS / "platforms/matrix.csv"),
+            csvrows(ARCHIVE / "platforms/matrix.csv"),
+            strict=True,
+        ):
+            assert all(a[k] == b[k] for k in ("case", "arch", "frames"))
+            path = Path("platforms") / a["arch"] / a["case"] / "system.toml"
+            assert (PREVIOUS / path).read_text() == (ARCHIVE / path).read_text()
+            delta.append(
+                [
+                    b["case"],
+                    b["arch"],
+                    *[
+                        int(b[k]) - int(a[k]) if b[k] else ""
+                        for k in ("file_B", "static_or_loaded_B", "msp", "task_max")
+                    ],
+                    int(a["sha256"] == b["sha256"]),
+                ]
+            )
+        assert len(delta) == 20
+        table(
+            PAPER / "platform-delta.csv",
+            "case arch file_B static_or_loaded_B msp task_max same_elf",
+            delta,
+        )
     compare_sections()
     layouts()
     manifests()

@@ -2,9 +2,9 @@
 
 import csv, gzip, itertools, json, shutil, struct, sys
 from pathlib import Path
-from stage import R19, R20, OUT
+from stage import R19, R20, R21, OUT
 
-ARCHIVE = R20 if OUT == R20 else R19
+ARCHIVE = R21 if OUT == R21 else R20 if OUT == R20 else R19
 from verify16 import Replay
 from board import device, receive, message
 from measure import BASE, layout

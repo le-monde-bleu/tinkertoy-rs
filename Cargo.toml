@@ -19,7 +19,7 @@ retain-arm = ["dynamic-arm"]
 [dependencies]
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(route_fixed)', 'cfg(route_replace)', 'cfg(route_test)', 'cfg(route_interaction)', 'cfg(app_monitor)', 'cfg(app_actuator)', 'cfg(app_gateway)', 'cfg(app_sampler)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(heap_buddy)', 'cfg(route_fixed)', 'cfg(route_replace)', 'cfg(route_test)', 'cfg(route_interaction)', 'cfg(app_monitor)', 'cfg(app_actuator)', 'cfg(app_gateway)', 'cfg(app_sampler)'] }
 
 [profile.release]
 opt-level = 's'

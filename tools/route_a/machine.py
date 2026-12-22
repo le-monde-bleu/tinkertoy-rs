@@ -55,11 +55,16 @@ def build(stage, dest):
     with tempfile.TemporaryDirectory(dir="target") as folder:
         wd = Path(folder)
         if stage == "before":
-            raw = sp.check_output(["git", "archive", "--format=zip", BASE, *FILES])
+            old_files = (
+                [*FILES[:4], "platforms", "apps", "tools/ia32.py"]
+                if OUT == archive_stage.R21
+                else FILES
+            )
+            raw = sp.check_output(["git", "archive", "--format=zip", BASE, *old_files])
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 z.extractall(wd)
         else:
-            for name in [*FILES[:4],"platforms","apps", "tools/ia32.py"]:
+            for name in [*FILES[:4], "platforms", "apps", "tools/ia32.py"]:
                 dst = wd / name
                 dst.parent.mkdir(exist_ok=True, parents=True)
                 if Path(name).is_dir():

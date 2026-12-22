@@ -1,5 +1,14 @@
 # Tinkertoy Rust 复现追踪
 
+## 路线 A R21 · 统一构件模型与底层 TOML 组装
+
+2026-12-22，基线 R20 `49097d2`。见[设计、异常处理与测量](docs/route-a/R21.md)、[原始数据](results/route-a-model/)和[安全不变量 M1–M6](docs/route-a/INVARIANTS.md)。
+
+- 六种角色共用依赖和状态所有权模型。新增 lifecycle 配方，组装任务栈分配器、全局堆、就绪队列、调度策略、事件处理、属性、初始化和终结机制。保留平台固定栈布局及原角色配置边界。
+- ARM QEMU 和 IA-32 v86 共 15 对新配方通过。静态与反馈调度在时间片到期后产生不同次序，两平台一致。拒绝 20 个反例。完整回归 59 条命令通过。
+- R20 同配置 194 项中 188 项未变。IA-32 dynamic、lifecycle、retained 文件分别变化 −168、−16、+184 B，ARM 对照资源值不变。新配方中伙伴树用于任务栈和用于全局堆的开销方向相反。
+- 复核入口为 `python tools/route_a/regress15.py --r21 check`。新配方采用确定性 Tick，未验证异步抢占延迟和实板行为。
+
 ## 路线 A R20 · 统一平台与构件组装
 
 基线为已推送的 R19 42d8a69。见[架构与复现](docs/route-a/ARCHITECTURE.md)、[开发指南](docs/route-a/DEVELOPER.md)、[原始数据](results/route-a-architecture/)和[安全不变量](docs/route-a/INVARIANTS.md)。

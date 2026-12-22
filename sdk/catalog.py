@@ -2,10 +2,12 @@
 
 from pathlib import Path
 import json, re, tomllib, os
+import component_model as model
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = "thumbv7m-none-eabi"
 ROLES = {
+    "lifecycle": "platforms/arm/configured.rs",
     "pipeline": "platforms/arm/pipeline.rs",
     "monitor": "platforms/arm/sensor.rs",
     "actuator": "platforms/arm/actuator.rs",
@@ -13,6 +15,7 @@ ROLES = {
     "sampler": "platforms/arm/sampler.rs",
 }
 SCHEMA = {
+    "lifecycle": model.SCHEMA,
     "pipeline": {
         "registry": ("dense", "sparse"),
         "controller": ("dynamic", "fixed"),
@@ -48,6 +51,10 @@ def config(path):
     role = c.get("role")
     if not isinstance(role, str) or role not in ROLES:
         raise ValueError("role: choose " + ", ".join(ROLES))
+    if role == "lifecycle":
+        model.validate(c)
+        package(path)
+        return c
     fields = SCHEMA[role]
     extra = c.keys() - fields.keys() - {"role"}
     if role == "sampler" and c.get("pool") == "external":
@@ -74,15 +81,6 @@ def config(path):
         v = c.get(k)
         if type(v) is not type(choices[0]) or v not in choices:
             raise ValueError(f"{role}.{k}: expected one of {choices}, got {v!r}")
-    if (
-        role == "sampler"
-        and c["shared"]
-        and c["buffers"] == 2
-        and c["protocol"] != "Tagged"
-    ):
-        raise ValueError(
-            "sampler.protocol: overlapping clients require wire tags (Tagged)"
-        )
     package(path)
     return c
 
@@ -112,28 +110,34 @@ def endpoint(q, p, m, b):
 
 def plan(path, platform):
     c = config(path)
-    role = c["role"]
+    nodes = model.components(c, platform)
+    graph = {n["provides"]: n for n in nodes}
+    selected = {k: v["implementation"] for k, v in graph.items()}
+    role = selected["application"]
     flags = ["app_" + role]
     if platform == "ia32":
         flags.append(role)
-    if c.get("registry") in ("fixed", "replace"):
-        flags.append("route_" + c["registry"])
+    if selected.get("registry") in ("fixed", "replace"):
+        flags.append("route_" + selected["registry"])
     deps = {}
     link = ""
     if role == "sampler":
         flags.append("route_interaction")
         storage = "tinkertoy_rs::modules::Slots"
-        if c["pool"] == "external":
-            deps["backend"] = str((path / c["backend"]).resolve())
+        if selected["pool"] == "external":
+            deps["backend"] = str((path / graph["pool"]["path"]).resolve())
             storage = "backend::Storage"
         link = f"type Storage={storage};\n" + endpoint(
-            c["queue"], c["protocol"], c["shared"], c["buffers"]
+            selected["queue"],
+            selected["protocol"],
+            graph["protocol"]["resources"]["shared"],
+            graph["protocol"]["resources"]["buffers"],
         )
     if role == "pipeline":
-        bits = [c[k] == v[1] for k, v in SCHEMA[role].items()]
+        bits = [selected[k] == v[1] for k, v in SCHEMA[role].items()]
         for name, field, on in zip(MODULES, SCHEMA[role], bits, strict=True):
             if on:
-                override = c.get("backends", {}).get(field)
+                override = graph[field].get("path")
                 location = (
                     ROOT / "components" / name if override is None else path / override
                 )
@@ -141,15 +145,26 @@ def plan(path, platform):
                 deps[name] = str(location.resolve())
         r, t, s, f, b = module_types(bits)
         link = f"fn pipeline()->u8{{application::run::<{r},{f},{b},{t}<{s}>>()}}\n"
+    features = ["fmt-http"] if selected.get("formatter") == "fmt" else []
+    entry = ROLES[role] if platform == "arm" else "platforms/ia32/apps.rs"
+    if role == "lifecycle":
+        entry = f"platforms/{platform}/configured.rs"
+        link = model.generate(nodes)
+        if selected["queue"] == "sparse":
+            flags.append('feature="alloc"')
+            features.append("alloc")
+            if selected["heap"] == "buddy":
+                flags.append("heap_buddy")
     return dict(
+        components=nodes,
         platform=platform,
         target=TARGETS[platform],
         role=role,
         config=c,
-        entry=ROLES[role] if platform == "arm" else "platforms/ia32/apps.rs",
+        entry=entry,
         linker="board.ld" if platform == "arm" else "platforms/ia32/link.ld",
         flags=flags,
         dependencies=deps,
         assembly=link,
-        features=["fmt-http"] if c.get("formatter") == "fmt" else [],
+        features=features,
     )

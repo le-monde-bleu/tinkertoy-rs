@@ -9,7 +9,10 @@ R17 = Path("results/2026-12-22-developer")
 R18 = Path("results/2026-12-22-attribution")
 R19 = Path("results/2026-12-22-delivery")
 R20 = Path("results/route-a-architecture")
-if os.getenv("ROUTE_R20"):
+R21 = Path("results/route-a-model")
+if os.getenv("ROUTE_R21"):
+    OUT, PRIOR, BASE = R21, R20, "49097d22a5f4789f5306d4e77e1b1578316e5348"
+elif os.getenv("ROUTE_R20"):
     OUT, PRIOR, BASE = R20, R19, "42d8a695bdc4b6ababe2c19547e84f0f19a05b09"
 elif os.getenv("ROUTE_R19"):
     OUT, PRIOR, BASE = R19, R18, "ebb4d865347d8163c8aa159064131ad084471675"
@@ -21,8 +24,16 @@ else:
     OUT, PRIOR, BASE = R16, R15, "4b5c5ac7cea6c93f26a202a4402544eceb6e86fa"
 
 # Direct script entry points default to their first supported archive.
-SDK_STAGE = 20 if OUT == R20 else 19 if OUT == R19 else 18 if OUT == R18 else 17
-SDK_ROOT, SDK_PRIOR = {17: (R17, R16), 18: (R18, R17), 20: (R20, R19), 19: (R19, R18)}[
-    SDK_STAGE
-]
-ATTR_ROOT = R20 if OUT == R20 else R19 if OUT == R19 else R18
+SDK_STAGE = (
+    21
+    if OUT == R21
+    else 20 if OUT == R20 else 19 if OUT == R19 else 18 if OUT == R18 else 17
+)
+SDK_ROOT, SDK_PRIOR = {
+    21: (R21, R20),
+    17: (R17, R16),
+    18: (R18, R17),
+    20: (R20, R19),
+    19: (R19, R18),
+}[SDK_STAGE]
+ATTR_ROOT = R21 if OUT == R21 else R20 if OUT == R20 else R19 if OUT == R19 else R18

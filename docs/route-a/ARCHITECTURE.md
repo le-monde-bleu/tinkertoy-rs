@@ -1,5 +1,7 @@
 # R20 统一构件、平台与应用组装
 
+后续 [R21 统一构件模型](R21.md) 增加第六种角色 lifecycle，并让六种角色共用带状态所有权和依赖约束的构件图。下文保留 R20 基线。
+
 分支 research/route-a，基线 [R19 42d8a69](https://github.com/le-monde-bleu/tinkertoy-rs/commit/42d8a695bdc4b6ababe2c19547e84f0f19a05b09)。R20 是本轮架构重构的回归编号。[开发指南](DEVELOPER.md) · [原始归档](../../results/route-a-architecture/) · [安全不变量](INVARIANTS.md)
 
 ## 从应用入口看组装
