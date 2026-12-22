@@ -8,8 +8,23 @@ use tinkertoy_rs::{
     scheduler::{Event, Multi},
     task::{Call, X86Call, X86Frame},
 };
-global_asm!(include_str!("boot.s"), options(raw));
+global_asm!(
+    include_str!("../platforms/ia32/boot.s"),
+    include_str!("probe.s"),
+    include_str!("../platforms/ia32/traps.s"),
+    options(raw)
+);
+#[path = "../platforms/ia32/mod.rs"]
+mod cpu;
+#[path = "../platforms/io.rs"]
+#[allow(dead_code)]
+mod io;
+#[path = "../boards/pc/mod.rs"]
+#[allow(dead_code)]
 mod pc;
+use cpu::stop;
+use io::Serial;
+
 use pc::*;
 extern "C" {
     static stack_a_top: u8;
@@ -60,7 +75,8 @@ static mut CPU: MaybeUninit<Cpu> = MaybeUninit::uninit();
 #[no_mangle]
 unsafe extern "C" fn setup(second: u32) {
     // SAFETY: assembly calls setup once before LIDT.
-    unsafe { configure() };
+    unsafe { cpu::configure() };
+    pc::configure();
     let initial = initial_cpu(second);
     unsafe { addr_of_mut!(CPU).write(MaybeUninit::new(initial)) }
 }
@@ -81,7 +97,7 @@ unsafe extern "C" fn route(address: u32, vector: u32) -> u32 {
     // dereference an error-code frame as a normal saved context.
     let cpu = unsafe { (*addr_of_mut!(CPU)).assume_init_mut() };
     match vector {
-        32 | 255 => dispatch(cpu, unsafe { &mut *(address as *mut X86Frame) }, vector),
+        pc::TIMER | cpu::SVC => dispatch(cpu, unsafe { &mut *(address as *mut X86Frame) }, vector),
         _ => other_interrupt(cpu, address, vector),
     }
 }
@@ -91,24 +107,24 @@ fn other_interrupt(cpu: &mut Cpu, address: u32, vector: u32) -> u32 {
             write(b"TRAP ");
             return address;
         }
-        36 => {
-            if input(0x3fd) & 1 != 0 && input(0x3f8) == b'Z' {
+        pc::UART_VECTOR => {
+            if Com.read() == Some(b'Z') {
                 cpu.received = true;
             }
-            out(0x20, 32);
+            ack();
             return address;
         }
 
         33..=47 => {
             if vector >= 40 {
-                out(0xa0, 32)
+                ack_slave()
             }
-            out(0x20, 32);
+            ack();
             return address;
         }
         _ => {
             write(b"FAULT ");
-            out(0x3f8, vector as u8 + 64);
+            Com.write(&[vector as u8 + 64]);
             stop()
         }
     }
@@ -119,7 +135,7 @@ fn dispatch(cpu: &mut Cpu, frame: &mut X86Frame, vector: u32) -> u32 {
     cpu.saved[id] = address;
 
     let event = if vector == 32 {
-        out(0x20, 32);
+        ack();
         cpu.ticks = cpu.ticks.wrapping_add(1);
         Event::Tick
     } else {
@@ -150,7 +166,7 @@ fn dispatch(cpu: &mut Cpu, frame: &mut X86Frame, vector: u32) -> u32 {
                     let format = list.word()?;
                     let next = list.word()?;
                     let fmt = list.string(format, None)?;
-                    kvprintf(fmt, &mut List { base, bytes, next }, |b| out(0x3f8, b))
+                    kvprintf(fmt, &mut List { base, bytes, next }, |b| Com.write(&[b]))
                         .ok()
                         .map(|n| n as u32)
                 })()

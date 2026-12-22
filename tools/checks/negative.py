@@ -3,8 +3,9 @@
 import sys, subprocess as sp, tempfile, json
 from pathlib import Path
 
-sys.path.insert(0,"tools")
+sys.path.insert(0, "tools")
 from workspace import library
+
 prefix = """
 use tinkertoy_rs::{
     controller::Controller, events::Registry, heap::Heap, runtime::Workers,
@@ -14,7 +15,14 @@ use tinkertoy_rs::{
 type Tasks = Controller<FreeList<2>,Exact,2,2,true>;
 fn tasks() -> Tasks {Controller::new(Allocator::new(FreeList::new(128)),1)}
 """
+prefix += '#[path = "platforms/irq.rs"] mod irq;\n'
 cases = [
+    (
+        "IRQ collision",
+        "let _=irq::decode::<11,15,22>(22);",
+        "let _=irq::decode::<11,15,15>(15);",
+        "E0080",
+    ),
     ("events", "Registry::<4>::new([1;4]);", "Registry::<0>::new([]);", "E0080"),
     ("levels", "Multi::<2,2,true>::new(1);", "Multi::<2,0,true>::new(1);", "E0080"),
     (

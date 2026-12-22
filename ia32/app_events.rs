@@ -101,8 +101,8 @@ impl State {
         sp
     }
     pub fn receive(&mut self, sp: usize) -> usize {
-        while input(0x3fd) & 1 != 0 {
-            self.buf[self.pos] = input(0x3f8);
+        while let Some(byte) = Com.read() {
+            self.buf[self.pos] = byte;
             self.pos += 1;
             if self.pos == 8 {
                 self.pos = 0;

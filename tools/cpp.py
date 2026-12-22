@@ -17,8 +17,10 @@ def exe(name):
 ref = Path("target/ref")
 fixed = "--resume-idle" in sys.argv
 uart = "--uart" in sys.argv
-if (fixed or uart) and ("--demo" in sys.argv or "--eval" in sys.argv):
-    raise ValueError("patches require the normal build")
+if (fixed or uart) and (
+    "--eval" in sys.argv or ("--demo" in sys.argv and not (fixed and uart))
+):
+    raise ValueError("use both corrections for demo, none for eval")
 
 
 def patch_uart(header):
@@ -97,6 +99,8 @@ if uart:
     out = Path("target/cpp-uart-idle" if fixed else "target/cpp-uart")
 elif fixed:
     out = Path("target/cpp-fixed")
+if demo and uart:
+    out = Path("target/demo-corrected")
 out.mkdir(exist_ok=True)
 cpu = ["-mthumb", "-mcpu=cortex-m3", "-march=armv7-m"]
 dirs = [

@@ -5,9 +5,11 @@ from collections import Counter
 from pathlib import Path
 
 import sys
-sys.path.insert(0,"tools")
+
+sys.path.insert(0, "tools")
 from workspace import library
-OUT = Path("results/architecture-p1/audit")
+
+OUT = Path("results/architecture-p2/audit")
 TOOLS = Path("tools/audit")
 seen = {}
 rows = []
@@ -174,15 +176,19 @@ for folder in [
     "Kernel-Gateway/Sources",
 ]:
     cpp("board", folder)
-for f in sorted(p for root in ["src","components","foundation","interfaces"] for p in Path(root).rglob("*.rs")):
+for f in sorted(
+    p
+    for root in ["src", "components", "foundation", "interfaces"]
+    for p in Path(root).rglob("*.rs")
+):
     if f.name == "monitor.rs":
         continue
     if f.name == "task.rs":
         add("Rust", "core", f, [(1, 101), (135, len(f.read_text().splitlines()))])
     elif f.name == "wire.rs":
         add("Rust", "board", f, [(4, 20), (35, 42)])
-    elif f.name == "lib.rs" and f.parent==Path("src"):
-        add("Rust", "core", f, [(1, len(f.read_text().splitlines())-1)])
+    elif f.name == "lib.rs" and f.parent == Path("src"):
+        add("Rust", "core", f, [(1, len(f.read_text().splitlines()) - 1)])
     else:
         add("Rust", "support" if f.name == "print.rs" else "core", f)
 for role in ["sensor", "actuator", "gateway"]:
@@ -190,15 +196,24 @@ for role in ["sensor", "actuator", "gateway"]:
     add("Rust", "board", f, [(1, 1), (6, len(f.read_text().splitlines()))])
 f = Path("examples/board/mod.rs")
 board_lines = f.read_text().splitlines()
-idle = board_lines.index('pub(super) extern "C" fn idle() -> ! {') + 1
-halt = board_lines.index('fn halt() -> ! {') + 1
-add("Rust", "board", f, [(1, idle - 1), (halt, len(board_lines))])
-add("Rust", "board", "examples/board/switch.s")
-add("Rust", "board", "examples/board/arena.rs")
+reader = board_lines.index('extern "C" fn reader() {') + 1
+halt = board_lines.index("fn halt() -> ! {") + 1
+add("Rust", "board", f, [(1, reader - 1), (halt, len(board_lines))])
+for path in [
+    "platforms/bounds.rs",
+    "platforms/irq.rs",
+    "platforms/io.rs",
+    "platforms/cortex_m3/mod.rs",
+    "platforms/cortex_m3/mask.rs",
+    "platforms/cortex_m3/switch.s",
+    "boards/lm3s811/mod.rs",
+    "platforms/arena.rs",
+]:
+    add("Rust", "board", path)
 
 for role in ("Moisture", "Actuator", "Gateway"):
     add("C++", "linker", f"target/ref/Kernel-{role}/Kernel.ld")
-add("Rust", "linker", "board.ld")
+add("Rust", "linker", "boards/lm3s811/link.ld")
 
 
 def probes():
@@ -244,7 +259,11 @@ def probes():
     cpp.update(values(exe))
     exe = out / ("rust_cases" + ext)
     run(
-        ["rustc","--edition=2021",TOOLS/"cases.rs",*library([]),
+        [
+            "rustc",
+            "--edition=2021",
+            TOOLS / "cases.rs",
+            *library([]),
             "-o",
             exe,
         ]

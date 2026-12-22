@@ -60,7 +60,8 @@ def wait_gateway(proc, image):
         (idle,) = [
             sym
             for sym in table.iter_symbols()
-            if "5board4idle" in sym.name and sym["st_info"]["type"] == "STT_FUNC"
+            if (sym.name == "tt_idle" or "5board4idle" in sym.name)
+            and sym["st_info"]["type"] == "STT_FUNC"
         ]
         lo = idle["st_value"] & ~1
         hi = lo + idle["st_size"]
@@ -116,10 +117,17 @@ def device(version, role, console=None, probe=None, *, rust_gateway=False):
         if hasattr(probe, "icount"):
             args += ["-icount", probe.icount]
         elif (role == "monitor" and version not in ("eval", "stack-exp")) or (
-            role == "actuator" and version == "demo"
+            role == "actuator" and version in ("demo", "demo-corrected")
         ):
             args += ["-icount", "shift=3,sleep=off"]
-        if version in ("cpp", "cpp-fixed", "cpp-uart", "cpp-uart-idle", "demo"):
+        if version in (
+            "cpp",
+            "cpp-fixed",
+            "cpp-uart",
+            "cpp-uart-idle",
+            "demo",
+            "demo-corrected",
+        ):
             _, _, kernel, _ = layout(image)
             marker = image.with_suffix(".marker")
             marker.write_bytes(b"\xa5" * (8192 - kernel[0]))
@@ -212,7 +220,7 @@ def event(sock, expected, strict=False):
 
 
 def irrigation(version):
-    strict = version == "cpp-uart-idle"
+    strict = version in ("cpp-uart-idle", "demo-corrected", "rust")
     with device(version, "actuator") as a, device(version, "monitor") as m:
         for kind, sock in enumerate([m, a]):
             sock.settimeout(35)

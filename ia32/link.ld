@@ -1,9 +1,1 @@
-ENTRY(_start)
-SECTIONS {
- . = 0x100000;
- .text : { KEEP(*(.multiboot)) *(.text .text.*) }
- .rodata : { *(.rodata .rodata.*) }
- .data : { *(.data .data.*) }
- .bss : { *(.bss .bss.*) }
- /DISCARD/ : { *(.eh_frame*) *(.comment) }
-}
+INCLUDE boards/pc/link.ld

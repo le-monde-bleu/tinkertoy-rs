@@ -20,7 +20,10 @@ out = Path(
 )
 if "--p1" in sys.argv:
     out = Path("results/architecture-p1/after/lifecycle")
-    out.mkdir(parents=True,exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+if "--p2" in sys.argv:
+    out = Path("results/architecture-p2/after/lifecycle")
+    out.mkdir(parents=True, exist_ok=True)
 rows = {}
 for name, features in [
     ("full", ""),
@@ -46,7 +49,7 @@ for name, features in [
         ]
         if features:
             cmd += ["--features", features]
-        sp.run(cmd + ["--", "-C", "link-arg=-Tboard.ld"], check=True)
+        sp.run(cmd + ["--", "-C", "link-arg=-Tboards/lm3s811/link.ld"], check=True)
         image = root / (name + ".elf")
         shutil.copyfile("target/thumbv7m-none-eabi/release/examples/lifecycle", image)
         with device("round12", name) as sock:

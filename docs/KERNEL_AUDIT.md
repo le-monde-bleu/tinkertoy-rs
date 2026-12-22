@@ -76,11 +76,11 @@
 |---|---|
 | [TinkerLibrary](https://github.com/0xTinkertoy/TinkerLibrary/tree/c849f0b402e4015ecae6e7c0bfa1017c982d87ef/TinkerLibrary) 类型、内存、数值工具 | Rust 使用固定宽度整数、切片、字节序转换、位运算等完成所用路径。原版 ByteSwapper、StaticBitVector、ClosedRange、LinkedList 等没有一对一的通用接口。Rust Fast 用 trailing_zeros 找空位，不能从这一处推断完整实现了原版全部位向量操作。 |
 | Print、Debug、BytesPrinter | [kvprintf](../components/services/src/print.rs) 的整数、进制、宽度、精度、字符串和指针子集通过 ARM 输出对照。Rust 有 4096 字节限制和参数地址检查，未提供同名 sprintf/snprintf/vsnprintf C 接口和完整调试宏、字节转储体系。原版 Print.h 默认也禁用浮点、指数和 long long。普通 cpp 镜像又把 kvprintf 宏置空，打印功能应以原版 demo 或 Print.c 探针比较。 |
-| [Architecture/ARM](https://github.com/0xTinkertoy/Architecture/tree/72dc2001db8a540cd04f89c7f0a62dc608892fac/ARM)、Runtime、Bootloader | [switch.s](../examples/board/switch.s) 加 [板级模块](../examples/board/mod.rs) 验证了复位、SVC、MSP/PSP 和异常返回。原版有 RAM 向量表、VTOR 迁移和运行期注册/注销。Rust 固定链接向量，故障入口自旋，未提供原版动态 ISR 接口或 C++ 全局构造析构链。 |
+| [Architecture/ARM](https://github.com/0xTinkertoy/Architecture/tree/72dc2001db8a540cd04f89c7f0a62dc608892fac/ARM)、Runtime、Bootloader | [switch.s](../platforms/cortex_m3/switch.s) 加 [板级模块](../examples/board/mod.rs) 验证了复位、SVC、MSP/PSP 和异常返回。原版有 RAM 向量表、VTOR 迁移和运行期注册/注销。Rust 固定链接向量，故障入口自旋，未提供原版动态 ISR 接口或 C++ 全局构造析构链。 |
 | Monitor | 周期采样、干湿转换、优先级事件、处理器重绑通过。C++ 以控制块地址比较优先级，Rust 使用事件 ID，等价依赖表顺序。Rust 限制可注册入口并新增注销。原版 0–5、15、22 的路径有对应实现，UART 半帧处理故意改为非阻塞。 |
 | Actuator | 协作 FIFO、开关阀、缺水告警与补水确认通过。C++ 映射 1–7、22，Rust 额外支持 0、12。原版重复创建空闲上下文与 UART 空中断等待均不作为需要保留的行为。 |
 | Gateway | 三个翻译线程、一个空闲线程、分段阻塞接收与计数返回通过。服务 3–5、异常 22 有对应实现。Rust 拒绝越界或零长接收，按等待者屏蔽 RX，避免清除仍含数据的中断。用户态协议翻译不计入本次内核规模。 |
-| IA-32 补充检查 | 原版 Architecture/x86 含描述符、GDT、IDT、端口 I/O 与系统调用。Rust [应用入口](../ia32/apps.rs)、[硬件配置](../ia32/pc.rs)、[独立内核实验](../ia32/kernel.rs)覆盖启动、int 255、定时器、串口和独立跨特权级演示。应用本身仍同特权级，未证明原版架构库全部接口等价。这部分不混入 ARM 计数。 |
+| IA-32 补充检查 | 原版 Architecture/x86 含描述符、GDT、IDT、端口 I/O 与系统调用。Rust [应用入口](../ia32/apps.rs)、[硬件配置](../boards/pc/mod.rs)、[独立内核实验](../ia32/kernel.rs)覆盖启动、int 255、定时器、串口和独立跨特权级演示。应用本身仍同特权级，未证明原版架构库全部接口等价。这部分不混入 ARM 计数。 |
 
 ## 3. 九组双端对照
 

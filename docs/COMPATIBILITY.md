@@ -34,7 +34,7 @@
 
 ### 回归中发现的 IA-32 问题
 
-首次 v86 输出停在 `TRAP A>B>A:42 PANIC`。A 唤醒 B 后，[boot.s](../ia32/boot.s) 才执行 sti。改为同级立即抢占后，B 在第一次 PIT 中断前执行服务 4，[内核](../ia32/kernel.rs) 要求 ticks 大于零，触发 panic。这个演示只有一个优先级，改用 Multi<2,1,false> 让唤醒只入队，时间片仍为 1，由 PIT 触发切换。保留原断言和串口判据。修复后观察到 `TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS`。跨特权级验证仅针对该演示。
+首次 v86 输出停在 `TRAP A>B>A:42 PANIC`。A 唤醒 B 后，[boot.s](../platforms/ia32/boot.s) 才执行 sti。改为同级立即抢占后，B 在第一次 PIT 中断前执行服务 4，[内核](../ia32/kernel.rs) 要求 ticks 大于零，触发 panic。这个演示只有一个优先级，改用 Multi<2,1,false> 让唤醒只入队，时间片仍为 1，由 PIT 触发切换。保留原断言和串口判据。修复后观察到 `TRAP A>B>A:42 PIT EXIT R3:43 RX? IRQ4 PASS`。跨特权级验证仅针对该演示。
 
 ## 测试与复算
 

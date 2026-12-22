@@ -10,12 +10,13 @@ def script(name, *args):
     sp.run([sys.executable, "tools/" + name + ".py", *args], check=True, timeout=300)
 
 
+corrected = "--corrected" in sys.argv
 if "--built" not in sys.argv:
-    script("cpp", "--demo")
+    script("cpp", "--demo", *(["--uart", "--resume-idle"] if corrected else []))
     script("build", "--probes")
     script("build", "--stack-exp")
 
-script("board", "demo", "10")
+script("board", "demo-corrected" if corrected else "demo", "10")
 script("probes")
 script("console", "--test")
 script("ia32")

@@ -1,5 +1,99 @@
 # 构件化架构重构追踪
 
+## 2026-12-22 · P2 硬件移植层
+
+从已推送的 [P1 提交 a859222](https://github.com/le-monde-bleu/tinkertoy-rs/commit/a8592225f04f4407f09c362520fbcd2f5a72cc42) 出发。沿用单核、静态装配和 no_std。目标是让处理器机制、板级设备和应用选择分别有明确归属。此阶段仍通过私有 Rust 模块在最终镜像中静态绑定，各系统选择入口保留到 P4。
+
+### 代码与调用关系
+
+| 边界 | 改动 | 继续保留的约束 |
+|---|---|---|
+| [Cortex-M3](../../platforms/cortex_m3/mod.rs) | reset、异常进出、PSP/MSP、SVC 参数解码、PRIMASK 保存恢复和 WFI | reset 用 MSP，任务异常用 PSP，固定整数栈帧，无浮点扩展。RAM 起止由链接符号提供 |
+| [LM3S811](../../boards/lm3s811/mod.rs) | PL011 双串口、接收屏蔽、时钟、向量表和[链接布局](../../boards/lm3s811/link.ld) | 启动先配置再通知主机。向量表写入时使用屏障，运行期只允许串行更新 |
+| [IA-32](../../platforms/ia32/mod.rs) | Multiboot、GDT、TSS、IDT、通用寄存器切换、[中断及系统调用帧](../../platforms/ia32/context.rs)、IF 保存恢复 | 正常应用同特权级，独立探针保留 Ring 3 路径。故障向量不得解释为正常帧。探针载荷独立到 ia32/probe.s |
+| [PC](../../boards/pc/mod.rs) | COM1 数据、COM2 就绪通知、8259、PIT、IRQ 应答和[链接布局](../../boards/pc/link.ld) | 先构造 IDT，再配置板卡，最后由启动汇编加载 IDTR。旧链接文件只转发 |
+| [共享接口](../../platforms/io.rs) | Serial 提供读、写和接收中断开关。[主机实现](../../platforms/host.rs)模拟输入排队与屏蔽 | 屏蔽接收中断不清空缓冲。模拟器只验证接口语义，实际寄存器接线由 QEMU、v86 验证 |
+| [中断分类](../../platforms/irq.rs) | 编译期约束服务、时钟、接收向量互异，其他向量进入故障或未知分支 | 当前部署分别绑定 11/15/22 和 255/32/36。旧 identify 保留给兼容调用，当前两种应用入口使用板卡提供的绑定 |
+
+以 Gateway 为例，启动文件选择任务数和 Workers。板卡负责收字节，CPU 入口检查保存的栈帧，组装代码根据请求唤醒等待者，Workers 决定下一线程，最后由汇编恢复寄存器。通用构件没有新增设备依赖。当前 [ARM 组装入口](../../examples/board/mod.rs) 和 [IA-32 组装入口](../../ia32/apps.rs) 仍管理状态、缓冲区借用和服务路由，业务回调仍待 P3 提取。该分层没有引入地址空间隔离。
+
+### 发现的问题与安全前提
+
+1. ARM 原先的异常入口只验证整个栈区，IA-32 写回也只检查总范围。改用[单栈范围检查](../../platforms/bounds.rs)，覆盖帧完整性、对齐、地址加法溢出和栈间元数据。ARM 初始帧和异常帧共用检查，IA-32 入口同时校验当前任务编号，异步写回按所属槽检查。检查发生在汇编已压栈之后，无法阻止先前栈溢出造成的写入。
+2. [共享堆](../../platforms/arena.rs) 从 ARM 目录移出。控制流进入时保存 PRIMASK 或 IF，退出恢复原值。前提是单核、无 NMI 或故障路径堆访问、临界区不递归分配且 panic 不展开。用户缓冲只在任务挂起并完成范围验证后借给接收方。
+3. IA-32 仅保存通用寄存器。原版静态库、探针及预编译 core 中存在 XMM 指令，出现在调度初始化、接收线程创建和格式化等函数。只给应用入口传禁用 SSE 的选项无法约束全部链接输入。统一库与入口的目标选项，并启用整程序 LTO、单代码生成单元。[构建检查](../../tools/ia32_abi.py) 线性解码完整 .text，拒绝无法完全解码或命中浮点及 SIMD 指令特征的镜像。用 xorps 和 fld1 校验检测器。原始 P1 每镜像命中 163–180 条，重建的 P1、P2 各七个镜像均为零。这是已测二进制的检查，不代表所有指令、外部代码或运行路径的形式化证明。
+4. UART 测试之前依赖 Rust 符号中的模块路径。改用稳定的 tt_idle 标记，保留老镜像识别。原版 C++ 格式化演示两次等待 EMPTY 超时。[Actuator 快照](../../results/architecture-p2/demo-timeout/actuator.regs) 显示异常 22、PC 0x644、R0 0x90、R3 0。对应 [ELF](../../results/architecture-p2/demo-timeout/actuator.elf) 的 0x642–0x646 循环读取 PL011 FR 并检测 RXFE，采样时中断处理程序正在等待第一个字节。这解释当时卡住的位置，不能单凭该快照确定触发中断的完整时序。保留原版演示和失败记录。允许在独立副本对格式化演示应用已有 UART、空闲任务修复，修正版和 Rust 严格模式不发填充帧。未改作者仓库。
+5. P1 两个审计工具都曾写 modules.csv，导致模块统计与 unsafe 报告互相覆盖。P2 分别保存 [模块统计](../../results/architecture-p2/audit/modules.csv) 和 [unsafe 明细](../../results/architecture-p2/audit/unsafe.csv)，两者均复核。按同一词法脚本，unsafe 关键字所在行 58→58，块覆盖行 63→55，全部覆盖行 103→89。新脚本枚举移植文件的上限，其余新增文件默认不允许 unsafe。统计包括组装入口、移植层和通用库，不含汇编、链接器和外部代码。函数拆分会改变覆盖行数，不据此声称可信计算基缩小。
+
+### P2 资源对照
+
+[逐项数据](../../results/architecture-p2/delta.csv) · [IA-32 同参数对照](../../results/architecture-p2/controlled.csv) · [指令与哈希](../../results/architecture-p2/ia32-abi.csv)
+
+复用固定 P1 提交的已验哈希镜像作为历史基线。P2 重新构建 20 个镜像，按相同的 ELF 布局和 RAM 快照解析方法计算 73 项指标。ARM 两版编译选项一致。13 组 Flash 增加 34–72 B，另外 46 项均不变，包含静态 RAM、预留栈以及实际有快照的 MSP、PSP 水位。六种生命周期负载的配置和堆记录一致。
+
+| Cortex-M3 | Flash P1→P2 | 静态 RAM | MSP 水位 | 最大 PSP 水位 |
+|---|---:|---:|---:|---:|
+| Monitor | 5697→5731 | 72 | 168 | 280 |
+| Actuator | 4999→5035 | 72 | 104 | 184 |
+| Gateway | 7376→7412 | 120 | 320 | 256 |
+| Gateway fmt-http | 10548→10584 | 120 | 320 | 432 |
+
+IA-32 另外从 P1 提交干净导出源码，保留 P1 的 Rust、汇编和链接脚本，用 P2 驱动重新编译并执行 v86，对照相同编译参数下的资源变化。下表以 B 为单位，文件段和装载后占用分别汇总 PT_LOAD 的 p_filesz 和 p_memsz。
+
+| 配置 | 原 P1 文件段 | 同参数 P1 文件段 | P2 文件段 | 同参数文件段差值 | 同参数装载后差值 |
+|---|---:|---:|---:|---:|---:|
+| kernel | 11898 | 7493 | 7513 | +20 | +20 |
+| Monitor | 10766 | 6510 | 6674 | +164 | +164 |
+| Actuator | 10130 | 3401 | 3533 | +132 | +140 |
+| Gateway | 9446 | 5775 | 5843 | +68 | +68 |
+| lifecycle | 14618 | 12941 | 13025 | +84 | +84 |
+| dynamic | 32558 | 27345 | 27377 | +32 | +32 |
+| retained | 32734 | 27489 | 27537 | +48 | +48 |
+
+P1 自身更换构建参数可减少 1677–6729 B 文件段。相同参数下，P2 的文件段增加 20–164 B，包含帧边界校验、移植层路径和代码布局变化，未逐项消融。模拟器往返时间只作运行记录。本轮未重测逐指令活动栈、实板功耗和硬件时延。
+
+### P2 验收与重建
+
+[日志摘录](../../results/architecture-p2/acceptance/checks.txt) · [原版行为对照](../../results/architecture-p2/audit/cases.csv) · [应用输入](../../results/architecture-p2/acceptance/accept-apps/workload.json) · [移植结果](../../results/architecture-p2/acceptance/ports/summary.json)
+
+- 格式检查、Clippy、工作区默认、alloc、全特性和根包 fmt-http 均通过。四轮累计 192 次用例通过，包含重复用例。16 次独立构建检查和外部工程在三个目标的编译通过。[主机测试](../../tests/platform.rs)逐字节检查帧边界、接收中断屏蔽和两套 256 向量分类。9 组合法对照编译通过，对应反例均被拒绝，包括新增的向量冲突。
+- 原版 C++ 24 组调度组合、24 项行为探针、2/4 任务 FIFO、生命周期对照通过。两种格式化方式各检查 532480 个输入。ARM 的严格串口、三板联动、Print.c 对照、RAM 向量替换、启动地址和六种生命周期配置均通过。未修正 C++ 演示单列为已知失败，修正版完整通过。
+- IA-32 两套同参数镜像均通过陷入返回、Ring 3、PIT、串口、生命周期、动态分配和回收。FreeRTOS 与 Zephyr 重建，连同 IA-32 共九个应用镜像逐个核对哈希，三个系统均通过协议边界、三板控制器和各 1000 次 Gateway 请求。
+- 历史验收、移植、旧快照和 IA-32 资源记录回放通过。历史归档保留原始结果，不计入本轮新测。
+
+只复核归档用 python tools/p2.py check。需要 pyelftools 和 Capstone。完整重建继承下方 P1 环境与通用测试命令，P1 的 baseline、capture 和带 --p1 的命令仅在 P1 提交运行。P2 按以下步骤执行。建议在独立检出运行，写入模式会更新 P2 归档。
+
+~~~powershell
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --all-features --offline --locked -- -D warnings
+cargo test --workspace --offline --locked
+cargo test --workspace --offline --locked --features alloc
+cargo test --workspace --offline --locked --all-features
+cargo test --features fmt-http
+python tools/p1_workspace.py
+python tools/reproduce.py --offline --corrected
+python tools/cpp.py --uart
+python tools/acceptance/applications.py
+python tools/parity.py --corrected
+python tools/assembly/run.py
+python tools/round12/compare.py
+python tools/acceptance/run.py
+python tools/checks/negative.py
+python tools/checks/wire.py
+python tools/unsafe_audit.py
+python tools/audit/run.py --host
+python tools/rtos_build.py
+python tools/ports.py
+python tools/p2_baseline.py
+python tools/round12/arm.py --p2 --write
+python tools/board.py rust 1000
+python tools/board.py fmt 1000 gateway
+python tools/p2.py capture
+python tools/p2.py check
+~~~
+
+本次复用了未更改的 C++ UART 和 eval 对照镜像，分步构建后使用 --built 运行 reproduce 和 parity。原始格式化演示可单独通过 python tools/cpp.py --demo 和 python tools/board.py demo 10 复测。P2 的 capture 只更新配对镜像和资源表，acceptance 子目录是各工具输出摘录。P3 接下来从现有入口提取应用与应用接口。
+
 ## 2026-12-22 · P1 工程结构
 
 [分阶段计划](PLAN.md) · [根包](../../src/lib.rs) · [构件依赖验收](../../tools/p1_workspace.py) · [实验归档](../../results/architecture-p1/environment.json)

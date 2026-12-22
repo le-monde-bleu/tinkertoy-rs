@@ -4,8 +4,8 @@
 .global reset, switch, fault
 .thumb_func
 reset:
-    ldr r0, =0x20000000
-    ldr r1, =0x20002000
+    ldr r0, =__ram_start
+    ldr r1, =__ram_end
     ldr r2, =0xa5a5a5a5
 1:  str r2, [r0], #4
     cmp r0, r1
@@ -34,7 +34,7 @@ switch:
     // Only reset enters with MSP. All application exceptions use PSP.
     tst lr, #4
     bne 2f
-    ldr r0, =0x20002000
+    ldr r0, =__ram_end
     msr msp, r0
     bl boot
     b 3f

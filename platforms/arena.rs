@@ -2,7 +2,6 @@
 //! handlers. Only maskable interrupts can enter the heap. Metadata is separate.
 use core::{
     alloc::{GlobalAlloc, Layout},
-    arch::asm,
     ptr::{addr_of_mut, null_mut},
 };
 use tinkertoy_rs::memory::{Aligner, Book, Constant, FreeList};
@@ -29,28 +28,10 @@ static mut STATE: State = State {
     failed: 0,
 };
 fn locked<T>(f: impl FnOnce(&mut State) -> T) -> T {
-    let old: u32;
-    // SAFETY: one CPU, no heap users in NMI/fault paths. Restore the
-    // previous mask even when called inside an already masked ISR.
-    #[cfg(target_arch = "x86")]
-    unsafe {
-        asm!("pushfd","pop {}","cli",out(reg) old)
-    }
-    #[cfg(target_arch = "arm")]
-    unsafe {
-        asm!("mrs {}, PRIMASK","cpsid i",out(reg) old,options(nostack))
-    }
-    // Only private non-allocating operations run under this mask.
-    let result = f(unsafe { &mut *addr_of_mut!(STATE) });
-    #[cfg(target_arch = "x86")]
-    if old & 512 != 0 {
-        unsafe { asm!("sti", options(nostack)) }
-    }
-    #[cfg(target_arch = "arm")]
-    unsafe {
-        asm!("msr PRIMASK, {}",in(reg) old,options(nostack))
-    }
-    result
+    super::cpu::masked(|| {
+        // SAFETY: no heap use in NMI/fault handlers or recursive allocations.
+        f(unsafe { &mut *addr_of_mut!(STATE) })
+    })
 }
 fn base() -> *mut u8 {
     addr_of_mut!(DATA).cast()

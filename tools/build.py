@@ -53,7 +53,7 @@ for name in targets:
             name,
             "--",
             "-C",
-            "link-arg=-Tboard.ld",
+            "link-arg=-Tboards/lm3s811/link.ld",
             *extra,
         ],
         check=True,

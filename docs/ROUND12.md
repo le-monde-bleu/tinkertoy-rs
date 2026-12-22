@@ -24,7 +24,7 @@ create_initialized 让初始化函数访问已分配的栈信息和属性，失�
 
 Rust 另支持立即释放空层。初测发现删除最后一个元素后 BTreeMap 仍占 144 字节，现于最后一层移除时重建空映射。replace_policy 是 Rust 扩展，拒绝不存在的层和带外来任务的新策略。裸机测试让任务 0 运行，任务 1、2、3 等待，将同层 FIFO 改为降序，验证旧策略清空、后续依次运行 3、2、1 并最终为空。
 
-[板级堆](../examples/board/arena.rs)在启用 alloc 的固件中提供 GlobalAlloc 和 kmalloc/kfree，预留 1024 字节、20 个记录槽，按 8 字节对齐。单核 Cortex-M3 用 PRIMASK 保护操作，不支持 NMI 或 HardFault 重入。显式申请覆盖耗尽返回空指针和释放后恢复，Box 和映射内部的不可失败分配遇到 OOM 仍可能终止。该堆与下节的 Buddy 算法对照分开测试。
+[板级堆](../platforms/arena.rs)在启用 alloc 的固件中提供 GlobalAlloc 和 kmalloc/kfree，预留 1024 字节、20 个记录槽，按 8 字节对齐。单核 Cortex-M3 用 PRIMASK 保护操作，不支持 NMI 或 HardFault 重入。显式申请覆盖耗尽返回空指针和释放后恢复，Box 和映射内部的不可失败分配遇到 OOM 仍可能终止。该堆与下节的 Buddy 算法对照分开测试。
 
 ## 4. Buddy 的两个独立问题
 

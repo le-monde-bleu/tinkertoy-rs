@@ -3,6 +3,7 @@
 import sys, hashlib, subprocess as sp, urllib.request, os
 from pathlib import Path
 from workspace import library
+from ia32_abi import check
 
 out = Path("target/ia32")
 out.mkdir(exist_ok=True, parents=True)
@@ -38,26 +39,26 @@ flags = [
     "-Cpanic=abort",
     "-Crelocation-model=static",
     "-Copt-level=s",
+    "-Ctarget-feature=-sse,-sse2",
 ]
 if "--original-paths" not in sys.argv:
     from image_paths import remap
 
     flags += remap()
+# Precompiled core can contain SIMD even when all local crates disable it.
+# Whole-program optimization removes unused formatting paths in these images.
+final = flags + ["-Clto=fat", "-Ccodegen-units=1"]
 static_link = library(flags)
 for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
-    opts = (
-        ["ia32/kernel.rs"]
-        if name == "kernel"
-        else ["ia32/apps.rs", "--cfg", name, "-Ctarget-feature=-sse,-sse2"]
-    )
+    opts = ["ia32/kernel.rs"] if name == "kernel" else ["ia32/apps.rs", "--cfg", name]
     sp.run(
-        flags
+        final
         + opts
         + static_link
         + [
             "-Clinker=rust-lld",
             "-Clinker-flavor=ld.lld",
-            "-Clink-arg=-Tia32/link.ld",
+            "-Clink-arg=-Tboards/pc/link.ld",
             "-o",
             out / (name + ".elf"),
         ],
@@ -65,23 +66,23 @@ for name in ["kernel", "monitor", "actuator", "gateway", "lifecycle"]:
     )
 # Keep alloc out of the static reference images. Compile both the library
 # and the clients without SSE because the interrupt frames save only GPRs.
-dyn = flags + ["-Ctarget-feature=-sse,-sse2"]
-dynamic_link = library(dyn, alloc=True)
+dynamic_link = library(flags, alloc=True)
 for name in ["dynamic", "retained"]:
     sp.run(
-        dyn
+        final
         + ["ia32/apps.rs", "--cfg", "lifecycle", "--cfg", "dynamic"]
         + (["--cfg", "retained"] if name == "retained" else [])
         + dynamic_link
         + [
             "-Clinker=rust-lld",
             "-Clinker-flavor=ld.lld",
-            "-Clink-arg=-Tia32/link.ld",
+            "-Clink-arg=-Tboards/pc/link.ld",
             "-o",
             out / (name + ".elf"),
         ],
         check=True,
     )
+check(out)
 if "--build" not in sys.argv:
     sp.run(["node", "ia32/policies.mjs"], check=True, timeout=100)
     sp.run(["node", "ia32/test.mjs"], check=True, timeout=40)

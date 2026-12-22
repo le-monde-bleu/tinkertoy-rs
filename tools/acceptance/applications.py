@@ -11,7 +11,7 @@ out = Path("target/accept-apps")
 out.mkdir(exist_ok=True)
 # Re-link with the same 1 KiB MSP budget as C++. On this board the only
 # difference is a link assertion. Require identical bytes before reusing ELFs.
-link = Path("board.ld").read_text()
+link = Path("boards/lm3s811/link.ld").read_text()
 assert link.count("0x20001800") == 1
 script = out / "one-k.ld"
 script.write_text(

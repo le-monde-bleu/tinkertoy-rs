@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 use super::*;
 use tinkertoy_rs::task::X86Call;
+use tinkertoy_rs::task::X86Frame;
 #[cfg(not(dynamic))]
 use tinkertoy_rs::{
     controller::Controller,

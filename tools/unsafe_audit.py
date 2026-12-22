@@ -10,7 +10,8 @@ historical = "--safe" in sys.argv
 opt = "9dd8b9dcccd0cad04a28a85f6ff10c52e7159ea3"
 previous = "--opt" in sys.argv
 checks = "--checks" in sys.argv
-p1_base = "ad77ef9d2fe47e25de93db5ba83b12c7c1a23e56"
+p2_base = "a8592225f04f4407f09c362520fbcd2f5a72cc42"
+libs = ["components", "foundation", "interfaces"]
 r9 = "3abd38a3b7487e1a3522cc991fa740f4da0c43f1"
 out = Path("results") / (
     "2026-12-18-safe"
@@ -24,7 +25,7 @@ out = Path("results") / (
 
 
 if not (historical or previous or checks):
-    out = Path("results/architecture-p1/audit")
+    out = Path("results/architecture-p2/audit")
 
 
 def count(raw):
@@ -72,7 +73,9 @@ def record(file, data):
 
 
 def snapshot(revision):
-    archive = sp.check_output(["git", "archive", revision, *roots])
+    archive = sp.check_output(
+        ["git", "archive", revision, *roots, *(libs if revision == p2_base else [])]
+    )
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         return {
             m.name: tar.extractfile(m).read().decode("utf-8-sig")
@@ -89,7 +92,7 @@ if __name__ == "__main__":
     )
 
     if not historical:
-        base = safe if previous else opt if checks else p1_base
+        base = safe if previous else opt if checks else p2_base
     old = snapshot(base)
     new = (
         snapshot(safe)
@@ -102,7 +105,7 @@ if __name__ == "__main__":
                 if checks
                 else {
                     p.as_posix(): p.read_text(encoding="utf-8-sig")
-                    for r in [*roots, "components", "foundation", "interfaces"]
+                    for r in [*roots, *libs, "platforms", "boards"]
                     for p in Path(r).rglob("*.rs")
                 }
             )
@@ -121,11 +124,33 @@ if __name__ == "__main__":
             assert totals == (
                 [4309, 45, 73, 285]
                 if historical
-                else [4448 if previous else 4471 if checks else 4623, 58, 63, 103]
+                else [4448 if previous else 4471 if checks else 4645, 58, 63, 103]
             )
             limits = dict(zip(sorted(files), rows))
+        elif base == p2_base:
+            # Per-file limits for reviewed moves. No default permission for other files.
+            caps = {
+                "examples/board/mod.rs": (7, 9, 9),
+                "ia32/apps.rs": (6, 5, 10),
+                "ia32/kernel.rs": (9, 7, 16),
+                "platforms/arena.rs": (8, 4, 19),
+                "platforms/cortex_m3/mask.rs": (2, 2, 2),
+                "platforms/cortex_m3/mod.rs": (6, 9, 9),
+                "platforms/ia32/context.rs": (6, 5, 8),
+                "platforms/ia32/mask.rs": (2, 2, 2),
+                "platforms/ia32/mod.rs": (5, 6, 8),
+                "boards/lm3s811/mod.rs": (5, 4, 4),
+                "boards/pc/mod.rs": (2, 2, 2),
+            }
+            for name, counts in zip(sorted(files), rows):
+                assert all(
+                    n <= cap for n, cap in zip(counts[1:], caps.get(name, (0, 0, 0)))
+                ), name
         elif not historical:
             for name, counts in zip(sorted(files), rows):
                 limit = limits.get(name, [0] * 4)
                 assert all(n <= cap for n, cap in zip(counts[1:], limit[1:])), name
-    record("unsafe.csv" if historical or previous else "modules.csv", stream.getvalue())
+    record(
+        "unsafe.csv" if historical or previous or base == p2_base else "modules.csv",
+        stream.getvalue(),
+    )

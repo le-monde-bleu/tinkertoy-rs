@@ -92,9 +92,14 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def capture():
-    for stage, root in [("before", OLD), ("after", Path("."))]:
-        folder = OUT / stage
+def capture(out=OUT, base=BASE, current_only=False):
+    pairs = (
+        [("after", Path("."))]
+        if current_only
+        else [("before", OLD), ("after", Path("."))]
+    )
+    for stage, root in pairs:
+        folder = out / stage
         for group, roles in [
             ("rust", ROLES),
             ("fmt", ["gateway"]),
@@ -120,11 +125,11 @@ def capture():
         if stage == "before":
             shutil.copytree(root / BEFORE, folder / "lifecycle", dirs_exist_ok=True)
     info = {
-        "base": BASE,
+        "base": base,
         "rustc": sp.check_output(["rustc", "-vV"], text=True),
         "cargo": sp.check_output(["cargo", "-V"], text=True),
     }
-    (OUT / "environment.json").write_text(json.dumps(info, indent=2) + "\n")
+    (out / "environment.json").write_text(json.dumps(info, indent=2) + "\n")
 
 
 def metrics(image):
@@ -169,23 +174,23 @@ def metrics(image):
     return result
 
 
-def compare(write):
+def compare(write, out=OUT, base=BASE, before_dir=None, labels=("main_B", "p1_B")):
     def record(name, content):
-        path = OUT / name
+        path = out / name
         if write:
             path.write_text(content, encoding="utf8", newline="\n")
         assert path.read_text(encoding="utf8") == content, path
 
-    assert json.loads((OUT / "environment.json").read_bytes())["base"] == BASE
-    a, b = OUT / "before", OUT / "after"
+    assert json.loads((out / "environment.json").read_bytes())["base"] == base
+    a, b = before_dir or out / "before", out / "after"
     hashes = {}
-    for root in (a, b):
+    for stage, root in [("before", a), ("after", b)]:
         for p in sorted(root.rglob("*")):
             if p.is_file():
                 data = p.read_bytes()
                 if p.suffix == ".json":
                     data = data.replace(b"\r\n", b"\n")
-                hashes[p.relative_to(OUT).as_posix()] = digest(data)
+                hashes[stage + "/" + p.relative_to(root).as_posix()] = digest(data)
         for group in ("fmt", "rust"):
             assert len(json.loads((root / group / "times.json").read_bytes())) == 1000
     record("images.json", json.dumps(hashes, indent=2) + "\n")
@@ -200,7 +205,7 @@ def compare(write):
         assert before[key].get("heap") == after[key].get("heap")
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["profile", "metric", "main_B", "p1_B", "delta_B"])
+    w.writerow(["profile", "metric", *labels, "delta_B"])
     changed = count = 0
     for group, names in [
         ("rust", ROLES),
@@ -227,7 +232,7 @@ def compare(write):
 
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["profile", "section", "main_B", "p1_B", "delta_B"])
+    w.writerow(["profile", "section", *labels, "delta_B"])
     for name in PC:
         rel = Path("ia32") / (name + ".elf")
         left, right = sections(a / rel), sections(b / rel)

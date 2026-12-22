@@ -1,5 +1,9 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-22 · P2 硬件移植层
+
+将处理器与板级实现分离。新增中断映射、单栈帧边界、串口模拟和 IA-32 指令检查。见[移植追踪](docs/architecture/TRACKING.md)、[资源对照](results/architecture-p2/delta.csv)和[相同编译选项对照](results/architecture-p2/controlled.csv)。
+
 ## 2026-12-22 · P1 构件化工程结构
 
 从 main 的 ad77ef9 建立独立工作树，拆分为两个基础库、六个功能库及兼容根包。[分阶段方案](docs/architecture/PLAN.md) · [P1 追踪及资源对照](docs/architecture/TRACKING.md)
@@ -308,7 +312,7 @@ IA-32 三应用在同特权级运行，Ring 3 仍由独立镜像验证。未覆�
 
 | 检查依据 | 本轮实现与判据 |
 |---|---|
-| 论文第 VI 节、Architecture/x86 的 GlobalDescriptorTable、InterruptDescriptorTable、GateDescriptor | [引导](ia32/boot.s)安装内核和用户段、异常 0–31 的陷阱门、IRQ 32–47 的中断门及向量 255。实际触发 int3，其他未处理故障输出向量并停机。没有逐个注入全部异常 |
+| 论文第 VI 节、Architecture/x86 的 GlobalDescriptorTable、InterruptDescriptorTable、GateDescriptor | [引导](platforms/ia32/boot.s)安装内核和用户段、异常 0–31 的陷阱门、IRQ 32–47 的中断门及向量 255。实际触发 int3，其他未处理故障输出向量并停机。没有逐个注入全部异常 |
 | Context.hpp、Syscall.cpp | 同级保存 pushad 和处理器返回帧，EAX 传服务号并返回结果，EDX 指向任务栈参数。A 传入 41，B 阻塞后 A 检查 42 和 EBP。原来固定地址的参数和手动交换两个 ESP 已移除 |
 | [内核](ia32/kernel.rs)与[共享调度器](components/scheduler/src/scheduler.rs) | 重映射双 8259，PIT 约 100 Hz。A 唤醒 B 后执行 hlt，只有 IRQ0 令时间片耗尽，B 才能恢复并退出。A 继续执行。COM1 收到 [v86 脚本](ia32/test.mjs)发送的 Z 后，由 IRQ4 确认 |
 | 扩展验证 | 上游 Context.hpp 明确限定同级帧。本轮另外加载 TSS，经 iretd 进入 Ring 3，打印 R3:43，检查返回长度和第二次系统调用结果。仍为平坦地址空间，未验证进程内存隔离、任意 PC 外设或三个 ARM 应用在 PC 上的运行 |
@@ -352,12 +356,12 @@ IA-32 三应用在同特权级运行，Ring 3 仍由独立镜像验证。未覆�
 | PDF 第 4 页表 II、图 5–6。Scheduler 的 PrioritizedMultiQueue、PolicyExtension 和 TimerInterruptHandler | 旧 Multi 所有层只能先进先出，抢占和时间片统一设定。新增 [Rules](components/scheduler/src/scheduler.rs)，按层定序、按事件选择抢占、设置时间片、耗尽降级、重装和入队出队回调 | [feedback_and_per_level_order](tests/parity.rs) 验证三层反馈与唤醒后延迟调度。按序插入最坏线性，未穷举上游所有组合。三款原应用只需单队列 |
 | PDF 第 7 页表 III、图 11。TaskControlBlockComponents | 旧 Attributes 占独立字段。新增 [Packed](components/task/src/attributes.rs) 与独立标识、优先级、状态接口及可串接初始化器 | 验证 1 字节布局、16 个标识、4 个优先级、状态更新及错误值。为可选构件，未强行替换三个应用的控制块 |
 | PDF 第 5 页图 7。FreeListAllocator.hpp | 原先用外置数组推算栈位置。新增 [Heap](components/memory/src/heap.rs)，对应寻找空块、标为使用中、转换为区域、反向定位、标为空闲、按地址插回并合并。已接入 Monitor、Actuator 及 Gateway 启动 | 与原版使用相同的 16 字节 ARM 块头及标记值。链表使用区域偏移，便于主机检查。主机覆盖双侧合并、尾部不足、归错池和溢出。两版三套栈实验都通过地址核对。另从 RAM 快照读取全部 12 个块头，对照 FIRE、WOLF、1024、USED 的小端表示，逐字节匹配 |
-| PDF 第 5–6 页、图 9–10。Bootloader.cpp、Architecture/ARM/Syscall.cpp | 复位增加 .data 搬移和 .bss 清零。SVC 从直接寄存器取参改为由 r1 读取参数游标，服务返回写回 r0。对齐检查和范围检查限定在当前栈 | [ARM 入口](examples/board/switch.s)、[分派器](examples/board/mod.rs) 用 QEMU 验证。仅支持本项目整数和指针参数，服务 5 仍为字节输出，未移植完整 kvprintf |
+| PDF 第 5–6 页、图 9–10。Bootloader.cpp、Architecture/ARM/Syscall.cpp | 复位增加 .data 搬移和 .bss 清零。SVC 从直接寄存器取参改为由 r1 读取参数游标，服务返回写回 r0。对齐检查和范围检查限定在当前栈 | [ARM 入口](platforms/cortex_m3/switch.s)、[分派器](examples/board/mod.rs) 用 QEMU 验证。仅支持本项目整数和指针参数，服务 5 仍为字节输出，未移植完整 kvprintf |
 | PDF 第 8 页第 IX.D 节。TableBasedEventController 与 SyscallSendEvent | 上一版仅允许改读数函数。新 [Registry](components/event/src/events.rs) 支持应用允许的事件绑定、查找和注销。拒绝注销活动实例、非法标识和空闲事件 | 主机验证 1 → 3 时又排入 2 的注销保护。QEMU 验证干湿切换时重新绑定。注销的异常分支仅做主机验证 |
 | PDF 第 8 页图 12。SimpleThreadBased/KernelServiceRoutines.hpp | 原 create_from 只在主机调用。新增 [独立 ARM 镜像](examples/lifecycle.rs)，通过 SVC 创建高优先级子线程，校验初始化失败回滚、栈保存、阻塞、唤醒及退出回收 | 一次非法入口后连续六轮返回相同槽号，UART 输出逐字节匹配。常驻 Gateway 仍不需要动态服务。生命周期实验固定 1 KiB 栈及子线程入口 |
 | PDF 第 10–11 页。Gateway 的 ThreadDispatcher 和 ThreadControlBlock | 旧实现阻塞时即预填成功长度。当前只在接收完成时写入对应线程的保存帧，能处理接收中断唤醒和发起接收时已有数据两条路径 | 错帧恢复、分段和连续三个请求、单独 1,000 次逐字节响应检查通过。协议仍限原控制器的短选项格式 |
 | PDF 第 9 页图 13。EmulationController/Controller.cpp | 旧 Python 只做分开测试。增加 [Rust 控制器](examples/controller.rs) 与 [三板启动器](tools/console.py)，补齐 dry、wet、soil、water、coap、gateway、exit 及关阀确认回传 | 三台模拟板同时运行，检查干湿转发、两次确认、缺水、补水、1 次及 10 次网关请求和退出。原控制器对缺水消息只输出状态，未把它直接送入 32 字节翻译通道 |
-| PDF 第 5 页第 VI 节。Architecture/x86 的 GDT、IDT、Context.hpp 与 Syscall.cpp | 旧版本只检查帧结构。补充 [Multiboot 引导与切换](ia32/boot.s) 和 [Rust 服务入口](ia32/kernel.rs)。使用 EAX 传服务号，EDX 传参数地址 | v86 实际输出 A>B>A:42 PASS，覆盖 int 255、两条任务栈、内核栈、寄存器恢复和 iretd。尚未覆盖全部硬件中断、跨特权级切换或将三套 ARM 应用移植至 PC |
+| PDF 第 5 页第 VI 节。Architecture/x86 的 GDT、IDT、Context.hpp 与 Syscall.cpp | 旧版本只检查帧结构。补充 [Multiboot 引导与切换](platforms/ia32/boot.s) 和 [Rust 服务入口](ia32/kernel.rs)。使用 EAX 传服务号，EDX 传参数地址 | v86 实际输出 A>B>A:42 PASS，覆盖 int 255、两条任务栈、内核栈、寄存器恢复和 iretd。尚未覆盖全部硬件中断、跨特权级切换或将三套 ARM 应用移植至 PC |
 | PDF 第 11 页表 VII–IX。CMakeLists.Kernel.Eval.cmake | 新增 stack-exp 特性。Monitor 停用计时器，Gateway 上报四条栈基址。修复测量代码把块头计入用户栈的风险，兼容旧归档 | [启动探针](tools/probes.py) 核对两版共 12 条地址。C++ 求值配置裁掉打印路径，Rust 仍有控制台写接口。报告分开保留两版数据 |
 
 ### 结果及判断
@@ -413,7 +417,7 @@ IA-32 三应用在同特权级运行，Ring 3 仍由独立镜像验证。未覆�
 |---|---|---|
 | 1 调度器，PDF 第 4 页表 II、图 5–6 | [核心](components/scheduler/src/kernel.rs) 使用 Policy、OnCreate 和 Priority。优先级单队列及先进先出进入整板。[多级队列](components/scheduler/src/scheduler.rs) 覆盖创建、终止、让出、阻塞、唤醒、杀死、两种改优先级、计时、时间片耗尽 | 多级队列是按优先级分组的轮转实现，未移植每层任意策略及全部处理器排列 |
 | 2 任务控制块，PDF 第 7–8 页表 III、图 11 | [Task](components/task/src/task.rs) 组合栈、属性和输入输出状态。Chain 顺序初始化，retire 逆序终结。实际 Gateway 用常驻栈，短生命周期线程可回收 | 属性采用普通结构体，未照搬所有 C++ 混入类和压缩字段 |
-| 3 分派器与服务，PDF 第 5–7 页第 VI–VIII 节 | [汇编](examples/board/switch.s) 保存与恢复上下文。identify、Mapper、dispatch 分离识别、具体服务与公共步骤。实际 SVC 和中断均经此路径 | r1、r2 传固定参数。控制台接口写字节。IA-32 仅验证帧布局和参数适配，未实现整套 x86 启动与中断环境 |
+| 3 分派器与服务，PDF 第 5–7 页第 VI–VIII 节 | [汇编](platforms/cortex_m3/switch.s) 保存与恢复上下文。identify、Mapper、dispatch 分离识别、具体服务与公共步骤。实际 SVC 和中断均经此路径 | r1、r2 传固定参数。控制台接口写字节。IA-32 仅验证帧布局和参数适配，未实现整套 x86 启动与中断环境 |
 | 4 分配器，PDF 第 5 页图 7–8 | [账本](components/memory/src/memory.rs) 提供空隙查找、固定池、位图快池与二叉伙伴。[就地空闲链](components/memory/src/overlay.rs) 复用空块。三种对齐策略。Gateway 启动以 8 字节对齐分配四个栈 | 空隙查找记录已占区间，未逐项复刻原版块头和六个原语。位图、伙伴、回收路径在主机测试，另做 ARM 对象尺寸测量 |
 | 5 驱动，PDF 第 10 页表 IV–V | [板级实现](examples/board/mod.rs) 处理异常 11、15、22。UART1 接收和发送、系统计时器、传感器与水阀状态均通过整板模拟 | 湿度与水量由控制器模拟，未连接实际电路。没有实物实时性结论 |
 | 6 线程，PDF 第 8 页图 12、第 10–11 页 | [Workers](components/execution/src/runtime.rs) 实现三个翻译线程及空闲线程。分段接收、阻塞唤醒和连续三帧均通过。[动态控制器](components/task/src/controller.rs) 在主机验证创建失败回滚、阻塞、唤醒、终止和复用 | 动态线程服务未装入常驻 Gateway。未验证任意应用线程在实物板上的切换 |
