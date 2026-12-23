@@ -12,10 +12,15 @@ def create(kind, dest):
     pool = kind == "pool"
     template = ROOT / "apps" / kind
     src = ROOT / "sdk/templates/pool.rs" if pool else template / "src/lib.rs"
+    library = ROOT / "src/interfaces" if kind in ("sampler", "pool") else ROOT
     try:
-        dep = Path(os.path.relpath(ROOT, dest))
+        dep = Path(os.path.relpath(library, dest))
     except ValueError:
-        dep = ROOT
+        dep = library
+    name_dep = "tt-interfaces" if kind in ("sampler", "pool") else "tinkertoy-rs"
+    dependency = "" if kind == "thermal" else (
+        f"{name_dep} = {{ path = {json.dumps(dep.as_posix())} }}"
+    )
     dest.mkdir(parents=True, exist_ok=False)
     (dest / "src").mkdir()
     shutil.copyfile(src, dest / "src/lib.rs")
@@ -28,7 +33,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-tinkertoy-rs = {{ path = {json.dumps(dep.as_posix())} }}
+{dependency}
 """,
         encoding="utf8",
         newline="\n",

@@ -1,6 +1,6 @@
 #![no_std]
 #![forbid(unsafe_code)]
-use tinkertoy_rs::app::Pool;
+use tt_interfaces::Pool;
 
 #[derive(Default)]
 pub struct Storage {

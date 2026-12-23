@@ -286,7 +286,7 @@ extern "C" fn boot() -> usize {
     configure();
     // The controller can reply immediately after seeing the stack address.
     // Changing PL011 FEN afterwards would flush the first received byte.
-    if matches!(ROLE, MONITOR | ACTUATOR) {
+    if matches!(ROLE, MONITOR | ACTUATOR | super::THERMAL) {
         send(UART, &message(ROLE as u16, bottom() as u32));
     } else if ROLE == GATEWAY && cfg!(feature = "stack-exp") {
         for id in 0..COUNT {

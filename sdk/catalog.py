@@ -13,6 +13,7 @@ ROLES = {
     "actuator": "platforms/arm/actuator.rs",
     "gateway": "platforms/arm/gateway.rs",
     "sampler": "platforms/arm/sampler.rs",
+    "thermal": "platforms/arm/thermal.rs",
 }
 SCHEMA = {
     "lifecycle": model.SCHEMA,
@@ -26,6 +27,7 @@ SCHEMA = {
     "monitor": {"registry": ("full", "replace")},
     "actuator": {"registry": ("full", "fixed", "replace")},
     "gateway": {"formatter": ("compact", "fmt")},
+    "thermal": {"scheduler": ("urgent",)},
     "sampler": {
         "protocol": ("Tagged", "OneShot", "Draining"),
         "queue": ("Shift", "Ring"),
@@ -121,6 +123,9 @@ def plan(path, platform):
         flags.append("route_" + selected["registry"])
     deps = {}
     link = ""
+    if role == "thermal":
+        flags.append("route_fixed")
+        deps["urgent"] = str(ROOT / "components/urgent")
     if role == "sampler":
         flags.append("route_interaction")
         storage = "tinkertoy_rs::modules::Slots"
@@ -146,6 +151,8 @@ def plan(path, platform):
         r, t, s, f, b = module_types(bits)
         link = f"fn pipeline()->u8{{application::run::<{r},{f},{b},{t}<{s}>>()}}\n"
     features = ["fmt-http"] if selected.get("formatter") == "fmt" else []
+    if role == "sampler":
+        features.append("contracts")
     entry = ROLES[role] if platform == "arm" else "platforms/ia32/apps.rs"
     if role == "lifecycle":
         entry = f"platforms/{platform}/configured.rs"

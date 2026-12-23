@@ -110,7 +110,7 @@ def contracts():
             ),
         ),
     ]:
-        baseline = OUT.parent / ("2026-12-21-" + original)
+        baseline = Path("results") / ("2026-12-21-" + original)
         for stem in files:
             name = stem + ".csv"
             assert (OUT / directory / name).read_text(encoding="utf8") == (
@@ -130,7 +130,7 @@ def contracts():
             ]
 
     rows = policy_rows(OUT / "routing")
-    assert len(rows) == 22 and rows == policy_rows(OUT.parent / "2026-12-21-routing")
+    assert len(rows) == 22 and rows == policy_rows(Path("results") / "2026-12-21-routing")
     assert sum(row["comparison"] == "identical" for row in rows) == 16
     assert sum(row["comparison"] == "rejected" for row in rows) == 6
     print("R10/R11 and routing contracts PASS")

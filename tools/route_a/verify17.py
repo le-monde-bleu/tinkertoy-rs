@@ -1,6 +1,6 @@
 """Replay downstream evidence independently of the build directory."""
 
-import csv, hashlib, json
+import csv, hashlib, json, os
 from develop17 import SDK_PRIOR, SDK_STAGE, OUT, ROLES, ROOT, table
 from board17 import BASE, layout, report, message
 from verify16 import Replay, exercise
@@ -106,7 +106,11 @@ def main():
             diff.append([task, key, x, y, z, y - x, z - y, z - x])
     table(
         "delta.csv",
-        f"task,metric,r{SDK_STAGE-1},r{SDK_STAGE}_legacy,r{SDK_STAGE}_app,legacy_delta,app_delta,total_delta",
+        (
+            "task,metric,r21,r23_legacy,r23_app,legacy_delta,app_delta,total_delta"
+            if os.getenv("ROUTE_R23")
+            else f"task,metric,r{SDK_STAGE-1},r{SDK_STAGE}_legacy,r{SDK_STAGE}_app,legacy_delta,app_delta,total_delta"
+        ),
         diff,
     )
     print(

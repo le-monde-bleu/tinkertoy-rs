@@ -1,6 +1,6 @@
 #![no_std]
 #![forbid(unsafe_code)]
-use tinkertoy_rs::app::{Pool, Sampler};
+use tt_interfaces::{Pool, Sampler};
 #[derive(Default)]
 pub struct App;
 impl Sampler for App {

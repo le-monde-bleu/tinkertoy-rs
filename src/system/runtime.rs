@@ -2,19 +2,7 @@
 use crate::kernel::*;
 use crate::task::{Dedicated, Task};
 
-#[derive(Copy, Clone, Debug, PartialEq, Eq)]
-pub struct Id(pub u8);
-impl Id {
-    /// Static service slots, never truncate a raw syscall argument.
-    pub fn service(n: u32) -> Option<Self> {
-        match n {
-            1 => Some(Self(1)),
-            2 => Some(Self(2)),
-            3 => Some(Self(3)),
-            _ => None,
-        }
-    }
-}
+pub use crate::interfaces::Id;
 impl Priority for Id {
     fn priority(&self) -> u8 {
         self.0
@@ -227,5 +215,17 @@ impl Receiver<'_> {
         }
         self.workers.finish_receive(id);
         Ok(Some(id))
+    }
+}
+
+impl<P: Policy<Id>, H: OnCreate<Id, P>> crate::interfaces::modules::Scheduler<4> for Events<P, H> {
+    fn post(&mut self, id: Id, sp: usize) -> Result<Option<Id>, Id> {
+        Events::post(self, id, sp)
+    }
+    fn complete(&mut self) -> Option<(usize, Option<Id>)> {
+        Events::complete(self)
+    }
+    fn busy(&self, id: Id) -> bool {
+        Events::busy(self, id)
     }
 }

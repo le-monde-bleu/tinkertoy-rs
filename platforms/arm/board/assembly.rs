@@ -13,6 +13,11 @@ impl tinkertoy_rs::identity::Lookup for Table {
 pub(super) type Table = tinkertoy_rs::identity::Editable;
 #[cfg(not(any(route_fixed, route_replace)))]
 pub(super) type Table = Registry<4>;
+#[cfg(app_thermal)]
+pub(crate) fn make_gateway() -> Gateway {
+    unreachable!()
+}
+#[cfg(not(app_thermal))]
 pub(crate) fn make_gateway() -> Gateway {
     let tops = stack_tops();
     let threads = core::array::from_fn(|id| {
@@ -45,6 +50,9 @@ pub(crate) fn make_gateway() -> Gateway {
     Gateway(Workers::new(threads))
 }
 pub(crate) fn entries() -> [usize; 4] {
+    #[cfg(app_thermal)]
+    return thermal::entries(idle as usize);
+    #[cfg(not(app_thermal))]
     if ROLE == MONITOR {
         [idle as usize, reader as usize, dry as usize, wet as usize]
     } else {

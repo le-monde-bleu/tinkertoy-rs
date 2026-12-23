@@ -3,7 +3,7 @@
 import csv, hashlib, json, platform, subprocess as sp, sys, gzip
 from pathlib import Path
 import io, re, zipfile
-from stage import R18, R19, R20, R21, OUT, BASE
+from stage import R18, R19, R20, R21, OUT, BASE, PRIOR
 from trace19 import ROOT, CASES, IRQ, summarize, segments
 
 from measure import ELFFile
@@ -11,7 +11,7 @@ from measure import ELFFile
 REFACTOR = OUT in (R20, R21)
 ARCHIVE, PREVIOUS = (R20, R19) if REFACTOR else (R19, R18)
 if OUT == R21:
-    ARCHIVE, PREVIOUS = R21, R20
+    ARCHIVE, PREVIOUS = R21, PRIOR
 PAPER = ARCHIVE / "paper"
 PIN = (
     "42d8a695bdc4b6ababe2c19547e84f0f19a05b09"

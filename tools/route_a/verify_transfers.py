@@ -51,7 +51,7 @@ def main():
     ).read_text() == "R14 PASS\n" + "start parent resume exit\n" * 6 + "PASS\n"
     assert 0 < max(stats["users"]) < 1024 and 0 < stats["kernel"] < 2048
     assert (OUT / "retirement.csv").read_text() == (
-        OUT.parent / "2026-12-21-owners/retirement.csv"
+        Path("results") / "2026-12-21-owners/retirement.csv"
     ).read_text()
     diagnostics = rows("negative.csv")
     assert [r["observed"] for r in diagnostics if r["module"] == "transfer"] == [

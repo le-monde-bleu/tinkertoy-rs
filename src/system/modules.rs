@@ -81,12 +81,7 @@ impl Bindings for Registry<3> {
     }
 }
 
-/// Staging storage only. The transfer channel privately owns its device buffer.
-/// Each successful put reserves a distinct slot until exactly one take.
-pub trait Pool: Default {
-    fn put(&mut self, sample: u8) -> Option<usize>;
-    fn take(&mut self, index: usize) -> Option<u8>;
-}
+pub use crate::interfaces::Pool;
 #[derive(Default)]
 pub struct Slots([Option<u8>; 2]);
 impl Pool for Slots {

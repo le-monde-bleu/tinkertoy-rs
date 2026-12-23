@@ -2,7 +2,7 @@
 
 import csv, json, hashlib
 from attribute18 import OUT, TABLE, VARIANTS, exercise, stale, report
-from stage import R17, R18, R19, R20, R21
+from stage import PRIOR, R17, R18, R19, R20, R21
 from verify16 import Replay
 from measure import ELFFile
 
@@ -83,7 +83,7 @@ def main():
         for a, b in zip(
             rows(
                 (
-                    R20
+                    PRIOR
                     if OUT.parent == R21
                     else R19 if OUT.parent == R20 else R18 if OUT.parent == R19 else R17
                 )

@@ -71,6 +71,15 @@ impl Mapper<Frame> for Device {
                                     return target;
                                 }
                             }
+                            #[cfg(app_thermal)]
+                            Some((kind, value)) => {
+                                if let Some(v) = application::sample(kind, value) {
+                                    if !(1..=3).any(|i| self.events.busy(Id(i))) {
+                                        self.level = v;
+                                        return self.post(Id(1), sp);
+                                    }
+                                }
+                            }
                             _ => {}
                         }
                     }

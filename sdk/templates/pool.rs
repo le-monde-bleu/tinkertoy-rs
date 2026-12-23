@@ -1,6 +1,6 @@
 #![no_std]
 #![forbid(unsafe_code)]
-use tinkertoy_rs::app::Pool;
+use tt_interfaces::Pool;
 
 /// A two-slot staging backend. Keys must remain valid until take.
 #[derive(Default)]

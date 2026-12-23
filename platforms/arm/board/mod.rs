@@ -1,8 +1,12 @@
 //! LM3S811EVB composition root. Machine primitives stay in the private port.
 #![deny(unsafe_op_in_unsafe_fn)]
-use super::{Schedule, State, ROLE};
+#[cfg(not(route_interaction))]
+use super::Schedule;
+use super::{State, ROLE};
+#[cfg(not(any(app_thermal, route_interaction)))]
 use tinkertoy_rs::wire::*;
 mod machine;
+#[cfg(not(route_interaction))]
 mod services;
 #[cfg(all(feature = "print-probe", not(feature = "stack-exp")))]
 #[allow(unused_imports)]
@@ -12,14 +16,16 @@ pub(super) use machine::{base, bottom, frame, output, service, stack_tops};
 #[cfg(route_interaction)]
 pub(super) mod interaction;
 #[allow(unused_imports)]
+#[cfg(not(route_interaction))]
 pub(super) use services::{make_device, make_gateway, Device, Gateway};
 use tinkertoy_rs::heap::HEADER;
 const MONITOR: u8 = 0;
 const ACTUATOR: u8 = 1;
+const THERMAL: u8 = 15;
 const GATEWAY: u8 = 2;
 // A closed event interface must be explicitly requested. The default ABI stays open.
 #[cfg(route_fixed)]
-const _: () = assert!(ROLE == ACTUATOR && !cfg!(route_replace));
+const _: () = assert!((ROLE == ACTUATOR || ROLE == THERMAL) && !cfg!(route_replace));
 #[cfg(route_replace)]
 const _: () = assert!(ROLE == MONITOR || ROLE == ACTUATOR);
 const COUNT: usize = if matches!(ROLE, GATEWAY | 3) { 4 } else { 1 };

@@ -4,6 +4,9 @@ version = "0.1.0"
 edition = "2021"
 
 [features]
+default = ["public-api"]
+public-api = ["dep:tt-interfaces"]
+contracts = ["dep:tt-contracts"]
 transfer-probe = []
 fmt-http = []
 stack-exp = []
@@ -17,9 +20,11 @@ dynamic-arm = ["alloc"]
 retain-arm = ["dynamic-arm"]
 
 [dependencies]
+tt-interfaces = { path = "src/interfaces", optional = true }
+tt-contracts = { path = "src/contracts", optional = true }
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(heap_buddy)', 'cfg(route_fixed)', 'cfg(route_replace)', 'cfg(route_test)', 'cfg(route_interaction)', 'cfg(app_monitor)', 'cfg(app_actuator)', 'cfg(app_gateway)', 'cfg(app_sampler)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(heap_buddy)', 'cfg(route_fixed)', 'cfg(route_replace)', 'cfg(route_test)', 'cfg(route_interaction)', 'cfg(app_monitor)', 'cfg(app_actuator)', 'cfg(app_gateway)', 'cfg(app_sampler)', 'cfg(app_thermal)'] }
 
 [profile.release]
 opt-level = 's'

@@ -8,7 +8,7 @@ mod app;
 #[cfg(gateway)]
 #[path = "app_gateway.rs"]
 mod app;
-#[cfg(any(monitor, actuator))]
+#[cfg(any(monitor, actuator, thermal))]
 #[path = "app_events.rs"]
 mod app;
 #[cfg(pipeline)]

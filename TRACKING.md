@@ -1,8 +1,14 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-23 · 论文实验集成 R23
+
+从已推送的 R22 提交 0f97561 继续。抽取 tt-interfaces 和可选 tt-contracts，接入 Thermal 和 Urgent，Sampler 脱离根包。完成两个独立角色的两平台组装、18 组完整回归、P7 语义对照与资源归因。独立编译与最终镜像的依赖范围不同。联合控制闭环留到 R24。
+
+[R23 报告](docs/paper/R23.md) · [集成追踪](docs/paper/TRACKING.md) · [安全不变量](docs/route-a/INVARIANTS.md) · [配对数据](results/paper/r23/comparison.csv) · [同路径 IA‑32](results/paper/r23/paired-ia32/delta.csv)
+
 ## 2026-12-23 · 论文实验集成 R22
 
-基于 R21 的 ef645df 建立独立分支 research/paper-integration，参照 P7 的 e9db432。完成两个版本的接口对照、依赖分析、历史归档复核、跨版本编译与调度探针以及实验基线冻结。R23 尚未开始。
+基于 R21 的 ef645df 建立独立分支 research/paper-integration，参照 P7 的 e9db432。完成两个版本的接口对照、依赖分析、历史归档复核、跨版本编译与调度探针以及实验基线冻结。
 
 [分阶段工程方案](docs/paper/PLAN.md) · [R22 接口与实验报告](docs/paper/R22.md) · [集成追踪](docs/paper/TRACKING.md) · [冻结清单](results/paper/r22/pins.json)
 

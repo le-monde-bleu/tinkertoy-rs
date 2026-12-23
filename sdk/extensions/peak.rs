@@ -1,6 +1,6 @@
 #![no_std]
 #![forbid(unsafe_code)]
-use tinkertoy_rs::app::{Pool, Sampler};
+use tt_interfaces::{Pool, Sampler};
 
 /// Keep one maximum per logical client across successive waits.
 #[derive(Default)]

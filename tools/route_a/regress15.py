@@ -4,6 +4,11 @@ import csv, os, subprocess as sp, sys
 from pathlib import Path
 
 options = {f"--r{i}": i for i in range(16, 22)}
+if "--r23" in sys.argv:
+    sys.argv[sys.argv.index("--r23")] = "--r21"
+    os.environ["ROUTE_R23"] = "1"
+else:
+    os.environ.pop("ROUTE_R23", None)
 selected = [a for a in sys.argv[1:] if a in options]
 if len(selected) > 1:
     raise SystemExit("choose one regression stage")

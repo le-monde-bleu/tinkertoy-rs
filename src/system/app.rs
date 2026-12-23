@@ -34,7 +34,4 @@ pub trait Gateway {
     fn handle(input: &[u8; 32], output: &mut [u8; 64]) -> Option<usize>;
 }
 
-pub trait Sampler: Default {
-    /// Runs on the consumer's stack after dequeue. Only the data byte is mutable.
-    fn sample(&mut self, store: &mut impl Pool, client: u8, id: u16, value: u8) -> u8;
-}
+pub use crate::interfaces::Sampler;

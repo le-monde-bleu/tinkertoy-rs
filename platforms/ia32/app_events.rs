@@ -1,16 +1,24 @@
 #![forbid(unsafe_code)]
 use super::*;
-use tinkertoy_rs::{events::Registry, runtime::Id};
+#[cfg(not(route_fixed))]
+use tinkertoy_rs::events::Registry;
+use tinkertoy_rs::runtime::Id;
 #[cfg(monitor)]
 type Schedule = tinkertoy_rs::runtime::Sensor;
 #[cfg(actuator)]
 type Schedule = tinkertoy_rs::runtime::Valve;
+#[cfg(thermal)]
+type Schedule = urgent::Urgent;
+#[cfg(thermal)]
+#[path = "../shared/thermal.rs"]
+mod thermal;
 const SENSOR: bool = cfg!(monitor);
 fn complete() -> ! {
     call(2, 0, 0);
     fatal()
 }
 
+#[cfg(not(thermal))]
 #[allow(dead_code)]
 #[path = "../shared/callbacks.rs"]
 mod callbacks;
@@ -18,30 +26,37 @@ fn emit(bytes: &[u8]) -> bool {
     super::emit(bytes);
     true
 }
+#[cfg(not(thermal))]
 extern "C" fn reader() -> ! {
     callbacks::read(Watch::ForDry);
     complete()
 }
+#[cfg(not(thermal))]
 extern "C" fn reader_wet() -> ! {
     callbacks::read(Watch::ForWet);
     complete()
 }
+#[cfg(not(thermal))]
 extern "C" fn dry() -> ! {
     callbacks::notify(Watch::ForDry);
     complete()
 }
+#[cfg(not(thermal))]
 extern "C" fn wet() -> ! {
     callbacks::notify(Watch::ForWet);
     complete()
 }
+#[cfg(not(thermal))]
 extern "C" fn open() -> ! {
     callbacks::open();
     complete()
 }
+#[cfg(not(thermal))]
 extern "C" fn close() -> ! {
     callbacks::close();
     complete()
 }
+#[cfg(not(thermal))]
 extern "C" fn alert() -> ! {
     callbacks::alert();
     complete()
@@ -54,6 +69,9 @@ type Table = tinkertoy_rs::identity::Editable;
 type Table = Registry<4>;
 const _: () = assert!(!cfg!(route_fixed) || (!SENSOR && !cfg!(route_replace)));
 fn entries() -> [usize; 4] {
+    #[cfg(thermal)]
+    return thermal::entries(idle as usize);
+    #[cfg(not(thermal))]
     if SENSOR {
         [idle as usize, reader as usize, dry as usize, wet as usize]
     } else {
@@ -76,7 +94,10 @@ impl State {
         let table = tinkertoy_rs::identity::Editable(Registry::new(entries()));
         #[cfg(not(any(route_fixed, route_replace)))]
         let table = Registry::new(entries());
-        write(&message((!SENSOR) as u16, (top(0) - SIZE) as u32));
+        write(&message(
+            if cfg!(thermal) { 15 } else { (!SENSOR) as u16 },
+            (top(0) - SIZE) as u32,
+        ));
         (
             Self {
                 events: tinkertoy_rs::identity::Domain::bind(table),
@@ -117,7 +138,18 @@ impl State {
                 self.pos = 0;
                 match decode(self.buf) {
                     Some((MOISTURE, v)) if SENSOR => self.level = v,
+                    #[cfg(thermal)]
+                    Some((kind, value)) => {
+                        if let Some(v) = application::sample(kind, value) {
+                            if !(1..=3).any(|i| self.events.busy(Id(i))) {
+                                self.level = v;
+                                return self.post(sp, Id(1));
+                            }
+                        }
+                    }
+                    #[cfg(not(thermal))]
                     Some((WATER, v)) if !SENSOR => self.level = v,
+                    #[cfg(not(thermal))]
                     Some((k @ (DRY | WET), _)) if !SENSOR => {
                         let next = self.post(sp, Id(if k == DRY { 1 } else { 3 }));
                         if next != sp {
@@ -152,7 +184,7 @@ impl State {
                 };
             }
             3 => self.level,
-            6 | 7 if !SENSOR => self.gate.set(r.code == 6) as u32,
+            6 | 7 if cfg!(actuator) => self.gate.set(r.code == 6) as u32,
             _ => u32::MAX,
         };
         reply(sp, result);

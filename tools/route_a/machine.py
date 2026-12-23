@@ -96,6 +96,19 @@ def build(stage, dest):
             path = Path("target/ia32") / name
             (wd / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, wd / path)
+        if os.getenv("ROUTE_R23"):
+            # R21 embedded an 85-byte absolute build path in panic locations.
+            # Keep its byte budget on both sides without embedding the host path.
+            script = wd / "tools/ia32.py"
+            source = script.read_text(encoding="utf8")
+            needle = 'flags = [\n    "rustc",'
+            assert source.count(needle) == 1
+            virtual = "T:/paper/r23/".ljust(85, "_")
+            flag = "--remap-path-prefix=" + str(wd.resolve()) + "=" + virtual
+            script.write_text(
+                source.replace(needle, needle + "\n    " + repr(flag) + ","),
+                encoding="utf8",
+            )
         sp.run([sys.executable, "tools/ia32.py", "--build"], cwd=wd, check=True)
         for name in PC:
             shutil.copyfile(
