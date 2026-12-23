@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-23 · 论文实验集成 R27
+
+从 [c0cd8ac](https://github.com/le-monde-bleu/tinkertoy-rs/commit/c0cd8ac0389da9dfae55942e7881b588b7729973) 的干净检出复建。两平台 18 组 59 条回归命令成功，正式 60 次启动共 6960 帧与 R26 逐帧一致。五组主对照资源一致。原版灌溉超时次数有波动，补测定位到空 FIFO 中断重入。保留镜像差异与历史数据，不承诺全库二进制一致。
+
+[验收报告](docs/paper/R27.md) · [复建图表](results/paper/r27/figures.html) · [证据索引](results/paper/r27/index.csv) · [安全台账](docs/route-a/INVARIANTS.md)
+
 ## 2026-12-23 · 论文实验集成 R26
 
 R25 已推送至 research/paper-integration 的 e84daba。R26 在临时框架比较同一双客户端服务，生产内核未变。两平台 18 组 59 条命令通过，正式 60 次冷启动共 6960 次交互。消融复现跨域误交付和过早回收状态。集中式实现也通过，尚无更换 FIFO 时减少修改或错误率的证据。

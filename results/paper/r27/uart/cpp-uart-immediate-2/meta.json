@@ -1,0 +1,45 @@
+{
+  "system": "cpp",
+  "role": "actuator",
+  "sha256": "64bd6b59fa2e1311b57ca70acf1db4ee70c8d3e8bec6e54ccf35becb9cfa5e51",
+  "original": false,
+  "stacks": {
+    "shared": [
+      536872184,
+      1024
+    ],
+    "irq": [
+      536871144,
+      1024
+    ]
+  },
+  "save": 1122,
+  "icount": "shift=8,sleep=off",
+  "version": "cpp-uart",
+  "case": "immediate",
+  "index": 2,
+  "actions": [
+    [
+      "rx",
+      47000,
+      "57460100f8040020"
+    ],
+    [
+      "tx",
+      47000,
+      "5746050000000000"
+    ],
+    [
+      "tx",
+      110000,
+      "5746060000000000"
+    ],
+    [
+      "rx",
+      110000,
+      "5746070000000000"
+    ]
+  ],
+  "timeout": false,
+  "delay": 0
+}

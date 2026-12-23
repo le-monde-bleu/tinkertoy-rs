@@ -1,0 +1,26 @@
+role = "lifecycle"
+
+[memory]
+heap = "none"
+allocator = "free_list"
+alignment = "constant"
+align_bytes = 8
+
+[scheduler]
+levels = 4
+queue = "lazy"
+retention = "drop"
+policy = "round_robin"
+preempt = false
+create = "standard"
+wake = "standard"
+priority = "keep"
+self_priority = "balance"
+tick = "standard"
+quantum = 2
+
+[lifecycle]
+properties = "wide"
+initializer = "checked"
+finalizer = "count"
+exit = "terminate"

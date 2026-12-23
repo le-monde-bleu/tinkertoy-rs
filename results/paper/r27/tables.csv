@@ -1,0 +1,80 @@
+path,rows,changed_fields
+ablation.csv,3,
+assembly.csv,48,
+behavior.csv,7,
+comparison.csv,62,file_after file_delta
+cost.csv,15,
+edge-delta.csv,8,
+edge/matrix.csv,8,max_us median_us min_us sha256
+layout.csv,6,alloc_error_address
+matched/irq.csv,30,max_insn median_insn n p95_insn
+matched/resources.csv,30,sha256 total_guest
+matched/time.csv,40,max_us median_us p95_us
+probes.csv,12,
+regression/active.csv,6,
+regression/arm-run.csv,15,
+regression/attribution-run.csv,3,
+regression/baseline-run.csv,2,
+regression/check-run.csv,11,
+regression/cold.csv,9,max_ms mean_ms median_ms min_ms sd_ms
+regression/component-delta.csv,40,
+regression/contracts15.csv,5,
+regression/delivery-run.csv,1,
+regression/exceptions-run.csv,1,
+regression/exceptions/irq.csv,54,calls guest_total instructions max min p50 p95 unfinished
+regression/exceptions/recovery.csv,36,
+regression/extension-run.csv,1,
+regression/extra-run.csv,2,
+regression/history-run.csv,1,
+regression/host-run.csv,7,
+regression/host.csv,57,
+regression/identity/arm.csv,20,
+regression/identity/matrix.csv,20,
+regression/identity/shared.csv,2,
+regression/images-run.csv,3,
+regression/images.csv,32,
+regression/model-run.csv,2,
+regression/model.csv,6,
+regression/model/summary.csv,30,sha256
+regression/modules-run.csv,2,
+regression/modules.csv,35,
+regression/negative.csv,7,
+regression/paired.csv,8,
+regression/pairs.csv,2,
+regression/pairs18/cost.csv,34,build_us
+regression/pairs18/history.csv,18,
+regression/pairs18/vs-manual.csv,22,
+regression/paper/gateway-layout.csv,188,address bytes symbol text_B
+regression/paper/images.csv,16,
+regression/paper/interrupts.csv,18,calls max min p95
+regression/paper/platform-delta.csv,20,file_B same_elf
+regression/paper/sections.csv,144,
+regression/paper/uart-delta.csv,34,
+regression/platforms-run.csv,1,
+regression/platforms/matrix.csv,20,file_B sha256
+regression/probe.csv,4,
+regression/repeat-run.csv,1,
+regression/resource-delta.csv,194,
+regression/retirement.csv,8,
+regression/routes-run.csv,2,
+regression/routing/contracts.csv,9,
+regression/routing/edits.csv,26,
+regression/routing/policies.csv,22,
+regression/routing/qemu.csv,9,
+regression/routing/rules.csv,2,
+regression/routing/uniform.csv,4,
+regression/scheduler.csv,1,
+regression/sdk-run.csv,3,
+regression/sdk/cargo.csv,8,flash sha256
+regression/sdk/delta.csv,16,app_delta legacy_delta r26_legacy
+regression/sdk/edits.csv,9,
+regression/sdk/images.csv,13,sha256
+regression/sdk/negative.csv,7,
+regression/sdk/package-delta.csv,4,
+regression/sdk/repeat18.csv,3,flash sha256
+regression/sdk/uart-delta.csv,20,
+regression/shared-history.csv,2,
+regression/uart-run.csv,1,
+regression/uart/matrix.csv,24,
+size/summary.csv,6,sha256
+switch/matrix.csv,20,sha256

@@ -178,3 +178,15 @@ P7 的 Scheduler<4> 只对接事件域。原任务 Schedule 和 Handle 仍属于
 | 并发无标签组合应拒绝 | [组装矩阵](../../results/paper/r26/assembly.csv)中 E 20 允许、4 拒绝，F3 全部允许。[直接编译](../../results/paper/r26/regression/uart/matrix.csv)仍有四次 E0080 | 组装提供提前诊断，依赖正确的配置描述，未证明覆盖更多协议 |
 | 拒收保留、独立复用、线号不回绕 | 两客户端六步序列、结果占满与拒收重试、旧号拒绝和耗尽。Q/E 两种 FIFO 结果一致 | 定长序列和单次启动，不能推出任意交错或热重启安全。集中状态机亦能满足此观察集 |
 | 隔离实验适配层 | B 的同步 FFI 仅存于 tools/paper/cases26，E、Q、D、C 的 Rust 服务保持 forbid(unsafe_code) | B 另信任 C++ 的边界检查、无指针留存和 ABI。未把 C++ 适配器或消融加入生产可信边界 |
+
+## R27 · 冻结源码复建验收
+
+源码候选 c0cd8ac。R27 未修改生产接口或扩充可信边界。为区分复用的 M 编号，下表按阶段引用。[验收报告](../paper/R27.md) · [命令及版本](../../results/paper/r27/commands.json)
+
+| 不变量与可信边界 | 复核证据 | 结论和限制 |
+|---|---|---|
+| 机器层 M1–M3、T1 | [边界复查](../../results/paper/r27/rebuild/regression/check-run.csv)、[跨平台应用](../../results/paper/r27/rebuild/regression/platforms/matrix.csv)、[逐轮收发](../../results/paper/r27/samples.csv) | 单核 ARM 与 IA-32 复核启动、保存帧、抢占及恢复。汇编、异常入口、机器层和 arena 仍需信任。A 的 IRQ 22 空重入是外部历史实现的设备进展反例，不是 Rust 内核重入证明 |
+| E1–E3、R15 M1–M6 | [替换矩阵](../../results/paper/r27/rebuild/switch/matrix.csv)、[故障探针](../../results/paper/r27/rebuild/probes.csv)、[模块组合](../../results/paper/r27/rebuild/regression/modules.csv) | 合法组合通过，失信调度器、错误值和暂存拒绝仍须明确行为约束。类型签名不保证后端诚实 |
+| Q1–Q2、L1–L7 | [行为序列](../../results/paper/r27/rebuild/behavior.csv)、[消融](../../results/paper/r27/rebuild/ablation.csv)、[主机模型](../../results/paper/r27/rebuild/regression/model.csv) | 域匹配与归还证据的反例复现，错误状态不能直接推论为内存别名。停止凭证依赖设备实际停止。未验证缓存一致性和真实 DMA |
+| I1–I6 | [组装](../../results/paper/r27/rebuild/assembly.csv)、[编译矩阵](../../results/paper/r27/rebuild/regression/uart/matrix.csv)、[恢复](../../results/paper/r27/rebuild/regression/exceptions/recovery.csv) | 20 个合法配置与 4 个拒绝配置一致。队满、取消、迟到通知和有界恢复按输入核验，进展仍依赖消费者、时钟和终态到达 |
+| D1–D6、R26 实验边界 | [独立构建](../../results/paper/r27/rebuild/downstream/isolation.json)、[可信边界脚本](../../tools/route_a/boundary.py)、[镜像差异](../../results/paper/r27/load.csv) | 下游及应用接口复核通过。B 引入临时 C++ FFI，F 使用单因素临时副本，均不进入生产 E。摘要和回归不证明字节差异语义等价，也不构成形式化证明 |

@@ -1,0 +1,92 @@
+{
+  "source": "c0cd8ac0389da9dfae55942e7881b588b7729973",
+  "groups": {
+    "pre": {
+      "commands": [
+        "python tools/paper/run26.py"
+      ],
+      "exit": 0
+    },
+    "cpp": {
+      "commands": [
+        "python tools/cpp.py --uart",
+        "python tools/cpp.py --uart --resume-idle",
+        "python tools/cpp.py --eval",
+        "python tools/cpp.py"
+      ],
+      "exit": 0
+    },
+    "baseline": {
+      "commands": [
+        "python tools/route_a/regress15.py --r26 baseline images sdk repeat"
+      ],
+      "exit": 0
+    },
+    "arm": {
+      "commands": [
+        "python tools/route_a/regress15.py --r26 arm modules extra"
+      ],
+      "exit": 0
+    },
+    "history": {
+      "commands": [
+        "python tools/route_a/regress15.py --r26 history uart attribution exceptions"
+      ],
+      "exit": 0
+    },
+    "routes": {
+      "commands": [
+        "python tools/route_a/regress15.py --r26 routes host"
+      ],
+      "exit": 0
+    },
+    "platforms": {
+      "commands": [
+        "python tools/route_a/regress15.py --r26 platforms extension model"
+      ],
+      "exit": 0
+    },
+    "ext": {
+      "commands": [
+        "python tools/paper/run26.py --extensions"
+      ],
+      "exit": 0
+    },
+    "matched": {
+      "commands": [
+        "python tools/paper/build26.py",
+        "python tools/paper/measure26.py --trace",
+        "python -X utf8 tools/paper/test26.py"
+      ],
+      "exit": 0
+    },
+    "clients": {
+      "commands": [
+        "python tools/paper/run26.py --clients",
+        "python tools/paper/run26.py --features"
+      ],
+      "exit": 0
+    },
+    "hist26": {
+      "commands": [
+        "python tools/paper/build26.py --history"
+      ],
+      "exit": 0
+    },
+    "diag": {
+      "commands": [
+        "python {release27}/uart.py --capture"
+      ],
+      "exit": 0
+    },
+    "finish": {
+      "commands": [
+        "python tools/route_a/regress15.py --r26 delivery check",
+        "python tools/paper/measure26.py --time",
+        "python tools/paper/run26.py --record",
+        "python tools/paper/run26.py"
+      ],
+      "exit": 0
+    }
+  }
+}
