@@ -1,0 +1,141 @@
+r21 python tools/route_a/regress15.py --r21 check
+python tools/route_a/boundary.py --r15
+Machine source inventory PASS
+ELFs and SP replay PASS
+before monitor [7195, '0x1b2', 11, 0]
+before actuator [6929, '0x124c', 22, 0]
+before gateway [8394, '0x1fa', 11, 0]
+after monitor [7195, '0x1b2', 11, 0]
+after actuator [6929, '0x124c', 22, 0]
+after gateway [8394, '0x1fa', 11, 0]
+full 880 880 [120, 136, 0, 0] [120, 136, 0, 0]
+trim 856 856 [120, 136, 0, 0] [120, 136, 0, 0]
+fifo 612 612 [120, 136, 0, 0] [120, 136, 0, 0]
+flat 580 580 [120, 136, 0, 0] [120, 136, 0, 0]
+dynamic 852 852 [128, 136, 0, 0] [128, 136, 0, 0]
+retained 836 836 [128, 136, 0, 0] [128, 136, 0, 0]
+Matched lifecycle PASS
+R10/R11 and routing contracts PASS
+python tools/route_a/owners.py compare --r15
+baseline and component comparison PASS 40
+python tools/route_a/verify_transfers.py --r15
+default 81
+fmt-http 81
+all 83
+R14 model, client probes, negative diagnostics and QEMU evidence PASS
+python tools/route_a/verify15.py
+R15 matrix, scheduler, contracts, cold starts and ARM snapshots PASS
+python tools/route_a/verify16.py
+UART archive PASS 20 accepted, 4 rejected, 942 commands
+Compared 194 metrics, 6 changes
+python tools/route_a/verify17.py
+R17 SDK PASS: 21 ARM runs, matching traces, measured edits and seven diagnostics
+python tools/route_a/verify18.py
+R18 PASS: 34 UART images including four early reuse controls, 18 histories, 30 FIFO/probe boots
+python tools/route_a/platform20.py --check
+SDK cross-platform PASS 20
+python tools/route_a/extension20.py --check
+Custom queue PASS
+python tools/route_a/model21.py --check
+verified 30 images 20 rejections
+python tools/route_a/deliver19.py --check
+images-and-traces.json 516
+tools.json 56
+Delivery PASS: 18 boots, 36 recovery cases, 54 exception samplesets, 34 attribution pairs and 16 image pairs
+r21 cargo test --offline --locked --all-features --quiet
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+..........
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+...
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+PASS r21 ef645dff974a261ffebd4b4f73d7a93f4afbb088

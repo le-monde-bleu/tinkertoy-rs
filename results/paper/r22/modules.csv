@@ -1,0 +1,20 @@
+module,file,imports
+app,system/app.rs,modules wire
+attributes,tasks/attributes.rs,kernel scheduler task
+controller,tasks/controller.rs,attributes memory scheduler task
+events,scheduling/events.rs,runtime
+heap,storage/heap.rs,memory
+identity,contracts/identity.rs,events kernel runtime
+interaction,services/interaction.rs,transfer
+kernel,system/kernel.rs,
+memory,storage/memory.rs,
+modules,system/modules.rs,controller events memory request runtime scheduler transfer
+overlay,storage/overlay.rs,
+port,system/port.rs,
+print,services/print.rs,
+request,contracts/request.rs,identity
+runtime,system/runtime.rs,kernel task
+scheduler,scheduling/scheduler.rs,
+task,tasks/task.rs,kernel
+transfer,contracts/transfer.rs,identity request
+wire,services/wire.rs,

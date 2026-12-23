@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-23 · 论文实验集成 R22
+
+基于 R21 的 ef645df 建立独立分支 research/paper-integration，参照 P7 的 e9db432。完成两个版本的接口对照、依赖分析、历史归档复核、跨版本编译与调度探针以及实验基线冻结。R23 尚未开始。
+
+[分阶段工程方案](docs/paper/PLAN.md) · [R22 接口与实验报告](docs/paper/R22.md) · [集成追踪](docs/paper/TRACKING.md) · [冻结清单](results/paper/r22/pins.json)
+
 ## 路线 A R21 · 统一构件模型与底层 TOML 组装
 
 2026-12-22，基线 R20 `49097d2`。见[设计、异常处理与测量](docs/route-a/R21.md)、[原始数据](results/route-a-model/)和[安全不变量 M1–M6](docs/route-a/INVARIANTS.md)。

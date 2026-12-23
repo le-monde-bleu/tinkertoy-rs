@@ -1,0 +1,10 @@
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS host: sample 80, urgent queues 3, sensor preempts 1, both restore parent
+PASS type check thumbv7m-none-eabi
+PASS type check i686-unknown-linux-gnu
+{'role': 'sampler', 'queue': 'Ring', 'protocol': 'Tagged', 'shared': True, 'buffers': 2, 'pool': 'slots'}
+PASS reject different_id E0308
+PASS reject event_vs_task E0277
+PASS reject exclusive_loan E0499
+PASS reject unknown role thermal
