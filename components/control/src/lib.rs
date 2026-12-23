@@ -3,8 +3,10 @@
 #![forbid(unsafe_code)]
 use tt_contracts::transfer::{Channel, Loan, Notice, Phase, Stopped, Tagged};
 
-pub struct Lane<'a> {
-    device: Channel<'a, Tagged>,
+use tt_contracts::{identity::Ticket, request::Ring, transfer::Transport};
+
+struct Lane<'a, Q: Transport<Ticket>> {
+    device: Channel<'a, Tagged, 1, Q>,
     loan: Option<Loan<'a, 1>>,
     stopped: Option<Stopped<'a, 1>>,
     id: u16,
@@ -12,7 +14,7 @@ pub struct Lane<'a> {
     notified: bool,
     result: Option<u8>,
 }
-impl<'a> Lane<'a> {
+impl<'a, Q: Transport<Ticket>> Lane<'a, Q> {
     fn new(buf: &'a mut [u8; 1]) -> Self {
         Self {
             device: Channel::new(buf).unwrap(),
@@ -68,11 +70,12 @@ impl<'a> Lane<'a> {
 }
 
 /// Wire indices increase across all clients in one boot. No second ticket issuer.
-pub struct Sessions<'a, const N: usize> {
-    lanes: [Lane<'a>; N],
+pub type Sessions<'a, const N: usize> = WithQueue<'a, N, Ring<Ticket>>;
+pub struct WithQueue<'a, const N: usize, Q: Transport<Ticket>> {
+    lanes: [Lane<'a, Q>; N],
     last: u16,
 }
-impl<'a, const N: usize> Sessions<'a, N> {
+impl<'a, const N: usize, Q: Transport<Ticket>> WithQueue<'a, N, Q> {
     pub fn new(buffers: &'a mut [[u8; 1]; N]) -> Self {
         let mut iter = buffers.iter_mut();
         Self {
@@ -105,10 +108,20 @@ impl<'a, const N: usize> Sessions<'a, N> {
             .and_then(|l| l.event(op, value))
             .is_some()
     }
-    pub fn take(&mut self, id: u16) -> Option<u8> {
+    /// Preserve the result if the downstream staging pool refuses it.
+    pub fn try_consume<T>(
+        &mut self,
+        id: u16,
+        stage: impl FnOnce(u8) -> Option<T>,
+    ) -> Option<(u8, T)> {
         let lane = self.lanes.iter_mut().find(|l| l.id == id)?;
-        let sample = lane.result.take()?;
+        let sample = lane.result?;
+        let staged = stage(sample)?;
+        lane.result = None;
         lane.id = 0;
-        Some(sample)
+        Some((sample, staged))
+    }
+    pub fn take(&mut self, id: u16) -> Option<u8> {
+        self.try_consume(id, |_| Some(())).map(|r| r.0)
     }
 }

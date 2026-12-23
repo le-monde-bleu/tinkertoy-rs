@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-23 · 论文实验集成 R25
+
+基于已推送的 R24 提交 0e76bee，验证构件替换与跨构件安全不变量的关系。两平台完成 16 个合法替换和 4 个故障配置，修复暂存拒绝与错误确认。主机探针区分调度器违约、设备违约和旧槽号误用。双平台回归与断言开销对照通过。
+
+[R25 报告](docs/paper/R25.md) · [集成追踪](docs/paper/TRACKING.md) · [安全不变量](docs/route-a/INVARIANTS.md) · [组合数据](results/paper/r25/switch/matrix.csv)
+
 ## 2026-12-23 · 论文实验集成 R24
 
 R23 已推送至 research/paper-integration，提交 37fbfad。R24 新增 EdgeControl 感知、告警、执行确认与恢复闭环。单、双客户端和协作、抢占两种模式在 ARM、IA‑32 上交叉验证，八个配置全部通过。设备与执行器采用仿真，时间由独立控制端驱动。

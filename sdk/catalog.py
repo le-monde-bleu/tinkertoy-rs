@@ -21,8 +21,8 @@ SCHEMA = {
         "scheduler": ("cooperative", "preempt"),
         "clients": (1, 2),
         "protocol": ("Tagged",),
-        "queue": ("Ring",),
-        "pool": ("slots",),
+        "queue": ("Ring", "Shift"),
+        "pool": ("slots", "external"),
     },
     "lifecycle": model.SCHEMA,
     "pipeline": {
@@ -67,7 +67,7 @@ def config(path):
         return c
     fields = SCHEMA[role]
     extra = c.keys() - fields.keys() - {"role"}
-    if role == "sampler" and c.get("pool") == "external":
+    if role in ("edge", "sampler") and c.get("pool") == "external":
         extra.discard("backend")
         if not isinstance(c.get("backend"), str) or not c["backend"]:
             raise ValueError("pool=external requires backend path")
@@ -138,6 +138,11 @@ def plan(path, platform):
         if selected["clients"] == 2:
             flags.append("edge_dual")
         deps["control"] = str(ROOT / "components/control")
+        if selected["queue"] == "Shift":
+            flags.append("edge_shift")
+        if selected["pool"] == "external":
+            flags.append("edge_external")
+            deps["backend"] = str((path / graph["pool"]["path"]).resolve())
     if role == "thermal":
         flags.append("route_fixed")
         deps["urgent"] = str(ROOT / "components/urgent")

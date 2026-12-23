@@ -1,0 +1,26 @@
+role = "lifecycle"
+
+[memory]
+heap = "none"
+allocator = "fast"
+alignment = "power_of_two"
+align_bytes = 0
+
+[scheduler]
+levels = 3
+queue = "lazy"
+retention = "drop"
+policy = "round_robin"
+preempt = true
+create = "standard"
+wake = "standard"
+priority = "standard"
+self_priority = "standard"
+tick = "standard"
+quantum = 3
+
+[lifecycle]
+properties = "id"
+initializer = "checked"
+finalizer = "count"
+exit = "terminate"

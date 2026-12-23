@@ -2,7 +2,15 @@
 //! selects the saved stack, never the wire or application.
 #![forbid(unsafe_code)]
 use super::{call, emit, frame, read_byte};
-use tinkertoy_rs::{interfaces::Pool, modules::Slots};
+#[cfg(edge_external)]
+use backend::Storage as Slots;
+use tinkertoy_rs::interfaces::Pool;
+#[cfg(not(edge_external))]
+use tinkertoy_rs::modules::Slots;
+#[cfg(not(edge_shift))]
+use tinkertoy_rs::request::Ring as Queue;
+#[cfg(edge_shift)]
+use tinkertoy_rs::request::Shift as Queue;
 
 const CLIENTS: usize = if cfg!(edge_dual) { 2 } else { 1 };
 #[derive(Default)]
@@ -96,7 +104,8 @@ extern "C" fn alarm() -> ! {
 
 pub extern "C" fn run() -> ! {
     let mut buffers = [[0u8; 1]; CLIENTS];
-    let mut sessions = control::Sessions::new(&mut buffers);
+    let mut sessions =
+        control::WithQueue::<CLIENTS, Queue<tinkertoy_rs::identity::Ticket>>::new(&mut buffers);
     let mut pool = Slots::default();
     let mut waiting = None;
     let mut protected = false;
@@ -115,11 +124,12 @@ pub extern "C" fn run() -> ! {
         let id = u16::from_le_bytes([lo, hi]);
         match op {
             7 if waiting.is_none() => {
-                let Some(sample) = sessions.take(id) else {
+                let Some((sample, (slot, hot))) =
+                    sessions.try_consume(id, |v| application::stage(&mut pool, v))
+                else {
                     send(packet(0xff, id, op));
                     continue;
                 };
-                let (slot, hot) = application::stage(&mut pool, sample).unwrap();
                 sum -= u16::from(window[cursor]);
                 window[cursor] = sample;
                 cursor = (cursor + 1) % window.len();
@@ -155,8 +165,13 @@ pub extern "C" fn run() -> ! {
                 }
             }
             8 if waiting.is_some_and(|(n, _, hot, armed)| n == id && !armed && v == hot as u8) => {
-                let (_, slot, hot, _) = waiting.take().unwrap();
-                assert_eq!(pool.take(slot).unwrap() >= 80, hot);
+                let (_, slot, hot, _) = waiting.unwrap();
+                // No other delivery can advance the window before this ACK.
+                if pool.take(slot) != Some(window[(cursor + 3) % 4]) {
+                    send(packet(0xff, id, op));
+                    continue;
+                }
+                waiting = None;
                 let changed = protected != hot;
                 protected = hot;
                 send(packet(46, id, protected as u8 | ((changed as u8) << 1)));

@@ -107,12 +107,16 @@ def main():
     table(
         "delta.csv",
         (
-            "task,metric,r23,r24_legacy,r24_app,legacy_delta,app_delta,total_delta"
-            if os.getenv("ROUTE_R24")
+            "task,metric,r24,r25_legacy,r25_app,legacy_delta,app_delta,total_delta"
+            if os.getenv("ROUTE_R25")
             else (
-                "task,metric,r21,r23_legacy,r23_app,legacy_delta,app_delta,total_delta"
-                if os.getenv("ROUTE_R23")
-                else f"task,metric,r{SDK_STAGE-1},r{SDK_STAGE}_legacy,r{SDK_STAGE}_app,legacy_delta,app_delta,total_delta"
+                "task,metric,r23,r24_legacy,r24_app,legacy_delta,app_delta,total_delta"
+                if os.getenv("ROUTE_R24")
+                else (
+                    "task,metric,r21,r23_legacy,r23_app,legacy_delta,app_delta,total_delta"
+                    if os.getenv("ROUTE_R23")
+                    else f"task,metric,r{SDK_STAGE-1},r{SDK_STAGE}_legacy,r{SDK_STAGE}_app,legacy_delta,app_delta,total_delta"
+                )
             )
         ),
         diff,

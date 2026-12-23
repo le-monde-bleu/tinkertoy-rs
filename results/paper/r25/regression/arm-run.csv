@@ -1,0 +1,16 @@
+command,exit
+python tools/assembly/run.py,0
+python tools/round12/compare.py,0
+python tools/buddy.py,0
+python tools/acceptance/run.py,0
+python tools/build.py,0
+python tools/build.py --fmt,0
+python tools/build.py --probes,0
+python tools/build.py --stack-exp,0
+python tools/regression.py,0
+python tools/board.py rust 1000,0
+python tools/board.py fmt 1000 gateway,0
+python tools/acceptance/applications.py,0
+python tools/cpp.py --demo --uart,0
+python tools/board.py demo-uart 10,0
+python tools/parity.py --built --demo-uart,0
