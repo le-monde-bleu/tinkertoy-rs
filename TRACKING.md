@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-23 · 论文实验集成 R28
+
+[归因与优化](docs/paper/R28.md) · [实验追踪](docs/paper/TRACKING.md) · [安全不变量](docs/route-a/INVARIANTS.md)
+
+在 research/paper-integration 上以 R27 为基线，压缩票据和凭证布局，双客户端直接构造。ARM 双客户端抢占契约版 Flash 4188 → 3672 B，任务栈水位 616 → 416 B，预留不变。相对带队列手写版仍高 12.74% 和 33.33%。IA-32 装载段文件量 5883 → 5819 B。两平台 18 组 59 条回归命令通过。记录 Pipeline 格式化增量与历史 C++ 原样灌溉的两次超时。
+
 ## 2026-12-23 · 论文实验集成 R27
 
 从 [c0cd8ac](https://github.com/le-monde-bleu/tinkertoy-rs/commit/c0cd8ac0389da9dfae55942e7881b588b7729973) 的干净检出复建。两平台 18 组 59 条回归命令成功，正式 60 次启动共 6960 帧与 R26 逐帧一致。五组主对照资源一致。原版灌溉超时次数有波动，补测定位到空 FIFO 中断重入。保留镜像差异与历史数据，不承诺全库二进制一致。

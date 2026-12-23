@@ -99,7 +99,7 @@ def main(tmp):
                 "E0308",
                 "let mut x=[0]; let mut a=Channel::<Tagged>::new(&mut x).unwrap(); let l=a.submit().unwrap(); a.give_back(l);",
             ),
-            ("E0451", "let _=tt_contracts::identity::Ticket{domain:1,serial:2};"),
+            ("E0451", "let _=tt_contracts::identity::Ticket{domain:1,serial:core::num::NonZeroU32::new(2).unwrap()};"),
             (
                 "E0277",
                 "fn requires<T:tt_interfaces::modules::Scheduler<4>>(){} requires::<demo_sampler::App>();",

@@ -5,10 +5,17 @@ use tt_contracts::transfer::{Channel, Loan, Notice, Phase, Stopped, Tagged};
 
 use tt_contracts::{identity::Ticket, request::Ring, transfer::Transport};
 
+// A loan cannot be writable and stopped at the same time.
+#[derive(Default)]
+enum Lease<'a> {
+    #[default]
+    Home,
+    Writing(Loan<'a, 1>),
+    Stopped(Stopped<'a, 1>),
+}
 struct Lane<'a, Q: Transport<Ticket>> {
     device: Channel<'a, Tagged, 1, Q>,
-    loan: Option<Loan<'a, 1>>,
-    stopped: Option<Stopped<'a, 1>>,
+    lease: Lease<'a>,
     id: u16,
     wrote: bool,
     notified: bool,
@@ -18,8 +25,7 @@ impl<'a, Q: Transport<Ticket>> Lane<'a, Q> {
     fn new(buf: &'a mut [u8; 1]) -> Self {
         Self {
             device: Channel::new(buf).unwrap(),
-            loan: None,
-            stopped: None,
+            lease: Lease::Home,
             id: 0,
             wrote: false,
             notified: false,
@@ -30,7 +36,7 @@ impl<'a, Q: Transport<Ticket>> Lane<'a, Q> {
         if self.id != 0 {
             return None;
         }
-        self.loan = Some(self.device.submit().ok()?);
+        self.lease = Lease::Writing(self.device.submit().ok()?);
         self.id = id;
         self.wrote = false;
         self.notified = false;
@@ -39,17 +45,26 @@ impl<'a, Q: Transport<Ticket>> Lane<'a, Q> {
     fn event(&mut self, op: u8, v: u8) -> Option<()> {
         match op {
             2 if !self.wrote && v <= 125 => {
-                self.loan.as_mut()?.bytes()[0] = v;
+                let Lease::Writing(loan) = &mut self.lease else {
+                    return None;
+                };
+                loan.bytes()[0] = v;
                 self.wrote = true;
             }
-            3 if self.wrote || self.device.phase() == Phase::Retiring => {
-                self.stopped = Some(self.loan.take()?.stop())
+            3 if (self.wrote || self.device.phase() == Phase::Retiring)
+                && matches!(self.lease, Lease::Writing(_)) =>
+            {
+                let Lease::Writing(loan) = core::mem::take(&mut self.lease) else {
+                    unreachable!()
+                };
+                self.lease = Lease::Stopped(loan.stop());
             }
-            4 => self
-                .device
-                .give_back(self.stopped.take()?)
-                .ok()
-                .expect("same lane"),
+            4 if matches!(self.lease, Lease::Stopped(_)) => {
+                let Lease::Stopped(loan) = core::mem::take(&mut self.lease) else {
+                    unreachable!()
+                };
+                self.device.give_back(loan).ok().expect("same lane");
+            }
             5 if self.wrote && !self.notified => {
                 if !matches!(self.device.advance_device(), Notice::Queued) {
                     return None;
@@ -123,5 +138,15 @@ impl<'a, const N: usize, Q: Transport<Ticket>> WithQueue<'a, N, Q> {
     }
     pub fn take(&mut self, id: u16) -> Option<u8> {
         self.try_consume(id, |_| Some(())).map(|r| r.0)
+    }
+}
+
+impl<'a, Q: Transport<Ticket>> WithQueue<'a, 2, Q> {
+    /// Same issuance order and lifetime as new, without a temporary lane array.
+    pub fn pair([a, b]: &'a mut [[u8; 1]; 2]) -> Self {
+        Self {
+            lanes: [Lane::new(a), Lane::new(b)],
+            last: 0,
+        }
     }
 }

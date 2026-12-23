@@ -190,3 +190,15 @@ P7 的 Scheduler<4> 只对接事件域。原任务 Schedule 和 Handle 仍属于
 | Q1–Q2、L1–L7 | [行为序列](../../results/paper/r27/rebuild/behavior.csv)、[消融](../../results/paper/r27/rebuild/ablation.csv)、[主机模型](../../results/paper/r27/rebuild/regression/model.csv) | 域匹配与归还证据的反例复现，错误状态不能直接推论为内存别名。停止凭证依赖设备实际停止。未验证缓存一致性和真实 DMA |
 | I1–I6 | [组装](../../results/paper/r27/rebuild/assembly.csv)、[编译矩阵](../../results/paper/r27/rebuild/regression/uart/matrix.csv)、[恢复](../../results/paper/r27/rebuild/regression/exceptions/recovery.csv) | 20 个合法配置与 4 个拒绝配置一致。队满、取消、迟到通知和有界恢复按输入核验，进展仍依赖消费者、时钟和终态到达 |
 | D1–D6、R26 实验边界 | [独立构建](../../results/paper/r27/rebuild/downstream/isolation.json)、[可信边界脚本](../../tools/route_a/boundary.py)、[镜像差异](../../results/paper/r27/load.csv) | 下游及应用接口复核通过。B 引入临时 C++ FFI，F 使用单因素临时副本，均不进入生产 E。摘要和回归不证明字节差异语义等价，也不构成形式化证明 |
+
+## R28 · 优化后的约束与证据
+
+沿用 R27 的安全边界。优化不引入 unsafe、堆分配、放宽域检查或修改切换汇编。新增布局属于当前编译目标的观测值，不作为正确性前提。[实验及复核方式](../paper/R28.md)
+
+| 不变量 | 实现与证据 | 适用范围 |
+|---|---|---|
+| Q1–Q2、L1–L7 身份及耗尽 | [Ticket](../../src/contracts/tickets.rs) 的私有序号用 NonZeroU32，Requests 在未决或达到 LIMIT 时拒绝签发。accept 仍先检查未决、域、序号，匹配才清除。见[边界测试](../../results/paper/r28/boundary.txt)、[编译拒绝](../../results/paper/r28/downstream/isolation.json)、[消融](../../results/paper/r28/ablation.csv) | 非零仅编码序号有效范围。同序号异域、过期和重复归还仍依靠显式检查。域在本次启动中不可回收，票据不能授权直接写内存 |
+| L1–L7 借用与终态 | [Lease](../../components/control/src/lib.rs) 只容纳 Home、Writing、Stopped 之一。写入仅允许 Writing，stop 消耗 Loan，归还仅接受 Stopped。先判断状态再取出凭证，错误顺序不能丢失有效凭证。见[行为序列](../../results/paper/r28/behavior.csv)、[故障探针](../../results/paper/r28/probes.csv) | Home 仅表示该 Lane 没有持有两种凭证，能否重用仍由 Channel 和请求状态决定。取消等待允许迟到写，不能替代设备停止，未验证真实 DMA |
+| I1–I6、Q1–Q2 | pair 从两个互斥可变数组元素按原顺序建立独立 Lane，FIFO 容量、通知、暂存拒绝和消费条件不变。[两种 FIFO](../../results/paper/r28/pair.csv)、[组装矩阵](../../results/paper/r28/assembly.csv)、[替换与故障](../../results/paper/r28/switch/matrix.csv) | 有界容量与安全重试不保证无限进展。仍依赖服务方履行停止、通知和消费协议 |
+| 机器层 M1–M3、T1、E1–E3、R15 M1–M6 | [两平台回归](../../results/paper/r28/regression/check-run.csv)、[逐启动帧](../../results/paper/r28/frames.csv)、[峰值](../../results/paper/r28/peaks.csv)。告警地址只允许指定字段移动，保留界内、对齐、父子顺序和恢复检查。ARM 计入 PSP 下方 32 B 软件保存区 | 单核模拟，未缩减预留栈。实测水位不保证所有中断嵌套的上界，IA-32 缺少同口径水位 |
+| D1–D6 | [下游隔离](../../results/paper/r28/downstream/isolation.json)继续要求 E0451。测试专用的极值注入只在[独立测试模块](../../tools/r28/boundary.rs)中编译。消融和 C++ 适配器均在临时副本中构建 | 未新增生产后门，汇编及硬件可信前提不变。回归和消融提供有限输入证据，不构成形式化证明 |

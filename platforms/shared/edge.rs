@@ -104,6 +104,11 @@ extern "C" fn alarm() -> ! {
 
 pub extern "C" fn run() -> ! {
     let mut buffers = [[0u8; 1]; CLIENTS];
+    // Construct the two disjoint lanes directly, without an intermediate array.
+    #[cfg(edge_dual)]
+    let mut sessions =
+        control::WithQueue::<CLIENTS, Queue<tinkertoy_rs::identity::Ticket>>::pair(&mut buffers);
+    #[cfg(not(edge_dual))]
     let mut sessions =
         control::WithQueue::<CLIENTS, Queue<tinkertoy_rs::identity::Ticket>>::new(&mut buffers);
     let mut pool = Slots::default();

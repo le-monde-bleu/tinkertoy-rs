@@ -4,7 +4,8 @@ use core::sync::atomic::{AtomicUsize, Ordering};
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Ticket {
     domain: usize,
-    serial: u32,
+    // Zero is reserved for the empty slot in Option<Ticket>.
+    serial: core::num::NonZeroU32,
 }
 
 pub struct Requests<const LIMIT: u32 = { u32::MAX }> {
@@ -29,17 +30,18 @@ impl<const LIMIT: u32> Requests<LIMIT> {
         if self.pending || self.serial == LIMIT {
             return None;
         }
-        self.serial += 1;
+        let serial = core::num::NonZeroU32::new(self.serial + 1)?;
+        self.serial = serial.get();
         self.pending = true;
         Some(Ticket {
             domain: self.domain,
-            serial: self.serial,
+            serial,
         })
     }
     pub fn cancel(&mut self) -> bool {
         core::mem::take(&mut self.pending)
     }
     pub fn accept(&mut self, t: Ticket) -> bool {
-        self.pending && t.domain == self.domain && t.serial == self.serial && self.cancel()
+        self.pending && t.domain == self.domain && t.serial.get() == self.serial && self.cancel()
     }
 }
