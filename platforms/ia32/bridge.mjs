@@ -2,7 +2,7 @@ import net from "node:net";
 import {boot} from "./vm.mjs";
 
 const [role,port,elf] = process.argv.slice(2);
-if (!["monitor","actuator","gateway","sampler","thermal","pipeline","lifecycle"].includes(role)) throw Error("invalid role");
+if (!["monitor","actuator","gateway","sampler","thermal","edge","pipeline","lifecycle"].includes(role)) throw Error("invalid role");
 const server=net.createServer(socket=>{
     server.close();
     socket.setNoDelay(true);

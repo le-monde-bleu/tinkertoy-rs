@@ -1,5 +1,11 @@
 # Tinkertoy Rust 复现追踪
 
+## 2026-12-23 · 论文实验集成 R24
+
+R23 已推送至 research/paper-integration，提交 37fbfad。R24 新增 EdgeControl 感知、告警、执行确认与恢复闭环。单、双客户端和协作、抢占两种模式在 ARM、IA‑32 上交叉验证，八个配置全部通过。设备与执行器采用仿真，时间由独立控制端驱动。
+
+[R24 报告](docs/paper/R24.md) · [集成追踪](docs/paper/TRACKING.md) · [安全不变量](docs/route-a/INVARIANTS.md) · [闭环数据](results/paper/r24/edge/matrix.csv) · [同路径对照](results/paper/r24/layout/layout.csv)
+
 ## 2026-12-23 · 论文实验集成 R23
 
 从已推送的 R22 提交 0f97561 继续。抽取 tt-interfaces 和可选 tt-contracts，接入 Thermal 和 Urgent，Sampler 脱离根包。完成两个独立角色的两平台组装、18 组完整回归、P7 语义对照与资源归因。独立编译与最终镜像的依赖范围不同。联合控制闭环留到 R24。

@@ -13,7 +13,9 @@ mod services;
 pub(super) use machine::print_test;
 #[allow(unused_imports)]
 pub(super) use machine::{base, bottom, frame, output, service, stack_tops};
-#[cfg(route_interaction)]
+#[cfg(app_edge)]
+pub(super) mod edge;
+#[cfg(all(route_interaction, not(app_edge)))]
 pub(super) mod interaction;
 #[allow(unused_imports)]
 #[cfg(not(route_interaction))]

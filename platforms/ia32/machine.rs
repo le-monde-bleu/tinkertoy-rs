@@ -12,8 +12,10 @@ use pc::input;
 #[allow(unused_imports)]
 #[cfg(dynamic)]
 pub(super) use pc::interrupts_enabled;
+#[cfg(not(edge))]
+pub(super) use pc::wait_for_irq;
 use pc::{configure, out};
-pub(super) use pc::{fatal, stop, wait_for_irq, write};
+pub(super) use pc::{fatal, stop, write};
 
 use tinkertoy_rs::task::X86Frame;
 
@@ -58,6 +60,7 @@ pub(super) fn ready() {
     // Signal first idle entry to the host on COM2 without adding protocol bytes to COM1.
     out(0x2f8, b'R');
 }
+#[cfg(not(edge))]
 pub(super) extern "C" fn idle() -> ! {
     ready();
     loop {

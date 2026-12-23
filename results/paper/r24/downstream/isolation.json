@@ -1,0 +1,47 @@
+{
+  "targets": [
+    "thumbv7m-none-eabi",
+    "i686-unknown-linux-gnu"
+  ],
+  "checks": {
+    "tt-interfaces": {
+      "packages": [
+        "tt-interfaces"
+      ],
+      "lock": "e040d168b399e58c856035d701f148a352d01248e4dbe396dd4d4c1f6dcfcf45"
+    },
+    "tt-contracts": {
+      "packages": [
+        "tt-contracts"
+      ],
+      "lock": "660fcf1b293cb37366b653b6d54c4ffec15ec7f3d42c0ee1991dd4a90201b67c"
+    },
+    "tt-temperature": {
+      "packages": [
+        "tt-temperature"
+      ],
+      "lock": "45213fc802f7054f4daa4bdc876dcced4763d359f8d49f63a716f293b1128f88"
+    },
+    "demo-sampler": {
+      "packages": [
+        "demo-sampler",
+        "tt-interfaces"
+      ],
+      "lock": "b30a6acc01c472891374c82dde7e18806cae3a43a76e8fb71dd647b241c42ee5"
+    },
+    "tt-urgent": {
+      "packages": [
+        "tt-interfaces",
+        "tt-urgent"
+      ],
+      "lock": "621fff56eba984c3724bcef8edfc354761c82ca379040e4f4de6b3456ee0973b"
+    },
+    "E0499": "let mut x=[0]; let mut a=Channel::<Tagged>::new(&mut x).unwrap(); let b=Channel::<Tagged>::new(&mut x); a.submit();",
+    "E0382": "let mut x=[0]; let mut a=Channel::<Tagged>::new(&mut x).unwrap(); let mut l=a.submit().unwrap(); l.stop(); l.bytes();",
+    "E0308": "let mut x=[0]; let mut a=Channel::<Tagged>::new(&mut x).unwrap(); let l=a.submit().unwrap(); a.give_back(l);",
+    "E0451": "let _=tt_contracts::identity::Ticket{domain:1,serial:2};",
+    "E0277": "fn requires<T:tt_interfaces::modules::Scheduler<4>>(){} requires::<demo_sampler::App>();"
+  },
+  "late_write": "pass",
+  "system": "pass"
+}

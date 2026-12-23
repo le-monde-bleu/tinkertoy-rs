@@ -12,14 +12,18 @@ def create(kind, dest):
     pool = kind == "pool"
     template = ROOT / "apps" / kind
     src = ROOT / "sdk/templates/pool.rs" if pool else template / "src/lib.rs"
-    library = ROOT / "src/interfaces" if kind in ("sampler", "pool") else ROOT
+    library = ROOT / "src/interfaces" if kind in ("sampler", "pool", "edge") else ROOT
     try:
         dep = Path(os.path.relpath(library, dest))
     except ValueError:
         dep = library
-    name_dep = "tt-interfaces" if kind in ("sampler", "pool") else "tinkertoy-rs"
-    dependency = "" if kind == "thermal" else (
-        f"{name_dep} = {{ path = {json.dumps(dep.as_posix())} }}"
+    name_dep = (
+        "tt-interfaces" if kind in ("sampler", "pool", "edge") else "tinkertoy-rs"
+    )
+    dependency = (
+        ""
+        if kind == "thermal"
+        else (f"{name_dep} = {{ path = {json.dumps(dep.as_posix())} }}")
     )
     dest.mkdir(parents=True, exist_ok=False)
     (dest / "src").mkdir()

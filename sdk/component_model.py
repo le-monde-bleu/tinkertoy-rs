@@ -174,6 +174,8 @@ def components(c, platform):
         )
         required = ["controller"]
     else:
+        if role == "edge":
+            c = dict(c, buffers=c["clients"], shared=c["clients"] > 1)
         deps = {"controller": ["scheduler"], "protocol": ["queue", "pool"]}
         required = []
         for field, value in c.items():

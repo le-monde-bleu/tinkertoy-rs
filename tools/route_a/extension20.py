@@ -47,7 +47,9 @@ def run():
         backend = root / "custom"
         sdk = [sys.executable, "sdk/compose.py"]
         sp.run(sdk + ["new", "pipeline", pkg], check=True)
-        sp.run(sdk + ["new", "pool", backend], check=True)
+        # The Queue trait belongs to the pipeline API, not the narrow Pool package.
+        sp.run(sdk + ["new", "pipeline", backend], check=True)
+        (backend / "system.toml").unlink()
         source = backend / "src/lib.rs"
         source.write_text(QUEUE)
         config = pkg / "system.toml"

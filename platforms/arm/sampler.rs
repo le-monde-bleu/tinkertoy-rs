@@ -3,7 +3,6 @@
 #[allow(dead_code)]
 mod board;
 const ROLE: u8 = 0;
-type Schedule = tinkertoy_rs::runtime::Sensor;
 type State = board::interaction::State;
 include!(env!("ASSEMBLY"));
 fn init() -> (State, usize) {

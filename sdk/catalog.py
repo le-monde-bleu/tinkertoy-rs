@@ -7,6 +7,7 @@ import component_model as model
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = "thumbv7m-none-eabi"
 ROLES = {
+    "edge": "platforms/arm/edge.rs",
     "lifecycle": "platforms/arm/configured.rs",
     "pipeline": "platforms/arm/pipeline.rs",
     "monitor": "platforms/arm/sensor.rs",
@@ -16,6 +17,13 @@ ROLES = {
     "thermal": "platforms/arm/thermal.rs",
 }
 SCHEMA = {
+    "edge": {
+        "scheduler": ("cooperative", "preempt"),
+        "clients": (1, 2),
+        "protocol": ("Tagged",),
+        "queue": ("Ring",),
+        "pool": ("slots",),
+    },
     "lifecycle": model.SCHEMA,
     "pipeline": {
         "registry": ("dense", "sparse"),
@@ -123,6 +131,13 @@ def plan(path, platform):
         flags.append("route_" + selected["registry"])
     deps = {}
     link = ""
+    if role == "edge":
+        flags.append("route_interaction")
+        if selected["scheduler"] == "preempt":
+            flags.append("edge_preempt")
+        if selected["clients"] == 2:
+            flags.append("edge_dual")
+        deps["control"] = str(ROOT / "components/control")
     if role == "thermal":
         flags.append("route_fixed")
         deps["urgent"] = str(ROOT / "components/urgent")
@@ -151,7 +166,7 @@ def plan(path, platform):
         r, t, s, f, b = module_types(bits)
         link = f"fn pipeline()->u8{{application::run::<{r},{f},{b},{t}<{s}>>()}}\n"
     features = ["fmt-http"] if selected.get("formatter") == "fmt" else []
-    if role == "sampler":
+    if role in ("edge", "sampler"):
         features.append("contracts")
     entry = ROLES[role] if platform == "arm" else "platforms/ia32/apps.rs"
     if role == "lifecycle":

@@ -22,6 +22,9 @@ include!(env!("ASSEMBLY"));
 #[cfg(sampler)]
 #[path = "app_sampler.rs"]
 mod app;
+#[cfg(edge)]
+#[path = "app_edge.rs"]
+mod app;
 mod machine;
 #[cfg(dynamic)]
 mod policies;
