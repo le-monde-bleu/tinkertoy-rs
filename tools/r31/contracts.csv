@@ -1,0 +1,12 @@
+id,resource,state,authority,pre,post,refusal,assumes,guarantees,depends
+issue,boot+wire+lane,free,issuer,next nonzero and idle,exclusive writable instance,no advance,monotone and no wrap,S1,control
+write,wire+lane,writable,producer,live match and not written and byte <=125,one immutable sample,no overwrite,exclusive access,S1 S2,issue
+cancel,wire+lane,pending,waiter,live and still interested,interest withdrawn only,no double cancellation,serialized commands,S2,issue
+stop,wire+lane,writable,producer,written or cancelled,no further writes,retain writable state,single writer,S2,write cancel
+give,wire+lane,stopped,producer,matching stopped loan,returned once,retain original responsibility,well paired endpoint,S1 S2,stop
+fifo,private queue,ordered,transport,space for push or data for pop,preserve exact order,full preserves contents,capacity two,S3,queue
+notice,wire+lane,written,channel,current and not already notified,match one completion,stale leaves current intact,private exact FIFO,S1 S3,write fifo
+ready,wire+lane,returned,channel,cancelled or notified,free if cancelled else offer once,no premature delivery,atomic command,S1 S2,give notice
+pool,pool+slot,vacant or held,storage,space or valid held key,unique put and exact take,no change on refusal,two slots,S1 S3,storage
+commit,wire+slot,ready,consumer,stage accepted,consume exactly once,retain pending sample on refusal,no reentrant stage,S3,ready pool
+ack,wire+slot+value,awaiting ack,Edge,matching goal and original byte,confirm once,no success on mismatch,one pending window,S1 S3,commit app
