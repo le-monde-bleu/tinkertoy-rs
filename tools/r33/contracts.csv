@@ -1,0 +1,10 @@
+id,resource,state,authority,pre,post,refusal,assumes,guarantees,depends
+admit,slot+ready interval,not eligible,Multi,vacant create or blocked wake,one ordered occurrence,unchanged,serialized IDs and capacity,S1 S2,policy ready_store
+choose,slot+ready interval,eligible,Multi,dispatch decision,one current instance,provider divergence selects ledger,deterministic fixed order,S1 S3,admit
+withdraw,slot+ready interval,eligible,Multi,live member,remove exactly once,ignore stale proposal,sole producer,S2 S3,choose
+rotate,slot+next interval,running,Multi,yield or expiry,former current reenters once,idle stays idle,FIFO peers,S1 S2,withdraw
+reserve,arena+extent,available,CheckedBook,bounded aligned disjoint,one private block,reject and quarantine invalid extent,exclusive controller,S2,book
+publish,owner+serial+slot,reserved,Tasks,valid frame and admission,bind handle to task,rollback with no publication,unique tickets,S1 S3,reserve controller admit
+save,arena+extent,live,port,preemption or block,preserve resumable stack,bad pointer rejected,serialized traps,S2,publish port
+retire,slot+incarnation,live,controller,matching instance and no future resume,finalize once,stale or active external kill rejected,handler on separate stack,S1 S2 S3,save withdraw
+reclaim,arena+extent,retiring,CheckedBook,no future frame use,return exactly once,quarantine on backend refusal,one owned allocation,S2 S3,retire

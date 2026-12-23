@@ -1,0 +1,26 @@
+role = "lifecycle"
+
+[memory]
+heap = "none"
+allocator = "fixed"
+alignment = "exact"
+align_bytes = 0
+
+[scheduler]
+levels = 1
+queue = "fifo"
+retention = "drop"
+policy = "round_robin"
+preempt = false
+create = "keep"
+wake = "keep"
+priority = "keep"
+self_priority = "balance"
+tick = "ignore"
+quantum = 0
+
+[lifecycle]
+properties = "none"
+initializer = "frame"
+finalizer = "drop"
+exit = "kill"
