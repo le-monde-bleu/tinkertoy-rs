@@ -1,0 +1,58 @@
+running 3 tests
+test e1_connection_and_rebinding ... false Err(Busy) Id(2) Some(102)
+true Ok(()) Id(2) None
+ok
+test e2_slot_semantics ... vacant Err(NotRunnable)
+1 1 Some(0) Ok(()) Some(1)
+ok
+test e3_same_task_two_reads ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+
+running 2 tests
+test buddy_metadata_and_capacity_recover_independently ... ok
+test reject_then_retire_exactly_once ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s
+
+
+running 3 tests
+test late_binding_busy_and_isolation ... ok
+test pool_rejects_unknown_and_double_return ... ok
+test rejection_rolls_back_pool_and_binding ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
+
+
+running 5 tests
+test q1_accepted_but_missing ... Q1 Create(0) valid=[(Some(0), Running)] drop=[(None, Ready)]
+ok
+test q2_consumed_entry_selects_blocked_task ... Q2 Create(0) Block valid=[(Some(0), Running), (None, Blocked)] stale=[(Some(0), Running), (Some(0), Running)]
+ok
+test t1_two_books_alias_without_forging_a_block ... T1 create create valid=[(0, 64), (64, 128)] alias=[(0, 64), (0, 64)]
+ok
+test t2_raw_offset_has_no_epoch ... T2 raw-offset release repeat reuse stale-release=accepted (outside Controller)
+ok
+test t2_stale_slot_kills_a_new_instance ... T2 rollback create0 create1 kill repeat recreate old_kill raw=removed guarded=rejected
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
+
+
+running 6 tests
+test explicit_drain_requires_return_and_flushes_both_records ... ok
+test missing_end_requires_explicit_reset ... ok
+test obsolete_write_cannot_reach_recycled_task ... ok
+test oracle_smoke ... mode,queue,depth,words,steps,cancelled_writes,commits,busy,recovered,divergences
+tagged,ring,3,729,2187,2,0,26,729,0
+tagged,shift,3,729,2187,2,0,26,729,0
+single,ring,3,729,2187,2,0,26,729,0
+single,shift,3,729,2187,2,0,26,729,0
+drain,ring,3,729,2187,2,0,26,729,0
+drain,shift,3,729,2187,2,0,26,729,0
+ok
+test reentrant_callback_commits_before_restart_and_exhaustion ... ok
+test tagged_late_replay_and_wrong_owner ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 161.44s

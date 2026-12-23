@@ -26,13 +26,17 @@ impl Mapper<Frame> for State {
 pub(crate) extern "C" fn consumer() -> ! {
     #[cfg(app_sampler)]
     let (mut app, mut pool) = (application::App::default(), crate::Storage::default());
+    #[cfg(app_sampler)]
+    let mut delivery = tinkertoy_rs::interaction::Delivery::default();
     loop {
-        let reply = machine::service(3, [0; 3]);
-        if reply != 0 {
-            #[cfg(app_sampler)]
-            let bytes = session::deliver(reply, &mut app, &mut pool);
-            #[cfg(not(app_sampler))]
-            let bytes = reply.to_le_bytes();
+        #[cfg(app_sampler)]
+        let result = delivery.poll(|| machine::service(3, [0; 3]), &mut app, &mut pool);
+        #[cfg(not(app_sampler))]
+        let result = match machine::service(3, [0; 3]) {
+            0 => None,
+            r => Some(r.to_le_bytes()),
+        };
+        if let Some(bytes) = result {
             assert!(emit(&core::hint::black_box(bytes)))
         }
         machine::wait();

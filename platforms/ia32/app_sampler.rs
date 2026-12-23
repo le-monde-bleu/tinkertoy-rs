@@ -40,11 +40,11 @@ impl State {
 extern "C" fn consumer() -> ! {
     let mut app = application::App::default();
     let mut pool = crate::Storage::default();
+    let mut delivery = tinkertoy_rs::interaction::Delivery::default();
     ready();
     loop {
-        let r = call(3, 0, 0);
-        if r != 0 {
-            emit(&session::deliver(r, &mut app, &mut pool))
+        if let Some(bytes) = delivery.poll(|| call(3, 0, 0), &mut app, &mut pool) {
+            emit(&bytes)
         }
         wait_for_irq()
     }

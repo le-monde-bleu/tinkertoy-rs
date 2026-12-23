@@ -130,7 +130,13 @@ def contracts():
             ]
 
     rows = policy_rows(OUT / "routing")
-    assert len(rows) == 22 and rows == policy_rows(Path("results") / "2026-12-21-routing")
+    from stage import expected_event_ram
+
+    expected = policy_rows(Path("results") / "2026-12-21-routing")
+    for row in expected:
+        if extra := expected_event_ram(row):
+            row["static_B"] = str(int(row["static_B"]) + extra)
+    assert len(rows) == 22 and rows == expected
     assert sum(row["comparison"] == "identical" for row in rows) == 16
     assert sum(row["comparison"] == "rejected" for row in rows) == 6
     print("R10/R11 and routing contracts PASS")

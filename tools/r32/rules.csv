@@ -1,0 +1,9 @@
+id,requires,success,refusal,interrupt,policy,evidence
+case-E1,one owner per registry,idle replacement,nested parent still bound,until parent complete,prevent,Sensor
+case-E2,Tagged and unique ticket,recycled slot accepts new ticket only,drop obsolete ticket,old record may remain queued,prevent,Sampler.restart
+case-E3,serial within domain,second wait resumes once,old reply cannot wake,old before new,prevent,Sampler.cancel
+case-E4,no side effects on refusal,stage exactly once,retry same original,before next dequeue,recover,Delivery.poll+WithQueue.try_consume
+case-E5,original value retained,exact byte match only,terminal error or no ack,alarm before acknowledgment,detect,Delivery.poll+Edge
+case-E6,software exclusive loan,stop and return then reuse,cancel cannot end writer,early notify is insufficient,prevent,Sampler.release
+case-E7,nonrecycled issuer,matching stopped token,wrong owner returns token,serialized handback,recover,Channel.give_back
+case-E8,ordered post and completion,drained binding removable,busy omission does not permit clear,queued or nested or repeated,prevent,Domain.complete_id

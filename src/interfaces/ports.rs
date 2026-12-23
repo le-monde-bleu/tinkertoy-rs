@@ -18,7 +18,23 @@ pub trait Pool: Default {
     fn take(&mut self, index: usize) -> Option<u8>;
 }
 
+#[derive(Debug, PartialEq, Eq)]
+pub enum StageError {
+    Refused,
+    Corrupt,
+}
 pub trait Sampler: Default {
+    /// Stateful downstream transforms may retain their original semantics.
+    /// Refused promises no application-side commit.
+    fn checked(
+        &mut self,
+        store: &mut impl Pool,
+        client: u8,
+        id: u16,
+        value: u8,
+    ) -> Result<u8, StageError> {
+        Ok(self.sample(store, client, id, value))
+    }
     /// Runs on the consumer's stack after dequeue. Only the data byte is mutable.
     fn sample(&mut self, store: &mut impl Pool, client: u8, id: u16, value: u8) -> u8;
 }

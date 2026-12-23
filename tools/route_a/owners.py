@@ -209,7 +209,9 @@ def compare():
         assert len(left) == len(right) == count
         for a, b in zip(left, right, strict=True):
             for field in a:
-                if field not in (flash, obj, "sha256"):
+                if field == "static_B" and archive_stage.expected_event_ram(a):
+                    assert int(b[field]) == int(a[field]) + archive_stage.expected_event_ram(a)
+                elif field not in (flash, obj, "sha256"):
                     assert a[field] == b[field], (filename, field, a, b)
             if not a[flash]:
                 assert a == b and a["comparison"] == "rejected"

@@ -1,0 +1,10 @@
+[package]
+name="r32-evidence"
+version="0.1.0"
+edition="2021"
+publish=false
+
+[dependencies]
+tinkertoy-rs={path="../..",features=["contracts"]}
+iot-pool={path="../../components/pool"}
+demo-sampler={path="../../apps/sampler"}

@@ -311,10 +311,10 @@ fn schedules() {
     let mut d = Domain::<Incomplete, _>::bind(Registry::new([1; 4]));
     d.post(Id(1), 900).unwrap();
     d.post(Id(3), 800).unwrap();
-    assert!(d.unregister(Id(3)).is_ok());
+    assert_eq!(d.unregister(Id(3)),Err(RegisterError::Busy));
     assert_eq!(d.complete_id(), Some((900, Some(Id(3)))));
-    assert_eq!(d.lookup(Id(3)), None);
-    println!("negative,missing_busy,1,0,run1 queue3 unregister3=ok");
+    assert_eq!(d.lookup(Id(3)), Some(1));
+    println!("guarded,missing_busy,1,0,run1 queue3 unregister3=busy");
 }
 
 fn task() {

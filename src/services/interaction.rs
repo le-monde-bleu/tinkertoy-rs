@@ -179,3 +179,34 @@ impl<P: Protocol, Q: Transport<Message>, const SHARED: bool, const B: usize>
         Some(event)
     }
 }
+
+/// One task owns this retry slot. Do not dequeue again while staging refuses.
+/// Corruption ends the attempt with a distinct error, never a data reply.
+#[derive(Default)]
+pub struct Delivery(Option<u32>);
+impl Delivery {
+    pub fn poll(
+        &mut self,
+        fetch: impl FnOnce() -> u32,
+        app: &mut impl crate::interfaces::Sampler,
+        pool: &mut impl crate::interfaces::Pool,
+    ) -> Option<[u8; 4]> {
+        use crate::interfaces::StageError;
+        let word = self.0.take().unwrap_or_else(fetch);
+        if word == 0 {
+            return None;
+        }
+        let [kind, lo, hi, value] = word.to_le_bytes();
+        if !matches!(kind, 16 | 17) {
+            return Some(word.to_le_bytes());
+        }
+        match app.checked(pool, kind - 16, u16::from_le_bytes([lo, hi]), value) {
+            Ok(v) => Some([kind, lo, hi, v]),
+            Err(StageError::Refused) => {
+                self.0 = Some(word);
+                None
+            }
+            Err(StageError::Corrupt) => Some([0xfe, lo, hi, 0]),
+        }
+    }
+}

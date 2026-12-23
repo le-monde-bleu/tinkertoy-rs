@@ -72,6 +72,11 @@ impl Replace for Editable {
 pub struct Domain<S, R> {
     table: R,
     events: S,
+    // Independent of the scheduler's busy hint. Accepted occurrences include
+    // queued siblings and suspended parents until their own completion.
+    live: [u8; 4],
+    frames: [Id; 4],
+    depth: u8,
 }
 pub type EventOwner<P, H> = Domain<Events<P, H>, Registry<4>>;
 impl<P: Policy<Id>, H: OnCreate<Id, P>> EventOwner<P, H> {
@@ -90,13 +95,16 @@ impl<S: Scheduler<4>, R: Lookup> Domain<S, R> {
         Self {
             table,
             events: S::default(),
+            live: [0; 4],
+            frames: [Id(0); 4],
+            depth: 0,
         }
     }
     pub fn lookup(&self, id: Id) -> Option<usize> {
         self.table.lookup(id)
     }
     pub fn busy(&self, id: Id) -> bool {
-        self.events.busy(id)
+        self.live.get(id.0 as usize).is_some_and(|n| *n != 0) || self.events.busy(id)
     }
     pub fn register(&mut self, id: Id, entry: usize) -> Result<(), RegisterError>
     where
@@ -104,29 +112,61 @@ impl<S: Scheduler<4>, R: Lookup> Domain<S, R> {
     {
         self.table.replace(id, entry)
     }
+    /// Stable binding for clients that require an idle cutover.
+    /// register remains the explicit late-binding operation for queued events.
+    pub fn rebind_idle(&mut self, id: Id, entry: usize) -> Result<(), RegisterError>
+    where
+        R: Replace,
+    {
+        if self.busy(id) {
+            return Err(RegisterError::Busy);
+        }
+        self.table.replace(id, entry)
+    }
     pub fn unregister(&mut self, id: Id) -> Result<(), RegisterError>
     where
         R: Remove,
     {
-        if self.events.busy(id) {
+        if self.busy(id) {
             return Err(RegisterError::Busy);
         }
         self.table.clear(id)
     }
     pub fn try_post(&mut self, id: Id, sp: usize) -> Result<Option<usize>, PostError> {
         let entry = self.lookup(id).ok_or(PostError::Missing)?;
-        Ok(self
-            .events
-            .post(id, sp)
-            .map_err(|_| PostError::Full)?
-            .map(|_| entry))
+        let count = self.live.get_mut(id.0 as usize).ok_or(PostError::Missing)?;
+        if self.depth as usize == self.frames.len() || *count == u8::MAX {
+            return Err(PostError::Full);
+        }
+        let start = self.events.post(id, sp).map_err(|_| PostError::Full)?;
+        *count += 1;
+        if let Some(next) = start {
+            assert_eq!(next, id);
+            self.frames[self.depth as usize] = id;
+            self.depth += 1;
+            Ok(Some(entry))
+        } else {
+            Ok(None)
+        }
     }
     pub fn post(&mut self, id: Id, sp: usize) -> Result<Option<usize>, Id> {
         self.try_post(id, sp).map_err(|_| id)
     }
     /// ARM must wait until the old frame borrow ends to materialize the sibling.
     pub fn complete_id(&mut self) -> Option<(usize, Option<Id>)> {
-        self.events.complete()
+        let (sp, next) = self.events.complete()?;
+        self.depth = self
+            .depth
+            .checked_sub(1)
+            .expect("completion without active frame");
+        let top = &mut self.frames[self.depth as usize];
+        self.live[top.0 as usize] -= 1;
+        if let Some(id) = next {
+            assert!(self.live[id.0 as usize] > 0);
+            *top = id;
+            self.depth += 1;
+        }
+        Some((sp, next))
     }
     pub fn complete(&mut self) -> Option<(usize, Option<usize>)> {
         let (sp, next) = self.complete_id()?;

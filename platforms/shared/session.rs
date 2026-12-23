@@ -100,18 +100,3 @@ impl State {
         }
     }
 }
-#[cfg(app_sampler)]
-pub(crate) fn deliver(
-    reply: u32,
-    app: &mut application::App,
-    pool: &mut crate::Storage,
-) -> [u8; 4] {
-    use tinkertoy_rs::app::Sampler;
-    let [kind, lo, hi, value] = reply.to_le_bytes();
-    let byte = if matches!(kind, 16 | 17) {
-        app.sample(pool, kind - 16, u16::from_le_bytes([lo, hi]), value)
-    } else {
-        value
-    };
-    [kind, lo, hi, byte]
-}

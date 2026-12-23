@@ -14,7 +14,14 @@ R21 = (
     if os.getenv("ROUTE_R23")
     else Path("results/route-a-model")
 )
-if os.getenv("ROUTE_R31"):
+if os.getenv("ROUTE_R32"):
+    R21 = Path("results/paper/r32/regression")
+    OUT, PRIOR, BASE = (
+        R21,
+        Path("results/paper/r31/regression"),
+        "cc8116f4e1e46b9cd3832c8e7ec1a9d792e18958",
+    )
+elif os.getenv("ROUTE_R31"):
     R21 = Path("results/paper/r31/regression")
     OUT, PRIOR, BASE = (
         R21,
@@ -89,3 +96,14 @@ SDK_ROOT, SDK_PRIOR = {
     19: (R19, R18),
 }[SDK_STAGE]
 ATTR_ROOT = R21 if OUT == R21 else R20 if OUT == R20 else R19 if OUT == R19 else R18
+
+
+def expected_event_ram(row):
+    """R32 acceptance budget for the aligned ARM event-domain ledger."""
+    if os.getenv("ROUTE_R32") and row.get("wire") in {
+        role + ">svc>app" + suffix
+        for role in ("monitor", "actuator")
+        for suffix in ("", "+editor", "+admin")
+    }:
+        return 16
+    return 0
