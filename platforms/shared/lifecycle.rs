@@ -84,13 +84,13 @@ impl State {
         let stack = &self.0.get(id).unwrap().stack;
         base(id) + (stack.sp - stack.allocation.offset())
     }
-    fn dispatch(&mut self, sp: usize, code: u32, arg: usize) -> u32 {
+    fn dispatch(&mut self, sp: usize, code: u32, arg: usize) -> Option<u32> {
         let id = self.current();
         let offset = sp.checked_sub(base(id)).unwrap();
         assert!(offset < SLOT);
         self.0.save_current(id * SLOT + offset).unwrap();
         match code {
-            8 if id == 0 && self.0.get(1).is_none() => return self.spawn(1, arg),
+            8 if id == 0 && self.0.get(1).is_none() => return Some(self.spawn(1, arg)),
             2 if (!KILL && id == 1)
                 || (KILL && id == 0 && self.0.state(1) == Some(scheduler::State::Blocked)) =>
             {
@@ -103,19 +103,22 @@ impl State {
                 if KILL {
                     self.0.kill_with(1, finish).unwrap()
                 } else {
-                    self.0.terminate_with(finish).unwrap()
+                    self.0.terminate_with(finish).unwrap();
+                    // The caller's stack has been returned. Neither port may
+                    // write the service result through its saved frame.
+                    return None;
                 }
             }
             9 => self.0.yield_now(),
             10 if id == 1 => self.0.block().unwrap(),
-            11 if id == 0 => return self.0.wake(1).is_ok() as u32,
+            11 if id == 0 => return Some(self.0.wake(1).is_ok() as u32),
             12 => self.0.tick(),
-            13 if id == 0 => return self.1,
+            13 if id == 0 => return Some(self.1),
             14 if id == 0 => self.0.set_priority(1, 0).unwrap(),
             15 if id == 1 => self.0.set_priority(1, (L - 1) as u8).unwrap(),
-            _ => return u32::MAX,
+            _ => return Some(u32::MAX),
         }
-        0
+        Some(0)
     }
 }
 #[cfg(target_arch = "arm")]
@@ -125,8 +128,10 @@ impl task::Mapper<task::Frame> for State {
         use task::*;
         match r {
             Request::Service(n) if n != 4 => {
-                let result = self.dispatch(f as *mut Frame as usize, n as u32, f.args[1] as usize);
-                f.reply(result)
+                let sp = f as *mut Frame as usize;
+                if let Some(result) = self.dispatch(sp, n as u32, f.args[1] as usize) {
+                    f.reply(result);
+                }
             }
             _ => {
                 super::board::output(r, f);
@@ -139,15 +144,16 @@ impl task::Mapper<task::Frame> for State {
 #[cfg(target_arch = "x86")]
 impl State {
     pub fn tick(&mut self, sp: usize) -> usize {
-        self.dispatch(sp, 12, 0);
+        let _ = self.dispatch(sp, 12, 0);
         self.resume()
     }
     pub fn receive(&mut self, sp: usize) -> usize {
         sp
     }
     pub fn service(&mut self, sp: usize, r: super::Request) -> usize {
-        let result = self.dispatch(sp, r.code, r.a);
-        super::reply(sp, result);
+        if let Some(result) = self.dispatch(sp, r.code, r.a) {
+            super::reply(sp, result);
+        }
         self.resume()
     }
 }

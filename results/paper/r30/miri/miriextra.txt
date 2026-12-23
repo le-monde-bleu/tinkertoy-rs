@@ -1,0 +1,13 @@
+running 5 tests
+test q1_accepted_but_missing ... Q1 Create(0) valid=[(Some(0), Running)] drop=[(None, Ready)]
+ok
+test q2_consumed_entry_selects_blocked_task ... Q2 Create(0) Block valid=[(Some(0), Running), (None, Blocked)] stale=[(Some(0), Running), (Some(0), Running)]
+ok
+test t1_two_books_alias_without_forging_a_block ... T1 create create valid=[(0, 64), (64, 128)] alias=[(0, 64), (0, 64)]
+ok
+test t2_raw_offset_has_no_epoch ... T2 raw-offset release repeat reuse stale-release=accepted (outside Controller)
+ok
+test t2_stale_slot_kills_a_new_instance ... T2 rollback create0 create1 kill repeat recreate old_kill raw=removed guarded=rejected
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s

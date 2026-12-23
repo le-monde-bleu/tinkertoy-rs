@@ -1,0 +1,8 @@
+command,exit
+cargo fmt --check,0
+cargo clippy --offline --all-targets -- -D warnings,0
+cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --example sensor --example actuator --example gateway -- -D warnings,0
+cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --features transfer-probe -- -D warnings,0
+python tools/route_a/owners.py host --r15,0
+python tools/route_a/owners.py probe --r15,0
+python tools/route_a/transfers.py --r15,0

@@ -1,0 +1,26 @@
+role = "lifecycle"
+
+[memory]
+heap = "none"
+allocator = "bounded_fast"
+alignment = "constant"
+align_bytes = 8
+
+[scheduler]
+levels = 1
+queue = "fifo"
+retention = "drop"
+policy = "round_robin"
+preempt = true
+create = "higher"
+wake = "balance"
+priority = "keep"
+self_priority = "balance"
+tick = "countdown"
+quantum = 1
+
+[lifecycle]
+properties = "fields"
+initializer = "checked"
+finalizer = "count"
+exit = "kill"

@@ -4,6 +4,11 @@ import csv, os, subprocess as sp, sys
 from pathlib import Path
 
 options = {f"--r{i}": i for i in range(16, 22)}
+if "--r30" in sys.argv:
+    sys.argv[sys.argv.index("--r30")] = "--r28"
+    os.environ["ROUTE_R30"] = "1"
+else:
+    os.environ.pop("ROUTE_R30", None)
 if "--r28" in sys.argv:
     sys.argv[sys.argv.index("--r28")] = "--r26"
     os.environ["ROUTE_R28"] = "1"
