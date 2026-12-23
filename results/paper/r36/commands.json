@@ -1,0 +1,157 @@
+[
+  [
+    "cpp",
+    "python -u tools/cpp.py --uart",
+    0
+  ],
+  [
+    "idle",
+    "python -u tools/cpp.py --uart --resume-idle",
+    0
+  ],
+  [
+    "eval",
+    "python -u tools/cpp.py --eval",
+    0
+  ],
+  [
+    "cppEnd",
+    "python -u tools/cpp.py",
+    0
+  ],
+  [
+    "base",
+    "python -u tools/route_a/regress15.py --r35 baseline images routes",
+    0
+  ],
+  [
+    "arm",
+    "python -u tools/route_a/regress15.py --r35 arm extra history",
+    0
+  ],
+  [
+    "host",
+    "python -u tools/route_a/regress15.py --r35 host modules",
+    0
+  ],
+  [
+    "uart",
+    "python -u tools/route_a/regress15.py --r35 uart sdk repeat",
+    0
+  ],
+  [
+    "plat",
+    "python -u tools/route_a/regress15.py --r35 model platforms extension",
+    0
+  ],
+  [
+    "attr",
+    "python -u tools/route_a/regress15.py --r35 attribution exceptions",
+    0
+  ],
+  [
+    "last",
+    "python -u tools/route_a/regress15.py --r35 delivery check",
+    0
+  ],
+  [
+    "miriAll",
+    "python -u tools/r35/run35.py miri cases",
+    0
+  ],
+  [
+    "migration",
+    "python -u tools/r35/migrate.py",
+    0
+  ],
+  [
+    "newMiri",
+    "python -u tools/r35/build.py miri",
+    0
+  ],
+  [
+    "ext",
+    "python -u tools/r35/run35.py host clients features extensions",
+    0
+  ],
+  [
+    "ctrl",
+    "python -u tools/r35/control35.py",
+    0
+  ],
+  [
+    "down",
+    "python -u tools/r35/sampler35.py --record",
+    0
+  ],
+  [
+    "strong",
+    "python -u tools/r35/run35.py build trace",
+    0
+  ],
+  [
+    "ra",
+    "python -u tools/r35/replay.py audit arm --record",
+    0
+  ],
+  [
+    "ri",
+    "python -u tools/r35/replay.py ia32 --record",
+    0
+  ],
+  [
+    "frames",
+    "python -u tools/r35/frames35.py --record",
+    0
+  ],
+  [
+    "oracle",
+    "python -u tools/r35/build.py",
+    0
+  ],
+  [
+    "probe",
+    "python -u @/probe.py --record",
+    0
+  ],
+  [
+    "service",
+    "python -u @/ops.py",
+    0
+  ],
+  [
+    "short",
+    "python -u @/path36.py",
+    0
+  ],
+  [
+    "faults",
+    "python -u @/faults36.py",
+    0
+  ],
+  [
+    "timing",
+    "python -u tools/r35/run35.py time",
+    0
+  ],
+  [
+    "bench",
+    "python -u tools/r35/bench35.py",
+    0
+  ],
+  [
+    "recover",
+    "python -u tools/r35/recover35.py --record",
+    0
+  ],
+  [
+    "record",
+    "python -u @/verify_clean.py --record",
+    0
+  ],
+  [
+    "readback",
+    "python -u @/verify_clean.py",
+    0
+  ]
+]

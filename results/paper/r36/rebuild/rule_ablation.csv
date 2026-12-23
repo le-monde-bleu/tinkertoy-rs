@@ -1,0 +1,7 @@
+rule,removed,input,baseline,weakened,omitted
+ordered,observed_pair,sdk,book+ready,book,ready
+ordered,ready_history,sdk,ready,none,ready
+ordered,fifo_peers,injected,ready,none,ready
+disjoint,observed_pair,sdk,book+ready,ready,book
+disjoint,book_history,sdk,book,none,book
+disjoint,fixed_slots,injected,book,none,book

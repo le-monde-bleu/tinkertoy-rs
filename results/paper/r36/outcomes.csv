@@ -1,0 +1,15 @@
+suite,boundary,denominator,observed,meaning,source
+E,assembly,4,0,admitted without protection,rebuild/assembly.csv
+E,assembly,20,0,legal refused,rebuild/assembly.csv
+F3,assembly,4,4,admitted without protection,rebuild/assembly.csv
+F3,assembly,20,0,legal refused,rebuild/assembly.csv
+external-pools,auto,2,1,unregistered Tail rejected on both ports,rebuild/sampler
+manual-evidence,assembly,128,76,deny missing evidence,rebuild/selection.csv
+P-negative,test,30,8,expected failing unit invocations,rebuild/faults.csv
+P-missing-edge,test,1,1,handoff missed,rebuild/recovery.csv
+edge-refuse,runtime,2,2,retry,rebuild/switch
+edge-corrupt,runtime,2,2,no false confirmation,rebuild/switch
+retired-frame-R28,replay,12,12,late writes,rebuild/port.csv
+retired-frame-R30,replay,12,0,late writes,rebuild/port.csv
+retired-frame-R35,replay,12,0,late writes,rebuild/port.csv
+regression,commands,59,0,unexpected exit,rebuild/regression

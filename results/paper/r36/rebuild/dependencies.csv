@@ -1,0 +1,10 @@
+operation,providers
+admit,policy+ready_store
+choose,policy+ready_store
+withdraw,policy+ready_store
+rotate,policy+ready_store
+reserve,book
+publish,book+controller+policy+ready_store
+save,book+controller+policy+port+ready_store
+retire,book+controller+policy+port+ready_store
+reclaim,book+controller+policy+port+ready_store

@@ -1,0 +1,7 @@
+role = "edge"
+clients = 2
+scheduler = "cooperative"
+protocol = "Tagged"
+queue = "Ring"
+pool = "external"
+backend = "../provider"

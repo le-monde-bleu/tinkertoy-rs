@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "mode": "auto",
+  "guards": [
+    "book"
+  ],
+  "facts": {
+    "observed_pair": true,
+    "fifo_peers": true,
+    "fixed_slots": true,
+    "ready_history": true,
+    "book_history": false
+  },
+  "rules": {
+    "ordered": [
+      "observed_pair",
+      "fifo_peers",
+      "ready_history"
+    ],
+    "disjoint": [
+      "observed_pair",
+      "fixed_slots",
+      "book_history"
+    ]
+  },
+  "withdrawn": [
+    "book"
+  ],
+  "decisions": [
+    {
+      "obligation": "ready",
+      "owner": "Multi",
+      "location": "assembly",
+      "action": "omit",
+      "reason": "pinned built-in under matched R33 history",
+      "evidence": [
+        "observed_pair",
+        "fifo_peers",
+        "ready_history"
+      ]
+    },
+    {
+      "obligation": "book",
+      "owner": "Controller",
+      "location": "runtime",
+      "action": "keep",
+      "reason": "missing paired evidence",
+      "evidence": [
+        "observed_pair",
+        "fixed_slots",
+        "book_history"
+      ]
+    },
+    {
+      "obligation": "frame",
+      "owner": "port",
+      "location": "runtime",
+      "action": "keep",
+      "reason": "check slot and saved SP before publication",
+      "evidence": [
+        "fixed_slots",
+        "lifecycle"
+      ]
+    },
+    {
+      "obligation": "retire",
+      "owner": "port",
+      "location": "trusted",
+      "action": "keep",
+      "reason": "kernel stack and no restore after exit",
+      "evidence": [
+        "lifecycle",
+        "arm"
+      ]
+    }
+  ],
+  "sources": {
+    "core": {
+      "Cargo.toml": "2f8d279bac4625f518cdd2fc18ba279563324569c1a662c801234780260edf25",
+      "src/contracts/identity.rs": "880654c429e8a288b9b882ec46993751f5f412ce898197b727b6b79213820d80",
+      "src/contracts/lib.rs": "ddd3faab1d1393812b4115b9611dfb698357fc073dfc59acdf82e30cbb886d32",
+      "src/contracts/request.rs": "3b66e210c00cda828cea7c81497c8cf404ef723130dd908417b605a8e65943d8",
+      "src/contracts/tickets.rs": "27df9b2ccc3a28f449a09222d542f21dfc7e87eb6831691a0581ec2b9a33e29b",
+      "src/contracts/transfer.rs": "94e6f5c82af0cc944e2520abb9bba59f6e9949c652b65c529e12f988eedf2400",
+      "src/interfaces/lib.rs": "5f5891fd633a36a2117e14ce792a6e82683107704aff524f7514c466733173c1",
+      "src/interfaces/ports.rs": "5e1c8da6e2ecf092f132bc6b68ba9ff3a85b73f478d3d7737398d2938d0ee39a",
+      "src/lib.rs": "4f29739df96b98b02ccd2fb041f67dbee0ad06db152383beebc1de0249c53b0e",
+      "src/scheduling/events.rs": "0c7d2fc5ff1af92030bb00e223e1ed675757dfc586285e318413fafde7e22ee8",
+      "src/scheduling/scheduler/assembly.rs": "aab57bd9ed5f21613596554473dab48d1e428b3f418bff6c824f1212bcc5dd5a",
+      "src/scheduling/scheduler.rs": "a28b1a0f1085484369eb35abc0276668037f3f4023779dae6afd7afdf07b3e41",
+      "src/services/interaction.rs": "7d6870980239680f4ed1f6d4ebacc3e05d3afa3f405124ed2089aefbc9405f61",
+      "src/services/print.rs": "5f1b9dacc13026c8350f7515fad2fb2a392a5cd2f2ae076ccfacd50bbb563dbe",
+      "src/services/wire.rs": "e8ed22c6af4f6b555a6e1780fa57440f075dc3dd180af3bc4de3cdc75940525d",
+      "src/storage/heap.rs": "4a0c5325db29369c1f5b9afc1ff0c00cdef356985d4aa20eb02957f003b6eb60",
+      "src/storage/memory.rs": "a1abc8cd22db7c97787d5b4222380b8a26ebeae3bbbae41585a39c36e47cfa28",
+      "src/storage/overlay.rs": "0808e3e0af024b327722b35c20ebd601866aac952620cc2cdef75391a3add259",
+      "src/system/app.rs": "b01f535d09c00120cc7de778a47e42c43c5099cf57ceab3690034797518a959f",
+      "src/system/kernel.rs": "ea690771acb18e97b31ce1a0eef69ab724c89a5c210edb1a38b4818fe77cb34f",
+      "src/system/modules.rs": "88eceb6abd135e4c0b63954f560d3a43936c639591837aa4a42010e7b938649b",
+      "src/system/port.rs": "e3b475588a8a145e312098fa291f2742e11aa85892a6b4eea0c549c588890886",
+      "src/system/runtime.rs": "590f282dd3127e59efbee9fa97e519dc769940bbc95393cf71aa08958f222f9a",
+      "src/tasks/attributes.rs": "86c3790764f81503bd6302f1630e01629725685be1488e08b1438432d38734d9",
+      "src/tasks/controller.rs": "148b83953ee58eb6cb69886d8549e4ca3e0313533b0d59b249f591d34ae890e1",
+      "src/tasks/task.rs": "38bb32a7b8c5c62606f3ef973ec8cea3614e5e9a479d05e8a1c50b1d7ea9f260",
+      "src/interfaces/Cargo.toml": "cf09b00a07307da800029db297aca9883704fc679077aa4223cd8ee0088c603a",
+      "src/contracts/Cargo.toml": "c99101f99cc2e2a42d0a68997d303e5ef4bad7b41a197cb3264aacee30d64eaf"
+    },
+    "arm": {
+      "platforms/arm/actuator.rs": "ea6a45fdcf8419f34e6606031ceca24d6978e477cfb96e71bdd80f647cb64a5b",
+      "platforms/arm/board/applications.rs": "93c1c09e69c0a69cbb154237ece8fe6c70e399a835275874487aa9c7670cead0",
+      "platforms/arm/board/assembly.rs": "d317906b0aa4fb31f13ca0bb841418c6ebe0b13f43904cc8c15ef2a9b71eafe8",
+      "platforms/arm/board/edge.rs": "41134fd17e7f481327ea263acf3c8cb41336b148bf26096130b8bf2d531f446a",
+      "platforms/arm/board/interaction.rs": "ad42998a8715ae8f17c2098bb3e563e1caef178ced5243435335ad2a2c13a47c",
+      "platforms/arm/board/machine.rs": "cef25291e1c3edc3504f13dd44ae326c9990e60910bf4d4dd37814064cabdb1c",
+      "platforms/arm/board/mod.rs": "10d952e88896dd1a83a817c43e697c4b51960b75cd4517eef310c05953428d70",
+      "platforms/arm/board/services.rs": "d928a82929f64194cea252ab8b1bfb2a321c1bd523145e49fc42bd68d1696976",
+      "platforms/arm/configured.rs": "6edf3e0b40f05c458362e44db8828d86810106dd76d9124d66f294d6a7765241",
+      "platforms/arm/controller.rs": "e3d7e94ed2436b42428939e653c39e50786bf8fe06e2caeab1754208ccda4c1d",
+      "platforms/arm/edge.rs": "42cdaaad6bc59028877ec90473ae9b36aaff756f28e1aada03ecd9adff8e2b4a",
+      "platforms/arm/firmware.rs": "ae0c8ebc7b65ca42b5e1ef5cc08b7053496cfb3669675e34da093d146758365e",
+      "platforms/arm/gateway.rs": "62f8b807dbb313e97ced37e73604da71017df1f9dbfcc2bf997ac15dfd8b9fa5",
+      "platforms/arm/lifecycle.rs": "c604f3b4d0cfd2a3b351145daeadbfb5111491d7d97c884993856f78397928ca",
+      "platforms/arm/pipeline.rs": "e8896114b6bdc22ade29c61961c6d72831e1637cfa967f0dd6d4d5bf10165eb9",
+      "platforms/arm/sampler.rs": "2d4892b741f2b9f9fc66d0ad2a6e3feaec3a35e4e439a5d9d1479f6d3cb73a45",
+      "platforms/arm/sensor.rs": "5106b0c78b9d380347ff7c0e7b53cb2beec897e8e5eb7a2835e0cccc52d419de",
+      "platforms/arm/thermal.rs": "8e6ab2189612739a762b426dcf796e948aea6b7b12bd856feb48ce07c9bb2936",
+      "board.ld": "9b48b1d88273cc11c6152675599d8bc1e09e913b3200ac6ba9ab29f2f0def0c0"
+    },
+    "lifecycle": {
+      "platforms/shared/lifecycle.rs": "45d12e47bd85cb402ce6e090a32b1d724a941affb8202a3be3a20b9a0eecd7a0"
+    },
+    "lifecycle_app": {
+      "apps/lifecycle/src/lib.rs": "b919d27845855196bef71b4631eb4eefa8c7e689ab2a0ed82cc1a475cd180ef6"
+    },
+    "guards": {
+      "components/resource-guards/src/guards.rs": "fef20e23e50d93860d468a7518ae77fed19b63b1a9e7b79f19b55fd1d707fddd"
+    }
+  },
+  "baseline": "a9ea7fa807763f873c3eae5b2570d4509fa9b698"
+}

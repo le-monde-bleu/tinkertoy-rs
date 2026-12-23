@@ -1,0 +1,33 @@
+{
+  "strict_zero": false,
+  "changed": [
+    [
+      "gateway",
+      "ia32",
+      "file_B",
+      4
+    ],
+    [
+      "gateway",
+      "ia32",
+      "static_or_loaded_B",
+      4
+    ]
+  ],
+  "verified": {
+    "other": {
+      ".text": 5068,
+      ".data": 60,
+      ".bss": 43256
+    },
+    "before": 1232,
+    "after": 1236,
+    "constant_bytes": 16,
+    "message_bytes": 43,
+    "padding": [
+      1,
+      3
+    ],
+    "file": "regression/platforms/ia32/gateway/monitor.elf"
+  }
+}
