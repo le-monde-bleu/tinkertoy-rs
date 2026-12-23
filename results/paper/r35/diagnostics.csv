@@ -1,0 +1,38 @@
+case,expected,observed,reason
+self,deny,deny,contract cycle at a
+mutual,deny,deny,contract cycle at a
+cycle-even-after-false,deny,deny,contract cycle at a
+unknown,deny,deny,unknown evidence source: absent
+asserted-and-derived,deny,deny,conflicting evidence: a
+empty,deny,deny,no evidence: a
+graph-owner,deny,deny,duplicate provider or state owner
+graph-port,deny,deny,missing providers: ['absent']
+graph-edge,deny,deny,dependency cycle: ['application']
+graph-wiring,deny,deny,provider graph conflicts with configuration
+outside-ready,deny,deny,unverified Ready or Book provider
+outside-book,deny,deny,unverified Ready or Book provider
+outside-init,deny,deny,"stack publication needs checked initializer, packed properties, alignment and counted retirement"
+outside-order,deny,deny,unverified ready order or activation policy
+unknown-withdraw,deny,deny,unknown evidence withdrawal
+manual-required,deny,deny,manual mode requires an explicit guard set; other modes forbid one
+no-forced-auto,deny,deny,manual mode requires an explicit guard set; other modes forbid one
+no-peer-on-task,deny,deny,peer conflicts with lifecycle
+trusted-pair,none,none,
+withdraw-ready,ready,ready,
+withdraw-book,book,book,
+withdraw-both,book+ready,book+ready,
+illegal-manual-ready,deny,deny,manual omission lacks proof: ready
+illegal-manual-book,deny,deny,manual omission lacks proof: book
+build-blocked,deny,deny,manual omission lacks proof: ready
+same-name-changed,deny,deny,stale evidence lifecycle_app: apps/lifecycle/src/lib.rs
+OneShot-unknown,deny,deny,peer assumption required: single
+OneShot-wrong,deny,deny,peer conflicts with wire protocol
+OneShot-declared,none,none,
+OneShot-overlap,deny,deny,sampler.protocol: overlapping clients require wire tags (Tagged)
+Draining-unknown,deny,deny,peer assumption required: drain
+Draining-wrong,deny,deny,peer conflicts with wire protocol
+Draining-declared,none,none,
+Draining-overlap,deny,deny,sampler.protocol: overlapping clients require wire tags (Tagged)
+known-pool,none,none,
+changed-pool,deny,deny,stale evidence bitmap: sdk/extensions/bitmap.rs
+unverified-binding,deny,deny,unverified package binding: pool

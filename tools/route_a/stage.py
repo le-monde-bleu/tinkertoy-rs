@@ -14,7 +14,14 @@ R21 = (
     if os.getenv("ROUTE_R23")
     else Path("results/route-a-model")
 )
-if os.getenv("ROUTE_R34"):
+if os.getenv("ROUTE_R35"):
+    R21 = Path("results/paper/r35/regression")
+    OUT, PRIOR, BASE = (
+        R21,
+        Path("results/paper/r34/regression"),
+        "4d0539374e98483d898c76b872558e8a24eed9ba",
+    )
+elif os.getenv("ROUTE_R34"):
     R21 = Path("results/paper/r34/regression")
     OUT, PRIOR, BASE = (
         R21,

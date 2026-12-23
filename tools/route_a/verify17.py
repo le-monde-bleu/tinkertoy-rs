@@ -107,7 +107,9 @@ def main():
     table(
         "delta.csv",
         (
-            "task,metric,r33,r34_legacy,r34_app,legacy_delta,app_delta,total_delta"
+            "task,metric,r34,r35_legacy,r35_app,legacy_delta,app_delta,total_delta"
+            if os.getenv("ROUTE_R35")
+            else "task,metric,r33,r34_legacy,r34_app,legacy_delta,app_delta,total_delta"
             if os.getenv("ROUTE_R34")
             else "task,metric,r32,r33_legacy,r33_app,legacy_delta,app_delta,total_delta"
             if os.getenv("ROUTE_R33")
