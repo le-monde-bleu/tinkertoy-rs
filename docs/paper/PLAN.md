@@ -1,5 +1,7 @@
 # R22–R27 论文实验集成计划
 
+[R29–R36 构件独立替换下的资源安全](R29-R36.md) 仍处于规划阶段。R31 建立以资源为中心的轻量级跨构件安全契约模型，R32–R35 检验实现、迁移、组装检查与替换验证。以异步设备与缓冲池为主场景，分别用调度器与就绪队列、任务控制器与栈分配器验证迁移，按必要性、有效性和代价组织实验。
+
 开发分支为 `research/paper-integration`。从 R21 的 [ef645df](https://github.com/le-monde-bleu/tinkertoy-rs/commit/ef645dff974a261ffebd4b4f73d7a93f4afbb088) 继续，按接口吸收 P7 的 [e9db432](https://github.com/le-monde-bleu/tinkertoy-rs/commit/e9db432a23d1c3600f6b64c1c4eb42734072f513)。[进度](TRACKING.md) · [接口与基线](R22.md) · [冻结清单](../../results/paper/r22/pins.json)
 
 ## 研究问题和实验边界
