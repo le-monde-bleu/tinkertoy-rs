@@ -239,7 +239,7 @@ def verify(nodes):
         pending -= ready
 
 
-def generate(nodes):
+def generate(nodes, guards=()):
     impl = {x["provides"]: x["implementation"] for x in nodes}
     res = {x["provides"]: x["resources"] for x in nodes}
     book, args = {
@@ -283,6 +283,23 @@ def generate(nodes):
             f"Sparse::{method}(factory as fn(usize)->Box<dyn Policy>)",
         ),
     }[q]
+    prefix = ""
+    if guards:
+        from pathlib import Path
+
+        source = (
+            Path(__file__).resolve().parents[1]
+            / "components/resource-guards/src/guards.rs"
+        )
+        prefix = '#[path="' + source.as_posix() + '"] mod guards;'
+    if "ready" in guards:
+        backend = f"guards::CheckedReady<{backend},4,L>"
+        ctor = f"guards::CheckedReady::new({ctor})"
+    stack_type = "BookType"
+    stack_ctor = f"BookType::new({args})"
+    if "book" in guards:
+        stack_type = "guards::CheckedBook<BookType,4>"
+        stack_ctor = f"guards::CheckedBook::new({stack_ctor},4*SLOT,8)"
     rank = "usize" if levels > 1 else "()"
     clock = "u16" if quantum else "()"
     engine = f"Engine::fresh({quantum or '()'}, {policy}, {ctor}).profile()"
@@ -294,7 +311,9 @@ def generate(nodes):
     tick = (
         "Countdown<Standard>" if impl["tick"] == "countdown" else impl["tick"].title()
     )
-    return f"""
+    return (
+        prefix
+        + f"""
 const L:usize={levels};
 const PRE:bool={str(res['scheduler']['preempt']).lower()};
 const CHECKED:bool={str(impl['initializer']=='checked').lower()};
@@ -307,9 +326,10 @@ type Engine=Multi<4,L,PRE,{policy},{backend},{rank},{clock}>;
 tinkertoy_rs::schedule_profile!(Routes {{
     {routes},Tick=>{tick},Block=>Standard,Yield=>Standard,Terminate=>Standard,Kill=>Keep
 }});
-type Tasks=Controller<BookType,{align},4,L,PRE,Assembler<Engine,Routes>,Props>;
+type Tasks=Controller<{stack_type},{align},4,L,PRE,Assembler<Engine,Routes>,Props>;
 fn tasks()->Tasks {{
-    let stacks=Allocator::new(BookType::new({args}));
+    let stacks=Allocator::new({stack_ctor});
     {init}
 }}
 """
+    )

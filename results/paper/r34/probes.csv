@@ -1,0 +1,13 @@
+suite,provider,cases,extra_steps,first_deviation
+registry,dense+sparse,4,0,none
+guarded,missing_busy,1,0,run1 queue3 unregister3=busy
+pool,slots+bitmap,2,0,none
+negative,overwrite,1,0,put79 put80=same_key
+device,Ring,12,1024,none
+device,Shift,12,1024,none
+negative,OneShot,1,0,beginA cancelA read busy lateA beginB duplicateA readB=42
+negative,Draining,1,1024,beginA timeout read falseBarrierA beginB lateA readB=42
+task,ticket,256,0,none
+negative,raw_slot,256,0,block kill recreate block wake_old=running
+ipc,Ring,531441,262144,none
+ipc,Shift,531441,262144,none

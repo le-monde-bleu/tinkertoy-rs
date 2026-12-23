@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "mode": "manual",
+  "guards": [
+    "book"
+  ],
+  "facts": {
+    "observed_pair": true,
+    "fifo_peers": true,
+    "fixed_slots": true,
+    "ready_history": true,
+    "book_history": false
+  },
+  "rules": {
+    "ordered": [
+      "observed_pair",
+      "fifo_peers",
+      "ready_history"
+    ],
+    "disjoint": [
+      "observed_pair",
+      "fixed_slots",
+      "book_history"
+    ]
+  },
+  "withdrawn": [
+    "book"
+  ],
+  "decisions": [
+    {
+      "obligation": "ready",
+      "owner": "Multi",
+      "location": "assembly",
+      "action": "omit",
+      "reason": "pinned built-in under matched R33 history",
+      "evidence": [
+        "observed_pair",
+        "fifo_peers",
+        "ready_history"
+      ]
+    },
+    {
+      "obligation": "book",
+      "owner": "Controller",
+      "location": "runtime",
+      "action": "keep",
+      "reason": "missing paired evidence",
+      "evidence": [
+        "observed_pair",
+        "fixed_slots",
+        "book_history"
+      ]
+    },
+    {
+      "obligation": "frame",
+      "owner": "port",
+      "location": "runtime",
+      "action": "keep",
+      "reason": "check slot and saved SP before publication",
+      "evidence": [
+        "fixed_slots",
+        "lifecycle"
+      ]
+    },
+    {
+      "obligation": "retire",
+      "owner": "port",
+      "location": "trusted",
+      "action": "keep",
+      "reason": "kernel stack and no restore after exit",
+      "evidence": [
+        "lifecycle",
+        "ia32"
+      ]
+    }
+  ],
+  "sources": {
+    "core": {
+      "Cargo.toml": "2f8d279bac4625f518cdd2fc18ba279563324569c1a662c801234780260edf25",
+      "src/contracts/identity.rs": "880654c429e8a288b9b882ec46993751f5f412ce898197b727b6b79213820d80",
+      "src/contracts/lib.rs": "ddd3faab1d1393812b4115b9611dfb698357fc073dfc59acdf82e30cbb886d32",
+      "src/contracts/request.rs": "3b66e210c00cda828cea7c81497c8cf404ef723130dd908417b605a8e65943d8",
+      "src/contracts/tickets.rs": "27df9b2ccc3a28f449a09222d542f21dfc7e87eb6831691a0581ec2b9a33e29b",
+      "src/contracts/transfer.rs": "94e6f5c82af0cc944e2520abb9bba59f6e9949c652b65c529e12f988eedf2400",
+      "src/interfaces/lib.rs": "5f5891fd633a36a2117e14ce792a6e82683107704aff524f7514c466733173c1",
+      "src/interfaces/ports.rs": "5e1c8da6e2ecf092f132bc6b68ba9ff3a85b73f478d3d7737398d2938d0ee39a",
+      "src/lib.rs": "4f29739df96b98b02ccd2fb041f67dbee0ad06db152383beebc1de0249c53b0e",
+      "src/scheduling/events.rs": "0c7d2fc5ff1af92030bb00e223e1ed675757dfc586285e318413fafde7e22ee8",
+      "src/scheduling/scheduler/assembly.rs": "aab57bd9ed5f21613596554473dab48d1e428b3f418bff6c824f1212bcc5dd5a",
+      "src/scheduling/scheduler.rs": "a28b1a0f1085484369eb35abc0276668037f3f4023779dae6afd7afdf07b3e41",
+      "src/services/interaction.rs": "7d6870980239680f4ed1f6d4ebacc3e05d3afa3f405124ed2089aefbc9405f61",
+      "src/services/print.rs": "5f1b9dacc13026c8350f7515fad2fb2a392a5cd2f2ae076ccfacd50bbb563dbe",
+      "src/services/wire.rs": "e8ed22c6af4f6b555a6e1780fa57440f075dc3dd180af3bc4de3cdc75940525d",
+      "src/storage/heap.rs": "4a0c5325db29369c1f5b9afc1ff0c00cdef356985d4aa20eb02957f003b6eb60",
+      "src/storage/memory.rs": "a1abc8cd22db7c97787d5b4222380b8a26ebeae3bbbae41585a39c36e47cfa28",
+      "src/storage/overlay.rs": "0808e3e0af024b327722b35c20ebd601866aac952620cc2cdef75391a3add259",
+      "src/system/app.rs": "b01f535d09c00120cc7de778a47e42c43c5099cf57ceab3690034797518a959f",
+      "src/system/kernel.rs": "ea690771acb18e97b31ce1a0eef69ab724c89a5c210edb1a38b4818fe77cb34f",
+      "src/system/modules.rs": "88eceb6abd135e4c0b63954f560d3a43936c639591837aa4a42010e7b938649b",
+      "src/system/port.rs": "e3b475588a8a145e312098fa291f2742e11aa85892a6b4eea0c549c588890886",
+      "src/system/runtime.rs": "590f282dd3127e59efbee9fa97e519dc769940bbc95393cf71aa08958f222f9a",
+      "src/tasks/attributes.rs": "86c3790764f81503bd6302f1630e01629725685be1488e08b1438432d38734d9",
+      "src/tasks/controller.rs": "148b83953ee58eb6cb69886d8549e4ca3e0313533b0d59b249f591d34ae890e1",
+      "src/tasks/task.rs": "38bb32a7b8c5c62606f3ef973ec8cea3614e5e9a479d05e8a1c50b1d7ea9f260",
+      "src/interfaces/Cargo.toml": "cf09b00a07307da800029db297aca9883704fc679077aa4223cd8ee0088c603a",
+      "src/contracts/Cargo.toml": "c99101f99cc2e2a42d0a68997d303e5ef4bad7b41a197cb3264aacee30d64eaf"
+    },
+    "ia32": {
+      "platforms/ia32/app_edge.rs": "194d4a10f68c3247cfb5f51a7e01caf7370cfa166db17c946459902f01e46b84",
+      "platforms/ia32/app_events.rs": "89f2d1ee07fbbb7cbdbd3d2c707252aa61bbf9bac23a171a6f47e4fa4a811d28",
+      "platforms/ia32/app_gateway.rs": "ac5b56d937fcfc7b04abfee87573b703b4cd5cb6837c61c36a82b75761952e06",
+      "platforms/ia32/app_lifecycle.rs": "4d5633d515379a0afa87cdca1912ca29d17e9a98476a5f3f4d1fb5ea5f234dab",
+      "platforms/ia32/app_pipeline.rs": "9656cc6f292221a9561a8ee9fc5c98bf04cbbbaa19639772bfb394f59ae96209",
+      "platforms/ia32/app_sampler.rs": "185755d41da2d7cd9d578d25fd2b71a76691ac45409a21b5c2183282fa8679b6",
+      "platforms/ia32/apps.rs": "2822328eee35f097c8639540e8dc368b37758bff53b28bae304c822fcf779951",
+      "platforms/ia32/configured.rs": "13bce45bfe74f456b0eddf9151f2cc4a6f519b35e05ec2b5f82c261cdf381d4b",
+      "platforms/ia32/kernel.rs": "dcb5351aff96408355fc7cce09bf0eaed5f4062e41619b46b70799a153476a4b",
+      "platforms/ia32/machine.rs": "3fb6fa1ade9e62707002b0f2bcb48687a50f292ad6482f92f26e1e1ef8e166af",
+      "platforms/ia32/pc.rs": "aa2d8fdaa50cad9eeb8f3d017f77a6d497146b9bac86036d01d01f90012a5523",
+      "platforms/ia32/policies.rs": "6c0964d83ed0ec7d7643b789cfafb7acf2327580c3ca799e60c38ae727155b43",
+      "platforms/ia32/link.ld": "0a152b9020164f9205ec9200314d82793df32b45dd7c3e447d7ecb07399994a2"
+    },
+    "lifecycle": {
+      "platforms/shared/lifecycle.rs": "45d12e47bd85cb402ce6e090a32b1d724a941affb8202a3be3a20b9a0eecd7a0"
+    },
+    "lifecycle_app": {
+      "apps/lifecycle/src/lib.rs": "b919d27845855196bef71b4631eb4eefa8c7e689ab2a0ed82cc1a475cd180ef6"
+    },
+    "guards": {
+      "components/resource-guards/src/guards.rs": "fef20e23e50d93860d468a7518ae77fed19b63b1a9e7b79f19b55fd1d707fddd"
+    }
+  },
+  "baseline": "a9ea7fa807763f873c3eae5b2570d4509fa9b698"
+}

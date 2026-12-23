@@ -44,8 +44,19 @@ edition = "2021"
     )
 
 
-def build(path, output, platform="arm"):
+def checked_plan(path, platform, mode=None, peer=None, manual=None, withdraw=()):
     spec = plan(path, platform)
+    if mode is None:
+        if peer or manual or withdraw:
+            raise ValueError("contract options require --contracts")
+        return spec
+    from resource_contracts import check
+
+    return check(spec, path, mode, peer, manual, withdraw)
+
+
+def build(path, output, platform="arm", **options):
+    spec = checked_plan(path, platform, **options)
     target = spec["target"]
     quote = lambda p: json.dumps(p.resolve().as_posix(), ensure_ascii=False)
 
@@ -128,6 +139,12 @@ def main():
         sub = cmds.add_parser(op)
         sub.add_argument("path", type=Path)
         sub.add_argument("--platform", choices=TARGETS, default="arm")
+        sub.add_argument("--contracts", choices=["full", "auto", "manual"])
+        sub.add_argument("--peer", choices=["single", "drain", "tagged"])
+        sub.add_argument("--manual-guards", choices=["ready", "book", "none", "both"])
+        sub.add_argument(
+            "--withdraw", action="append", default=[], choices=["ready", "book"]
+        )
         if op in ("build", "run"):
             sub.add_argument("-o", type=Path)
     a = parser.parse_args()
@@ -136,14 +153,20 @@ def main():
     path = a.path.resolve()
     if a.action == "new":
         return create(a.kind, path)
+    options = dict(
+        mode=a.contracts, peer=a.peer, manual=a.manual_guards, withdraw=a.withdraw
+    )
     if a.action == "check":
-        return print(plan(path, a.platform)["config"])
+        spec = checked_plan(path, a.platform, **options)
+        return print(
+            json.dumps(spec["contracts"], indent=2) if a.contracts else spec["config"]
+        )
     if a.action == "plan":
-        return print(json.dumps(plan(path, a.platform), indent=2))
+        return print(json.dumps(checked_plan(path, a.platform, **options), indent=2))
     elf = (a.o or path / "target" / "image.elf").resolve()
     if elf.suffix != ".elf":
         raise ValueError("output must end in .elf")
-    build(path, elf, a.platform)
+    build(path, elf, a.platform, **options)
     if a.action == "run":
         if a.platform == "ia32":
             return sp.run(
