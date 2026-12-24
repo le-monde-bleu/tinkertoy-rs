@@ -8,7 +8,7 @@ use tinkertoy_rs::{
     scheduler::{Event, Multi},
     task::{Call, X86Call, X86Frame},
 };
-global_asm!(include_str!("boot.s"), options(raw));
+global_asm!(include_str!("../../src/foundation/boot.s"), options(raw));
 mod pc;
 use pc::*;
 extern "C" {

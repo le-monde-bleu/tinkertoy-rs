@@ -81,7 +81,10 @@ def diagnostics(lib):
     for module in ["identity", "runtime", "request"] + (
         ["transfer"] if TRANSFERS else []
     ):
-        text = next(Path("src").glob(f"*/{module}.rs")).read_text(encoding="utf8")
+        # The independent foundation also has a runtime. Probe the legacy API.
+        paths = [p for p in Path("src").glob(f"*/{module}.rs") if p.parent.name != "foundation"]
+        (source,) = paths
+        text = source.read_text(encoding="utf8")
         for code, block in re.findall(
             r"```compile_fail,(E\d+)\n(.*?)\s*/// ```", text, re.S
         ):

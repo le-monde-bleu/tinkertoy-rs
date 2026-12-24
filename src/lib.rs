@@ -30,7 +30,11 @@ pub mod memory;
 pub mod modules;
 #[path = "storage/overlay.rs"]
 pub mod overlay;
-#[path = "system/port.rs"]
+#[cfg(feature = "public-api")]
+pub use tt_foundation::port;
+// Direct rustc replay uses the same implementation without Cargo resolution.
+#[cfg(not(feature = "public-api"))]
+#[path = "foundation/port.rs"]
 pub mod port;
 #[path = "services/print.rs"]
 pub mod print;

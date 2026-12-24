@@ -190,7 +190,7 @@ board_lines = f.read_text().splitlines()
 idle = board_lines.index('pub(super) extern "C" fn idle() -> ! {') + 1
 halt = board_lines.index('fn halt() -> ! {') + 1
 add("Rust", "board", f, [(1, idle - 1), (halt, len(board_lines))])
-add("Rust", "board", "platforms/arm/board/switch.s")
+add("Rust", "board", "src/foundation/switch.s")
 add("Rust", "board", "platforms/shared/arena.rs")
 
 for role in ("Moisture", "Actuator", "Gateway"):

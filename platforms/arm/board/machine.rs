@@ -3,7 +3,7 @@ use super::{exit, State, ACTUATOR, COUNT, GATEWAY, MONITOR, ROLE, STACK, STRIDE}
 use core::{
     arch::{asm, global_asm},
     mem::MaybeUninit,
-    ptr::{addr_of_mut, read_volatile, write_volatile},
+    ptr::{addr_of_mut, read_volatile},
 };
 use tinkertoy_rs::{
     heap::{Heap, HEADER},
@@ -31,7 +31,7 @@ pub(super) fn payload(id: usize, sp: usize, p: usize, n: usize) -> bool {
     window(id).payload(sp, p, n)
 }
 pub(super) fn wait() {
-    unsafe { asm!("wfi") }
+    io::wait()
 }
 pub(super) fn full() {
     send(CONSOLE, b"FULL")
@@ -53,25 +53,9 @@ pub(crate) fn print_test() -> i32 {
     // SAFETY: the C test is linked only by the print-probe harness.
     unsafe { compare_print() }
 }
-#[derive(Clone, Copy)]
-#[repr(usize)]
-enum Register {
-    Console = 0x4000_c000,
-    ConsoleFlags = 0x4000_c018,
-    Data = 0x4000_d000,
-    Flags = 0x4000_d018,
-    Line = 0x4000_d02c,
-    Control = 0x4000_d030,
-    Mask = 0x4000_d038,
-    Clear = 0x4000_d044,
-    Enable = 0xe000_e100,
-    Reload = 0xe000_e014,
-    Current = 0xe000_e018,
-    Timer = 0xe000_e010,
-    #[cfg(feature = "ram-vectors")]
-    VectorBase = 0xe000_ed08,
-}
-use Register::{Console as CONSOLE, Data as UART};
+#[path = "../../../src/foundation/arm.rs"]
+mod io;
+use io::{reg, send, set, Register, CONSOLE, UART};
 pub(crate) fn base(id: usize) -> usize {
     bottom() + id * STRIDE
 }
@@ -87,7 +71,10 @@ pub(crate) fn stack_tops() -> [usize; COUNT] {
         addr_of_mut!(SPACE) as usize + region.offset() + STACK
     })
 }
-global_asm!(include_str!("switch.s"), options(raw));
+global_asm!(
+    include_str!("../../../src/foundation/switch.s"),
+    options(raw)
+);
 
 #[repr(align(8))]
 struct Space([u8; STRIDE * COUNT]);
@@ -95,23 +82,6 @@ struct Space([u8; STRIDE * COUNT]);
 static mut SPACE: MaybeUninit<Space> = MaybeUninit::uninit();
 pub(crate) fn bottom() -> usize {
     addr_of_mut!(SPACE) as usize + HEADER
-}
-fn reg(address: Register) -> u32 {
-    unsafe { read_volatile(address as usize as *const u32) }
-}
-fn set(address: Register, v: u32) {
-    unsafe { write_volatile(address as usize as *mut u32, v) }
-}
-fn send(port: Register, data: &[u8]) {
-    let flags = match port {
-        UART => Register::Flags,
-        CONSOLE => Register::ConsoleFlags,
-        _ => unreachable!(),
-    };
-    for b in data {
-        while reg(flags) & 32 != 0 {}
-        set(port, *b as u32)
-    }
 }
 fn configure() {
     // UART1 receive interrupt, exception 22. Keep SVC, SysTick and UART at equal priority.

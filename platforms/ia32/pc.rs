@@ -3,20 +3,7 @@ extern "C" {
     static vectors: [u32; 49];
     static mut idt: [u64; 256];
 }
-pub fn out(port: u16, value: u8) {
-    unsafe { asm!("out dx,al",in("dx")port,in("al")value) }
-}
-pub fn write(bytes: &[u8]) {
-    for &b in bytes {
-        out(0x3f8, b)
-    }
-}
-#[cfg(not(lifecycle))]
-pub fn input(port: u16) -> u8 {
-    let b: u8;
-    unsafe { asm!("in al,dx",in("dx")port,out("al")b) }
-    b
-}
+include!("../../src/foundation/pc_io.rs");
 /// # Safety
 /// Called once with interrupts masked, before LIDT in boot.s.
 pub unsafe fn configure() {

@@ -6,7 +6,7 @@ from pathlib import Path
 groups = {
     "Rust board + services + applications": [
         "platforms/arm/board/mod.rs",
-        "platforms/arm/board/switch.s",
+        "src/foundation/switch.s",
     ],
     "Rust formatted printing": ["src/services/print.rs"],
     "Rust protocol and application helpers": ["src/services/wire.rs"],

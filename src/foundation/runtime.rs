@@ -1,0 +1,177 @@
+//! Trusted fixed-stack bootstrap. No interrupts except synchronous SVC / INT.
+//! Requires the audited linker layout, a single boot and bounded client stacks.
+use super::{port::Stack, Console, Contexts, Program, Thread};
+use core::{
+    arch::{asm, global_asm},
+    mem::MaybeUninit,
+    ptr::{addr_of, addr_of_mut},
+};
+#[cfg(feature = "lm3s811")]
+#[path = "arm.rs"]
+#[allow(dead_code)]
+mod io;
+#[cfg(feature = "ia32")]
+#[path = "pc_io.rs"]
+mod io;
+#[cfg(feature = "lm3s811")]
+global_asm!(include_str!("switch.s"), options(raw));
+#[cfg(feature = "ia32")]
+global_asm!(".set APP,1", include_str!("boot.s"), options(raw));
+
+extern "Rust" {
+    fn tt_program() -> Program;
+}
+#[cfg(feature = "lm3s811")]
+const SIZE: usize = 1024;
+#[cfg(feature = "ia32")]
+const SIZE: usize = 4096;
+#[repr(C, align(16))]
+struct Space([[u8; SIZE]; 2]);
+#[cfg_attr(feature = "lm3s811", link_section = ".stacks")]
+static mut SPACE: MaybeUninit<Space> = MaybeUninit::uninit();
+static mut TASKS: MaybeUninit<Program> = MaybeUninit::uninit();
+static mut STATE: MaybeUninit<Contexts> = MaybeUninit::uninit();
+fn base(i: usize) -> usize {
+    addr_of!(SPACE) as usize + i * SIZE
+}
+fn initial(i: usize) -> usize {
+    let top = base(i) + SIZE;
+    #[cfg(feature = "lm3s811")]
+    let (sp, words) = {
+        let mut f = [0u32; 16];
+        f[14] = start as usize as u32 & !1;
+        f[15] = 1 << 24;
+        (top - 64, f)
+    };
+    #[cfg(feature = "ia32")]
+    let (sp, words) = {
+        let mut f = [0u32; 11];
+        f[8] = start as usize as u32;
+        f[9] = 8;
+        f[10] = 2; // IF stays clear
+        (top - 48, f)
+    };
+    // SAFETY: aligned, disjoint static slots. Only used before first restore.
+    unsafe { (sp as *mut [u32; FRAME / 4]).write(words) }
+    sp
+}
+#[cfg(feature = "lm3s811")]
+const FRAME: usize = 64;
+#[cfg(feature = "ia32")]
+const FRAME: usize = 44;
+fn write(bytes: &[u8]) {
+    #[cfg(feature = "lm3s811")]
+    io::send(io::CONSOLE, bytes);
+    #[cfg(feature = "ia32")]
+    io::write(bytes);
+}
+impl Console {
+    pub fn write(&self, b: &[u8]) {
+        write(b)
+    }
+}
+impl Thread {
+    pub fn write(&self, b: &[u8]) {
+        write(b)
+    }
+    pub fn yield_now(&mut self) {
+        trap(0)
+    }
+}
+fn trap(code: u32) {
+    // SAFETY: these synchronous traps preserve the saved integer context.
+    #[cfg(feature = "lm3s811")]
+    unsafe {
+        asm!("svc 0",inout("r0") code=>_)
+    }
+    #[cfg(feature = "ia32")]
+    unsafe {
+        asm!("int 255",inout("eax") code=>_)
+    }
+}
+fn halt() -> ! {
+    loop {
+        core::hint::spin_loop()
+    }
+}
+#[panic_handler]
+fn panic(_: &core::panic::PanicInfo) -> ! {
+    write(b"PANIC");
+    halt()
+}
+extern "C" fn start() -> ! {
+    // SAFETY: boot initialized TASKS once. Copy both values before any yield.
+    let (program, i) = unsafe {
+        (
+            addr_of!(TASKS).read().assume_init(),
+            (*addr_of!(STATE)).assume_init_ref().running,
+        )
+    };
+    match program {
+        Program::Events(list) => {
+            for f in list {
+                f(&Console { _private: () })
+            }
+        }
+        Program::Threads(tasks) => tasks[i](&mut Thread {
+            _private: core::marker::PhantomData,
+        }),
+    }
+    trap(1);
+    halt()
+}
+
+#[cfg_attr(feature = "lm3s811", export_name = "boot")]
+#[cfg_attr(feature = "ia32", export_name = "setup")]
+extern "C" fn boot() -> usize {
+    // SAFETY: trusted image shim supplies the exact Rust signature.
+    let program = unsafe { tt_program() };
+    #[cfg(feature = "ia32")]
+    unsafe {
+        extern "C" {
+            static vectors: [u32; 49];
+            static mut idt: [u64; 256];
+        }
+        // SAFETY: boot.s owns these slots, IF=0, LIDT follows setup.
+        let entry = vectors[48] as u64;
+        idt[255] = (entry & 65535) | (8 << 16) | (0x8e << 40) | ((entry >> 16) << 48);
+    }
+    let c = Contexts {
+        saved: [
+            None,
+            matches!(program, Program::Threads(_)).then(|| initial(1)),
+        ],
+        running: 0,
+    };
+    // SAFETY: only boot initializes storage before running the first task.
+    unsafe {
+        addr_of_mut!(TASKS).write(MaybeUninit::new(program));
+        addr_of_mut!(STATE).write(MaybeUninit::new(c))
+    }
+    initial(0)
+}
+#[cfg_attr(feature = "lm3s811", export_name = "handle")]
+#[cfg_attr(feature = "ia32", export_name = "route")]
+extern "C" fn dispatch(sp: usize, vector: usize) -> usize {
+    #[cfg(feature = "lm3s811")]
+    let (expected, index) = (11, 8);
+    #[cfg(feature = "ia32")]
+    let (expected, index) = (255, 7);
+    if vector != expected {
+        halt()
+    }
+    // SAFETY: one CPU, no nested switches or callbacks in dispatch.
+    let c = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
+    if !Stack::<SIZE, FRAME, 4>::new(base(c.running)).frame(sp) {
+        halt()
+    }
+    // SAFETY: synchronous trap saved the initialized service register.
+    let command = unsafe { *((sp as *const u32).add(index)) };
+    if command > 1 {
+        halt()
+    }
+    c.switch(sp, command == 1).unwrap_or_else(|| {
+        write(b"DONE\n");
+        halt()
+    })
+}

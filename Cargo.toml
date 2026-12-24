@@ -5,7 +5,7 @@ edition = "2021"
 
 [features]
 default = ["public-api"]
-public-api = ["dep:tt-interfaces"]
+public-api = ["dep:tt-interfaces", "dep:tt-foundation"]
 contracts = ["dep:tt-contracts"]
 transfer-probe = []
 fmt-http = []
@@ -20,6 +20,7 @@ dynamic-arm = ["alloc"]
 retain-arm = ["dynamic-arm"]
 
 [dependencies]
+tt-foundation = { path = "src/foundation", optional = true }
 tt-interfaces = { path = "src/interfaces", optional = true }
 tt-contracts = { path = "src/contracts", optional = true }
 

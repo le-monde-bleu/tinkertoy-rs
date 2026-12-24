@@ -13,6 +13,9 @@ import machine
 OUT = machine.OUT
 OWNERS = bool({"--r13", "--r14", "--r15"}.intersection(sys.argv))
 TRUSTED = {
+    "src/foundation/arm.rs",
+    "src/foundation/pc_io.rs",
+    "src/foundation/runtime.rs",
     "platforms/arm/board/machine.rs",
     "platforms/shared/arena.rs",
     "platforms/ia32/machine.rs",
