@@ -146,6 +146,7 @@ impl<const L: usize> Level<L> {
         Self(P)
     }
 }
+pub type TaskId = crate::stacks::Instance;
 pub struct Controller<
     B,
     A,
@@ -235,10 +236,20 @@ impl<
     pub fn instance(&self, id: usize) -> Option<crate::stacks::Instance> {
         self.instances.instance(id)
     }
+    /// Convert the legacy policy's immediate slot suggestion at the boundary.
+    pub fn candidate(&self) -> Option<TaskId> {
+        self.instance(self.current()?)
+    }
     pub fn activate(&mut self) -> Option<usize> {
-        let id = self.current()?;
+        self.activate_candidate(self.candidate()?)
+    }
+    pub fn activate_candidate(&mut self, key: TaskId) -> Option<usize> {
+        let id = key.task();
+        if self.current() != Some(id) || self.state(id) != Some(State::Running) {
+            return None;
+        }
         let sp = self.get(id)?.stack.sp;
-        self.instances.enter(self.instance(id)?, sp).then_some(sp)
+        self.instances.enter(key, sp).then_some(sp)
     }
     pub fn hold_reply(&mut self, id: usize) -> Option<crate::stacks::Writeback> {
         if self.state(id) != Some(State::Blocked) {
@@ -471,9 +482,15 @@ impl<
     where
         S: Handle<Block>,
     {
+        let id = self.current().ok_or(Failure::NotRunnable)?;
+        let key = self.instance(id).ok_or(Failure::NotRunnable)?;
+        if !self.instances.ready(key) {
+            return Err(Failure::NotRunnable);
+        }
         self.schedule
             .send(Block)
             .map_err(|_| Failure::NotRunnable)?;
+        assert!(self.instances.suspend(key, true));
         self.refresh();
         Ok(())
     }
@@ -496,9 +513,11 @@ impl<
         {
             return Err(Failure::NotRunnable);
         }
+        let key = self.instance(id).ok_or(Failure::NotRunnable)?;
         self.schedule
             .send(Wake(id))
             .map_err(|_| Failure::NotRunnable)?;
+        assert!(self.instances.suspend(key, false));
         self.refresh();
         Ok(())
     }

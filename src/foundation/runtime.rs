@@ -113,7 +113,7 @@ extern "C" fn start() -> ! {
                 f(&Console { _private: () })
             }
         }
-        Program::Threads(tasks) => tasks[i](&mut Thread {
+        Program::Threads(tasks) | Program::Scheduled(tasks, _) => tasks[i](&mut Thread {
             _private: core::marker::PhantomData,
         }),
     }
@@ -139,7 +139,7 @@ extern "C" fn boot() -> usize {
     let c = Contexts {
         saved: [
             None,
-            matches!(program, Program::Threads(_)).then(|| initial(1)),
+            (!matches!(program, Program::Events(_))).then(|| initial(1)),
         ],
         running: 0,
     };
@@ -154,14 +154,19 @@ extern "C" fn boot() -> usize {
 #[cfg_attr(feature = "ia32", export_name = "route")]
 extern "C" fn dispatch(sp: usize, vector: usize) -> usize {
     #[cfg(feature = "lm3s811")]
-    let (expected, index) = (11, 8);
+    let (cause, index) = (super::port::Trap::arm(vector as u32), 8);
     #[cfg(feature = "ia32")]
-    let (expected, index) = (255, 7);
-    if vector != expected {
+    let (cause, index) = (super::port::Trap::ia32(vector as u32), 7);
+    if cause != Some(super::port::Trap::Service) {
         halt()
     }
     // SAFETY: one CPU, no nested switches or callbacks in dispatch.
-    let c = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
+    let (c, program) = unsafe {
+        (
+            (*addr_of_mut!(STATE)).assume_init_mut(),
+            addr_of!(TASKS).read().assume_init(),
+        )
+    };
     if !Stack::<SIZE, FRAME, 4>::new(base(c.running)).frame(sp) {
         halt()
     }
@@ -170,8 +175,16 @@ extern "C" fn dispatch(sp: usize, vector: usize) -> usize {
     if command > 1 {
         halt()
     }
-    c.switch(sp, command == 1).unwrap_or_else(|| {
+    let select = match program {
+        Program::Scheduled(_, f) => f,
+        _ => super::rotate,
+    };
+    let next = c.switch(sp, command == 1, select).unwrap_or_else(|| {
         write(b"DONE\n");
         halt()
-    })
+    });
+    if !Stack::<SIZE, FRAME, 4>::new(base(c.running)).frame(next) {
+        halt()
+    }
+    next
 }

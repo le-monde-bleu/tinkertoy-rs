@@ -25,3 +25,29 @@ impl<const S: usize, const F: usize, const A: usize> Stack<S, F, A> {
                 .is_some_and(|end| end <= self.bottom + S)
     }
 }
+
+/// Normalized causes, independent of the machine vector numbers.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Trap {
+    Service,
+    Clock,
+    Receive,
+}
+impl Trap {
+    pub fn arm(vector: u32) -> Option<Self> {
+        match vector {
+            11 => Some(Self::Service),
+            15 => Some(Self::Clock),
+            22 => Some(Self::Receive),
+            _ => None,
+        }
+    }
+    pub fn ia32(vector: u32) -> Option<Self> {
+        match vector {
+            255 => Some(Self::Service),
+            32 => Some(Self::Clock),
+            36 => Some(Self::Receive),
+            _ => None,
+        }
+    }
+}

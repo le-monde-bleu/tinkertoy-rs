@@ -211,8 +211,8 @@ for name, content in files.items():
         path.write_text(content, encoding="utf8", newline="\n")
     expected = path.read_text(encoding="utf8")
     if name == "layout.csv" and Path("src/foundation/stacks.rs").exists():
-        # R40: four 16-byte records and three 32-bit words per controller.
+        # R41: four suspension flags, four 16-byte records and three 32-bit words per controller.
         for profile, size in [("min", 208), ("full", 240)]:
-            expected = expected.replace(f"controller_{profile},,{size}\n", f"controller_{profile},,{size+76}\n")
+            expected = expected.replace(f"controller_{profile},,{size}\n", f"controller_{profile},,{size+80}\n")
     if expected != content:
         raise ValueError(path)

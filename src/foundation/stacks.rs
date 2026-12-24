@@ -40,6 +40,7 @@ pub struct Stacks<const N: usize, const LIMIT: u32 = { u32::MAX }> {
     records: [Record; N],
     sequence: u32,
     active: usize,
+    suspended: [bool; N],
 }
 impl<const N: usize, const LIMIT: u32> Stacks<N, LIMIT> {
     pub const fn empty() -> Self {
@@ -48,6 +49,7 @@ impl<const N: usize, const LIMIT: u32> Stacks<N, LIMIT> {
             records: [Record::EMPTY; N],
             sequence: 0,
             active: N,
+            suspended: [false; N],
         }
     }
     fn serial(&mut self) -> Option<u32> {
@@ -101,8 +103,17 @@ impl<const N: usize, const LIMIT: u32> Stacks<N, LIMIT> {
     pub fn ready(&self, k: Instance) -> bool {
         self.valid(k) && self.active != k.id && self.records[k.id].pending == 0
     }
+    // Only committed service transitions change eligibility. A policy's
+    // report that a blocked task is Running does not make it resumable.
+    pub fn suspend(&mut self, k: Instance, blocked: bool) -> bool {
+        if !self.ready(k) {
+            return false;
+        }
+        self.suspended[k.id] = blocked;
+        true
+    }
     pub fn enter(&mut self, k: Instance, sp: usize) -> bool {
-        if self.active != N || !self.ready(k) {
+        if self.active != N || !self.ready(k) || self.suspended[k.id] {
             return false;
         }
         let r = &self.records[k.id];
@@ -146,6 +157,7 @@ impl<const N: usize, const LIMIT: u32> Stacks<N, LIMIT> {
         if !self.ready(k) {
             return false;
         }
+        self.suspended[k.id] = false;
         self.records[k.id] = Record::EMPTY;
         true
     }

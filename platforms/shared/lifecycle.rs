@@ -102,6 +102,7 @@ impl State {
     }
     fn resume(&mut self) -> usize {
         let sp = self.0.activate().unwrap();
+        assert_eq!(slot(sp), self.physical());
         base(slot(sp)) + sp % SLOT
     }
     fn dispatch(&mut self, sp: usize, code: u32, arg: usize) -> Option<u32> {
@@ -171,6 +172,12 @@ impl task::Mapper<task::Frame> for State {
     fn route(&mut self, r: task::Request, f: &mut task::Frame) -> usize {
         use task::*;
         match r {
+            Request::Tick => {
+                // Same transition as IA-32 PIT. Never reply into an IRQ frame.
+                let _ = self.dispatch(f as *mut Frame as usize, 12, 0);
+            }
+            // No physical receive endpoint in Lifecycle. Keep the active task.
+            Request::Receive => return f as *mut Frame as usize,
             Request::Service(n) if n != 4 => {
                 let sp = f as *mut Frame as usize;
                 if let Some(result) = self.dispatch(sp, n as u32, f.args[1] as usize) {

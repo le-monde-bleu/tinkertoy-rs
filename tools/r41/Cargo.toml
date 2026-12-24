@@ -1,0 +1,12 @@
+[package]
+name="stack-validation"
+edition="2021"
+version="0.1.0"
+publish=false
+[dependencies]
+tinkertoy-rs={path="../.."}
+tt-foundation={path="../../src/foundation"}
+[[test]]
+name="stacks"
+path="stacks.rs"
+[workspace]

@@ -100,15 +100,15 @@ def measurements():
     for name, old in stages["before"].items():
         new = stages["after"][name]
         for field in ("features", "static_ram", "stacks", "heap"):
-            # R40 adds stack records and one domain counter. Keep exact field and ELF
+            # R41 additionally tracks suspension independently of the scheduler. Keep exact field and ELF
             # checks for both, including unchanged usable arena and heap trace.
             if (field == "static_ram" and name in ("dynamic", "retained")
                     and Path("src/foundation/grant.rs").is_file()):
                 assert layouts["before", name] == (188, 1264, 188, 1024, 0)
-                assert layouts["after", name] == (104, 1344, 104, 1024, 1)
-                assert (old[field], new[field]) == (1452, 1448)
+                assert layouts["after", name] == (104, 1352, 104, 1024, 1)
+                assert (old[field], new[field]) == (1452, 1456)
             elif field == "static_ram" and name in ("full","trim","fifo","flat"):
-                assert new[field] == old[field]+80, (name,old,new)
+                assert new[field] == old[field]+(88 if name=="full" else 80), (name,old,new)
             else:
                 assert old.get(field) == new.get(field), (name, field)
         print(name, old["kernel"], new["kernel"], old["users"], new["users"])

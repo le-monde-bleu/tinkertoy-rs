@@ -277,7 +277,13 @@ extern "C" fn handle(sp: usize, exception: u32) -> usize {
     // The single core serializes these handlers. Only the current stack is borrowed.
     let state = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
     let f = unsafe { &mut *(sp as *mut Frame) };
-    let r = identify(exception, f.args[0]);
+    use tinkertoy_rs::port::Trap;
+    let r = match Trap::arm(exception) {
+        Some(Trap::Service) => identify(11, f.args[0]),
+        Some(Trap::Clock) => Request::Tick,
+        Some(Trap::Receive) => Request::Receive,
+        None => Request::Unknown,
+    };
     if let Request::Service(code) = r {
         let n = match code {
             2 | 6 | 7 | 9 | 10 => 0,
@@ -309,7 +315,7 @@ extern "C" fn handle(sp: usize, exception: u32) -> usize {
             }
         }
     }
-    dispatch_with(
+    let next = dispatch_with(
         state,
         f,
         r,
@@ -319,7 +325,9 @@ extern "C" fn handle(sp: usize, exception: u32) -> usize {
                 *next = super::super::sibling(state, *next)
             }
         },
-    )
+    );
+    require(frame_valid(if COUNT == 1 { 0 } else { slot(next) }, next));
+    next
 }
 
 #[cfg(feature = "ram-vectors")]

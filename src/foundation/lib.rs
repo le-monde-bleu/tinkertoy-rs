@@ -22,9 +22,41 @@ pub struct Thread {
 pub enum Program {
     Events(&'static [fn(&Console)]),
     Threads([fn(&mut Thread); 2]),
+    Scheduled([fn(&mut Thread); 2], Selector),
 }
 
-/// Cooperative context selection. A completed slot cannot be resumed.
+/// A selection is valid only for this call. No address or frame is exposed.
+#[derive(Clone, Copy)]
+pub struct TaskId<'a>(usize, core::marker::PhantomData<&'a ()>);
+impl TaskId<'_> {
+    pub fn index(self) -> usize {
+        self.0
+    }
+}
+#[derive(Clone, Copy)]
+pub struct Ready<'a> {
+    previous: usize,
+    eligible: [bool; 2],
+    scope: core::marker::PhantomData<&'a ()>,
+}
+impl<'a> Ready<'a> {
+    pub fn previous(self) -> usize {
+        self.previous
+    }
+    pub fn get(self, i: usize) -> Option<TaskId<'a>> {
+        self.eligible
+            .get(i)
+            .copied()?
+            .then_some(TaskId(i, core::marker::PhantomData))
+    }
+}
+pub type Selector = for<'a> fn(Ready<'a>) -> TaskId<'a>;
+pub fn rotate(r: Ready<'_>) -> TaskId<'_> {
+    r.get(r.previous() ^ 1)
+        .or_else(|| r.get(r.previous()))
+        .unwrap()
+}
+
 #[cfg(any(test, feature = "lm3s811", feature = "ia32"))]
 struct Contexts {
     saved: [Option<usize>; 2],
@@ -32,13 +64,24 @@ struct Contexts {
 }
 #[cfg(any(test, feature = "lm3s811", feature = "ia32"))]
 impl Contexts {
-    fn switch(&mut self, sp: usize, exit: bool) -> Option<usize> {
-        self.saved[self.running] = (!exit).then_some(sp);
-        let peer = self.running ^ 1;
-        if self.saved[peer].is_some() {
-            self.running = peer
+    fn switch(&mut self, sp: usize, exit: bool, select: Selector) -> Option<usize> {
+        let previous = self.running;
+        assert!(self.saved[previous].is_none());
+        self.saved[previous] = (!exit).then_some(sp);
+        let eligible = self.saved.map(|s| s.is_some());
+        if eligible == [false, false] {
+            return None;
         }
-        self.saved[self.running].take()
+        let next = select(Ready {
+            previous,
+            eligible,
+            scope: core::marker::PhantomData,
+        })
+        .index();
+        // Consume exactly one saved context, including a legal self-resume.
+        let frame = self.saved[next].take().expect("invalid target");
+        self.running = next;
+        Some(frame)
     }
 }
 #[cfg(test)]
@@ -64,11 +107,11 @@ mod tests {
             saved: [None, Some(2)],
             running: 0,
         };
-        assert_eq!(c.switch(3, false), Some(2));
-        assert_eq!(c.switch(4, false), Some(3));
-        assert_eq!(c.switch(5, true), Some(4));
-        assert_eq!(c.switch(6, false), Some(6));
-        assert_eq!(c.switch(7, true), None);
+        assert_eq!(c.switch(3, false, rotate), Some(2));
+        assert_eq!(c.switch(4, false, rotate), Some(3));
+        assert_eq!(c.switch(5, true, rotate), Some(4));
+        assert_eq!(c.switch(6, false, rotate), Some(6));
+        assert_eq!(c.switch(7, true, rotate), None);
     }
     #[test]
     fn single() {
@@ -76,6 +119,6 @@ mod tests {
             saved: [None, None],
             running: 0,
         };
-        assert_eq!(c.switch(1, true), None);
+        assert_eq!(c.switch(1, true, rotate), None);
     }
 }

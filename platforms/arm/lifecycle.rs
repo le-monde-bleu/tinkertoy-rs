@@ -202,7 +202,16 @@ impl Mapper<Frame> for State {
             _ => board::output(r, f),
         }
         let saved = self.0.activate().unwrap();
-        board::base(saved / 1024) + saved % 1024
+        let owner = self
+            .0
+            .get(self.0.current().unwrap())
+            .unwrap()
+            .stack
+            .allocation
+            .offset()
+            / 1024;
+        assert_eq!(saved / 1024, owner);
+        board::base(owner) + saved % 1024
     }
 }
 #[cfg(target_os = "none")]

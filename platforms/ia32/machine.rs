@@ -162,25 +162,32 @@ fn start() -> (app::State, usize) {
 #[no_mangle]
 unsafe extern "C" fn route(sp: usize, vector: u32) -> usize {
     // Interrupt gates serialize the single CPU. Never borrow a frame while replacing it.
-    if !matches!(vector, 32 | 36 | 255) {
+    let Some(cause) = tinkertoy_rs::port::Trap::ia32(vector) else {
         write(b"FAULT");
         out(0x3f8, vector as u8);
         stop()
-    }
+    };
     // SAFETY: initialized by setup and serialized by interrupt gates.
-    dispatch(
-        unsafe { (*addr_of_mut!(STATE)).assume_init_mut() },
-        sp,
-        vector,
-    )
+    let state = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
+    let next = dispatch(state, sp, cause);
+    require(window(owner(state)).frame(next));
+    next
 }
-fn dispatch(state: &mut app::State, sp: usize, vector: u32) -> usize {
+fn owner(state: &app::State) -> usize {
     #[cfg(lifecycle)]
-    let id = state.physical();
+    {
+        state.physical()
+    }
     #[cfg(not(lifecycle))]
-    let id = state.current();
+    {
+        state.current()
+    }
+}
+fn dispatch(state: &mut app::State, sp: usize, cause: tinkertoy_rs::port::Trap) -> usize {
+    use tinkertoy_rs::port::Trap;
+    let id = owner(state);
     require(window(id).frame(sp));
-    if vector == 255 {
+    if cause == Trap::Service {
         let r = Request::read(sp, id);
         if r.code == 4 {
             require(region(sp, id, r.a, r.b));
@@ -191,7 +198,7 @@ fn dispatch(state: &mut app::State, sp: usize, vector: u32) -> usize {
         }
         return state.service(sp, r);
     }
-    let next = if vector == 36 {
+    let next = if cause == Trap::Receive {
         state.receive(sp)
     } else {
         state.tick(sp)
