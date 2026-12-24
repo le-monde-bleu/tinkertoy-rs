@@ -129,6 +129,9 @@ panic = "abort"
 
 
 def main():
+    if sys.argv[1:2] == ["foundation"]:
+        from kit import main as foundation
+        return foundation(sys.argv[2:])
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="action", required=True)
     cmds.add_parser("catalog")

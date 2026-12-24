@@ -1,0 +1,17 @@
+[package]
+name = "r44-client-model"
+edition = "2021"
+version = "0.1.0"
+publish = false
+[workspace]
+[dependencies]
+base = { package="tt-foundation", path="../../../src/foundation" }
+tt-policies = { path="../../../sdk/policies" }
+[[test]]
+name = "clients"
+path = "clients.rs"
+[features]
+default = ["pool"]
+pool = []
+first = []
+standard = []

@@ -31,7 +31,7 @@ const SIZE: usize = 1024;
 #[cfg(feature = "ia32")]
 const SIZE: usize = 4096;
 #[repr(C, align(16))]
-struct Space([[u8; SIZE]; 2]);
+struct Space([[u8; SIZE]; if cfg!(feature = "event-only") { 1 } else { 2 }]);
 #[cfg_attr(feature = "lm3s811", link_section = ".stacks")]
 static mut SPACE: MaybeUninit<Space> = MaybeUninit::uninit();
 static mut TASKS: MaybeUninit<Program> = MaybeUninit::uninit();
@@ -139,6 +139,10 @@ extern "C" fn start() -> ! {
 extern "C" fn boot() -> usize {
     // SAFETY: trusted image shim supplies the exact Rust signature.
     let program = unsafe { tt_program() };
+    // A thread image must never initialize a second frame in a single slot.
+    if cfg!(feature = "event-only") && !matches!(program, Program::Events(_)) {
+        halt()
+    }
     #[cfg(feature = "ia32")]
     unsafe {
         extern "C" {
@@ -202,4 +206,37 @@ extern "C" fn dispatch(sp: usize, vector: usize) -> usize {
     }
     arm_window(c.running);
     next
+}
+
+#[cfg(feature = "timer")]
+impl Thread {
+    /// One synchronous timer event on the fixed board. No IRQ or scheduler
+    /// callback while polling. A missing timer fails closed after a bounded poll.
+    #[inline(never)]
+    pub fn wait_tick(&mut self) -> bool {
+        #[cfg(feature = "lm3s811")]
+        {
+            use io::{reg, set, Register::*};
+            set(Timer, 0);
+            set(Reload, 24999);
+            set(Current, 0);
+            set(Timer, 5);
+            let fired = (0..1_000_000).any(|_| reg(Timer) & (1 << 16) != 0);
+            set(Timer, 0);
+            fired
+        }
+        #[cfg(feature = "ia32")]
+        {
+            // PIT channel 0, binary rate generator. IF remains clear.
+            io::out(0x43, 0x34);
+            io::out(0x40, 0xff);
+            io::out(0x40, 0xff);
+            let count = || {
+                io::out(0x43, 0);
+                u16::from_le_bytes([io::input(0x40), io::input(0x40)])
+            };
+            let first = count();
+            (0..1_000_000).any(|_| first.wrapping_sub(count()) >= 1193)
+        }
+    }
 }

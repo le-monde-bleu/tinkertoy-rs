@@ -1,0 +1,16 @@
+[package]
+name = "custom"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+tt-foundation = { path = "../../src/foundation" }
+tt-policies = { path = "../../sdk/policies" }
+
+[features]
+standard = []
+pool = []
+first = []

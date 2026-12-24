@@ -1,0 +1,3060 @@
+{
+  "sdk": {
+    "board.ld": "9b48b1d88273cc11c6152675599d8bc1e09e913b3200ac6ba9ab29f2f0def0c0",
+    "platforms/ia32/link.ld": "0a152b9020164f9205ec9200314d82793df32b45dd7c3e447d7ecb07399994a2",
+    "sdk/kit-clients.json": "eaa0e89c63b93eefbc7041041e2da9f6fc2bf7d79984a00a0259507bbe375cd9",
+    "sdk/kit-review.json": "52b770a99964c5e3830d8b5db56c71281f4fb359e4a8c4e4038eaeaea65b95e5",
+    "sdk/kit.py": "8dc419d9d6f291cc3af74b729d1fd65833921decb1e4e636a8c5a36e29df07f6",
+    "sdk/kit_check.py": "8b6f667bfe5fa5954c122cdcdfdfd9ea1ca6b91d2687cd4866d383095bcf4913",
+    "sdk/policies/Cargo.toml": "449c14d76eaa1d38fb30130942ddbfda56e751bce8448a63670786150b571696",
+    "sdk/policies/lib.rs": "8de5e5b1f54846914d2edb3e92d2076db31adc8dfbf155941b75cea016b02ca1",
+    "src/foundation/arm.rs": "1eb0f66b634d2860672f2766eb5f91ce6aceb7d682df9c7a600aa762fc53fc3b",
+    "src/foundation/boot.s": "5516d5dbf41d247a6a121236649323511abc8ab5ae5e7ae3817c5a0c836fd681",
+    "src/foundation/Cargo.toml": "cf090ae25314898dfd9a373644b65fcce224410c02c0a77551fb2ab2cf613769",
+    "src/foundation/grant.rs": "49559a217c3f0805a6c5291497cb88aa04bed33376a77075e43aa8c67d8cee7d",
+    "src/foundation/irq.rs": "c19db3dce4a69e3ec22c7ea78243b7cd9b004b11b3ad7e3565f5389b65bb7079",
+    "src/foundation/lib.rs": "9b89a24c52c98541fc4042402ec4fdd25818685ecf8530e97797846425df8b1a",
+    "src/foundation/pc_io.rs": "ceb34b7a44e652bff4bbbfe3427dcdd39fc65b487c9921b58dacf35304995a1a",
+    "src/foundation/port.rs": "2a6c67e889a738a0f3f885a92a60e695969977d2e0db3ed7750bc9e35d3e391b",
+    "src/foundation/runtime.rs": "c2b145fc6feaf9a0e605f1a457e92391051d63a181b3be0224e711df090317ac",
+    "src/foundation/stacks.rs": "bc84644251d52ce3d758586d6dc80079103a1a652bba45348f42ff09875f8274",
+    "src/foundation/switch.s": "e8a2217734cddb7f9bebc4cdddc1f0d4ddaaec53e79c93ec38532d55dd527b27",
+    "src/storage/placement.rs": "1468c590a07beffa56f3690d1737f1614a856f4587d53e707c7afa7d31561164"
+  },
+  "denied": [
+    [
+      "arm",
+      "mandatory"
+    ],
+    [
+      "arm",
+      "mandatory"
+    ],
+    [
+      "arm",
+      "placement requires pool"
+    ],
+    [
+      "arm",
+      "wait_tick"
+    ],
+    [
+      "arm",
+      "unsafe"
+    ],
+    [
+      "arm",
+      "client not reviewed"
+    ],
+    [
+      "ia32",
+      "mandatory"
+    ],
+    [
+      "ia32",
+      "mandatory"
+    ],
+    [
+      "ia32",
+      "placement requires pool"
+    ],
+    [
+      "ia32",
+      "wait_tick"
+    ],
+    [
+      "ia32",
+      "unsafe"
+    ],
+    [
+      "ia32",
+      "client not reviewed"
+    ]
+  ],
+  "images": {
+    "arm-hello": {
+      "certificate": {
+        "image": "ec960af008ba2c3379e45303ce7dcaa2ab5e9a3398587cae9ad4e77756e2177b",
+        "sha256": "ec960af008ba2c3379e45303ce7dcaa2ab5e9a3398587cae9ad4e77756e2177b",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 132,
+            "capacity": 2048,
+            "margin": 1916
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          }
+        ],
+        "graph": {
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "boot": [
+            16,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client5hello"
+            ]
+          ],
+          "_ZN6client5hello": [
+            0,
+            []
+          ]
+        },
+        "indirect": {
+          "0x32e": [
+            "_ZN13tt_foundation6rotate"
+          ],
+          "0x254": [
+            "_ZN6client5hello"
+          ],
+          "0x262": [
+            "_ZN6client5hello"
+          ]
+        },
+        "ordinary": [
+          56,
+          96,
+          40
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "trace": "Hello World!\nDONE\n",
+      "symbols": [
+        "",
+        "$d",
+        "$t",
+        ".Lanon.27e67cdb123b6ee5c20148fb863e2203.228",
+        ".Lanon.49a21d4884bcf172dcb3309df20e2fa3.0",
+        ".Lanon.834a64171475eec0ec0a6609b7f287d0.2",
+        ".Lanon.834a64171475eec0ec0a6609b7f287d0.4",
+        ".Lanon.834a64171475eec0ec0a6609b7f287d0.8",
+        ".Lanon.d7e394862d350f41d0ce195f3c4a045c.0",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime5SPACE17h843db4fee1c083e4E",
+        "_ZN13tt_foundation7runtime5STATE17h569cf50f78884571E",
+        "_ZN13tt_foundation7runtime5TASKS17hd17e27fc162ca703E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN4core6option13expect_failed17h15dac249338dfb44E",
+        "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E",
+        "_ZN4core9panicking18panic_bounds_check17h65bde0b9f4d2f911E",
+        "_ZN4core9panicking5panic17hedd45eda50d3d39bE",
+        "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E",
+        "_ZN6client5hello17hd474493b463ee301E",
+        "__aeabi_memclr8",
+        "__bss",
+        "__data",
+        "__ebss",
+        "__edata",
+        "__flash_end",
+        "__load",
+        "boot",
+        "compiler_builtins.93be698644296983-cgu.197",
+        "fault",
+        "handle",
+        "reset",
+        "rust_begin_unwind",
+        "shim.c1f73121719f4609-cgu.0",
+        "switch",
+        "tt_check",
+        "tt_save"
+      ]
+    },
+    "ia32-hello": {
+      "certificate": {
+        "image": "451d7eeb04aecbc0204bf28482916648d14ceb09efaad9b14a9fa8cbf442cbb4",
+        "sha256": "451d7eeb04aecbc0204bf28482916648d14ceb09efaad9b14a9fa8cbf442cbb4",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053152,
+            "high": 1057248,
+            "required": 96,
+            "capacity": 4096,
+            "margin": 4000
+          },
+          {
+            "name": "kernel",
+            "low": 1069536,
+            "high": 1077728,
+            "required": 144,
+            "capacity": 8192,
+            "margin": 8048
+          },
+          {
+            "name": "task0",
+            "low": 1077728,
+            "high": 1081824,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          }
+        ],
+        "graph": {
+          "memmove": [
+            8,
+            []
+          ],
+          "memcpy": [
+            8,
+            []
+          ],
+          "memset": [
+            4,
+            []
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "setup": [
+            12,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client5hello"
+            ]
+          ],
+          "_ZN6client5hello": [
+            12,
+            []
+          ]
+        },
+        "indirect": {
+          "0x100651": [
+            "_ZN13tt_foundation6rotate"
+          ],
+          "0x100520": [
+            "_ZN6client5hello"
+          ],
+          "0x100537": [
+            "_ZN6client5hello"
+          ]
+        },
+        "ordinary": [
+          92,
+          124,
+          76
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "trace": "Hello World!\nDONE\n",
+      "symbols": [
+        "",
+        "APP",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime5SPACE17h6a1bdae3f0461715E",
+        "_ZN13tt_foundation7runtime5STATE17h3888b87c8e919d03E",
+        "_ZN13tt_foundation7runtime5TASKS17h9e4f16e9ef2e6907E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN4core6option13expect_failed17h97a55185abeaa06dE",
+        "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E",
+        "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E",
+        "_ZN4core9panicking5panic17hc7b6648255276084E",
+        "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE",
+        "_ZN6client5hello17hd474493b463ee301E",
+        "_start",
+        "bcmp",
+        "done",
+        "enter",
+        "flat_code",
+        "gdt",
+        "gdtr",
+        "idt",
+        "idtr",
+        "kernel_top",
+        "memcpy",
+        "memmove",
+        "memset",
+        "ring0_top",
+        "route",
+        "rust_begin_unwind",
+        "setup",
+        "shim.c1f73121719f4609-cgu.0",
+        "stack_a_top",
+        "stack_b_top",
+        "stub0",
+        "stub1",
+        "stub10",
+        "stub11",
+        "stub12",
+        "stub13",
+        "stub14",
+        "stub15",
+        "stub16",
+        "stub17",
+        "stub18",
+        "stub19",
+        "stub2",
+        "stub20",
+        "stub21",
+        "stub22",
+        "stub23",
+        "stub24",
+        "stub25",
+        "stub255",
+        "stub26",
+        "stub27",
+        "stub28",
+        "stub29",
+        "stub3",
+        "stub30",
+        "stub31",
+        "stub32",
+        "stub33",
+        "stub34",
+        "stub35",
+        "stub36",
+        "stub37",
+        "stub38",
+        "stub39",
+        "stub4",
+        "stub40",
+        "stub41",
+        "stub42",
+        "stub43",
+        "stub44",
+        "stub45",
+        "stub46",
+        "stub47",
+        "stub5",
+        "stub6",
+        "stub7",
+        "stub8",
+        "stub9",
+        "tss",
+        "tss_desc",
+        "tt_check",
+        "tt_save",
+        "tt_stop",
+        "user_top",
+        "vectors"
+      ]
+    },
+    "arm-dual": {
+      "certificate": {
+        "image": "85133c930c0296a069e2f0181acbd0590a9fb1fa9eb5849c6ab7f25581cba650",
+        "sha256": "85133c930c0296a069e2f0181acbd0590a9fb1fa9eb5849c6ab7f25581cba650",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 132,
+            "capacity": 2048,
+            "margin": 1916
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          }
+        ],
+        "graph": {
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1b": [
+            8,
+            []
+          ],
+          "_ZN6client1a": [
+            8,
+            []
+          ]
+        },
+        "indirect": {
+          "0x3ca": [
+            "_ZN13tt_foundation6rotate"
+          ],
+          "0x2aa": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x2b8": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          64,
+          96,
+          40
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "trace": "A1\nB1\nA2\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "$d",
+        "$t",
+        ".Lanon.27e67cdb123b6ee5c20148fb863e2203.228",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.0",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.1",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.2",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.3",
+        ".Lanon.834a64171475eec0ec0a6609b7f287d0.2",
+        ".Lanon.834a64171475eec0ec0a6609b7f287d0.4",
+        ".Lanon.834a64171475eec0ec0a6609b7f287d0.8",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime5SPACE17h843db4fee1c083e4E",
+        "_ZN13tt_foundation7runtime5STATE17h569cf50f78884571E",
+        "_ZN13tt_foundation7runtime5TASKS17hd17e27fc162ca703E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN4core6option13expect_failed17h15dac249338dfb44E",
+        "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E",
+        "_ZN4core9panicking18panic_bounds_check17h65bde0b9f4d2f911E",
+        "_ZN4core9panicking5panic17hedd45eda50d3d39bE",
+        "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "__aeabi_memclr8",
+        "__bss",
+        "__data",
+        "__ebss",
+        "__edata",
+        "__flash_end",
+        "__load",
+        "boot",
+        "compiler_builtins.93be698644296983-cgu.197",
+        "fault",
+        "handle",
+        "reset",
+        "rust_begin_unwind",
+        "shim.c1f73121719f4609-cgu.0",
+        "switch",
+        "tt_check",
+        "tt_save"
+      ]
+    },
+    "ia32-dual": {
+      "certificate": {
+        "image": "8a79b7c19bebf123c87d4184a8d094593b1d77aec3bff748c6a1ddecd89852f4",
+        "sha256": "8a79b7c19bebf123c87d4184a8d094593b1d77aec3bff748c6a1ddecd89852f4",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053312,
+            "high": 1057408,
+            "required": 112,
+            "capacity": 4096,
+            "margin": 3984
+          },
+          {
+            "name": "kernel",
+            "low": 1069696,
+            "high": 1077888,
+            "required": 144,
+            "capacity": 8192,
+            "margin": 8048
+          },
+          {
+            "name": "task0",
+            "low": 1077888,
+            "high": 1081984,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          },
+          {
+            "name": "task1",
+            "low": 1081984,
+            "high": 1086080,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          }
+        ],
+        "graph": {
+          "memmove": [
+            8,
+            []
+          ],
+          "memcpy": [
+            8,
+            []
+          ],
+          "memset": [
+            4,
+            []
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1b": [
+            12,
+            []
+          ],
+          "_ZN6client1a": [
+            12,
+            []
+          ]
+        },
+        "indirect": {
+          "0x1006fa": [
+            "_ZN13tt_foundation6rotate"
+          ],
+          "0x100583": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x10059a": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          108,
+          124,
+          76
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "trace": "A1\nB1\nA2\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "APP",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime5SPACE17h6a1bdae3f0461715E",
+        "_ZN13tt_foundation7runtime5STATE17h3888b87c8e919d03E",
+        "_ZN13tt_foundation7runtime5TASKS17h9e4f16e9ef2e6907E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN4core6option13expect_failed17h97a55185abeaa06dE",
+        "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E",
+        "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E",
+        "_ZN4core9panicking5panic17hc7b6648255276084E",
+        "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "_start",
+        "bcmp",
+        "done",
+        "enter",
+        "flat_code",
+        "gdt",
+        "gdtr",
+        "idt",
+        "idtr",
+        "kernel_top",
+        "memcpy",
+        "memmove",
+        "memset",
+        "ring0_top",
+        "route",
+        "rust_begin_unwind",
+        "setup",
+        "shim.c1f73121719f4609-cgu.0",
+        "stack_a_top",
+        "stack_b_top",
+        "stub0",
+        "stub1",
+        "stub10",
+        "stub11",
+        "stub12",
+        "stub13",
+        "stub14",
+        "stub15",
+        "stub16",
+        "stub17",
+        "stub18",
+        "stub19",
+        "stub2",
+        "stub20",
+        "stub21",
+        "stub22",
+        "stub23",
+        "stub24",
+        "stub25",
+        "stub255",
+        "stub26",
+        "stub27",
+        "stub28",
+        "stub29",
+        "stub3",
+        "stub30",
+        "stub31",
+        "stub32",
+        "stub33",
+        "stub34",
+        "stub35",
+        "stub36",
+        "stub37",
+        "stub38",
+        "stub39",
+        "stub4",
+        "stub40",
+        "stub41",
+        "stub42",
+        "stub43",
+        "stub44",
+        "stub45",
+        "stub46",
+        "stub47",
+        "stub5",
+        "stub6",
+        "stub7",
+        "stub8",
+        "stub9",
+        "tss",
+        "tss_desc",
+        "tt_check",
+        "tt_save",
+        "tt_stop",
+        "user_top",
+        "vectors"
+      ]
+    },
+    "arm-custom": {
+      "certificate": {
+        "image": "806728c09b3731e1ad80e6704482458aad1cd4298584749d3a9239eeec3557e7",
+        "sha256": "806728c09b3731e1ad80e6704482458aad1cd4298584749d3a9239eeec3557e7",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 156,
+            "capacity": 2048,
+            "margin": 1892
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 124,
+            "capacity": 1024,
+            "margin": 900
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 124,
+            "capacity": 1024,
+            "margin": 900
+          }
+        ],
+        "graph": {
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6choose"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN6client6choose": [
+            40,
+            [
+              "_ZN4core6option13unwrap_failed",
+              "_ZN4core9panicking18panic_bounds_check"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1b": [
+            8,
+            []
+          ],
+          "_ZN6client1a": [
+            16,
+            [
+              "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick": [
+            0,
+            []
+          ]
+        },
+        "indirect": {
+          "0x456": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client6choose"
+          ],
+          "0x336": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x344": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          64,
+          120,
+          56
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "trace": "A1\nTICK\nA2\nB1\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "$d",
+        "$t",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.2",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.4",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.8",
+        ".Lanon.27e67cdb123b6ee5c20148fb863e2203.228",
+        ".Lanon.d581652f40ab1064edfb4886996fbf5e.10",
+        ".Lanon.d581652f40ab1064edfb4886996fbf5e.4",
+        ".Lanon.d581652f40ab1064edfb4886996fbf5e.5",
+        ".Lanon.d581652f40ab1064edfb4886996fbf5e.7",
+        ".Lanon.d581652f40ab1064edfb4886996fbf5e.8",
+        ".Lanon.d581652f40ab1064edfb4886996fbf5e.9",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick17hf35a9f6528c54622E",
+        "_ZN13tt_foundation7runtime5SPACE17h843db4fee1c083e4E",
+        "_ZN13tt_foundation7runtime5STATE17h569cf50f78884571E",
+        "_ZN13tt_foundation7runtime5TASKS17hd17e27fc162ca703E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN4core6option13expect_failed17h15dac249338dfb44E",
+        "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E",
+        "_ZN4core9panicking18panic_bounds_check17h65bde0b9f4d2f911E",
+        "_ZN4core9panicking5panic17hedd45eda50d3d39bE",
+        "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "_ZN6client6choose17h1e2657bfdcf63076E",
+        "__aeabi_memclr8",
+        "__bss",
+        "__data",
+        "__ebss",
+        "__edata",
+        "__flash_end",
+        "__load",
+        "boot",
+        "compiler_builtins.93be698644296983-cgu.197",
+        "fault",
+        "handle",
+        "reset",
+        "rust_begin_unwind",
+        "shim.c1f73121719f4609-cgu.0",
+        "switch",
+        "tt_check",
+        "tt_save"
+      ]
+    },
+    "ia32-custom": {
+      "certificate": {
+        "image": "f9604ffeca5927d1249a0643a8f69292bc6533d076bc5dbfdb1e681985dc83e4",
+        "sha256": "f9604ffeca5927d1249a0643a8f69292bc6533d076bc5dbfdb1e681985dc83e4",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053728,
+            "high": 1057824,
+            "required": 112,
+            "capacity": 4096,
+            "margin": 3984
+          },
+          {
+            "name": "kernel",
+            "low": 1070112,
+            "high": 1078304,
+            "required": 160,
+            "capacity": 8192,
+            "margin": 8032
+          },
+          {
+            "name": "task0",
+            "low": 1078304,
+            "high": 1082400,
+            "required": 140,
+            "capacity": 4096,
+            "margin": 3956
+          },
+          {
+            "name": "task1",
+            "low": 1082400,
+            "high": 1086496,
+            "required": 140,
+            "capacity": 4096,
+            "margin": 3956
+          }
+        ],
+        "graph": {
+          "memmove": [
+            8,
+            []
+          ],
+          "memcpy": [
+            8,
+            []
+          ],
+          "memset": [
+            4,
+            []
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6choose"
+            ]
+          ],
+          "_ZN6client6choose": [
+            28,
+            [
+              "_ZN4core6option13unwrap_failed",
+              "_ZN4core9panicking18panic_bounds_check"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1a": [
+            12,
+            [
+              "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick": [
+            12,
+            []
+          ],
+          "_ZN6client1b": [
+            12,
+            []
+          ]
+        },
+        "indirect": {
+          "0x1007aa": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client6choose"
+          ],
+          "0x100633": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x10064a": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          108,
+          140,
+          92
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "trace": "A1\nTICK\nA2\nB1\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "APP",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick17hf35a9f6528c54622E",
+        "_ZN13tt_foundation7runtime5SPACE17h6a1bdae3f0461715E",
+        "_ZN13tt_foundation7runtime5STATE17h3888b87c8e919d03E",
+        "_ZN13tt_foundation7runtime5TASKS17h9e4f16e9ef2e6907E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN4core6option13expect_failed17h97a55185abeaa06dE",
+        "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E",
+        "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E",
+        "_ZN4core9panicking5panic17hc7b6648255276084E",
+        "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "_ZN6client6choose17h1e2657bfdcf63076E",
+        "_start",
+        "bcmp",
+        "done",
+        "enter",
+        "flat_code",
+        "gdt",
+        "gdtr",
+        "idt",
+        "idtr",
+        "kernel_top",
+        "memcpy",
+        "memmove",
+        "memset",
+        "ring0_top",
+        "route",
+        "rust_begin_unwind",
+        "setup",
+        "shim.c1f73121719f4609-cgu.0",
+        "stack_a_top",
+        "stack_b_top",
+        "stub0",
+        "stub1",
+        "stub10",
+        "stub11",
+        "stub12",
+        "stub13",
+        "stub14",
+        "stub15",
+        "stub16",
+        "stub17",
+        "stub18",
+        "stub19",
+        "stub2",
+        "stub20",
+        "stub21",
+        "stub22",
+        "stub23",
+        "stub24",
+        "stub25",
+        "stub255",
+        "stub26",
+        "stub27",
+        "stub28",
+        "stub29",
+        "stub3",
+        "stub30",
+        "stub31",
+        "stub32",
+        "stub33",
+        "stub34",
+        "stub35",
+        "stub36",
+        "stub37",
+        "stub38",
+        "stub39",
+        "stub4",
+        "stub40",
+        "stub41",
+        "stub42",
+        "stub43",
+        "stub44",
+        "stub45",
+        "stub46",
+        "stub47",
+        "stub5",
+        "stub6",
+        "stub7",
+        "stub8",
+        "stub9",
+        "tss",
+        "tss_desc",
+        "tt_check",
+        "tt_save",
+        "tt_stop",
+        "user_top",
+        "vectors"
+      ]
+    },
+    "arm-standard": {
+      "certificate": {
+        "image": "62ffecdf5a7986126a4cf53eeaf30e908b79117f6c82d7309c94ec8480eb8db8",
+        "sha256": "62ffecdf5a7986126a4cf53eeaf30e908b79117f6c82d7309c94ec8480eb8db8",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 132,
+            "capacity": 2048,
+            "margin": 1916
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 124,
+            "capacity": 1024,
+            "margin": 900
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 124,
+            "capacity": 1024,
+            "margin": 900
+          }
+        ],
+        "graph": {
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1a": [
+            16,
+            [
+              "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick": [
+            0,
+            []
+          ],
+          "_ZN6client1b": [
+            8,
+            []
+          ]
+        },
+        "indirect": {
+          "0x3f6": [
+            "_ZN13tt_foundation6rotate"
+          ],
+          "0x2d6": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x2e4": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          64,
+          96,
+          56
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "trace": "A1\nTICK\nB1\nA2\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "$d",
+        "$t",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.2",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.4",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.8",
+        ".Lanon.27e67cdb123b6ee5c20148fb863e2203.228",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.0",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.1",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.4",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.5",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.6",
+        ".Lanon.6f020669ae1a264809162d8808c1a241.7",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick17hf35a9f6528c54622E",
+        "_ZN13tt_foundation7runtime5SPACE17h843db4fee1c083e4E",
+        "_ZN13tt_foundation7runtime5STATE17h569cf50f78884571E",
+        "_ZN13tt_foundation7runtime5TASKS17hd17e27fc162ca703E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN4core6option13expect_failed17h15dac249338dfb44E",
+        "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E",
+        "_ZN4core9panicking18panic_bounds_check17h65bde0b9f4d2f911E",
+        "_ZN4core9panicking5panic17hedd45eda50d3d39bE",
+        "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "__aeabi_memclr8",
+        "__bss",
+        "__data",
+        "__ebss",
+        "__edata",
+        "__flash_end",
+        "__load",
+        "boot",
+        "compiler_builtins.93be698644296983-cgu.197",
+        "fault",
+        "handle",
+        "reset",
+        "rust_begin_unwind",
+        "shim.c1f73121719f4609-cgu.0",
+        "switch",
+        "tt_check",
+        "tt_save"
+      ]
+    },
+    "ia32-standard": {
+      "certificate": {
+        "image": "30d10a77f14a31fcf88766dd6b336ec30c9c433f52208bc838c5cce21cfff41b",
+        "sha256": "30d10a77f14a31fcf88766dd6b336ec30c9c433f52208bc838c5cce21cfff41b",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053552,
+            "high": 1057648,
+            "required": 112,
+            "capacity": 4096,
+            "margin": 3984
+          },
+          {
+            "name": "kernel",
+            "low": 1069936,
+            "high": 1078128,
+            "required": 144,
+            "capacity": 8192,
+            "margin": 8048
+          },
+          {
+            "name": "task0",
+            "low": 1078128,
+            "high": 1082224,
+            "required": 140,
+            "capacity": 4096,
+            "margin": 3956
+          },
+          {
+            "name": "task1",
+            "low": 1082224,
+            "high": 1086320,
+            "required": 140,
+            "capacity": 4096,
+            "margin": 3956
+          }
+        ],
+        "graph": {
+          "memmove": [
+            8,
+            []
+          ],
+          "memcpy": [
+            8,
+            []
+          ],
+          "memset": [
+            4,
+            []
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1b": [
+            12,
+            []
+          ],
+          "_ZN6client1a": [
+            12,
+            [
+              "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick": [
+            12,
+            []
+          ]
+        },
+        "indirect": {
+          "0x10072a": [
+            "_ZN13tt_foundation6rotate"
+          ],
+          "0x1005b3": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x1005ca": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          108,
+          124,
+          92
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "trace": "A1\nTICK\nB1\nA2\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "APP",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick17hf35a9f6528c54622E",
+        "_ZN13tt_foundation7runtime5SPACE17h6a1bdae3f0461715E",
+        "_ZN13tt_foundation7runtime5STATE17h3888b87c8e919d03E",
+        "_ZN13tt_foundation7runtime5TASKS17h9e4f16e9ef2e6907E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN4core6option13expect_failed17h97a55185abeaa06dE",
+        "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E",
+        "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E",
+        "_ZN4core9panicking5panic17hc7b6648255276084E",
+        "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "_start",
+        "bcmp",
+        "done",
+        "enter",
+        "flat_code",
+        "gdt",
+        "gdtr",
+        "idt",
+        "idtr",
+        "kernel_top",
+        "memcpy",
+        "memmove",
+        "memset",
+        "ring0_top",
+        "route",
+        "rust_begin_unwind",
+        "setup",
+        "shim.c1f73121719f4609-cgu.0",
+        "stack_a_top",
+        "stack_b_top",
+        "stub0",
+        "stub1",
+        "stub10",
+        "stub11",
+        "stub12",
+        "stub13",
+        "stub14",
+        "stub15",
+        "stub16",
+        "stub17",
+        "stub18",
+        "stub19",
+        "stub2",
+        "stub20",
+        "stub21",
+        "stub22",
+        "stub23",
+        "stub24",
+        "stub25",
+        "stub255",
+        "stub26",
+        "stub27",
+        "stub28",
+        "stub29",
+        "stub3",
+        "stub30",
+        "stub31",
+        "stub32",
+        "stub33",
+        "stub34",
+        "stub35",
+        "stub36",
+        "stub37",
+        "stub38",
+        "stub39",
+        "stub4",
+        "stub40",
+        "stub41",
+        "stub42",
+        "stub43",
+        "stub44",
+        "stub45",
+        "stub46",
+        "stub47",
+        "stub5",
+        "stub6",
+        "stub7",
+        "stub8",
+        "stub9",
+        "tss",
+        "tss_desc",
+        "tt_check",
+        "tt_save",
+        "tt_stop",
+        "user_top",
+        "vectors"
+      ]
+    },
+    "arm-pool": {
+      "certificate": {
+        "image": "ded705cde7ee1facdfbfd88ebe93d5a1e86e36190a6e9e33e8ba94e45eb214f0",
+        "sha256": "ded705cde7ee1facdfbfd88ebe93d5a1e86e36190a6e9e33e8ba94e45eb214f0",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 156,
+            "capacity": 2048,
+            "margin": 1892
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 272,
+            "capacity": 1024,
+            "margin": 752
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 272,
+            "capacity": 1024,
+            "margin": 752
+          }
+        ],
+        "graph": {
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6choose"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN6client6choose": [
+            40,
+            [
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core5slice5index22slice_index_order_fail": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1a": [
+            16,
+            [
+              "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6memory6sample"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick": [
+            0,
+            []
+          ],
+          "_ZN6client6memory6sample": [
+            96,
+            [
+              "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within",
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core6option13unwrap_failed",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within": [
+            8,
+            [
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core9panicking9panic_fmt",
+              "__aeabi_memmove"
+            ]
+          ],
+          "__aeabi_memmove": [
+            0,
+            [
+              "_ZN17compiler_builtins3mem7memmove"
+            ]
+          ],
+          "_ZN17compiler_builtins3mem7memmove": [
+            60,
+            []
+          ],
+          "_ZN6client1b": [
+            8,
+            []
+          ]
+        },
+        "indirect": {
+          "0x562": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client6choose"
+          ],
+          "0x440": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x44e": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          64,
+          120,
+          204
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "trace": "A1\nHIGH\nTICK\nA2\nB1\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "$d",
+        "$t",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.2",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.4",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.8",
+        ".Lanon.27e67cdb123b6ee5c20148fb863e2203.228",
+        ".Lanon.dcc71ea56e56ddcf34dd933f8630b1a7.17",
+        ".Lanon.dcc71ea56e56ddcf34dd933f8630b1a7.19",
+        ".Lanon.dcc71ea56e56ddcf34dd933f8630b1a7.20",
+        ".Lanon.dcc71ea56e56ddcf34dd933f8630b1a7.22",
+        ".Lanon.dcc71ea56e56ddcf34dd933f8630b1a7.23",
+        ".Lanon.dcc71ea56e56ddcf34dd933f8630b1a7.24",
+        ".Lanon.dcc71ea56e56ddcf34dd933f8630b1a7.25",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick17hf35a9f6528c54622E",
+        "_ZN13tt_foundation7runtime5SPACE17h843db4fee1c083e4E",
+        "_ZN13tt_foundation7runtime5STATE17h569cf50f78884571E",
+        "_ZN13tt_foundation7runtime5TASKS17hd17e27fc162ca703E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE",
+        "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h2e914538fe9bbea8E",
+        "_ZN4core5slice5index22slice_index_order_fail17ha1bfa95fc989a20dE",
+        "_ZN4core6option13expect_failed17h15dac249338dfb44E",
+        "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E",
+        "_ZN4core9panicking5panic17hedd45eda50d3d39bE",
+        "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "_ZN6client6choose17h1e2657bfdcf63076E",
+        "_ZN6client6memory6sample17hc4864c90d7baf00aE",
+        "__aeabi_memclr8",
+        "__aeabi_memmove",
+        "__bss",
+        "__data",
+        "__ebss",
+        "__edata",
+        "__flash_end",
+        "__load",
+        "boot",
+        "compiler_builtins.93be698644296983-cgu.010",
+        "compiler_builtins.93be698644296983-cgu.197",
+        "compiler_builtins.93be698644296983-cgu.224",
+        "fault",
+        "handle",
+        "reset",
+        "rust_begin_unwind",
+        "shim.c1f73121719f4609-cgu.0",
+        "switch",
+        "tt_check",
+        "tt_save"
+      ]
+    },
+    "ia32-pool": {
+      "certificate": {
+        "image": "9ade50d8d38b80d24e7b0ee9e217159d5f1f0e84d5507586f593145262cd91df",
+        "sha256": "9ade50d8d38b80d24e7b0ee9e217159d5f1f0e84d5507586f593145262cd91df",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1058160,
+            "high": 1062256,
+            "required": 144,
+            "capacity": 4096,
+            "margin": 3952
+          },
+          {
+            "name": "kernel",
+            "low": 1074544,
+            "high": 1082736,
+            "required": 192,
+            "capacity": 8192,
+            "margin": 8000
+          },
+          {
+            "name": "task0",
+            "low": 1082736,
+            "high": 1086832,
+            "required": 332,
+            "capacity": 4096,
+            "margin": 3764
+          },
+          {
+            "name": "task1",
+            "low": 1086832,
+            "high": 1090928,
+            "required": 332,
+            "capacity": 4096,
+            "margin": 3764
+          }
+        ],
+        "graph": {
+          "memmove": [
+            8,
+            []
+          ],
+          "memcpy": [
+            8,
+            []
+          ],
+          "memset": [
+            4,
+            []
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6choose"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            44,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            60,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            44,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN6client6choose": [
+            28,
+            [
+              "_ZN4core6option13unwrap_failed",
+              "_ZN4core9panicking18panic_bounds_check"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1a": [
+            12,
+            [
+              "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6memory6sample"
+            ]
+          ],
+          "_ZN6client6memory6sample": [
+            92,
+            [
+              "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within",
+              "_ZN4core5slice5index24slice_end_index_len_fail",
+              "_ZN4core6option13unwrap_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "memcpy"
+            ]
+          ],
+          "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within": [
+            44,
+            [
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core5slice5index24slice_end_index_len_fail",
+              "_ZN4core9panicking9panic_fmt",
+              "memmove"
+            ]
+          ],
+          "_ZN4core5slice5index24slice_end_index_len_fail": [
+            60,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core5slice5index22slice_index_order_fail": [
+            60,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick": [
+            12,
+            []
+          ],
+          "_ZN6client1b": [
+            12,
+            []
+          ]
+        },
+        "indirect": {
+          "0x101696": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client6choose"
+          ],
+          "0x101518": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x10152f": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          140,
+          172,
+          284
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "trace": "A1\nHIGH\nTICK\nA2\nB1\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "APP",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick17hf35a9f6528c54622E",
+        "_ZN13tt_foundation7runtime5SPACE17h6a1bdae3f0461715E",
+        "_ZN13tt_foundation7runtime5STATE17h3888b87c8e919d03E",
+        "_ZN13tt_foundation7runtime5TASKS17h9e4f16e9ef2e6907E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E",
+        "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+        "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE",
+        "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h082e37b98743c0c4E",
+        "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE",
+        "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E",
+        "_ZN4core6option13expect_failed17h97a55185abeaa06dE",
+        "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E",
+        "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E",
+        "_ZN4core9panicking5panic17hc7b6648255276084E",
+        "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "_ZN6client6choose17h1e2657bfdcf63076E",
+        "_ZN6client6memory6sample17hc4864c90d7baf00aE",
+        "_start",
+        "bcmp",
+        "done",
+        "enter",
+        "flat_code",
+        "gdt",
+        "gdtr",
+        "idt",
+        "idtr",
+        "kernel_top",
+        "memcpy",
+        "memmove",
+        "memset",
+        "ring0_top",
+        "route",
+        "rust_begin_unwind",
+        "setup",
+        "shim.c1f73121719f4609-cgu.0",
+        "stack_a_top",
+        "stack_b_top",
+        "stub0",
+        "stub1",
+        "stub10",
+        "stub11",
+        "stub12",
+        "stub13",
+        "stub14",
+        "stub15",
+        "stub16",
+        "stub17",
+        "stub18",
+        "stub19",
+        "stub2",
+        "stub20",
+        "stub21",
+        "stub22",
+        "stub23",
+        "stub24",
+        "stub25",
+        "stub255",
+        "stub26",
+        "stub27",
+        "stub28",
+        "stub29",
+        "stub3",
+        "stub30",
+        "stub31",
+        "stub32",
+        "stub33",
+        "stub34",
+        "stub35",
+        "stub36",
+        "stub37",
+        "stub38",
+        "stub39",
+        "stub4",
+        "stub40",
+        "stub41",
+        "stub42",
+        "stub43",
+        "stub44",
+        "stub45",
+        "stub46",
+        "stub47",
+        "stub5",
+        "stub6",
+        "stub7",
+        "stub8",
+        "stub9",
+        "tss",
+        "tss_desc",
+        "tt_check",
+        "tt_save",
+        "tt_stop",
+        "user_top",
+        "vectors"
+      ]
+    },
+    "arm-first": {
+      "certificate": {
+        "image": "ac545afb0e8d971f2bf3d99c337f01c06bc919735fe677521ac228d70690e567",
+        "sha256": "ac545afb0e8d971f2bf3d99c337f01c06bc919735fe677521ac228d70690e567",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 156,
+            "capacity": 2048,
+            "margin": 1892
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 272,
+            "capacity": 1024,
+            "margin": 752
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 272,
+            "capacity": 1024,
+            "margin": 752
+          }
+        ],
+        "graph": {
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6choose"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core5slice5index22slice_index_order_fail": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN6client6choose": [
+            40,
+            [
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1b": [
+            8,
+            []
+          ],
+          "_ZN6client1a": [
+            16,
+            [
+              "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6memory6sample"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick": [
+            0,
+            []
+          ],
+          "_ZN6client6memory6sample": [
+            96,
+            [
+              "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within",
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core6option13unwrap_failed",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within": [
+            8,
+            [
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core9panicking9panic_fmt",
+              "__aeabi_memmove"
+            ]
+          ],
+          "__aeabi_memmove": [
+            0,
+            [
+              "_ZN17compiler_builtins3mem7memmove"
+            ]
+          ],
+          "_ZN17compiler_builtins3mem7memmove": [
+            60,
+            []
+          ]
+        },
+        "indirect": {
+          "0x576": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client6choose"
+          ],
+          "0x454": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x462": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          64,
+          120,
+          204
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "trace": "A1\nLOW\nTICK\nA2\nB1\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "$d",
+        "$t",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.2",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.4",
+        ".Lanon.1db2a98398e166fc6f235e170c934225.8",
+        ".Lanon.27e67cdb123b6ee5c20148fb863e2203.228",
+        ".Lanon.c73092c2d6464cb0a5533ec1cfca8b84.17",
+        ".Lanon.c73092c2d6464cb0a5533ec1cfca8b84.19",
+        ".Lanon.c73092c2d6464cb0a5533ec1cfca8b84.20",
+        ".Lanon.c73092c2d6464cb0a5533ec1cfca8b84.22",
+        ".Lanon.c73092c2d6464cb0a5533ec1cfca8b84.23",
+        ".Lanon.c73092c2d6464cb0a5533ec1cfca8b84.24",
+        ".Lanon.c73092c2d6464cb0a5533ec1cfca8b84.25",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick17hf35a9f6528c54622E",
+        "_ZN13tt_foundation7runtime5SPACE17h843db4fee1c083e4E",
+        "_ZN13tt_foundation7runtime5STATE17h569cf50f78884571E",
+        "_ZN13tt_foundation7runtime5TASKS17hd17e27fc162ca703E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE",
+        "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h2e914538fe9bbea8E",
+        "_ZN4core5slice5index22slice_index_order_fail17ha1bfa95fc989a20dE",
+        "_ZN4core6option13expect_failed17h15dac249338dfb44E",
+        "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E",
+        "_ZN4core9panicking5panic17hedd45eda50d3d39bE",
+        "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "_ZN6client6choose17h1e2657bfdcf63076E",
+        "_ZN6client6memory6sample17hc4864c90d7baf00aE",
+        "__aeabi_memclr8",
+        "__aeabi_memmove",
+        "__bss",
+        "__data",
+        "__ebss",
+        "__edata",
+        "__flash_end",
+        "__load",
+        "boot",
+        "compiler_builtins.93be698644296983-cgu.010",
+        "compiler_builtins.93be698644296983-cgu.197",
+        "compiler_builtins.93be698644296983-cgu.224",
+        "fault",
+        "handle",
+        "reset",
+        "rust_begin_unwind",
+        "shim.c1f73121719f4609-cgu.0",
+        "switch",
+        "tt_check",
+        "tt_save"
+      ]
+    },
+    "ia32-first": {
+      "certificate": {
+        "image": "a66aa0e4caa312545faa549f7a7651bd9bd62a9bf7c18f10ebc48a1dd9bde411",
+        "sha256": "a66aa0e4caa312545faa549f7a7651bd9bd62a9bf7c18f10ebc48a1dd9bde411",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1058160,
+            "high": 1062256,
+            "required": 144,
+            "capacity": 4096,
+            "margin": 3952
+          },
+          {
+            "name": "kernel",
+            "low": 1074544,
+            "high": 1082736,
+            "required": 192,
+            "capacity": 8192,
+            "margin": 8000
+          },
+          {
+            "name": "task0",
+            "low": 1082736,
+            "high": 1086832,
+            "required": 332,
+            "capacity": 4096,
+            "margin": 3764
+          },
+          {
+            "name": "task1",
+            "low": 1086832,
+            "high": 1090928,
+            "required": 332,
+            "capacity": 4096,
+            "margin": 3764
+          }
+        ],
+        "graph": {
+          "memmove": [
+            8,
+            []
+          ],
+          "memcpy": [
+            8,
+            []
+          ],
+          "memset": [
+            4,
+            []
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6choose"
+            ]
+          ],
+          "_ZN4core9panicking5panic": [
+            44,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core6option13expect_failed": [
+            44,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            60,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN6client6choose": [
+            28,
+            [
+              "_ZN4core6option13unwrap_failed",
+              "_ZN4core9panicking18panic_bounds_check"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN6client1b": [
+            12,
+            []
+          ],
+          "_ZN6client1a": [
+            12,
+            [
+              "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick",
+              "_ZN4core9panicking5panic",
+              "_ZN6client6memory6sample"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick": [
+            12,
+            []
+          ],
+          "_ZN6client6memory6sample": [
+            92,
+            [
+              "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within",
+              "_ZN4core5slice5index24slice_end_index_len_fail",
+              "_ZN4core6option13unwrap_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "memcpy"
+            ]
+          ],
+          "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within": [
+            44,
+            [
+              "_ZN4core5slice5index22slice_index_order_fail",
+              "_ZN4core5slice5index24slice_end_index_len_fail",
+              "_ZN4core9panicking9panic_fmt",
+              "memmove"
+            ]
+          ],
+          "_ZN4core5slice5index22slice_index_order_fail": [
+            60,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core5slice5index24slice_end_index_len_fail": [
+            60,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x101696": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client6choose"
+          ],
+          "0x101518": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x10152f": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ]
+        },
+        "ordinary": [
+          140,
+          172,
+          284
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "trace": "A1\nLOW\nTICK\nA2\nB1\nB2\nDONE\n",
+      "symbols": [
+        "",
+        "APP",
+        "TT_GUARD",
+        "TT_WINDOW",
+        "_ZN13tt_foundation6rotate17h3cf6646f6d2cf97fE",
+        "_ZN13tt_foundation7runtime10arm_window17h6805a8a98910b505E",
+        "_ZN13tt_foundation7runtime39_$LT$impl$u20$tt_foundation..Thread$GT$9wait_tick17hf35a9f6528c54622E",
+        "_ZN13tt_foundation7runtime5SPACE17h6a1bdae3f0461715E",
+        "_ZN13tt_foundation7runtime5STATE17h3888b87c8e919d03E",
+        "_ZN13tt_foundation7runtime5TASKS17h9e4f16e9ef2e6907E",
+        "_ZN13tt_foundation7runtime5start17ha5fd66f2ecdec9c9E",
+        "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E",
+        "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+        "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE",
+        "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h082e37b98743c0c4E",
+        "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE",
+        "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E",
+        "_ZN4core6option13expect_failed17h97a55185abeaa06dE",
+        "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E",
+        "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E",
+        "_ZN4core9panicking5panic17hc7b6648255276084E",
+        "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE",
+        "_ZN6client1a17h7dd2f4bd95c9b557E",
+        "_ZN6client1b17h8e7cf5f72ee9a4c7E",
+        "_ZN6client6choose17h1e2657bfdcf63076E",
+        "_ZN6client6memory6sample17hc4864c90d7baf00aE",
+        "_start",
+        "bcmp",
+        "done",
+        "enter",
+        "flat_code",
+        "gdt",
+        "gdtr",
+        "idt",
+        "idtr",
+        "kernel_top",
+        "memcpy",
+        "memmove",
+        "memset",
+        "ring0_top",
+        "route",
+        "rust_begin_unwind",
+        "setup",
+        "shim.c1f73121719f4609-cgu.0",
+        "stack_a_top",
+        "stack_b_top",
+        "stub0",
+        "stub1",
+        "stub10",
+        "stub11",
+        "stub12",
+        "stub13",
+        "stub14",
+        "stub15",
+        "stub16",
+        "stub17",
+        "stub18",
+        "stub19",
+        "stub2",
+        "stub20",
+        "stub21",
+        "stub22",
+        "stub23",
+        "stub24",
+        "stub25",
+        "stub255",
+        "stub26",
+        "stub27",
+        "stub28",
+        "stub29",
+        "stub3",
+        "stub30",
+        "stub31",
+        "stub32",
+        "stub33",
+        "stub34",
+        "stub35",
+        "stub36",
+        "stub37",
+        "stub38",
+        "stub39",
+        "stub4",
+        "stub40",
+        "stub41",
+        "stub42",
+        "stub43",
+        "stub44",
+        "stub45",
+        "stub46",
+        "stub47",
+        "stub5",
+        "stub6",
+        "stub7",
+        "stub8",
+        "stub9",
+        "tss",
+        "tss_desc",
+        "tt_check",
+        "tt_save",
+        "tt_stop",
+        "user_top",
+        "vectors"
+      ]
+    }
+  },
+  "cargo_checks": [
+    [
+      "arm-hello",
+      "thumbv7m-none-eabi",
+      [
+        "tt-foundation/lm3s811",
+        "tt-foundation/event-only"
+      ]
+    ],
+    [
+      "ia32-hello",
+      "i686-unknown-linux-gnu",
+      [
+        "tt-foundation/ia32",
+        "tt-foundation/event-only"
+      ]
+    ],
+    [
+      "arm-dual",
+      "thumbv7m-none-eabi",
+      [
+        "tt-foundation/lm3s811"
+      ]
+    ],
+    [
+      "ia32-dual",
+      "i686-unknown-linux-gnu",
+      [
+        "tt-foundation/ia32"
+      ]
+    ],
+    [
+      "arm-custom",
+      "thumbv7m-none-eabi",
+      [
+        "tt-foundation/lm3s811",
+        "tt-foundation/timer"
+      ]
+    ],
+    [
+      "ia32-custom",
+      "i686-unknown-linux-gnu",
+      [
+        "tt-foundation/ia32",
+        "tt-foundation/timer"
+      ]
+    ],
+    [
+      "arm-standard",
+      "thumbv7m-none-eabi",
+      [
+        "tt-foundation/lm3s811",
+        "standard",
+        "tt-foundation/timer"
+      ]
+    ],
+    [
+      "ia32-standard",
+      "i686-unknown-linux-gnu",
+      [
+        "tt-foundation/ia32",
+        "standard",
+        "tt-foundation/timer"
+      ]
+    ],
+    [
+      "arm-pool",
+      "thumbv7m-none-eabi",
+      [
+        "tt-foundation/lm3s811",
+        "pool",
+        "tt-foundation/timer"
+      ]
+    ],
+    [
+      "ia32-pool",
+      "i686-unknown-linux-gnu",
+      [
+        "tt-foundation/ia32",
+        "pool",
+        "tt-foundation/timer"
+      ]
+    ],
+    [
+      "arm-first",
+      "thumbv7m-none-eabi",
+      [
+        "tt-foundation/lm3s811",
+        "pool",
+        "first",
+        "tt-foundation/timer"
+      ]
+    ],
+    [
+      "ia32-first",
+      "i686-unknown-linux-gnu",
+      [
+        "tt-foundation/ia32",
+        "pool",
+        "first",
+        "tt-foundation/timer"
+      ]
+    ]
+  ]
+}

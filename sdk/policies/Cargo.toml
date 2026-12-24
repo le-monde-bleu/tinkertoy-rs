@@ -1,0 +1,10 @@
+[package]
+name = "tt-policies"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+[lib]
+path = "lib.rs"
+[dependencies]
+tt-foundation = { path = "../../src/foundation" }
