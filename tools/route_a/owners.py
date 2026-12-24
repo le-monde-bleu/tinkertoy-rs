@@ -212,7 +212,12 @@ def compare():
         assert len(left) == len(right) == count
         for a, b in zip(left, right, strict=True):
             for field in a:
-                if field == "static_B" and not os.getenv("ROUTE_R33") and archive_stage.expected_event_ram(a):
+                if field == ram and a[flash] and (
+                    filename == "identity/arm.csv"
+                    or a["wire"].split(">")[0] in ("timer", "adc", "raw")
+                ):
+                    assert int(b[field]) == int(a[field]) + 4  # stacks::DOMAINS
+                elif field == "static_B" and not os.getenv("ROUTE_R33") and archive_stage.expected_event_ram(a):
                     assert int(b[field]) == int(a[field]) + archive_stage.expected_event_ram(a)
                 elif field not in (flash, obj, "sha256"):
                     assert a[field] == b[field], (filename, field, a, b)

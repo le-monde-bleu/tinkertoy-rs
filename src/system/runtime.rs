@@ -16,8 +16,7 @@ pub struct Events<P, H, const MAX: u8 = 3, const DEPTH: usize = 4, const WAIT: u
     pending: Kernel<Id, P, Preempt, WAIT>,
     strategy: core::marker::PhantomData<H>,
     active: [Id; DEPTH],
-    parents: [usize; DEPTH],
-    depth: usize,
+    chain: crate::stacks::Chain<DEPTH>,
 }
 impl<P: Policy<Id>, H: OnCreate<Id, P>, const M: u8, const D: usize, const W: usize>
     Events<P, H, M, D, W>
@@ -27,38 +26,35 @@ impl<P: Policy<Id>, H: OnCreate<Id, P>, const M: u8, const D: usize, const W: us
             pending: Kernel::new(),
             strategy: core::marker::PhantomData,
             active: [Id(0); D],
-            parents: [0; D],
-            depth: 0,
+            chain: crate::stacks::Chain::empty(),
         }
     }
     pub fn busy(&self, id: Id) -> bool {
-        self.active[..self.depth].contains(&id) || self.pending.contains(&id)
+        self.active[..self.chain.depth()].contains(&id) || self.pending.contains(&id)
     }
     pub fn post(&mut self, id: Id, sp: usize) -> Result<Option<Id>, Id> {
-        if self.depth == D || id.0 == 0 || id.0 > M {
+        if self.chain.depth() == D || id.0 == 0 || id.0 > M {
             return Err(id);
         }
-        if self.depth > 0 && !H::preempt(&id, &self.active[self.depth - 1]) {
+        if self.chain.depth() > 0 && !H::preempt(&id, &self.active[self.chain.depth() - 1]) {
             self.pending.post(id)?;
             return Ok(None);
         }
-        self.active[self.depth] = id;
-        self.parents[self.depth] = sp;
-        self.depth += 1;
+        self.active[self.chain.depth()] = id;
+        assert!(self.chain.push(sp));
         Ok(Some(id))
     }
     /// Complete a handler. A queued sibling reuses its stack space.
     pub fn complete(&mut self) -> Option<(usize, Option<Id>)> {
-        if self.depth == 0 {
+        if self.chain.depth() == 0 {
             return None;
         }
-        self.depth -= 1;
-        let parent = self.parents[self.depth];
+        let parent = self.chain.pop()?;
         if let Some(&id) = self.pending.current() {
-            if self.depth == 0 || H::preempt(&id, &self.active[self.depth - 1]) {
+            if self.chain.depth() == 0 || H::preempt(&id, &self.active[self.chain.depth() - 1]) {
                 self.pending.leave();
-                self.active[self.depth] = id;
-                self.depth += 1;
+                self.active[self.chain.depth()] = id;
+                assert!(self.chain.push(parent));
                 return Some((parent, Some(id)));
             }
         }

@@ -187,7 +187,12 @@ def run(src, image, arch, dest, expected):
 def sizes(image, arch):
     if arch == "arm":
         m = report(image)
-        assert 0 < m["kernel"] < 2048 and all(0 < n < 1024 for n in m["users"][:2])
+        # R40 maps child 1 to physical slot 2 in the kill profile.
+        kill = tomllib.loads(image.with_name("system.toml").read_text())["lifecycle"]["exit"] == "kill"
+        used = {0, 2 if kill else 1}
+        assert 0 < m["kernel"] < 2048
+        assert all(0 < m["users"][i] < 1024 for i in used)
+        assert all(n == 0 for i, n in enumerate(m["users"]) if i not in used)
         return [m["flash"], m["static_ram"], m["kernel"], max(m["users"])]
     with image.open("rb") as f:
         loads = [s for s in ELFFile(f).iter_segments() if s["p_type"] == "PT_LOAD"]

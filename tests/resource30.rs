@@ -103,7 +103,19 @@ fn ranges<const BAD: bool>() -> Vec<(usize, usize)> {
     let mut tasks = Controller::<_, Constant<8>, 2, 2, true>::new(Allocator::new(book), 2);
     let mut ranges = Vec::new();
     for _ in 0..2 {
-        let id = tasks.create(64, 0, |b| Some(b.offset() + 32)).unwrap();
+        let result = tasks.create(64, 0, |b| {
+            assert!(
+                !BAD || ranges.is_empty(),
+                "overlap reached frame initialization"
+            );
+            Some(b.offset() + 32)
+        });
+        if BAD && !ranges.is_empty() {
+            assert_eq!(result, Err(tinkertoy_rs::controller::Failure::NoStack));
+            assert!(tasks.get(1).is_none());
+            break;
+        }
+        let id = result.unwrap();
         let b = &tasks.get(id).unwrap().stack.allocation;
         ranges.push((b.offset(), b.offset() + b.size()));
     }
@@ -115,8 +127,18 @@ fn t1_two_books_alias_without_forging_a_block() {
     let good = ranges::<false>();
     let bad = ranges::<true>();
     assert_eq!(good, [(0, 64), (64, 128)]);
-    assert_eq!(bad, [(0, 64), (0, 64)]);
-    println!("T1 create create valid={good:?} alias={bad:?}");
+    // Keep the original alias witness independently of the controller gate.
+    let mut raw = Banks::<true> {
+        first: FreeList::new(64),
+        second: FreeList::new(64),
+    };
+    let raw_ranges = [0, 1].map(|_| {
+        let b = raw.take(64).unwrap();
+        (b.offset(), b.offset() + b.size())
+    });
+    assert_eq!(raw_ranges, [(0, 64), (0, 64)]);
+    assert_eq!(bad, [(0, 64)]);
+    println!("T1 create create valid={good:?} alias={raw_ranges:?} admitted={bad:?}");
 }
 
 #[test]

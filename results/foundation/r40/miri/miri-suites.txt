@@ -1,0 +1,42 @@
+running 3 tests
+test e1_connection_and_rebinding ... ok
+test e2_slot_semantics ... ok
+test e3_same_task_two_reads ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+
+
+running 2 tests
+test buddy_metadata_and_capacity_recover_independently ... ok
+test reject_then_retire_exactly_once ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+
+running 3 tests
+test late_binding_busy_and_isolation ... ok
+test pool_rejects_unknown_and_double_return ... ok
+test rejection_rolls_back_pool_and_binding ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+
+running 5 tests
+test q1_accepted_but_missing ... ok
+test q2_consumed_entry_selects_blocked_task ... ok
+test t1_two_books_alias_without_forging_a_block ... ok
+test t2_raw_offset_has_no_epoch ... ok
+test t2_stale_slot_kills_a_new_instance ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+
+
+running 6 tests
+test explicit_drain_requires_return_and_flushes_both_records ... ok
+test missing_end_requires_explicit_reset ... ok
+test obsolete_write_cannot_reach_recycled_task ... ok
+test oracle_smoke ... ok
+test reentrant_callback_commits_before_restart_and_exhaustion ... ok
+test tagged_late_replay_and_wrong_owner ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 177.13s

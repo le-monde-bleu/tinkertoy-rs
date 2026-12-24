@@ -31,12 +31,15 @@ pub mod modules;
 #[path = "storage/overlay.rs"]
 pub mod overlay;
 #[cfg(feature = "public-api")]
-pub use tt_foundation::{grant, port};
+pub use tt_foundation::{grant, port, stacks};
 #[cfg(not(feature = "public-api"))]
 #[path = "foundation/grant.rs"]
 pub mod grant;
 #[path = "storage/placement.rs"]
 pub mod placement;
+#[cfg(not(feature = "public-api"))]
+#[path = "foundation/stacks.rs"]
+pub mod stacks;
 // Direct rustc replay uses the same implementation without Cargo resolution.
 #[cfg(not(feature = "public-api"))]
 #[path = "foundation/port.rs"]

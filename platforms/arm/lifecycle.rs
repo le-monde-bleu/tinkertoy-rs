@@ -163,11 +163,13 @@ fn init() -> (State, usize) {
     let tops = board::stack_tops();
     let mut c = Tasks::from_fresh(Allocator::new(FreeList::new(4096)), make_engine().profile());
     const PARENT_LEVEL: u8 = if SINGLE { 0 } else { 1 };
-    c.create_at::<PARENT_LEVEL>(1024, |_| {
-        Some(board::frame(tops[0], parent as usize) - board::bottom())
+    c.create_at::<PARENT_LEVEL>(1024, |b| {
+        let i = b.offset() / 1024;
+        Some(b.offset() + board::frame(tops[i], parent as usize) - board::base(i))
     })
     .unwrap();
-    let sp = board::bottom() + c.get(0).unwrap().stack.sp();
+    let saved = c.activate().unwrap();
+    let sp = board::base(saved / 1024) + saved % 1024;
     (State(c), sp)
 }
 #[cfg(target_os = "none")]
@@ -176,9 +178,10 @@ impl Mapper<Frame> for State {
     fn route(&mut self, r: Request, f: &mut Frame) -> usize {
         let sp = f as *mut Frame as usize;
         let id = self.0.current().unwrap();
-        let lo = board::base(id);
+        let begin = self.0.get(id).unwrap().stack.allocation.offset();
+        let lo = board::base(begin / 1024);
         assert!(sp >= lo && sp + 64 <= lo + 1024);
-        self.0.save_current(id * 1024 + sp - lo).unwrap();
+        self.0.save_current(begin + (sp - lo)).unwrap();
         match r {
             Request::Service(8) if f.args[1] == 1024 => {
                 let _ = self.0.create_from(f, |b, entry| {
@@ -198,10 +201,8 @@ impl Mapper<Frame> for State {
             }
             _ => board::output(r, f),
         }
-        let next = self.0.current().unwrap();
-        let t = self.0.get(next).unwrap();
-        board::base(t.stack.allocation.offset() / 1024)
-            + (t.stack.sp() - t.stack.allocation.offset())
+        let saved = self.0.activate().unwrap();
+        board::base(saved / 1024) + saved % 1024
     }
 }
 #[cfg(target_os = "none")]

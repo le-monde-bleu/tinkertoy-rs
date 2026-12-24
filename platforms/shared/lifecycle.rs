@@ -43,10 +43,20 @@ fn base(id: usize) -> usize {
 }
 include!(env!("ASSEMBLY"));
 
-pub struct State(Tasks, u32);
+// Exercise physical relocation in the kill profile without changing task IDs.
+fn slot(offset: usize) -> usize {
+    let i = offset / SLOT;
+    assert!(i < 4);
+    if KILL && (i == 1 || i == 2) {
+        3 - i
+    } else {
+        i
+    }
+}
+pub struct State(Tasks, u32, Option<tinkertoy_rs::stacks::Writeback>);
 impl State {
     pub fn new() -> (Self, usize) {
-        let mut s = Self(tasks(), 0);
+        let mut s = Self(tasks(), 0, None);
         assert_eq!(s.spawn(0, parent as usize), 0);
         let sp = s.resume();
         (s, sp)
@@ -55,8 +65,9 @@ impl State {
         let level = if id == 0 { 0 } else { L - 1 };
         self.0
             .create_initialized(SLOT, level as u8, |block, _| {
-                // Physical slot and scheduler ID must agree for both machine ports.
-                if block.offset() != id * SLOT
+                // The backing arena has four whole slots. Validate before constructing any frame.
+                if block.offset() % SLOT != 0
+                    || block.offset() / SLOT >= 4
                     || block.size() != SLOT
                     || entry
                         != if id == 0 {
@@ -67,7 +78,7 @@ impl State {
                 {
                     return None;
                 }
-                let lo = base(id);
+                let lo = base(slot(block.offset()));
                 let sp = frame(lo + SLOT, entry);
                 if CHECKED && (sp < lo || sp >= lo + SLOT || sp % 4 != 0) {
                     return None;
@@ -79,16 +90,26 @@ impl State {
     pub fn current(&self) -> usize {
         self.0.current().unwrap()
     }
-    fn resume(&self) -> usize {
-        let id = self.current();
-        let stack = &self.0.get(id).unwrap().stack;
-        base(id) + (stack.sp - stack.allocation.offset())
+    pub fn physical(&self) -> usize {
+        slot(
+            self.0
+                .get(self.current())
+                .unwrap()
+                .stack
+                .allocation
+                .offset(),
+        )
+    }
+    fn resume(&mut self) -> usize {
+        let sp = self.0.activate().unwrap();
+        base(slot(sp)) + sp % SLOT
     }
     fn dispatch(&mut self, sp: usize, code: u32, arg: usize) -> Option<u32> {
         let id = self.current();
-        let offset = sp.checked_sub(base(id)).unwrap();
+        let start = self.0.get(id).unwrap().stack.allocation.offset();
+        let offset = sp.checked_sub(base(slot(start))).unwrap();
         assert!(offset < SLOT);
-        self.0.save_current(id * SLOT + offset).unwrap();
+        self.0.save_current(start + offset).unwrap();
         match code {
             8 if id == 0 && self.0.get(1).is_none() => return Some(self.spawn(1, arg)),
             2 if (!KILL && id == 1)
@@ -101,13 +122,36 @@ impl State {
                     }
                 };
                 if KILL {
-                    self.0.kill_with(1, finish).unwrap()
+                    if self.0.kill_with(1, finish).is_err() {
+                        return Some(u32::MAX);
+                    }
                 } else {
                     self.0.terminate_with(finish).unwrap();
                     // The caller's stack has been returned. Neither port may
                     // write the service result through its saved frame.
                     return None;
                 }
+            }
+            // A deferred service reply uses the same saved-frame boundary as
+            // a delayed receive. Neither the parent nor a stale ticket supplies an SP.
+            16 if id == 1 => {
+                self.0.block().unwrap();
+                self.2 = Some(self.0.hold_reply(id).unwrap());
+                return None;
+            }
+            18 if id == 0 => {
+                let Some(key) = self.2.as_ref() else {
+                    return Some(0);
+                };
+                let ok = self.0.write_reply(key, |saved| {
+                    let i = slot(saved);
+                    let addr = base(i) + saved % SLOT;
+                    #[cfg(target_arch = "arm")]
+                    super::board::blocked_reply(i, addr, 37);
+                    #[cfg(target_arch = "x86")]
+                    super::reply(addr, 37);
+                });
+                return Some(ok as u32);
             }
             9 => self.0.yield_now(),
             10 if id == 1 => self.0.block().unwrap(),
@@ -174,7 +218,7 @@ extern "C" fn child() -> ! {
         call(12);
     }
     mark(value);
-    call(if KILL { 10 } else { 2 });
+    call(if KILL { 16 } else { 2 });
     unreachable!()
 }
 extern "C" fn parent() -> ! {
@@ -192,6 +236,10 @@ extern "C" fn parent() -> ! {
         mark(b'W');
         call(9);
         if KILL {
+            assert_eq!(call(2), u32::MAX);
+            assert_eq!(call(11), 0);
+            assert_eq!(call(18), 1);
+            assert_eq!(call(18), 0);
             assert_eq!(call(2), 0);
         }
         assert_eq!(call(13), if COUNTED { i as u32 + 1 } else { 0 });

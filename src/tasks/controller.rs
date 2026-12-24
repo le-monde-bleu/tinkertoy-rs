@@ -156,6 +156,7 @@ pub struct Controller<
     T = Attributes,
 > {
     stacks: Allocator<B, A>,
+    instances: crate::stacks::Stacks<N>,
     tasks: [Option<Dynamic<T>>; N],
     schedule: S,
 }
@@ -190,6 +191,7 @@ impl<
         }
         Self {
             stacks,
+            instances: crate::stacks::Stacks::empty(),
             tasks: [const { None }; N],
             schedule,
         }
@@ -230,8 +232,46 @@ impl<
         self.refresh();
         Ok(())
     }
+    pub fn instance(&self, id: usize) -> Option<crate::stacks::Instance> {
+        self.instances.instance(id)
+    }
+    pub fn activate(&mut self) -> Option<usize> {
+        let id = self.current()?;
+        let sp = self.get(id)?.stack.sp;
+        self.instances.enter(self.instance(id)?, sp).then_some(sp)
+    }
+    pub fn hold_reply(&mut self, id: usize) -> Option<crate::stacks::Writeback> {
+        if self.state(id) != Some(State::Blocked) {
+            return None;
+        }
+        self.instances.hold(self.instance(id)?)
+    }
+    pub fn write_reply(
+        &mut self,
+        key: &crate::stacks::Writeback,
+        store: impl FnOnce(usize),
+    ) -> bool {
+        let tasks = &self.tasks;
+        self.instances
+            .complete(key, |id| store(tasks[id].as_ref().unwrap().stack.sp))
+    }
+    pub fn kill_instance(&mut self, key: crate::stacks::Instance) -> Result<(), Failure>
+    where
+        S: Handle<Kill> + Handle<Terminate>,
+    {
+        if !self.instances.valid(key) {
+            return Err(Failure::NotFound);
+        }
+        self.kill(key.task())
+    }
     pub fn save_current(&mut self, sp: usize) -> Result<(), Failure> {
         let id = self.current().ok_or(Failure::NotRunnable)?;
+        if !self
+            .instances
+            .detach(self.instance(id).ok_or(Failure::NotFound)?, sp)
+        {
+            return Err(Failure::InvalidEntry);
+        }
         let t = self.tasks[id].as_mut().unwrap();
         let bottom = t.stack.allocation.offset();
         if sp < bottom || sp >= bottom + t.stack.allocation.size() {
@@ -295,13 +335,22 @@ impl<
         let Slot(id) = Slot::vacant(&self.tasks)?;
         let mut properties = T::build(id as u8, level).ok_or(Failure::InvalidEntry)?;
         let allocation = self.stacks.allocate(size).ok_or(Failure::NoStack)?;
+        let Some(instance) = self
+            .instances
+            .bind(id, allocation.offset(), allocation.size())
+        else {
+            self.stacks.free(allocation).unwrap();
+            return Err(Failure::NoStack);
+        };
         let Some(sp) = init(&allocation, &mut properties)
             .filter(|s| *s >= allocation.offset() && *s < allocation.offset() + allocation.size())
         else {
+            assert!(self.instances.retire(instance));
             self.stacks.free(allocation).unwrap();
             return Err(Failure::InvalidEntry);
         };
         if self.schedule.send(Create(id, level as usize)).is_err() {
+            assert!(self.instances.retire(instance));
             self.stacks.free(allocation).unwrap();
             return Err(Failure::NotRunnable);
         }
@@ -364,6 +413,12 @@ impl<
         if self.current() == Some(id) {
             return self.terminate_with(finish);
         }
+        if !self
+            .instances
+            .ready(self.instance(id).ok_or(Failure::NotFound)?)
+        {
+            return Err(Failure::NotRunnable);
+        }
         self.schedule
             .send(Kill(id))
             .map_err(|_| Failure::NotFound)?;
@@ -381,6 +436,12 @@ impl<
         S: Handle<Terminate>,
     {
         let id = self.current().ok_or(Failure::NotRunnable)?;
+        if !self
+            .instances
+            .ready(self.instance(id).ok_or(Failure::NotFound)?)
+        {
+            return Err(Failure::NotRunnable);
+        }
         self.schedule
             .send(Terminate)
             .map_err(|_| Failure::NotRunnable)?;
@@ -390,11 +451,15 @@ impl<
         if self.state(id) != Some(State::Vacant) {
             return Err(Failure::NotRunnable);
         }
+        let instance = self.instance(id).ok_or(Failure::NotFound)?;
         let t = self.tasks[id].take().unwrap();
         t.retire(
             |_| {},
             finish,
-            |s: Recyclable<Allocation>| self.stacks.free(s.allocation).unwrap(),
+            |s: Recyclable<Allocation>| {
+                assert!(self.instances.retire(instance));
+                self.stacks.free(s.allocation).unwrap()
+            },
         );
         self.refresh();
         Ok(())
@@ -412,10 +477,25 @@ impl<
         self.refresh();
         Ok(())
     }
+    pub fn wake_instance(&mut self, key: crate::stacks::Instance) -> Result<(), Failure>
+    where
+        S: Handle<Wake>,
+    {
+        if !self.instances.valid(key) {
+            return Err(Failure::NotFound);
+        }
+        self.wake(key.task())
+    }
     pub fn wake(&mut self, id: usize) -> Result<(), Failure>
     where
         S: Handle<Wake>,
     {
+        if !self
+            .instances
+            .ready(self.instance(id).ok_or(Failure::NotRunnable)?)
+        {
+            return Err(Failure::NotRunnable);
+        }
         self.schedule
             .send(Wake(id))
             .map_err(|_| Failure::NotRunnable)?;

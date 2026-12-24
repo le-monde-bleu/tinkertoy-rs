@@ -12,7 +12,7 @@ mod services;
 #[allow(unused_imports)]
 pub(super) use machine::print_test;
 #[allow(unused_imports)]
-pub(super) use machine::{base, bottom, frame, output, service, stack_tops};
+pub(super) use machine::{base, blocked_reply, bottom, frame, output, service, stack_tops};
 #[cfg(app_edge)]
 pub(super) mod edge;
 #[cfg(all(route_interaction, not(app_edge)))]

@@ -1,0 +1,434 @@
+{
+  "identity/arm": [
+    {
+      "rule": "slot",
+      "queue": "shift",
+      "source": "timer",
+      "flash_sections_B": "7211",
+      "static_ram_B": "0",
+      "object_B": "180"
+    },
+    {
+      "rule": "slot",
+      "queue": "shift",
+      "source": "device",
+      "flash_sections_B": "7239",
+      "static_ram_B": "0",
+      "object_B": "180"
+    },
+    {
+      "rule": "slot",
+      "queue": "ring",
+      "source": "timer",
+      "flash_sections_B": "7243",
+      "static_ram_B": "0",
+      "object_B": "184"
+    },
+    {
+      "rule": "slot",
+      "queue": "ring",
+      "source": "device",
+      "flash_sections_B": "7283",
+      "static_ram_B": "0",
+      "object_B": "184"
+    },
+    {
+      "rule": "task",
+      "queue": "shift",
+      "source": "timer",
+      "flash_sections_B": "7275",
+      "static_ram_B": "0",
+      "object_B": "212"
+    },
+    {
+      "rule": "task",
+      "queue": "shift",
+      "source": "device",
+      "flash_sections_B": "7319",
+      "static_ram_B": "0",
+      "object_B": "216"
+    },
+    {
+      "rule": "task",
+      "queue": "ring",
+      "source": "timer",
+      "flash_sections_B": "7307",
+      "static_ram_B": "0",
+      "object_B": "216"
+    },
+    {
+      "rule": "task",
+      "queue": "ring",
+      "source": "device",
+      "flash_sections_B": "7351",
+      "static_ram_B": "0",
+      "object_B": "220"
+    },
+    {
+      "rule": "local",
+      "queue": "shift",
+      "source": "timer",
+      "flash_sections_B": "7263",
+      "static_ram_B": "0",
+      "object_B": "212"
+    },
+    {
+      "rule": "local",
+      "queue": "shift",
+      "source": "device",
+      "flash_sections_B": "7307",
+      "static_ram_B": "0",
+      "object_B": "216"
+    },
+    {
+      "rule": "local",
+      "queue": "ring",
+      "source": "timer",
+      "flash_sections_B": "7295",
+      "static_ram_B": "0",
+      "object_B": "216"
+    },
+    {
+      "rule": "local",
+      "queue": "ring",
+      "source": "device",
+      "flash_sections_B": "7335",
+      "static_ram_B": "0",
+      "object_B": "220"
+    },
+    {
+      "rule": "request",
+      "queue": "shift",
+      "source": "timer",
+      "flash_sections_B": "7451",
+      "static_ram_B": "4",
+      "object_B": "220"
+    },
+    {
+      "rule": "request",
+      "queue": "shift",
+      "source": "device",
+      "flash_sections_B": "7507",
+      "static_ram_B": "4",
+      "object_B": "224"
+    },
+    {
+      "rule": "request",
+      "queue": "ring",
+      "source": "timer",
+      "flash_sections_B": "7435",
+      "static_ram_B": "4",
+      "object_B": "224"
+    },
+    {
+      "rule": "request",
+      "queue": "ring",
+      "source": "device",
+      "flash_sections_B": "7499",
+      "static_ram_B": "4",
+      "object_B": "228"
+    },
+    {
+      "rule": "drain",
+      "queue": "shift",
+      "source": "timer",
+      "flash_sections_B": "7351",
+      "static_ram_B": "0",
+      "object_B": "180"
+    },
+    {
+      "rule": "drain",
+      "queue": "shift",
+      "source": "device",
+      "flash_sections_B": "7395",
+      "static_ram_B": "0",
+      "object_B": "180"
+    },
+    {
+      "rule": "drain",
+      "queue": "ring",
+      "source": "timer",
+      "flash_sections_B": "7339",
+      "static_ram_B": "0",
+      "object_B": "184"
+    },
+    {
+      "rule": "drain",
+      "queue": "ring",
+      "source": "device",
+      "flash_sections_B": "7359",
+      "static_ram_B": "0",
+      "object_B": "184"
+    }
+  ],
+  "routing/uniform": [
+    {
+      "wire": "timer>ring>a",
+      "uniform_flash_B": "7431",
+      "uniform_static_B": "4",
+      "uniform_object_B": "224"
+    },
+    {
+      "wire": "timer>shift>a",
+      "uniform_flash_B": "7447",
+      "uniform_static_B": "4",
+      "uniform_object_B": "220"
+    },
+    {
+      "wire": "adc>ring>a",
+      "uniform_flash_B": "7487",
+      "uniform_static_B": "4",
+      "uniform_object_B": "228"
+    },
+    {
+      "wire": "adc>shift>a",
+      "uniform_flash_B": "7495",
+      "uniform_static_B": "4",
+      "uniform_object_B": "224"
+    }
+  ],
+  "routing/policies": [
+    {
+      "wire": "actuator>svc>app",
+      "manual": "fixed",
+      "table": "fixed",
+      "inferred": "fixed",
+      "comparison": "identical",
+      "flash_B": "5016",
+      "static_B": "72",
+      "object_B": "",
+      "sha256": "6813f7152439e71104243a11302ca46c65fdaead5234c54ed337aa58cff5f614"
+    },
+    {
+      "wire": "actuator>svc>app+editor",
+      "manual": "replace",
+      "table": "replace",
+      "inferred": "replace",
+      "comparison": "identical",
+      "flash_B": "5288",
+      "static_B": "88",
+      "object_B": "",
+      "sha256": "cc2ee984c796183e61d13c9426b066ac2d38a9e0a30bcce13e54167b809289f8"
+    },
+    {
+      "wire": "actuator>svc>app+admin",
+      "manual": "full",
+      "table": "full",
+      "inferred": "full",
+      "comparison": "identical",
+      "flash_B": "5464",
+      "static_B": "88",
+      "object_B": "",
+      "sha256": "ed114aafb511ced309bf9dc8c899e0e0d2bab12f7409f6c90c16bce266d2c07f"
+    },
+    {
+      "wire": "monitor>svc>app",
+      "manual": "replace",
+      "table": "replace",
+      "inferred": "replace",
+      "comparison": "identical",
+      "flash_B": "5768",
+      "static_B": "88",
+      "object_B": "",
+      "sha256": "ab1a0622b55a7ba7bf47ed2cd304dfbe709d72f07b6a3499ce1426ee3cacade7"
+    },
+    {
+      "wire": "monitor>svc>app+editor",
+      "manual": "replace",
+      "table": "replace",
+      "inferred": "replace",
+      "comparison": "identical",
+      "flash_B": "5768",
+      "static_B": "88",
+      "object_B": "",
+      "sha256": "ab1a0622b55a7ba7bf47ed2cd304dfbe709d72f07b6a3499ce1426ee3cacade7"
+    },
+    {
+      "wire": "monitor>svc>app+admin",
+      "manual": "full",
+      "table": "full",
+      "inferred": "full",
+      "comparison": "identical",
+      "flash_B": "5906",
+      "static_B": "88",
+      "object_B": "",
+      "sha256": "a07bbd74955c21c1e41d93eec4191421b1601492ececd39d364a808dce0df672"
+    },
+    {
+      "wire": "timer>ring>a",
+      "manual": "local",
+      "table": "local",
+      "inferred": "local",
+      "comparison": "identical",
+      "flash_B": "7299",
+      "static_B": "0",
+      "object_B": "216",
+      "sha256": "4a9ce1139b0d6415c5cec206e15844da85d19bb28fc34907be4e455065d6aaf5"
+    },
+    {
+      "wire": "timer>ring>a+b",
+      "manual": "request",
+      "table": "request",
+      "inferred": "request",
+      "comparison": "identical",
+      "flash_B": "7863",
+      "static_B": "4",
+      "object_B": "448",
+      "sha256": "b1a61d6f221758ebb24757c13c06eae1df7fdd0a6b6ff60a68667fa9e3572da5"
+    },
+    {
+      "wire": "timer>shift>a",
+      "manual": "local",
+      "table": "local",
+      "inferred": "local",
+      "comparison": "identical",
+      "flash_B": "7267",
+      "static_B": "0",
+      "object_B": "212",
+      "sha256": "31277fb6357ac4cb3afbac2d6375d3a2a82efb7b6e777a6032a8683a4e6357db"
+    },
+    {
+      "wire": "timer>shift>a+b",
+      "manual": "request",
+      "table": "request",
+      "inferred": "request",
+      "comparison": "identical",
+      "flash_B": "7779",
+      "static_B": "4",
+      "object_B": "440",
+      "sha256": "b30ea35bc8586afbfb8bd8d44a4e6ea00cd458800146799daa73cd0a3c65d718"
+    },
+    {
+      "wire": "adc>ring>a",
+      "manual": "local",
+      "table": "local",
+      "inferred": "local",
+      "comparison": "identical",
+      "flash_B": "7347",
+      "static_B": "0",
+      "object_B": "220",
+      "sha256": "b508f2bb9ee9d0b3cbabfdc902cbac24c193a2ea799e5507e7615cb98c1c1ed5"
+    },
+    {
+      "wire": "adc>ring>a+b",
+      "manual": "request",
+      "table": "request",
+      "inferred": "request",
+      "comparison": "identical",
+      "flash_B": "8039",
+      "static_B": "4",
+      "object_B": "456",
+      "sha256": "2b56d4f7a097a7215e5422567104c1501f32e2424fe7cb84d26cc5b6e266c249"
+    },
+    {
+      "wire": "adc>shift>a",
+      "manual": "local",
+      "table": "local",
+      "inferred": "local",
+      "comparison": "identical",
+      "flash_B": "7319",
+      "static_B": "0",
+      "object_B": "216",
+      "sha256": "8da80d8dd94629848991a091d01f7a47e4792c10eaab2dc2484c450c9807cd92"
+    },
+    {
+      "wire": "adc>shift>a+b",
+      "manual": "request",
+      "table": "request",
+      "inferred": "request",
+      "comparison": "identical",
+      "flash_B": "7871",
+      "static_B": "4",
+      "object_B": "448",
+      "sha256": "3bf1c7f84711d166240aae05a9deb31ec0d6ca1cb8624ad7990e55e62d54fb61"
+    },
+    {
+      "wire": "raw>ring>a",
+      "manual": "drain",
+      "table": "drain",
+      "inferred": "drain",
+      "comparison": "identical",
+      "flash_B": "7387",
+      "static_B": "0",
+      "object_B": "184",
+      "sha256": "cfb00b4a7bf4a5dcd651ac89e85ddf0147e0bd463f0f80f90e77e7716ca8cb4a"
+    },
+    {
+      "wire": "raw>shift>a",
+      "manual": "drain",
+      "table": "drain",
+      "inferred": "drain",
+      "comparison": "identical",
+      "flash_B": "7351",
+      "static_B": "0",
+      "object_B": "180",
+      "sha256": "bb4054c9b2a63dd35e4370e7f5ae18ae2e9cc5f5283b28b7cdeddca240950c6c"
+    },
+    {
+      "wire": "raw>ring>a+b",
+      "manual": "reject",
+      "table": "reject",
+      "inferred": "reject",
+      "comparison": "rejected",
+      "flash_B": "",
+      "static_B": "",
+      "object_B": "",
+      "sha256": ""
+    },
+    {
+      "wire": "raw>shift>a+b",
+      "manual": "reject",
+      "table": "reject",
+      "inferred": "reject",
+      "comparison": "rejected",
+      "flash_B": "",
+      "static_B": "",
+      "object_B": "",
+      "sha256": ""
+    },
+    {
+      "wire": "stream>ring>a",
+      "manual": "reject",
+      "table": "reject",
+      "inferred": "reject",
+      "comparison": "rejected",
+      "flash_B": "",
+      "static_B": "",
+      "object_B": "",
+      "sha256": ""
+    },
+    {
+      "wire": "stream>shift>a",
+      "manual": "reject",
+      "table": "reject",
+      "inferred": "reject",
+      "comparison": "rejected",
+      "flash_B": "",
+      "static_B": "",
+      "object_B": "",
+      "sha256": ""
+    },
+    {
+      "wire": "stream>ring>a+b",
+      "manual": "reject",
+      "table": "reject",
+      "inferred": "reject",
+      "comparison": "rejected",
+      "flash_B": "",
+      "static_B": "",
+      "object_B": "",
+      "sha256": ""
+    },
+    {
+      "wire": "stream>shift>a+b",
+      "manual": "reject",
+      "table": "reject",
+      "inferred": "reject",
+      "comparison": "rejected",
+      "flash_B": "",
+      "static_B": "",
+      "object_B": "",
+      "sha256": ""
+    }
+  ]
+}

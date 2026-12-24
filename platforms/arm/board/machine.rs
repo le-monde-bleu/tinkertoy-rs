@@ -241,9 +241,15 @@ pub(super) fn drain(receiver: Receiver<'_>, current: usize, f: &mut Frame) {
             f.reply(len as u32)
         } else {
             // SAFETY: distinct stack from f, checked above, still suspended.
-            unsafe { (*(saved as *mut Frame)).reply(len as u32) }
+            blocked_reply(owner, saved, len as u32)
         }
     }
+}
+// Called only by the serialized port after validating a distinct blocked owner.
+pub(crate) fn blocked_reply(owner: usize, saved: usize, value: u32) {
+    require(frame_valid(owner, saved));
+    // SAFETY: only the port holds the suspended frame until the reply completes.
+    unsafe { (*(saved as *mut Frame)).reply(value) }
 }
 static mut STATE: MaybeUninit<State> = MaybeUninit::uninit();
 #[no_mangle]
@@ -275,6 +281,7 @@ extern "C" fn handle(sp: usize, exception: u32) -> usize {
     if let Request::Service(code) = r {
         let n = match code {
             2 | 6 | 7 | 9 | 10 => 0,
+            16 | 18 if ROLE == 3 => 0,
             1 | 11 | 12 => 1,
             8 => 3,
             _ => 2,

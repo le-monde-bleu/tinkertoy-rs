@@ -3,6 +3,7 @@
 //! Single-core mechanisms, with privileged board code enabled only by the image builder.
 pub mod grant;
 pub mod port;
+pub mod stacks;
 
 #[cfg(all(feature = "lm3s811", feature = "ia32"))]
 compile_error!("choose exactly one board");

@@ -45,9 +45,21 @@ impl State {
             Allocator::new(FreeList::new(SIZE * COUNT)),
             2,
         ));
-        let sp = frame(top(0), parent as usize);
-        s.0.create_at::<1>(SIZE, |_| Some(sp - bottom())).unwrap();
+        s.0.create_at::<1>(SIZE, |b| {
+            Some(frame(bottom() + b.offset() + SIZE, parent as usize) - bottom())
+        })
+        .unwrap();
+        let sp = bottom() + s.0.activate().unwrap();
         (s, sp)
+    }
+    pub fn physical(&self) -> usize {
+        self.0
+            .get(self.current())
+            .unwrap()
+            .stack
+            .allocation
+            .offset()
+            / SIZE
     }
     pub fn current(&self) -> usize {
         self.0.current().unwrap()
@@ -61,7 +73,7 @@ impl State {
             self.0.tick();
             // Tick one keeps the parent. Tick two expires its quantum.
             require((self.current() == 0) == (self.1 != 0));
-            return bottom() + self.0.get(self.current()).unwrap().stack.sp;
+            return bottom() + self.0.activate().unwrap();
         }
         sp
     }
@@ -113,6 +125,6 @@ impl State {
             11 => reply(sp, self.0.wake(r.a).is_ok() as u32),
             _ => reply(sp, u32::MAX),
         }
-        bottom() + self.0.get(self.current()).unwrap().stack.sp
+        bottom() + self.0.activate().unwrap()
     }
 }

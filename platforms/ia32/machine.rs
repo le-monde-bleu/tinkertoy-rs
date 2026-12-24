@@ -19,7 +19,11 @@ pub(super) use pc::{fatal, stop, write};
 
 use tinkertoy_rs::task::X86Frame;
 
-global_asm!(".set APP,1", include_str!("../../src/foundation/boot.s"), options(raw));
+global_asm!(
+    ".set APP,1",
+    include_str!("../../src/foundation/boot.s"),
+    options(raw)
+);
 
 pub(super) const SIZE: usize = 4096;
 pub(super) const COUNT: usize = if cfg!(any(gateway, lifecycle)) { 4 } else { 1 };
@@ -171,6 +175,9 @@ unsafe extern "C" fn route(sp: usize, vector: u32) -> usize {
     )
 }
 fn dispatch(state: &mut app::State, sp: usize, vector: u32) -> usize {
+    #[cfg(lifecycle)]
+    let id = state.physical();
+    #[cfg(not(lifecycle))]
     let id = state.current();
     require(window(id).frame(sp));
     if vector == 255 {

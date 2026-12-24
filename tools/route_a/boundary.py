@@ -100,13 +100,15 @@ def measurements():
     for name, old in stages["before"].items():
         new = stages["after"][name]
         for field in ("features", "static_ram", "stacks", "heap"):
-            # R39 changes exactly two heap layouts. Keep exact field and ELF
+            # R40 adds stack records and one domain counter. Keep exact field and ELF
             # checks for both, including unchanged usable arena and heap trace.
             if (field == "static_ram" and name in ("dynamic", "retained")
                     and Path("src/foundation/grant.rs").is_file()):
                 assert layouts["before", name] == (188, 1264, 188, 1024, 0)
-                assert layouts["after", name] == (104, 1272, 104, 1024, 1)
-                assert (old[field], new[field]) == (1452, 1376)
+                assert layouts["after", name] == (104, 1344, 104, 1024, 1)
+                assert (old[field], new[field]) == (1452, 1448)
+            elif field == "static_ram" and name in ("full","trim","fifo","flat"):
+                assert new[field] == old[field]+80, (name,old,new)
             else:
                 assert old.get(field) == new.get(field), (name, field)
         print(name, old["kernel"], new["kernel"], old["users"], new["users"])
@@ -155,6 +157,9 @@ def contracts():
 
     expected = policy_rows(Path("results") / "2026-12-21-routing")
     for row in expected:
+        # Controller-backed routes retain the 32-bit stack-domain counter.
+        if row["comparison"] == "identical" and row["wire"].split(">")[0] in ("timer", "adc", "raw"):
+            row["static_B"] = str(int(row["static_B"]) + 4)
         if extra := expected_event_ram(row):
             row["static_B"] = str(int(row["static_B"]) + extra)
     assert len(rows) == 22 and rows == expected
