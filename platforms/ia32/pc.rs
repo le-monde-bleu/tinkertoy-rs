@@ -15,7 +15,7 @@ pub unsafe fn configure() {
 fn initialize(entries: &[u32; 49], table: &mut [u64; 256]) {
     for (index, &entry) in entries.iter().enumerate() {
         let (n, flags) = match index {
-            0..=31 => (index, 0x8f),
+            0..=31 => (index, 0x8e),
             48 => (255, 0xee),
             _ => (index, 0x8e),
         };
@@ -69,6 +69,7 @@ fn panic(_: &core::panic::PanicInfo) -> ! {
 #[cold]
 #[inline(never)]
 pub fn fatal() -> ! {
+    unsafe { asm!("cli", options(nostack)) }
     write(b"PANIC");
     stop()
 }

@@ -66,3 +66,6 @@ pub fn save_window<const SIZE: usize, const FRAME: usize, const SAVE: usize>(
         base.checked_add(SIZE)?.checked_sub(FRAME - SAVE)?,
     ])
 }
+
+#[path = "irq.rs"]
+pub mod irq;

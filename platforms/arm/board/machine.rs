@@ -72,6 +72,7 @@ pub(crate) fn stack_tops() -> [usize; COUNT] {
     })
 }
 global_asm!(
+    ".set TT_IRQ,1",
     include_str!("../../../src/foundation/switch.s"),
     options(raw)
 );
@@ -118,6 +119,8 @@ fn panic(_: &core::panic::PanicInfo) -> ! {
 #[cold]
 #[inline(never)]
 fn fatal() -> ! {
+    // No callback or mask restoration on panic.
+    unsafe { asm!("cpsid i", options(nostack)) }
     send(CONSOLE, b"PANIC");
     halt()
 }
@@ -229,11 +232,13 @@ mod print {
 pub(super) fn drain(receiver: Receiver<'_>, current: usize, f: &mut Frame) {
     let (owner, saved, addr, len) = receiver.destination();
     require(payload(owner, saved, addr, len));
-    // SAFETY: the runtime exclusively lends the registered destination until
-    // drain_into returns. No task can resume inside this interrupt.
+    let packet = Packet::<8>::poll(receiver.remaining(), read_byte);
+    let mut staged = packet.bytes().iter().copied();
+    // SAFETY: exact payload of the blocked owner. Only a local iterator
+    // runs during this borrow, and the dispatcher excludes reentry.
     let bytes = unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };
     if receiver
-        .drain_into(bytes, read_byte)
+        .drain_into(bytes, || staged.next())
         .unwrap_or_else(|_| fatal())
         .is_some()
     {
@@ -251,9 +256,12 @@ pub(crate) fn blocked_reply(owner: usize, saved: usize, value: u32) {
     // SAFETY: only the port holds the suspended frame until the reply completes.
     unsafe { (*(saved as *mut Frame)).reply(value) }
 }
+use tinkertoy_rs::port::irq::{Gate, Packet};
+static DISPATCH: Gate = Gate::new();
 static mut STATE: MaybeUninit<State> = MaybeUninit::uninit();
 #[no_mangle]
 extern "C" fn boot() -> usize {
+    let init = DISPATCH.initialize().unwrap_or_else(|| fatal());
     // Boot runs once in SVC. No equal-priority exception can enter concurrently.
     let (state, sp) = super::super::init();
     unsafe { addr_of_mut!(STATE).write(MaybeUninit::new(state)) }
@@ -269,20 +277,28 @@ extern "C" fn boot() -> usize {
             send(UART, &message(2, base(id) as u32));
         }
     }
+    init.publish();
     sp
 }
 #[no_mangle]
 extern "C" fn handle(sp: usize, exception: u32) -> usize {
+    let cause = tinkertoy_rs::port::Trap::arm(exception).unwrap_or_else(|| fatal());
+    let entry = DISPATCH.enter().unwrap_or_else(|| fatal());
+    let next = dispatch_checked(sp, cause);
+    entry.finish();
+    next
+}
+#[inline(always)]
+fn dispatch_checked(sp: usize, cause: tinkertoy_rs::port::Trap) -> usize {
     require(frame_valid(if COUNT == 1 { 0 } else { slot(sp) }, sp));
     // The single core serializes these handlers. Only the current stack is borrowed.
     let state = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
     let f = unsafe { &mut *(sp as *mut Frame) };
     use tinkertoy_rs::port::Trap;
-    let r = match Trap::arm(exception) {
-        Some(Trap::Service) => identify(11, f.args[0]),
-        Some(Trap::Clock) => Request::Tick,
-        Some(Trap::Receive) => Request::Receive,
-        None => Request::Unknown,
+    let r = match cause {
+        Trap::Service => identify(11, f.args[0]),
+        Trap::Clock => Request::Tick,
+        Trap::Receive => Request::Receive,
     };
     if let Request::Service(code) = r {
         let n = match code {

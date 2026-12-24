@@ -36,7 +36,8 @@ static mut STATE: State = State {
     frees: 0,
     failed: 0,
 };
-fn locked<T>(f: impl FnOnce(&mut State) -> T) -> Option<T> {
+#[inline(always)]
+fn masked<T>(f: impl FnOnce() -> T) -> T {
     let old: u32;
     // SAFETY: one CPU, no heap users in NMI/fault paths. Restore the
     // previous mask even when called inside an already masked ISR.
@@ -48,15 +49,7 @@ fn locked<T>(f: impl FnOnce(&mut State) -> T) -> Option<T> {
     unsafe {
         asm!("mrs {}, PRIMASK","cpsid i",out(reg) old,options(nostack))
     }
-    // Reject a nested allocator call before forming a second mutable reference.
-    let result = if BUSY.swap(true, Ordering::Acquire) {
-        None
-    } else {
-        // SAFETY: the interrupt mask and entry flag cover the entire borrow.
-        let value = f(unsafe { &mut *addr_of_mut!(STATE) });
-        BUSY.store(false, Ordering::Release);
-        Some(value)
-    };
+    let result = f();
     #[cfg(target_arch = "x86")]
     if old & 512 != 0 {
         unsafe { asm!("sti", options(nostack)) }
@@ -66,6 +59,19 @@ fn locked<T>(f: impl FnOnce(&mut State) -> T) -> Option<T> {
         asm!("msr PRIMASK, {}",in(reg) old,options(nostack))
     }
     result
+}
+fn locked<T>(f: impl FnOnce(&mut State) -> T) -> Option<T> {
+    masked(|| {
+        // Reject a nested allocator call before forming a second mutable reference.
+        if BUSY.swap(true, Ordering::Acquire) {
+            None
+        } else {
+            // SAFETY: the interrupt mask and entry flag cover the entire borrow.
+            let value = f(unsafe { &mut *addr_of_mut!(STATE) });
+            BUSY.store(false, Ordering::Release);
+            Some(value)
+        }
+    })
 }
 fn base() -> *mut u8 {
     addr_of_mut!(DATA).cast()

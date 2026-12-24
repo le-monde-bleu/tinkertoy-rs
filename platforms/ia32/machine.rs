@@ -21,6 +21,7 @@ use tinkertoy_rs::task::X86Frame;
 
 global_asm!(
     ".set APP,1",
+    ".set TT_IRQ,1",
     include_str!("../../src/foundation/boot.s"),
     options(raw)
 );
@@ -32,6 +33,10 @@ struct Stacks {
     _bytes: [[u8; SIZE]; COUNT],
 }
 static mut STACKS: MaybeUninit<Stacks> = MaybeUninit::uninit();
+use tinkertoy_rs::port::irq::Gate;
+#[cfg(gateway)]
+use tinkertoy_rs::port::irq::Packet;
+static DISPATCH: Gate = Gate::new();
 static mut STATE: MaybeUninit<app::State> = MaybeUninit::uninit();
 pub(super) fn require(ok: bool) {
     if !ok {
@@ -130,11 +135,13 @@ pub(super) fn receive_bytes(workers: &mut tinkertoy_rs::runtime::Workers) -> Opt
     let receiver = workers.receiver()?;
     let (id, sp, addr, len) = receiver.destination();
     require(region(sp, id, addr, len));
-    // SAFETY: the blocked task lent this buffer to the receive syscall.
-    // Its stack cannot resume during this interrupt, and no frame overlaps it.
+    let packet = Packet::<8>::poll(receiver.remaining(), read_byte);
+    let mut staged = packet.bytes().iter().copied();
+    // SAFETY: exact payload of the blocked owner. Only a local iterator
+    // runs during this borrow, and the dispatcher excludes reentry.
     let bytes = unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };
     receiver
-        .drain_into(bytes, read_byte)
+        .drain_into(bytes, || staged.next())
         .unwrap_or_else(|_| fatal())
 }
 pub(super) fn reply(sp: usize, n: u32) {
@@ -145,10 +152,12 @@ pub(super) fn reply(sp: usize, n: u32) {
 }
 #[no_mangle]
 unsafe extern "C" fn setup() -> usize {
+    let init = DISPATCH.initialize().unwrap_or_else(|| fatal());
     // SAFETY: single initialization with interrupts disabled before LIDT.
     unsafe { configure() };
     let (state, sp) = start();
     unsafe { addr_of_mut!(STATE).write(MaybeUninit::new(state)) };
+    init.publish();
     sp
 }
 fn start() -> (app::State, usize) {
@@ -167,10 +176,12 @@ unsafe extern "C" fn route(sp: usize, vector: u32) -> usize {
         out(0x3f8, vector as u8);
         stop()
     };
+    let entry = DISPATCH.enter().unwrap_or_else(|| fatal());
     // SAFETY: initialized by setup and serialized by interrupt gates.
     let state = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
     let next = dispatch(state, sp, cause);
     require(window(owner(state)).frame(next));
+    entry.finish();
     next
 }
 fn owner(state: &app::State) -> usize {

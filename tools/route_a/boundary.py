@@ -87,6 +87,11 @@ def measurements():
                         *[sum(s["st_size"] for s in symbols if k in s.name)
                           for k in ("arena5STATE", "arena4DATA", "arena4BUSY")],
                     )
+                if stage == "after" and Path("src/foundation/irq.rs").exists():
+                    image = machine.ELFFile(io.BytesIO(elf))
+                    gates = [s["st_size"] for s in image.get_section_by_name(".symtab").iter_symbols()
+                             if "machine8DISPATCH" in s.name]
+                    assert gates == [1], (name, gates)
                 assert machine.row(name + ".elf", elf)[2:5] == [
                     item["flash"],
                     item["static_ram"],
@@ -108,7 +113,10 @@ def measurements():
                 assert layouts["after", name] == (104, 1352, 104, 1024, 1)
                 assert (old[field], new[field]) == (1452, 1456)
             elif field == "static_ram" and name in ("full","trim","fifo","flat"):
-                assert new[field] == old[field]+(88 if name=="full" else 80), (name,old,new)
+                # The single-byte entry gate crosses an 8-byte alignment
+                # boundary for trim, fifo and flat only. Verify its ELF size above.
+                extra = 88 if name == "full" or Path("src/foundation/irq.rs").exists() else 80
+                assert new[field] == old[field] + extra, (name,old,new)
             else:
                 assert old.get(field) == new.get(field), (name, field)
         print(name, old["kernel"], new["kernel"], old["users"], new["users"])
@@ -153,14 +161,14 @@ def contracts():
             ]
 
     rows = policy_rows(OUT / "routing")
-    from stage import expected_event_ram
+    from stage import expected_event_ram, irq_event_ram
 
     expected = policy_rows(Path("results") / "2026-12-21-routing")
     for row in expected:
         # Controller-backed routes retain the 32-bit stack-domain counter.
         if row["comparison"] == "identical" and row["wire"].split(">")[0] in ("timer", "adc", "raw"):
             row["static_B"] = str(int(row["static_B"]) + 4)
-        if extra := expected_event_ram(row):
+        if extra := expected_event_ram(row) + irq_event_ram(row):
             row["static_B"] = str(int(row["static_B"]) + extra)
     assert len(rows) == 22 and rows == expected
     assert sum(row["comparison"] == "identical" for row in rows) == 16

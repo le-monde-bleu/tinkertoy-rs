@@ -129,6 +129,13 @@ fail:
     .section .text
 stub\n:
     cli
+    .ifdef TT_IRQ
+    // Faults and NMI must not reset a live dispatcher's kernel stack.
+    .if \n < 32
+1:  hlt
+    jmp 1b
+    .endif
+    .endif
     .ifdef TT_GUARD
     .if \n == 255
     .global tt_check
@@ -159,6 +166,16 @@ tt_stop:
     jmp tt_stop
 .endif
 enter:
+    .ifdef TT_IRQ
+    // A synchronous trap in the dispatcher must not reset its active stack.
+    cmp esp,offset ring0_top
+    jb 1f
+    cmp esp,offset kernel_top
+    ja 1f
+2:  hlt
+    jmp 2b
+1:
+    .endif
     cld
     mov eax,esp
     lea esp,[kernel_top]

@@ -1,0 +1,11 @@
+[package]
+name="irq-validation"
+edition="2021"
+version="0.1.0"
+publish=false
+[dependencies]
+tinkertoy-rs={path="../.."}
+[[test]]
+name="interrupt"
+path="interrupt.rs"
+[workspace]

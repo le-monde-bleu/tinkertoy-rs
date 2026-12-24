@@ -34,6 +34,11 @@ switch:
     // Only reset enters with MSP. All application exceptions use PSP.
     tst lr, #4
     bne 2f
+    .ifdef TT_IRQ
+    // Boot SVC returns to thread mode. Reject handler-mode reentry.
+    tst lr, #8
+    beq fault
+    .endif
     ldr r0, =0x20002000
     msr msp, r0
     bl boot

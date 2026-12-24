@@ -188,6 +188,10 @@ pub struct Receiver<'a> {
     id: usize,
 }
 impl Receiver<'_> {
+    pub fn remaining(&self) -> usize {
+        let io = &self.workers.threads[self.id].io;
+        io.size - io.done
+    }
     #[inline]
     pub fn destination(&self) -> (usize, usize, usize, usize) {
         let t = &self.workers.threads[self.id];

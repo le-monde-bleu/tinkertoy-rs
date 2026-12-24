@@ -1,0 +1,4226 @@
+{
+  "capstone": "5.0.7",
+  "unicorn": "2.1.4",
+  "images": [
+    {
+      "certificate": {
+        "image": "arm-event",
+        "sha256": "a527b9713b67e7d1e10b28b6ab775bdb52ea35543b6bfc361d7d62c17f631cf6",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 132,
+            "capacity": 2048,
+            "margin": 1916
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          }
+        ],
+        "graph": {
+          "_ZN6client6sample": [
+            0,
+            []
+          ],
+          "_ZN6client5alarm": [
+            0,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client5alarm",
+              "_ZN6client6sample"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "boot": [
+            16,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x23a": [
+            "_ZN6client6sample",
+            "_ZN6client5alarm"
+          ],
+          "0x248": [
+            "_ZN6client6sample",
+            "_ZN6client5alarm"
+          ],
+          "0x35a": [
+            "_ZN13tt_foundation6rotate"
+          ]
+        },
+        "ordinary": [
+          56,
+          96,
+          40
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 536870996,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870964
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 536870992,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870960
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 536870988,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 536870993,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 536871952,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871920
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 536871956,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 536862800,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 536872016,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "MSP",
+          "limit": 133,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 132,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 131,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 107,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        }
+      ],
+      "trace": "SAMPLE\nALARM\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "arm-thread",
+        "sha256": "5e6a5353b34619269571c3e69a3730fd49a024f9f3953010fb22668583b8d538",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 132,
+            "capacity": 2048,
+            "margin": 1916
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          }
+        ],
+        "graph": {
+          "_ZN6client6second": [
+            16,
+            []
+          ],
+          "_ZN6client5first": [
+            16,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client5first",
+              "_ZN6client6second"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x2f4": [
+            "_ZN6client5first",
+            "_ZN6client6second"
+          ],
+          "0x302": [
+            "_ZN6client5first",
+            "_ZN6client6second"
+          ],
+          "0x414": [
+            "_ZN13tt_foundation6rotate"
+          ]
+        },
+        "ordinary": [
+          64,
+          96,
+          40
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 536870996,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870964
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 536870992,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870960
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 536870988,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 536870993,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 536871952,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871920
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 536871956,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 536862800,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 536872016,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 536872020,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871988
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 536872016,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871984
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 536872012,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 536872017,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 536872976,
+          "action": "save",
+          "bytes": 32,
+          "first": 536872944
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 536872980,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 536863824,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 536870992,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "MSP",
+          "limit": 133,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 132,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 131,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 107,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 107,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 536872944,
+          "window": [
+            536872016,
+            536872976
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        }
+      ],
+      "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "ia32-event",
+        "sha256": "25ad3c143574cfd2403d969133e345e6f9261d8e66a85f36540f0381df79d8b8",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053328,
+            "high": 1057424,
+            "required": 96,
+            "capacity": 4096,
+            "margin": 4000
+          },
+          {
+            "name": "kernel",
+            "low": 1069712,
+            "high": 1077904,
+            "required": 144,
+            "capacity": 8192,
+            "margin": 8048
+          },
+          {
+            "name": "task0",
+            "low": 1077904,
+            "high": 1082000,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          }
+        ],
+        "graph": {
+          "_ZN6client6sample": [
+            12,
+            []
+          ],
+          "_ZN6client5alarm": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client5alarm",
+              "_ZN6client6sample"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "setup": [
+            12,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x1004f7": [
+            "_ZN6client6sample",
+            "_ZN6client5alarm"
+          ],
+          "0x10050e": [
+            "_ZN6client6sample",
+            "_ZN6client5alarm"
+          ],
+          "0x10066e": [
+            "_ZN13tt_foundation6rotate"
+          ]
+        },
+        "ordinary": [
+          92,
+          124,
+          76
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 1077940,
+          "action": "save",
+          "bytes": 32,
+          "first": 1077908
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 1077936,
+          "action": "save",
+          "bytes": 32,
+          "first": 1077904
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 1077932,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 1077937,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 1081988,
+          "action": "save",
+          "bytes": 32,
+          "first": 1081956
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 1081992,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 1069744,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 1082032,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "bootstrap",
+          "limit": 97,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 96,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 95,
+          "accepted": false
+        },
+        {
+          "area": "kernel",
+          "limit": 145,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 144,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 143,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 123,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 1081952,
+          "window": [
+            1077936,
+            1081988
+          ]
+        }
+      ],
+      "trace": "SAMPLE\nALARM\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "ia32-thread",
+        "sha256": "2f2179737a3f956f1edd7d8958933b60a0089774b545bf43bc792de5b5757a0c",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053520,
+            "high": 1057616,
+            "required": 112,
+            "capacity": 4096,
+            "margin": 3984
+          },
+          {
+            "name": "kernel",
+            "low": 1069904,
+            "high": 1078096,
+            "required": 144,
+            "capacity": 8192,
+            "margin": 8048
+          },
+          {
+            "name": "task0",
+            "low": 1078096,
+            "high": 1082192,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          },
+          {
+            "name": "task1",
+            "low": 1082192,
+            "high": 1086288,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          }
+        ],
+        "graph": {
+          "_ZN6client5first": [
+            12,
+            []
+          ],
+          "_ZN6client6second": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client5first",
+              "_ZN6client6second"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x1005c6": [
+            "_ZN6client5first",
+            "_ZN6client6second"
+          ],
+          "0x1005dd": [
+            "_ZN6client5first",
+            "_ZN6client6second"
+          ],
+          "0x10073d": [
+            "_ZN13tt_foundation6rotate"
+          ]
+        },
+        "ordinary": [
+          108,
+          124,
+          76
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 1078132,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078100
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 1078128,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078096
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 1078124,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 1078129,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 1082180,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082148
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 1082184,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 1069936,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 1082224,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 1082228,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082196
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 1082224,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082192
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 1082220,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 1082225,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 1086276,
+          "action": "save",
+          "bytes": 32,
+          "first": 1086244
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 1086280,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 1074032,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 1078128,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "bootstrap",
+          "limit": 113,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 112,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 111,
+          "accepted": false
+        },
+        {
+          "area": "kernel",
+          "limit": 145,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 144,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 143,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 123,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 123,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 1082144,
+          "window": [
+            1078128,
+            1082180
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 1086240,
+          "window": [
+            1082224,
+            1086276
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 0,
+          "restored": 1082144,
+          "window": [
+            1078128,
+            1082180
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 1082144,
+          "window": [
+            1078128,
+            1082180
+          ]
+        }
+      ],
+      "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "arm-fifo",
+        "sha256": "2eb20c023b6dd490dfc667b2c0ff3de9d6adfb9761026d1e9582d4cdf1c29736",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 132,
+            "capacity": 2048,
+            "margin": 1916
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          }
+        ],
+        "graph": {
+          "_ZN6client4fifo": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN6client1b": [
+            8,
+            []
+          ],
+          "_ZN6client1a": [
+            8,
+            []
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client4fifo"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x2e0": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x2ee": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x400": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client4fifo"
+          ]
+        },
+        "ordinary": [
+          64,
+          96,
+          40
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 536870996,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870964
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 536870992,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870960
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 536870988,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 536870993,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 536871952,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871920
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 536871956,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 536862800,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 536872016,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 536872020,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871988
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 536872016,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871984
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 536872012,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 536872017,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 536872976,
+          "action": "save",
+          "bytes": 32,
+          "first": 536872944
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 536872980,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 536863824,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 536870992,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "MSP",
+          "limit": 133,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 132,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 131,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 107,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 107,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 1,
+          "restored": 536872944,
+          "window": [
+            536872016,
+            536872976
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 536872944,
+          "window": [
+            536872016,
+            536872976
+          ]
+        }
+      ],
+      "trace": "A1\nA2\nB1\nB2\nB3\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "ia32-fifo",
+        "sha256": "beb05e869a0ad964de3cddbf9dd175e237dec942403533bbf6cb0c46411c9502",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053552,
+            "high": 1057648,
+            "required": 112,
+            "capacity": 4096,
+            "margin": 3984
+          },
+          {
+            "name": "kernel",
+            "low": 1069936,
+            "high": 1078128,
+            "required": 144,
+            "capacity": 8192,
+            "margin": 8048
+          },
+          {
+            "name": "task0",
+            "low": 1078128,
+            "high": 1082224,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          },
+          {
+            "name": "task1",
+            "low": 1082224,
+            "high": 1086320,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          }
+        ],
+        "graph": {
+          "_ZN6client1a": [
+            12,
+            []
+          ],
+          "_ZN6client1b": [
+            12,
+            []
+          ],
+          "_ZN6client4fifo": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client4fifo"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x1005c3": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x1005da": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x10073a": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client4fifo"
+          ]
+        },
+        "ordinary": [
+          108,
+          124,
+          76
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 1078164,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078132
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 1078160,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078128
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 1078156,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 1078161,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 1082212,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082180
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 1082216,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 1069968,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 1082256,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 1082260,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082228
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 1082256,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082224
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 1082252,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 1082257,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 1086308,
+          "action": "save",
+          "bytes": 32,
+          "first": 1086276
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 1086312,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 1074064,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 1078160,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "bootstrap",
+          "limit": 113,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 112,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 111,
+          "accepted": false
+        },
+        {
+          "area": "kernel",
+          "limit": 145,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 144,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 143,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 123,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 123,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 1082176,
+          "window": [
+            1078160,
+            1082212
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 1082176,
+          "window": [
+            1078160,
+            1082212
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 1,
+          "restored": 1086272,
+          "window": [
+            1082256,
+            1086308
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 1086272,
+          "window": [
+            1082256,
+            1086308
+          ]
+        }
+      ],
+      "trace": "A1\nA2\nB1\nB2\nB3\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "arm-priority",
+        "sha256": "1d75dcd9c2c3497202212a17d31c36acb0fe7183e461f94c28aa66a0a6d96b1d",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 132,
+            "capacity": 2048,
+            "margin": 1916
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          }
+        ],
+        "graph": {
+          "_ZN6client8priority": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN6client1b": [
+            8,
+            []
+          ],
+          "_ZN6client1a": [
+            8,
+            []
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client8priority"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x2e0": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x2ee": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x400": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client8priority"
+          ]
+        },
+        "ordinary": [
+          64,
+          96,
+          40
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 536870996,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870964
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 536870992,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870960
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 536870988,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 536870993,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 536871952,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871920
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 536871956,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 536862800,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 536872016,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 536872020,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871988
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 536872016,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871984
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 536872012,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 536872017,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 536872976,
+          "action": "save",
+          "bytes": 32,
+          "first": 536872944
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 536872980,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 536863824,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 536870992,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "MSP",
+          "limit": 133,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 132,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 131,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 107,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 107,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 536872944,
+          "window": [
+            536872016,
+            536872976
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        }
+      ],
+      "trace": "A1\nB1\nB2\nB3\nA2\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "ia32-priority",
+        "sha256": "ce72e577766e7d00fdf71fb8b774381b25e9f966a18d9bbdcf0651c884d8a988",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053552,
+            "high": 1057648,
+            "required": 112,
+            "capacity": 4096,
+            "margin": 3984
+          },
+          {
+            "name": "kernel",
+            "low": 1069936,
+            "high": 1078128,
+            "required": 144,
+            "capacity": 8192,
+            "margin": 8048
+          },
+          {
+            "name": "task0",
+            "low": 1078128,
+            "high": 1082224,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          },
+          {
+            "name": "task1",
+            "low": 1082224,
+            "high": 1086320,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          }
+        ],
+        "graph": {
+          "_ZN6client1a": [
+            12,
+            []
+          ],
+          "_ZN6client1b": [
+            12,
+            []
+          ],
+          "_ZN6client8priority": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client8priority"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x1005c3": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x1005da": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x10073a": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client8priority"
+          ]
+        },
+        "ordinary": [
+          108,
+          124,
+          76
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 1078164,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078132
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 1078160,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078128
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 1078156,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 1078161,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 1082212,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082180
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 1082216,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 1069968,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 1082256,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 1082260,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082228
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 1082256,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082224
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 1082252,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 1082257,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 1086308,
+          "action": "save",
+          "bytes": 32,
+          "first": 1086276
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 1086312,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 1074064,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 1078160,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "bootstrap",
+          "limit": 113,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 112,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 111,
+          "accepted": false
+        },
+        {
+          "area": "kernel",
+          "limit": 145,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 144,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 143,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 123,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 123,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 1082176,
+          "window": [
+            1078160,
+            1082212
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 1086272,
+          "window": [
+            1082256,
+            1086308
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 0,
+          "restored": 1082176,
+          "window": [
+            1078160,
+            1082212
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 1082176,
+          "window": [
+            1078160,
+            1082212
+          ]
+        }
+      ],
+      "trace": "A1\nB1\nB2\nB3\nA2\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "arm-rotate",
+        "sha256": "204029dfca731f52628ec91a52e53b41b1cacad6e92433976a58e5eb78687e35",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 132,
+            "capacity": 2048,
+            "margin": 1916
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          }
+        ],
+        "graph": {
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN6client1b": [
+            8,
+            []
+          ],
+          "_ZN6client1a": [
+            8,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x2c8": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x2d6": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x3e8": [
+            "_ZN13tt_foundation6rotate"
+          ]
+        },
+        "ordinary": [
+          64,
+          96,
+          40
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 536870996,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870964
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 536870992,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870960
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 536870988,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 536870993,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 536871952,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871920
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 536871956,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 536862800,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 536872016,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 536872020,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871988
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 536872016,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871984
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 536872012,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 536872017,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 536872976,
+          "action": "save",
+          "bytes": 32,
+          "first": 536872944
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 536872980,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 536863824,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 536870992,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "MSP",
+          "limit": 133,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 132,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 131,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 107,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 107,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 536872944,
+          "window": [
+            536872016,
+            536872976
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        }
+      ],
+      "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "ia32-rotate",
+        "sha256": "c1acf21ba9067de44b5ce1924a1660acc471ef8347e42a7fc4a2d48e11334b55",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053488,
+            "high": 1057584,
+            "required": 112,
+            "capacity": 4096,
+            "margin": 3984
+          },
+          {
+            "name": "kernel",
+            "low": 1069872,
+            "high": 1078064,
+            "required": 144,
+            "capacity": 8192,
+            "margin": 8048
+          },
+          {
+            "name": "task0",
+            "low": 1078064,
+            "high": 1082160,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          },
+          {
+            "name": "task1",
+            "low": 1082160,
+            "high": 1086256,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          }
+        ],
+        "graph": {
+          "_ZN6client1a": [
+            12,
+            []
+          ],
+          "_ZN6client1b": [
+            12,
+            []
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x100593": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x1005aa": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x10070a": [
+            "_ZN13tt_foundation6rotate"
+          ]
+        },
+        "ordinary": [
+          108,
+          124,
+          76
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 1078100,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078068
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 1078096,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078064
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 1078092,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 1078097,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 1082148,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082116
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 1082152,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 1069904,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 1082192,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 1082196,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082164
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 1082192,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082160
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 1082188,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 1082193,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 1086244,
+          "action": "save",
+          "bytes": 32,
+          "first": 1086212
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 1086248,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 1074000,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 1078096,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "bootstrap",
+          "limit": 113,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 112,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 111,
+          "accepted": false
+        },
+        {
+          "area": "kernel",
+          "limit": 145,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 144,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 143,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 123,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 123,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 1082112,
+          "window": [
+            1078096,
+            1082148
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 1086208,
+          "window": [
+            1082192,
+            1086244
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 0,
+          "restored": 1082112,
+          "window": [
+            1078096,
+            1082148
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 1082112,
+          "window": [
+            1078096,
+            1082148
+          ]
+        }
+      ],
+      "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "arm-queue",
+        "sha256": "9279f7b454501c9398fbdcaf1f2273f756d326935905e2bd1e274d7229d3b341",
+        "areas": [
+          {
+            "name": "MSP",
+            "low": 536877056,
+            "high": 536879104,
+            "required": 148,
+            "capacity": 2048,
+            "margin": 1900
+          },
+          {
+            "name": "task0",
+            "low": 536870960,
+            "high": 536871984,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          },
+          {
+            "name": "task1",
+            "low": 536871984,
+            "high": 536873008,
+            "required": 108,
+            "capacity": 1024,
+            "margin": 916
+          }
+        ],
+        "graph": {
+          "_ZN6client5queue": [
+            32,
+            [
+              "_ZN4core6option13unwrap_failed",
+              "_ZN4core9panicking18panic_bounds_check"
+            ]
+          ],
+          "_ZN6client1b": [
+            8,
+            []
+          ],
+          "_ZN6client1a": [
+            8,
+            []
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            8,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            8,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            0,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            8,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            24,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            16,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            8,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "__aeabi_memclr8": [
+            8,
+            []
+          ],
+          "boot": [
+            24,
+            [
+              "_ZN13tt_foundation7runtime10arm_window",
+              "__aeabi_memclr8"
+            ]
+          ],
+          "handle": [
+            56,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client5queue"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x318": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x326": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x438": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client5queue"
+          ]
+        },
+        "ordinary": [
+          64,
+          112,
+          40
+        ],
+        "exception": {
+          "hardware": 32,
+          "software": 32,
+          "alignment": 4,
+          "initial_gap": 0
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 536870996,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870964
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 536870992,
+          "action": "save",
+          "bytes": 32,
+          "first": 536870960
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 536870988,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 536870993,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 536871952,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871920
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 536871956,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 536862800,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 536872016,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 536872020,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871988
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 536872016,
+          "action": "save",
+          "bytes": 32,
+          "first": 536871984
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 536872012,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 536872017,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 536872976,
+          "action": "save",
+          "bytes": 32,
+          "first": 536872944
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 536872980,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 536863824,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 536870992,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "MSP",
+          "limit": 149,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 148,
+          "accepted": true
+        },
+        {
+          "area": "MSP",
+          "limit": 147,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 107,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 109,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 108,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 107,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 536872944,
+          "window": [
+            536872016,
+            536872976
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 536871920,
+          "window": [
+            536870992,
+            536871952
+          ]
+        }
+      ],
+      "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n"
+    },
+    {
+      "certificate": {
+        "image": "ia32-queue",
+        "sha256": "13a2991e8a113515ebba5ad1af306555835916fe9e2f90c70bc65a570fce5fb0",
+        "areas": [
+          {
+            "name": "bootstrap",
+            "low": 1053632,
+            "high": 1057728,
+            "required": 112,
+            "capacity": 4096,
+            "margin": 3984
+          },
+          {
+            "name": "kernel",
+            "low": 1070016,
+            "high": 1078208,
+            "required": 160,
+            "capacity": 8192,
+            "margin": 8032
+          },
+          {
+            "name": "task0",
+            "low": 1078208,
+            "high": 1082304,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          },
+          {
+            "name": "task1",
+            "low": 1082304,
+            "high": 1086400,
+            "required": 124,
+            "capacity": 4096,
+            "margin": 3972
+          }
+        ],
+        "graph": {
+          "_ZN6client1a": [
+            12,
+            []
+          ],
+          "_ZN6client1b": [
+            12,
+            []
+          ],
+          "_ZN6client5queue": [
+            28,
+            [
+              "_ZN4core6option13unwrap_failed",
+              "_ZN4core9panicking18panic_bounds_check"
+            ]
+          ],
+          "_ZN4core9panicking18panic_bounds_check": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13unwrap_failed": [
+            12,
+            [
+              "_ZN4core9panicking5panic"
+            ]
+          ],
+          "_ZN4core9panicking9panic_fmt": [
+            12,
+            [
+              "rust_begin_unwind"
+            ]
+          ],
+          "rust_begin_unwind": [
+            12,
+            []
+          ],
+          "_ZN4core9panicking5panic": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN4core6option13expect_failed": [
+            12,
+            [
+              "_ZN4core9panicking9panic_fmt"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime5start": [
+            28,
+            [
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN6client1a",
+              "_ZN6client1b"
+            ]
+          ],
+          "_ZN13tt_foundation7runtime10arm_window": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "_ZN13tt_foundation6rotate": [
+            12,
+            [
+              "_ZN4core6option13unwrap_failed"
+            ]
+          ],
+          "route": [
+            44,
+            [
+              "_ZN13tt_foundation6rotate",
+              "_ZN13tt_foundation7runtime10arm_window",
+              "_ZN4core6option13expect_failed",
+              "_ZN4core9panicking18panic_bounds_check",
+              "_ZN4core9panicking5panic",
+              "_ZN6client5queue"
+            ]
+          ],
+          "setup": [
+            28,
+            [
+              "_ZN13tt_foundation7runtime10arm_window"
+            ]
+          ]
+        },
+        "indirect": {
+          "0x100603": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x10061a": [
+            "_ZN6client1a",
+            "_ZN6client1b"
+          ],
+          "0x10077a": [
+            "_ZN13tt_foundation6rotate",
+            "_ZN6client5queue"
+          ]
+        },
+        "ordinary": [
+          108,
+          140,
+          76
+        ],
+        "exception": {
+          "hardware": 12,
+          "software": 32,
+          "alignment": 0,
+          "initial_gap": 4
+        }
+      },
+      "window": [
+        {
+          "task": "task0",
+          "case": "inside",
+          "sp": 1078244,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078212
+        },
+        {
+          "task": "task0",
+          "case": "exact",
+          "sp": 1078240,
+          "action": "save",
+          "bytes": 32,
+          "first": 1078208
+        },
+        {
+          "task": "task0",
+          "case": "short",
+          "sp": 1078236,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "misaligned",
+          "sp": 1078241,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "upper",
+          "sp": 1082292,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082260
+        },
+        {
+          "task": "task0",
+          "case": "above",
+          "sp": 1082296,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "jump",
+          "sp": 1070048,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task0",
+          "case": "other",
+          "sp": 1082336,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "inside",
+          "sp": 1082340,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082308
+        },
+        {
+          "task": "task1",
+          "case": "exact",
+          "sp": 1082336,
+          "action": "save",
+          "bytes": 32,
+          "first": 1082304
+        },
+        {
+          "task": "task1",
+          "case": "short",
+          "sp": 1082332,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "misaligned",
+          "sp": 1082337,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "upper",
+          "sp": 1086388,
+          "action": "save",
+          "bytes": 32,
+          "first": 1086356
+        },
+        {
+          "task": "task1",
+          "case": "above",
+          "sp": 1086392,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "jump",
+          "sp": 1074144,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        },
+        {
+          "task": "task1",
+          "case": "other",
+          "sp": 1078240,
+          "action": "halt",
+          "bytes": 0,
+          "first": null
+        }
+      ],
+      "budgets": [
+        {
+          "area": "bootstrap",
+          "limit": 113,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 112,
+          "accepted": true
+        },
+        {
+          "area": "bootstrap",
+          "limit": 111,
+          "accepted": false
+        },
+        {
+          "area": "kernel",
+          "limit": 161,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 160,
+          "accepted": true
+        },
+        {
+          "area": "kernel",
+          "limit": 159,
+          "accepted": false
+        },
+        {
+          "area": "task0",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task0",
+          "limit": 123,
+          "accepted": false
+        },
+        {
+          "area": "task1",
+          "limit": 125,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 124,
+          "accepted": true
+        },
+        {
+          "area": "task1",
+          "limit": 123,
+          "accepted": false
+        }
+      ],
+      "publication": [
+        {
+          "action": "boot",
+          "owner": 0,
+          "restored": 1082256,
+          "window": [
+            1078240,
+            1082292
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 1,
+          "restored": 1086352,
+          "window": [
+            1082336,
+            1086388
+          ]
+        },
+        {
+          "action": "exit",
+          "owner": 0,
+          "restored": 1082256,
+          "window": [
+            1078240,
+            1082292
+          ]
+        },
+        {
+          "action": "yield",
+          "owner": 0,
+          "restored": 1082256,
+          "window": [
+            1078240,
+            1082292
+          ]
+        }
+      ],
+      "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n"
+    }
+  ],
+  "negative": [
+    "recursive edge",
+    "unknown target",
+    "dynamic stack",
+    "dynamic stack"
+  ]
+}

@@ -217,6 +217,8 @@ def compare():
                     or a["wire"].split(">")[0] in ("timer", "adc", "raw")
                 ):
                     assert int(b[field]) == int(a[field]) + 4  # stacks::DOMAINS
+                elif field == "static_B" and os.getenv("ROUTE_R33") and archive_stage.irq_event_ram(a):
+                    assert int(b[field]) == int(a[field]) + archive_stage.irq_event_ram(a)
                 elif field == "static_B" and not os.getenv("ROUTE_R33") and archive_stage.expected_event_ram(a):
                     assert int(b[field]) == int(a[field]) + archive_stage.expected_event_ram(a)
                 elif field not in (flash, obj, "sha256"):

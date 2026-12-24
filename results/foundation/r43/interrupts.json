@@ -1,0 +1,80 @@
+[
+  {
+    "arch": "arm",
+    "sha256": "7c2c4a95ece4d1fd5fdd898c59d6084d504c05b7e253b6fa4fa149ad0ad08737",
+    "masks": [
+      {
+        "masked": true,
+        "nested": true,
+        "accesses": 3,
+        "restored": true
+      },
+      {
+        "masked": true,
+        "nested": false,
+        "accesses": 4,
+        "restored": true
+      },
+      {
+        "masked": false,
+        "nested": true,
+        "accesses": 3,
+        "restored": true
+      },
+      {
+        "masked": false,
+        "nested": false,
+        "accesses": 4,
+        "restored": true
+      }
+    ],
+    "denied": [
+      "duplicate-init",
+      "reentry",
+      "invalid-vector"
+    ],
+    "prefixes": [
+      "fault",
+      "switch"
+    ]
+  },
+  {
+    "arch": "ia32",
+    "sha256": "a02c545b8dcf3b5fc6412497d8d2ac7405bad359a5c4ddbf2d652449aa5155e5",
+    "masks": [
+      {
+        "masked": true,
+        "nested": true,
+        "accesses": 2,
+        "restored": true
+      },
+      {
+        "masked": true,
+        "nested": false,
+        "accesses": 3,
+        "restored": true
+      },
+      {
+        "masked": false,
+        "nested": true,
+        "accesses": 2,
+        "restored": true
+      },
+      {
+        "masked": false,
+        "nested": false,
+        "accesses": 3,
+        "restored": true
+      }
+    ],
+    "denied": [
+      "duplicate-init",
+      "reentry",
+      "invalid-vector"
+    ],
+    "prefixes": [
+      "stub2",
+      "enter"
+    ]
+  }
+]

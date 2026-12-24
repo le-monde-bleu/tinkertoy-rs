@@ -128,3 +128,9 @@ def expected_event_ram(row):
     }:
         return 16
     return 0
+
+
+def irq_event_ram(row):
+    # A one-byte dispatcher gate moves these event images to the next
+    # eight-byte BSS boundary. R33 already includes the R32 ledger.
+    return 8 if Path("src/foundation/irq.rs").exists() and expected_event_ram(row) else 0
