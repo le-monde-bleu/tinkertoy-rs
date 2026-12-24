@@ -1,0 +1,58 @@
+[
+  {
+    "arch": "arm",
+    "policy": "fifo",
+    "trace": "A1\nA2\nB1\nB2\nB3\nDONE\n",
+    "source": "79d25636f7f1d27e6bce1d88cc7613d97d78c2d42502cf8ace484c826847002b",
+    "image": "5bbc77a722a601ac0c2fdcd80283b5ed25732c2c529f87bda6969dab6baeff66"
+  },
+  {
+    "arch": "ia32",
+    "policy": "fifo",
+    "trace": "A1\nA2\nB1\nB2\nB3\nDONE\n",
+    "source": "79d25636f7f1d27e6bce1d88cc7613d97d78c2d42502cf8ace484c826847002b",
+    "image": "beb05e869a0ad964de3cddbf9dd175e237dec942403533bbf6cb0c46411c9502"
+  },
+  {
+    "arch": "arm",
+    "policy": "priority",
+    "trace": "A1\nB1\nB2\nB3\nA2\nDONE\n",
+    "source": "b79a5db3c2c6347df9d9edc62f95238b957b4793921ff05d6c9dd989d11c06ac",
+    "image": "8cb357ec511b938b46fac331a72cc15e311c6eaccfc0ddb4b7c86d25b118eb2e"
+  },
+  {
+    "arch": "ia32",
+    "policy": "priority",
+    "trace": "A1\nB1\nB2\nB3\nA2\nDONE\n",
+    "source": "b79a5db3c2c6347df9d9edc62f95238b957b4793921ff05d6c9dd989d11c06ac",
+    "image": "ce72e577766e7d00fdf71fb8b774381b25e9f966a18d9bbdcf0651c884d8a988"
+  },
+  {
+    "arch": "arm",
+    "policy": "tt_foundation::rotate",
+    "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n",
+    "source": "0d43e2dd1b0033bc860eb37b3b561b05fd565731a12af5c2ee90ad45af95e80b",
+    "image": "33667ff5f9781c5e58ea7b6030a1cdfabc628afb478ce397fcf0b2fbce3765c2"
+  },
+  {
+    "arch": "ia32",
+    "policy": "tt_foundation::rotate",
+    "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n",
+    "source": "0d43e2dd1b0033bc860eb37b3b561b05fd565731a12af5c2ee90ad45af95e80b",
+    "image": "c1acf21ba9067de44b5ce1924a1660acc471ef8347e42a7fc4a2d48e11334b55"
+  },
+  {
+    "arch": "arm",
+    "policy": "queue",
+    "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n",
+    "source": "8a1cdd1306046804c37e7de5913f325afae2a8157714bbadff457a3ac751afeb",
+    "image": "f1cd02a9019566112ce7f6a13b37ab4396b77bb791a3e8057ca19457d268fbd3"
+  },
+  {
+    "arch": "ia32",
+    "policy": "queue",
+    "trace": "A1\nB1\nA2\nB2\nB3\nDONE\n",
+    "source": "8a1cdd1306046804c37e7de5913f325afae2a8157714bbadff457a3ac751afeb",
+    "image": "13a2991e8a113515ebba5ad1af306555835916fe9e2f90c70bc65a570fce5fb0"
+  }
+]

@@ -51,3 +51,18 @@ impl Trap {
         }
     }
 }
+
+/// Inclusive limits for SP immediately after hardware stacking.
+/// A software save grows down by SAVE bytes. Hardware stacking itself
+/// needs a separate proof before the task is admitted.
+pub fn save_window<const SIZE: usize, const FRAME: usize, const SAVE: usize>(
+    base: usize,
+) -> Option<[usize; 2]> {
+    if SAVE > FRAME || FRAME > SIZE {
+        return None;
+    }
+    Some([
+        base.checked_add(SAVE)?,
+        base.checked_add(SIZE)?.checked_sub(FRAME - SAVE)?,
+    ])
+}

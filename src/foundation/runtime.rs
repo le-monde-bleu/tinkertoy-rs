@@ -14,9 +14,14 @@ mod io;
 #[path = "pc_io.rs"]
 mod io;
 #[cfg(feature = "lm3s811")]
-global_asm!(include_str!("switch.s"), options(raw));
+global_asm!(".set TT_GUARD,1", include_str!("switch.s"), options(raw));
 #[cfg(feature = "ia32")]
-global_asm!(".set APP,1", include_str!("boot.s"), options(raw));
+global_asm!(
+    ".set APP,1",
+    ".set TT_GUARD,1",
+    include_str!("boot.s"),
+    options(raw)
+);
 
 extern "Rust" {
     fn tt_program() -> Program;
@@ -33,6 +38,14 @@ static mut TASKS: MaybeUninit<Program> = MaybeUninit::uninit();
 static mut STATE: MaybeUninit<Contexts> = MaybeUninit::uninit();
 fn base(i: usize) -> usize {
     addr_of!(SPACE) as usize + i * SIZE
+}
+// Only read by the stackless trap prefix, while dispatch cannot run.
+#[no_mangle]
+static mut TT_WINDOW: [usize; 2] = [0; 2];
+fn arm_window(i: usize) {
+    let bounds = super::port::save_window::<SIZE, FRAME, 32>(base(i)).unwrap();
+    // SAFETY: only boot and the masked, non-reentrant switch path publish the next slot.
+    unsafe { addr_of_mut!(TT_WINDOW).write_volatile(bounds) }
 }
 fn initial(i: usize) -> usize {
     let top = base(i) + SIZE;
@@ -148,6 +161,7 @@ extern "C" fn boot() -> usize {
         addr_of_mut!(TASKS).write(MaybeUninit::new(program));
         addr_of_mut!(STATE).write(MaybeUninit::new(c))
     }
+    arm_window(0);
     initial(0)
 }
 #[cfg_attr(feature = "lm3s811", export_name = "handle")]
@@ -186,5 +200,6 @@ extern "C" fn dispatch(sp: usize, vector: usize) -> usize {
     if !Stack::<SIZE, FRAME, 4>::new(base(c.running)).frame(next) {
         halt()
     }
+    arm_window(c.running);
     next
 }

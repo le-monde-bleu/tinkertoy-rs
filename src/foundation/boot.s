@@ -6,6 +6,10 @@ _start:
     cli
     cld
     lgdt [gdtr]
+    // Establish a known flat stack before the first far-return push.
+    mov ax,16
+    mov ss,ax
+    lea esp,[stack_a_top]
     push 8
     lea eax,[flat_code]
     push eax
@@ -125,6 +129,20 @@ fail:
     .section .text
 stub\n:
     cli
+    .ifdef TT_GUARD
+    .if \n == 255
+    .global tt_check
+tt_check:
+    cmp esp,[TT_WINDOW]
+    jb tt_stop
+    cmp esp,[TT_WINDOW+4]
+    ja tt_stop
+    test esp,3
+    jnz tt_stop
+    .global tt_save
+tt_save:
+    .endif
+    .endif
     pushad
     mov ecx,\n
     jmp enter
@@ -136,6 +154,10 @@ vectors:
     vector \v
 .endr
 .section .text
+.ifdef TT_GUARD
+tt_stop:
+    jmp tt_stop
+.endif
 enter:
     cld
     mov eax,esp

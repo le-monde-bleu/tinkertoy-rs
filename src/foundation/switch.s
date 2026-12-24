@@ -39,6 +39,21 @@ switch:
     bl boot
     b 3f
 2:  mrs r0, psp
+    .ifdef TT_GUARD
+    // r0-r3 are already in the hardware frame. Do not touch the task stack.
+    .global tt_check
+tt_check:
+    ldr r1, =TT_WINDOW
+    ldmia r1, {r2,r3}
+    cmp r0,r2
+    blo fault
+    cmp r0,r3
+    bhi fault
+    tst r0,#3
+    bne fault
+    .global tt_save
+tt_save:
+    .endif
     stmdb r0!, {r4-r11}
     mrs r1, ipsr
     bl handle
