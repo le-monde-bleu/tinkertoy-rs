@@ -14,6 +14,7 @@ BASE = tomllib.loads((APP / "system.toml").read_text())
 CASES = {
     "default": {},
     "heap": dict(queue="sparse", heap="free_list"),
+    "bitmap_heap": dict(queue="sparse", heap="bitmap"),
     "buddy_heap": dict(queue="sparse", heap="buddy"),
     "retain": dict(queue="sparse", heap="buddy", retention="retain"),
     "linked": dict(queue="linked"),

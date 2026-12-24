@@ -3,6 +3,7 @@
 from pathlib import Path
 import csv
 import hashlib
+import io
 import json
 import re
 import zipfile
@@ -64,6 +65,7 @@ def sources():
 def measurements():
     machine.main("verify")
     stages = {}
+    layouts = {}
     for stage, folder in [("before", "lifecycle-before"), ("after", "lifecycle")]:
         root = OUT / folder
         rows = json.loads((root / "arm.json").read_bytes())
@@ -77,6 +79,14 @@ def measurements():
                     hashlib.sha256((root / (name + ".ram")).read_bytes()).hexdigest()
                     == item["ram_sha256"]
                 )
+                if name in ("dynamic", "retained"):
+                    image = machine.ELFFile(io.BytesIO(elf))
+                    symbols = list(image.get_section_by_name(".symtab").iter_symbols())
+                    layouts[stage, name] = (
+                        *[image.get_section_by_name(k).data_size for k in (".data", ".bss")],
+                        *[sum(s["st_size"] for s in symbols if k in s.name)
+                          for k in ("arena5STATE", "arena4DATA", "arena4BUSY")],
+                    )
                 assert machine.row(name + ".elf", elf)[2:5] == [
                     item["flash"],
                     item["static_ram"],
@@ -90,7 +100,15 @@ def measurements():
     for name, old in stages["before"].items():
         new = stages["after"][name]
         for field in ("features", "static_ram", "stacks", "heap"):
-            assert old.get(field) == new.get(field), (name, field)
+            # R39 changes exactly two heap layouts. Keep exact field and ELF
+            # checks for both, including unchanged usable arena and heap trace.
+            if (field == "static_ram" and name in ("dynamic", "retained")
+                    and Path("src/foundation/grant.rs").is_file()):
+                assert layouts["before", name] == (188, 1264, 188, 1024, 0)
+                assert layouts["after", name] == (104, 1272, 104, 1024, 1)
+                assert (old[field], new[field]) == (1452, 1376)
+            else:
+                assert old.get(field) == new.get(field), (name, field)
         print(name, old["kernel"], new["kernel"], old["users"], new["users"])
     print("Matched lifecycle PASS")
 

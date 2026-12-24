@@ -1,6 +1,7 @@
 #![no_std]
 #![deny(unsafe_op_in_unsafe_fn)]
 //! Single-core mechanisms, with privileged board code enabled only by the image builder.
+pub mod grant;
 pub mod port;
 
 #[cfg(all(feature = "lm3s811", feature = "ia32"))]

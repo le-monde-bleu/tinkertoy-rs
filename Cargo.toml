@@ -25,7 +25,7 @@ tt-interfaces = { path = "src/interfaces", optional = true }
 tt-contracts = { path = "src/contracts", optional = true }
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(heap_buddy)', 'cfg(route_fixed)', 'cfg(route_replace)', 'cfg(route_test)', 'cfg(route_interaction)', 'cfg(app_monitor)', 'cfg(app_actuator)', 'cfg(app_gateway)', 'cfg(app_sampler)', 'cfg(app_thermal)', 'cfg(app_edge)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(heap_bitmap)', 'cfg(heap_buddy)', 'cfg(route_fixed)', 'cfg(route_replace)', 'cfg(route_test)', 'cfg(route_interaction)', 'cfg(app_monitor)', 'cfg(app_actuator)', 'cfg(app_gateway)', 'cfg(app_sampler)', 'cfg(app_thermal)', 'cfg(app_edge)'] }
 
 [profile.release]
 opt-level = 's'

@@ -2,7 +2,7 @@
 
 SCHEMA = {
     "memory": {
-        "heap": ("none", "free_list", "buddy"),
+        "heap": ("none", "free_list", "buddy", "bitmap"),
         "allocator": ("free_list", "fixed", "fast", "bounded", "bounded_fast", "buddy"),
         "alignment": ("exact", "constant", "power_of_two"),
         "align_bytes": (0, 2, 4, 8, 16, 32, 64),

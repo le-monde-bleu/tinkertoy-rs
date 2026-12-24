@@ -182,6 +182,8 @@ def plan(path, platform):
             features.append("alloc")
             if selected["heap"] == "buddy":
                 flags.append("heap_buddy")
+            if selected["heap"] == "bitmap":
+                flags.append("heap_bitmap")
     return dict(
         components=nodes,
         platform=platform,

@@ -1,20 +1,19 @@
 //! Single-core Cortex-M and IA-32 allocator. No allocation in NMI or fault
 //! handlers. Only maskable interrupts can enter the heap. Metadata is separate.
+use core::sync::atomic::{AtomicBool, Ordering};
 use core::{
     alloc::{GlobalAlloc, Layout},
     arch::asm,
     ptr::{addr_of_mut, null_mut},
 };
-use tinkertoy_rs::memory::{Aligner, Constant};
-#[cfg(not(heap_buddy))]
-use tinkertoy_rs::memory::{Book, FreeList};
+use tinkertoy_rs::grant::Ledger;
+#[cfg(heap_bitmap)]
+use tinkertoy_rs::placement::BitmapFit as Policy;
 #[cfg(heap_buddy)]
-#[path = "buddy.rs"]
-mod buddy;
-#[cfg(heap_buddy)]
-type Index = buddy::Index;
-#[cfg(not(heap_buddy))]
-type Index = FreeList<20>;
+use tinkertoy_rs::placement::BuddyFit as Policy;
+#[cfg(not(any(heap_bitmap, heap_buddy)))]
+use tinkertoy_rs::placement::FirstFit as Policy;
+static BUSY: AtomicBool = AtomicBool::new(false);
 const CAP: usize = 1024;
 #[repr(C, align(8))]
 struct Arena {
@@ -22,7 +21,7 @@ struct Arena {
 }
 static mut DATA: Arena = Arena { _storage: [0; CAP] };
 struct State {
-    book: Index,
+    book: Ledger<20>,
     live: usize,
     peak: usize,
     calls: usize,
@@ -30,14 +29,14 @@ struct State {
     failed: usize,
 }
 static mut STATE: State = State {
-    book: Index::new(CAP),
+    book: Ledger::new(CAP),
     live: 0,
     peak: 0,
     calls: 0,
     frees: 0,
     failed: 0,
 };
-fn locked<T>(f: impl FnOnce(&mut State) -> T) -> T {
+fn locked<T>(f: impl FnOnce(&mut State) -> T) -> Option<T> {
     let old: u32;
     // SAFETY: one CPU, no heap users in NMI/fault paths. Restore the
     // previous mask even when called inside an already masked ISR.
@@ -49,8 +48,15 @@ fn locked<T>(f: impl FnOnce(&mut State) -> T) -> T {
     unsafe {
         asm!("mrs {}, PRIMASK","cpsid i",out(reg) old,options(nostack))
     }
-    // Only private non-allocating operations run under this mask.
-    let result = f(unsafe { &mut *addr_of_mut!(STATE) });
+    // Reject a nested allocator call before forming a second mutable reference.
+    let result = if BUSY.swap(true, Ordering::Acquire) {
+        None
+    } else {
+        // SAFETY: the interrupt mask and entry flag cover the entire borrow.
+        let value = f(unsafe { &mut *addr_of_mut!(STATE) });
+        BUSY.store(false, Ordering::Release);
+        Some(value)
+    };
     #[cfg(target_arch = "x86")]
     if old & 512 != 0 {
         unsafe { asm!("sti", options(nostack)) }
@@ -68,17 +74,8 @@ fn base() -> *mut u8 {
 #[inline(never)]
 extern "C" fn kmalloc(size: usize) -> *mut u8 {
     locked(|s| {
-        let extent = Constant::<8>::size(size).and_then(|n| {
-            #[cfg(heap_buddy)]
-            {
-                s.book.take(n)
-            }
-            #[cfg(not(heap_buddy))]
-            {
-                s.book.take(n).map(|b| (b.offset(), b.size()))
-            }
-        });
-        if let Some((offset, len)) = extent {
+        if let Some(block) = s.book.reserve::<Policy>(size, 8) {
+            let (offset, len) = (block.start, block.length);
             s.live += len;
             s.peak = s.peak.max(s.live);
             s.calls = s.calls.wrapping_add(1);
@@ -88,6 +85,7 @@ extern "C" fn kmalloc(size: usize) -> *mut u8 {
             null_mut()
         }
     })
+    .unwrap_or(null_mut())
 }
 /// Caller owns this live allocation. A freed address must not be reused.
 #[no_mangle]
@@ -98,12 +96,12 @@ unsafe extern "C" fn kfree(p: *mut u8) {
     }
 }
 fn release(offset: usize) {
-    locked(|s| {
-        if let Some(n) = s.book.release_offset(offset) {
+    let _ = locked(|s| {
+        if let Some(n) = s.book.remove(offset) {
             s.live -= n;
             s.frees = s.frees.wrapping_add(1)
         }
-    })
+    });
 }
 struct Kernel;
 #[global_allocator]
@@ -123,7 +121,7 @@ unsafe impl GlobalAlloc for Kernel {
 }
 #[cfg(target_arch = "x86")]
 pub fn stats() -> [usize; 5] {
-    locked(|s| [s.live, s.peak, s.calls, s.frees, s.failed])
+    locked(|s| [s.live, s.peak, s.calls, s.frees, s.failed]).expect("stats outside allocator")
 }
 #[cfg(target_arch = "arm")]
 #[no_mangle]
@@ -138,6 +136,7 @@ pub fn snapshot(index: usize) -> usize {
         }
         s.live
     })
+    .expect("snapshot outside allocator")
 }
 pub fn exercise() {
     // Test exhaustion and recovery before measuring queue allocations.
@@ -153,5 +152,7 @@ pub fn exercise() {
         s.frees = 0;
         s.peak = 0;
         s.failed = 0;
-    });
+        assert!(kmalloc(8).is_null());
+    })
+    .expect("exercise outside allocator");
 }
