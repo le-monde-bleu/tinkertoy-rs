@@ -1,0 +1,40 @@
+# file | exact symbols | obligations | justification | refusal / remaining owner
+grant|capacity occupied view|F1 F9|Only borrowed extent metadata, never bytes|bounded by private count
+grant|suggest|F1 F2 F12|Untrusted proposal, immutable projection|None or panic before commit, global provider must never unwind
+grant|new|F1 F2|Unit multiple, u16 bounds, empty prefix|assert before publication
+grant|reserve|F1 F2 F12|Validate checked end, alignment, demand and both neighbours before sorted insert|None preserves occupied set
+grant|remove|F3|Only exact start removes one record|metadata only, raw origin checked by trusted caller
+grant|with_pool|F1 F2 F3 F9|Fresh invariant brand, exclusive initialized aligned slice|bad storage returns None, invalid N panics before callback
+grant|allocate bytes release|F1 F2 F3 F9 F12|Invariant noncopy grant, mutable pool reborrow, consuming release|no release on forget, slice indexing checked
+lib|index get previous|F7 F8|Copy of eligible indices only, lifetime tied to selector|invalid or absent index returns None
+lib|rotate switch|F4 F7 F8 F12|Save once, exclude exited task, take exactly one frame|empty halts, panic must not resume dispatch
+stacks|empty depth task instance valid|F4 F5|No raw authority, full domain and generation equality|absence is not a live key
+stacks|serial bind|F1 F4 F12|Checked interval, unique atomic domain, no wrap|reject overlap, zero extent or exhaustion
+stacks|ready suspend enter|F4 F7 F8|Entry separately checks suspension, SP and idle controller|ready alone does not authorize restoration
+stacks|detach retire|F4 F5|Retire requires inactive and no writer, detach permits idle|trusted port first leaves stack, caller removes scheduler references
+stacks|hold complete|F5 F9 F11 F12|Match instance and write serial, clear after callback|lost or panicking callback retains hold, no exactly-once claim on unwind
+stacks|push pop|F4 F5|Bounded LIFO, no child release|reject overflow or underflow, port owns addresses
+port|new frame payload save_window|F2 F6|Checked nonwrapping geometry and frame exclusion|invalid constants fail build, port owns liveness and alignment
+port|arm ia32|F7 F10|Only normalized service, clock or receive|unknown vector rejected
+irq|new initialize enter publish finish|F9 F12|Fresh state, CAS and consuming release for gate, idle empty channel|loss closes entry, no device capability
+irq|empty push bytes poll|F2 F9 F11|Initialized local copy, private push guarded by capacity|short read ends batch, panic discards local
+irq|start notice cancel retire|F3 F11 F12|Single request, no wrap, consume only after ready or stop|early returns token, loss holds slot
+irq|byte stopped|F9 F11|Shared Cell confined to one thread, owner reference and serial checked|wrong phase or stale serial cannot write
+runtime|tt_program boot initial base|F2 F4 F7 F10 F12|Audited Rust shim and linker, once-only setup, fixed PC and flags|event-only rejects second task before writing frame
+runtime|arm_window dispatch|F2 F6 F7 F8 F9|Validate incoming service and outgoing frame, publish save range under exclusion|halt on invalid, selector must not reenter
+runtime|write wait_tick|F9 F10|Console bytes and fixed single-owner polling only|poll timeout false, UART may stall
+runtime|trap start yield_now|F4 F7 F8|Copy initialized state before yield, synchronous service number only|return requests exit then halt
+runtime|panic halt|F12|No unwinding or new owner|trusted panic stack and disabled asynchronous entry
+arm|wait reg set send|F9 F10|Private board enumeration, aligned volatile MMIO|adapter selects valid direction, may stall
+pc_io|out input write|F9 F10|Private CPL0 port operations|trusted caller selects COM or timer
+placement|gap suggest|F1 F2 F12|FirstFit, BuddyFit, Fixed and BitmapFit propose offsets only|global call restricted to bounded non-unwinding builtins
+arena|masked locked|F9 F12|Restore previous mask and serialize before forming mutable state|nested call refused, no NMI allocation or unwind
+arena|base kmalloc alloc|F1 F2|Aligned static arena plus validated ledger offsets|unsupported alignment, full or busy returns null
+arena|kfree release dealloc|F3 F5|Remove only live base after final access|caller owns provenance and matching layout, stale numeric address insufficient
+arena|stats snapshot exercise|F9 F12|Locked observation of counts|diagnostic only, caller supplies valid index
+switch|reset switch|F2 F4 F7 F9|Boot copy and zero under single entry, MSP kernel and PSP tasks|nested handler excluded by profile
+switch|fault tt_check tt_save|F6 F12|Check hardware SP before software save, fault loop|hardware stacking requires prior budget
+boot|_start flat_code|F2 F7 F10|CLI, flat segments and initial trusted stack|boot protocol owns GDT and addresses
+boot|stub tt_check tt_save tt_stop enter|F6 F7 F8 F9 F10|Vector macro, guarded INT255 and fixed kernel stack|IF clear, fault model profile-specific, guard failure stops
+boot|bcmp memmove memcpy memset|F1 F2 F9|Trusted i386 ABI, preserve callee saves and restore DF|caller must provide valid ranges, memcpy nonoverlap
+boot|wait_tick second user wait_uart fail|F7 F10 F12|Non-APP port self-test, fixed ring transition|excluded from admitted clients

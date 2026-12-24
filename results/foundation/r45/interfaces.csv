@@ -1,0 +1,185 @@
+file,line,declaration,invariants,argument,failure_or_trust
+platforms/shared/arena.rs,40,fn masked<T>(f: impl FnOnce() -> T) -> T {,F9 F12,Restore previous mask and serialize before forming mutable state,"nested call refused, no NMI allocation or unwind"
+platforms/shared/arena.rs,63,fn locked<T>(f: impl FnOnce(&mut State) -> T) -> Option<T> {,F9 F12,Restore previous mask and serialize before forming mutable state,"nested call refused, no NMI allocation or unwind"
+platforms/shared/arena.rs,76,fn base() -> *mut u8 {,F1 F2,Aligned static arena plus validated ledger offsets,"unsupported alignment, full or busy returns null"
+platforms/shared/arena.rs,81,"extern ""C"" fn kmalloc(size: usize) -> *mut u8 {",F1 F2,Aligned static arena plus validated ledger offsets,"unsupported alignment, full or busy returns null"
+platforms/shared/arena.rs,99,"unsafe extern ""C"" fn kfree(p: *mut u8) {",F3 F5,Remove only live base after final access,"caller owns provenance and matching layout, stale numeric address insufficient"
+platforms/shared/arena.rs,104,fn release(offset: usize) {,F3 F5,Remove only live base after final access,"caller owns provenance and matching layout, stale numeric address insufficient"
+platforms/shared/arena.rs,116,unsafe impl GlobalAlloc for Kernel {,F1 F2 F3,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+platforms/shared/arena.rs,117,"unsafe fn alloc(&self, l: Layout) -> *mut u8 {",F1 F2,Aligned static arena plus validated ledger offsets,"unsupported alignment, full or busy returns null"
+platforms/shared/arena.rs,123,"unsafe fn dealloc(&self, p: *mut u8, _: Layout) {",F3 F5,Remove only live base after final access,"caller owns provenance and matching layout, stale numeric address insufficient"
+platforms/shared/arena.rs,129,pub fn stats() -> [usize; 5] {,F9 F12,Locked observation of counts,"diagnostic only, caller supplies valid index"
+platforms/shared/arena.rs,137,pub fn snapshot(index: usize) -> usize {,F9 F12,Locked observation of counts,"diagnostic only, caller supplies valid index"
+platforms/shared/arena.rs,147,pub fn exercise() {,F9 F12,Locked observation of counts,"diagnostic only, caller supplies valid index"
+src/foundation/arm.rs,3,pub(super) fn wait() {,F9 F10,"Private board enumeration, aligned volatile MMIO","adapter selects valid direction, may stall"
+src/foundation/arm.rs,7,"#[derive(Clone, Copy)]",F10,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/arm.rs,10,pub(super) enum Register {,F10,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/arm.rs,28,pub(super) fn reg(address: Register) -> u32 {,F9 F10,"Private board enumeration, aligned volatile MMIO","adapter selects valid direction, may stall"
+src/foundation/arm.rs,32,"pub(super) fn set(address: Register, v: u32) {",F9 F10,"Private board enumeration, aligned volatile MMIO","adapter selects valid direction, may stall"
+src/foundation/arm.rs,36,"pub(super) fn send(port: Register, data: &[u8]) {",F9 F10,"Private board enumeration, aligned volatile MMIO","adapter selects valid direction, may stall"
+src/foundation/boot.s,5,_start:,F2 F7 F10,"CLI, flat segments and initial trusted stack",boot protocol owns GDT and addresses
+src/foundation/boot.s,17,flat_code:,F2 F7 F10,"CLI, flat segments and initial trusted stack",boot protocol owns GDT and addresses
+src/foundation/boot.s,73,wait_tick:,F7 F10 F12,"Non-APP port self-test, fixed ring transition",excluded from admitted clients
+src/foundation/boot.s,89,second:,F7 F10 F12,"Non-APP port self-test, fixed ring transition",excluded from admitted clients
+src/foundation/boot.s,95,user:,F7 F10 F12,"Non-APP port self-test, fixed ring transition",excluded from admitted clients
+src/foundation/boot.s,114,wait_uart:,F7 F10 F12,"Non-APP port self-test, fixed ring transition",excluded from admitted clients
+src/foundation/boot.s,120,fail:,F7 F10 F12,"Non-APP port self-test, fixed ring transition",excluded from admitted clients
+src/foundation/boot.s,130,stub\n:,F6 F7 F8 F9 F10,"Vector macro, guarded INT255 and fixed kernel stack","IF clear, fault model profile-specific, guard failure stops"
+src/foundation/boot.s,142,tt_check:,F6 F7 F8 F9 F10,"Vector macro, guarded INT255 and fixed kernel stack","IF clear, fault model profile-specific, guard failure stops"
+src/foundation/boot.s,150,tt_save:,F6 F7 F8 F9 F10,"Vector macro, guarded INT255 and fixed kernel stack","IF clear, fault model profile-specific, guard failure stops"
+src/foundation/boot.s,165,tt_stop:,F6 F7 F8 F9 F10,"Vector macro, guarded INT255 and fixed kernel stack","IF clear, fault model profile-specific, guard failure stops"
+src/foundation/boot.s,168,enter:,F6 F7 F8 F9 F10,"Vector macro, guarded INT255 and fixed kernel stack","IF clear, fault model profile-specific, guard failure stops"
+src/foundation/boot.s,190,bcmp:,F1 F2 F9,"Trusted i386 ABI, preserve callee saves and restore DF","caller must provide valid ranges, memcpy nonoverlap"
+src/foundation/boot.s,202,memmove:,F1 F2 F9,"Trusted i386 ABI, preserve callee saves and restore DF","caller must provide valid ranges, memcpy nonoverlap"
+src/foundation/boot.s,219,memcpy:,F1 F2 F9,"Trusted i386 ABI, preserve callee saves and restore DF","caller must provide valid ranges, memcpy nonoverlap"
+src/foundation/boot.s,231,memset:,F1 F2 F9,"Trusted i386 ABI, preserve callee saves and restore DF","caller must provide valid ranges, memcpy nonoverlap"
+src/foundation/grant.rs,4,"#[derive(Copy, Clone, Debug, PartialEq, Eq)]",F1 F2 F3 F9,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,5,pub struct Candidate {,F1 F2 F3 F9,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,9,pub struct View<'a> {,F1 F2 F3 F9,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,13,impl View<'_> {,F1 F2 F3 F9,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,14,pub fn capacity(&self) -> usize {,F1 F9,"Only borrowed extent metadata, never bytes",bounded by private count
+src/foundation/grant.rs,17,pub fn occupied(&self) -> impl Iterator<Item = Candidate> + '_ {,F1 F9,"Only borrowed extent metadata, never bytes",bounded by private count
+src/foundation/grant.rs,24,pub trait Placement {,F1 F2 F3 F9,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,26,"fn suggest(view: View<'_>, rounded: usize) -> Option<Candidate>;",F1 F2 F12,"Untrusted proposal, immutable projection","None or panic before commit, global provider must never unwind"
+src/foundation/grant.rs,29,pub struct Ledger<const N: usize> {,F1 F2 F3 F9,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,34,impl<const N: usize> Ledger<N> {,F1 F2 F3 F9,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,35,pub const fn new(limit: usize) -> Self {,F1 F2,"Unit multiple, u16 bounds, empty prefix",assert before publication
+src/foundation/grant.rs,45,pub fn view(&self) -> View<'_> {,F1 F9,"Only borrowed extent metadata, never bytes",bounded by private count
+src/foundation/grant.rs,51,"pub fn reserve<P: Placement>(&mut self, bytes: usize, align: usize) -> Option<Candidate> {",F1 F2 F12,"Validate checked end, alignment, demand and both neighbours before sorted insert",None preserves occupied set
+src/foundation/grant.rs,89,"pub fn remove(&mut self, start: usize) -> Option<usize> {",F3,Only exact start removes one record,"metadata only, raw origin checked by trusted caller"
+src/foundation/grant.rs,102,pub struct Grant<'id> {,F1 F2 F3 F9,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,106,"pub struct Pool<'id, 'mem, const N: usize> {",F1 F2 F3 F9,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,112,"pub fn with_pool<const N: usize, R>(",F1 F2 F3 F9,"Fresh invariant brand, exclusive initialized aligned slice","bad storage returns None, invalid N panics before callback"
+src/foundation/grant.rs,130,"impl<'id, const N: usize> Pool<'id, '_, N> {",F1 F2 F3 F9,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/grant.rs,131,"pub fn allocate<P: Placement>(&mut self, bytes: usize, align: usize) -> Option<Grant<'id>> {",F1 F2 F3 F9 F12,"Invariant noncopy grant, mutable pool reborrow, consuming release","no release on forget, slice indexing checked"
+src/foundation/grant.rs,137,"pub fn bytes(&mut self, g: &Grant<'id>) -> &mut [u8] {",F1 F2 F3 F9 F12,"Invariant noncopy grant, mutable pool reborrow, consuming release","no release on forget, slice indexing checked"
+src/foundation/grant.rs,140,"pub fn release(&mut self, g: Grant<'id>) {",F1 F2 F3 F9 F12,"Invariant noncopy grant, mutable pool reborrow, consuming release","no release on forget, slice indexing checked"
+src/foundation/irq.rs,10,pub struct Gate(AtomicU8);,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,11,pub struct Init<'a>(&'a Gate);,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,12,pub struct Entry<'a>(&'a Gate);,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,13,impl Gate {,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,14,pub const fn new() -> Self {,F9 F12,"Fresh state, CAS and consuming release for gate, idle empty channel","loss closes entry, no device capability"
+src/foundation/irq.rs,17,pub fn initialize(&self) -> Option<Init<'_>> {,F9 F12,"Fresh state, CAS and consuming release for gate, idle empty channel","loss closes entry, no device capability"
+src/foundation/irq.rs,23,pub fn enter(&self) -> Option<Entry<'_>> {,F9 F12,"Fresh state, CAS and consuming release for gate, idle empty channel","loss closes entry, no device capability"
+src/foundation/irq.rs,30,impl Init<'_> {,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,31,pub fn publish(self) {,F9 F12,"Fresh state, CAS and consuming release for gate, idle empty channel","loss closes entry, no device capability"
+src/foundation/irq.rs,35,impl Entry<'_> {,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,36,pub fn finish(self) {,F9 F12,"Fresh state, CAS and consuming release for gate, idle empty channel","loss closes entry, no device capability"
+src/foundation/irq.rs,42,"#[derive(Clone, Copy)]",F9 F11 F12,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,43,pub struct Packet<const N: usize> {,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,47,impl<const N: usize> Packet<N> {,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,48,const fn empty() -> Self {,F2 F9 F11,"Initialized local copy, private push guarded by capacity","short read ends batch, panic discards local"
+src/foundation/irq.rs,54,"fn push(&mut self, b: u8) {",F2 F9 F11,"Initialized local copy, private push guarded by capacity","short read ends batch, panic discards local"
+src/foundation/irq.rs,58,pub fn bytes(&self) -> &[u8] {,F2 F9 F11,"Initialized local copy, private push guarded by capacity","short read ends batch, panic discards local"
+src/foundation/irq.rs,62,"pub fn poll(limit: usize, mut read: impl FnMut() -> Option<u8>) -> Self {",F2 F9 F11,"Initialized local copy, private push guarded by capacity","short read ends batch, panic discards local"
+src/foundation/irq.rs,72,"#[derive(Clone, Copy, PartialEq)]",F9 F11 F12,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,82,pub struct Channel<const N: usize> {,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,87,"pub struct Request<'a, const N: usize>(Notice<'a, N>);",F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,88,"#[derive(Clone, Copy)]",F9 F11 F12,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,89,"pub struct Notice<'a, const N: usize> {",F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,93,impl<const N: usize> Channel<N> {,F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,94,pub const fn new() -> Self {,F9 F12,"Fresh state, CAS and consuming release for gate, idle empty channel","loss closes entry, no device capability"
+src/foundation/irq.rs,101,"pub fn start(&self) -> Option<Request<'_, N>> {",F3 F11 F12,"Single request, no wrap, consume only after ready or stop","early returns token, loss holds slot"
+src/foundation/irq.rs,112,"impl<'a, const N: usize> Request<'a, N> {",F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,113,"pub fn notice(&self) -> Notice<'a, N> {",F3 F11 F12,"Single request, no wrap, consume only after ready or stop","early returns token, loss holds slot"
+src/foundation/irq.rs,116,pub fn cancel(&self) -> bool {,F3 F11 F12,"Single request, no wrap, consume only after ready or stop","early returns token, loss holds slot"
+src/foundation/irq.rs,125,"pub fn retire(self) -> Result<Option<Packet<N>>, Self> {",F3 F11 F12,"Single request, no wrap, consume only after ready or stop","early returns token, loss holds slot"
+src/foundation/irq.rs,136,"impl<const N: usize> Notice<'_, N> {",F9 F11 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/irq.rs,137,"pub fn byte(self, b: u8) -> bool {",F9 F11,"Shared Cell confined to one thread, owner reference and serial checked",wrong phase or stale serial cannot write
+src/foundation/irq.rs,152,pub fn stopped(self) -> bool {,F9 F11,"Shared Cell confined to one thread, owner reference and serial checked",wrong phase or stale serial cannot write
+src/foundation/lib.rs,13,pub struct Console {,F7 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,16,pub struct Thread {,F7 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,21,"#[derive(Clone, Copy)]",F7 F8,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,22,pub enum Program {,F7 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,29,"#[derive(Clone, Copy)]",F7 F8,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,30,"pub struct TaskId<'a>(usize, core::marker::PhantomData<&'a ()>);",F7 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,31,impl TaskId<'_> {,F7 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,32,pub fn index(self) -> usize {,F7 F8,"Copy of eligible indices only, lifetime tied to selector",invalid or absent index returns None
+src/foundation/lib.rs,36,"#[derive(Clone, Copy)]",F7 F8,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,37,pub struct Ready<'a> {,F7 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,42,impl<'a> Ready<'a> {,F7 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,43,pub fn previous(self) -> usize {,F7 F8,"Copy of eligible indices only, lifetime tied to selector",invalid or absent index returns None
+src/foundation/lib.rs,46,"pub fn get(self, i: usize) -> Option<TaskId<'a>> {",F7 F8,"Copy of eligible indices only, lifetime tied to selector",invalid or absent index returns None
+src/foundation/lib.rs,53,pub type Selector = for<'a> fn(Ready<'a>) -> TaskId<'a>;,F7 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,54,pub fn rotate(r: Ready<'_>) -> TaskId<'_> {,F4 F7 F8 F12,"Save once, exclude exited task, take exactly one frame","empty halts, panic must not resume dispatch"
+src/foundation/lib.rs,66,impl Contexts {,F7 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/lib.rs,67,"fn switch(&mut self, sp: usize, exit: bool, select: Selector) -> Option<usize> {",F4 F7 F8 F12,"Save once, exclude exited task, take exactly one frame","empty halts, panic must not resume dispatch"
+src/foundation/pc_io.rs,1,"pub fn out(port: u16, value: u8) {",F9 F10,Private CPL0 port operations,trusted caller selects COM or timer
+src/foundation/pc_io.rs,5,pub fn write(bytes: &[u8]) {,F9 F10,Private CPL0 port operations,trusted caller selects COM or timer
+src/foundation/pc_io.rs,11,pub fn input(port: u16) -> u8 {,F9 F10,Private CPL0 port operations,trusted caller selects COM or timer
+src/foundation/port.rs,3,"#[derive(Copy, Clone)]",F2 F6 F10,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/port.rs,4,"pub struct Stack<const SIZE: usize, const FRAME: usize, const ALIGN: usize> {",F2 F6 F10,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/port.rs,7,"impl<const S: usize, const F: usize, const A: usize> Stack<S, F, A> {",F2 F6 F10,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/port.rs,9,pub const fn new(bottom: usize) -> Self {,F2 F6,Checked nonwrapping geometry and frame exclusion,"invalid constants fail build, port owns liveness and alignment"
+src/foundation/port.rs,16,"pub fn frame(self, sp: usize) -> bool {",F2 F6,Checked nonwrapping geometry and frame exclusion,"invalid constants fail build, port owns liveness and alignment"
+src/foundation/port.rs,20,"pub fn payload(self, sp: usize, addr: usize, len: usize) -> bool {",F2 F6,Checked nonwrapping geometry and frame exclusion,"invalid constants fail build, port owns liveness and alignment"
+src/foundation/port.rs,30,"#[derive(Clone, Copy, Debug, PartialEq, Eq)]",F2 F6 F10,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/port.rs,31,pub enum Trap {,F2 F6 F10,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/port.rs,36,impl Trap {,F2 F6 F10,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/port.rs,37,pub fn arm(vector: u32) -> Option<Self> {,F7 F10,"Only normalized service, clock or receive",unknown vector rejected
+src/foundation/port.rs,45,pub fn ia32(vector: u32) -> Option<Self> {,F7 F10,"Only normalized service, clock or receive",unknown vector rejected
+src/foundation/port.rs,58,"pub fn save_window<const SIZE: usize, const FRAME: usize, const SAVE: usize>(",F2 F6,Checked nonwrapping geometry and frame exclusion,"invalid constants fail build, port owns liveness and alignment"
+src/foundation/runtime.rs,27,fn tt_program() -> Program;,F2 F4 F7 F10 F12,"Audited Rust shim and linker, once-only setup, fixed PC and flags",event-only rejects second task before writing frame
+src/foundation/runtime.rs,39,fn base(i: usize) -> usize {,F2 F4 F7 F10 F12,"Audited Rust shim and linker, once-only setup, fixed PC and flags",event-only rejects second task before writing frame
+src/foundation/runtime.rs,45,fn arm_window(i: usize) {,F2 F6 F7 F8 F9,"Validate incoming service and outgoing frame, publish save range under exclusion","halt on invalid, selector must not reenter"
+src/foundation/runtime.rs,50,fn initial(i: usize) -> usize {,F2 F4 F7 F10 F12,"Audited Rust shim and linker, once-only setup, fixed PC and flags",event-only rejects second task before writing frame
+src/foundation/runtime.rs,75,fn write(bytes: &[u8]) {,F9 F10,Console bytes and fixed single-owner polling only,"poll timeout false, UART may stall"
+src/foundation/runtime.rs,81,impl Console {,F7 F9 F10,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/runtime.rs,82,"pub fn write(&self, b: &[u8]) {",F9 F10,Console bytes and fixed single-owner polling only,"poll timeout false, UART may stall"
+src/foundation/runtime.rs,86,impl Thread {,F7 F9 F10,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/runtime.rs,87,"pub fn write(&self, b: &[u8]) {",F9 F10,Console bytes and fixed single-owner polling only,"poll timeout false, UART may stall"
+src/foundation/runtime.rs,90,pub fn yield_now(&mut self) {,F4 F7 F8,"Copy initialized state before yield, synchronous service number only",return requests exit then halt
+src/foundation/runtime.rs,94,fn trap(code: u32) {,F4 F7 F8,"Copy initialized state before yield, synchronous service number only",return requests exit then halt
+src/foundation/runtime.rs,105,fn halt() -> ! {,F12,No unwinding or new owner,trusted panic stack and disabled asynchronous entry
+src/foundation/runtime.rs,111,fn panic(_: &core::panic::PanicInfo) -> ! {,F12,No unwinding or new owner,trusted panic stack and disabled asynchronous entry
+src/foundation/runtime.rs,115,"extern ""C"" fn start() -> ! {",F4 F7 F8,"Copy initialized state before yield, synchronous service number only",return requests exit then halt
+src/foundation/runtime.rs,139,"extern ""C"" fn boot() -> usize {",F2 F4 F7 F10 F12,"Audited Rust shim and linker, once-only setup, fixed PC and flags",event-only rejects second task before writing frame
+src/foundation/runtime.rs,173,"extern ""C"" fn dispatch(sp: usize, vector: usize) -> usize {",F2 F6 F7 F8 F9,"Validate incoming service and outgoing frame, publish save range under exclusion","halt on invalid, selector must not reenter"
+src/foundation/runtime.rs,212,impl Thread {,F7 F9 F10,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/runtime.rs,216,pub fn wait_tick(&mut self) -> bool {,F9 F10,Console bytes and fixed single-owner polling only,"poll timeout false, UART may stall"
+src/foundation/stacks.rs,5,"#[derive(Clone, Copy, PartialEq, Eq, Debug)]",F4 F5 F8,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,6,pub struct Instance {,F4 F5 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,11,impl Instance {,F4 F5 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,12,pub fn task(self) -> usize {,F4 F5,"No raw authority, full domain and generation equality",absence is not a live key
+src/foundation/stacks.rs,16,#[derive(Debug)],F4 F5 F8,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,17,pub struct Writeback {,F4 F5 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,21,"#[derive(Clone, Copy)]",F4 F5 F8,Copy and comparison of metadata or snapshots only; no new exclusive owner,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,28,impl Record {,F4 F5 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,38,"pub struct Stacks<const N: usize, const LIMIT: u32 = { u32::MAX }> {",F4 F5 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,45,"impl<const N: usize, const LIMIT: u32> Stacks<N, LIMIT> {",F4 F5 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,46,pub const fn empty() -> Self {,F4 F5,"No raw authority, full domain and generation equality",absence is not a live key
+src/foundation/stacks.rs,55,fn serial(&mut self) -> Option<u32> {,F1 F4 F12,"Checked interval, unique atomic domain, no wrap","reject overlap, zero extent or exhaustion"
+src/foundation/stacks.rs,62,"pub fn instance(&self, id: usize) -> Option<Instance> {",F4 F5,"No raw authority, full domain and generation equality",absence is not a live key
+src/foundation/stacks.rs,70,"pub fn bind(&mut self, id: usize, start: usize, size: usize) -> Option<Instance> {",F1 F4 F12,"Checked interval, unique atomic domain, no wrap","reject overlap, zero extent or exhaustion"
+src/foundation/stacks.rs,100,"pub fn valid(&self, k: Instance) -> bool {",F4 F5,"No raw authority, full domain and generation equality",absence is not a live key
+src/foundation/stacks.rs,103,"pub fn ready(&self, k: Instance) -> bool {",F4 F7 F8,"Entry separately checks suspension, SP and idle controller",ready alone does not authorize restoration
+src/foundation/stacks.rs,108,"pub fn suspend(&mut self, k: Instance, blocked: bool) -> bool {",F4 F7 F8,"Entry separately checks suspension, SP and idle controller",ready alone does not authorize restoration
+src/foundation/stacks.rs,115,"pub fn enter(&mut self, k: Instance, sp: usize) -> bool {",F4 F7 F8,"Entry separately checks suspension, SP and idle controller",ready alone does not authorize restoration
+src/foundation/stacks.rs,127,"pub fn detach(&mut self, k: Instance, sp: usize) -> bool {",F4 F5,"Retire requires inactive and no writer, detach permits idle","trusted port first leaves stack, caller removes scheduler references"
+src/foundation/stacks.rs,138,"pub fn hold(&mut self, k: Instance) -> Option<Writeback> {",F5 F9 F11 F12,"Match instance and write serial, clear after callback","lost or panicking callback retains hold, no exactly-once claim on unwind"
+src/foundation/stacks.rs,147,"pub fn complete(&mut self, w: &Writeback, store: impl FnOnce(usize)) -> bool {",F5 F9 F11 F12,"Match instance and write serial, clear after callback","lost or panicking callback retains hold, no exactly-once claim on unwind"
+src/foundation/stacks.rs,156,"pub fn retire(&mut self, k: Instance) -> bool {",F4 F5,"Retire requires inactive and no writer, detach permits idle","trusted port first leaves stack, caller removes scheduler references"
+src/foundation/stacks.rs,167,pub struct Chain<const D: usize> {,F4 F5 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,171,impl<const D: usize> Chain<D> {,F4 F5 F8,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/foundation/stacks.rs,172,pub const fn empty() -> Self {,F4 F5,"No raw authority, full domain and generation equality",absence is not a live key
+src/foundation/stacks.rs,178,pub fn depth(&self) -> usize {,F4 F5,"No raw authority, full domain and generation equality",absence is not a live key
+src/foundation/stacks.rs,181,"pub fn push(&mut self, parent: usize) -> bool {",F4 F5,"Bounded LIFO, no child release","reject overflow or underflow, port owns addresses"
+src/foundation/stacks.rs,189,pub fn pop(&mut self) -> Option<usize> {,F4 F5,"Bounded LIFO, no child release","reject overflow or underflow, port owns addresses"
+src/foundation/switch.s,6,reset:,F2 F4 F7 F9,"Boot copy and zero under single entry, MSP kernel and PSP tasks",nested handler excluded by profile
+src/foundation/switch.s,30,fault:,F6 F12,"Check hardware SP before software save, fault loop",hardware stacking requires prior budget
+src/foundation/switch.s,33,switch:,F2 F4 F7 F9,"Boot copy and zero under single entry, MSP kernel and PSP tasks",nested handler excluded by profile
+src/foundation/switch.s,50,tt_check:,F6 F12,"Check hardware SP before software save, fault loop",hardware stacking requires prior budget
+src/foundation/switch.s,60,tt_save:,F6 F12,"Check hardware SP before software save, fault loop",hardware stacking requires prior budget
+src/storage/placement.rs,3,pub struct FirstFit;,F1 F2 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/storage/placement.rs,4,pub struct BuddyFit;,F1 F2 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/storage/placement.rs,5,pub struct BitmapFit;,F1 F2 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/storage/placement.rs,6,pub struct Fixed<const SIZE: usize>;,F1 F2 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/storage/placement.rs,7,"fn gap(v: View<'_>, length: usize, step: usize) -> Option<Candidate> {",F1 F2 F12,"FirstFit, BuddyFit, Fixed and BitmapFit propose offsets only",global call restricted to bounded non-unwinding builtins
+src/storage/placement.rs,17,impl Placement for FirstFit {,F1 F2 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/storage/placement.rs,18,"fn suggest(v: View<'_>, n: usize) -> Option<Candidate> {",F1 F2 F12,"FirstFit, BuddyFit, Fixed and BitmapFit propose offsets only",global call restricted to bounded non-unwinding builtins
+src/storage/placement.rs,22,impl Placement for BuddyFit {,F1 F2 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/storage/placement.rs,23,"fn suggest(v: View<'_>, n: usize) -> Option<Candidate> {",F1 F2 F12,"FirstFit, BuddyFit, Fixed and BitmapFit propose offsets only",global call restricted to bounded non-unwinding builtins
+src/storage/placement.rs,31,impl<const SIZE: usize> Placement for Fixed<SIZE> {,F1 F2 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/storage/placement.rs,32,"fn suggest(v: View<'_>, n: usize) -> Option<Candidate> {",F1 F2 F12,"FirstFit, BuddyFit, Fixed and BitmapFit propose offsets only",global call restricted to bounded non-unwinding builtins
+src/storage/placement.rs,39,impl Placement for BitmapFit {,F1 F2 F12,See member obligations and module argument in R45.md,"no grant, frame or entry permit derived Copy"
+src/storage/placement.rs,40,"fn suggest(v: View<'_>, n: usize) -> Option<Candidate> {",F1 F2 F12,"FirstFit, BuddyFit, Fixed and BitmapFit propose offsets only",global call restricted to bounded non-unwinding builtins

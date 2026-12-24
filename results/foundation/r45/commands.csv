@@ -1,0 +1,60 @@
+group,step,command,exit
+arm,1,python tools/assembly/run.py,0
+arm,2,python tools/round12/compare.py,0
+arm,3,python tools/buddy.py,0
+arm,4,python tools/acceptance/run.py,0
+arm,5,python tools/build.py,0
+arm,6,python tools/build.py --fmt,0
+arm,7,python tools/build.py --probes,0
+arm,8,python tools/build.py --stack-exp,0
+arm,9,python tools/regression.py,0
+arm,10,python tools/board.py rust 1000,0
+arm,11,python tools/board.py fmt 1000 gateway,0
+arm,12,python tools/acceptance/applications.py,0
+arm,13,python tools/cpp.py --demo --uart,0
+arm,14,python tools/board.py demo-uart 10,0
+arm,15,python tools/parity.py --built --demo-uart,0
+attribution,1,python tools/acceptance/run.py --r18,0
+attribution,2,python tools/route_a/history18.py,0
+attribution,3,python tools/route_a/attribute18.py,0
+baseline,1,python tools/route_a/machine.py before --r15,0
+baseline,2,python tools/round12/arm.py --r15-before --write,0
+check,1,python tools/route_a/boundary.py --r15,0
+check,2,python tools/route_a/owners.py compare --r15,0
+check,3,python tools/route_a/verify_transfers.py --r15,0
+check,4,python tools/route_a/verify15.py,0
+check,5,python tools/route_a/verify16.py,0
+check,6,python tools/route_a/verify17.py,0
+check,7,python tools/route_a/verify18.py,0
+check,8,python tools/route_a/platform20.py --check,0
+check,9,python tools/route_a/extension20.py --check,0
+check,10,python tools/route_a/model21.py --check,0
+check,11,python tools/route_a/deliver19.py --check,0
+delivery,1,python tools/route_a/deliver19.py,0
+exceptions,1,python tools/route_a/trace19.py,0
+extension,1,python tools/route_a/extension20.py,0
+extra,1,python tools/route_a/contracts15.py,0
+extra,2,python tools/route_a/cold15.py,0
+history,1,python tools/route_a/history16.py,0
+host,1,cargo fmt --check,0
+host,2,cargo clippy --offline --all-targets -- -D warnings,0
+host,3,cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --example sensor --example actuator --example gateway -- -D warnings,0
+host,4,cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --features transfer-probe -- -D warnings,0
+host,5,python tools/route_a/owners.py host --r15,0
+host,6,python tools/route_a/owners.py probe --r15,0
+host,7,python tools/route_a/transfers.py --r15,0
+images,1,python tools/route_a/machine.py after --r15,0
+images,2,python tools/round12/arm.py --r15 --write,0
+images,3,python tools/route_a/live.py --r15,0
+model,1,cargo test --offline --test model21,0
+model,2,python tools/route_a/model21.py,0
+modules,1,python tools/route_a/modules15.py,0
+modules,2,python tools/route_a/board15.py,0
+platforms,1,python tools/route_a/platform20.py,0
+repeat,1,python tools/route_a/repeat18.py,0
+routes,1,python tools/route_a/run.py,0
+routes,2,python tools/route_a/compare.py,0
+sdk,1,python tools/route_a/develop17.py,0
+sdk,2,python tools/route_a/board17.py,0
+sdk,3,python tools/route_a/matched17.py,0
+uart,1,python tools/route_a/interaction16.py,0

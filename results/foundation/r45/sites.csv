@@ -1,0 +1,64 @@
+path,line,owner,kind,invariants,declaration
+platforms/arm/board/machine.rs,54,test,block,F3 F12,unsafe { compare_print() }
+platforms/arm/board/machine.rs,65,arena,block,F1 F2,let arena = unsafe {
+platforms/arm/board/machine.rs,105,io,block,F9 F10,"unsafe { asm!(""svc 0"",inout(""r0"") id=>ret,in(""r1"") &cursor,clobber_abi(""C"")) }"
+platforms/arm/board/machine.rs,123,stop,block,F12,"unsafe { asm!(""cpsid i"", options(nostack)) }"
+platforms/arm/board/machine.rs,133,frame,block,F2 F4 F7 F8,let f = unsafe {
+platforms/arm/board/machine.rs,148,payload,block,F2 F5 F9,Some(unsafe { read_volatile(ptr as *const u32) })
+platforms/arm/board/machine.rs,170,payload,block,F2 F5 F9,"send(UART, unsafe {"
+platforms/arm/board/machine.rs,207,payload,block,F2 F5 F9,"let bytes = unsafe { core::slice::from_raw_parts(start as *const u8, n) };"
+platforms/arm/board/machine.rs,239,rx,block,F5 F9 F11,"let bytes = unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };"
+platforms/arm/board/machine.rs,257,rx,block,F5 F9 F11,unsafe { (*(saved as *mut Frame)).reply(value) }
+platforms/arm/board/machine.rs,267,frame,block,F2 F4 F7 F8,unsafe { addr_of_mut!(STATE).write(MaybeUninit::new(state)) }
+platforms/arm/board/machine.rs,295,frame,block,F2 F4 F7 F8,let state = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
+platforms/arm/board/machine.rs,296,frame,block,F2 F4 F7 F8,let f = unsafe { &mut *(sp as *mut Frame) };
+platforms/arm/board/machine.rs,323,payload,block,F2 F5 F9,"let args = unsafe { core::slice::from_raw_parts(words as *const u32, n) };"
+platforms/arm/board/machine.rs,362,vectors,block,F7 F10,"unsafe { asm!(""dsb"", ""isb"") }"
+platforms/arm/board/machine.rs,365,vectors,type,F7 F10,"pub(super) fn register(n: usize, handler: Option<unsafe extern ""C"" fn()>) -> bool {"
+platforms/arm/board/machine.rs,379,vectors,block,F7 F10,"unsafe { asm!(""ldr {}, [{}]"",out(reg) word,in(reg) i*4,options(readonly,nostack)) }"
+platforms/ia32/machine.rs,65,frame,block,F2 F4 F7 F8,unsafe { (sp as *mut X86Frame).write(initial) }
+platforms/ia32/machine.rs,83,payload,block,F2 F5 F9,"unsafe { asm!(""int 255"",inout(""eax"") id,in(""edx"") words.as_ptr()) }"
+platforms/ia32/machine.rs,99,payload,block,F2 F5 F9,let f = unsafe { &*(sp as *const X86Frame) };
+platforms/ia32/machine.rs,102,payload,block,F2 F5 F9,"let [a, b, _c] = unsafe { (ptr as *const [usize; 3]).read() };"
+platforms/ia32/machine.rs,142,rx,block,F5 F9 F11,"let bytes = unsafe { core::slice::from_raw_parts_mut(addr as *mut MaybeUninit<u8>, len) };"
+platforms/ia32/machine.rs,151,rx,block,F5 F9 F11,unsafe { (*(sp as *mut X86Frame)).eax = n }
+platforms/ia32/machine.rs,154,frame,fn,F2 F4 F7 F8,"unsafe extern ""C"" fn setup() -> usize {"
+platforms/ia32/machine.rs,157,frame,block,F2 F4 F7 F8,unsafe { configure() };
+platforms/ia32/machine.rs,159,frame,block,F2 F4 F7 F8,unsafe { addr_of_mut!(STATE).write(MaybeUninit::new(state)) };
+platforms/ia32/machine.rs,172,frame,fn,F2 F4 F7 F8,"unsafe extern ""C"" fn route(sp: usize, vector: u32) -> usize {"
+platforms/ia32/machine.rs,181,frame,block,F2 F4 F7 F8,let state = unsafe { (*addr_of_mut!(STATE)).assume_init_mut() };
+platforms/ia32/machine.rs,206,payload,block,F2 F5 F9,"write(unsafe { core::slice::from_raw_parts(r.a as *const u8, r.b) });"
+platforms/ia32/pc.rs,9,vectors,fn,F7 F10,pub unsafe fn configure() {
+platforms/ia32/pc.rs,11,vectors,block,F7 F10,"initialize(unsafe { &vectors }, unsafe {"
+platforms/ia32/pc.rs,11,vectors,block,F7 F10,"initialize(unsafe { &vectors }, unsafe {"
+platforms/ia32/pc.rs,50,io,block,F9 F10,"unsafe { asm!(""pushfd"",""pop {}"",out(reg) flags) };"
+platforms/ia32/pc.rs,56,io,block,F9 F10,"unsafe { asm!(""hlt"") }"
+platforms/ia32/pc.rs,60,io,block,F9 F10,"unsafe { asm!(""cli"", ""hlt"") }"
+platforms/ia32/pc.rs,72,stop,block,F12,"unsafe { asm!(""cli"", options(nostack)) }"
+platforms/shared/arena.rs,45,lock,block,F9 F12,unsafe {
+platforms/shared/arena.rs,49,lock,block,F9 F12,unsafe {
+platforms/shared/arena.rs,55,lock,block,F9 F12,"unsafe { asm!(""sti"", options(nostack)) }"
+platforms/shared/arena.rs,58,lock,block,F9 F12,unsafe {
+platforms/shared/arena.rs,70,lock,block,F9 F12,let value = f(unsafe { &mut *addr_of_mut!(STATE) });
+platforms/shared/arena.rs,99,heap,fn,F1 F2 F3,"unsafe extern ""C"" fn kfree(p: *mut u8) {"
+platforms/shared/arena.rs,116,heap,impl,F1 F2 F3,unsafe impl GlobalAlloc for Kernel {
+platforms/shared/arena.rs,117,heap,fn,F1 F2 F3,"unsafe fn alloc(&self, l: Layout) -> *mut u8 {"
+platforms/shared/arena.rs,123,heap,fn,F1 F2 F3,"unsafe fn dealloc(&self, p: *mut u8, _: Layout) {"
+platforms/shared/arena.rs,125,heap,block,F1 F2 F3,unsafe { kfree(p) }
+platforms/shared/arena.rs,151,test,block,F3 F12,unsafe { kfree(p) }
+platforms/shared/arena.rs,154,test,block,F3 F12,unsafe { kfree(again) }
+src/foundation/arm.rs,5,io,block,F9 F10,"unsafe { core::arch::asm!(""wfi"") }"
+src/foundation/arm.rs,30,io,block,F9 F10,unsafe { read_volatile(address as usize as *const u32) }
+src/foundation/arm.rs,34,io,block,F9 F10,"unsafe { write_volatile(address as usize as *mut u32, v) }"
+src/foundation/pc_io.rs,3,io,block,F9 F10,"unsafe { core::arch::asm!(""out dx,al"",in(""dx"")port,in(""al"")value) }"
+src/foundation/pc_io.rs,14,io,block,F9 F10,"unsafe { core::arch::asm!(""in al,dx"",in(""dx"")port,out(""al"")b) }"
+src/foundation/runtime.rs,48,window,block,F6 F9,unsafe { addr_of_mut!(TT_WINDOW).write_volatile(bounds) }
+src/foundation/runtime.rs,68,frame,block,F2 F4 F7 F8,unsafe { (sp as *mut [u32; FRAME / 4]).write(words) }
+src/foundation/runtime.rs,97,trap,block,F6 F7 F8,unsafe {
+src/foundation/runtime.rs,101,trap,block,F6 F7 F8,unsafe {
+src/foundation/runtime.rs,117,state,block,F4 F8 F9,"let (program, i) = unsafe {"
+src/foundation/runtime.rs,141,shim,block,F7 F10,let program = unsafe { tt_program() };
+src/foundation/runtime.rs,147,vectors,block,F7 F10,unsafe {
+src/foundation/runtime.rs,164,state,block,F4 F8 F9,unsafe {
+src/foundation/runtime.rs,182,state,block,F4 F8 F9,"let (c, program) = unsafe {"
+src/foundation/runtime.rs,192,frame,block,F2 F4 F7 F8,let command = unsafe { *((sp as *const u32).add(index)) };

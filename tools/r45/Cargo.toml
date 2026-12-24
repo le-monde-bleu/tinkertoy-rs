@@ -1,0 +1,13 @@
+[workspace]
+
+[package]
+name = "audit45"
+edition = "2021"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+tt-foundation = {path = "../../src/foundation"}
+
+[lib]
+path = "audit.rs"
