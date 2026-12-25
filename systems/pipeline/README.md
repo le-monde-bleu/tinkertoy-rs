@@ -11,4 +11,6 @@ cargo build --frozen --release --target i686-unknown-linux-gnu
 
 [系统配方](src/system.rs)指定类型，[Cargo.toml](Cargo.toml)声明本地依赖。构建不读取 system.toml、ASSEMBLY 和 Python SDK。保留仓库相对布局，不能只复制本目录。请从本目录启动 Cargo，避免从仓库根目录用 --manifest-path 漏掉 [.cargo/config.toml](.cargo/config.toml)，并清除覆盖目标选项的 RUSTFLAGS。无需启动 PowerShell 实验脚本。
 
-[验证与资源对照](../../docs/native/N2.md)
+默认使用 sparse、fixed、scan、circular、bitmap。可任意组合 `--features dense,dynamic,multi,shift,slots` 中的开关，每个开关只替换对应的一个选择。
+
+[N3 构建、外部队列及资源对照](../../docs/native/N3.md) · [N2 历史基线](../../docs/native/N2.md)

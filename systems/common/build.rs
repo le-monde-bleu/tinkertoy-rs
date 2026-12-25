@@ -31,10 +31,21 @@ fn main() {
     println!("cargo:rerun-if-changed=.cargo/config.toml");
     println!("cargo:rustc-link-arg=-T{}", path.display());
 
-    // The i386 port gates its idle instruction on the image role.
-    if target == "i686-unknown-linux-gnu" && env::var("CARGO_PKG_NAME").unwrap() == "image-pipeline"
-    {
-        println!("cargo:rustc-cfg=pipeline");
+    // Only the image crate receives this role. The port gates IRQs and
+    // the idle instruction on it. Component selection stays in system.rs.
+    let name = env::var("CARGO_PKG_NAME").unwrap();
+    let role = name.strip_prefix("image-").expect("expected image-<role>");
+    assert!(matches!(role, "pipeline" | "monitor" | "actuator"));
+    println!("cargo:rustc-cfg={role}");
+    if env::var_os("CARGO_FEATURE_FIXED").is_some() {
+        assert_eq!(role, "actuator", "Monitor needs a replaceable reader");
+        assert!(
+            env::var_os("CARGO_FEATURE_REPLACE").is_none(),
+            "choose one registry"
+        );
+        println!("cargo:rustc-cfg=route_fixed");
+    } else if env::var_os("CARGO_FEATURE_REPLACE").is_some() {
+        println!("cargo:rustc-cfg=route_replace");
     }
     for flag in [
         "app_monitor",

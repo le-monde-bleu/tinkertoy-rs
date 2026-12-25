@@ -1,11 +1,26 @@
-//! The five R36 Pipeline selections, independent of the target.
+//! Default uses Sparse, Circular, Bitmap and Fixed<Scan>. The five
+//! switches select dependency-free alternatives without changing the port.
 #![forbid(unsafe_code)]
+use tinkertoy_rs::modules::Job;
 
+#[cfg(not(feature = "dense"))]
 type Registry = table::Sparse;
-type Jobs = fifo::Circular<tinkertoy_rs::modules::Job, 2>;
+#[cfg(feature = "dense")]
+type Registry = tinkertoy_rs::events::Registry<3>;
+#[cfg(not(feature = "shift"))]
+type Jobs = fifo::Circular<Job, 2>;
+#[cfg(feature = "shift")]
+type Jobs = tinkertoy_rs::request::Shift<Job>;
+#[cfg(not(feature = "slots"))]
 type Buffers = pool::Bitmap<2>;
-type Control = fixed::Fixed<scan::Scan>;
-
-pub(super) fn pipeline() -> u8 {
-    application::run::<Registry, Jobs, Buffers, Control>()
-}
+#[cfg(feature = "slots")]
+type Buffers = tinkertoy_rs::modules::Slots;
+#[cfg(not(feature = "multi"))]
+type Policy = scan::Scan;
+#[cfg(feature = "multi")]
+type Policy = tinkertoy_rs::scheduler::Multi<2, 4, true>;
+#[cfg(not(feature = "dynamic"))]
+type Control = fixed::Fixed<Policy>;
+#[cfg(feature = "dynamic")]
+type Control = tinkertoy_rs::modules::Dynamic<Policy>;
+pub type System = crate::jobs::Pipeline<Registry, Jobs, Buffers, Control>;

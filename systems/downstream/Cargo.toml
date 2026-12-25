@@ -1,0 +1,31 @@
+[workspace]
+members = ["queue"]
+resolver = "2"
+
+[package]
+name = "image-pipeline"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../common/build.rs"
+
+[[bin]]
+name = "pipeline"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+tinkertoy-rs = { path = "../.." }
+application = { package = "iot-pipeline", path = "../../apps/pipeline" }
+table = { package = "iot-table", path = "../../components/table" }
+external-queue = { path = "queue" }
+pool = { package = "iot-pool", path = "../../components/pool" }
+fixed = { package = "iot-fixed", path = "../../components/fixed" }
+scan = { package = "iot-scan", path = "../../components/scan" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
