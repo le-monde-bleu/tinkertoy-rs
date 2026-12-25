@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "image-edge"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../common/build.rs"
+
+[[bin]]
+name = "edge"
+path = "../common/serial.rs"
+test = false
+bench = false
+
+[features]
+external = ["dep:backend"]
+shift = []
+cooperative = []
+one-client = []
+
+[dependencies]
+tinkertoy-rs = { path = "../..", features = ["contracts"] }
+application = { package = "demo-edge", path = "../../apps/edge" }
+backend = { package = "native-staging", path = "../staging", optional = true }
+control = { package = "tt-control", path = "../../components/control" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

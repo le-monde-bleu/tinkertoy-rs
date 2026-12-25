@@ -10,7 +10,7 @@
 | N2 | 已完成（Pipeline 默认配方） | [双端无 Python 独立构建与启动](N2.md) |
 | N3 | 已完成 | [统一接口、外部队列与 ARM 解耦](N3.md) |
 | N4 | 已完成 | [Lifecycle 原生配方、完整保护与回收验证](N4.md) |
-| N5 | 待实施 | Sampler、Edge 与端点 |
+| N5 | 已完成 | [异步资源契约与双端控制闭环](N5.md) |
 | N6 | 待实施 | Rust 契约判定和证据失效 |
 | N7 | 待实施 | 八角色及独立下游 |
 | N8 | 待实施 | 隔离构建与综合回归 |
@@ -121,3 +121,11 @@ N3 提交 [149e7a1](https://github.com/le-monde-bleu/tinkertoy-rs/commit/149e7a1
 每平台 56 个用例、52 种不同配置，覆盖 24 对队列与栈分配器。两个平台共 112 个原生 Lifecycle 镜像、46 个 SDK 对照、76 个既有原生镜像、22 次预期编译拒绝。16 个 ELF 的 96 次受控回收均通过。18 组 59 条历史回归、46 项历史和 8 项新增 Miri 通过。ARM 默认配置相对 SDK full 减少 4 B Flash，静态 RAM 和栈水位不变。相对普通 SDK 的 MSP 水位增加 360 B，不能忽略完整保护的成本。
 
 保留 R34 准入与历史配对证据的区别。N5 再迁移 Sampler 和 Edge 的异步所有权，当前结果不授权省略任何保护。
+
+## N5　异步资源契约与闭环
+
+N4 [e01e6ff](https://github.com/le-monde-bleu/tinkertoy-rs/commit/e01e6ff60c3a042ec757175ab5ac9e2bc78ecffa) 已推送。两套原生系统复用 Assemble，Sampler 使用原 Endpoint，Edge 使用原 Lane 和 Channel。Rust 类型约束匹配协议与对端，保留各运行时检查。另为单请求设备提供 RequestDomain 组装库，避免将单请求模型强加到共享串行端点。
+
+[实验报告](N5.md) · [归档](../../results/native/n5/) · [安全边界](INVARIANTS.md)。N1 的 128 个双端候选中，112 个合法原生镜像与 112 个旧 SDK full 镜像逐条比对业务响应，16 个不合法候选及 14 个额外声明负例按预期拒绝。Q/T/E 强对照均通过。历史编译及测量存在共享文件依赖，修正运行顺序后 18 组 59 条命令通过。重建复核 N3、N4 共 188 个原生镜像。Miri 通过 46 项历史测试和 7 项新增测试，包含 R32 E1–E8。归档离线复核通过。
+
+全部同配置 ARM 对照的 Flash、静态 RAM、MSP 和任务栈水位相同。IA-32 各对的 .text、.data、.bss 大小相同，.rodata 主要受源码路径影响。以上结果限定于同保护集合。N6 再核验契约决策和证据失效，不将对端声明当作实际停写。

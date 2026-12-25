@@ -37,9 +37,27 @@ fn main() {
     let role = name.strip_prefix("image-").expect("expected image-<role>");
     assert!(matches!(
         role,
-        "pipeline" | "monitor" | "actuator" | "lifecycle"
+        "pipeline" | "monitor" | "actuator" | "lifecycle" | "sampler" | "edge"
     ));
     println!("cargo:rustc-cfg={role}");
+    if matches!(role, "sampler" | "edge") {
+        println!("cargo:rustc-cfg=app_{role}");
+        println!("cargo:rustc-cfg=route_interaction");
+        println!("cargo:rustc-check-cfg=cfg(feature, values(\"one-shot\",\"draining\",\"single-peer\",\"drain-peer\",\"private\",\"one-buffer\"))");
+        for (flag, feature, default_on) in [
+            ("edge_dual", "ONE_CLIENT", true),
+            ("edge_preempt", "COOPERATIVE", true),
+            ("edge_shift", "SHIFT", false),
+            ("edge_external", "EXTERNAL", false),
+        ] {
+            println!("cargo:rustc-check-cfg=cfg({flag})");
+            if role == "edge"
+                && (env::var_os(format!("CARGO_FEATURE_{feature}")).is_some() != default_on)
+            {
+                println!("cargo:rustc-cfg={flag}");
+            }
+        }
+    }
     println!("cargo:rustc-check-cfg=cfg(heap_buddy)");
     println!("cargo:rustc-check-cfg=cfg(feature, values(\"parent-kill\"))");
     if role == "lifecycle" && env::var_os("CARGO_FEATURE_BUDDY_HEAP").is_some() {
