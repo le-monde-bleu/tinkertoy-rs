@@ -1,0 +1,1016 @@
+{
+  "edge/arm/auto": {
+    "assembly": "",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Lane",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "edge_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "edge",
+          "core"
+        ],
+        "location": "type+runtime",
+        "obligation": "loan",
+        "owner": "Channel",
+        "reason": "stop before return; match domain independently of notice"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "arm",
+          "edge"
+        ],
+        "location": "runtime",
+        "obligation": "alarm",
+        "owner": "Edge",
+        "reason": "confirm after restoration and goal match"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "edge/arm/full": {
+    "assembly": "",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Lane",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "edge_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "edge",
+          "core"
+        ],
+        "location": "type+runtime",
+        "obligation": "loan",
+        "owner": "Channel",
+        "reason": "stop before return; match domain independently of notice"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "arm",
+          "edge"
+        ],
+        "location": "runtime",
+        "obligation": "alarm",
+        "owner": "Edge",
+        "reason": "confirm after restoration and goal match"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "edge/arm/manual": {
+    "assembly": "",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Lane",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "edge_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "edge",
+          "core"
+        ],
+        "location": "type+runtime",
+        "obligation": "loan",
+        "owner": "Channel",
+        "reason": "stop before return; match domain independently of notice"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "arm",
+          "edge"
+        ],
+        "location": "runtime",
+        "obligation": "alarm",
+        "owner": "Edge",
+        "reason": "confirm after restoration and goal match"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "edge/ia32/auto": {
+    "assembly": "",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Lane",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "edge_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "edge",
+          "core"
+        ],
+        "location": "type+runtime",
+        "obligation": "loan",
+        "owner": "Channel",
+        "reason": "stop before return; match domain independently of notice"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "ia32",
+          "edge"
+        ],
+        "location": "runtime",
+        "obligation": "alarm",
+        "owner": "Edge",
+        "reason": "confirm after restoration and goal match"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "edge/ia32/full": {
+    "assembly": "",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Lane",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "edge_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "edge",
+          "core"
+        ],
+        "location": "type+runtime",
+        "obligation": "loan",
+        "owner": "Channel",
+        "reason": "stop before return; match domain independently of notice"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "ia32",
+          "edge"
+        ],
+        "location": "runtime",
+        "obligation": "alarm",
+        "owner": "Edge",
+        "reason": "confirm after restoration and goal match"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "edge/ia32/manual": {
+    "assembly": "",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Lane",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "edge_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "edge",
+          "core"
+        ],
+        "location": "type+runtime",
+        "obligation": "loan",
+        "owner": "Channel",
+        "reason": "stop before return; match domain independently of notice"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "ia32",
+          "edge"
+        ],
+        "location": "runtime",
+        "obligation": "alarm",
+        "owner": "Edge",
+        "reason": "confirm after restoration and goal match"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "lifecycle/arm/auto": {
+    "assembly": "\nconst L:usize=4;\nconst PRE:bool=true;\nconst CHECKED:bool=true;\nconst COUNTED:bool=true;\nconst KILL:bool=false;\nconst TICKS:usize=2;\ntype Props=tinkertoy_rs::attributes::Packed;\ntype BookType=FreeList<4>;\ntype Engine=Multi<4,L,PRE,RoundRobin,Lazy<4,L,Levels>,usize,u16>;\ntinkertoy_rs::schedule_profile!(Routes {\n    Create=>Higher,Wake=>Balance,Priority=>Keep,SelfPriority=>Balance,Tick=>Countdown<Standard>,Block=>Standard,Yield=>Standard,Terminate=>Standard,Kill=>Keep\n});\ntype Tasks=Controller<BookType,Constant<8>,4,L,PRE,Assembler<Engine,Routes>,Props>;\nfn tasks()->Tasks {\n    let stacks=Allocator::new(BookType::new(4*SLOT));\n    Tasks::from_fresh(stacks,Engine::fresh(2, RoundRobin, Lazy::new(Levels)).profile())\n}\n",
+    "decisions": [
+      {
+        "action": "omit",
+        "evidence": [
+          "observed_pair",
+          "fifo_peers",
+          "ready_history"
+        ],
+        "location": "assembly",
+        "obligation": "ready",
+        "owner": "Multi",
+        "reason": "pinned built-in under matched R33 history"
+      },
+      {
+        "action": "omit",
+        "evidence": [
+          "observed_pair",
+          "fixed_slots",
+          "book_history"
+        ],
+        "location": "assembly",
+        "obligation": "book",
+        "owner": "Controller",
+        "reason": "pinned built-in under matched R33 history"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "fixed_slots",
+          "lifecycle"
+        ],
+        "location": "runtime",
+        "obligation": "frame",
+        "owner": "port",
+        "reason": "check slot and saved SP before publication"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "lifecycle",
+          "arm"
+        ],
+        "location": "trusted",
+        "obligation": "retire",
+        "owner": "port",
+        "reason": "kernel stack and no restore after exit"
+      }
+    ],
+    "facts": {
+      "book_history": true,
+      "fifo_peers": true,
+      "fixed_slots": true,
+      "observed_pair": true,
+      "ready_history": true
+    },
+    "guards": []
+  },
+  "lifecycle/arm/full": {
+    "assembly": "#[path=\"<ROOT>/components/resource-guards/src/guards.rs\"] mod guards;\nconst L:usize=4;\nconst PRE:bool=true;\nconst CHECKED:bool=true;\nconst COUNTED:bool=true;\nconst KILL:bool=false;\nconst TICKS:usize=2;\ntype Props=tinkertoy_rs::attributes::Packed;\ntype BookType=FreeList<4>;\ntype Engine=Multi<4,L,PRE,RoundRobin,guards::CheckedReady<Lazy<4,L,Levels>,4,L>,usize,u16>;\ntinkertoy_rs::schedule_profile!(Routes {\n    Create=>Higher,Wake=>Balance,Priority=>Keep,SelfPriority=>Balance,Tick=>Countdown<Standard>,Block=>Standard,Yield=>Standard,Terminate=>Standard,Kill=>Keep\n});\ntype Tasks=Controller<guards::CheckedBook<BookType,4>,Constant<8>,4,L,PRE,Assembler<Engine,Routes>,Props>;\nfn tasks()->Tasks {\n    let stacks=Allocator::new(guards::CheckedBook::new(BookType::new(4*SLOT),4*SLOT,8));\n    Tasks::from_fresh(stacks,Engine::fresh(2, RoundRobin, guards::CheckedReady::new(Lazy::new(Levels))).profile())\n}\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "observed_pair",
+          "fifo_peers",
+          "ready_history"
+        ],
+        "location": "runtime",
+        "obligation": "ready",
+        "owner": "Multi",
+        "reason": "explicit guard"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "observed_pair",
+          "fixed_slots",
+          "book_history"
+        ],
+        "location": "runtime",
+        "obligation": "book",
+        "owner": "Controller",
+        "reason": "explicit guard"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "fixed_slots",
+          "lifecycle"
+        ],
+        "location": "runtime",
+        "obligation": "frame",
+        "owner": "port",
+        "reason": "check slot and saved SP before publication"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "lifecycle",
+          "arm"
+        ],
+        "location": "trusted",
+        "obligation": "retire",
+        "owner": "port",
+        "reason": "kernel stack and no restore after exit"
+      }
+    ],
+    "facts": {
+      "book_history": true,
+      "fifo_peers": true,
+      "fixed_slots": true,
+      "observed_pair": true,
+      "ready_history": true
+    },
+    "guards": [
+      "book",
+      "ready"
+    ]
+  },
+  "lifecycle/arm/manual": {
+    "assembly": "#[path=\"<ROOT>/components/resource-guards/src/guards.rs\"] mod guards;\nconst L:usize=4;\nconst PRE:bool=true;\nconst CHECKED:bool=true;\nconst COUNTED:bool=true;\nconst KILL:bool=false;\nconst TICKS:usize=2;\ntype Props=tinkertoy_rs::attributes::Packed;\ntype BookType=FreeList<4>;\ntype Engine=Multi<4,L,PRE,RoundRobin,guards::CheckedReady<Lazy<4,L,Levels>,4,L>,usize,u16>;\ntinkertoy_rs::schedule_profile!(Routes {\n    Create=>Higher,Wake=>Balance,Priority=>Keep,SelfPriority=>Balance,Tick=>Countdown<Standard>,Block=>Standard,Yield=>Standard,Terminate=>Standard,Kill=>Keep\n});\ntype Tasks=Controller<guards::CheckedBook<BookType,4>,Constant<8>,4,L,PRE,Assembler<Engine,Routes>,Props>;\nfn tasks()->Tasks {\n    let stacks=Allocator::new(guards::CheckedBook::new(BookType::new(4*SLOT),4*SLOT,8));\n    Tasks::from_fresh(stacks,Engine::fresh(2, RoundRobin, guards::CheckedReady::new(Lazy::new(Levels))).profile())\n}\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "observed_pair",
+          "fifo_peers",
+          "ready_history"
+        ],
+        "location": "runtime",
+        "obligation": "ready",
+        "owner": "Multi",
+        "reason": "explicit guard"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "observed_pair",
+          "fixed_slots",
+          "book_history"
+        ],
+        "location": "runtime",
+        "obligation": "book",
+        "owner": "Controller",
+        "reason": "explicit guard"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "fixed_slots",
+          "lifecycle"
+        ],
+        "location": "runtime",
+        "obligation": "frame",
+        "owner": "port",
+        "reason": "check slot and saved SP before publication"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "lifecycle",
+          "arm"
+        ],
+        "location": "trusted",
+        "obligation": "retire",
+        "owner": "port",
+        "reason": "kernel stack and no restore after exit"
+      }
+    ],
+    "facts": {
+      "book_history": true,
+      "fifo_peers": true,
+      "fixed_slots": true,
+      "observed_pair": true,
+      "ready_history": true
+    },
+    "guards": [
+      "book",
+      "ready"
+    ]
+  },
+  "lifecycle/ia32/auto": {
+    "assembly": "\nconst L:usize=4;\nconst PRE:bool=true;\nconst CHECKED:bool=true;\nconst COUNTED:bool=true;\nconst KILL:bool=false;\nconst TICKS:usize=2;\ntype Props=tinkertoy_rs::attributes::Packed;\ntype BookType=FreeList<4>;\ntype Engine=Multi<4,L,PRE,RoundRobin,Lazy<4,L,Levels>,usize,u16>;\ntinkertoy_rs::schedule_profile!(Routes {\n    Create=>Higher,Wake=>Balance,Priority=>Keep,SelfPriority=>Balance,Tick=>Countdown<Standard>,Block=>Standard,Yield=>Standard,Terminate=>Standard,Kill=>Keep\n});\ntype Tasks=Controller<BookType,Constant<8>,4,L,PRE,Assembler<Engine,Routes>,Props>;\nfn tasks()->Tasks {\n    let stacks=Allocator::new(BookType::new(4*SLOT));\n    Tasks::from_fresh(stacks,Engine::fresh(2, RoundRobin, Lazy::new(Levels)).profile())\n}\n",
+    "decisions": [
+      {
+        "action": "omit",
+        "evidence": [
+          "observed_pair",
+          "fifo_peers",
+          "ready_history"
+        ],
+        "location": "assembly",
+        "obligation": "ready",
+        "owner": "Multi",
+        "reason": "pinned built-in under matched R33 history"
+      },
+      {
+        "action": "omit",
+        "evidence": [
+          "observed_pair",
+          "fixed_slots",
+          "book_history"
+        ],
+        "location": "assembly",
+        "obligation": "book",
+        "owner": "Controller",
+        "reason": "pinned built-in under matched R33 history"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "fixed_slots",
+          "lifecycle"
+        ],
+        "location": "runtime",
+        "obligation": "frame",
+        "owner": "port",
+        "reason": "check slot and saved SP before publication"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "lifecycle",
+          "ia32"
+        ],
+        "location": "trusted",
+        "obligation": "retire",
+        "owner": "port",
+        "reason": "kernel stack and no restore after exit"
+      }
+    ],
+    "facts": {
+      "book_history": true,
+      "fifo_peers": true,
+      "fixed_slots": true,
+      "observed_pair": true,
+      "ready_history": true
+    },
+    "guards": []
+  },
+  "lifecycle/ia32/full": {
+    "assembly": "#[path=\"<ROOT>/components/resource-guards/src/guards.rs\"] mod guards;\nconst L:usize=4;\nconst PRE:bool=true;\nconst CHECKED:bool=true;\nconst COUNTED:bool=true;\nconst KILL:bool=false;\nconst TICKS:usize=2;\ntype Props=tinkertoy_rs::attributes::Packed;\ntype BookType=FreeList<4>;\ntype Engine=Multi<4,L,PRE,RoundRobin,guards::CheckedReady<Lazy<4,L,Levels>,4,L>,usize,u16>;\ntinkertoy_rs::schedule_profile!(Routes {\n    Create=>Higher,Wake=>Balance,Priority=>Keep,SelfPriority=>Balance,Tick=>Countdown<Standard>,Block=>Standard,Yield=>Standard,Terminate=>Standard,Kill=>Keep\n});\ntype Tasks=Controller<guards::CheckedBook<BookType,4>,Constant<8>,4,L,PRE,Assembler<Engine,Routes>,Props>;\nfn tasks()->Tasks {\n    let stacks=Allocator::new(guards::CheckedBook::new(BookType::new(4*SLOT),4*SLOT,8));\n    Tasks::from_fresh(stacks,Engine::fresh(2, RoundRobin, guards::CheckedReady::new(Lazy::new(Levels))).profile())\n}\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "observed_pair",
+          "fifo_peers",
+          "ready_history"
+        ],
+        "location": "runtime",
+        "obligation": "ready",
+        "owner": "Multi",
+        "reason": "explicit guard"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "observed_pair",
+          "fixed_slots",
+          "book_history"
+        ],
+        "location": "runtime",
+        "obligation": "book",
+        "owner": "Controller",
+        "reason": "explicit guard"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "fixed_slots",
+          "lifecycle"
+        ],
+        "location": "runtime",
+        "obligation": "frame",
+        "owner": "port",
+        "reason": "check slot and saved SP before publication"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "lifecycle",
+          "ia32"
+        ],
+        "location": "trusted",
+        "obligation": "retire",
+        "owner": "port",
+        "reason": "kernel stack and no restore after exit"
+      }
+    ],
+    "facts": {
+      "book_history": true,
+      "fifo_peers": true,
+      "fixed_slots": true,
+      "observed_pair": true,
+      "ready_history": true
+    },
+    "guards": [
+      "book",
+      "ready"
+    ]
+  },
+  "lifecycle/ia32/manual": {
+    "assembly": "#[path=\"<ROOT>/components/resource-guards/src/guards.rs\"] mod guards;\nconst L:usize=4;\nconst PRE:bool=true;\nconst CHECKED:bool=true;\nconst COUNTED:bool=true;\nconst KILL:bool=false;\nconst TICKS:usize=2;\ntype Props=tinkertoy_rs::attributes::Packed;\ntype BookType=FreeList<4>;\ntype Engine=Multi<4,L,PRE,RoundRobin,guards::CheckedReady<Lazy<4,L,Levels>,4,L>,usize,u16>;\ntinkertoy_rs::schedule_profile!(Routes {\n    Create=>Higher,Wake=>Balance,Priority=>Keep,SelfPriority=>Balance,Tick=>Countdown<Standard>,Block=>Standard,Yield=>Standard,Terminate=>Standard,Kill=>Keep\n});\ntype Tasks=Controller<guards::CheckedBook<BookType,4>,Constant<8>,4,L,PRE,Assembler<Engine,Routes>,Props>;\nfn tasks()->Tasks {\n    let stacks=Allocator::new(guards::CheckedBook::new(BookType::new(4*SLOT),4*SLOT,8));\n    Tasks::from_fresh(stacks,Engine::fresh(2, RoundRobin, guards::CheckedReady::new(Lazy::new(Levels))).profile())\n}\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "observed_pair",
+          "fifo_peers",
+          "ready_history"
+        ],
+        "location": "runtime",
+        "obligation": "ready",
+        "owner": "Multi",
+        "reason": "explicit guard"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "observed_pair",
+          "fixed_slots",
+          "book_history"
+        ],
+        "location": "runtime",
+        "obligation": "book",
+        "owner": "Controller",
+        "reason": "explicit guard"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "fixed_slots",
+          "lifecycle"
+        ],
+        "location": "runtime",
+        "obligation": "frame",
+        "owner": "port",
+        "reason": "check slot and saved SP before publication"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "lifecycle",
+          "ia32"
+        ],
+        "location": "trusted",
+        "obligation": "retire",
+        "owner": "port",
+        "reason": "kernel stack and no restore after exit"
+      }
+    ],
+    "facts": {
+      "book_history": true,
+      "fifo_peers": true,
+      "fixed_slots": true,
+      "observed_pair": true,
+      "ready_history": true
+    },
+    "guards": [
+      "book",
+      "ready"
+    ]
+  },
+  "sampler/arm/auto": {
+    "assembly": "type Storage=tinkertoy_rs::modules::Slots;\ntype Link = tinkertoy_rs::interaction::Endpoint<\n    tinkertoy_rs::transfer::Tagged,\n    tinkertoy_rs::request::Ring<tinkertoy_rs::interaction::Message>,\n    true, 2>;\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Endpoint",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "sampler_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "sampler/arm/full": {
+    "assembly": "type Storage=tinkertoy_rs::modules::Slots;\ntype Link = tinkertoy_rs::interaction::Endpoint<\n    tinkertoy_rs::transfer::Tagged,\n    tinkertoy_rs::request::Ring<tinkertoy_rs::interaction::Message>,\n    true, 2>;\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Endpoint",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "sampler_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "sampler/arm/manual": {
+    "assembly": "type Storage=tinkertoy_rs::modules::Slots;\ntype Link = tinkertoy_rs::interaction::Endpoint<\n    tinkertoy_rs::transfer::Tagged,\n    tinkertoy_rs::request::Ring<tinkertoy_rs::interaction::Message>,\n    true, 2>;\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Endpoint",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "sampler_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "sampler/ia32/auto": {
+    "assembly": "type Storage=tinkertoy_rs::modules::Slots;\ntype Link = tinkertoy_rs::interaction::Endpoint<\n    tinkertoy_rs::transfer::Tagged,\n    tinkertoy_rs::request::Ring<tinkertoy_rs::interaction::Message>,\n    true, 2>;\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Endpoint",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "sampler_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "sampler/ia32/full": {
+    "assembly": "type Storage=tinkertoy_rs::modules::Slots;\ntype Link = tinkertoy_rs::interaction::Endpoint<\n    tinkertoy_rs::transfer::Tagged,\n    tinkertoy_rs::request::Ring<tinkertoy_rs::interaction::Message>,\n    true, 2>;\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Endpoint",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "sampler_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  },
+  "sampler/ia32/manual": {
+    "assembly": "type Storage=tinkertoy_rs::modules::Slots;\ntype Link = tinkertoy_rs::interaction::Endpoint<\n    tinkertoy_rs::transfer::Tagged,\n    tinkertoy_rs::request::Ring<tinkertoy_rs::interaction::Message>,\n    true, 2>;\n",
+    "decisions": [
+      {
+        "action": "keep",
+        "evidence": [
+          "Tagged",
+          "Ring"
+        ],
+        "location": "runtime",
+        "obligation": "wire",
+        "owner": "Endpoint",
+        "reason": "match the current request"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "tagged"
+        ],
+        "location": "trusted",
+        "obligation": "producer",
+        "owner": "peer",
+        "reason": "one clean session per boot"
+      },
+      {
+        "action": "keep",
+        "evidence": [
+          "core",
+          "sampler_app"
+        ],
+        "location": "runtime",
+        "obligation": "commit",
+        "owner": "consumer",
+        "reason": "retain on refusal; compare original byte"
+      }
+    ],
+    "facts": {
+      "overlap": true,
+      "serialized": true,
+      "tagged": true
+    },
+    "guards": []
+  }
+}

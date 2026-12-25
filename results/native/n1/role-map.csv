@@ -1,0 +1,42 @@
+role,field,default,choices,native_target
+edge,scheduler,"""preempt""","[""cooperative"", ""preempt""]",Schedule.policy
+edge,clients,2,"[1, 2]",Clients.const
+edge,protocol,"""Tagged""","[""Tagged""]",Protocol.record
+edge,queue,"""Ring""","[""Ring"", ""Shift""]",Transport.queue
+edge,pool,"""slots""","[""slots"", ""external""]",Storage.pool
+edge,backend,absent,external pool path,Cargo dependency + Storage
+lifecycle,memory.heap,"""none""","[""none"", ""free_list"", ""buddy""]",Heap.impl
+lifecycle,memory.allocator,"""free_list""","[""free_list"", ""fixed"", ""fast"", ""bounded"", ""bounded_fast"", ""buddy""]",Controller.allocator
+lifecycle,memory.alignment,"""constant""","[""exact"", ""constant"", ""power_of_two""]",Layout.alignment
+lifecycle,memory.align_bytes,8,"[0, 2, 4, 8, 16, 32, 64]",Layout.bytes
+lifecycle,scheduler.levels,4,"[1, 2, 3, 4]",Multi.levels
+lifecycle,scheduler.queue,"""lazy""","[""linked"", ""fifo"", ""lazy"", ""sparse""]",Multi.queue
+lifecycle,scheduler.retention,"""drop""","[""drop"", ""retain""]",Multi.retention
+lifecycle,scheduler.policy,"""round_robin""","[""round_robin"", ""feedback""]",Schedule.policy
+lifecycle,scheduler.preempt,true,"[true, false]",Multi.preempt
+lifecycle,scheduler.create,"""higher""","[""standard"", ""higher"", ""keep""]",Route.Create
+lifecycle,scheduler.wake,"""balance""","[""standard"", ""balance"", ""keep""]",Route.Wake
+lifecycle,scheduler.priority,"""keep""","[""standard"", ""keep""]",Route.Priority
+lifecycle,scheduler.self_priority,"""balance""","[""standard"", ""balance""]",Route.SelfPriority
+lifecycle,scheduler.tick,"""countdown""","[""ignore"", ""rotate"", ""standard"", ""countdown""]",Route.Tick
+lifecycle,scheduler.quantum,2,"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]",Budget.quantum
+lifecycle,lifecycle.properties,"""packed""","[""none"", ""id"", ""level"", ""fields"", ""wide"", ""packed"", ""state"", ""attributes""]",Task.properties
+lifecycle,lifecycle.initializer,"""checked""","[""frame"", ""checked""]",Task.initializer
+lifecycle,lifecycle.finalizer,"""count""","[""drop"", ""count""]",Task.finalizer
+lifecycle,lifecycle.exit,"""terminate""","[""terminate"", ""kill""]",Controller.exit
+pipeline,registry,"""sparse""","[""dense"", ""sparse""]",Bindings.registry
+pipeline,controller,"""fixed""","[""dynamic"", ""fixed""]",Tasks.controller
+pipeline,scheduler,"""scan""","[""multi"", ""scan""]",Tasks.scheduler
+pipeline,queue,"""circular""","[""shift"", ""circular""]",Inbox.queue
+pipeline,pool,"""bitmap""","[""slots"", ""bitmap""]",Inbox.pool
+pipeline,backends,absent,overrides for second choice,Cargo dependencies + aliases
+monitor,registry,"""full""","[""full"", ""replace""]",Bindings.registry
+actuator,registry,"""full""","[""full"", ""fixed"", ""replace""]",Bindings.registry
+gateway,formatter,"""compact""","[""compact"", ""fmt""]",Formatter.impl
+sampler,protocol,"""Tagged""","[""Tagged"", ""OneShot"", ""Draining""]",Protocol.record
+sampler,queue,"""Ring""","[""Shift"", ""Ring""]",Transport.queue
+sampler,shared,true,"[true, false]",Endpoint.shared
+sampler,buffers,2,"[1, 2]",Endpoint.buffers
+sampler,pool,"""slots""","[""slots"", ""external""]",Storage.pool
+sampler,backend,absent,external pool path,Cargo dependency + Storage
+thermal,scheduler,"""urgent""","[""urgent""]",Urgent.policy

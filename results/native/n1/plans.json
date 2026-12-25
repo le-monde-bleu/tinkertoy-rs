@@ -1,0 +1,1694 @@
+{
+  "actuator/arm": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "arm",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "full",
+        "lifecycle": "service",
+        "provides": "registry",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "registry"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "actuator",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "registry"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "registry": "full",
+      "role": "actuator"
+    },
+    "dependencies": {},
+    "entry": "platforms/arm/actuator.rs",
+    "features": [],
+    "flags": [
+      "app_actuator"
+    ],
+    "linker": "board.ld",
+    "platform": "arm",
+    "role": "actuator",
+    "target": "thumbv7m-none-eabi"
+  },
+  "actuator/ia32": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "ia32",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "full",
+        "lifecycle": "service",
+        "provides": "registry",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "registry"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "actuator",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "registry"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "registry": "full",
+      "role": "actuator"
+    },
+    "dependencies": {},
+    "entry": "platforms/ia32/apps.rs",
+    "features": [],
+    "flags": [
+      "app_actuator",
+      "actuator"
+    ],
+    "linker": "platforms/ia32/link.ld",
+    "platform": "ia32",
+    "role": "actuator",
+    "target": "i686-unknown-linux-gnu"
+  },
+  "edge/arm": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "arm",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": 2,
+        "lifecycle": "service",
+        "provides": "clients",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "clients"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "preempt",
+        "lifecycle": "service",
+        "provides": "scheduler",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "scheduler"
+        ]
+      },
+      {
+        "contracts": [
+          "tag overlapping clients"
+        ],
+        "implementation": "Tagged",
+        "lifecycle": "service",
+        "provides": "protocol",
+        "requires": [
+          "queue",
+          "pool"
+        ],
+        "resources": {
+          "buffers": 2,
+          "shared": true
+        },
+        "state": [
+          "protocol"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "Ring",
+        "lifecycle": "service",
+        "provides": "queue",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "queue"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "slots",
+        "lifecycle": "service",
+        "provides": "pool",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "pool"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "edge",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "clients",
+          "scheduler",
+          "protocol",
+          "queue",
+          "pool"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "clients": 2,
+      "pool": "slots",
+      "protocol": "Tagged",
+      "queue": "Ring",
+      "role": "edge",
+      "scheduler": "preempt"
+    },
+    "dependencies": {
+      "control": "components/control"
+    },
+    "entry": "platforms/arm/edge.rs",
+    "features": [
+      "contracts"
+    ],
+    "flags": [
+      "app_edge",
+      "route_interaction",
+      "edge_preempt",
+      "edge_dual"
+    ],
+    "linker": "board.ld",
+    "platform": "arm",
+    "role": "edge",
+    "target": "thumbv7m-none-eabi"
+  },
+  "edge/ia32": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "ia32",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": 2,
+        "lifecycle": "service",
+        "provides": "clients",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "clients"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "preempt",
+        "lifecycle": "service",
+        "provides": "scheduler",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "scheduler"
+        ]
+      },
+      {
+        "contracts": [
+          "tag overlapping clients"
+        ],
+        "implementation": "Tagged",
+        "lifecycle": "service",
+        "provides": "protocol",
+        "requires": [
+          "queue",
+          "pool"
+        ],
+        "resources": {
+          "buffers": 2,
+          "shared": true
+        },
+        "state": [
+          "protocol"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "Ring",
+        "lifecycle": "service",
+        "provides": "queue",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "queue"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "slots",
+        "lifecycle": "service",
+        "provides": "pool",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "pool"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "edge",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "clients",
+          "scheduler",
+          "protocol",
+          "queue",
+          "pool"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "clients": 2,
+      "pool": "slots",
+      "protocol": "Tagged",
+      "queue": "Ring",
+      "role": "edge",
+      "scheduler": "preempt"
+    },
+    "dependencies": {
+      "control": "components/control"
+    },
+    "entry": "platforms/ia32/apps.rs",
+    "features": [
+      "contracts"
+    ],
+    "flags": [
+      "app_edge",
+      "edge",
+      "route_interaction",
+      "edge_preempt",
+      "edge_dual"
+    ],
+    "linker": "platforms/ia32/link.ld",
+    "platform": "ia32",
+    "role": "edge",
+    "target": "i686-unknown-linux-gnu"
+  },
+  "gateway/arm": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "arm",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "compact",
+        "lifecycle": "service",
+        "provides": "formatter",
+        "requires": [],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "gateway",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "formatter"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "formatter": "compact",
+      "role": "gateway"
+    },
+    "dependencies": {},
+    "entry": "platforms/arm/gateway.rs",
+    "features": [],
+    "flags": [
+      "app_gateway"
+    ],
+    "linker": "board.ld",
+    "platform": "arm",
+    "role": "gateway",
+    "target": "thumbv7m-none-eabi"
+  },
+  "gateway/ia32": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "ia32",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "compact",
+        "lifecycle": "service",
+        "provides": "formatter",
+        "requires": [],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "gateway",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "formatter"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "formatter": "compact",
+      "role": "gateway"
+    },
+    "dependencies": {},
+    "entry": "platforms/ia32/apps.rs",
+    "features": [],
+    "flags": [
+      "app_gateway",
+      "gateway"
+    ],
+    "linker": "platforms/ia32/link.ld",
+    "platform": "ia32",
+    "role": "gateway",
+    "target": "i686-unknown-linux-gnu"
+  },
+  "lifecycle/arm": {
+    "assembly": "\nconst L:usize=4;\nconst PRE:bool=true;\nconst CHECKED:bool=true;\nconst COUNTED:bool=true;\nconst KILL:bool=false;\nconst TICKS:usize=2;\ntype Props=tinkertoy_rs::attributes::Packed;\ntype BookType=FreeList<4>;\ntype Engine=Multi<4,L,PRE,RoundRobin,Lazy<4,L,Levels>,usize,u16>;\ntinkertoy_rs::schedule_profile!(Routes {\n    Create=>Higher,Wake=>Balance,Priority=>Keep,SelfPriority=>Balance,Tick=>Countdown<Standard>,Block=>Standard,Yield=>Standard,Terminate=>Standard,Kill=>Keep\n});\ntype Tasks=Controller<BookType,Constant<8>,4,L,PRE,Assembler<Engine,Routes>,Props>;\nfn tasks()->Tasks {\n    let stacks=Allocator::new(BookType::new(4*SLOT));\n    Tasks::from_fresh(stacks,Engine::fresh(2, RoundRobin, Lazy::new(Levels)).profile())\n}\n",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "arm",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "constant",
+        "lifecycle": "static",
+        "provides": "alignment",
+        "requires": [],
+        "resources": {
+          "multiple": 8
+        },
+        "state": []
+      },
+      {
+        "contracts": [
+          "exclusive until retirement"
+        ],
+        "implementation": "free_list",
+        "lifecycle": "allocate/free",
+        "provides": "allocator",
+        "requires": [
+          "alignment",
+          "machine"
+        ],
+        "resources": {
+          "slot_bytes": 1024,
+          "slots": 4
+        },
+        "state": [
+          "stack blocks"
+        ]
+      },
+      {
+        "contracts": [
+          "only ready tasks"
+        ],
+        "implementation": "lazy",
+        "lifecycle": "drop",
+        "provides": "queue",
+        "requires": [],
+        "resources": {
+          "heap": false,
+          "levels": 4
+        },
+        "state": [
+          "ready ids"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "higher",
+        "lifecycle": "dispatch",
+        "provides": "create",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "balance",
+        "lifecycle": "dispatch",
+        "provides": "wake",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "countdown",
+        "lifecycle": "dispatch",
+        "provides": "tick",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "keep",
+        "lifecycle": "dispatch",
+        "provides": "priority",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "balance",
+        "lifecycle": "dispatch",
+        "provides": "self_priority",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [
+          "unique running task"
+        ],
+        "implementation": "round_robin",
+        "lifecycle": "dispatch",
+        "provides": "scheduler",
+        "requires": [
+          "create",
+          "wake",
+          "tick",
+          "priority",
+          "self_priority"
+        ],
+        "resources": {
+          "preempt": true,
+          "quantum": 2
+        },
+        "state": [
+          "running",
+          "rank",
+          "budget"
+        ]
+      },
+      {
+        "contracts": [
+          "scheduler owns rank"
+        ],
+        "implementation": "packed",
+        "lifecycle": "mirror",
+        "provides": "properties",
+        "requires": [
+          "scheduler"
+        ],
+        "resources": {},
+        "state": [
+          "task metadata"
+        ]
+      },
+      {
+        "contracts": [
+          "rollback before publish"
+        ],
+        "implementation": "checked",
+        "lifecycle": "create",
+        "provides": "initializer",
+        "requires": [
+          "properties",
+          "allocator"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [
+          "once after removal"
+        ],
+        "implementation": "count",
+        "lifecycle": "retire",
+        "provides": "finalizer",
+        "requires": [
+          "properties"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [
+          "vacant before free"
+        ],
+        "implementation": "terminate",
+        "lifecycle": "create/retire",
+        "provides": "controller",
+        "requires": [
+          "initializer",
+          "finalizer",
+          "scheduler"
+        ],
+        "resources": {},
+        "state": [
+          "live slots"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "lifecycle",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "controller"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "dependencies": {},
+    "entry": "platforms/arm/configured.rs",
+    "features": [],
+    "flags": [
+      "app_lifecycle"
+    ],
+    "linker": "board.ld",
+    "platform": "arm",
+    "role": "lifecycle",
+    "target": "thumbv7m-none-eabi"
+  },
+  "lifecycle/ia32": {
+    "assembly": "\nconst L:usize=4;\nconst PRE:bool=true;\nconst CHECKED:bool=true;\nconst COUNTED:bool=true;\nconst KILL:bool=false;\nconst TICKS:usize=2;\ntype Props=tinkertoy_rs::attributes::Packed;\ntype BookType=FreeList<4>;\ntype Engine=Multi<4,L,PRE,RoundRobin,Lazy<4,L,Levels>,usize,u16>;\ntinkertoy_rs::schedule_profile!(Routes {\n    Create=>Higher,Wake=>Balance,Priority=>Keep,SelfPriority=>Balance,Tick=>Countdown<Standard>,Block=>Standard,Yield=>Standard,Terminate=>Standard,Kill=>Keep\n});\ntype Tasks=Controller<BookType,Constant<8>,4,L,PRE,Assembler<Engine,Routes>,Props>;\nfn tasks()->Tasks {\n    let stacks=Allocator::new(BookType::new(4*SLOT));\n    Tasks::from_fresh(stacks,Engine::fresh(2, RoundRobin, Lazy::new(Levels)).profile())\n}\n",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "ia32",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "constant",
+        "lifecycle": "static",
+        "provides": "alignment",
+        "requires": [],
+        "resources": {
+          "multiple": 8
+        },
+        "state": []
+      },
+      {
+        "contracts": [
+          "exclusive until retirement"
+        ],
+        "implementation": "free_list",
+        "lifecycle": "allocate/free",
+        "provides": "allocator",
+        "requires": [
+          "alignment",
+          "machine"
+        ],
+        "resources": {
+          "slot_bytes": 4096,
+          "slots": 4
+        },
+        "state": [
+          "stack blocks"
+        ]
+      },
+      {
+        "contracts": [
+          "only ready tasks"
+        ],
+        "implementation": "lazy",
+        "lifecycle": "drop",
+        "provides": "queue",
+        "requires": [],
+        "resources": {
+          "heap": false,
+          "levels": 4
+        },
+        "state": [
+          "ready ids"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "higher",
+        "lifecycle": "dispatch",
+        "provides": "create",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "balance",
+        "lifecycle": "dispatch",
+        "provides": "wake",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "countdown",
+        "lifecycle": "dispatch",
+        "provides": "tick",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "keep",
+        "lifecycle": "dispatch",
+        "provides": "priority",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [],
+        "implementation": "balance",
+        "lifecycle": "dispatch",
+        "provides": "self_priority",
+        "requires": [
+          "queue"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [
+          "unique running task"
+        ],
+        "implementation": "round_robin",
+        "lifecycle": "dispatch",
+        "provides": "scheduler",
+        "requires": [
+          "create",
+          "wake",
+          "tick",
+          "priority",
+          "self_priority"
+        ],
+        "resources": {
+          "preempt": true,
+          "quantum": 2
+        },
+        "state": [
+          "running",
+          "rank",
+          "budget"
+        ]
+      },
+      {
+        "contracts": [
+          "scheduler owns rank"
+        ],
+        "implementation": "packed",
+        "lifecycle": "mirror",
+        "provides": "properties",
+        "requires": [
+          "scheduler"
+        ],
+        "resources": {},
+        "state": [
+          "task metadata"
+        ]
+      },
+      {
+        "contracts": [
+          "rollback before publish"
+        ],
+        "implementation": "checked",
+        "lifecycle": "create",
+        "provides": "initializer",
+        "requires": [
+          "properties",
+          "allocator"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [
+          "once after removal"
+        ],
+        "implementation": "count",
+        "lifecycle": "retire",
+        "provides": "finalizer",
+        "requires": [
+          "properties"
+        ],
+        "resources": {},
+        "state": []
+      },
+      {
+        "contracts": [
+          "vacant before free"
+        ],
+        "implementation": "terminate",
+        "lifecycle": "create/retire",
+        "provides": "controller",
+        "requires": [
+          "initializer",
+          "finalizer",
+          "scheduler"
+        ],
+        "resources": {},
+        "state": [
+          "live slots"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "lifecycle",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "controller"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "dependencies": {},
+    "entry": "platforms/ia32/configured.rs",
+    "features": [],
+    "flags": [
+      "app_lifecycle",
+      "lifecycle"
+    ],
+    "linker": "platforms/ia32/link.ld",
+    "platform": "ia32",
+    "role": "lifecycle",
+    "target": "i686-unknown-linux-gnu"
+  },
+  "monitor/arm": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "arm",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "full",
+        "lifecycle": "service",
+        "provides": "registry",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "registry"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "monitor",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "registry"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "registry": "full",
+      "role": "monitor"
+    },
+    "dependencies": {},
+    "entry": "platforms/arm/sensor.rs",
+    "features": [],
+    "flags": [
+      "app_monitor"
+    ],
+    "linker": "board.ld",
+    "platform": "arm",
+    "role": "monitor",
+    "target": "thumbv7m-none-eabi"
+  },
+  "monitor/ia32": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "ia32",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "full",
+        "lifecycle": "service",
+        "provides": "registry",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "registry"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "monitor",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "registry"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "registry": "full",
+      "role": "monitor"
+    },
+    "dependencies": {},
+    "entry": "platforms/ia32/apps.rs",
+    "features": [],
+    "flags": [
+      "app_monitor",
+      "monitor"
+    ],
+    "linker": "platforms/ia32/link.ld",
+    "platform": "ia32",
+    "role": "monitor",
+    "target": "i686-unknown-linux-gnu"
+  },
+  "pipeline/arm": {
+    "assembly": "fn pipeline()->u8{application::run::<table::Sparse,fifo::Circular<tinkertoy_rs::modules::Job,2>,pool::Bitmap<2>,fixed::Fixed<scan::Scan>>()}\n",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "arm",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "sparse",
+        "lifecycle": "service",
+        "provides": "registry",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "registry"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "fixed",
+        "lifecycle": "service",
+        "provides": "controller",
+        "requires": [
+          "scheduler"
+        ],
+        "resources": {},
+        "state": [
+          "controller"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "scan",
+        "lifecycle": "service",
+        "provides": "scheduler",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "scheduler"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "circular",
+        "lifecycle": "service",
+        "provides": "queue",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "queue"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "bitmap",
+        "lifecycle": "service",
+        "provides": "pool",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "pool"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "pipeline",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "registry",
+          "controller",
+          "scheduler",
+          "queue",
+          "pool"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "controller": "fixed",
+      "pool": "bitmap",
+      "queue": "circular",
+      "registry": "sparse",
+      "role": "pipeline",
+      "scheduler": "scan"
+    },
+    "dependencies": {
+      "fifo": "components/fifo",
+      "fixed": "components/fixed",
+      "pool": "components/pool",
+      "scan": "components/scan",
+      "table": "components/table"
+    },
+    "entry": "platforms/arm/pipeline.rs",
+    "features": [],
+    "flags": [
+      "app_pipeline"
+    ],
+    "linker": "board.ld",
+    "platform": "arm",
+    "role": "pipeline",
+    "target": "thumbv7m-none-eabi"
+  },
+  "pipeline/ia32": {
+    "assembly": "fn pipeline()->u8{application::run::<table::Sparse,fifo::Circular<tinkertoy_rs::modules::Job,2>,pool::Bitmap<2>,fixed::Fixed<scan::Scan>>()}\n",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "ia32",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "sparse",
+        "lifecycle": "service",
+        "provides": "registry",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "registry"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "fixed",
+        "lifecycle": "service",
+        "provides": "controller",
+        "requires": [
+          "scheduler"
+        ],
+        "resources": {},
+        "state": [
+          "controller"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "scan",
+        "lifecycle": "service",
+        "provides": "scheduler",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "scheduler"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "circular",
+        "lifecycle": "service",
+        "provides": "queue",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "queue"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "bitmap",
+        "lifecycle": "service",
+        "provides": "pool",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "pool"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "pipeline",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "registry",
+          "controller",
+          "scheduler",
+          "queue",
+          "pool"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "controller": "fixed",
+      "pool": "bitmap",
+      "queue": "circular",
+      "registry": "sparse",
+      "role": "pipeline",
+      "scheduler": "scan"
+    },
+    "dependencies": {
+      "fifo": "components/fifo",
+      "fixed": "components/fixed",
+      "pool": "components/pool",
+      "scan": "components/scan",
+      "table": "components/table"
+    },
+    "entry": "platforms/ia32/apps.rs",
+    "features": [],
+    "flags": [
+      "app_pipeline",
+      "pipeline"
+    ],
+    "linker": "platforms/ia32/link.ld",
+    "platform": "ia32",
+    "role": "pipeline",
+    "target": "i686-unknown-linux-gnu"
+  },
+  "sampler/arm": {
+    "assembly": "type Storage=tinkertoy_rs::modules::Slots;\ntype Link = tinkertoy_rs::interaction::Endpoint<\n    tinkertoy_rs::transfer::Tagged,\n    tinkertoy_rs::request::Ring<tinkertoy_rs::interaction::Message>,\n    true, 2>;\n",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "arm",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "Ring",
+        "lifecycle": "service",
+        "provides": "queue",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "queue"
+        ]
+      },
+      {
+        "contracts": [
+          "tag overlapping clients"
+        ],
+        "implementation": "Tagged",
+        "lifecycle": "service",
+        "provides": "protocol",
+        "requires": [
+          "queue",
+          "pool"
+        ],
+        "resources": {
+          "buffers": 2,
+          "shared": true
+        },
+        "state": [
+          "protocol"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "slots",
+        "lifecycle": "service",
+        "provides": "pool",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "pool"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "sampler",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "queue",
+          "protocol",
+          "pool"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "buffers": 2,
+      "pool": "slots",
+      "protocol": "Tagged",
+      "queue": "Ring",
+      "role": "sampler",
+      "shared": true
+    },
+    "dependencies": {},
+    "entry": "platforms/arm/sampler.rs",
+    "features": [
+      "contracts"
+    ],
+    "flags": [
+      "app_sampler",
+      "route_interaction"
+    ],
+    "linker": "board.ld",
+    "platform": "arm",
+    "role": "sampler",
+    "target": "thumbv7m-none-eabi"
+  },
+  "sampler/ia32": {
+    "assembly": "type Storage=tinkertoy_rs::modules::Slots;\ntype Link = tinkertoy_rs::interaction::Endpoint<\n    tinkertoy_rs::transfer::Tagged,\n    tinkertoy_rs::request::Ring<tinkertoy_rs::interaction::Message>,\n    true, 2>;\n",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "ia32",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "Ring",
+        "lifecycle": "service",
+        "provides": "queue",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "queue"
+        ]
+      },
+      {
+        "contracts": [
+          "tag overlapping clients"
+        ],
+        "implementation": "Tagged",
+        "lifecycle": "service",
+        "provides": "protocol",
+        "requires": [
+          "queue",
+          "pool"
+        ],
+        "resources": {
+          "buffers": 2,
+          "shared": true
+        },
+        "state": [
+          "protocol"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "slots",
+        "lifecycle": "service",
+        "provides": "pool",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "pool"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "sampler",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "queue",
+          "protocol",
+          "pool"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "buffers": 2,
+      "pool": "slots",
+      "protocol": "Tagged",
+      "queue": "Ring",
+      "role": "sampler",
+      "shared": true
+    },
+    "dependencies": {},
+    "entry": "platforms/ia32/apps.rs",
+    "features": [
+      "contracts"
+    ],
+    "flags": [
+      "app_sampler",
+      "sampler",
+      "route_interaction"
+    ],
+    "linker": "platforms/ia32/link.ld",
+    "platform": "ia32",
+    "role": "sampler",
+    "target": "i686-unknown-linux-gnu"
+  },
+  "thermal/arm": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "arm",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "urgent",
+        "lifecycle": "service",
+        "provides": "scheduler",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "scheduler"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "thermal",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "scheduler"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "role": "thermal",
+      "scheduler": "urgent"
+    },
+    "dependencies": {
+      "urgent": "components/urgent"
+    },
+    "entry": "platforms/arm/thermal.rs",
+    "features": [],
+    "flags": [
+      "app_thermal",
+      "route_fixed"
+    ],
+    "linker": "board.ld",
+    "platform": "arm",
+    "role": "thermal",
+    "target": "thumbv7m-none-eabi"
+  },
+  "thermal/ia32": {
+    "assembly": "",
+    "components": [
+      {
+        "contracts": [
+          "validate saved frame"
+        ],
+        "implementation": "ia32",
+        "lifecycle": "boot",
+        "provides": "machine",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "frames",
+          "interrupts"
+        ]
+      },
+      {
+        "contracts": [
+          "Rust interface"
+        ],
+        "implementation": "urgent",
+        "lifecycle": "service",
+        "provides": "scheduler",
+        "requires": [],
+        "resources": {},
+        "state": [
+          "scheduler"
+        ]
+      },
+      {
+        "contracts": [],
+        "implementation": "thermal",
+        "lifecycle": "run",
+        "provides": "application",
+        "requires": [
+          "machine",
+          "scheduler"
+        ],
+        "resources": {},
+        "state": []
+      }
+    ],
+    "config": {
+      "role": "thermal",
+      "scheduler": "urgent"
+    },
+    "dependencies": {
+      "urgent": "components/urgent"
+    },
+    "entry": "platforms/ia32/apps.rs",
+    "features": [],
+    "flags": [
+      "app_thermal",
+      "thermal",
+      "route_fixed"
+    ],
+    "linker": "platforms/ia32/link.ld",
+    "platform": "ia32",
+    "role": "thermal",
+    "target": "i686-unknown-linux-gnu"
+  }
+}

@@ -1,0 +1,21 @@
+scope,operation,authority,obligations,invalidated_by,source,digest,stage
+async,issue,issuer,S1,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,write,producer,S1 S2,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,cancel,waiter,S2,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,stop,producer,S2,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,give,producer,S1 S2,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,fifo,transport,S3,queue,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,notice,channel,S1 S3,control+queue,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,ready,channel,S1 S2,control+queue,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,pool,storage,S1 S3,storage,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,commit,consumer,S3,control+queue+storage,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+async,ack,Edge,S1 S3,app+control+queue+storage,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5
+ready,admit,Multi,S1 S2,policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4
+ready,choose,Multi,S1 S3,policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4
+ready,withdraw,Multi,S2 S3,policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4
+ready,rotate,Multi,S1 S2,policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4
+stack,reserve,CheckedBook,S2,book,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4
+stack,publish,Tasks,S1 S3,book+controller+policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4
+stack,save,port,S2,book+controller+policy+port+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4
+stack,retire,controller,S1 S2 S3,book+controller+policy+port+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4
+stack,reclaim,CheckedBook,S2 S3,book+controller+policy+port+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4

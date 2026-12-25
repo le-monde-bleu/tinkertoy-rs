@@ -1,0 +1,22 @@
+{
+  "cycle": "dependency cycle: ['application']",
+  "missing": "missing providers: ['unknown']",
+  "ownership": "duplicate provider or state owner",
+  "provider": "duplicate provider or state owner",
+  "{\"align_bytes\": 3}": "memory.align_bytes: expected (0, 2, 4, 8, 16, 32, 64)",
+  "{\"alignment\": \"exact\"}": "memory.align_bytes must be positive exactly for constant",
+  "{\"allocator\": \"Fixed<42>\"}": "memory.allocator: expected ('free_list', 'fixed', 'fast', 'bounded', 'bounded_fast', 'buddy')",
+  "{\"exit\": \"none\"}": "lifecycle.exit: expected ('terminate', 'kill')",
+  "{\"heap\": \"buddy\"}": "only sparse requires a heap",
+  "{\"levels\": 1, \"policy\": \"feedback\"}": "feedback requires multiple levels and a budget",
+  "{\"levels\": true}": "scheduler.levels: expected (1, 2, 3, 4)",
+  "{\"policy\": \"feedback\", \"tick\": \"ignore\", \"quantum\": 0}": "feedback requires multiple levels and a budget",
+  "{\"preempt\": 1}": "scheduler.preempt: expected (True, False)",
+  "{\"properties\": \"unknown\"}": "lifecycle.properties: expected ('none', 'id', 'level', 'fields', 'wide', 'packed', 'state', 'attributes')",
+  "{\"quantum\": 0}": "positive quantum required exactly for standard or countdown",
+  "{\"quantum\": 17}": "scheduler.quantum: expected (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)",
+  "{\"queue\": \"fifo\"}": "scheduler.queue=fifo requires levels=1",
+  "{\"queue\": \"sparse\"}": "only sparse requires a heap",
+  "{\"retention\": \"retain\"}": "retention=retain requires sparse",
+  "{\"tick\": \"rotate\"}": "positive quantum required exactly for standard or countdown"
+}

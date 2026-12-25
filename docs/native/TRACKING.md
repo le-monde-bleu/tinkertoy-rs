@@ -1,0 +1,99 @@
+# Rust 原生构件组装开发追踪
+
+[工程方案](N1-N8.md) · [安全不变量台账](INVARIANTS.md) · [N1 数据](../../results/native/n1/) · [工具](../../tools/native/)
+
+分支 `research/native-assembly` 从 R36 `6ab3f0e` 分出，方案提交 [3163621](https://github.com/le-monde-bleu/tinkertoy-rs/commit/3163621506386b2b7da7b274f1ff823229f87279)。N1 冻结旧路径，未修改运行时代码、SDK 或历史实验内容。新工具属于历史基线实验，后续系统包不能依赖 tools/native。
+
+| 阶段 | 状态 | 验收对象 |
+|---|---|---|
+| N1 | 已完成，保留尺寸与哈希差异 | R36 构建、行为、Python 依赖和契约映射 |
+| N2 | 待实施 | Pipeline 双端无 Python 独立构建与启动 |
+| N3 | 待实施 | 原生接口与外部构件 |
+| N4 | 待实施 | Lifecycle、队列与栈 |
+| N5 | 待实施 | Sampler、Edge 与端点 |
+| N6 | 待实施 | Rust 契约判定和证据失效 |
+| N7 | 待实施 | 八角色及独立下游 |
+| N8 | 待实施 | 隔离构建与综合回归 |
+
+## N1　冻结对象
+
+[toolchain.lock](../../results/native/n1/toolchain.lock) 记录 Git 树、SDK 和链接文件的对象号、19 个固定输入及实测宿主。实现提交 2406e9d，归档提交 6ab3f0e。Windows 11，rustc/Cargo 1.82.0，Python 3.12.7，Node v26.13.1。共用 R36 已有工具链和参考依赖，未复用旧 target 的构建输出。宿主工具版本与摘要是复现实验的前提，锁文件本身不安装工具。
+
+### 两类证据
+
+| 项目 | 本轮结果 | 能支持的结论 |
+|---|---|---|
+| [R36 只读核验](../../tools/r36/verify36.py) | 1,443 项快照、4 张图、测量表复核通过 | 历史数据仍可读。历史 59 条回归、46 项 Miri 未在 N1 全量重跑 |
+| [R34 判定重放](../../tools/r34/policy34.py) | 37 项诊断含 30 项拒绝，70 项来源，192 次选择含 76 次拒绝 | 冻结诊断、证据和必要保护判定。见 [诊断](../../results/paper/r34/diagnostics.csv)、[来源](../../results/paper/r34/pins.csv)、[选择](../../results/paper/r34/selection.csv) |
+| [候选配置](../../results/native/n1/candidates.csv) | 双端 238 个计划请求，222 个通过，16 个按预期拒绝 | 计划级覆盖，包含角色默认值。拒绝均为共享多缓冲缺 Tagged，未将其计作镜像 |
+| [模型负例](../../results/native/n1/negative.json) | 20 项与旧诊断一致 | 16 个配置约束和 4 个图错误，含缺失、环、重复状态归属和提供者冲突 |
+| [本轮测量](../../results/native/n1/baseline.csv)与[交互](../../results/native/n1/traces.json) | ARM QEMU 和 IA-32 v86 各 17 次构建和启动通过 | 八角色默认各一次，三契约角色再各测 full、auto、manual。只代表选定输入，未测真机或统计性时延 |
+
+### Python 依赖审计
+
+[逐文件表](../../results/native/n1/python.csv)取 R36 Git 树的 169 个 Python 文件，含 SDK 4、tools 164、根目录 check.py 1。以 AST 记录静态导入，other_imports 同时含本地和第三方模块，不等于安装列表。以 SDK 实际调用路径划定构建边界，未声称穷尽动态导入。N1 新增脚本不参与 R36 计数。
+
+| 命令或模块 | 实际责任 | 迁移决策 |
+|---|---|---|
+| [compose.py](../../sdk/compose.py) | new 创建包，build 创建临时 workspace、依赖、cfg、features、ASSEMBLY 和 cargo rustc 命令。run 另启动模拟器 | 固定系统包与 Rust 构造函数替代临时包。目标配置和 build.rs 仅传链接要求，模拟器独立 |
+| [catalog.py](../../sdk/catalog.py) | tomllib、字段及外部依赖路径验证、入口与实现选择 | 依赖写进 Cargo，选择写进 system.rs。路径覆盖与选项合法性分开测试 |
+| [component_model.py](../../sdk/component_model.py) | 提供者图、所有者、互斥条件、Lifecycle 源码生成 | 类型边、私有状态、构造前断言。复杂图校验保留在主机一侧 |
+| [resource_contracts.py](../../sdk/resource_contracts.py) | 指定 --contracts 时才导入。匹配来源、对端和证据，决定保护 | 见台账。契约库启用和 SDK 证据检查是两个开关 |
+| [build.py](../../tools/build.py)、[ia32.py](../../tools/ia32.py) | 其他历史构建入口，包含示例、实验 flags、C 对照及裸机链接参数 | 提取必要目标参数。不可让新 Cargo 工程间接调用它们 |
+| 其余 163 个非 SDK 文件 | 在所查 SDK 构建链之外，包含其他构建、回归、历史对照、模拟器及绘图 | 保留实验用途，N8 通过无解释器隔离环境正向验证 |
+
+默认 SDK 的 Python 闭包为前三个模块，契约模式增加第四个。四个模块只导入标准库和本地 SDK，tomllib 需要 Python 3.11 或更新。目标镜像不含 Python。IA-32 模拟需要 Node、v86 和 BIOS，ARM 用 QEMU，ELF 测量用 pyelftools，旧图表复核用 Matplotlib。GCC、Zig 和 C++ tar 属历史依赖锁，不能据此认定全部为普通 SDK 构建必需。
+
+### 构件映射与默认值
+
+[role-map.csv](../../results/native/n1/role-map.csv)逐项列出 38 个按角色计数的字段和 3 个条件路径字段。role 本身由系统包选择。native_target 是拟迁移位置。[plans.json](../../results/native/n1/plans.json)保留 16 个默认计划的依赖、目标、真实 cfg、生成文本、提供者、生命周期及资源。下表候选数按每平台计算。
+
+| 角色 | 默认接线 | 候选 | 后续入口 |
+|---|---|---:|---|
+| Pipeline | sparse、fixed、scan、circular、bitmap | 32 | N2 直接调用 application::run，N3 替换类型 |
+| Monitor / Actuator | full，分别可换 replace 或 fixed/replace | 2 / 3 | N3 事件绑定 |
+| Lifecycle | 四级 lazy、轮转、抢占、两拍、FreeList、checked、count、terminate | 15 | N4 采用 model21 的命名样本，非全笛卡尔积 |
+| Sampler | Tagged、Ring、共享两缓冲、slots | 48，拒绝 8 | N5 静态协议与端点 |
+| Edge | 双客户、抢占、Tagged、Ring、slots | 16 | N5 Channel 与 control |
+| Gateway / Thermal | compact / urgent | 2 / 1 | N7 格式化与紧急调度 |
+
+Pipeline、Sampler、Lifecycle 当前依赖生成的 assembly.rs。其他五个默认配置通过入口、cfg、依赖和 features 接线。Pipeline 的 backends 仅允许映射到各维第二选项。Sampler 和 Edge 的 external 要求 backend 指向提供 Storage 的包，候选实验使用 SDK 的 pool 模板。普通配置验证包存在不能代替实例化编译。
+
+### 资源数据与路径控制
+
+单位 B。ARM 为 Flash / 非栈静态 RAM，IA-32 为 PT_LOAD 文件量 / 内存映像。峰值列来自本轮 ARM RAM 填充值变化的水位，分列内核 / 最大单任务，不等价于联合峰值或栈界证明。IA-32 活动栈未测。
+
+| 默认角色 | ARM | ARM 水位 | IA-32 |
+|---|---:|---:|---:|
+| Pipeline | 12453 / 88 | 104 / 288 | 11977 / 42833 |
+| Monitor | 5906 / 88 | 176 / 280 | 7766 / 38702 |
+| Actuator | 5464 / 88 | 104 / 184 | 4627 / 35571 |
+| Gateway | 7504 / 120 | 376 / 256 | 6344 / 49604 |
+| Lifecycle | 9858 / 280 | 820 / 128 | 15445 / 58861 |
+| Sampler | 2875 / 64 | 104 / 96 | 4496 / 35420 |
+| Edge | 3672 / 32 | 48 / 416 | 5695 / 36587 |
+| Thermal | 4896 / 40 | 96 / 176 | 4215 / 35111 |
+
+[路径实验](../../results/native/n1/paths.csv)取历史 [platforms](../../results/paper/r36/rebuild/regression/platforms/matrix.csv) 和 [model](../../results/paper/r36/rebuild/regression/model/summary.csv) 中可直接匹配的六角色，另构建 12 次，仅测量未启动。初始两项尺寸同时相同 5/12。将源码路径映射至历史 clean0036 前缀，IA-32 每镜像出现 5–9 次该前缀，两项尺寸同时相同提高到 10/12。Gateway 仍有 ARM 文件量 +4，IA-32 文件量和映像均 −4。两组完整 ELF 哈希均为 0/12 一致，剩余差异未归因。N2 必须同路径、同优化、同输入配对，比较加载段和行为，不能直接拿历史绝对值算收益。
+
+### 复现与问题处理
+
+Windows 从仓库根目录运行。该工作树的 .emu、target 下的 node_modules、QEMU、GCC、cc26、ref 通过目录联接共享 contracts 工作树，按只读依赖使用，勿在其中原地安装或清理。另复制 ia32 的 package.json、package-lock.json、seabios.bin、policies.json。其他机器按 inputs.json 提供相同依赖。首次核验因自动 CRLF 转换使 design.sha256 字节变化而停止。三个摘要文件按 Git 原字节核对并恢复，以 .gitattributes 为历史摘要固定 LF，未重算旧摘要。Lifecycle 的保护器生成路径用 <ROOT> 归档。编译存在旧未使用导入、函数与模拟器时钟警告，未改变判定。
+
+先用第一条检查已归档记录。重采集应在单独副本执行，freeze、boot、paths 会覆盖当前副本的 N1 数据。每次构建独立使用临时 Cargo 目录，计时和 ELF 摘要可能漂移。比较差异后才可执行最后一条以生成新清单。
+
+```powershell
+python -B tools/native/verify.py
+$env:PYTHONUTF8 = "1"
+$env:PYTHONDONTWRITEBYTECODE = "1"
+$env:CARGO_INCREMENTAL = "0"
+$env:CARGO_NET_OFFLINE = "true"
+python -B tools/r36/verify36.py
+python -B tools/r34/policy34.py
+python -B tools/native/freeze.py
+python -B tools/native/boot.py
+python -B tools/native/paths.py
+python -B tools/native/verify.py --live --seal
+```
+
+N2 入口为 Pipeline。验收 0x2a 及 ARM 头帧，独立工作区、无 Python、无 ASSEMBLY、无旧 target。冻结本轮程序行为及测量口径，保留旧工具作为实验对照。

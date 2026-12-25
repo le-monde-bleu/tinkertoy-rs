@@ -1,0 +1,71 @@
+{
+  "cargo": "cargo 1.82.0 (8f40fc59f 2024-08-21)",
+  "commit": "6ab3f0e4372546619b2c816e57063401ff15431b",
+  "environment": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "Windows-11-10.0.26300-SP0",
+  "ia32_env": {
+    "CARGO_TARGET_I686_UNKNOWN_LINUX_GNU_RUSTFLAGS": "-Crelocation-model=static -Ctarget-feature=-sse,-sse2"
+  },
+  "ia32_flags": [
+    "-Clinker=rust-lld",
+    "-Clinker-flavor=ld.lld",
+    "-Crelocation-model=static",
+    "-Ctarget-feature=-sse,-sse2"
+  ],
+  "implementation": "2406e9d7daecbd7908952d13e3b70be5c831fac7",
+  "inputs": {
+    ".emu/elftools/__init__.py": "d8a071e9e68576ceab6ed200c5f4718119f7d61ee0fae337a867b095f1d5c5d9",
+    "target/cc26/ziglang/zig.exe": "2e44af5bbf7a72ef8cbdae370284687c95d65a19affa469d2ad0364d905b8e84",
+    "target/ia32/node_modules/v86/build/libv86.mjs": "65891be1bf55be4f6d77e29e0aedd3c661c723916063620b14432d321cbba1c9",
+    "target/ia32/node_modules/v86/build/v86.wasm": "89743e8a7cceb91f8a702b0bd84b975711e7feacff7803f577cde3cb4087502a",
+    "target/ia32/node_modules/v86/package.json": "eda2afb6dca6cd1eca2fdb92a9944f215e4d9318c8671d38f062db7ff7dd8cbd",
+    "target/ia32/package-lock.json": "fc7918313d2af6278558db6184d12913a52a4117e7ef7f50703f46729e26abd3",
+    "target/ia32/seabios.bin": "73e3f359102e3a9982c35fce98eb7cd08f18303ac7f1ba6ebfbe6cdc1c244d98",
+    "target/ref/Architecture.tar": "bf5f77b37d5232773148c6d51b8d0a99eed6ca8c77fb1eea6c1a7211c5c09bee",
+    "target/ref/EmulationController.tar": "9529647da0fd4aea241b523ae0aa4accca69c67174e68de063045dd2cb4e0b7a",
+    "target/ref/Execution.tar": "0ffdb5a07d5bc9b80b29bb66210659d919ec1ba28a507df4771276b7b2a63dc3",
+    "target/ref/Kernel-Actuator.tar": "04bc08a9e47023cc8657df12039e24ed296df16aa87c162cf89d5547a1eecbf9",
+    "target/ref/Kernel-Gateway.tar": "965ab5dab8352488eb5a8b2bc98f01e6646b9f7a85af30d273ab358aa2c425b6",
+    "target/ref/Kernel-Moisture.tar": "cad739e32f41193256e356c38e1a08d385ceb800c6bab0d46d6475fb13eb75bd",
+    "target/ref/MemoryAllocator.tar": "291db7e4c62de2cc2b11f38fc9e032c0d6731d0b9a12da3ed61d5db8b69cad8f",
+    "target/ref/Runtime.tar": "c1e9882acc2b66cbea9d9b6872d1492c0406119c36d8bc83765e9ed20f880345",
+    "target/ref/Scheduler.tar": "9ba757706f07a55977f97815be99546aa7f7d06674309e7ab11f83e24fa0d5ea",
+    "target/ref/TinkerLibrary.tar": "58cd72a26a183a237bde711e55a885f448d6c094bf3aaf5ba4c52b243afff02c",
+    "target/xpack-arm-none-eabi-gcc-11.3.1-1.1/bin/arm-none-eabi-g++.exe": "b2163766a90f493019488295ecbc9362bcbbc6fddbb33c3efb96810f7389214a",
+    "target/xpack-qemu-arm-9.2.4-1/bin/qemu-system-arm.exe": "38d59e1ce107df1ab45d41b18bc33477c53843611a3182a5e5b4bc11762c2770"
+  },
+  "node": "v26.13.1",
+  "profile": {
+    "codegen-units": 1,
+    "lto": true,
+    "opt-level": "s",
+    "panic": "abort"
+  },
+  "python": "3.12.7",
+  "rust": "rustc 1.82.0 (f6e511eec 2024-10-15)\nbinary: rustc\ncommit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14\ncommit-date: 2024-10-15\nhost: x86_64-pc-windows-msvc\nrelease: 1.82.0\nLLVM version: 19.1.1",
+  "sdk_blobs": [
+    "100644 blob 50051130fcb35117c7cdb5b95cc3e1eb93000238\tCargo.lock",
+    "100644 blob 590dbca48666db5b2dbdb9a60b221ff22dd3fa64\tCargo.toml",
+    "100644 blob ffd29705ef9eac89ac0d98240d38d20824b3097f\tboard.ld",
+    "100644 blob 39787e77753beb339b1364e2c58112ed3dabcc42\tplatforms/ia32/link.ld",
+    "100644 blob ddc2c484c82881dd777d23f19d594cdbc4ba3329\tsdk/catalog.py",
+    "100644 blob 04717121be907926da3d18be72b095821289ecb0\tsdk/component_model.py",
+    "100644 blob 3d3218cb42f0eef06fb75189a5cee11a05446a27\tsdk/compose.py",
+    "100644 blob ed81357829c44b7cd7d33df78608131abffc30f0\tsdk/contract_evidence.json",
+    "100644 blob 78a92c31c9a71cb0c39e284ebe43033e97a1f984\tsdk/extensions/bitmap.rs",
+    "100644 blob df31d0e4b651bfcdfd8fc37afa56c41ca470a168\tsdk/extensions/peak.rs",
+    "100644 blob b4e158cd2f2f329177470708bc480036abbfd91f\tsdk/resource_contracts.py",
+    "100644 blob bd6946661aa0b5515677bd903327ca13b8e37644\tsdk/templates/pool.rs"
+  ],
+  "sdk_command": "cargo rustc --offline --target-dir <fresh> --target <target> --release --bin iot-image -- -Aunexpected_cfgs <cfg> <arch_flags> -Clink-arg=-T<linker>",
+  "targets": [
+    "i686-unknown-linux-gnu",
+    "thumbv7m-none-eabi",
+    "x86_64-pc-windows-msvc"
+  ],
+  "tree": "9d207443514c31dad6ddb2ace4a72d6d4ca080fa"
+}

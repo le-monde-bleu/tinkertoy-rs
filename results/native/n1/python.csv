@@ -1,0 +1,170 @@
+file,responsibility,stdlib,other_imports
+check.py,outside-sdk,pathlib struct sys,elftools unicorn
+sdk/catalog.py,build:config,json os pathlib re tomllib,component_model
+sdk/component_model.py,build:graph,pathlib,
+sdk/compose.py,build:driver,argparse json os pathlib re shutil subprocess sys tempfile,catalog resource_contracts
+sdk/resource_contracts.py,contracts:optional,hashlib json pathlib tomllib,component_model
+tools/acceptance/applications.py,outside-sdk,json pathlib shutil subprocess sys,measure uart_trials
+tools/acceptance/run.py,outside-sdk,hashlib io json pathlib shutil subprocess sys tarfile time zipfile,board measure stage
+tools/acceptance/verify.py,outside-sdk,hashlib io json pathlib subprocess sys zipfile,measure
+tools/active_report.py,outside-sdk,argparse csv hashlib io json pathlib struct zipfile,
+tools/active_trace.py,outside-sdk,argparse hashlib json pathlib subprocess time,board measure rtos_water
+tools/archive.py,outside-sdk,hashlib json pathlib re shutil sys,measure
+tools/assembly/run.py,outside-sdk,csv hashlib io os pathlib subprocess sys,elftools
+tools/audit/run.py,outside-sdk,argparse collections csv hashlib io os pathlib re subprocess,
+tools/board.py,outside-sdk,contextlib json pathlib re socket statistics struct subprocess sys time,measure
+tools/buddy.py,outside-sdk,csv pathlib subprocess sys,elftools
+tools/build.py,alternative:ARM,pathlib shutil subprocess sys,
+tools/checks/boot.py,outside-sdk,hashlib json os pathlib shutil sys tempfile zipfile,active_report measure run
+tools/checks/cost.py,outside-sdk,io json os pathlib platform subprocess tarfile tempfile time,psutil
+tools/checks/host.py,outside-sdk,csv ctypes pathlib subprocess tempfile,cost isolate
+tools/checks/isolate.py,outside-sdk,io os pathlib shutil subprocess tarfile tempfile zipfile,cost run
+tools/checks/negative.py,outside-sdk,json pathlib subprocess sys tempfile,
+tools/checks/paired.py,outside-sdk,csv json statistics sys,cost
+tools/checks/perf.py,outside-sdk,csv io json statistics sys zipfile,capstone cost isolate report run
+tools/checks/report.py,outside-sdk,csv hashlib io json pathlib re statistics sys zipfile,active_report capstone measure run
+tools/checks/run.py,outside-sdk,io json os pathlib shutil subprocess sys tarfile tempfile zipfile,active_report active_trace cost unsafe_audit
+tools/checks/tick.py,outside-sdk,hashlib io json re statistics sys zipfile,capstone perf report run
+tools/checks/uart.py,outside-sdk,os pathlib shutil sys tempfile zipfile,run uart_trials
+tools/checks/wire.py,outside-sdk,pathlib subprocess tempfile,run
+tools/console.py,outside-sdk,contextlib os pathlib queue socket subprocess sys threading time,
+tools/cpp.py,outside-sdk,os pathlib shutil subprocess sys,
+tools/ia32.py,alternative:IA32,hashlib os pathlib subprocess sys urllib,
+tools/ia32_metrics.py,outside-sdk,hashlib io json pathlib sys zipfile,measure
+tools/lines.py,outside-sdk,csv pathlib,
+tools/measure.py,outside-sdk,hashlib json pathlib statistics sys,elftools
+tools/opt_report.py,outside-sdk,io json pathlib struct subprocess sys zipfile,active_report measure safety_report
+tools/opt_variants.py,outside-sdk,io json pathlib shutil subprocess sys tarfile tempfile,capstone measure
+tools/paper/audit23.py,outside-sdk,hashlib json pathlib shutil subprocess tempfile,
+tools/paper/build26.py,outside-sdk,json os pathlib shutil subprocess sys tarfile tempfile,board compare23
+tools/paper/clients24.py,outside-sdk,json pathlib shutil subprocess tempfile,audit23 downstream23
+tools/paper/compare23.py,outside-sdk,csv hashlib io json pathlib sys,downstream23
+tools/paper/control25.py,outside-sdk,io json pathlib shutil subprocess sys tempfile time zipfile,matrix25
+tools/paper/downstream23.py,outside-sdk,json pathlib shutil subprocess sys tempfile,platform20
+tools/paper/edge24.py,outside-sdk,csv io json math pathlib shutil struct subprocess sys tempfile time,compare23 downstream23
+tools/paper/freeze22.py,outside-sdk,argparse csv graphlib hashlib io json pathlib posixpath re subprocess tarfile tomllib,replay22
+tools/paper/layout24.py,outside-sdk,csv io json pathlib shutil subprocess sys tempfile zipfile,compare23 downstream23
+tools/paper/matrix25.py,outside-sdk,csv io json pathlib shutil subprocess sys tempfile,compare23 edge24
+tools/paper/measure26.py,outside-sdk,csv gzip io math statistics struct,active_trace build26 edge24 measure
+tools/paper/paired23.py,outside-sdk,concurrent csv io pathlib shutil subprocess sys tempfile zipfile,compare23
+tools/paper/probe22.py,outside-sdk,json pathlib subprocess sys tempfile,replay22
+tools/paper/probes25.py,outside-sdk,pathlib subprocess sys tempfile,
+tools/paper/replay22.py,outside-sdk,argparse os pathlib shutil subprocess sys tempfile zipfile,
+tools/paper/run23.py,outside-sdk,csv hashlib json pathlib subprocess sys,
+tools/paper/run24.py,outside-sdk,csv io json pathlib subprocess sys,compare23 downstream23 run23
+tools/paper/run25.py,outside-sdk,csv io json pathlib subprocess sys,clients24 compare23 edge24 run23 run24
+tools/paper/run26.py,outside-sdk,csv hashlib io json pathlib re subprocess sys,build26 clients24 compare23 control25 edge24 matrix25 measure26 probes25 run23 run24 size25
+tools/paper/size25.py,outside-sdk,csv io json pathlib shutil subprocess sys tempfile zipfile,compare23 control25
+tools/paper/test26.py,outside-sdk,itertools types,build26
+tools/parity.py,outside-sdk,hashlib json pathlib subprocess sys,measure
+tools/pc_test.py,outside-sdk,json subprocess,board
+tools/ports.py,outside-sdk,csv hashlib json pathlib statistics subprocess sys,board measure
+tools/probes.py,outside-sdk,pathlib,board measure
+tools/r28/layout.py,outside-sdk,,variants
+tools/r28/run.py,outside-sdk,,measure26 run26 test26 variants
+tools/r28/variants.py,outside-sdk,csv io json os pathlib re shutil subprocess sys tempfile zipfile,active_trace build26 edge24 measure26
+tools/r28/verify.py,outside-sdk,collections csv gzip hashlib io json pathlib re runpy shutil struct subprocess sys tempfile,compare23 measure measure26 run23 run24 run26 variants
+tools/r29/audit.py,outside-sdk,argparse csv hashlib json pathlib,
+tools/r30/extended.py,outside-sdk,importlib pathlib sys,variants
+tools/r30/frames.py,outside-sdk,hashlib json pathlib struct sys,elftools unicorn
+tools/r30/kill.py,outside-sdk,pathlib shutil subprocess sys tempfile,model21
+tools/r30/miri.py,outside-sdk,re subprocess sys,strong
+tools/r30/strong.py,outside-sdk,csv json pathlib shutil subprocess sys tempfile,extended
+tools/r30/verify.py,outside-sdk,csv gzip hashlib io json pathlib re shutil statistics sys tempfile,compare23 frames strong
+tools/r31/bench.py,outside-sdk,csv io json pathlib shutil statistics subprocess sys tempfile time,model31 run31
+tools/r31/faults.py,outside-sdk,ast,bench
+tools/r31/model31.py,outside-sdk,csv hashlib json pathlib,
+tools/r31/run31.py,outside-sdk,pathlib shutil subprocess sys tempfile,extended miri strong
+tools/r31/verify31.py,outside-sdk,csv gzip hashlib io json pathlib re shutil statistics sys tempfile,compare23 model31 run31
+tools/r32/control32.py,outside-sdk,pathlib subprocess sys tempfile,bench model31
+tools/r32/run32.py,outside-sdk,pathlib shutil subprocess sys tempfile,extended miri strong
+tools/r32/sampler32.py,outside-sdk,json pathlib shutil struct subprocess sys tempfile,compare23 edge24 matrix25 run32
+tools/r32/verify32.py,outside-sdk,csv gzip hashlib io json pathlib re shutil statistics sys tempfile,compare23 run32 sampler32
+tools/r33/board33.py,outside-sdk,csv io json pathlib shutil subprocess sys tempfile,component_model compose model21
+tools/r33/control33.py,outside-sdk,pathlib subprocess sys tempfile,bench model31
+tools/r33/evidence33.py,outside-sdk,pathlib subprocess sys tempfile,
+tools/r33/frames33.py,outside-sdk,hashlib json pathlib struct sys,elftools frames unicorn
+tools/r33/run33.py,outside-sdk,pathlib shutil subprocess sys tempfile,extended miri strong
+tools/r33/sampler33.py,outside-sdk,json pathlib shutil struct subprocess sys tempfile,compare23 edge24 matrix25 run33
+tools/r33/verify33.py,outside-sdk,copy csv gzip hashlib io json pathlib re shutil statistics sys tempfile,board33 compare23 evidence33 frames33 model31 run33 sampler33
+tools/r34/ablate34.py,outside-sdk,unittest,matrix34 resource_contracts
+tools/r34/control34.py,outside-sdk,pathlib subprocess sys tempfile,bench model31
+tools/r34/frames34.py,outside-sdk,hashlib json pathlib struct sys,elftools frames unicorn
+tools/r34/matrix34.py,outside-sdk,csv hashlib io json pathlib shutil sys tempfile,compare23 compose edge24 interaction16 model21 platform20 verify16
+tools/r34/migrate.py,outside-sdk,pathlib sys,evidence33
+tools/r34/policy34.py,outside-sdk,copy,matrix34 resource_contracts
+tools/r34/run34.py,outside-sdk,pathlib shutil subprocess sys tempfile,extended miri strong
+tools/r34/sampler34.py,outside-sdk,json pathlib shutil struct subprocess sys tempfile,compare23 edge24 matrix25 run34
+tools/r34/verify34.py,outside-sdk,copy csv gzip hashlib io json pathlib re shutil statistics sys tempfile,ablate34 compare23 evidence33 frames34 matrix34 model31 policy34 run34 sampler34
+tools/r35/bench35.py,outside-sdk,csv hashlib itertools json pathlib statistics subprocess sys time,build model35
+tools/r35/build.py,outside-sdk,hashlib pathlib shutil subprocess sys tempfile,run35
+tools/r35/control35.py,outside-sdk,pathlib subprocess sys tempfile,bench model31
+tools/r35/frames35.py,outside-sdk,hashlib json pathlib struct sys,elftools frames unicorn
+tools/r35/migrate.py,outside-sdk,pathlib sys,evidence33
+tools/r35/model35.py,outside-sdk,csv pathlib sys,model31
+tools/r35/recover35.py,outside-sdk,pathlib sys,bench35 model35
+tools/r35/replay.py,outside-sdk,pathlib sys,ablate34 matrix34 policy34
+tools/r35/report35.py,outside-sdk,csv json pathlib statistics sys,bench35 model35
+tools/r35/run35.py,outside-sdk,pathlib shutil subprocess sys tempfile,extended miri strong
+tools/r35/sampler35.py,outside-sdk,json pathlib shutil struct subprocess sys tempfile,compare23 edge24 matrix25 run35
+tools/r35/verify35.py,outside-sdk,copy csv gzip hashlib io json pathlib re shutil statistics sys tempfile,compare23 evidence33 frames35 model31 recover35 replay report35 run35 sampler35
+tools/r36/analyze.py,outside-sdk,collections csv gzip hashlib io itertools json math pathlib shutil statistics struct sys tempfile,compare23 elftools ops probe rebuild run35 verify_clean
+tools/r36/dependencies.py,outside-sdk,hashlib json pathlib shutil sys tarfile,rebuild
+tools/r36/faults36.py,outside-sdk,pathlib sys,bench faults
+tools/r36/ops.py,outside-sdk,json pathlib unittest,probe
+tools/r36/path36.py,outside-sdk,contextlib pathlib secrets sys unittest,run35
+tools/r36/plots.py,outside-sdk,csv hashlib io json pathlib sys,matplotlib rebuild
+tools/r36/probe.py,outside-sdk,csv io itertools pathlib shutil struct subprocess sys tempfile,elftools frames35 run35 unicorn
+tools/r36/rebuild.py,outside-sdk,csv hashlib json os pathlib platform shutil subprocess sys,
+tools/r36/verify36.py,outside-sdk,json pathlib sys,analyze plots rebuild
+tools/r36/verify_clean.py,outside-sdk,inspect json pathlib re struct sys,elftools recover35 report35 verify35
+tools/reference.py,outside-sdk,pathlib subprocess,
+tools/regression.py,outside-sdk,pathlib shutil time,board measure
+tools/release27/rebuild.py,outside-sdk,argparse hashlib json pathlib shutil subprocess sys tarfile,uart
+tools/release27/uart.py,outside-sdk,csv gzip io pathlib shutil sys,active_trace uart_trials
+tools/release27/verify.py,outside-sdk,collections csv gzip hashlib io json math pathlib re statistics struct sys,control25 edge24 matrix25 measure measure26 rebuild run23 size25 uart
+tools/reproduce.py,outside-sdk,csv json pathlib shutil subprocess sys,measure
+tools/round12/arm.py,outside-sdk,hashlib json os pathlib shutil struct subprocess sys zipfile,board measure route_a
+tools/round12/compare.py,outside-sdk,hashlib json os pathlib random subprocess sys,
+tools/route_a/attribute18.py,outside-sdk,csv json os pathlib shutil struct subprocess time,interaction16 stage
+tools/route_a/board15.py,outside-sdk,json os pathlib shutil subprocess sys tempfile,board measure modules15
+tools/route_a/board17.py,outside-sdk,json pathlib shutil struct sys time zipfile,board develop17 interaction16 measure
+tools/route_a/boundary.py,outside-sdk,csv hashlib json pathlib re sys zipfile,machine stage
+tools/route_a/cold15.py,outside-sdk,csv json pathlib statistics sys,board modules15
+tools/route_a/compare.py,outside-sdk,concurrent csv hashlib inspect itertools os pathlib subprocess sys unittest,board routes run
+tools/route_a/contracts15.py,outside-sdk,csv pathlib subprocess tempfile,modules15
+tools/route_a/deliver19.py,outside-sdk,csv gzip hashlib io json pathlib platform re subprocess sys zipfile,measure stage trace19
+tools/route_a/develop17.py,outside-sdk,csv difflib hashlib json os pathlib shutil subprocess sys tempfile tomllib,stage
+tools/route_a/extension20.py,outside-sdk,json pathlib subprocess sys tempfile,board measure platform20
+tools/route_a/history16.py,outside-sdk,pathlib subprocess tempfile,interaction16 transfers
+tools/route_a/history18.py,outside-sdk,subprocess,attribute18
+tools/route_a/interaction16.py,outside-sdk,csv itertools json os pathlib shutil struct subprocess sys tempfile,board catalog measure run stage transfers
+tools/route_a/live.py,outside-sdk,json os pathlib shutil subprocess sys,board measure stage
+tools/route_a/machine.py,outside-sdk,csv hashlib io json os pathlib shutil subprocess sys tempfile zipfile,active_report active_trace measure stage
+tools/route_a/matched17.py,outside-sdk,io json os pathlib shutil subprocess sys tempfile zipfile,board17 compose develop17 interaction16
+tools/route_a/model21.py,outside-sdk,copy csv hashlib json pathlib shutil subprocess sys tempfile tomllib,catalog component_model platform20 stage
+tools/route_a/modules15.py,outside-sdk,concurrent csv itertools os pathlib subprocess sys tempfile,catalog run stage transfers
+tools/route_a/owners.py,outside-sdk,concurrent csv json os pathlib re subprocess sys,run stage
+tools/route_a/platform20.py,outside-sdk,contextlib csv hashlib json pathlib shutil socket struct subprocess sys tempfile,board catalog interaction16 measure stage verify16
+tools/route_a/regress15.py,outside-sdk,csv os pathlib subprocess sys,stage
+tools/route_a/repeat18.py,outside-sdk,json os pathlib subprocess sys tempfile,board17 develop17
+tools/route_a/routes.py,outside-sdk,argparse dataclasses,
+tools/route_a/run.py,outside-sdk,concurrent csv itertools os pathlib re struct subprocess tempfile,
+tools/route_a/stage.py,outside-sdk,os pathlib,
+tools/route_a/trace19.py,outside-sdk,csv gzip itertools json pathlib shutil struct sys,active_trace board measure stage verify16
+tools/route_a/transfers.py,outside-sdk,concurrent csv io os pathlib shutil subprocess sys tempfile zipfile,run stage
+tools/route_a/verify15.py,outside-sdk,csv itertools json sys,board measure modules15
+tools/route_a/verify16.py,outside-sdk,csv json sys,board interaction16 measure stage
+tools/route_a/verify17.py,outside-sdk,csv hashlib json os,board17 develop17 verify16
+tools/route_a/verify18.py,outside-sdk,csv hashlib json,attribute18 measure stage verify16
+tools/route_a/verify_transfers.py,outside-sdk,csv json os pathlib sys,measure stage
+tools/rtos_build.py,outside-sdk,os pathlib shutil subprocess sys,
+tools/rtos_sources.py,outside-sdk,hashlib pathlib sys tarfile urllib,
+tools/rtos_water.py,outside-sdk,argparse hashlib json pathlib socket subprocess sys time,board measure
+tools/safety_report.py,outside-sdk,hashlib io json pathlib subprocess sys zipfile,active_report measure uart_trials
+tools/stack_trials.py,outside-sdk,argparse hashlib json pathlib zipfile,active_report active_trace measure
+tools/uart_trials.py,outside-sdk,argparse hashlib json pathlib re time zipfile,active_trace board measure
+tools/unsafe_audit.py,outside-sdk,csv io pathlib re subprocess sys tarfile,
+tools/verify_archive.py,outside-sdk,csv hashlib json pathlib re statistics struct sys,measure
+tools/verify_ports.py,outside-sdk,csv hashlib json math pathlib statistics sys,ports
+tools/water_report.py,outside-sdk,argparse csv hashlib io json pathlib zipfile,
