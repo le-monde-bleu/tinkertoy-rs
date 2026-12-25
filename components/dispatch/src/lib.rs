@@ -15,10 +15,16 @@ pub trait Input: Services {
 }
 pub struct Context {
     caller: usize,
+    peer_ready: bool,
     value: u32,
     result: u32,
 }
 impl Context {
+    /// Eligible peer after the proposed operation, before the hook and commit.
+    /// This view grants neither a wake permission nor access to a saved frame.
+    pub fn peer(&self) -> Option<usize> {
+        self.peer_ready.then_some(self.caller ^ 1)
+    }
     pub fn caller(&self) -> usize {
         self.caller
     }
@@ -129,6 +135,7 @@ impl<S: System> Router<S> {
         };
         let mut view = Context {
             caller,
+            peer_ready: next_mask & peer != 0,
             value,
             result: 0,
         };

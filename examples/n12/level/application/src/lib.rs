@@ -8,15 +8,20 @@ use level::*;
 #[cfg(feature = "threads")]
 mod tasks;
 #[cfg(feature = "threads")]
-use tasks::{fresh, worker, Engine};
+use tasks::worker;
+#[cfg(feature = "lifecycle")]
+mod dynamic;
+#[cfg(feature = "lifecycle")]
+use dynamic::{fresh, Engine};
 
 pub struct System;
 pub struct Map {
-    #[cfg(feature = "threads")]
+    #[cfg(feature = "lifecycle")]
     engine: Engine,
     #[cfg(feature = "threads")]
     packet: u32,
     result: u32,
+    #[cfg(feature = "stats")]
     waiting: bool,
     received: bool,
     #[cfg(feature = "stats")]
@@ -24,12 +29,11 @@ pub struct Map {
 }
 pub struct Statistics;
 impl Injector<Map, usize> for Statistics {
-    fn inject(&mut self, m: &mut Map, _: usize, _: &mut usize) {
+    fn inject(&mut self, _m: &mut Map, _: usize, _: &mut usize) {
         #[cfg(feature = "stats")]
-        if m.waiting {
-            m.count = m.count.wrapping_add(1);
+        if core::mem::take(&mut _m.waiting) {
+            _m.count = _m.count.wrapping_add(1);
         }
-        m.waiting = false;
     }
 }
 const THREADS: bool = cfg!(feature = "threads");
@@ -69,11 +73,12 @@ impl tt_dispatch::System for System {
     fn init() -> (Map, Statistics) {
         (
             Map {
-                #[cfg(feature = "threads")]
+                #[cfg(feature = "lifecycle")]
                 engine: fresh(),
                 #[cfg(feature = "threads")]
                 packet: 0,
                 result: 0,
+                #[cfg(feature = "stats")]
                 waiting: false,
                 received: false,
                 #[cfg(feature = "stats")]
@@ -132,24 +137,22 @@ impl Mapper<Context> for Map {
         match r {
             Receive => self.received = true,
             #[cfg(feature = "clock")]
-            Tick => self.advance(),
+            Tick => {}
             #[cfg(feature = "threads")]
             Service(SUBMIT) => {
                 assert!(self.received && self.packet == 0);
                 self.received = false;
                 self.packet = value;
-                self.activate();
                 c.reply(value)
             }
             #[cfg(feature = "threads")]
             Service(TAKE) => c.reply(self.packet),
             #[cfg(feature = "coop")]
-            Service(YIELD) => self.engine.yield_now(),
+            Service(YIELD) => {}
             Service(ACK) => {
                 #[cfg(feature = "threads")]
                 {
                     assert!(self.packet >> 8 == value >> 8 && self.packet != 0);
-                    self.engine.block().unwrap();
                     self.packet = 0;
                 }
                 #[cfg(not(feature = "threads"))]
@@ -158,7 +161,10 @@ impl Mapper<Context> for Map {
                     self.received = false;
                 }
                 self.result = value;
-                self.waiting = true;
+                #[cfg(feature = "stats")]
+                {
+                    self.waiting = true;
+                }
                 c.reply(value)
             }
             Service(READ) if value == DENIED => return usize::MAX,
@@ -172,11 +178,11 @@ impl Mapper<Context> for Map {
                 };
                 c.reply(word)
             }
-            _ => c.reply(DENIED),
+            _ => return usize::MAX,
         }
         #[cfg(feature = "threads")]
         {
-            self.engine.current().unwrap()
+            self.schedule(r, c)
         }
         #[cfg(not(feature = "threads"))]
         {

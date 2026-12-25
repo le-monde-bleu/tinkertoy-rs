@@ -3,10 +3,12 @@ from pathlib import Path as P
 
 def verify(out, prior, read, rows, load, digest):
     paths = load("paths.json")
-    assert set(paths) == {
+    assert set(paths) >= {
         a + "/" + k for a in ["arm", "ia32"] for k in ["buddy_heap", "retain"]
     }
     for k, v in paths.items():
+        if k.split("/")[-1] not in ("buddy_heap", "retain"):
+            assert v["random_path"]["sizes"] != v["baseline"]["sizes"]
         assert (
             v["same_sources"]
             and v["controlled"]

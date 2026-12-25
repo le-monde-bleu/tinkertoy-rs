@@ -15,7 +15,7 @@ import active_report
 assert __debug__
 assert sys.argv[1:] in ([], ["--record"])
 record = bool(sys.argv[1:])
-out = P("results/open-assembly/n12")
+out = P("results/open-assembly/n12-opt")
 prior = out.parent / "n10"
 
 
@@ -51,7 +51,7 @@ def live(p):
     ]
 
 
-prev = out.parent / "n11"
+prev = out.parent / "n12"
 facade = P("components/dispatch")
 app = P("examples/n12/level/application/src")
 files = {
@@ -63,7 +63,10 @@ files = {
 files["tools/active_trace.py"] = digest(P("tools/active_trace.py"))
 check("sources.json", files)
 for f, h in read(prev / "sources.json").items():
-    if not f.startswith("tools/"):
+    if not f.startswith(("tools/", "examples/n12/")) and f not in (
+        "assembly/port.rs",
+        "components/dispatch/src/lib.rs",
+    ):
         assert digest(P(f)) == h
 
 
@@ -71,7 +74,7 @@ def old(f):
     return [
         l.strip()
         for l in sp.check_output(
-            ["git", "show", "ff44026:" + f], text=True
+            ["git", "show", "f809a80:" + f], text=True
         ).splitlines()
         if l.strip() and not l.strip().startswith("//")
     ]
@@ -81,8 +84,12 @@ delta = {}
 before = []
 after = []
 for f in files:
-    if f.startswith(("assembly/", "components/dispatch/")) and f.endswith(".rs"):
-        b = old(f) if f.startswith("assembly/") else []
+    if (
+        f.startswith(("assembly/", "components/dispatch/"))
+        and f.endswith(".rs")
+        and "/tests/" not in f
+    ):
+        b = old(f)
         v = live(P(f))
         delta[f] = len(v) - len(b)
         before += b
@@ -116,6 +123,30 @@ check(
         framework_edges=16,
         example=sum(len(live(p)) for p in app.glob("*.rs") if p.name != "tests.rs"),
         tests=len(live(app / "tests.rs")),
+        port_tests=len(live(facade / "tests/permanent.rs")),
+    ),
+)
+
+
+def complexity(lines):
+    return dict(
+        lines=len(lines),
+        cfg=sum(l.startswith("#[cfg(") for l in lines),
+        public_methods=sum(l.startswith("pub fn ") for l in lines),
+    )
+
+
+previous_app = [
+    l for f in ["lib.rs", "level.rs", "tasks.rs"] for l in old((app / f).as_posix())
+]
+current_app = [l for f in app.glob("*.rs") if f.name != "tests.rs" for l in live(f)]
+check(
+    "complexity.json",
+    dict(
+        framework_files_before=complexity(before),
+        framework_files_after=complexity(after),
+        application_before=complexity(previous_app),
+        application_after=complexity(current_app),
     ),
 )
 print(budget, flush=True)
@@ -174,7 +205,75 @@ def frames(v, thread, open_mode):
 
 cases = {"event", "threads", "stats", "threads,stats"}
 allcases = cases | {"coop", "coop,stats", "clock", "clock,stats", "extra"}
+dynamic = {
+    "lifecycle",
+    "lifecycle,stats",
+    "lifecycle,coop",
+    "lifecycle,clock",
+    "lifecycle,coop,stats",
+    "lifecycle,clock,stats",
+}
+
+
+def dependency_graph():
+    graph = {}
+    for target in ("thumbv7m-none-eabi", "i686-unknown-linux-gnu"):
+        for mode in sorted((allcases - {"extra"}) | dynamic):
+            args = [] if mode == "event" else ["--features", mode]
+            command = [
+                "cargo",
+                "tree",
+                "--frozen",
+                "--target",
+                target,
+                "--prefix",
+                "depth",
+                "--format",
+                "{p}",
+                *args,
+            ]
+            tree = sp.check_output(
+                command,
+                cwd=app.parents[1],
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            graph[target + "/" + mode] = [l.split()[0] for l in tree.splitlines()]
+    return graph
+
+
+if record:
+    check("dependencies.json", dependency_graph())
+graph = load("dependencies.json")
+assert len(graph) == 28
+for config, nodes in graph.items():
+    mode = config.split("/")[1]
+    expected = {
+        "level-node",
+        "level-logic",
+        "tt-dispatch",
+        "tt-startup",
+        "tt-interfaces",
+        "tinkertoy-rs",
+    }
+    if mode in dynamic:
+        expected.add("tt-compose")
+    assert {n.lstrip("0123456789") for n in nodes} == expected, config
+
+changes = {}
 summary = []
+attribution = {}
+for runner in ["host", "miri"]:
+    log = load("geometry-" + runner + ".json")
+    assert log == {
+        "exit": 0,
+        "passed": [
+            "permanent_stack_windows",
+            "projected_ready_matrix",
+            "sparse_namespace",
+        ],
+    }
 for a in ["arm", "ia32"]:
     denied = load(a + "-denied.json")
     assert len(denied) == 11 and "E0599" in denied["worker"]
@@ -189,8 +288,36 @@ for a in ["arm", "ia32"]:
     for impl, expected in [
         ("base", cases),
         ("hand", {"threads", "threads,stats"}),
-        ("open", allcases),
+        ("old", allcases - {"extra"}),
+        ("pool", {"threads", "threads,stats"}),
+        ("index", allcases - {"extra"}),
+        ("borrow", allcases - {"extra"}),
+        ("open", allcases | dynamic),
+        ("fixed", allcases | dynamic),
     ]:
+        inputs = load(f"{a}-{impl}-inputs.json")
+        baseline = load(f"{a}-open-inputs.json")
+        if impl in ("index", "borrow", "fixed"):
+            assert {k for k in baseline if baseline[k] != inputs[k]} == (
+                {"assembly/port.rs"}
+                if impl == "fixed"
+                else {"components/dispatch/src/lib.rs"}
+            )
+        if impl == "pool":
+            origin = load(f"{a}-old-inputs.json")
+            assert {k for k in origin if origin[k] != inputs[k]} == {
+                "components/composition/src/lib.rs",
+                "examples/n12/level/application/src/tasks.rs",
+            }
+        if impl == "fixed":
+            for f, h in inputs.items():
+                assert h in {
+                    sha(P(f)),
+                    digest(P(f)),
+                    hashlib.sha256(
+                        P(f).read_text().replace("\n", "\r\n").encode()
+                    ).hexdigest(),
+                }, f
         images = load(f"{a}-{impl}-images.json")
         assert images.keys() == expected
         for mode, v in images.items():
@@ -199,7 +326,30 @@ for a in ["arm", "ia32"]:
             assert len(v["sha"]) == 64 and not any(
                 "rust_alloc" in s for s in v["symbols"]
             )
-            if impl == "open":
+            if impl == "old":
+                frozen = read(prev / (a + "-open-images.json"))[mode]
+                assert (
+                    v["history"] == frozen["history"] and v["sizes"] == frozen["sizes"]
+                )
+            if impl == "fixed":
+                origin = load(a + "-old-images.json")
+                if mode in origin:
+                    changes[a + "/" + mode] = diff(v, origin[mode])
+                    assert v["history"] == origin[mode]["history"]
+                    assert v["sizes"][0] <= origin[mode]["sizes"][0]
+                assert not any(
+                    "4heap" in sym or "Heap$LT" in sym for sym in v["symbols"]
+                )
+                if mode != "extra":
+                    has_book = mode in dynamic
+                    assert v["compiled_compose"] == has_book
+                    assert any("FreeList" in sym for sym in v["symbols"]) == has_book
+                    if not has_book:
+                        assert not any(
+                            "tt_compose" in sym or "9scheduler" in sym
+                            for sym in v["symbols"]
+                        )
+            if impl in ("fixed", "open", "old", "pool", "index", "borrow"):
                 assert any("tasks6worker" in s for s in v["symbols"]) == threaded
             causes = []
             if a == "arm":
@@ -213,6 +363,17 @@ for a in ["arm", "ia32"]:
                     and active_report.replay(v["meta"], raw) == v["active"]
                 )
                 assert v["sections"][".stacks"] == 1040 * (1 + threaded)
+                if impl == "fixed":
+                    start = 0x20000000 + v["sizes"][1]
+                    windows = [
+                        region
+                        for name, region in v["meta"]["stacks"].items()
+                        if name != "irq"
+                    ]
+                    assert windows == [
+                        [start + 16 + 1040 * i, 1024] for i in range(1 + threaded)
+                    ]
+                    assert start + 1040 * len(windows) <= v["meta"]["stacks"]["irq"][0]
                 assert (
                     sequence(v["meta"], raw, causes)
                     == v["switches"]
@@ -223,7 +384,7 @@ for a in ["arm", "ia32"]:
                 )
                 assert v["active"]["exception_entries"]["22"] >= 6
             else:
-                frames(v, threaded, impl == "open")
+                frames(v, threaded, impl not in ("base", "hand"))
             summary.append([a, impl, mode, *vals(v), " ".join(map(str, causes))])
     wrap = load(a + "-wrap.json")
     assert wrap["sha"] == images["threads,stats"]["sha"] and wrap["history"] == history(
@@ -231,6 +392,32 @@ for a in ["arm", "ia32"]:
     )
     if a == "ia32":
         frames(wrap, True, True)
+    for mode in sorted(allcases - {"extra"}):
+        group = {}
+        for impl in ["old", "index", "borrow", "open", "fixed"] + (
+            ["pool"] if mode in ("threads", "threads,stats") else []
+        ):
+            group[impl] = load(f"{a}-{impl}-images.json")[mode]
+        pairs = [
+            ("old", "open"),
+            ("open", "fixed"),
+            ("open", "index"),
+            ("open", "borrow"),
+        ]
+        if "pool" in group:
+            pairs.append(("old", "pool"))
+        if "threads" in mode or "coop" in mode or "clock" in mode:
+            alt = "lifecycle" + (
+                "," + mode if "threads" not in mode else mode[len("threads") :]
+            )
+            group["dynamic"] = images[alt]
+            assert group["dynamic"]["history"] == group["fixed"]["history"]
+            pairs += [("old", "dynamic"), ("dynamic", "fixed")]
+        attribution[a + "/" + mode] = {
+            x + "-to-" + y: diff(group[y], group[x]) for x, y in pairs
+        }
+check("attribution.json", attribution)
+check("deltas.json", changes)
 if record:
     with (out / "sizes.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -242,17 +429,22 @@ assert [list(x.values()) for x in rows(out / "sizes.csv")] == [
     [str(c) for c in r] for r in summary
 ]
 tests = load("level-tests.json")
-assert len(tests) == 16
+assert len(tests) == 28
 for runner in ["host", "miri"]:
     assert {x["features"] for x in tests if x["runner"] == runner} == (
         allcases - {"event", "extra"}
-    ) | {"default"}
+    ) | {"default"} | dynamic
 for x in tests:
     assert x["exit"] == 0 and set(x["passed"]) == {
         "roundtrip",
         "permissions",
         "post_hook_gate",
+        "interrupt_order",
+        "projected_peer",
     }
+assert len(summary) == 124
+assert len(changes) == 16
+print("PASS 124 images, 70+70 level tests and 3+3 port tests", flush=True)
 verify(out, prior, read, rows, load, digest)
 check(
     "manifest.json",
@@ -263,5 +455,5 @@ check(
     },
 )
 print(
-    "PASS 30 images, 2 wrap runs, 22 compile rejections, 24 host + 24 Miri, historical regression"
+    "PASS 2 wrap runs, 22 compile rejections, compatibility and historical regression"
 )

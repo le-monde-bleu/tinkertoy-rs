@@ -21,6 +21,7 @@ tinkertoy-rs={path="../../.."}
 
 [features]
 threads=["application/threads"]
+lifecycle=["threads","application/lifecycle"]
 clock=["application/clock"]
 coop=["application/coop"]
 stats=["application/stats"]

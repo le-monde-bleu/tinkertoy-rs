@@ -96,7 +96,13 @@ save(
         legacy=git(a, "rev-parse", "HEAD"),
         compatibility_parent=git(c, "rev-parse", "HEAD"),
         baseline=git(
-            ".", "rev-parse", "ff44026" if os.getenv("TT_REPLAY_OUT") else "9081bf2"
+            ".",
+            "rev-parse",
+            (
+                "f809a80"
+                if out.parent.name == "n12-opt"
+                else "ff44026" if os.getenv("TT_REPLAY_OUT") else "9081bf2"
+            ),
         ),
     ),
 )

@@ -1,10 +1,10 @@
 # Tinkertoy-RS
 
-## research/open-assembly · N12
+## research/open-assembly · N12 按需裁剪
 
-[服务与调度接口](components/dispatch/src/lib.rs) · [下游水位应用](examples/n12/level/application/src/lib.rs) · [机器切换与实验](docs/open-assembly/N12.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)
+[优化与实测](docs/open-assembly/N12-OPT.md) · [服务与调度接口](components/dispatch/src/lib.rs) · [下游水位应用](examples/n12/level/application/src/lib.rs) · [机器切换与实验](docs/open-assembly/N12.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)
 
-在 examples/n12/level 运行 `cargo build --release --frozen --target thumbv7m-none-eabi --features clock,stats`。目标也可用 i686-unknown-linux-gnu。省略 features 使用单事件处理，threads、coop、clock 分别选择创建及唤醒抢占、协作让出和定时切换。
+在 examples/n12/level 运行 `cargo build --release --frozen --target thumbv7m-none-eabi --features clock,stats`。目标也可用 i686-unknown-linux-gnu。省略 features 使用单事件处理，threads、coop、clock 分别选择固定任务唤醒抢占、协作让出和定时切换。要保留 N12 通用逻辑创建及调度流程，请显式加上 lifecycle，例如 `--features lifecycle,clock,stats`。两种模式均使用永久物理栈。
 
 ## research/open-assembly · N11
 

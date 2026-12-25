@@ -9,7 +9,7 @@ from boot import sha, board, measure
 import active_trace as at, active_report as ar
 
 assert __debug__
-out = P("results/open-assembly/n12")
+out = P("results/open-assembly/n12-opt")
 targets = {"arm": "thumbv7m-none-eabi", "ia32": "i686-unknown-linux-gnu"}
 levels = [29, 28, 30, 29, 31, 29]
 

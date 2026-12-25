@@ -7,7 +7,8 @@ publish=false
 tt-dispatch={path="../../../../components/dispatch"}
 tt-compose={path="../../../../components/composition",optional=true}
 [features]
-threads=["dep:tt-compose"]
+threads=[]
+lifecycle=["threads","dep:tt-compose"]
 clock=["threads"]
 coop=["threads"]
 stats=[]

@@ -1,51 +1,5 @@
-use super::{decide, Map, Services, ACK, TAKE};
-use tt_compose::*;
+use super::{decide, Services, ACK, TAKE};
 
-pub struct Local;
-impl Handler<View, Create> for Local {
-    fn run(v: &mut View, Create(id, p): Create) -> Outcome {
-        Ok((urgent() && v.running.is_some_and(|(_, l)| p > l)).then_some(id))
-    }
-}
-fn urgent() -> bool {
-    !cfg!(any(feature = "coop", feature = "clock"))
-}
-pub struct Ruleset;
-impl Rules for Ruleset {
-    fn preempt(event: Event, _: bool) -> bool {
-        urgent() && matches!(event, Event::Wake(_))
-    }
-}
-schedule_profile!(pub Plan{Create=>Local,Block=>Standard,Wake=>Standard});
-#[cfg(feature = "coop")]
-impl Route<Yield> for Plan {
-    type Handler = Standard;
-}
-#[cfg(feature = "clock")]
-impl Route<Tick> for Plan {
-    type Handler = Standard;
-}
-pub type Engine = Lifecycle<Fifo<2>, Ruleset, Plan, (), FreeList<2>, 2, 4, false>;
-pub fn fresh() -> Engine {
-    let mut t = Engine::new(Fifo::default(), Ruleset, FreeList::new(128), 1);
-    assert!(t.create(64, 1, |_| true) == Ok(0));
-    t
-}
-impl Map {
-    pub fn activate(&mut self) {
-        if self.engine.state(1) == Some(State::Vacant) {
-            assert!(self.engine.create(64, 3, |_| true) == Ok(1));
-        } else {
-            self.engine.wake(1).unwrap()
-        }
-    }
-    #[cfg(feature = "clock")]
-    pub fn advance(&mut self) {
-        if self.engine.state(1) == Some(State::Ready) {
-            self.engine.tick()
-        }
-    }
-}
 #[inline(never)]
 pub fn worker(io: &mut dyn Services) -> ! {
     let mut previous = 30;
@@ -59,5 +13,23 @@ pub fn worker(io: &mut dyn Services) -> ! {
         let reply = io.invoke(ACK, response);
         // Executes on the next wake. The saved frame must carry this task's reply.
         assert!(core::hint::black_box(saved) == [reply; 4]);
+    }
+}
+
+#[cfg(not(feature = "lifecycle"))]
+impl super::Map {
+    // No second ready set. The router projects this request's ready mask.
+    pub fn schedule(&self, r: super::Request, c: &super::Context) -> usize {
+        use super::Request::*;
+        match r {
+            Service(ACK) => c.peer().expect("owner ready"),
+            #[cfg(not(any(feature = "coop", feature = "clock")))]
+            Service(super::SUBMIT) => c.peer().expect("worker woken"),
+            #[cfg(feature = "coop")]
+            Service(super::YIELD) => c.peer().unwrap_or(c.caller()),
+            #[cfg(feature = "clock")]
+            Tick if c.caller() == 0 => c.peer().unwrap_or(0),
+            _ => c.caller(),
+        }
     }
 }

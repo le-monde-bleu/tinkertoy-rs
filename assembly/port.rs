@@ -81,11 +81,15 @@ pub(super) struct State {
 }
 impl State {
     fn new() -> (Self, usize) {
+        // All port tasks are permanent. Each id owns the same payload window
+        // used by frame_valid; the leading header-sized gap stays reserved.
         #[cfg(target_arch = "arm")]
-        let tops = machine::stack_tops();
+        const {
+            assert!(COUNT > 0 && COUNT <= 2 && STACK % 8 == 0 && STRIDE % 8 == 0)
+        }
         let frames = core::array::from_fn(|id| {
             #[cfg(target_arch = "arm")]
-            let top = tops[id];
+            let top = machine::base(id) + STACK;
             #[cfg(target_arch = "x86")]
             let top = machine::top(id);
             machine::frame(

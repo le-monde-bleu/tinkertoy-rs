@@ -1,4 +1,4 @@
-"""Rebuild two N4 samples at both original scratch paths. Preserve input fixtures."""
+"""Rebuild N4 controls and any size mismatches at both original scratch paths. Preserve input fixtures."""
 
 from pathlib import Path as P
 import json, shutil, sys, subprocess as sp, os, hashlib
@@ -69,6 +69,18 @@ for arch, t, prior in [
 
     assert inv(path) == inv(now)
     names = ["buddy_heap", "retain"]
+    # Preserve the original observations when a control is replayed repeatedly.
+    for key, reference in old.items():
+        if not key.startswith(f"native/{arch}/"):
+            continue
+        name = key.split("/")[-1]
+        path_json = scratch / (name + ".json")
+        if not path_json.exists():
+            path_json = case / path_json.name
+        observed = json.loads(path_json.read_bytes())
+        assert observed["trace"] == reference["trace"], key
+        if observed["sizes"] != reference["sizes"] and name not in names:
+            names.append(name)
     env = dict(
         os.environ,
         CARGO_NET_OFFLINE="true",
@@ -135,7 +147,7 @@ for arch, t, prior in [
             "tools/n4/replay.py",
             arch,
             "native",
-            "buddy_heap|retain",
+            "|".join(names),
         ],
         cwd=c,
         check=True,

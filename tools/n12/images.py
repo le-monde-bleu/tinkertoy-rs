@@ -7,10 +7,22 @@ def save(name, data):
 
 
 def suite(d, prefix):
-    base = prefix != "open"
+    base = prefix in ("base", "hand")
     ext.install(d)
     p = P("examples/n12/level")
     shutil.copytree(p, d / p, ignore=shutil.ignore_patterns("target", "cargo-home"))
+    if prefix in ("old", "pool", "hand", "base"):
+        for name in [
+            "Cargo.toml",
+            "Cargo.lock",
+            "application/Cargo.toml",
+            "application/src/lib.rs",
+            "application/src/tasks.rs",
+            "application/src/tests.rs",
+        ]:
+            (d / p / name).write_bytes(
+                sp.check_output(["git", "show", "f809a80:" + (p / name).as_posix()])
+            )
     p = d / p
     lib = p / "application/src/lib.rs"
     if base:
@@ -82,14 +94,61 @@ def suite(d, prefix):
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(P("components") / f, dest)
 
+    if prefix in ("old", "pool", "open", "index", "borrow"):
+        (d / "assembly/port.rs").write_bytes(
+            sp.check_output(["git", "show", "f809a80:assembly/port.rs"])
+        )
+    if prefix in ("old", "pool"):
+        (d / "components/dispatch/src/lib.rs").write_bytes(
+            sp.check_output(["git", "show", "f809a80:components/dispatch/src/lib.rs"])
+        )
+    if prefix == "pool":
+        q = d / "components/composition/src/lib.rs"
+        q.write_text(q.read_text().replace("Book, FreeList", "Book, FreeList, Fast"))
+        t = lib.with_name("tasks.rs")
+        t.write_text(
+            t.read_text()
+            .replace("FreeList<2>", "Fast<64>")
+            .replace("FreeList::new(128)", "Fast::new(2)")
+        )
+        assert "Fast::new(2)" in t.read_text()
+    if prefix in ("index", "borrow"):
+        q = d / "components/dispatch/src/lib.rs"
+        text = q.read_text()
+        text = (
+            text[: text.index("let Some(b) = S::TABLE")]
+            + "let Some(action)=lookup::<S>(r,caller)"
+            + text[text.index("else {", text.index("let Some(b) = S::TABLE")) :]
+        )
+        trial = P("tools/n12/index.rs").read_text()
+        if prefix == "borrow":
+            trial = trial.replace(
+                "= const { index::<S>() }", "= &const { index::<S>() }"
+            )
+            assert "&const" in trial
+        q.write_text(text.replace("b.2", "action") + trial)
+    save(prefix + "-inputs", ext.inventory(d))
     opts = ("build", "--release", "--target", targets[a], "--frozen")
     rows = {}
     src = p / "target" / targets[a] / "release/level"
-    for mode in ["event", "stats", "threads", "threads,stats"] + (
-        [] if base else ["coop", "clock", "coop,stats", "clock,stats", "extra"]
-    ):
-        if prefix == "hand" and "threads" not in mode:
-            continue
+    modes = ["event", "stats", "threads", "threads,stats"]
+    if prefix == "hand":
+        modes = modes[2:]
+    if prefix == "pool":
+        modes = ["threads", "threads,stats"]
+    if prefix in ("open", "old", "index", "borrow", "fixed"):
+        modes += ["coop", "clock", "coop,stats", "clock,stats"]
+    if prefix in ("open", "fixed"):
+        modes += [
+            "lifecycle",
+            "lifecycle,stats",
+            "lifecycle,coop",
+            "lifecycle,clock",
+            "lifecycle,coop,stats",
+            "lifecycle,clock,stats",
+            "extra",
+        ]
+    for mode in modes:
         if mode == "extra":
             lib.write_text(
                 lib.read_text()
@@ -112,17 +171,21 @@ def suite(d, prefix):
             )
         args = [] if mode in ("event", "extra") else ["--features", mode]
         ext.cargo(p, *opts, *args)
-        if mode == "event":
-            assert not list((src.parent / "deps").glob("*tt_compose*"))
+        composed = bool(list((src.parent / "deps").glob("*tt_compose*")))
+        if prefix in ("open", "index", "borrow", "fixed") and mode != "extra":
+            assert composed == ("lifecycle" in mode)
+        if mode in ("event", "stats"):
+            assert not composed
         key = prefix + "-" + mode.replace(",", "-")
         print(key, flush=True)
         thread = mode not in ("event", "extra", "stats")
         rows[mode] = run(a, key, src, "stats" in mode, thread)
+        rows[mode]["compiled_compose"] = composed
         print(rows[mode]["sizes"], flush=True)
         save(prefix + "-images", rows)
-        if mode == "threads,stats" and not base:
+        if mode == "threads,stats" and prefix == "fixed":
             save("wrap", run(a, "wrap", src, True, True, 43, False))
-    if base:
+    if prefix != "fixed":
         return
     source = lib.read_text()
     before = "Bind(Receive, ALL, Local),"
@@ -162,7 +225,25 @@ def suite(d, prefix):
 
 
 a = sys.argv[1]
-for variant in sys.argv[2:] or ["base", "hand", "open"]:
-    assert variant in ["base", "hand", "open"]
+for variant in sys.argv[2:] or [
+    "base",
+    "hand",
+    "old",
+    "pool",
+    "index",
+    "borrow",
+    "open",
+    "fixed",
+]:
+    assert variant in [
+        "base",
+        "hand",
+        "old",
+        "pool",
+        "index",
+        "borrow",
+        "open",
+        "fixed",
+    ]
     with tempfile.TemporaryDirectory(dir=P("target").resolve()) as tmp:
         suite(P(tmp), variant)

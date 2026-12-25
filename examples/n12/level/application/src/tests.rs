@@ -47,10 +47,14 @@ fn roundtrip() {
 struct Redirect(usize);
 impl Mapper<Context> for Redirect {
     type Next = usize;
-    fn route(&mut self, _: Request, c: &mut Context) -> usize {
+    fn route(&mut self, r: Request, c: &mut Context) -> usize {
         assert_eq!(c.argument(1), None);
         self.0 = c.argument(0).unwrap() as usize;
-        c.reply(7);
+        if r == Service(255) {
+            c.reply(c.peer().map_or(7, |id| id as u32))
+        } else {
+            c.reply(7);
+        }
         c.caller()
     }
 }
@@ -69,6 +73,7 @@ impl tt_dispatch::System for Redirect {
         Bind(Service(17), 3, Local),
         Bind(Service(18), 3, Choose),
         Bind(Service(19), 3, Park),
+        Bind(Service(255), 3, Choose),
     ];
     fn init() -> (Self, Hook) {
         (Self(0), Hook)
@@ -88,4 +93,49 @@ fn post_hook_gate() {
     assert_eq!(r.dispatch(1, Service(19), 1), (1, DENIED));
     assert_eq!(r.dispatch(1, Service(19), 0), (0, 7));
     assert_eq!(r.dispatch(1, Service(17), 1), (1, DENIED));
+}
+
+#[test]
+fn projected_peer() {
+    let mut r = Router::<Redirect>::boot();
+    assert_eq!(r.dispatch(0, Service(255), 0), (0, 7));
+    assert_eq!(r.dispatch(0, Service(16), 2), (0, DENIED));
+    assert_eq!(r.dispatch(0, Service(255), 0), (0, 7));
+    assert_eq!(r.dispatch(0, Service(16), 1), (1, 7));
+    assert_eq!(r.dispatch(1, Service(255), 1), (1, 0));
+    assert_eq!(r.dispatch(1, Service(19), 0), (0, 7));
+    assert_eq!(r.dispatch(0, Service(255), 0), (0, 7));
+}
+#[test]
+fn interrupt_order() {
+    let mut r = Router::<System>::boot();
+    #[cfg(feature = "clock")]
+    assert_eq!(r.dispatch(0, Tick, 0), (0, 0));
+    #[cfg(not(feature = "clock"))]
+    assert_eq!(r.dispatch(0, Tick, 0), (0, DENIED));
+    #[cfg(feature = "threads")]
+    {
+        let packet = 0x100011d;
+        r.dispatch(0, Receive, 0);
+        let delayed = cfg!(any(feature = "clock", feature = "coop"));
+        assert_eq!(
+            r.dispatch(0, Service(SUBMIT), packet),
+            ((!delayed) as usize, packet)
+        );
+        if delayed {
+            assert_eq!(r.dispatch(0, Service(READ), 0), (0, 0));
+        }
+        #[cfg(feature = "clock")]
+        assert_eq!(r.dispatch(0, Tick, 0), (1, 0));
+        #[cfg(feature = "coop")]
+        assert_eq!(r.dispatch(0, Service(YIELD), 0), (1, 0));
+        #[cfg(feature = "clock")]
+        assert_eq!(r.dispatch(1, Tick, 0), (1, 0));
+        assert_eq!(r.dispatch(1, Receive, 0), (1, 0));
+        assert_eq!(r.dispatch(1, Service(ACK), packet), (0, packet));
+        #[cfg(feature = "clock")]
+        assert_eq!(r.dispatch(0, Tick, 0), (0, 0));
+        assert_eq!(r.dispatch(0, Service(READ), 0).1 & !0xff0000, packet);
+        assert_eq!(r.dispatch(0, Service(SUBMIT), packet + 256).1, packet + 256);
+    }
 }
