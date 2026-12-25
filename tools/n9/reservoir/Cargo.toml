@@ -1,0 +1,35 @@
+[workspace]
+members = ["logic"]
+resolver = "2"
+
+[package]
+name = "reservoir"
+version = "0.1.0"
+edition = "2021"
+build = "../kit/systems/role-build.rs"
+
+[[bin]]
+name = "water"
+path = "../kit/systems/field/entry.rs"
+test = false
+bench = false
+
+[features]
+default = ["meter", "full"]
+meter = []
+full = []
+event = []
+prune = []
+swap = ["application/swap"]
+target-drift = ["application/target-drift"]
+direct = ["application/direct"]
+
+[dependencies]
+tinkertoy-rs = {path="../kit",features=["contracts"]}
+application = {package="water-logic",path="logic"}
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

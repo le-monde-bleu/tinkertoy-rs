@@ -1,0 +1,675 @@
+file,line,source,area,owner,check
+Cargo.toml,23,"tt-interfaces = { path = ""src/interfaces"", optional = true }",consumer or manifest,N15,independent consumer build
+Cargo.toml,24,"tt-contracts = { path = ""src/contracts"", optional = true }",consumer or manifest,N15,independent consumer build
+Cargo.toml,27,"unexpected_cfgs = { level = ""warn"", check-cfg = ['cfg(heap_buddy)', 'cfg(route_fixed)', 'cfg(route_replace)', 'cfg(route_test)', 'cfg(route_interaction)', 'cfg(app_monitor)', 'cfg(app_actuator)', 'cfg(app_gateway)', 'cfg(app_sampler)', 'cfg(app_thermal)', 'cfg(app_edge)'] }",consumer or manifest,N15,independent consumer build
+Cargo.toml,37,"path = ""platforms/arm/sensor.rs""",consumer or manifest,N15,independent consumer build
+Cargo.toml,40,"name = ""gateway""",consumer or manifest,N15,independent consumer build
+Cargo.toml,41,"path = ""platforms/arm/gateway.rs""",consumer or manifest,N15,independent consumer build
+Cargo.toml,44,"name = ""actuator""",consumer or manifest,N15,independent consumer build
+Cargo.toml,45,"path = ""platforms/arm/actuator.rs""",consumer or manifest,N15,independent consumer build
+Cargo.toml,48,"name = ""lifecycle""",consumer or manifest,N15,independent consumer build
+Cargo.toml,49,"path = ""platforms/arm/lifecycle.rs""",consumer or manifest,N15,independent consumer build
+Cargo.toml,53,"path = ""platforms/arm/controller.rs""",consumer or manifest,N15,independent consumer build
+Cargo.toml,56,"name = ""monitor""",consumer or manifest,N15,independent consumer build
+Cargo.toml,57,"path = ""apps/reference/demo.rs""",consumer or manifest,N15,independent consumer build
+Cargo.toml,61,"path = ""platforms/arm/firmware.rs""",consumer or manifest,N15,independent consumer build
+apps/actuator/Cargo.toml,2,"name = ""demo-actuator""",consumer or manifest,N15,independent consumer build
+apps/actuator/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+apps/actuator/src/lib.rs,3,"use tinkertoy_rs::app::{Actuator, ValvePort};",consumer or manifest,N15,independent consumer build
+apps/actuator/src/lib.rs,5,impl Actuator for App {,consumer or manifest,N15,independent consumer build
+apps/actuator/src/lib.rs,15,p.acknowledge(),consumer or manifest,N15,independent consumer build
+apps/actuator/system.toml,1,"role = ""actuator""",consumer or manifest,N15,independent consumer build
+apps/edge/Cargo.toml,2,"name = ""demo-edge""",consumer or manifest,N15,independent consumer build
+apps/edge/Cargo.toml,8,"tt-interfaces = { path = ""../../src/interfaces"" }",consumer or manifest,N15,independent consumer build
+apps/edge/system.toml,1,"role = ""edge""",consumer or manifest,N15,independent consumer build
+apps/gateway/Cargo.toml,2,"name = ""demo-gateway""",consumer or manifest,N15,independent consumer build
+apps/gateway/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+apps/gateway/src/lib.rs,3,"use tinkertoy_rs::app::{translate, Gateway};",consumer or manifest,N15,independent consumer build
+apps/gateway/src/lib.rs,5,impl Gateway for App {,consumer or manifest,N15,independent consumer build
+apps/gateway/system.toml,1,"role = ""gateway""",consumer or manifest,N15,independent consumer build
+apps/lifecycle/Cargo.toml,2,"name = ""iot-lifecycle""",consumer or manifest,N15,independent consumer build
+apps/lifecycle/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+apps/lifecycle/system.toml,1,"role = ""lifecycle""",consumer or manifest,N15,independent consumer build
+apps/lifecycle/system.toml,22,[lifecycle],consumer or manifest,N15,independent consumer build
+apps/monitor/Cargo.toml,2,"name = ""demo-monitor""",consumer or manifest,N15,independent consumer build
+apps/monitor/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+apps/monitor/src/lib.rs,3,"use tinkertoy_rs::app::{Monitor, SensorPort, Watch};",consumer or manifest,N15,independent consumer build
+apps/monitor/src/lib.rs,5,impl Monitor for App {,consumer or manifest,N15,independent consumer build
+apps/monitor/system.toml,1,"role = ""monitor""",consumer or manifest,N15,independent consumer build
+apps/pipeline/Cargo.toml,2,"name = ""iot-pipeline""",consumer or manifest,N15,independent consumer build
+apps/pipeline/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+apps/pipeline/src/lib.rs,4,"modules::{Bindings, Inbox, Job, Pool, Sampler, Tasks},",consumer or manifest,N15,independent consumer build
+apps/pipeline/src/lib.rs,14,"let mut channel = Sampler::<OneShot, Ring<()>, { u32::MAX }, C>::new(&mut bytes);",consumer or manifest,N15,independent consumer build
+apps/pipeline/system.toml,1,"role = ""pipeline""",consumer or manifest,N15,independent consumer build
+apps/reference/demo.rs,1,mod monitor;,consumer or manifest,N15,independent consumer build
+apps/reference/demo.rs,2,use monitor::*;,consumer or manifest,N15,independent consumer build
+apps/reference/demo.rs,7,"demo(&mut Monitor::new(), |event| println!(""  {event:?}"")).unwrap();",consumer or manifest,N15,independent consumer build
+apps/reference/monitor.rs,18,"pub type Monitor = Kernel<Event, Highest, Preempt, 4>;",consumer or manifest,N15,independent consumer build
+apps/sampler/Cargo.toml,2,"name = ""demo-sampler""",consumer or manifest,N15,independent consumer build
+apps/sampler/Cargo.toml,7,"tt-interfaces = { path = ""../../src/interfaces"" }",consumer or manifest,N15,independent consumer build
+apps/sampler/src/lib.rs,3,"use tt_interfaces::{Pool, Sampler};",consumer or manifest,N15,independent consumer build
+apps/sampler/src/lib.rs,6,impl Sampler for App {,consumer or manifest,N15,independent consumer build
+apps/sampler/system.toml,1,"role = ""sampler""",consumer or manifest,N15,independent consumer build
+apps/thermal/system.toml,1,"role = ""thermal""",consumer or manifest,N15,independent consumer build
+components/control/Cargo.toml,8,"tt-contracts = { path = ""../../src/contracts"" }",consumer or manifest,N15,independent consumer build
+components/fifo/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+components/fixed/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+components/pool/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+components/resource-guards/tests/migration.rs,161,fn lifecycle<B: Book>(b: B) {,consumer or manifest,N15,independent consumer build
+components/resource-guards/tests/migration.rs,200,lifecycle(FreeList::<2>::new(128)),consumer or manifest,N15,independent consumer build
+components/resource-guards/tests/migration.rs,204,"lifecycle(Buddy::<1>::new(64, 2))",consumer or manifest,N15,independent consumer build
+components/scan/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+components/table/Cargo.toml,7,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+components/urgent/Cargo.toml,8,"tt-interfaces = { path = ""../../src/interfaces"" }",consumer or manifest,N15,independent consumer build
+examples/n7/alarm/Cargo.toml,10,"build = ""../kit/systems/role-build.rs""",consumer or manifest,N15,independent consumer build
+examples/n7/alarm/Cargo.toml,13,"name = ""thermal""",consumer or manifest,N15,independent consumer build
+examples/n7/alarm/Cargo.toml,14,"path = ""../kit/systems/thermal/src/main.rs""",consumer or manifest,N15,independent consumer build
+examples/n7/alarm/Cargo.toml,26,"tinkertoy-rs = { path = ""../kit"" }",consumer or manifest,N15,independent consumer build
+examples/n7/alarm/Cargo.toml,27,"application = { package = ""tt-temperature"", path = ""../kit/apps/thermal"" }",consumer or manifest,N15,independent consumer build
+examples/n7/alarm/Cargo.toml,29,"urgent = { package=""local-policy"", path=""provider"" }",consumer or manifest,N15,independent consumer build
+examples/n7/meter/Cargo.toml,6,"name = ""field-meter""",consumer or manifest,N15,independent consumer build
+examples/n7/meter/Cargo.toml,10,"build = ""../kit/systems/role-build.rs""",consumer or manifest,N15,independent consumer build
+examples/n7/meter/Cargo.toml,13,"name = ""pipeline""",consumer or manifest,N15,independent consumer build
+examples/n7/meter/Cargo.toml,14,"path = ""../kit/systems/field/entry.rs""",consumer or manifest,N15,independent consumer build
+examples/n7/meter/Cargo.toml,19,"default=[""meter""]",consumer or manifest,N15,independent consumer build
+examples/n7/meter/Cargo.toml,20,meter=[],consumer or manifest,N15,independent consumer build
+examples/n7/meter/Cargo.toml,29,"application={package=""meter-app"",path=""provider""}",consumer or manifest,N15,independent consumer build
+examples/n7/meter/provider/Cargo.toml,2,"name=""meter-app""",consumer or manifest,N15,independent consumer build
+host/contract-check/src/impact.rs,8,"pub type Inputs = Map<String, String>;",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/impact.rs,39,"a: &Inputs,",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/impact.rs,40,"b: &Inputs,",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/impact.rs,42,"proofs: &Inputs,",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/impact.rs,46,let valid = |d: &Inputs| {,evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/impact.rs,63,let inputs: Vec<_> = deps,evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/impact.rs,70,"digest(format!(""{:?}"", (scope, unit, inputs)).as_bytes())",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/impact.rs,87,let a: Inputs = ROOTS,evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/impact.rs,91,"let mut cache: Inputs = evaluate(&a, &a, ""v"", &Inputs::new())",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/lib.rs,10,"const INPUTS:&str=""Cargo.toml board.ld src apps/lifecycle apps/sampler apps/edge components/control components/resource-guards systems/common systems/lifecycle systems/checked-lifecycle systems/checked-edge systems/checked-sampler systems/staging platforms/arm/board platforms/ia32 platforms/shared host/contract-check/src host/contract-check/Cargo.lock host/contract-check/Cargo.toml host/contract-check/.cargo"";",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/lib.rs,26,for dir in INPUTS.split_whitespace() {,evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/lib.rs,74,"let pkg = env::var(""CARGO_PKG_NAME"").unwrap();",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/lib.rs,75,"let role = pkg.strip_prefix(""image-"").unwrap();",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/lib.rs,78,"format!(""checked-{role}"")",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/lib.rs,110,"let report = policy::decide(arch, role, &features, valid);",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,25,"pub fn decide(arch: &str, role: &str, f: &[&str], observed: bool) -> String {",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,32,let providers: &[&str] = match role {,evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,33,"""lifecycle"" => &[""linked"", ""buddy"", ""kill""],",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,34,"""sampler"" => &[",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,44,"""edge"" => &[""external"", ""shift"", ""one-client"", ""cooperative""],",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,45,"_ => panic!(""unknown role""),",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,64,"if role == ""lifecycle"" {",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,120,"&[""fixed_slots"", ""lifecycle""],",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,128,"&[""lifecycle"", arch],",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,154,"if role == ""edge"" { ""Lane"" } else { ""Endpoint"" },",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,173,"&format!(""{role}_app""),",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,176,"if role == ""edge"" {",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,183,"&[""edge"", ""core""],",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,187,"""Edge"",",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,191,"&[arch, ""edge""],",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,200,"assert!(!decide(""arm"", ""lifecycle"", f, false).contains("",omit,""));",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+host/contract-check/src/policy.rs,203,"decide(""arm"", ""lifecycle"", &[""auto"", ""withdraw-ready""], true)",evidence and selection,N14,vary provider/target/edge; stale evidence must fail
+platforms/arm/actuator.rs,10,const ROLE: u8 = 1;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,3,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,7,#[cfg(app_thermal)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,8,"#[path = ""../../shared/thermal.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,9,pub(super) mod thermal;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,11,"service(id, [a, b, 0])",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,21,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,25,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,29,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,33,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,37,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,39,#[cfg(route_test)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,43,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,47,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/applications.rs,51,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,4,#[cfg(route_fixed)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,6,#[cfg(route_fixed)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,12,#[cfg(route_replace)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,14,"#[cfg(not(any(route_fixed, route_replace)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,16,#[cfg(app_thermal)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,17,pub(crate) fn make_gateway() -> Gateway {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,20,#[cfg(not(app_thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,21,pub(crate) fn make_gateway() -> Gateway {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,50,Gateway(Workers::new(threads)),board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,53,#[cfg(app_thermal)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,54,return thermal::entries(idle as usize);,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,55,#[cfg(not(app_thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,56,if ROLE == MONITOR {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,66,#[cfg(route_fixed)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,70,#[cfg(route_replace)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,74,"#[cfg(not(any(route_fixed, route_replace)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,81,level: if cfg!(route_test) && ROLE == MONITOR {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/assembly.rs,84,ROLE as u32,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/edge.rs,4,"#[path = ""../../shared/edge.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/edge.rs,14,"Request::Service(4) => output(r, f),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/edge.rs,15,Request::Service(code) => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/interaction.rs,18,"Request::Service(3) => f.reply(self.fetch()),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/interaction.rs,19,"Request::Service(4) => output(r, f),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/interaction.rs,20,"Request::Service(_) => f.reply(u32::MAX),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/interaction.rs,27,#[cfg(app_sampler)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/interaction.rs,29,#[cfg(app_sampler)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/interaction.rs,32,#[cfg(app_sampler)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/interaction.rs,33,"let result = delivery.poll(|| machine::service(3, [0; 3]), &mut app, &mut pool);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/interaction.rs,34,#[cfg(not(app_sampler))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/interaction.rs,35,"let result = match machine::service(3, [0; 3]) {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,2,"use super::{exit, State, ACTUATOR, COUNT, GATEWAY, MONITOR, ROLE, STACK, STRIDE};",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,124,"if ROLE == MONITOR && !cfg!(feature = ""stack-exp"") {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,130,"pub(crate) fn service(id: u32, words: [usize; 3]) -> u32 {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,192,if r == Request::Service(5) {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,193,"f.reply(print::service(sp, ptr, len).unwrap_or(u32::MAX));",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,196,"if r == Request::Service(4) && user_region(sp, ptr, len) {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,244,"pub(crate) fn service(sp: usize, format: usize, cursor: usize) -> Option<u32> {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,289,"if matches!(ROLE, MONITOR | ACTUATOR | super::THERMAL) {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,290,"send(UART, &message(ROLE as u16, bottom() as u32));",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,291,"} else if ROLE == GATEWAY && cfg!(feature = ""stack-exp"") {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/machine.rs,305,if let Request::Service(code) = r {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,3,#[cfg(not(route_interaction))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,5,"use super::{State, ROLE};",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,6,"#[cfg(not(any(app_thermal, route_interaction)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,9,#[cfg(not(route_interaction))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,16,#[cfg(app_edge)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,17,pub(super) mod edge;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,18,"#[cfg(all(route_interaction, not(app_edge)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,21,#[cfg(not(route_interaction))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,22,"pub(super) use services::{make_device, make_gateway, Device, Gateway};",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,24,const MONITOR: u8 = 0;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,25,const ACTUATOR: u8 = 1;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,26,const THERMAL: u8 = 15;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,27,const GATEWAY: u8 = 2;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,29,#[cfg(route_fixed)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,30,const _: () = assert!((ROLE == ACTUATOR || ROLE == THERMAL) && !cfg!(route_replace));,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,31,#[cfg(route_replace)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,32,const _: () = assert!(ROLE == MONITOR || ROLE == ACTUATOR);,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,33,"const COUNT: usize = if matches!(ROLE, GATEWAY | 3) { 4 } else { 1 };",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,42,#[cfg(route_test)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,49,"== if cfg!(any(route_replace, route_fixed)) {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/mod.rs,55,"machine::require(call(0, 3, entry) == if cfg!(route_fixed) { u32::MAX } else { 0 });",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,4,"applications::*, frame, idle, machine, output, stack_tops, Schedule, ACTUATOR, MONITOR, ROLE,",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,6,#[cfg(not(route_fixed))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,14,"pub(crate) use assembly::{entries, make_device, make_gateway};",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,47,#[cfg(route_fixed)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,50,Request::Tick if ROLE == MONITOR => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,66,"Some((MOISTURE, v)) if ROLE == MONITOR => self.level = v,",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,67,"Some((WATER, v)) if ROLE == ACTUATOR => self.level = v,",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,68,"Some((kind @ (DRY | WET), _)) if ROLE == ACTUATOR => {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,74,#[cfg(app_thermal)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,88,#[cfg(route_fixed)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,89,"Request::Service(0) => f.reply(u32::MAX),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,90,#[cfg(not(route_fixed))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,91,Request::Service(0) if ROLE != super::GATEWAY => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,92,let allowed = if ROLE == MONITOR {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,112,"#[cfg(any(route_fixed, route_replace))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,113,"Request::Service(12) => f.reply(u32::MAX),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,114,"#[cfg(not(any(route_fixed, route_replace)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,115,Request::Service(12) => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,119,Request::Service(1) => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,120,let Some(id) = Id::service(a) else {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,132,Request::Service(2) => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,137,"Request::Service(3) => f.reply(self.level),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,138,Request::Service(n @ (6 | 7)) if ROLE == ACTUATOR => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,147,pub(crate) struct Gateway(pub(crate) Workers);,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,148,impl Mapper<Frame> for Gateway {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/board/services.rs,157,Request::Service(3) => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/configured.rs,3,"#[path = ""../shared/lifecycle.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/configured.rs,8,const ROLE: u8 = 3;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/controller.rs,58,"let mut input = *b""\x05\x02WF\x39localhost\x42\x27\x66\x49/moisture\xff\0\0\0\0"";",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/controller.rs,60,"let mut expected = b""POST /moisture HTTP/1.1\r\nHost: localhost:10086\r\n\r\n"".to_vec();",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/controller.rs,73,"return Err(io::Error::other(""bad gateway response""));",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/controller.rs,82,"""gateway {count} PASS ms min={:.4} median={med:.4} mean={mean:.4} max={:.4} sd={sd:.4}"",",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/controller.rs,92,"""expected local ports: Monitor Actuator Gateway"",",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/controller.rs,133,"m.write_all(&message(MOISTURE, n.parse().unwrap()))?",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/controller.rs,139,"[""gateway"", n, d]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/controller.rs,147,"""soil 0..100 | water 0/1 | dry | wet | coap | gateway trials delay_ms | exit""",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/edge.rs,5,const ROLE: u8 = 0;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/edge.rs,6,type State = board::edge::State;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/edge.rs,10,"board::frame(board::bottom() + 1024, board::edge::run as usize),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/firmware.rs,8,"#[path = ""../../apps/reference/monitor.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/firmware.rs,9,mod monitor;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/firmware.rs,12,use super::monitor::*;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/firmware.rs,24,"let result = demo(&mut Monitor::new(), |e| {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/gateway.rs,10,const ROLE: u8 = 2;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/gateway.rs,14,type State = board::Gateway;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/gateway.rs,17,let g = board::make_gateway();,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,17,const ROLE: u8 = 3;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,23,tinkertoy_rs::schedule_profile!(Lifecycle {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,147,"Controller<FreeList<4>, Constant<8>, 4, LEVELS, true, Assembler<Engine, Lifecycle>, ()>;",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,183,Request::Service(8) if f.args[1] == 1024 => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,192,"Request::Service(2) if id != 0 => self.0.terminate().unwrap(),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,193,"Request::Service(9) => self.0.yield_now(),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,194,"Request::Service(10) if id != 0 => self.0.block().unwrap(),",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,195,Request::Service(11) => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,211,"board::service(10, [0; 3]);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,225,"let mut a = lease::Sampler::<OneShot, Ring<()>>::new(&mut storage);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,253,"assert_eq!(board::service(5, [1, 1, 0]), u32::MAX);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,256,"assert_eq!(board::service(8, [1024, level, 0]), u32::MAX);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,258,"let id = board::service(8, [1024, level, child as usize]);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,261,"board::service(9, [0; 3]);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/lifecycle.rs,264,"assert_eq!(board::service(11, [id as usize, 0, 0]), 1);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/pipeline.rs,5,const ROLE: u8 = 0;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/pipeline.rs,20,assert!(board::emit(&[pipeline()]));,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/sampler.rs,5,const ROLE: u8 = 0;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/sensor.rs,10,const ROLE: u8 = 0;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/arm/thermal.rs,10,const ROLE: u8 = 15;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_edge.rs,3,"#[path = ""../shared/edge.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_edge.rs,20,"pub fn service(&mut self, sp: usize, r: Request) -> usize {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,3,#[cfg(not(route_fixed))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,6,#[cfg(monitor)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,8,#[cfg(actuator)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,10,#[cfg(thermal)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,12,#[cfg(thermal)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,13,"#[path = ""../shared/thermal.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,14,mod thermal;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,15,const SENSOR: bool = cfg!(monitor);,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,21,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,29,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,34,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,39,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,44,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,49,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,54,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,59,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,64,#[cfg(route_fixed)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,66,#[cfg(route_replace)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,68,"#[cfg(not(any(route_replace, route_fixed)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,70,const _: () = assert!(!cfg!(route_fixed) || (!SENSOR && !cfg!(route_replace)));,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,72,#[cfg(thermal)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,73,return thermal::entries(idle as usize);,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,74,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,91,#[cfg(route_fixed)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,93,#[cfg(route_replace)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,95,"#[cfg(not(any(route_fixed, route_replace)))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,98,"if cfg!(thermal) { 15 } else { (!SENSOR) as u16 },",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,140,"Some((MOISTURE, v)) if SENSOR => self.level = v,",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,141,#[cfg(thermal)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,150,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,152,#[cfg(not(thermal))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,165,"pub fn service(&mut self, sp: usize, r: Request) -> usize {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,167,#[cfg(not(route_fixed))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_events.rs,187,"6 | 7 if cfg!(actuator) => self.gate.set(r.code == 6) as u32,",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_gateway.rs,12,#[cfg(app_gateway)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_gateway.rs,13,"let n = <application::App as tinkertoy_rs::app::Gateway>::handle(&buf, &mut out);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_gateway.rs,14,#[cfg(not(app_gateway))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_gateway.rs,47,"pub fn service(&mut self, sp: usize, r: Request) -> usize {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_lifecycle.rs,17,"require(service(8, [SIZE, 3, 0]) == u32::MAX);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_lifecycle.rs,19,"let id = service(8, [SIZE, 3, child as usize]);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_lifecycle.rs,71,"pub fn service(&mut self, sp: usize, r: Request) -> usize {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_pipeline.rs,18,"pub fn service(&mut self, sp: usize, _: Request) -> usize {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_pipeline.rs,25,emit(&[crate::pipeline()]);,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/app_sampler.rs,28,"pub fn service(&mut self, sp: usize, r: Request) -> usize {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,5,#[cfg(lifecycle)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,6,"#[path = ""app_lifecycle.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,8,#[cfg(gateway)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,9,"#[path = ""app_gateway.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,11,"#[cfg(any(monitor, actuator, thermal))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,12,"#[path = ""app_events.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,14,#[cfg(pipeline)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,15,"#[path = ""app_pipeline.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,20,"#[cfg(any(sampler, pipeline))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,22,#[cfg(sampler)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,23,"#[path = ""app_sampler.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,25,#[cfg(edge)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,26,"#[path = ""app_edge.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,34,#[cfg(lifecycle)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/apps.rs,36,#[cfg(not(lifecycle))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/bridge.mjs,4,"const [role,port,elf] = process.argv.slice(2);",emulator only,N16,arbitrary ELF name
+platforms/ia32/bridge.mjs,5,"if (![""monitor"",""actuator"",""gateway"",""sampler"",""thermal"",""edge"",""pipeline"",""lifecycle""].includes(role)) throw Error(""invalid role"");",emulator only,N16,arbitrary ELF name
+platforms/ia32/bridge.mjs,9,"const vm=boot(role,elf);",emulator only,N16,arbitrary ELF name
+platforms/ia32/configured.rs,6,"#[path = ""../shared/lifecycle.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,10,#[cfg(not(lifecycle))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,15,#[cfg(not(edge))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,25,"pub(super) const COUNT: usize = if cfg!(any(gateway, lifecycle)) { 4 } else { 1 };",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,63,#[cfg(not(edge))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,71,"service(id, [a, b, 0])",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,73,"pub(super) fn service(mut id: u32, words: [usize; 3]) -> u32 {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,85,#[cfg(lifecycle)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,98,#[cfg(lifecycle)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,112,#[cfg(not(lifecycle))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,116,#[cfg(not(lifecycle))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,120,#[cfg(gateway)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,124,#[cfg(gateway)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,151,if cfg!(lifecycle) {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,153,"} else if !cfg!(any(monitor, sampler)) {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/machine.rs,185,"return state.service(sp, r);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/network.mjs,10,function start(role) {,emulator only,N16,arbitrary ELF name
+platforms/ia32/network.mjs,11,const vm=boot(role);,emulator only,N16,arbitrary ELF name
+platforms/ia32/network.mjs,24,"assert.equal(actual.length,size*2,role+"" timeout: ""+actual);",emulator only,N16,arbitrary ELF name
+platforms/ia32/network.mjs,25,"assert.equal(actual.slice(0,expected.length),expected,role+"" got ""+actual);",emulator only,N16,arbitrary ELF name
+platforms/ia32/network.mjs,30,"assert.equal(queue.length,0,role+"" unexpected: ""+Buffer.from(queue).toString(""hex""));",emulator only,N16,arbitrary ELF name
+platforms/ia32/network.mjs,35,"const life=start(""lifecycle"");",emulator only,N16,arbitrary ELF name
+platforms/ia32/network.mjs,37,"console.log(""Lifecycle rollback, preemption, block, wake and stack reuse x6 PASS"");",emulator only,N16,arbitrary ELF name
+platforms/ia32/network.mjs,38,"const m=start(""monitor""), a=start(""actuator""), g=start(""gateway"");",emulator only,N16,arbitrary ELF name
+platforms/ia32/network.mjs,40,"console.log(""Monitor + Actuator boot PASS"");",emulator only,N16,arbitrary ELF name
+platforms/ia32/network.mjs,77,"console.log(""Gateway malformed, fragments, 3-frame burst and binary payload PASS"");",emulator only,N16,arbitrary ELF name
+platforms/ia32/pc.rs,14,#[cfg(not(lifecycle))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/pc.rs,66,"#[cfg(any(monitor, actuator, thermal, gateway, sampler, pipeline, lifecycle))]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/policies.mjs,5,async function trial(role) {,emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.mjs,6,const vm=boot(role);,emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.mjs,10,"timer=setTimeout(()=>reject(Error(role+"" timeout: ""+text)),14000);",emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.mjs,13,"if (/PANIC|FAULT/.test(text)) reject(Error(role+"" ""+text));",emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.mjs,35,"assert.equal(live>0,role===""retained"" && i<8);",emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.mjs,43,"for (const role of [""dynamic"",""retained""]) {",emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.mjs,45,const run=await trial(role);,emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.mjs,46,"if (i) assert.deepEqual(run,results[role]);",emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.mjs,47,else results[role]=run;,emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.mjs,48,"console.log(role,i+1,""PASS"",run.snapshots[7],run.snapshots[8]);",emulator only,N16,arbitrary ELF name
+platforms/ia32/policies.rs,45,"require(service(8, [SIZE, 1, worker as usize]) == i);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/policies.rs,47,"require(service(8, [SIZE, 1, worker as usize]) == u32::MAX);",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/ia32/vm.mjs,3,"export function boot(role,elf) {",emulator only,N16,arbitrary ELF name
+platforms/ia32/vm.mjs,7,"bios:image(""seabios.bin""), multiboot:elf ? {buffer:Uint8Array.from(fs.readFileSync(elf)).buffer} : image(role+"".elf""),",emulator only,N16,arbitrary ELF name
+platforms/shared/callbacks.rs,48,fn acknowledge(&mut self) {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,55,#[cfg(app_monitor)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,56,use application as monitor;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,57,#[cfg(not(app_monitor))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,59,"#[path = ""../../apps/monitor/src/lib.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,60,mod monitor;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,61,#[cfg(app_actuator)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,62,use application as actuator;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,63,#[cfg(not(app_actuator))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,65,"#[path = ""../../apps/actuator/src/lib.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,66,mod actuator;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,67,#[cfg(app_gateway)],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,68,use application as gateway;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,69,#[cfg(not(app_gateway))],board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,71,"#[path = ""../../apps/gateway/src/lib.rs""]",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,72,mod gateway;,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,74,"use tinkertoy_rs::app::{Actuator, Gateway, Monitor};",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,76,"monitor::App::read(&mut Port, w)",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,79,"monitor::App::notify(&mut Port, w)",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,82,actuator::App::open(&mut Port),board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,85,actuator::App::close(&mut Port),board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,88,actuator::App::alert(&mut Port),board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/callbacks.rs,91,"gateway::App::handle(input, out).filter(|n| *n <= out.len())",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/lifecycle.rs,130,Request::Service(n) if n != 4 => {,board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/lifecycle.rs,153,"pub fn service(&mut self, sp: usize, r: super::Request) -> usize {",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/lifecycle.rs,161,"service(n, [0; 3])",board adaptation,N10/N12,"IRQ, switch and route replay"
+platforms/shared/lifecycle.rs,183,"assert_eq!(service(8, [child as usize, 0, 0]), 1);",board adaptation,N10/N12,"IRQ, switch and route replay"
+src/contracts/Cargo.toml,8,"path = ""lib.rs""",core or domain-specific API,N11/N12,third-party typed implementation
+src/interfaces/Cargo.toml,8,"path = ""lib.rs""",core or domain-specific API,N11/N12,third-party typed implementation
+src/interfaces/ports.rs,5,pub fn service(n: u32) -> Option<Self> {,core or domain-specific API,N11/N12,third-party typed implementation
+src/interfaces/ports.rs,26,pub trait Sampler: Default {,core or domain-specific API,N11/N12,third-party typed implementation
+src/services/interaction.rs,191,"app: &mut impl crate::interfaces::Sampler,",core or domain-specific API,N11/N12,third-party typed implementation
+src/services/wire.rs,6,pub const MOISTURE: u16 = 3;,core or domain-specific API,N11/N12,third-party typed implementation
+src/services/wire.rs,90,"11 => path = Some(bytes),",core or domain-specific API,N11/N12,third-party typed implementation
+src/system/app.rs,14,pub trait Monitor {,core or domain-specific API,N11/N12,third-party typed implementation
+src/system/app.rs,23,fn acknowledge(&mut self);,core or domain-specific API,N11/N12,third-party typed implementation
+src/system/app.rs,26,pub trait Actuator {,core or domain-specific API,N11/N12,third-party typed implementation
+src/system/app.rs,32,pub trait Gateway {,core or domain-specific API,N11/N12,third-party typed implementation
+src/system/app.rs,37,pub use crate::interfaces::Sampler;,core or domain-specific API,N11/N12,third-party typed implementation
+src/system/modules.rs,170,"pub struct Sampler<'a, P: Protocol, Q, const L: u32 = { u32::MAX }, T: Tasks = Dynamic> {",core or domain-specific API,N11/N12,third-party typed implementation
+src/system/modules.rs,176,"impl<'a, P: Protocol, Q: Transport<P::Record>, const L: u32, T: Tasks> Sampler<'a, P, Q, L, T> {",core or domain-specific API,N11/N12,third-party typed implementation
+src/system/modules.rs,254,"impl<Q: Transport<()>, const L: u32, T: Tasks> Sampler<'_, Draining, Q, L, T> {",core or domain-specific API,N11/N12,third-party typed implementation
+src/tasks/task.rs,151,"Service(u8),",core or domain-specific API,N11/N12,third-party typed implementation
+src/tasks/task.rs,158,"11 if service <= 255 => Request::Service(service as u8),",core or domain-specific API,N11/N12,third-party typed implementation
+systems/actuator/Cargo.toml,5,"name = ""image-actuator""",consumer or manifest,N15,independent consumer build
+systems/actuator/Cargo.toml,12,"name = ""actuator""",consumer or manifest,N15,independent consumer build
+systems/actuator/Cargo.toml,13,"path = ""src/main.rs""",consumer or manifest,N15,independent consumer build
+systems/actuator/Cargo.toml,22,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+systems/actuator/Cargo.toml,23,"application = { package = ""demo-actuator"", path = ""../../apps/actuator"" }",consumer or manifest,N15,independent consumer build
+systems/checked-edge/Cargo.toml,5,"name = ""image-edge""",consumer or manifest,N15,independent consumer build
+systems/checked-edge/Cargo.toml,12,"name = ""edge""",consumer or manifest,N15,independent consumer build
+systems/checked-edge/Cargo.toml,13,"path = ""../common/serial.rs""",consumer or manifest,N15,independent consumer build
+systems/checked-edge/Cargo.toml,34,"tinkertoy-rs = { path = ""../.."", features = [""contracts""] }",consumer or manifest,N15,independent consumer build
+systems/checked-edge/Cargo.toml,35,"application = { package = ""demo-edge"", path = ""../../apps/edge"" }",consumer or manifest,N15,independent consumer build
+systems/checked-edge/Cargo.toml,36,"backend = { package = ""native-staging"", path = ""../staging"", optional = true }",consumer or manifest,N15,independent consumer build
+systems/checked-edge/Cargo.toml,37,"control = { package = ""tt-control"", path = ""../../components/control"" }",consumer or manifest,N15,independent consumer build
+systems/checked-edge/Cargo.toml,46,"contract-check = { path = ""../../host/contract-check"" }",consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/Cargo.toml,5,"name = ""image-lifecycle""",consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/Cargo.toml,12,"name = ""lifecycle""",consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/Cargo.toml,13,"path = ""../lifecycle/src/main.rs""",consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/Cargo.toml,34,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/Cargo.toml,35,"application = { package = ""iot-lifecycle"", path = ""../../apps/lifecycle"" }",consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/Cargo.toml,36,"guards = { package = ""tt-resource-guards"", path = ""../../components/resource-guards"" }",consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/Cargo.toml,45,"contract-check = { path = ""../../host/contract-check"" }",consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/profile.rs,2,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/profile.rs,10,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/profile.rs,18,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/profile.rs,26,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/profile.rs,34,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/profile.rs,42,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/profile.rs,50,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/checked-lifecycle/profile.rs,58,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/checked-sampler/Cargo.toml,5,"name = ""image-sampler""",consumer or manifest,N15,independent consumer build
+systems/checked-sampler/Cargo.toml,12,"name = ""sampler""",consumer or manifest,N15,independent consumer build
+systems/checked-sampler/Cargo.toml,13,"path = ""../common/serial.rs""",consumer or manifest,N15,independent consumer build
+systems/checked-sampler/Cargo.toml,38,"tinkertoy-rs = { path = ""../.."", features = [""contracts""] }",consumer or manifest,N15,independent consumer build
+systems/checked-sampler/Cargo.toml,39,"application = { package = ""demo-sampler"", path = ""../../apps/sampler"" }",consumer or manifest,N15,independent consumer build
+systems/checked-sampler/Cargo.toml,40,"backend = { package = ""native-staging"", path = ""../staging"", optional = true }",consumer or manifest,N15,independent consumer build
+systems/checked-sampler/Cargo.toml,49,"contract-check = { path = ""../../host/contract-check"" }",consumer or manifest,N15,independent consumer build
+systems/common/build.rs,29,let path = package.parent().unwrap().parent().unwrap().join(script);,link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,37,"let name = env::var(""CARGO_PKG_NAME"").unwrap();",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,38,"let role = name.strip_prefix(""image-"").expect(""expected image-<role>"");",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,40,"role,",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,41,"""pipeline"" | ""monitor"" | ""actuator"" | ""lifecycle"" | ""sampler"" | ""edge""",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,43,"println!(""cargo:rustc-cfg={role}"");",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,44,"if matches!(role, ""sampler"" | ""edge"") {",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,45,"println!(""cargo:rustc-cfg=app_{role}"");",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,46,"println!(""cargo:rustc-cfg=route_interaction"");",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,55,"if role == ""edge""",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,64,"if role == ""lifecycle"" && env::var_os(""CARGO_FEATURE_BUDDY_HEAP"").is_some() {",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,68,"assert_eq!(role, ""actuator"", ""Monitor needs a replaceable reader"");",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,73,"println!(""cargo:rustc-cfg=route_fixed"");",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,75,"println!(""cargo:rustc-cfg=route_replace"");",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,78,"""app_monitor"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,79,"""app_actuator"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,80,"""app_gateway"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,81,"""monitor"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,82,"""sampler"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,83,"""thermal"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,84,"""actuator"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,85,"""pipeline"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,86,"""app_edge"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,87,"""app_sampler"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,88,"""app_thermal"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,89,"""route_fixed"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,90,"""route_replace"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,94,"""edge"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,95,"""gateway"",",link and cfg selection,N10,rename and remove marker
+systems/common/build.rs,96,"""lifecycle"",",link and cfg selection,N10,rename and remove marker
+systems/common/event_arm.rs,9,let sp = if cfg!(monitor) {,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,7,const ROLE: u8 = cfg!(actuator) as u8;,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,8,const MONITOR: u8 = 0;,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,9,const ACTUATOR: u8 = 1;,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,10,const GATEWAY: u8 = 2;,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,11,const THERMAL: u8 = 15;,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,17,"machine::service(id, [a, b, 0])",flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,61,#[cfg(route_fixed)],flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,64,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,77,#[cfg(not(route_fixed))],flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,78,Request::Service(0) => {,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,84,"#[cfg(not(any(route_fixed, route_replace)))]",flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,85,Request::Service(12) => {,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,89,Request::Service(1) => {,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,90,let Some(id) = Id::service(a) else {,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,102,Request::Service(2) => {,flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,107,"Request::Service(3) => f.reply(self.level),",flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,108,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/event_board.rs,109,"Request::Service(n @ (6 | 7)) => f.reply(self.gate.set(n == 6) as u32),",flow or protocol,N11/N13,change consumer and service
+systems/common/event_pc.rs,7,"write(&message(cfg!(actuator) as u16, (top(0) - SIZE) as u32));",flow or protocol,N11/N13,change consumer and service
+systems/common/event_pc.rs,20,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/event_pc.rs,37,"pub(super) fn service(&mut self, sp: usize, r: Request) -> usize {",flow or protocol,N11/N13,change consumer and service
+systems/common/event_pc.rs,39,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/event_pc.rs,58,"None if cfg!(actuator) => self.receive(parent),",flow or protocol,N11/N13,change consumer and service
+systems/common/event_pc.rs,63,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,11,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,12,"use tinkertoy_rs::app::{Actuator, ValvePort};",flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,13,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,14,"use tinkertoy_rs::app::{Monitor, SensorPort};",flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,29,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,52,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,63,fn acknowledge(&mut self) {,flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,71,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,73,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,75,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,76,use Actuator as Required;,flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,77,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,78,use Monitor as Required;,flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,88,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,94,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,100,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,106,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,112,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,118,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,124,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,131,"#[cfg(all(target_arch = ""arm"", not(route_fixed)))]",flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,133,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,140,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,146,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,150,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,156,#[cfg(route_fixed)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,158,#[cfg(route_replace)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,160,"#[cfg(not(any(route_fixed, route_replace)))]",flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,166,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,168,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,177,#[cfg(route_fixed)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,179,#[cfg(route_replace)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,182,"#[cfg(not(any(route_fixed, route_replace)))]",flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,186,"level: cfg!(actuator) as u32,",flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,187,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,189,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,209,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,210,"Some((MOISTURE, v)) => self.level = v,",flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,211,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,213,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,215,#[cfg(actuator)],flow or protocol,N11/N13,change consumer and service
+systems/common/events.rs,221,#[cfg(monitor)],flow or protocol,N11/N13,change consumer and service
+systems/common/job_arm.rs,8,const ROLE: u8 = 0;,flow or protocol,N11/N13,change consumer and service
+systems/common/job_arm.rs,9,const MONITOR: u8 = 0;,flow or protocol,N11/N13,change consumer and service
+systems/common/job_arm.rs,10,const ACTUATOR: u8 = 1;,flow or protocol,N11/N13,change consumer and service
+systems/common/job_arm.rs,11,const GATEWAY: u8 = 2;,flow or protocol,N11/N13,change consumer and service
+systems/common/job_arm.rs,12,const THERMAL: u8 = 15;,flow or protocol,N11/N13,change consumer and service
+systems/common/job_arm.rs,32,let bytes = [crate::pipeline()];,flow or protocol,N11/N13,change consumer and service
+systems/common/job_arm.rs,34,"machine::service(4, [bytes.as_ptr() as usize, bytes.len(), 0]),",flow or protocol,N11/N13,change consumer and service
+systems/common/jobs.rs,9,"pub struct Pipeline<R, Q, P, T>(PhantomData<(R, Q, P, T)>);",flow or protocol,N11/N13,change consumer and service
+systems/common/jobs.rs,11,"impl<R: Bindings, Q: Queue<Job>, P: Pool, T: Tasks> Assemble for Pipeline<R, Q, P, T> {",flow or protocol,N11/N13,change consumer and service
+systems/common/jobs.rs,18,pub(crate) fn pipeline() -> u8 {,flow or protocol,N11/N13,change consumer and service
+systems/common/serial.rs,10,#[cfg(sampler)],flow or protocol,N11/N13,change consumer and service
+systems/common/serial.rs,12,#[cfg(sampler)],flow or protocol,N11/N13,change consumer and service
+systems/common/serial.rs,21,const ROLE: u8 = 0;,flow or protocol,N11/N13,change consumer and service
+systems/common/serial.rs,22,"#[cfg(all(target_arch = ""arm"", edge))]",flow or protocol,N11/N13,change consumer and service
+systems/common/serial.rs,23,"use board::edge::{run as entry, State};",flow or protocol,N11/N13,change consumer and service
+systems/common/serial.rs,24,"#[cfg(all(target_arch = ""arm"", sampler))]",flow or protocol,N11/N13,change consumer and service
+systems/common/serial.rs,45,"#[cfg_attr(edge, path = ""../../platforms/ia32/app_edge.rs"")]",flow or protocol,N11/N13,change consumer and service
+systems/common/serial.rs,46,"#[cfg_attr(sampler, path = ""../../platforms/ia32/app_sampler.rs"")]",flow or protocol,N11/N13,change consumer and service
+systems/common/wire.rs,39,#[cfg(sampler)],flow or protocol,N11/N13,change consumer and service
+systems/common/wire.rs,41,#[cfg(sampler)],flow or protocol,N11/N13,change consumer and service
+systems/downstream/Cargo.toml,6,"name = ""image-pipeline""",consumer or manifest,N15,independent consumer build
+systems/downstream/Cargo.toml,13,"name = ""pipeline""",consumer or manifest,N15,independent consumer build
+systems/downstream/Cargo.toml,14,"path = ""src/main.rs""",consumer or manifest,N15,independent consumer build
+systems/downstream/Cargo.toml,19,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+systems/downstream/Cargo.toml,20,"application = { package = ""iot-pipeline"", path = ""../../apps/pipeline"" }",consumer or manifest,N15,independent consumer build
+systems/downstream/Cargo.toml,21,"table = { package = ""iot-table"", path = ""../../components/table"" }",consumer or manifest,N15,independent consumer build
+systems/downstream/Cargo.toml,22,"external-queue = { path = ""queue"" }",consumer or manifest,N15,independent consumer build
+systems/downstream/Cargo.toml,23,"pool = { package = ""iot-pool"", path = ""../../components/pool"" }",consumer or manifest,N15,independent consumer build
+systems/downstream/Cargo.toml,24,"fixed = { package = ""iot-fixed"", path = ""../../components/fixed"" }",consumer or manifest,N15,independent consumer build
+systems/downstream/Cargo.toml,25,"scan = { package = ""iot-scan"", path = ""../../components/scan"" }",consumer or manifest,N15,independent consumer build
+systems/downstream/src/arm.rs,8,"unreachable!(""no sibling in single-task Pipeline"")",consumer or manifest,N15,independent consumer build
+systems/downstream/src/main.rs,9,use jobs::pipeline;,consumer or manifest,N15,independent consumer build
+systems/downstream/src/main.rs,11,"#[path = ""../../../platforms/ia32/app_pipeline.rs""]",consumer or manifest,N15,independent consumer build
+systems/downstream/src/system.rs,3,pub type System = crate::jobs::Pipeline<,consumer or manifest,N15,independent consumer build
+systems/edge/Cargo.toml,5,"name = ""image-edge""",consumer or manifest,N15,independent consumer build
+systems/edge/Cargo.toml,12,"name = ""edge""",consumer or manifest,N15,independent consumer build
+systems/edge/Cargo.toml,13,"path = ""../common/serial.rs""",consumer or manifest,N15,independent consumer build
+systems/edge/Cargo.toml,24,"tinkertoy-rs = { path = ""../.."", features = [""contracts""] }",consumer or manifest,N15,independent consumer build
+systems/edge/Cargo.toml,25,"application = { package = ""demo-edge"", path = ""../../apps/edge"" }",consumer or manifest,N15,independent consumer build
+systems/edge/Cargo.toml,26,"backend = { package = ""native-staging"", path = ""../staging"", optional = true }",consumer or manifest,N15,independent consumer build
+systems/edge/Cargo.toml,27,"control = { package = ""tt-control"", path = ""../../components/control"" }",consumer or manifest,N15,independent consumer build
+systems/field/arm.rs,8,"unreachable!(""no sibling in single-task Pipeline"")",flow or protocol,N11/N13,change consumer and service
+systems/field/entry.rs,5,fn pipeline() -> u8 {,flow or protocol,N11/N13,change consumer and service
+systems/field/entry.rs,11,"Err(_) => panic!(""meter contract""),",flow or protocol,N11/N13,change consumer and service
+systems/field/entry.rs,15,"#[path = ""../../platforms/ia32/app_pipeline.rs""]",flow or protocol,N11/N13,change consumer and service
+systems/gateway/Cargo.toml,5,"name = ""image-gateway""",consumer or manifest,N15,independent consumer build
+systems/gateway/Cargo.toml,9,"build = ""../role-build.rs""",consumer or manifest,N15,independent consumer build
+systems/gateway/Cargo.toml,12,"name = ""gateway""",consumer or manifest,N15,independent consumer build
+systems/gateway/Cargo.toml,13,"path = ""src/main.rs""",consumer or manifest,N15,independent consumer build
+systems/gateway/Cargo.toml,21,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+systems/gateway/Cargo.toml,22,"application = { package = ""demo-gateway"", path = ""../../apps/gateway"" }",consumer or manifest,N15,independent consumer build
+systems/gateway/src/arm.rs,7,const MONITOR: u8 = 0;,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,8,const ACTUATOR: u8 = 1;,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,9,const ROLE: u8 = 2;,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,10,const GATEWAY: u8 = 2;,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,14,type State = Gateway;,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,16,let g = make_gateway();,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,33,use tinkertoy_rs::app::Gateway as _;,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,37,"if machine::service(3, [input.as_mut_ptr() as usize, 32, 0]) == 32 {",flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,41,"machine::service(4, [output.as_ptr() as usize, n, 0]);",flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,46,pub(crate) fn make_gateway() -> Gateway {,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,75,Gateway(Workers::new(threads)),flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,77,pub(crate) struct Gateway(pub(crate) Workers);,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,78,impl Mapper<Frame> for Gateway {,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,87,Request::Service(3) => {,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/arm.rs,111,const THERMAL: u8 = 15;,flow or protocol,N11/N13,change consumer and service
+systems/gateway/src/main.rs,12,"#[path = ""../../../platforms/ia32/app_gateway.rs""]",consumer or manifest,N15,independent consumer build
+systems/lifecycle/Cargo.toml,5,"name = ""image-lifecycle""",consumer or manifest,N15,independent consumer build
+systems/lifecycle/Cargo.toml,12,"name = ""lifecycle""",consumer or manifest,N15,independent consumer build
+systems/lifecycle/Cargo.toml,13,"path = ""src/main.rs""",consumer or manifest,N15,independent consumer build
+systems/lifecycle/Cargo.toml,22,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+systems/lifecycle/Cargo.toml,23,"application = { package = ""iot-lifecycle"", path = ""../../apps/lifecycle"" }",consumer or manifest,N15,independent consumer build
+systems/lifecycle/Cargo.toml,24,"guards = { package = ""tt-resource-guards"", path = ""../../components/resource-guards"" }",consumer or manifest,N15,independent consumer build
+systems/lifecycle/src/app.rs,49,"include!(""../../checked-lifecycle/profile.rs"");",consumer or manifest,N15,independent consumer build
+systems/lifecycle/src/app.rs,51,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/lifecycle/src/app.rs,148,Request::Service(n) if n != 4 => {,consumer or manifest,N15,independent consumer build
+systems/lifecycle/src/app.rs,171,"pub fn service(&mut self, sp: usize, r: super::Request) -> usize {",consumer or manifest,N15,independent consumer build
+systems/lifecycle/src/app.rs,179,"service(n, [0; 3])",consumer or manifest,N15,independent consumer build
+systems/lifecycle/src/app.rs,201,"assert_eq!(service(8, [entry_for(1), 0, 0]), 1);",consumer or manifest,N15,independent consumer build
+systems/lifecycle/src/board.rs,7,const ROLE: u8 = 3;,flow or protocol,N11/N13,change consumer and service
+systems/lifecycle/src/board.rs,8,const MONITOR: u8 = 0;,flow or protocol,N11/N13,change consumer and service
+systems/lifecycle/src/board.rs,9,const ACTUATOR: u8 = 1;,flow or protocol,N11/N13,change consumer and service
+systems/lifecycle/src/board.rs,10,const GATEWAY: u8 = 2;,flow or protocol,N11/N13,change consumer and service
+systems/lifecycle/src/board.rs,11,const THERMAL: u8 = 15;,flow or protocol,N11/N13,change consumer and service
+systems/lifecycle/src/board.rs,16,"service(4, [bytes.as_ptr() as usize, bytes.len(), 0]) == bytes.len() as u32",flow or protocol,N11/N13,change consumer and service
+systems/lifecycle/src/board.rs,24,"service(2, [0; 3]);",flow or protocol,N11/N13,change consumer and service
+systems/lifecycle/src/recipe.rs,134,macro_rules! lifecycle {,flow or protocol,N11/N13,change consumer and service
+systems/lifecycle/src/system.rs,2,lifecycle! {,consumer or manifest,N15,independent consumer build
+systems/monitor/Cargo.toml,5,"name = ""image-monitor""",consumer or manifest,N15,independent consumer build
+systems/monitor/Cargo.toml,12,"name = ""monitor""",consumer or manifest,N15,independent consumer build
+systems/monitor/Cargo.toml,13,"path = ""src/main.rs""",consumer or manifest,N15,independent consumer build
+systems/monitor/Cargo.toml,21,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+systems/monitor/Cargo.toml,22,"application = { package = ""demo-monitor"", path = ""../../apps/monitor"" }",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,5,"name = ""image-pipeline""",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,12,"name = ""pipeline""",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,13,"path = ""src/main.rs""",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,25,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,26,"application = { package = ""iot-pipeline"", path = ""../../apps/pipeline"" }",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,27,"table = { package = ""iot-table"", path = ""../../components/table"" }",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,28,"fifo = { package = ""iot-fifo"", path = ""../../components/fifo"" }",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,29,"pool = { package = ""iot-pool"", path = ""../../components/pool"" }",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,30,"fixed = { package = ""iot-fixed"", path = ""../../components/fixed"" }",consumer or manifest,N15,independent consumer build
+systems/pipeline/Cargo.toml,31,"scan = { package = ""iot-scan"", path = ""../../components/scan"" }",consumer or manifest,N15,independent consumer build
+systems/pipeline/src/arm.rs,8,"unreachable!(""no sibling in single-task Pipeline"")",consumer or manifest,N15,independent consumer build
+systems/pipeline/src/main.rs,9,use jobs::pipeline;,consumer or manifest,N15,independent consumer build
+systems/pipeline/src/main.rs,11,"#[path = ""../../../platforms/ia32/app_pipeline.rs""]",consumer or manifest,N15,independent consumer build
+systems/pipeline/src/system.rs,26,"pub type System = crate::jobs::Pipeline<Registry, Jobs, Buffers, Control>;",consumer or manifest,N15,independent consumer build
+systems/requests/Cargo.toml,10,"application = {package=""demo-sampler"",path=""../../apps/sampler""}",flow or protocol,N11/N13,change consumer and service
+systems/role-build.rs,30,"assert!(!(field && event), ""conflicting extension roles"");",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,36,let path = root.join(script);,link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,45,"let role = match env::var(""CARGO_PKG_NAME"").unwrap().as_str() {",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,46,"_ if field => ""pipeline"",",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,52,"println!(""cargo:rustc-cfg=route_fixed"");",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,53,"""thermal""",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,55,"""image-thermal"" => {",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,60,"println!(""cargo:rustc-cfg=route_fixed"");",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,61,"""thermal""",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,63,"""image-gateway"" => ""gateway"",",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,64,"_ => panic!(""unknown role""),",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,66,"println!(""cargo:rustc-cfg={role}"");",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,67,"if role != ""pipeline"" {",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,68,"println!(""cargo:rustc-cfg=app_{role}"");",link and cfg selection,N10,rename and remove marker
+systems/role-build.rs,70,"for flag in ""app_sampler thermal gateway monitor actuator pipeline edge app_monitor app_actuator app_thermal app_gateway app_edge route_fixed route_replace route_interaction route_test dynamic sampler lifecycle heap_buddy edge_preempt edge_dual"".split_whitespace(){",link and cfg selection,N10,rename and remove marker
+systems/sampler/Cargo.toml,5,"name = ""image-sampler""",consumer or manifest,N15,independent consumer build
+systems/sampler/Cargo.toml,12,"name = ""sampler""",consumer or manifest,N15,independent consumer build
+systems/sampler/Cargo.toml,13,"path = ""../common/serial.rs""",consumer or manifest,N15,independent consumer build
+systems/sampler/Cargo.toml,28,"tinkertoy-rs = { path = ""../.."", features = [""contracts""] }",consumer or manifest,N15,independent consumer build
+systems/sampler/Cargo.toml,29,"application = { package = ""demo-sampler"", path = ""../../apps/sampler"" }",consumer or manifest,N15,independent consumer build
+systems/sampler/Cargo.toml,30,"backend = { package = ""native-staging"", path = ""../staging"", optional = true }",consumer or manifest,N15,independent consumer build
+systems/staging/Cargo.toml,8,"tt-interfaces = { path = ""../../src/interfaces"" }",flow or protocol,N11/N13,change consumer and service
+systems/thermal/Cargo.toml,5,"name = ""image-thermal""",consumer or manifest,N15,independent consumer build
+systems/thermal/Cargo.toml,9,"build = ""../role-build.rs""",consumer or manifest,N15,independent consumer build
+systems/thermal/Cargo.toml,12,"name = ""thermal""",consumer or manifest,N15,independent consumer build
+systems/thermal/Cargo.toml,13,"path = ""src/main.rs""",consumer or manifest,N15,independent consumer build
+systems/thermal/Cargo.toml,21,"tinkertoy-rs = { path = ""../.."" }",consumer or manifest,N15,independent consumer build
+systems/thermal/Cargo.toml,22,"application = { package = ""tt-temperature"", path = ""../../apps/thermal"" }",consumer or manifest,N15,independent consumer build
+systems/thermal/Cargo.toml,24,"urgent = { package=""tt-urgent"", path=""../../components/urgent"" }",consumer or manifest,N15,independent consumer build
+systems/thermal/src/main.rs,13,"#[path = ""../../../platforms/ia32/app_events.rs""]",flow or protocol,N11/N13,change consumer and service
+systems/thermal/src/main.rs,20,const ROLE: u8 = 15;,flow or protocol,N11/N13,change consumer and service
+tools/n7/export.ps1,7,"$kit='Cargo.toml','board.ld','src','apps/thermal','platforms/arm/board','platforms/ia32','platforms/shared','systems/thermal/src','systems/common/assembly.rs','systems/common/job_arm.rs','systems/field','systems/role-build.rs','systems/requests/src','systems/requests/Cargo.toml'",export layout,N15,remove example sources
+tools/n7/export.ps1,13,if($rel.StartsWith('platforms/') -and $rel -notmatch '/(mod.rs|machine.rs|assembly.rs|applications.rs|services.rs|switch.s|thermal.rs|app_pipeline.rs|app_events.rs|pc.rs|boot.s|link.ld)$'){continue},export layout,N15,remove example sources

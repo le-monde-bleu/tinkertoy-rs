@@ -1,0 +1,20 @@
+{
+  "direct-host": [
+    "test tests::reject_retry_duplicate ... ok",
+    "test tests::threshold ... ok",
+    "test tests::descriptor_does_not_prove_execution ... ok",
+    "test tests::wrong_instance ... ok"
+  ],
+  "host": [
+    "test tests::descriptor_does_not_prove_execution ... ok",
+    "test tests::reject_retry_duplicate ... ok",
+    "test tests::wrong_instance ... ok",
+    "test tests::threshold ... ok"
+  ],
+  "miri": [
+    "test tests::descriptor_does_not_prove_execution ... ok",
+    "test tests::reject_retry_duplicate ... ok",
+    "test tests::threshold ... ok",
+    "test tests::wrong_instance ... ok"
+  ]
+}

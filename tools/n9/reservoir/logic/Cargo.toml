@@ -1,0 +1,13 @@
+[package]
+name = "water-logic"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+swap = []
+target-drift = []
+direct = []
+
+[dependencies]
+tinkertoy-rs = {path="../../kit",features=["contracts"]}
+native-requests = {path="../../kit/systems/requests"}
