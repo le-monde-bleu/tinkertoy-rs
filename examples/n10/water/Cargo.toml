@@ -1,0 +1,27 @@
+[workspace]
+members = ["application"]
+resolver = "2"
+
+[package]
+name = "reservoir"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../../../assembly/link.rs"
+
+[[bin]]
+name = "water"
+path = "../../../assembly/entry.rs"
+bench = false
+test = false
+
+[dependencies]
+application = {path="application",package="water-controller"}
+tt-startup = {path="../../../assembly"}
+tinkertoy-rs = {path="../../.."}
+
+[profile.release]
+opt-level="s"
+codegen-units=1
+lto=true
+panic="abort"

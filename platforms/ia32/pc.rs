@@ -63,7 +63,7 @@ pub fn interrupts_enabled() -> bool {
     unsafe { asm!("pushfd","pop {}",out(reg) flags) };
     flags & 512 != 0
 }
-#[cfg(any(monitor, actuator, thermal, gateway, sampler, pipeline, lifecycle))]
+#[cfg(any(tt_open, monitor, actuator, thermal, gateway, sampler, pipeline, lifecycle))]
 pub fn wait_for_irq() {
     // SAFETY: same-privilege application tasks execute at CPL0.
     unsafe { asm!("hlt") }

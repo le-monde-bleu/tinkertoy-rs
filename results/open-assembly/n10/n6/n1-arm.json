@@ -1,0 +1,44 @@
+{
+  "decisions": [
+    {
+      "obligation": "ready",
+      "owner": "Multi",
+      "location": "runtime",
+      "action": "keep",
+      "reason": "explicit guard",
+      "evidence": "observed_pair+fifo_peers+ready_history"
+    },
+    {
+      "obligation": "book",
+      "owner": "Controller",
+      "location": "runtime",
+      "action": "keep",
+      "reason": "explicit guard",
+      "evidence": "observed_pair+fixed_slots+book_history"
+    },
+    {
+      "obligation": "frame",
+      "owner": "port",
+      "location": "runtime",
+      "action": "keep",
+      "reason": "check slot and saved SP before publication",
+      "evidence": "fixed_slots+lifecycle"
+    },
+    {
+      "obligation": "retire",
+      "owner": "port",
+      "location": "trusted",
+      "action": "keep",
+      "reason": "kernel stack and no restore after exit",
+      "evidence": "lifecycle+arm"
+    }
+  ],
+  "sha256": "720cfc12eaeca5a62b7982e0f1a467d0988b9c6e06fef19b0b964cad9cfb9dce",
+  "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+    10438,
+    384,
+    1180,
+    128
+  ]
+}

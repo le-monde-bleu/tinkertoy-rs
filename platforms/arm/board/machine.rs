@@ -1,5 +1,7 @@
 //! Trusted ARM entry points. Interrupts serialize access to STATE and saved frames.
-use super::{exit, State, ACTUATOR, COUNT, GATEWAY, MONITOR, ROLE, STACK, STRIDE};
+use super::{exit, State, COUNT, STACK, STRIDE};
+#[cfg(not(tt_open))]
+use super::{ACTUATOR, GATEWAY, MONITOR, ROLE};
 use core::{
     arch::{asm, global_asm},
     mem::MaybeUninit,
@@ -10,8 +12,10 @@ use tinkertoy_rs::{
     memory::*,
     runtime::*,
     task::*,
-    wire::message,
+
 };
+#[cfg(not(tt_open))]
+use tinkertoy_rs::wire::message;
 type Window = tinkertoy_rs::port::Stack<STACK, { core::mem::size_of::<Frame>() }, 8>;
 #[inline(always)]
 fn window(id: usize) -> Window {
@@ -118,10 +122,18 @@ fn configure() {
     set(Register::Control, 0);
     set(Register::Line, 0x70);
     set(Register::Clear, 0x7ff);
-    set(Register::Mask, 16);
+    #[cfg(tt_open)]
+    let receive = super::RX;
+    #[cfg(not(tt_open))]
+    let receive = true;
+    set(Register::Mask, if receive { 16 } else { 0 });
     set(Register::Control, 0x301);
     set(Register::Enable, 1 << 6);
-    if ROLE == MONITOR && !cfg!(feature = "stack-exp") {
+    #[cfg(tt_open)]
+    let periodic = super::TIMER;
+    #[cfg(not(tt_open))]
+    let periodic = ROLE == MONITOR && !cfg!(feature = "stack-exp");
+    if periodic {
         set(Register::Reload, 24999);
         set(Register::Current, 0);
         set(Register::Timer, 7);
@@ -286,6 +298,7 @@ extern "C" fn boot() -> usize {
     configure();
     // The controller can reply immediately after seeing the stack address.
     // Changing PL011 FEN afterwards would flush the first received byte.
+    #[cfg(not(tt_open))]
     if matches!(ROLE, MONITOR | ACTUATOR | super::THERMAL) {
         send(UART, &message(ROLE as u16, bottom() as u32));
     } else if ROLE == GATEWAY && cfg!(feature = "stack-exp") {

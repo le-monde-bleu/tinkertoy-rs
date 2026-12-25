@@ -49,7 +49,7 @@ def sections():
     )
 
 
-def collect(clone):
+def collect(clone, file_deltas=None):
     for a in targets:
         for group in (
             "prior",
@@ -74,7 +74,7 @@ def collect(clone):
         "miri2",
     ):
         assert (clone / "target" / f"{name}.exit").read_text().strip() == "0", name
-    n5.previous(clone)
+    n5.previous(clone, file_deltas)
     history = n5.load(out.parent / "n5/images.json")
     previous = {}
     for a in targets:
@@ -249,6 +249,13 @@ if __name__ == "__main__":
         assert sys.argv[1] == "--collect"
         collect(P(sys.argv[2]))
         sections()
+    elif (out / "sha256.json").is_file():
+        # A freshly collected archive uses the live pin. Never mix its rows
+        # with historical records.
+        old = P("results/open-assembly/n10/historical.tsv")
+        first = old.read_text().splitlines()[1].split()
+        if n5.load(out / ("arm-" + first[1] + ".json"))["sha256"] == first[2]:
+            pin = old
     validate()
     files = {
         p.name: hashlib.sha256(p.read_text().encode()).hexdigest()

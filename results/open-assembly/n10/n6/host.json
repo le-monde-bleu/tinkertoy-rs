@@ -1,0 +1,103 @@
+{
+  "E.txt": [
+    "test cancel_late_write_and_retry ... ok",
+    "test interleaved_clients ... ok",
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s"
+  ],
+  "P.txt": [
+    "test cancel_late_write_and_retry ... ok",
+    "test interleaved_clients ... ok",
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s"
+  ],
+  "Q.txt": [
+    "test cancel_late_write_and_retry ... ok",
+    "test interleaved_clients ... ok",
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s"
+  ],
+  "T.txt": [
+    "test cancel_late_write_and_retry ... ok",
+    "test interleaved_clients ... ok",
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s"
+  ],
+  "extension-miri.txt": [
+    "test tests::channels ... ok",
+    "test tests::tail ... ok",
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.39s"
+  ],
+  "migration-miri.txt": [
+    "test bounded_reference ... depth=2 words=81 backends=4",
+    "test q1_boundary ... ok",
+    "test q2_stale ... ok",
+    "test t1_overlap ... ok",
+    "test t2_buddy ... ok",
+    "test t2_foreign ... ok",
+    "test t2_free_list ... ok",
+    "test t2_quarantine ... ok",
+    "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.78s"
+  ],
+  "miri.txt": [
+    "test case_e1 ... ok",
+    "test case_e2 ... ok",
+    "test case_e3 ... ok",
+    "test case_e4 ... ok",
+    "test case_e5 ... ok",
+    "test case_e6 ... ok",
+    "test case_e7 ... ok",
+    "test case_e8 ... ok",
+    "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s"
+  ],
+  "n5host.log": [
+    "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "test cancelled_lane_not_reusable_on_stop_alone ... ok",
+    "test domain_ring ... ok",
+    "test saturated_slots_recover_in_completion_order ... ok",
+    "test full_staging_preserves_pending_word ... ok",
+    "test late_write_returns_only_to_issuer ... ok",
+    "test peer_evidence ... ok",
+    "test domain_shift ... ok",
+    "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  ],
+  "n5miri.log": [
+    "test cancelled_lane_not_reusable_on_stop_alone ... ok",
+    "test domain_ring ... ok",
+    "test domain_shift ... ok",
+    "test full_staging_preserves_pending_word ... ok",
+    "test late_write_returns_only_to_issuer ... ok",
+    "test peer_evidence ... ok",
+    "test saturated_slots_recover_in_completion_order ... ok",
+    "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s"
+  ],
+  "stack-miri.txt": [
+    "test stack_reference ... depth=2 words=49 providers=2",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.06s"
+  ],
+  "suites.txt": [
+    "test e1_connection_and_rebinding ... ok",
+    "test e2_slot_semantics ... ok",
+    "test e3_same_task_two_reads ... ok",
+    "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s",
+    "test buddy_metadata_and_capacity_recover_independently ... ok",
+    "test reject_then_retire_exactly_once ... ok",
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s",
+    "test late_binding_busy_and_isolation ... ok",
+    "test pool_rejects_unknown_and_double_return ... ok",
+    "test rejection_rolls_back_pool_and_binding ... ok",
+    "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s",
+    "test q1_accepted_but_missing ... ok",
+    "test q2_consumed_entry_selects_blocked_task ... ok",
+    "test t1_two_books_alias_without_forging_a_block ... ok",
+    "test t2_raw_offset_has_no_epoch ... ok",
+    "test t2_stale_slot_kills_a_new_instance ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s",
+    "test explicit_drain_requires_return_and_flushes_both_records ... ok",
+    "test missing_end_requires_explicit_reset ... ok",
+    "test obsolete_write_cannot_reach_recycled_task ... ok",
+    "test oracle_smoke ... ok",
+    "test reentrant_callback_commits_before_restart_and_exhaustion ... ok",
+    "test tagged_late_replay_and_wrong_owner ... ok",
+    "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 161.21s"
+  ],
+  "version.txt": [
+    "miri 0.1.0 (854f22563c 2025-01-31)"
+  ]
+}

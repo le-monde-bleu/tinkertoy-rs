@@ -2,6 +2,7 @@
 use std::{env, path::PathBuf};
 
 fn main() {
+    println!("cargo:rustc-check-cfg=cfg(tt_open)");
     let target = env::var("TARGET").unwrap();
     let (script, required): (_, &[&str]) = match target.as_str() {
         "thumbv7m-none-eabi" => ("board.ld", &["--cfg=tt_board_arm"]),

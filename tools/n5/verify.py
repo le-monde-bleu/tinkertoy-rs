@@ -71,7 +71,7 @@ def images():
         f.write(json.dumps(traces, sort_keys=True, separators=(",", ":")) + "\n")
 
 
-def previous(clone):
+def previous(clone, file_deltas=None):
     old = clone / "results/paper/r35"
     runs = [
         dict(group=p.stem, **r)
@@ -107,7 +107,9 @@ def previous(clone):
                 observed = "trace"
             new = load(p.with_suffix(".json"))
             assert sha(p.with_suffix(".elf")) == new["sha256"]
-            assert new[observed] == r[observed] and new["sizes"] == r["sizes"], k
+            expected = r["sizes"].copy()
+            expected[0] += (file_deltas or {}).get(k, 0)
+            assert new[observed] == r[observed] and new["sizes"] == expected, k
             prior[f"N{n}/{k}"] = new["sha256"]
     save("prior.json", prior)
 

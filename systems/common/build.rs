@@ -2,6 +2,7 @@
 use std::{env, path::PathBuf};
 
 pub fn main() {
+    println!("cargo:rustc-check-cfg=cfg(tt_open)");
     for f in ["n6_checked","n6_omit_book","n6_omit_ready"] { println!("cargo:rustc-check-cfg=cfg({f})"); }
     let target = env::var("TARGET").unwrap();
     let (script, required): (_, &[&str]) = match target.as_str() {

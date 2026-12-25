@@ -1,0 +1,583 @@
+arch,role,case,mode,obligation,owner,location,action,reason,evidence
+arm,lifecycle,default,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,default,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,default,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,default,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,default,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,default,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,default,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,default,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,default,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,default,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,default,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,default,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,linked,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,linked,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,linked,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,linked,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,linked,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,linked,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,linked,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,linked,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,linked,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,linked,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,linked,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,linked,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,buddy,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,buddy,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,buddy,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,buddy,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,buddy,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,buddy,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,buddy,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,buddy,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,buddy,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,buddy,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,buddy,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,buddy,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,kill,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,kill,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,kill,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,kill,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,kill,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,kill,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,kill,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,kill,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,kill,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,kill,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,kill,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,kill,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,new,full,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,new,full,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,new,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,new,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,new,auto,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,new,auto,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,new,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,new,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,new,manual,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,new,manual,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,new,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,new,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-ready,full,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-ready,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-ready,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-ready,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-ready,auto,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-ready,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-ready,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-ready,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-ready,manual,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-ready,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-ready,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-ready,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-book,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-book,full,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-book,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-book,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-book,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-book,auto,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-book,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-book,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-book,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-book,manual,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-book,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-book,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-proof,full,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-proof,full,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-proof,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-proof,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-proof,auto,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-proof,auto,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-proof,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-proof,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-proof,manual,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-proof,manual,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-proof,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-proof,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,edge,edge,full,wire,Lane,runtime,keep,match the current request,Tagged+Ring
+arm,edge,edge,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,edge,edge,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+edge_app
+arm,edge,edge,full,loan,Channel,type+runtime,keep,stop before return; match domain independently of notice,edge+core
+arm,edge,edge,full,alarm,Edge,runtime,keep,confirm after restoration and goal match,arm+edge
+arm,edge,edge,auto,wire,Lane,runtime,keep,match the current request,Tagged+Ring
+arm,edge,edge,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,edge,edge,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+edge_app
+arm,edge,edge,auto,loan,Channel,type+runtime,keep,stop before return; match domain independently of notice,edge+core
+arm,edge,edge,auto,alarm,Edge,runtime,keep,confirm after restoration and goal match,arm+edge
+arm,edge,edge,manual,wire,Lane,runtime,keep,match the current request,Tagged+Ring
+arm,edge,edge,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,edge,edge,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+edge_app
+arm,edge,edge,manual,loan,Channel,type+runtime,keep,stop before return; match domain independently of notice,edge+core
+arm,edge,edge,manual,alarm,Edge,runtime,keep,confirm after restoration and goal match,arm+edge
+ia32,lifecycle,default,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,default,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+ia32,lifecycle,default,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,default,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,default,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,default,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,default,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,default,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,default,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,default,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,default,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,default,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,linked,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,linked,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+ia32,lifecycle,linked,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,linked,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,linked,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,linked,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,linked,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,linked,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,linked,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,linked,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,linked,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,linked,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,buddy,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,buddy,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+ia32,lifecycle,buddy,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,buddy,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,buddy,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,buddy,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,buddy,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,buddy,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,buddy,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,buddy,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,buddy,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,buddy,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,kill,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,kill,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+ia32,lifecycle,kill,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,kill,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,kill,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,kill,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,kill,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,kill,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,kill,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,kill,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,kill,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,kill,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,new,full,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,new,full,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+ia32,lifecycle,new,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,new,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,new,auto,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,new,auto,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+ia32,lifecycle,new,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,new,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,new,manual,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,new,manual,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+ia32,lifecycle,new,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,new,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,no-ready,full,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,no-ready,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+ia32,lifecycle,no-ready,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,no-ready,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,no-ready,auto,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,no-ready,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,no-ready,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,no-ready,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,no-ready,manual,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,no-ready,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+ia32,lifecycle,no-ready,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,no-ready,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,no-book,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,no-book,full,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+ia32,lifecycle,no-book,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,no-book,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,no-book,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,no-book,auto,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+ia32,lifecycle,no-book,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,no-book,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,no-book,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,no-book,manual,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+ia32,lifecycle,no-book,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,no-book,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,no-proof,full,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,no-proof,full,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+ia32,lifecycle,no-proof,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,no-proof,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,no-proof,auto,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,no-proof,auto,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+ia32,lifecycle,no-proof,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,no-proof,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,lifecycle,no-proof,manual,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+ia32,lifecycle,no-proof,manual,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+ia32,lifecycle,no-proof,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+ia32,lifecycle,no-proof,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+ia32
+ia32,edge,edge,full,wire,Lane,runtime,keep,match the current request,Tagged+Ring
+ia32,edge,edge,full,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,edge,edge,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+edge_app
+ia32,edge,edge,full,loan,Channel,type+runtime,keep,stop before return; match domain independently of notice,edge+core
+ia32,edge,edge,full,alarm,Edge,runtime,keep,confirm after restoration and goal match,ia32+edge
+ia32,edge,edge,auto,wire,Lane,runtime,keep,match the current request,Tagged+Ring
+ia32,edge,edge,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,edge,edge,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+edge_app
+ia32,edge,edge,auto,loan,Channel,type+runtime,keep,stop before return; match domain independently of notice,edge+core
+ia32,edge,edge,auto,alarm,Edge,runtime,keep,confirm after restoration and goal match,ia32+edge
+ia32,edge,edge,manual,wire,Lane,runtime,keep,match the current request,Tagged+Ring
+ia32,edge,edge,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,edge,edge,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+edge_app
+ia32,edge,edge,manual,loan,Channel,type+runtime,keep,stop before return; match domain independently of notice,edge+core
+ia32,edge,edge,manual,alarm,Edge,runtime,keep,confirm after restoration and goal match,ia32+edge
+arm,sampler,0,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,0,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,0,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,0,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,0,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,0,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,0,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,0,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,0,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,1,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,1,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,1,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,1,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,1,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,1,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,1,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,1,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,1,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,2,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,2,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,2,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,2,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,2,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,2,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,2,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,2,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,2,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,3,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,3,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,3,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,3,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,3,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,3,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,3,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,3,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,3,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,4,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,4,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,4,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,4,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,4,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,4,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,4,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,4,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,4,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,5,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,5,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,5,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,5,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,5,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,5,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,5,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,5,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,5,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,6,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,6,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,6,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,6,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,6,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,6,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,6,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,6,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,6,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,8,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,8,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,8,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,8,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,8,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,8,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,8,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,8,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,8,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,9,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,9,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,9,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,9,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,9,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,9,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,9,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,9,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,9,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,10,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,10,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,10,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,10,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,10,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,10,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,10,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,10,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,10,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,12,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,12,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,12,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,12,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,12,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,12,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,12,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,12,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,12,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,13,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,13,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,13,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,13,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,13,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,13,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,13,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,13,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,13,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,14,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,14,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,14,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,14,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,14,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,14,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,14,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,14,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,14,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,15,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,15,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,15,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,15,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,15,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,15,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,15,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,15,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,15,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,16,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,16,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,16,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,16,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,16,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,16,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,16,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,16,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,16,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,17,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,17,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,17,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,17,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,17,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,17,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,17,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,17,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,17,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,18,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,18,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,18,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,18,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,18,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,18,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,18,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,18,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,18,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,20,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,20,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,20,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,20,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,20,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,20,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,20,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,20,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,20,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,21,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,21,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,21,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,21,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,21,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,21,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,21,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,21,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,21,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,22,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,22,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,22,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,22,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,22,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,22,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,22,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,22,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,22,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,0,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,0,full,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,0,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,0,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,0,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,0,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,0,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,0,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,0,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,1,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,1,full,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,1,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,1,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,1,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,1,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,1,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,1,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,1,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,2,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,2,full,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,2,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,2,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,2,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,2,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,2,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,2,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,2,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,3,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,3,full,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,3,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,3,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,3,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,3,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,3,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+ia32,sampler,3,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,3,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,4,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+ia32,sampler,4,full,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,4,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,4,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+ia32,sampler,4,auto,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,4,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,4,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+ia32,sampler,4,manual,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,4,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,5,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+ia32,sampler,5,full,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,5,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,5,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+ia32,sampler,5,auto,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,5,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,5,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+ia32,sampler,5,manual,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,5,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,6,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+ia32,sampler,6,full,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,6,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,6,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+ia32,sampler,6,auto,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,6,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,6,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+ia32,sampler,6,manual,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,6,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,8,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+ia32,sampler,8,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,8,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,8,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+ia32,sampler,8,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,8,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,8,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+ia32,sampler,8,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,8,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,9,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+ia32,sampler,9,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,9,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,9,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+ia32,sampler,9,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,9,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,9,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+ia32,sampler,9,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,9,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,10,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+ia32,sampler,10,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,10,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,10,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+ia32,sampler,10,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,10,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,10,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+ia32,sampler,10,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,10,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,12,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,12,full,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,12,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,12,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,12,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,12,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,12,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,12,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,12,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,13,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,13,full,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,13,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,13,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,13,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,13,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,13,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,13,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,13,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,14,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,14,full,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,14,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,14,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,14,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,14,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,14,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,14,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,14,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,15,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,15,full,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,15,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,15,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,15,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,15,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,15,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+ia32,sampler,15,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+ia32,sampler,15,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,16,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+ia32,sampler,16,full,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,16,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,16,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+ia32,sampler,16,auto,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,16,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,16,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+ia32,sampler,16,manual,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,16,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,17,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+ia32,sampler,17,full,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,17,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,17,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+ia32,sampler,17,auto,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,17,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,17,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+ia32,sampler,17,manual,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,17,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,18,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+ia32,sampler,18,full,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,18,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,18,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+ia32,sampler,18,auto,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,18,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,18,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+ia32,sampler,18,manual,producer,peer,trusted,keep,one terminal response per issue,single
+ia32,sampler,18,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,20,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+ia32,sampler,20,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,20,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,20,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+ia32,sampler,20,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,20,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,20,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+ia32,sampler,20,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,20,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,21,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+ia32,sampler,21,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,21,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,21,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+ia32,sampler,21,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,21,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,21,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+ia32,sampler,21,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,21,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,22,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+ia32,sampler,22,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,22,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,22,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+ia32,sampler,22,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,22,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+ia32,sampler,22,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+ia32,sampler,22,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+ia32,sampler,22,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app

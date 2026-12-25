@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N10
+
+[开放启动示例](examples/n10/water/application/src/lib.rs) · [接入、回归与资源对照](docs/open-assembly/N10.md) · [追踪](docs/open-assembly/TRACKING.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)
+
+在 examples/n10/water 目录执行 `cargo build --release --frozen --target thumbv7m-none-eabi` 或 `cargo build --release --frozen --target i686-unknown-linux-gnu`。构建无需 Python，外部应用通过 tt-startup 提供 System。下文保留历史兼容入口。
+
 ## research/native-assembly · Cargo 原生组装
 
 [八角色与外部接入](docs/native/DEVELOPER.md) · [最终验收](docs/native/N8.md) · [开发追踪](docs/native/TRACKING.md) · [安全不变量](docs/native/INVARIANTS.md)

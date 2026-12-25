@@ -2,6 +2,15 @@
 
 import csv, json, shutil, subprocess as sp, sys, hashlib
 from pathlib import Path as P
+# Only the historical oracle uses the frozen R36 SDK. Never replace the
+# candidate checker, ELF or its evidence with the baseline.
+import os
+if "N10_R36" in os.environ:
+    oracle = P(os.environ["N10_R36"]).resolve()
+    assert sp.check_output(["git","-C",oracle,"rev-parse","HEAD"],text=True).strip() == "6ab3f0e4372546619b2c816e57063401ff15431b"
+    sys.path.insert(0, str(oracle / "sdk"))
+    import compose, resource_contracts
+    assert resource_contracts.ROOT == oracle and compose.ROOT == oracle
 from observe import out, binary, targets, sha
 
 sys.path[:0] = ["tools/n5", "tools/r34"]

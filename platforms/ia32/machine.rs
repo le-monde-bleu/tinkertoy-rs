@@ -22,6 +22,9 @@ use tinkertoy_rs::task::X86Frame;
 global_asm!(".set APP,1", include_str!("boot.s"), options(raw));
 
 pub(super) const SIZE: usize = 4096;
+#[cfg(tt_open)]
+pub(super) const COUNT: usize = super::app::COUNT;
+#[cfg(not(tt_open))]
 pub(super) const COUNT: usize = if cfg!(any(gateway, lifecycle)) { 4 } else { 1 };
 #[repr(align(16))]
 struct Stacks {
@@ -148,6 +151,9 @@ unsafe extern "C" fn setup() -> usize {
     sp
 }
 fn start() -> (app::State, usize) {
+    #[cfg(tt_open)]
+    out(0x21, 0xff ^ (app::TIMER as u8) ^ ((app::RX as u8) << 4));
+    #[cfg(not(tt_open))]
     if cfg!(lifecycle) {
         out(0x21, if cfg!(dynamic) { 0xfe } else { 0xff })
     } else if !cfg!(any(monitor, sampler)) {

@@ -1,0 +1,264 @@
+{
+  "legacy-arm-ack": {
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 32146,
+      "original": false,
+      "records": 6071,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "b2cbbcf79b5b5d4349688326cdfcffbc47efd77294610ef923734768f8b76ebb",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870936,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "plugin": "6124e05ad7445771411099ccbdcc198c83b287544f2f3692751048835137d3c1",
+    "stats": {
+      "concurrent_user": 232,
+      "exception_entries": {
+        "11": 1,
+        "15": 744
+      },
+      "first": 6588,
+      "joint": 256,
+      "kernel": 24,
+      "peaks": {
+        "shared": 232
+      },
+      "raw_peaks": {
+        "shared": 200
+      },
+      "raw_psp_sum": 200,
+      "saves": 745,
+      "total": 256,
+      "user": 232,
+      "witness": {
+        "irq": [
+          7447,
+          "0xd9c",
+          11,
+          0
+        ],
+        "joint": [
+          7447,
+          "0xd9c",
+          11,
+          24,
+          {
+            "shared": 232
+          }
+        ],
+        "shared": [
+          7442,
+          "0xb6",
+          11,
+          32
+        ]
+      }
+    }
+  },
+  "legacy-arm-direct": {
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 35310,
+      "original": false,
+      "records": 6839,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "f4e5fc611c3c09530a2213a780d9bf44ed2db91dc992f212a4490ce49966dc2a",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870936,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "plugin": "6124e05ad7445771411099ccbdcc198c83b287544f2f3692751048835137d3c1",
+    "stats": {
+      "concurrent_user": 232,
+      "exception_entries": {
+        "11": 1,
+        "15": 840
+      },
+      "first": 6588,
+      "joint": 256,
+      "kernel": 24,
+      "peaks": {
+        "shared": 232
+      },
+      "raw_peaks": {
+        "shared": 200
+      },
+      "raw_psp_sum": 200,
+      "saves": 841,
+      "total": 256,
+      "user": 232,
+      "witness": {
+        "irq": [
+          7443,
+          "0xd9c",
+          11,
+          0
+        ],
+        "joint": [
+          7443,
+          "0xd9c",
+          11,
+          24,
+          {
+            "shared": 232
+          }
+        ],
+        "shared": [
+          7438,
+          "0xb6",
+          11,
+          32
+        ]
+      }
+    }
+  },
+  "native-arm-ack": {
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 89735,
+      "original": false,
+      "records": 118,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "159bbb2a3fe855e5471a7afc2eb00b9611431ef469f24fef2a44629686c28f05",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870944,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "plugin": "6124e05ad7445771411099ccbdcc198c83b287544f2f3692751048835137d3c1",
+    "stats": {
+      "concurrent_user": 232,
+      "exception_entries": {
+        "11": 1
+      },
+      "first": 6522,
+      "joint": 248,
+      "kernel": 16,
+      "peaks": {
+        "shared": 232
+      },
+      "raw_peaks": {
+        "shared": 200
+      },
+      "raw_psp_sum": 200,
+      "saves": 1,
+      "total": 248,
+      "user": 232,
+      "witness": {
+        "irq": [
+          7382,
+          "0x782",
+          11,
+          0
+        ],
+        "joint": [
+          7382,
+          "0x782",
+          11,
+          16,
+          {
+            "shared": 232
+          }
+        ],
+        "shared": [
+          7379,
+          "0xb6",
+          11,
+          32
+        ]
+      }
+    }
+  },
+  "native-arm-direct": {
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 85169,
+      "original": false,
+      "records": 118,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "08572914aea00f424c75ebcaa8fd64cb16e32b421b2d70cb0efc5569d58433ef",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870944,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "plugin": "6124e05ad7445771411099ccbdcc198c83b287544f2f3692751048835137d3c1",
+    "stats": {
+      "concurrent_user": 232,
+      "exception_entries": {
+        "11": 1
+      },
+      "first": 6522,
+      "joint": 248,
+      "kernel": 16,
+      "peaks": {
+        "shared": 232
+      },
+      "raw_peaks": {
+        "shared": 200
+      },
+      "raw_psp_sum": 200,
+      "saves": 1,
+      "total": 248,
+      "user": 232,
+      "witness": {
+        "irq": [
+          7378,
+          "0x76a",
+          11,
+          0
+        ],
+        "joint": [
+          7378,
+          "0x76a",
+          11,
+          16,
+          {
+            "shared": 232
+          }
+        ],
+        "shared": [
+          7375,
+          "0xb6",
+          11,
+          32
+        ]
+      }
+    }
+  }
+}

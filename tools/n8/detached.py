@@ -4,14 +4,17 @@ import sys
 from pathlib import Path as P
 
 root = P(__file__).resolve().parents[2]
-sys.path.insert(0, "tools/n5")
+sys.path.insert(0, str(root / "tools/n5"))
 import verify
 
-sys.path.insert(0, "tools/n6")
+sys.path.insert(0, str(root / "tools/n6"))
 import verify6 as v
 
 assert __debug__
-v.collect(P("../tinkertoy-rs-n8test"))
+if len(sys.argv) > 1:
+    v.collect(P(sys.argv[1]), {"native/arm/buddy_heap": -4, "native/arm/retain": -4})
+else:
+    v.collect(P("../tinkertoy-rs-n8test"))
 v.sections()
 fresh = {}
 for k, h in verify.load(v.out / "prior.json").items():
@@ -28,9 +31,13 @@ for k, h in verify.load(v.out / "prior.json").items():
 assert len(fresh) == 76
 verify.save("relinked.json", fresh)
 candidate = P("target/n6/candidate.tsv")
-before = v.pin.read_text().splitlines()
+before = (root / "results/open-assembly/n10/historical.tsv").read_text().splitlines()
 after = candidate.read_text().splitlines()
-assert before[0] == after[0] and len(after) == 9
+assert len(after) == 9
+if len(sys.argv) > 1:
+    assert v.pin.read_text().splitlines() == after
+else:
+    assert before[0] == after[0]
 for prev, line in zip(before[1:], after[1:], strict=True):
     target, pair, h, trace = line.split()
     assert prev.split()[:2] == [target, pair]

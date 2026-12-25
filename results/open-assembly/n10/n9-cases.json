@@ -1,0 +1,121 @@
+[
+  {
+    "case": "host",
+    "command": "cargo test --frozen -p water-logic",
+    "exit": 0,
+    "expect": "ok",
+    "observed": "warning: water-logic@0.1.0: N9 full x86_64-pc-windows-msvc [[1, 2, 0], [2, 3, 0]] test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "case": "direct-host",
+    "command": "cargo test --frozen -p water-logic --features direct --lib",
+    "exit": 0,
+    "expect": "ok",
+    "observed": "warning: water-logic@0.1.0: N9 full x86_64-pc-windows-msvc [[1, 2, 0], [0, 0, 0]] test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  {
+    "case": "miri",
+    "command": "cargo +nightly-2025-02-01 miri test --frozen -p water-logic --lib",
+    "exit": 0,
+    "expect": "ok",
+    "observed": "warning: water-logic@0.1.0: N9 full x86_64-pc-windows-msvc [[1, 2, 0], [2, 3, 0]] test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s"
+  },
+  {
+    "case": "arm-name",
+    "command": "cargo build --release --frozen --target thumbv7m-none-eabi",
+    "exit": 101,
+    "expect": "assertion failed: matches!",
+    "observed": "  assertion failed: matches!(role, \"pipeline\" | \"monitor\" | \"actuator\" | \"lifecycle\" | \"sampler\" |"
+  },
+  {
+    "case": "arm-marker",
+    "command": "cargo build --release --frozen --target thumbv7m-none-eabi --no-default-features --features full",
+    "exit": 101,
+    "expect": "unknown role",
+    "observed": "  unknown role"
+  },
+  {
+    "case": "arm-direct",
+    "command": "cargo build --release --frozen --target thumbv7m-none-eabi --features direct",
+    "exit": 0,
+    "expect": "ok",
+    "observed": "warning: water-logic@0.1.0: N9 full thumbv7m-none-eabi [[1, 2, 1], [0, 0, 1]]"
+  },
+  {
+    "case": "arm-ack",
+    "command": "cargo build --release --frozen --target thumbv7m-none-eabi",
+    "exit": 0,
+    "expect": "ok",
+    "observed": "warning: water-logic@0.1.0: N9 full thumbv7m-none-eabi [[1, 2, 1], [2, 3, 1]]"
+  },
+  {
+    "case": "arm-swap",
+    "command": "cargo build --release --frozen --target thumbv7m-none-eabi --features swap",
+    "exit": 101,
+    "expect": "E0308",
+    "observed": "warning: water-logic@0.1.0: N9 full thumbv7m-none-eabi [[1, 2, 1], [2, 3, 1]] error[E0308]: mismatched types warning: water-logic@0.1.0: N9 full thumbv7m-none-eabi [[1, 2, 1], [2, 3, 1]]"
+  },
+  {
+    "case": "arm-drift",
+    "command": "cargo build --release --frozen --target thumbv7m-none-eabi --features target-drift",
+    "exit": 101,
+    "expect": "host-target connection mismatch",
+    "observed": "warning: water-logic@0.1.0: N9 full thumbv7m-none-eabi [[1, 2, 1], [2, 3, 1]] error[E0080]: evaluation of constant value failed 29 | |                 \"host-target connection mismatch\"    | |_____________^ the evaluated program panicked at 'host-target connection mismatch', logic\\src\\lib.rs:27:13"
+  },
+  {
+    "case": "arm-prune",
+    "command": "cargo build --release --frozen --target thumbv7m-none-eabi --features prune",
+    "exit": 101,
+    "expect": "unregistered provider cannot request omission",
+    "observed": "warning: water-logic@0.1.0: N9 full thumbv7m-none-eabi [[1, 2, 1], [2, 3, 1]]   unregistered provider cannot request omission"
+  },
+  {
+    "case": "ia32-name",
+    "command": "cargo build --release --frozen --target i686-unknown-linux-gnu",
+    "exit": 101,
+    "expect": "assertion failed: matches!",
+    "observed": "  assertion failed: matches!(role, \"pipeline\" | \"monitor\" | \"actuator\" | \"lifecycle\" | \"sampler\" |"
+  },
+  {
+    "case": "ia32-marker",
+    "command": "cargo build --release --frozen --target i686-unknown-linux-gnu --no-default-features --features full",
+    "exit": 101,
+    "expect": "unknown role",
+    "observed": "  unknown role"
+  },
+  {
+    "case": "ia32-direct",
+    "command": "cargo build --release --frozen --target i686-unknown-linux-gnu --features direct",
+    "exit": 0,
+    "expect": "ok",
+    "observed": "warning: water-logic@0.1.0: N9 full i686-unknown-linux-gnu [[1, 2, 2], [0, 0, 2]]"
+  },
+  {
+    "case": "ia32-ack",
+    "command": "cargo build --release --frozen --target i686-unknown-linux-gnu",
+    "exit": 0,
+    "expect": "ok",
+    "observed": "warning: water-logic@0.1.0: N9 full i686-unknown-linux-gnu [[1, 2, 2], [2, 3, 2]]"
+  },
+  {
+    "case": "ia32-swap",
+    "command": "cargo build --release --frozen --target i686-unknown-linux-gnu --features swap",
+    "exit": 101,
+    "expect": "E0308",
+    "observed": "warning: water-logic@0.1.0: N9 full i686-unknown-linux-gnu [[1, 2, 2], [2, 3, 2]] error[E0308]: mismatched types warning: water-logic@0.1.0: N9 full i686-unknown-linux-gnu [[1, 2, 2], [2, 3, 2]]"
+  },
+  {
+    "case": "ia32-drift",
+    "command": "cargo build --release --frozen --target i686-unknown-linux-gnu --features target-drift",
+    "exit": 101,
+    "expect": "host-target connection mismatch",
+    "observed": "warning: water-logic@0.1.0: N9 full i686-unknown-linux-gnu [[1, 2, 2], [2, 3, 2]] error[E0080]: evaluation of constant value failed 29 | |                 \"host-target connection mismatch\"    | |_____________^ the evaluated program panicked at 'host-target connection mismatch', logic\\src\\lib.rs:27:13"
+  },
+  {
+    "case": "ia32-prune",
+    "command": "cargo build --release --frozen --target i686-unknown-linux-gnu --features prune",
+    "exit": 101,
+    "expect": "unregistered provider cannot request omission",
+    "observed": "warning: water-logic@0.1.0: N9 full i686-unknown-linux-gnu [[1, 2, 2], [2, 3, 2]]   unregistered provider cannot request omission"
+  }
+]
