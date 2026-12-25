@@ -38,6 +38,12 @@ prod = {
     for f in git(c, "ls-files", *paths).splitlines()
     if (c / f).is_file()
 }
+if out.parent.name == "n14-replay":
+    # Replay the frozen checker from C. N14 also runs its revised checker independently.
+    for f in prod:
+        if f.startswith("host/contract-check/") and digest(c/f) != prod[f]:
+            raw = sp.check_output(["git","show","76f1dc6:"+f])
+            prod[f]=hashlib.sha256(raw.replace(b"\r\n",b"\n")).hexdigest()
 assert all(digest(c / f) == h for f, h in prod.items())
 save("compatibility.json", prod)
 exits = {}
@@ -99,7 +105,7 @@ save(
             ".",
             "rev-parse",
             (
-                "1eb9e6b"
+                "76f1dc6" if out.parent.name == "n14-replay" else "1eb9e6b"
                 if out.parent.name == "n13-replay"
                 else (
                     "f809a80"

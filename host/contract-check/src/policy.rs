@@ -53,14 +53,7 @@ pub fn decide(arch: &str, role: &str, f: &[&str], observed: bool) -> String {
         count(&modes) <= 1 && count(&manual) == usize::from(on("manual")),
         "conflicting mode or manual set"
     );
-    let mut out = String::new();
-    let mut add =
-        |id: &str, owner: &str, stage: &str, action: &str, reason: &str, deps: &[&str]| {
-            out.push_str(&format!(
-                "{id},{owner},{stage},{action},{reason},{}\n",
-                deps.join("+")
-            ));
-        };
+    let mut rows = Vec::new();
     if role == "lifecycle" {
         let facts = BTreeMap::from([
             (
@@ -89,12 +82,7 @@ pub fn decide(arch: &str, role: &str, f: &[&str], observed: bool) -> String {
             let need = leaves(rule, &rules, &facts.keys().copied().collect())
                 .iter()
                 .any(|k| !facts[k]);
-            let retain = if on("manual") {
-                on(id) || on("both")
-            } else {
-                !on("auto") || need
-            };
-            assert!(!need || retain, "manual omission lacks proof: {id}");
+            let retain = keep(id, f,!need);
             let reason = if need {
                 "missing paired evidence"
             } else if retain {
@@ -102,31 +90,14 @@ pub fn decide(arch: &str, role: &str, f: &[&str], observed: bool) -> String {
             } else {
                 "pinned built-in under matched N6 history"
             };
-            add(
-                id,
-                owner,
-                if retain { "runtime" } else { "assembly" },
-                if retain { "keep" } else { "omit" },
-                reason,
-                &rules[rule],
-            );
+            let stage = if retain { "runtime" } else { "assembly" };
+            let action = if retain { "keep" } else { "omit" };
+            rows.push((id, owner, stage, action, reason, rules[rule].join("+")));
         }
-        add(
-            "frame",
-            "port",
-            "runtime",
-            "keep",
-            "check slot and saved SP before publication",
-            &["fixed_slots", "lifecycle"],
-        );
-        add(
-            "retire",
-            "port",
-            "trusted",
-            "keep",
-            "kernel stack and no restore after exit",
-            &["lifecycle", arch],
-        );
+        rows.extend([
+            ("frame", "port", "runtime", "keep", "check slot and saved SP before publication", "fixed_slots+lifecycle".into()),
+            ("retire", "port", "trusted", "keep", "kernel stack and no restore after exit", format!("lifecycle+{arch}")),
+        ]);
     } else {
         assert!(
             count(&withdraw) == 0 && (!on("manual") || on("none")),
@@ -149,50 +120,33 @@ pub fn decide(arch: &str, role: &str, f: &[&str], observed: bool) -> String {
             proto == "Tagged" || on("private") || on("one-buffer"),
             "overlap needs tagged"
         );
-        add(
-            "wire",
-            if role == "edge" { "Lane" } else { "Endpoint" },
-            "runtime",
-            "keep",
-            if proto == "Tagged" {
-                "match the current request"
-            } else {
-                "quarantine until terminal or barrier"
-            },
-            &[proto, if on("shift") { "Shift" } else { "Ring" }],
-        );
-        add("producer", "peer", "trusted", "keep", assume, &[peer]);
-        add(
-            "commit",
-            "consumer",
-            "runtime",
-            "keep",
-            "retain on refusal; compare original byte",
-            &[
-                if on("external") { "bitmap" } else { "core" },
-                &format!("{role}_app"),
-            ],
-        );
-        if role == "edge" {
-            add(
-                "loan",
-                "Channel",
-                "type+runtime",
-                "keep",
-                "stop before return; match domain independently of notice",
-                &["edge", "core"],
-            );
-            add(
-                "alarm",
-                "Edge",
-                "runtime",
-                "keep",
-                "confirm after restoration and goal match",
-                &[arch, "edge"],
-            );
+        let edge = role == "edge";
+        let wire = if proto == "Tagged" { "match the current request" } else { "quarantine until terminal or barrier" };
+        let queue = if on("shift") { "Shift" } else { "Ring" };
+        let storage = if on("external") { "bitmap" } else { "core" };
+        rows.extend([
+            ("wire", if edge { "Lane" } else { "Endpoint" }, "runtime", "keep", wire, format!("{proto}+{queue}")),
+            ("producer", "peer", "trusted", "keep", assume, peer.into()),
+            ("commit", "consumer", "runtime", "keep", "retain on refusal; compare original byte", format!("{storage}+{role}_app")),
+        ]);
+        if edge {
+            rows.extend([
+                ("loan", "Channel", "type+runtime", "keep", "stop before return; match domain independently of notice", "edge+core".into()),
+                ("alarm", "Edge", "runtime", "keep", "confirm after restoration and goal match", format!("{arch}+edge")),
+            ]);
         }
     }
-    out
+    rows.into_iter().map(|(id, owner, stage, action, reason, deps)| format!("{id},{owner},{stage},{action},{reason},{deps}\n")).collect()
+}
+/// Shared decision after each front end has checked its own feature vocabulary.
+pub fn keep(id: &str, f: &[&str], proved: bool) -> bool {
+    if f.contains(&"manual") {
+        let retain = f.contains(&id) || f.contains(&"both");
+        assert!(retain || proved, "manual omission lacks proof: {id}");
+        retain
+    } else {
+        !f.contains(&"auto") || !proved
+    }
 }
 #[test]
 fn conservative() {

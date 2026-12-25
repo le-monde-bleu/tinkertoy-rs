@@ -1,0 +1,17 @@
+[package]
+name="sense-logic"
+version="0.1.0"
+edition="2021"
+publish=false
+[dependencies]
+tt-dispatch={path="../../../../components/dispatch"}
+tt-protection={path="../binding"}
+[lib]
+path="../../../n13/level/application/src/lib.rs"
+[features]
+default=["managed","held"]
+held=[]
+managed=[]
+shift=[]
+probe=["held","managed"]
+stats=[]

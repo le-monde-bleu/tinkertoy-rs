@@ -8,3 +8,7 @@ publish=false
 tinkertoy-rs={path="../..",features=["contracts"]}
 tt-resource-guards={path="../resource-guards"}
 tt-control={path="../control"}
+
+# The secondary, audited manifest compiles this library with a generated binding.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("bound"))'] }

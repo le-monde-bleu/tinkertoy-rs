@@ -1,0 +1,125 @@
+arch,impl,mode,file,static_or_load,msp,task,joint,switch_exceptions
+arm,base,event,1777,16,96,128,144,
+arm,base,stats,1781,16,96,128,144,
+arm,base,threads,2373,24,112,128,288,11 11 11 11 11 11 11 11 11 11 11 11
+arm,base,"threads,stats",2385,24,112,128,288,11 11 11 11 11 11 11 11 11 11 11 11
+arm,hand,threads,8840,24,112,408,568,11 11 11 11 11 11 11 11 11 11 11 11
+arm,hand,"threads,stats",8848,24,112,408,568,11 11 11 11 11 11 11 11 11 11 11 11
+arm,old,event,2676,24,96,136,200,
+arm,old,stats,2800,24,96,136,192,
+arm,old,threads,10060,152,488,192,472,11 11 11 11 11 11 11 11 11 11 11 11
+arm,old,"threads,stats",10104,152,488,192,472,11 11 11 11 11 11 11 11 11 11 11 11
+arm,old,coop,10020,152,484,192,456,11 11 11 11 11 11 11 11 11 11 11 11
+arm,old,clock,10040,152,484,192,456,15 11 15 11 15 11 15 11 15 11 15 11
+arm,old,"coop,stats",10064,152,484,192,456,11 11 11 11 11 11 11 11 11 11 11 11
+arm,old,"clock,stats",10092,152,484,192,456,15 11 15 11 15 11 15 11 15 11 15 11
+arm,pool,threads,9128,136,456,192,472,11 11 11 11 11 11 11 11 11 11 11 11
+arm,pool,"threads,stats",9176,136,456,192,472,11 11 11 11 11 11 11 11 11 11 11 11
+arm,index,event,3022,32,120,136,256,
+arm,index,stats,3194,24,128,136,232,
+arm,index,threads,4201,32,128,192,424,11 11 11 11 11 11 11 11 11 11 11 11
+arm,index,"threads,stats",4273,32,128,192,424,11 11 11 11 11 11 11 11 11 11 11 11
+arm,index,coop,4270,32,128,192,424,11 11 11 11 11 11 11 11 11 11 11 11
+arm,index,clock,4212,32,128,192,424,15 11 15 11 15 11 15 11 15 11 15 11
+arm,index,"coop,stats",4310,32,128,192,424,11 11 11 11 11 11 11 11 11 11 11 11
+arm,index,"clock,stats",4254,32,128,192,424,15 11 15 11 15 11 15 11 15 11 15 11
+arm,borrow,event,2644,32,96,136,168,
+arm,borrow,stats,2838,24,96,136,160,
+arm,borrow,threads,3811,32,112,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,borrow,"threads,stats",3887,32,112,192,400,11 11 11 11 11 11 11 11 11 11 11 11
+arm,borrow,coop,3862,32,112,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,borrow,clock,3802,32,112,192,376,15 11 15 11 15 11 15 11 15 11 15 11
+arm,borrow,"coop,stats",3932,32,112,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,borrow,"clock,stats",3874,32,112,192,376,15 11 15 11 15 11 15 11 15 11 15 11
+arm,open,event,2640,32,96,136,168,
+arm,open,stats,2802,24,96,136,160,
+arm,open,threads,3787,32,112,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,open,"threads,stats",3857,32,112,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,open,coop,3838,32,112,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,open,clock,3778,32,112,192,376,15 11 15 11 15 11 15 11 15 11 15 11
+arm,open,"coop,stats",3902,32,112,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,open,"clock,stats",3852,32,112,192,376,15 11 15 11 15 11 15 11 15 11 15 11
+arm,open,lifecycle,10028,152,480,192,472,11 11 11 11 11 11 11 11 11 11 11 11
+arm,open,"lifecycle,stats",10096,152,488,192,472,11 11 11 11 11 11 11 11 11 11 11 11
+arm,open,"lifecycle,coop",9984,152,476,192,456,11 11 11 11 11 11 11 11 11 11 11 11
+arm,open,"lifecycle,clock",10004,152,476,192,456,15 11 15 11 15 11 15 11 15 11 15 11
+arm,open,"lifecycle,coop,stats",10060,152,484,192,456,11 11 11 11 11 11 11 11 11 11 11 11
+arm,open,"lifecycle,clock,stats",10080,152,484,192,456,15 11 15 11 15 11 15 11 15 11 15 11
+arm,open,extra,2718,32,96,152,184,
+arm,fixed,event,2144,24,56,136,168,
+arm,fixed,stats,2314,24,56,136,160,
+arm,fixed,threads,3194,32,64,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,fixed,"threads,stats",3260,32,64,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,fixed,coop,3241,32,64,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,fixed,clock,3181,32,64,192,376,15 11 15 11 15 11 15 11 15 11 15 11
+arm,fixed,"coop,stats",3309,32,64,192,376,11 11 11 11 11 11 11 11 11 11 11 11
+arm,fixed,"clock,stats",3259,32,64,192,376,15 11 15 11 15 11 15 11 15 11 15 11
+arm,fixed,lifecycle,9648,152,456,192,472,11 11 11 11 11 11 11 11 11 11 11 11
+arm,fixed,"lifecycle,stats",9716,152,472,192,472,11 11 11 11 11 11 11 11 11 11 11 11
+arm,fixed,"lifecycle,coop",9604,152,452,192,456,11 11 11 11 11 11 11 11 11 11 11 11
+arm,fixed,"lifecycle,clock",9624,152,452,192,456,15 11 15 11 15 11 15 11 15 11 15 11
+arm,fixed,"lifecycle,coop,stats",9680,152,468,192,456,11 11 11 11 11 11 11 11 11 11 11 11
+arm,fixed,"lifecycle,clock,stats",9700,152,468,192,456,15 11 15 11 15 11 15 11 15 11 15 11
+arm,fixed,extra,2222,24,56,152,208,
+ia32,base,event,2405,33266,,,,
+ia32,base,stats,2453,33314,,,,
+ia32,base,threads,2971,37939,,,,
+ia32,base,"threads,stats",3019,37987,,,,
+ia32,hand,threads,14676,49652,,,,
+ia32,hand,"threads,stats",14724,49700,,,,
+ia32,old,event,4104,34980,,,,
+ia32,old,stats,4392,35268,,,,
+ia32,old,threads,15605,50701,,,,
+ia32,old,"threads,stats",15669,50765,,,,
+ia32,old,coop,15527,50623,,,,
+ia32,old,clock,15575,50671,,,,
+ia32,old,"coop,stats",15607,50703,,,,
+ia32,old,"clock,stats",15671,50767,,,,
+ia32,pool,threads,15034,50114,,,,
+ia32,pool,"threads,stats",15098,50178,,,,
+ia32,index,event,3984,34865,,,,
+ia32,index,stats,4368,35252,,,,
+ia32,index,threads,5395,40383,,,,
+ia32,index,"threads,stats",5539,40527,,,,
+ia32,index,coop,5467,40447,,,,
+ia32,index,clock,5355,40335,,,,
+ia32,index,"coop,stats",5563,40543,,,,
+ia32,index,"clock,stats",5467,40447,,,,
+ia32,borrow,event,3952,34833,,,,
+ia32,borrow,stats,4352,35236,,,,
+ia32,borrow,threads,5331,40319,,,,
+ia32,borrow,"threads,stats",5491,40479,,,,
+ia32,borrow,coop,5355,40335,,,,
+ia32,borrow,clock,5243,40223,,,,
+ia32,borrow,"coop,stats",5547,40527,,,,
+ia32,borrow,"clock,stats",5387,40367,,,,
+ia32,open,event,3928,34801,,,,
+ia32,open,stats,4376,35252,,,,
+ia32,open,threads,5379,40367,,,,
+ia32,open,"threads,stats",5475,40463,,,,
+ia32,open,coop,5407,40395,,,,
+ia32,open,clock,5311,40299,,,,
+ia32,open,"coop,stats",5535,40523,,,,
+ia32,open,"clock,stats",5375,40363,,,,
+ia32,open,lifecycle,15601,50705,,,,
+ia32,open,"lifecycle,stats",15697,50801,,,,
+ia32,open,"lifecycle,coop",15507,50611,,,,
+ia32,open,"lifecycle,clock",15555,50659,,,,
+ia32,open,"lifecycle,coop,stats",15619,50723,,,,
+ia32,open,"lifecycle,clock,stats",15683,50787,,,,
+ia32,open,extra,4028,34901,,,,
+ia32,fixed,event,3928,34801,,,,
+ia32,fixed,stats,4376,35252,,,,
+ia32,fixed,threads,5379,40367,,,,
+ia32,fixed,"threads,stats",5475,40463,,,,
+ia32,fixed,coop,5407,40395,,,,
+ia32,fixed,clock,5311,40299,,,,
+ia32,fixed,"coop,stats",5535,40523,,,,
+ia32,fixed,"clock,stats",5375,40363,,,,
+ia32,fixed,lifecycle,15601,50705,,,,
+ia32,fixed,"lifecycle,stats",15697,50801,,,,
+ia32,fixed,"lifecycle,coop",15507,50611,,,,
+ia32,fixed,"lifecycle,clock",15555,50659,,,,
+ia32,fixed,"lifecycle,coop,stats",15619,50723,,,,
+ia32,fixed,"lifecycle,clock,stats",15683,50787,,,,
+ia32,fixed,extra,4028,34901,,,,

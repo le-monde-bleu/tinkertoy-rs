@@ -1,7 +1,7 @@
 """Independent downstream build and machine checks. Python is only the test driver."""
 
 from pathlib import Path as P
-import sys, json, tempfile, shutil
+import os, sys, json, tempfile, shutil
 
 sys.path.insert(0, "tools/n12")
 import observe as obs
@@ -10,7 +10,7 @@ import external as ext
 assert __debug__
 a = sys.argv[1]
 target = obs.targets[a]
-out = obs.out = P("results/open-assembly/n13")
+out = obs.out = P(os.getenv("TT_PROTECTION_OUT", "results/open-assembly/n13"))
 out.mkdir(exist_ok=True, parents=True)
 
 

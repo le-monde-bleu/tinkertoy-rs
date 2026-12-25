@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N14 按连接审核与自动裁剪
+
+[使用与复核](docs/open-assembly/N14.md) · [下游工程](examples/n14/level/Cargo.toml) · [审核与类型绑定](host/contract-check/open.rs) · [同功能开销](results/open-assembly/n14/sizes.csv) · [安全边界](docs/open-assembly/INVARIANTS.md)
+
+默认保留完整保护。auto 只对审核通过的固定就绪队列连接省略影子账本。未命中时恢复检查，手写省略缺少证据时拒绝构建。
+
 ## research/open-assembly · N13 跨构件资源契约
 
 [保护机制与复现](docs/open-assembly/N13.md) · [资源所有者](components/protection/src/lib.rs) · [下游应用](examples/n13/level/application/src/lib.rs) · [20 项契约](results/open-assembly/n13/contract-map.csv) · [开销](results/open-assembly/n13/sizes.csv)

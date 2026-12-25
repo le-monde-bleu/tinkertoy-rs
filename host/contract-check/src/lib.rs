@@ -22,8 +22,11 @@ fn collect(p: &Path, list: &mut Vec<String>) {
     }
 }
 pub fn scope(watch: bool) -> String {
+    sources(INPUTS,watch)
+}
+pub fn sources(inputs: &str, watch: bool) -> String {
     let mut names = vec![];
-    for dir in INPUTS.split_whitespace() {
+    for dir in inputs.split_whitespace() {
         if watch {
             println!(
                 "cargo:rerun-if-changed={}",
@@ -69,15 +72,7 @@ fn authorized(data: &str, current: &str, target: &str, pair: &str) -> bool {
     }
     seen.contains(&(target, pair))
 }
-pub fn build() {
-    let dir = env::current_dir().unwrap();
-    let pkg = env::var("CARGO_PKG_NAME").unwrap();
-    let role = pkg.strip_prefix("image-").unwrap();
-    assert_eq!(
-        dir.file_name().unwrap().to_str().unwrap(),
-        format!("checked-{role}")
-    );
-    env::set_current_dir(dir.parent().unwrap().parent().unwrap()).unwrap();
+pub fn board() -> (&'static str, String) {
     let target = env::var("TARGET").unwrap();
     let (arch,flags)=match target.as_str(){
  "thumbv7m-none-eabi"=>("arm","--cfg=tt_board_arm"),
@@ -89,6 +84,18 @@ pub fn build() {
         flags.replace(' ', "\x1f"),
         "unexpected flags"
     );
+    (arch, target)
+}
+pub fn build() {
+    let dir = env::current_dir().unwrap();
+    let pkg = env::var("CARGO_PKG_NAME").unwrap();
+    let role = pkg.strip_prefix("image-").unwrap();
+    assert_eq!(
+        dir.file_name().unwrap().to_str().unwrap(),
+        format!("checked-{role}")
+    );
+    env::set_current_dir(dir.parent().unwrap().parent().unwrap()).unwrap();
+    let (arch,target)=board();
     let values: Vec<_> = env::vars()
         .filter_map(|(k, _)| {
             k.strip_prefix("CARGO_FEATURE_")

@@ -7,9 +7,12 @@ sys.path.insert(0, "tools/n12")
 import observe as obs
 
 assert __debug__ and sys.argv[1:] in ([], ["--record"])
-out = P("results/open-assembly/n13")
+import os
+
+out = P(os.getenv("TT_PROTECTION_OUT", "results/open-assembly/n13"))
+replay14 = out.name == "n14-full"
 prior = out.parent / "n12-opt"
-relay = out.parent / "n13-replay"
+relay = out.parent / ("n14-replay" if replay14 else "n13-replay")
 
 
 def read(p):
@@ -314,13 +317,21 @@ assert set(deps) == {"tt-control", "tt-resource-guards", "tinkertoy-rs"}
 totals = budget["totals"].copy()
 for k in ("lines", "runtime"):
     totals[k] += len(lib)
+if replay14:
+    import subprocess
+
+    for f in ("host/contract-check/src/lib.rs", "host/contract-check/src/policy.rs"):
+        old = subprocess.check_output(["git", "show", "76f1dc6:" + f], text=True)
+        totals["lines"] += len(live(P(f).read_text())) - len(live(old))
+    totals["lines"] += len(live(P("host/contract-check/open.rs").read_text()))
+    totals["scripts"] += 1
 assert totals["lines"] <= 10423
 check(
     "budget.json",
     dict(
         before=budget["totals"],
         after=totals,
-        framework_edges=budget["framework_edges"] + len(deps),
+        framework_edges=budget["framework_edges"] + len(deps) + int(replay14),
         dependencies=list(deps),
         new_framework=metrics(lib),
         remaining=10423 - totals["lines"],
@@ -355,6 +366,8 @@ print(
 exits = read(relay / "regression/exits.json")
 assert len(exits) == 38 and not any(exits.values())
 baseline = "1eb9e6b863b6d139cde55c0f150ab9bc7ebb254e"
+if replay14:
+    baseline = "76f1dc65214330b4c201b433892ad33cfeb75f7a"
 assert read(relay / "regression/revisions.json")["baseline"] == baseline
 for root in [relay, prior]:
     for name, h in read(root / "manifest.json").items():

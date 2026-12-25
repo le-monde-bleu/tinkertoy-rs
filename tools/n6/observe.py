@@ -1,12 +1,12 @@
 """Produce a review candidate only. Never install evidence during a build."""
 
-import sys, subprocess, hashlib, json
+import os, sys, subprocess, hashlib, json
 from pathlib import Path as P
 
 sys.path[:0] = ["tools/n4"]
 from replay import boot, recipes
 
-out = P("results/native/n6")
+out = P(os.getenv("TT_CHECK_OUT", "results/native/n6"))
 out.mkdir(exist_ok=True, parents=True)
 binary = P("host/contract-check/target/debug/contract-check.exe")
 pairs = dict(

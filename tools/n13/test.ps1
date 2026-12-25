@@ -2,6 +2,7 @@ $ErrorActionPreference='Stop'
 $env:CARGO_NET_OFFLINE='true'
 $env:CARGO_INCREMENTAL=0
 $out='results/open-assembly/n13'
+if($env:TT_PROTECTION_OUT){$out=$env:TT_PROTECTION_OUT}
 foreach($path in 'target/n13',$out){[IO.Directory]::CreateDirectory((Join-Path $PWD $path))|Out-Null}
 $rows=@()
 foreach($runner in 'host','miri'){

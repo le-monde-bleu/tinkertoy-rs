@@ -1,4 +1,4 @@
-//! Full checks only. No native recipe, raw stack or evidence token is accepted.
+//! Ordinary builds always use the checked queue. Reviewed builds bind a concrete queue.
 #![no_std]
 #![forbid(unsafe_code)]
 
@@ -16,7 +16,9 @@ pub use tinkertoy_rs::{
     scheduler::Linked,
 };
 use tt_control::WithQueue;
-use tt_resource_guards::{CheckedBook, CheckedReady};
+use tt_resource_guards::CheckedBook;
+#[cfg(not(feature = "bound"))]
+use tt_resource_guards::CheckedReady;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Request(Ticket, u16);
@@ -125,22 +127,34 @@ struct Slot {
     base: usize,
     frame: FrameState,
 }
-type Schedule<Q> = Multi<2, 4, true, RoundRobin, CheckedReady<Q, 2, 4>>;
+type Schedule<Q> = Multi<2, 4, true, RoundRobin, Q>;
+#[cfg(not(feature = "bound"))]
+pub type Domain<B, Q = Linked<2, 4>> = Machine<B, CheckedReady<Q, 2, 4>>;
+#[cfg(not(feature = "bound"))]
+impl<B: Book, Q: Fits<2, 4>> Domain<B, Q> {
+    pub fn new(book: B, limit: usize, queue: Q) -> Option<Self> {
+        Self::create(book, limit, CheckedReady::new(queue))
+    }
+}
+// The checked manifest emits a concrete type and initialization expression.
+// No generic constructor can inject a provider into an unguarded Machine.
+#[cfg(feature = "bound")]
+include!(concat!(env!("OUT_DIR"), "/binding.rs"));
 /// Owns logical task records only. No operation releases the port's physical PSP.
-pub struct Domain<B, Q = Linked<2, 4>> {
+pub struct Machine<B, Q> {
     control: Controller<CheckedBook<B, 2>, Constant<8>, 2, 4, true, Schedule<Q>>,
     ids: Requests,
     slots: [Option<Slot>; 2],
 }
-impl<B: Book, Q: Fits<2, 4>> Domain<B, Q> {
-    pub fn new(book: B, limit: usize, queue: Q) -> Option<Self> {
+impl<B: Book, Q: Fits<2, 4>> Machine<B, Q> {
+    fn create(book: B, limit: usize, queue: Q) -> Option<Self> {
         if limit < 128 {
             return None;
         }
         Some(Self {
             control: Controller::from_fresh(
                 Allocator::new(CheckedBook::new(book, limit, 8)),
-                Multi::fresh(1, RoundRobin, CheckedReady::new(queue)),
+                Multi::fresh(1, RoundRobin, queue),
             ),
             ids: Requests::new()?,
             slots: [None, None],
