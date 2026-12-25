@@ -3,6 +3,7 @@ $env:CARGO_NET_OFFLINE='true'
 $env:CARGO_INCREMENTAL=0
 $root=$PWD.Path
 $out="$root/results/open-assembly/n11"
+if($env:TT_REPLAY_OUT){$out=Join-Path $root $env:TT_REPLAY_OUT}
 [IO.Directory]::CreateDirectory($out)|Out-Null
 [IO.Directory]::CreateDirectory("$root/target/n11")|Out-Null
 Push-Location examples/n11/relay

@@ -1,9 +1,6 @@
-use application::System as Selected;
-use tt_startup::{Console, Event, System};
-const TIMER: bool = Selected::TIMER;
-const RX: bool = Selected::RX;
-const COUNT: usize = if Selected::WORKER.is_some() { 2 } else { 1 };
-
+use super::{Program, COUNT, RX, TIMER};
+use tinkertoy_rs::task::Request;
+use tt_startup::{Console, Event};
 #[cfg(target_arch = "arm")]
 #[path = "../platforms/arm/board/machine.rs"]
 #[allow(dead_code, unexpected_cfgs)]
@@ -22,11 +19,22 @@ extern "C" fn exit() -> ! {
 #[allow(dead_code, unexpected_cfgs, unused_imports)]
 mod machine;
 
-struct Device;
+pub(super) struct Device;
+impl Device {
+    #[allow(dead_code)] // Only the dispatch entry offers application services.
+    pub(super) fn call(&mut self, id: u8, arg: u32) -> u32 {
+        if id < 16 {
+            return u32::MAX;
+        }
+        machine::service(id as u32, [arg as usize, 0, 0])
+    }
+}
 impl Console for Device {
     fn fail(&self) -> ! {
         machine::require(false);
-        loop { core::hint::spin_loop() }
+        loop {
+            core::hint::spin_loop()
+        }
     }
     fn send(&mut self, byte: u8) {
         let bytes = [byte];
@@ -48,7 +56,7 @@ impl Console for Device {
         pass()
     }
 }
-fn pass() {
+pub(super) fn pass() {
     if COUNT == 2 {
         machine::require(machine::service(2, [0; 3]) == 0);
     }
@@ -56,14 +64,15 @@ fn pass() {
 extern "C" fn run() -> ! {
     #[cfg(target_arch = "x86")]
     machine::ready();
-    Selected::start(Device)
+    super::main_task(Device)
 }
 extern "C" fn worker() -> ! {
-    Selected::WORKER.unwrap()(pass)
+    super::other_task(Device)
 }
 
-// No callbacks while an interrupt owns State. Coalesce ticks and report RX overflow.
+// Callbacks receive only scalar input. No borrowed frame crosses the application boundary.
 pub(super) struct State {
+    program: Program,
     current: usize,
     frames: [usize; COUNT],
     tick_pending: bool,
@@ -90,6 +99,7 @@ impl State {
         });
         (
             Self {
+                program: Program::boot(),
                 current: 0,
                 frames,
                 tick_pending: false,
@@ -101,7 +111,7 @@ impl State {
     }
     fn tick(&mut self, sp: usize) -> usize {
         self.tick_pending = TIMER;
-        sp
+        self.route_value(sp, Request::Tick, 0).0
     }
     fn receive(&mut self, sp: usize) -> usize {
         while let Some(b) = machine::read_byte() {
@@ -111,15 +121,32 @@ impl State {
                 self.byte = Some(b)
             }
         }
-        sp
+        self.route_value(sp, Request::Receive, 0).0
     }
-    fn control(&mut self, sp: usize, code: u32) -> (usize, u32) {
+    fn route_value(&mut self, sp: usize, request: Request, arg: u32) -> (usize, u32) {
+        let (next, value) = self.program.dispatch(self.current, request, arg);
+        machine::require(next < COUNT);
+        if next == self.current {
+            return (sp, value);
+        }
+        let restore = self.frames[next];
+        #[cfg(target_arch = "arm")]
+        machine::require(machine::frame_valid(next, restore));
+        #[cfg(target_arch = "x86")]
+        {
+            type Stack = tinkertoy_rs::port::Stack<
+                { machine::SIZE },
+                { core::mem::size_of::<tinkertoy_rs::task::X86Frame>() },
+                4,
+            >;
+            machine::require(Stack::new(machine::top(next) - machine::SIZE).frame(restore));
+        }
+        self.frames[self.current] = sp;
+        self.current = next;
+        (restore, value)
+    }
+    fn control(&mut self, sp: usize, code: u32, arg: u32) -> (usize, u32) {
         match code {
-            2 if COUNT == 2 => {
-                self.frames[self.current] = sp;
-                self.current ^= 1;
-                (self.frames[self.current], 0)
-            }
             6 if self.current == 0 => {
                 let value = if core::mem::take(&mut self.overflow) {
                     self.byte = None;
@@ -133,12 +160,13 @@ impl State {
                 };
                 (sp, value)
             }
+            16..=255 | 2 => self.route_value(sp, Request::Service(code as u8), arg),
             _ => (sp, u32::MAX),
         }
     }
 }
 #[cfg(target_arch = "arm")]
-use tinkertoy_rs::task::{Call, Frame, Mapper, Request};
+use tinkertoy_rs::task::{Call, Frame, Mapper};
 #[cfg(target_arch = "arm")]
 impl Mapper<Frame> for State {
     type Next = usize;
@@ -153,7 +181,7 @@ impl Mapper<Frame> for State {
                 sp
             }
             Request::Service(n) => {
-                let (next, value) = self.control(sp, n as u32);
+                let (next, value) = self.control(sp, n as u32, f.args[1]);
                 f.reply(value);
                 next
             }
@@ -181,15 +209,7 @@ mod app {
             self.current
         }
         pub(super) fn service(&mut self, sp: usize, r: machine::Request) -> usize {
-            let (next, value) = self.control(sp, r.code);
-            // Only restore a frame in the selected task's permanent stack.
-            type Stack = tinkertoy_rs::port::Stack<
-                { machine::SIZE },
-                { core::mem::size_of::<tinkertoy_rs::task::X86Frame>() },
-                4,
-            >;
-            let stack = Stack::new(machine::top(self.current) - machine::SIZE);
-            machine::require(stack.frame(next));
+            let (next, value) = self.control(sp, r.code, r.a as u32);
             machine::reply(sp, value);
             next
         }

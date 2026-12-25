@@ -1,0 +1,13 @@
+[package]
+name="level-logic"
+version="0.1.0"
+edition="2021"
+publish=false
+[dependencies]
+tt-dispatch={path="../../../../components/dispatch"}
+tt-compose={path="../../../../components/composition",optional=true}
+[features]
+threads=["dep:tt-compose"]
+clock=["threads"]
+coop=["threads"]
+stats=[]

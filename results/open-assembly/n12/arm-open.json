@@ -1,0 +1,942 @@
+{
+  "array": {
+    "active": {
+      "concurrent_user": 388,
+      "exception_entries": {
+        "11": 6479,
+        "15": 2
+      },
+      "first": 6530,
+      "joint": 388,
+      "kernel": 24,
+      "peaks": {
+        "shared": 388
+      },
+      "raw_peaks": {
+        "shared": 388
+      },
+      "raw_psp_sum": 388,
+      "saves": 6481,
+      "total": 412,
+      "user": 388,
+      "witness": {
+        "irq": [
+          8942,
+          "0xbb0",
+          11,
+          0
+        ],
+        "joint": [
+          6889,
+          "0x1aba",
+          0,
+          0,
+          {
+            "shared": 388
+          }
+        ],
+        "shared": [
+          6889,
+          "0x1aba",
+          0,
+          0
+        ]
+      }
+    },
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 546162,
+      "original": false,
+      "records": 52237,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "949ccf2ed11bbd8a6312386e2bb4bc6f2739e3b7cad4489165d735de46512eda",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870944,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "sections": {
+      ".bss": 16,
+      ".data": 0,
+      ".stacks": 1040,
+      ".text": 8186,
+      ".vectors": 92
+    },
+    "sha": "949ccf2ed11bbd8a6312386e2bb4bc6f2739e3b7cad4489165d735de46512eda",
+    "sizes": [
+      8278,
+      16,
+      96,
+      364
+    ],
+    "symbols": {
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$4wake17h1d2ab3d0af0493b1E": 36,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$5block17h0b24a73a80abb411E": 46,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$6create17hd0a6c93feac4061dE": 522,
+      "_ZN10tt_compose7invalid17ha396818a26fc2ffdE": 8,
+      "_ZN11relay_logic10time_slice17h00b218739b8f3a8fE": 92,
+      "_ZN128_$LT$tinkertoy_rs..scheduler..assembly..Assembler$LT$S$C$H$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17h5f0678add5ccfab1E": 60,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4link17hc8ff1c6254b113caE": 64,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4word17h984ec3af2ffe2b24E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$5write17h5cbb3e5b1cbe0d7bE": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$6header17h72c2033a9ece070aE": 66,
+      "_ZN12tinkertoy_rs6memory22Allocator$LT$B$C$A$GT$4free17h9fa442b36b1087daE": 96,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h5b486bce7dbd9722E": 76,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17hd99fc29f4128a061E": 148,
+      "_ZN149_$LT$relay_logic..Local$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handler$LT$tt_compose..View$C$tinkertoy_rs..scheduler..assembly..Create$GT$$GT$3run17h1d8ec6b8879502bdE": 6,
+      "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE": 836,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h21536b761848ad44E": 28,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE": 242,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17h50d49a48278f0ed7E": 26,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h1826b5c2de10a2a0E": 206,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17h89b9e71e44c1e0caE": 206,
+      "_ZN4core3fmt5Write9write_fmt17h644426358a36dc21E": 362,
+      "_ZN4core3fmt8builders11DebugStruct5field17hba608847fb5fc100E": 304,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17hd3486baab48bcd59E": 70,
+      "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE": 450,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17hd5e45445b18a5cc6E": 64,
+      "_ZN4core5slice5index22slice_index_order_fail17ha1bfa95fc989a20dE": 8,
+      "_ZN4core5slice5index26slice_start_index_len_fail17h188474f5d95430beE": 8,
+      "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E": 18,
+      "_ZN4core6result13unwrap_failed17hcc5cbb4821f086aaE": 8,
+      "_ZN4core9panicking5panic17hedd45eda50d3d39bE": 8,
+      "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E": 8,
+      "_ZN58_$LT$relay_logic..System$u20$as$u20$tt_startup..System$GT$5start17h5119b9550ea47b26E": 958,
+      "_ZN5relay4port3run17hfec71f19db7577c7E": 8,
+      "_ZN5relay4port4exit17h097283a8d40e91b1E": 4,
+      "_ZN5relay4port7machine5fatal17hdcd41d8837ea940eE": 38,
+      "_ZN5relay9main_task17h6da42746670d9e42E": 8,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17he62311e65ff14c4cE": 172,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h7656005591e41199E": 74,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE": 558,
+      "_ZN69_$LT$relay_logic..Array$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$4push17h24afb334d421bec0E": 46,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17ha6f293d741636c67E": 36,
+      "_ZN83_$LT$tt_compose..Checked$LT$Q$C$_$GT$$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$3top17hfffd8541ecc4a565E": 62,
+      "__aeabi_memclr4": 164,
+      "__aeabi_memmove4": 4,
+      "__aeabi_memset4": 162,
+      "boot": 466,
+      "fault": 0,
+      "handle": 528,
+      "reset": 0,
+      "rust_begin_unwind": 8,
+      "switch": 0
+    },
+    "trace": "ff000001ff00000100ff00000100ff7e"
+  },
+  "compact": {
+    "active": {
+      "concurrent_user": 348,
+      "exception_entries": {
+        "11": 11
+      },
+      "first": 6522,
+      "joint": 348,
+      "kernel": 16,
+      "peaks": {
+        "shared": 348
+      },
+      "raw_peaks": {
+        "shared": 348
+      },
+      "raw_psp_sum": 348,
+      "saves": 11,
+      "total": 364,
+      "user": 348,
+      "witness": {
+        "irq": [
+          8054,
+          "0xb7e",
+          11,
+          0
+        ],
+        "joint": [
+          6732,
+          "0x1900",
+          0,
+          0,
+          {
+            "shared": 348
+          }
+        ],
+        "shared": [
+          6732,
+          "0x1900",
+          0,
+          0
+        ]
+      }
+    },
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 59892,
+      "original": false,
+      "records": 273,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "547ea9b963653deb2772c603c33e4c9311f4567451ddff110eae1605f65e026a",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870944,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "sections": {
+      ".bss": 16,
+      ".data": 0,
+      ".stacks": 1040,
+      ".text": 7671,
+      ".vectors": 92
+    },
+    "sha": "547ea9b963653deb2772c603c33e4c9311f4567451ddff110eae1605f65e026a",
+    "sizes": [
+      7763,
+      16,
+      96,
+      336
+    ],
+    "symbols": {
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$4wake17h5dc0276577be5ac7E": 36,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$5block17h99b6a2fce2aa04a3E": 46,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$6create17h194f6695d279b9abE": 514,
+      "_ZN10tt_compose7invalid17ha396818a26fc2ffdE": 8,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4link17hbbf60cd3de35bb33E": 64,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4word17h997c64c9cc5fe5bbE": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$5write17h7c5e4ff103cf7d53E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$6header17h042e9633af0ac7d9E": 66,
+      "_ZN12tinkertoy_rs6memory22Allocator$LT$B$C$A$GT$4free17hd74d8dd87d96438dE": 96,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17he010ae5e815fe104E": 178,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17hfd5e9faa9db77639E": 190,
+      "_ZN149_$LT$relay_logic..Local$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handler$LT$tt_compose..View$C$tinkertoy_rs..scheduler..assembly..Create$GT$$GT$3run17hf61bce2ba9b9b82aE": 6,
+      "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE": 836,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h9d7925f1a533c4c2E": 28,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE": 242,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17h50d49a48278f0ed7E": 26,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h1826b5c2de10a2a0E": 206,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17h89b9e71e44c1e0caE": 206,
+      "_ZN4core3fmt5Write9write_fmt17h644426358a36dc21E": 362,
+      "_ZN4core3fmt8builders11DebugStruct5field17hba608847fb5fc100E": 304,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17hd3486baab48bcd59E": 70,
+      "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE": 450,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h681ae8bc4c863cb5E": 64,
+      "_ZN4core5slice5index22slice_index_order_fail17ha1bfa95fc989a20dE": 8,
+      "_ZN4core5slice5index26slice_start_index_len_fail17h188474f5d95430beE": 8,
+      "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E": 18,
+      "_ZN4core6result13unwrap_failed17hcc5cbb4821f086aaE": 8,
+      "_ZN4core9panicking5panic17hedd45eda50d3d39bE": 8,
+      "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E": 8,
+      "_ZN58_$LT$relay_logic..System$u20$as$u20$tt_startup..System$GT$5start17hb0dfcc15c09ae2f1E": 640,
+      "_ZN5relay4port3run17h991f68fa0ef678d4E": 8,
+      "_ZN5relay4port4exit17h5ca4d4e24c782b60E": 4,
+      "_ZN5relay4port7machine5fatal17h119d8bf1e1e131cdE": 38,
+      "_ZN5relay9main_task17hd743f3876d1324abE": 8,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17he62311e65ff14c4cE": 172,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h7656005591e41199E": 74,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE": 558,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17ha6f293d741636c67E": 36,
+      "_ZN83_$LT$tt_compose..Checked$LT$Q$C$_$GT$$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$3top17hef12243d54e89d2dE": 78,
+      "__aeabi_memclr4": 164,
+      "__aeabi_memmove4": 4,
+      "__aeabi_memset4": 162,
+      "boot": 442,
+      "fault": 0,
+      "handle": 478,
+      "reset": 0,
+      "rust_begin_unwind": 8,
+      "switch": 0
+    },
+    "trace": "ff000001ff00000100ff7e"
+  },
+  "default": {
+    "active": {
+      "concurrent_user": 372,
+      "exception_entries": {
+        "11": 6483,
+        "15": 2
+      },
+      "first": 6530,
+      "joint": 372,
+      "kernel": 24,
+      "peaks": {
+        "shared": 372
+      },
+      "raw_peaks": {
+        "shared": 372
+      },
+      "raw_psp_sum": 372,
+      "saves": 6485,
+      "total": 396,
+      "user": 372,
+      "witness": {
+        "irq": [
+          8589,
+          "0xbc4",
+          11,
+          0
+        ],
+        "joint": [
+          6740,
+          "0x1b40",
+          0,
+          0,
+          {
+            "shared": 372
+          }
+        ],
+        "shared": [
+          6740,
+          "0x1b40",
+          0,
+          0
+        ]
+      }
+    },
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 545720,
+      "original": false,
+      "records": 52205,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "ae4f5853215f0c683f7a10198b908b9eb2bef40549d285d9519142366985047f",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870944,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "sections": {
+      ".bss": 16,
+      ".data": 0,
+      ".stacks": 1040,
+      ".text": 8318,
+      ".vectors": 92
+    },
+    "sha": "ae4f5853215f0c683f7a10198b908b9eb2bef40549d285d9519142366985047f",
+    "sizes": [
+      8410,
+      16,
+      96,
+      360
+    ],
+    "symbols": {
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$4wake17h624230402003125aE": 36,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$5block17hc5eb8fc551ae5882E": 46,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$6create17h6bbf46a23dc861a8E": 522,
+      "_ZN10tt_compose7invalid17ha396818a26fc2ffdE": 8,
+      "_ZN11relay_logic10time_slice17h1aa1cd8013092eedE": 92,
+      "_ZN128_$LT$tinkertoy_rs..scheduler..assembly..Assembler$LT$S$C$H$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17hede9574a228b9454E": 60,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4link17h5686874998a104ddE": 64,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4word17h5936f13b0d9edb87E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$5write17h0903fe9cda18da34E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$6header17he905f195a944e68aE": 66,
+      "_ZN12tinkertoy_rs6memory22Allocator$LT$B$C$A$GT$4free17ha7c9f76481ef9398E": 96,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17hdd15550d51161c27E": 178,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h29a34da94fab1d90E": 190,
+      "_ZN149_$LT$relay_logic..Local$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handler$LT$tt_compose..View$C$tinkertoy_rs..scheduler..assembly..Create$GT$$GT$3run17h8bdba8c0bd6b3f0fE": 6,
+      "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE": 836,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hc6338803deea23a2E": 28,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE": 242,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17h50d49a48278f0ed7E": 26,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h1826b5c2de10a2a0E": 206,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17h89b9e71e44c1e0caE": 206,
+      "_ZN4core3fmt5Write9write_fmt17h644426358a36dc21E": 362,
+      "_ZN4core3fmt8builders11DebugStruct5field17hba608847fb5fc100E": 304,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17hd3486baab48bcd59E": 70,
+      "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE": 450,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h0534805547cff15bE": 64,
+      "_ZN4core5slice5index22slice_index_order_fail17ha1bfa95fc989a20dE": 8,
+      "_ZN4core5slice5index26slice_start_index_len_fail17h188474f5d95430beE": 8,
+      "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E": 18,
+      "_ZN4core6result13unwrap_failed17hcc5cbb4821f086aaE": 8,
+      "_ZN4core9panicking5panic17hedd45eda50d3d39bE": 8,
+      "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E": 8,
+      "_ZN58_$LT$relay_logic..System$u20$as$u20$tt_startup..System$GT$5start17hf261a2d9083b53bbE": 978,
+      "_ZN5relay4port3run17hff497bf130d6f7f6E": 8,
+      "_ZN5relay4port4exit17h703afbea0106237aE": 4,
+      "_ZN5relay4port7machine5fatal17h54e3b8ce7c755e23E": 38,
+      "_ZN5relay9main_task17hfde1764e7a2c75aeE": 8,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17he62311e65ff14c4cE": 172,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h7656005591e41199E": 74,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE": 558,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17ha6f293d741636c67E": 36,
+      "_ZN83_$LT$tt_compose..Checked$LT$Q$C$_$GT$$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$3top17h9ca2938cb74a2fbfE": 78,
+      "__aeabi_memclr4": 164,
+      "__aeabi_memmove4": 4,
+      "__aeabi_memset4": 162,
+      "boot": 466,
+      "fault": 0,
+      "handle": 528,
+      "reset": 0,
+      "rust_begin_unwind": 8,
+      "switch": 0
+    },
+    "trace": "ff000001ff00000100ff00000100ff7e"
+  },
+  "pipeline": {
+    "active": {
+      "concurrent_user": 556,
+      "exception_entries": {
+        "11": 6
+      },
+      "first": 6522,
+      "joint": 556,
+      "kernel": 16,
+      "peaks": {
+        "shared": 556
+      },
+      "raw_peaks": {
+        "shared": 556
+      },
+      "raw_psp_sum": 556,
+      "saves": 6,
+      "total": 572,
+      "user": 556,
+      "witness": {
+        "irq": [
+          8500,
+          "0xd1a",
+          11,
+          0
+        ],
+        "joint": [
+          6729,
+          "0x2250",
+          0,
+          0,
+          {
+            "shared": 556
+          }
+        ],
+        "shared": [
+          6729,
+          "0x2250",
+          0,
+          0
+        ]
+      }
+    },
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 55913,
+      "original": false,
+      "records": 199,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "bc4fdbb85bf0970c0a7817dec1a391c9ca36ede037f678c9cbcef5367b1b4b89",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870944,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "sections": {
+      ".bss": 16,
+      ".data": 0,
+      ".stacks": 1040,
+      ".text": 10716,
+      ".vectors": 92
+    },
+    "sha": "bc4fdbb85bf0970c0a7817dec1a391c9ca36ede037f678c9cbcef5367b1b4b89",
+    "sizes": [
+      10808,
+      16,
+      96,
+      544
+    ],
+    "symbols": {
+      "_ZN10tt_compose7invalid17ha396818a26fc2ffdE": 8,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7publish17hfface413034ceec0E": 560,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4link17h1e398807217be1c8E": 64,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4word17ha7e1a7cff29936d0E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$5write17h024030cd0b1ac73eE": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$6header17he93f5f78c890f875E": 66,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h8faa6e0babcfa74eE": 178,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h104e1004fb5b6cebE": 216,
+      "_ZN149_$LT$relay_logic..Local$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handler$LT$tt_compose..View$C$tinkertoy_rs..scheduler..assembly..Create$GT$$GT$3run17h2552f9645c57ead5E": 20,
+      "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E": 328,
+      "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE": 836,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h02aacf6432b55dbbE": 28,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h06b6df88ea1a61d7E": 52,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h5f94ebcf5155702eE": 202,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17he2d241d0cb3d7186E": 234,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE": 242,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17h50d49a48278f0ed7E": 26,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h1826b5c2de10a2a0E": 206,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17h89b9e71e44c1e0caE": 206,
+      "_ZN4core3fmt5Write9write_fmt17h644426358a36dc21E": 14,
+      "_ZN4core3fmt5write17h4b7c9afbf58336b6E": 352,
+      "_ZN4core3fmt8builders10DebugTuple5field17hd16cc759d46ac90cE": 228,
+      "_ZN4core3fmt8builders11DebugStruct5field17hba608847fb5fc100E": 304,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17hd3486baab48bcd59E": 70,
+      "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE": 450,
+      "_ZN4core3fmt9Formatter26debug_struct_field2_finish17h9cdb31d68393f6e3E": 134,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h7b1c53cbdbb0145aE": 64,
+      "_ZN4core5slice5index22slice_index_order_fail17ha1bfa95fc989a20dE": 8,
+      "_ZN4core5slice5index26slice_start_index_len_fail17h188474f5d95430beE": 8,
+      "_ZN4core6option13expect_failed17h15dac249338dfb44E": 8,
+      "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E": 18,
+      "_ZN4core6result13unwrap_failed17hcc5cbb4821f086aaE": 8,
+      "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E": 8,
+      "_ZN58_$LT$relay_logic..System$u20$as$u20$tt_startup..System$GT$5start17h19d6251155427cacE": 1548,
+      "_ZN5relay4port3run17hc53a61ef24ef53f5E": 8,
+      "_ZN5relay4port4exit17h73f8cfa66fe96cd2E": 4,
+      "_ZN5relay4port7machine5fatal17h2bb7f2ec3e5e3872E": 38,
+      "_ZN5relay9main_task17h7c1a6f62520293d3E": 8,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17he62311e65ff14c4cE": 88,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h7656005591e41199E": 74,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE": 558,
+      "_ZN68_$LT$tinkertoy_rs..modules..Rejected$u20$as$u20$core..fmt..Debug$GT$3fmt17h0b47d3301061c0f1E": 36,
+      "_ZN68_$LT$tinkertoy_rs..transfer..Refusal$u20$as$u20$core..fmt..Debug$GT$3fmt17h25f759b8188c0f36E": 44,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17ha6f293d741636c67E": 36,
+      "_ZN72_$LT$tinkertoy_rs..events..RegisterError$u20$as$u20$core..fmt..Debug$GT$3fmt17h50cf1911cb540dc7E": 36,
+      "_ZN76_$LT$tinkertoy_rs..identity..tickets..Ticket$u20$as$u20$core..fmt..Debug$GT$3fmt17h3f70fba4120d07ffE": 86,
+      "_ZN77_$LT$tinkertoy_rs..transfer..Stopped$LT$_$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17heed85f3ff6e1b420E": 172,
+      "_ZN83_$LT$tt_compose..Checked$LT$Q$C$_$GT$$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$3top17h209213d449b75e56E": 78,
+      "_ZN86_$LT$tinkertoy_rs..memory..FreeList$LT$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17hc55c8047ce95504dE": 96,
+      "__aeabi_memclr4": 164,
+      "__aeabi_memcpy4": 164,
+      "__aeabi_memmove4": 4,
+      "__aeabi_memset4": 162,
+      "boot": 442,
+      "fault": 0,
+      "handle": 478,
+      "reset": 0,
+      "rust_begin_unwind": 8,
+      "switch": 0
+    },
+    "trace": "000100012a7e"
+  },
+  "pipeline,array": {
+    "active": {
+      "concurrent_user": 572,
+      "exception_entries": {
+        "11": 6
+      },
+      "first": 6522,
+      "joint": 572,
+      "kernel": 16,
+      "peaks": {
+        "shared": 572
+      },
+      "raw_peaks": {
+        "shared": 572
+      },
+      "raw_psp_sum": 572,
+      "saves": 6,
+      "total": 588,
+      "user": 572,
+      "witness": {
+        "irq": [
+          8821,
+          "0xd06",
+          11,
+          0
+        ],
+        "joint": [
+          6897,
+          "0x21ce",
+          0,
+          0,
+          {
+            "shared": 572
+          }
+        ],
+        "shared": [
+          6897,
+          "0x21ce",
+          0,
+          0
+        ]
+      }
+    },
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 56984,
+      "original": false,
+      "records": 241,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "01a834f0a51d4dec9e045dbb8a031f6f7dc2b154cd1e2bafa0fe63eadc761aa5",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870944,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "sections": {
+      ".bss": 16,
+      ".data": 0,
+      ".stacks": 1040,
+      ".text": 10588,
+      ".vectors": 92
+    },
+    "sha": "01a834f0a51d4dec9e045dbb8a031f6f7dc2b154cd1e2bafa0fe63eadc761aa5",
+    "sizes": [
+      10680,
+      16,
+      96,
+      548
+    ],
+    "symbols": {
+      "_ZN10tt_compose7invalid17ha396818a26fc2ffdE": 8,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7publish17h67831e28be9924cfE": 560,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4link17h9fa97372295fa8f9E": 64,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4word17h518ee976ee5b6d14E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$5write17hfe27a2cded1efbc8E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$6header17h629d887c61847ba6E": 66,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17hfab94be10b14589aE": 78,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17ha4eff6fd8004dd7bE": 176,
+      "_ZN149_$LT$relay_logic..Local$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handler$LT$tt_compose..View$C$tinkertoy_rs..scheduler..assembly..Create$GT$$GT$3run17h9ca3d78ce5abee52E": 20,
+      "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E": 328,
+      "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE": 836,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h35ebc669e72103aeE": 28,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h67f2958533020006E": 52,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h6a5a07e7eef7c25fE": 202,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h7e18e2d7945be084E": 234,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE": 242,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17h50d49a48278f0ed7E": 26,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h1826b5c2de10a2a0E": 206,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17h89b9e71e44c1e0caE": 206,
+      "_ZN4core3fmt5Write9write_fmt17h644426358a36dc21E": 14,
+      "_ZN4core3fmt5write17h4b7c9afbf58336b6E": 352,
+      "_ZN4core3fmt8builders10DebugTuple5field17hd16cc759d46ac90cE": 228,
+      "_ZN4core3fmt8builders11DebugStruct5field17hba608847fb5fc100E": 304,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17hd3486baab48bcd59E": 70,
+      "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE": 450,
+      "_ZN4core3fmt9Formatter26debug_struct_field2_finish17h9cdb31d68393f6e3E": 134,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h276723da481af25cE": 64,
+      "_ZN4core5slice5index22slice_index_order_fail17ha1bfa95fc989a20dE": 8,
+      "_ZN4core5slice5index26slice_start_index_len_fail17h188474f5d95430beE": 8,
+      "_ZN4core6option13expect_failed17h15dac249338dfb44E": 8,
+      "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E": 18,
+      "_ZN4core6result13unwrap_failed17hcc5cbb4821f086aaE": 8,
+      "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E": 8,
+      "_ZN58_$LT$relay_logic..System$u20$as$u20$tt_startup..System$GT$5start17hef90c9b1d04fdec4E": 1528,
+      "_ZN5relay4port3run17h073a4f315e650ca6E": 8,
+      "_ZN5relay4port4exit17hfb3aa86b4eec349fE": 4,
+      "_ZN5relay4port7machine5fatal17ha6404a37aa9fa0f5E": 38,
+      "_ZN5relay9main_task17hf795d71ef3bd1e8eE": 8,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17he62311e65ff14c4cE": 88,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h7656005591e41199E": 74,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE": 558,
+      "_ZN68_$LT$tinkertoy_rs..modules..Rejected$u20$as$u20$core..fmt..Debug$GT$3fmt17h0b47d3301061c0f1E": 36,
+      "_ZN68_$LT$tinkertoy_rs..transfer..Refusal$u20$as$u20$core..fmt..Debug$GT$3fmt17h25f759b8188c0f36E": 44,
+      "_ZN69_$LT$relay_logic..Array$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$4push17h864ac32d683d2d54E": 46,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17ha6f293d741636c67E": 36,
+      "_ZN72_$LT$tinkertoy_rs..events..RegisterError$u20$as$u20$core..fmt..Debug$GT$3fmt17h50cf1911cb540dc7E": 36,
+      "_ZN76_$LT$tinkertoy_rs..identity..tickets..Ticket$u20$as$u20$core..fmt..Debug$GT$3fmt17h3f70fba4120d07ffE": 86,
+      "_ZN77_$LT$tinkertoy_rs..transfer..Stopped$LT$_$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17h927a581fc428e952E": 172,
+      "_ZN83_$LT$tt_compose..Checked$LT$Q$C$_$GT$$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$3top17h652703ccf594407eE": 62,
+      "_ZN86_$LT$tinkertoy_rs..memory..FreeList$LT$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17h3444fcbde91ffb34E": 96,
+      "__aeabi_memclr4": 164,
+      "__aeabi_memcpy4": 164,
+      "__aeabi_memmove4": 4,
+      "__aeabi_memset4": 162,
+      "boot": 442,
+      "fault": 0,
+      "handle": 478,
+      "reset": 0,
+      "rust_begin_unwind": 8,
+      "switch": 0
+    },
+    "trace": "000100012a7e"
+  },
+  "priority": {
+    "active": {
+      "concurrent_user": 380,
+      "exception_entries": {
+        "11": 6480,
+        "15": 2
+      },
+      "first": 6530,
+      "joint": 380,
+      "kernel": 24,
+      "peaks": {
+        "shared": 380
+      },
+      "raw_peaks": {
+        "shared": 380
+      },
+      "raw_psp_sum": 380,
+      "saves": 6482,
+      "total": 404,
+      "user": 380,
+      "witness": {
+        "irq": [
+          8824,
+          "0xbf8",
+          11,
+          0
+        ],
+        "joint": [
+          6740,
+          "0x1b9e",
+          0,
+          0,
+          {
+            "shared": 380
+          }
+        ],
+        "shared": [
+          6740,
+          "0x1b9e",
+          0,
+          0
+        ]
+      }
+    },
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 542321,
+      "original": false,
+      "records": 52182,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "df2f3df6df22f1d6bfb3055d9b0a6f2234e68af42a85f399b0d972b1917020fb",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870944,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "sections": {
+      ".bss": 16,
+      ".data": 0,
+      ".stacks": 1040,
+      ".text": 8414,
+      ".vectors": 92
+    },
+    "sha": "df2f3df6df22f1d6bfb3055d9b0a6f2234e68af42a85f399b0d972b1917020fb",
+    "sizes": [
+      8506,
+      16,
+      96,
+      368
+    ],
+    "symbols": {
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$4wake17h5824cf330081d683E": 40,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$5block17hae2bf9067b8aca8dE": 50,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$6create17h876049520965570cE": 560,
+      "_ZN10tt_compose7invalid17ha396818a26fc2ffdE": 8,
+      "_ZN11relay_logic10time_slice17h22656ca7b7fd88e6E": 96,
+      "_ZN128_$LT$tinkertoy_rs..scheduler..assembly..Assembler$LT$S$C$H$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17h4a3c0879aa162555E": 62,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4link17hd3fb1a68feb03fe3E": 64,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4word17h313051e9bd9c43f6E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$5write17hc48514ec69e29b83E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$6header17h6340956e659390ddE": 66,
+      "_ZN12tinkertoy_rs6memory22Allocator$LT$B$C$A$GT$4free17ha74ef552b8fd7daeE": 96,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h86155e3909020605E": 178,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h7d2c107437df14efE": 214,
+      "_ZN149_$LT$relay_logic..Local$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handler$LT$tt_compose..View$C$tinkertoy_rs..scheduler..assembly..Create$GT$$GT$3run17hc3007292cbf17f1dE": 20,
+      "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE": 836,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h02c281c0946b19acE": 28,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE": 242,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17h50d49a48278f0ed7E": 26,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h1826b5c2de10a2a0E": 206,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17h89b9e71e44c1e0caE": 206,
+      "_ZN4core3fmt5Write9write_fmt17h644426358a36dc21E": 362,
+      "_ZN4core3fmt8builders11DebugStruct5field17hba608847fb5fc100E": 304,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17hd3486baab48bcd59E": 70,
+      "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE": 450,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h2b9de8cb1cb158a8E": 64,
+      "_ZN4core5slice5index22slice_index_order_fail17ha1bfa95fc989a20dE": 8,
+      "_ZN4core5slice5index26slice_start_index_len_fail17h188474f5d95430beE": 8,
+      "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E": 18,
+      "_ZN4core6result13unwrap_failed17hcc5cbb4821f086aaE": 8,
+      "_ZN4core9panicking5panic17hedd45eda50d3d39bE": 8,
+      "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E": 8,
+      "_ZN58_$LT$relay_logic..System$u20$as$u20$tt_startup..System$GT$5start17h58d20a0a9dc59d77E": 982,
+      "_ZN5relay4port3run17hd87dde212fef47c7E": 8,
+      "_ZN5relay4port4exit17h902b2fdfa1f8d75dE": 4,
+      "_ZN5relay4port7machine5fatal17h010c06cba461a1daE": 38,
+      "_ZN5relay9main_task17h7de491c8400d6654E": 8,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17he62311e65ff14c4cE": 172,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h7656005591e41199E": 74,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE": 558,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17ha6f293d741636c67E": 36,
+      "_ZN83_$LT$tt_compose..Checked$LT$Q$C$_$GT$$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$3top17h27b468d1d0a3de02E": 78,
+      "__aeabi_memclr4": 164,
+      "__aeabi_memmove4": 4,
+      "__aeabi_memset4": 162,
+      "boot": 466,
+      "fault": 0,
+      "handle": 528,
+      "reset": 0,
+      "rust_begin_unwind": 8,
+      "switch": 0
+    },
+    "trace": "ff000100ff00010001ff00000100ff7e"
+  },
+  "priority,array": {
+    "active": {
+      "concurrent_user": 396,
+      "exception_entries": {
+        "11": 6474,
+        "15": 2
+      },
+      "first": 6530,
+      "joint": 396,
+      "kernel": 24,
+      "peaks": {
+        "shared": 396
+      },
+      "raw_peaks": {
+        "shared": 396
+      },
+      "raw_psp_sum": 396,
+      "saves": 6476,
+      "total": 420,
+      "user": 396,
+      "witness": {
+        "irq": [
+          9263,
+          "0xbe4",
+          11,
+          0
+        ],
+        "joint": [
+          6908,
+          "0x1b1a",
+          0,
+          0,
+          {
+            "shared": 396
+          }
+        ],
+        "shared": [
+          6908,
+          "0x1b1a",
+          0,
+          0
+        ]
+      }
+    },
+    "meta": {
+      "icount": "shift=3,sleep=off",
+      "instructions": 551537,
+      "original": false,
+      "records": 52206,
+      "role": "pipeline",
+      "save": 178,
+      "sha256": "630a47f7b8b2fe37a872e13fb472937424c9378dc9c0ba66e722e50fdeee4b65",
+      "stacks": {
+        "irq": [
+          536877056,
+          2048
+        ],
+        "shared": [
+          536870944,
+          1024
+        ]
+      },
+      "system": "rust"
+    },
+    "sections": {
+      ".bss": 16,
+      ".data": 0,
+      ".stacks": 1040,
+      ".text": 8282,
+      ".vectors": 92
+    },
+    "sha": "630a47f7b8b2fe37a872e13fb472937424c9378dc9c0ba66e722e50fdeee4b65",
+    "sizes": [
+      8374,
+      16,
+      96,
+      372
+    ],
+    "symbols": {
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$4wake17h748626764756b58eE": 40,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$5block17hb3c19e2e9fc8fa98E": 50,
+      "_ZN10tt_compose46Lifecycle$LT$Q$C$R$C$H$C$A$C$B$C$_$C$_$C$_$GT$6create17hce61e2e7f00a1775E": 560,
+      "_ZN10tt_compose7invalid17ha396818a26fc2ffdE": 8,
+      "_ZN11relay_logic10time_slice17h47e088b7f686d742E": 96,
+      "_ZN128_$LT$tinkertoy_rs..scheduler..assembly..Assembler$LT$S$C$H$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17h111682bf587d05bfE": 62,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4link17h5325655997816975E": 64,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$4word17h1e5d073ca577d42fE": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$5write17hc3e0e1aff5ff2a74E": 36,
+      "_ZN12tinkertoy_rs4heap13Heap$LT$A$GT$6header17ha696a2f66e0fd3aaE": 66,
+      "_ZN12tinkertoy_rs6memory22Allocator$LT$B$C$A$GT$4free17hbf19f62d93694f6bE": 96,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h1f31697dff8b68eeE": 76,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17hfbed16f38c5f4272E": 174,
+      "_ZN149_$LT$relay_logic..Local$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handler$LT$tt_compose..View$C$tinkertoy_rs..scheduler..assembly..Create$GT$$GT$3run17ha0f2217e7aa72b44E": 20,
+      "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE": 836,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h0c9115a2d908b18dE": 28,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE": 242,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17h50d49a48278f0ed7E": 26,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h1826b5c2de10a2a0E": 206,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17h89b9e71e44c1e0caE": 206,
+      "_ZN4core3fmt5Write9write_fmt17h644426358a36dc21E": 362,
+      "_ZN4core3fmt8builders11DebugStruct5field17hba608847fb5fc100E": 304,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17hd3486baab48bcd59E": 70,
+      "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE": 450,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h8ce1d97a358898ccE": 64,
+      "_ZN4core5slice5index22slice_index_order_fail17ha1bfa95fc989a20dE": 8,
+      "_ZN4core5slice5index26slice_start_index_len_fail17h188474f5d95430beE": 8,
+      "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E": 18,
+      "_ZN4core6result13unwrap_failed17hcc5cbb4821f086aaE": 8,
+      "_ZN4core9panicking5panic17hedd45eda50d3d39bE": 8,
+      "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E": 8,
+      "_ZN58_$LT$relay_logic..System$u20$as$u20$tt_startup..System$GT$5start17h51fbadf2b34f9f13E": 962,
+      "_ZN5relay4port3run17h3886d7382473811cE": 8,
+      "_ZN5relay4port4exit17hdd41f65e51e389c8E": 4,
+      "_ZN5relay4port7machine5fatal17h7b86ff418463e02eE": 38,
+      "_ZN5relay9main_task17h1566d6f2bd9d5964E": 8,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17he62311e65ff14c4cE": 172,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h7656005591e41199E": 74,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE": 558,
+      "_ZN69_$LT$relay_logic..Array$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$4push17h55257ff1775ae984E": 46,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17ha6f293d741636c67E": 36,
+      "_ZN83_$LT$tt_compose..Checked$LT$Q$C$_$GT$$u20$as$u20$tinkertoy_rs..scheduler..Ready$GT$3top17h7ce27762c27e4fbfE": 62,
+      "__aeabi_memclr4": 164,
+      "__aeabi_memmove4": 4,
+      "__aeabi_memset4": 162,
+      "boot": 466,
+      "fault": 0,
+      "handle": 528,
+      "reset": 0,
+      "rust_begin_unwind": 8,
+      "switch": 0
+    },
+    "trace": "ff000100ff00010001ff00000100ff7e"
+  }
+}

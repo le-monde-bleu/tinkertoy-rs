@@ -1,0 +1,31 @@
+bug,unit,selected,full,auto,diagnostic
+queue,fifo,1,failed,failed,assertion `left == right` failed
+queue,pool,0,ok,ok,-
+queue,protocol,1,ok,ok,-
+queue,exhaustion,1,ok,ok,-
+queue,handoff,1,ok,ok,-
+queue,channel,1,failed,failed,assertion `left == right` failed: emit 108/4
+pool,fifo,0,ok,ok,-
+pool,pool,1,failed,failed,assertion `left == right` failed: final 0/0
+pool,protocol,0,ok,ok,-
+pool,exhaustion,0,ok,ok,-
+pool,handoff,1,failed,failed,assertion `left == right` failed
+pool,channel,0,ok,ok,-
+handoff,fifo,0,ok,ok,-
+handoff,pool,1,ok,ok,-
+handoff,protocol,0,ok,ok,-
+handoff,exhaustion,0,ok,ok,-
+handoff,handoff,1,failed,failed,assertion `left == right` failed
+handoff,channel,0,ok,ok,-
+commit,fifo,0,ok,ok,-
+commit,pool,0,ok,ok,-
+commit,protocol,1,failed,failed,assertion `left == right` failed: word=99197 step=6
+commit,exhaustion,1,ok,ok,-
+commit,handoff,1,failed,failed,commit retry returned None after refusal
+commit,channel,0,ok,ok,-
+channel,fifo,0,ok,ok,-
+channel,pool,0,ok,ok,-
+channel,protocol,0,ok,ok,-
+channel,exhaustion,0,ok,ok,-
+channel,handoff,0,ok,ok,-
+channel,channel,1,failed,failed,assertion `left == right` failed: reset 26/1

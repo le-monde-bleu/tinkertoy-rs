@@ -5,8 +5,8 @@ import json, shutil, sys, subprocess as sp, os, hashlib
 
 assert __debug__
 c = P(sys.argv[1]).resolve()
-out = P("results/open-assembly/n11")
-old = json.loads((out.parent / "n10/n4.json").read_bytes())
+out = P(os.environ.get("TT_REPLAY_OUT", "results/open-assembly/n11"))
+old = json.loads((P("results/open-assembly/n10/n4.json")).read_bytes())
 records = {}
 
 
@@ -39,7 +39,7 @@ for arch, t, prior in [
         shutil.copytree(
             now, path, ignore=shutil.ignore_patterns("home", "out", "target")
         )
-    scratch = c / "target/n11-paths" / arch
+    scratch = c / "target/n11-paths" / now.name
     scratch.mkdir(parents=True, exist_ok=True)
 
     src = path / "systems/lifecycle/src/system.rs"

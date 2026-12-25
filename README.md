@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N12
+
+[服务与调度接口](components/dispatch/src/lib.rs) · [下游水位应用](examples/n12/level/application/src/lib.rs) · [机器切换与实验](docs/open-assembly/N12.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)
+
+在 examples/n12/level 运行 `cargo build --release --frozen --target thumbv7m-none-eabi --features clock,stats`。目标也可用 i686-unknown-linux-gnu。省略 features 使用单事件处理，threads、coop、clock 分别选择创建及唤醒抢占、协作让出和定时切换。
+
 ## research/open-assembly · N11
 
 [公共构造器](components/composition/src/lib.rs) · [下游调度示例](examples/n11/relay/application/src/lib.rs) · [N11 接入与实验](docs/open-assembly/N11.md)

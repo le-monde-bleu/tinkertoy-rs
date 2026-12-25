@@ -1,11 +1,11 @@
 """Import only completed runs from the historical and compatibility trees."""
 
 from pathlib import Path as P
-import sys, json, subprocess as sp, shutil, hashlib
+import os, sys, json, subprocess as sp, shutil, hashlib
 
 assert __debug__
 a, c = (P(x).resolve() for x in sys.argv[1:])
-out = P("results/open-assembly/n11/regression")
+out = P(os.environ.get("TT_REPLAY_OUT", "results/open-assembly/n11")) / "regression"
 out.mkdir(exist_ok=True, parents=True)
 
 
@@ -95,7 +95,9 @@ save(
     dict(
         legacy=git(a, "rev-parse", "HEAD"),
         compatibility_parent=git(c, "rev-parse", "HEAD"),
-        baseline=git(".", "rev-parse", "9081bf2"),
+        baseline=git(
+            ".", "rev-parse", "ff44026" if os.getenv("TT_REPLAY_OUT") else "9081bf2"
+        ),
     ),
 )
 print("PASS", len(prod), "compatibility source files,", len(exits), "completed jobs")

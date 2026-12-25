@@ -1,6 +1,6 @@
 """Two independent kits. The baseline contains no tt-compose dependency."""
 
-import sys, shutil, tempfile, json, gzip
+import os, sys, shutil, tempfile, json, gzip
 from pathlib import Path as P
 
 sys.path.insert(0, "tools/n10")
@@ -9,7 +9,7 @@ from boot import sha, board, measure
 import active_trace as at, active_report as ar
 
 assert __debug__
-out = P("results/open-assembly/n11")
+out = P(os.environ.get("TT_REPLAY_OUT", "results/open-assembly/n11"))
 out.mkdir(exist_ok=True, parents=True)
 a = sys.argv[1]
 target = ext.targets[a]

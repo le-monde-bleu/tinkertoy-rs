@@ -1,0 +1,13 @@
+{
+  "duplicate service": "69  |                         assert!(m != n, \"duplicate service\")",
+  "reserved service": "65  |                 assert!(n >= 16, \"reserved service\");",
+  "unknown source": "87  |             Request::Unknown => panic!(\"unknown source\"),",
+  "invalid caller mask": "59  |         assert!(mask != 0 && mask & !all == 0, \"invalid caller mask\");",
+  "missing clock": "91  |     assert!(!tick || S::TIMER, \"missing clock\");",
+  "missing peer": "61  |             assert!(all == 3, \"missing peer\")",
+  "duplicate timer": "80  |                     assert!(!tick, \"duplicate timer\");",
+  "unbound interrupt": "92  |     assert!(tick == S::TIMER && rx == S::RX, \"unbound interrupt\");",
+  "conflict": "error: conflicting scheduling sources",
+  "invalid interrupt route": "77  | |                     \"invalid interrupt route\"",
+  "worker": "error[E0599]: no method named `send` found for mutable reference `&mut dyn tt_dispatch::Services` in the current scope"
+}

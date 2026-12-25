@@ -41,6 +41,8 @@ def describe(system, role, variant=None):
             if len(users) == 1
             else ["idle", "translator1", "translator2", "translator3"]
         )
+        if len(users) == 2:
+            labels = ["owner", "worker"]
         if role == "lifecycle":
             labels = ["parent", "child", "unused2", "unused3"]
         regions = {
