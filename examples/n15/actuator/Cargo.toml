@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "field-pump"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "node"
+path = "../../../systems/actuator/src/main.rs"
+test = false
+bench = false
+
+[features]
+replace = []
+fixed = []
+
+[dependencies]
+tinkertoy-rs = { path = "../../.." }
+application = { package = "demo-actuator", path = "../../../apps/actuator" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[lints.rust]
+# The shared compatibility port has mutually exclusive cfg branches.
+unexpected_cfgs = "allow"

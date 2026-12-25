@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "field-stream"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "node"
+path = "../../../systems/pipeline/src/main.rs"
+test = false
+bench = false
+
+[features]
+dense = []
+shift = []
+slots = []
+multi = []
+dynamic = []
+
+[dependencies]
+tinkertoy-rs = { path = "../../.." }
+application = { package = "iot-pipeline", path = "../../../apps/pipeline" }
+table = { package = "iot-table", path = "../../../components/table" }
+fifo = { package = "iot-fifo", path = "../../../components/fifo" }
+pool = { package = "iot-pool", path = "../../../components/pool" }
+fixed = { package = "iot-fixed", path = "../../../components/fixed" }
+scan = { package = "iot-scan", path = "../../../components/scan" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[lints.rust]
+# The shared compatibility port has mutually exclusive cfg branches.
+unexpected_cfgs = "allow"

@@ -1,0 +1,202 @@
+[
+  {
+    "runner": "host",
+    "features": "default",
+    "passed": [
+      "queue_rejection_refunds_pool",
+      "bounded_inbox_retains_accepted_jobs",
+      "rejected_candidate_returns_stack",
+      "duplicate_wake_and_invalid_id",
+      "rejected_initializer_and_recycling",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "array",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "queue_rejection_refunds_pool",
+      "duplicate_wake_and_invalid_id",
+      "rejected_initializer_and_recycling",
+      "rejected_candidate_returns_stack",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "priority",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "rejected_initializer_and_recycling",
+      "queue_rejection_refunds_pool",
+      "route",
+      "rejected_candidate_returns_stack",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "priority,array",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "compact",
+    "passed": [
+      "duplicate_wake_and_invalid_id",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "route",
+      "queue_rejection_refunds_pool",
+      "bounded_inbox_retains_accepted_jobs",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "pipeline",
+    "passed": [
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "replace_worker",
+      "route",
+      "vacant_queue_candidate_stops",
+      "bounded_inbox_retains_accepted_jobs"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "pipeline,array",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "replace_worker",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "default",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "array",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "priority",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "priority,array",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "compact",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "pipeline",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "replace_worker",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "pipeline,array",
+    "passed": [
+      "bounded_inbox_retains_accepted_jobs",
+      "duplicate_wake_and_invalid_id",
+      "queue_rejection_refunds_pool",
+      "rejected_candidate_returns_stack",
+      "rejected_initializer_and_recycling",
+      "replace_worker",
+      "route",
+      "vacant_queue_candidate_stops"
+    ],
+    "exit": 0
+  }
+]

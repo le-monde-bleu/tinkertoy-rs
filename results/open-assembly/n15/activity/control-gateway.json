@@ -1,0 +1,104 @@
+{
+  "active": {
+    "kernel": 72,
+    "user": 840,
+    "total": 912,
+    "joint": 912,
+    "concurrent_user": 840,
+    "raw_psp_sum": 712,
+    "raw_peaks": {
+      "idle": 40,
+      "translator1": 224,
+      "translator2": 224,
+      "translator3": 224
+    },
+    "peaks": {
+      "idle": 72,
+      "translator1": 256,
+      "translator2": 256,
+      "translator3": 256
+    },
+    "first": 8235,
+    "exception_entries": {
+      "11": 9,
+      "22": 3
+    },
+    "saves": 13,
+    "witness": {
+      "translator1": [
+        8329,
+        "0xb6",
+        11,
+        32
+      ],
+      "irq": [
+        8394,
+        "0x1fa",
+        11,
+        0
+      ],
+      "translator2": [
+        8724,
+        "0xb6",
+        11,
+        32
+      ],
+      "translator3": [
+        9122,
+        "0xb6",
+        11,
+        32
+      ],
+      "idle": [
+        9429,
+        "0xb6",
+        22,
+        32
+      ],
+      "joint": [
+        10670,
+        "0x1fa",
+        11,
+        72,
+        {
+          "translator1": 256,
+          "translator2": 256,
+          "translator3": 256,
+          "idle": 72
+        }
+      ]
+    }
+  },
+  "meta": {
+    "system": "rust",
+    "role": "gateway",
+    "sha256": "1af808ced4bbbf916d5b61c7c99bc91b956cf3fcf572b9b51f391c71ed4bcf45",
+    "original": false,
+    "stacks": {
+      "idle": [
+        536871048,
+        1024
+      ],
+      "translator1": [
+        536872088,
+        1024
+      ],
+      "translator2": [
+        536873128,
+        1024
+      ],
+      "translator3": [
+        536874168,
+        1024
+      ],
+      "irq": [
+        536877056,
+        2048
+      ]
+    },
+    "save": 178,
+    "icount": "shift=5,sleep=off",
+    "records": 529,
+    "instructions": 16068
+  }
+}

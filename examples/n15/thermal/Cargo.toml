@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "field-temperature"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "node"
+path = "../../../systems/thermal/src/main.rs"
+test = false
+bench = false
+
+[features]
+
+
+[dependencies]
+tinkertoy-rs = { path = "../../.." }
+application = { package = "tt-temperature", path = "../../../apps/thermal" }
+
+urgent = { package="tt-urgent", path="../../../components/urgent" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[lints.rust]
+# The shared compatibility port has mutually exclusive cfg branches.
+unexpected_cfgs = "allow"

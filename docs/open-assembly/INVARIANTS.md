@@ -94,3 +94,16 @@ N8 保证只适用于原实现及其约束范围。N9 的外部包沿用 Field �
 |S1–S3 admit、choose、withdraw、rotate，控制器和具体队列|所有调用遵守槽、优先级、成员资格和同级 FIFO 的先决条件。检查器只在源码、端口、目标、工具链及审查记录匹配时授权省略 ready。只有这一分支将已审查 Linked 的顺序正确性纳入可信假设。|linked_fifo 在主机与 Miri 各遍历 256 组，比较独立排序、权威账本和实际队列。两个端口抽查路由目标和真实恢复。省略后没有队列偏差隔离能力，错误审核可能破坏顺序，有限测试无法证明所有交错。|
 |S3 失效与选择，Cargo 和宿主检查器|默认 full，auto 无证据回退，manual 省略无证据拒绝。构建前重新读取输入。目标、连接、实例、容量、同名实现、锁、源文件集合或证据任一变化均触发重新审核。|[ARM](../../results/open-assembly/n14/arm-drift.json) 和 [IA-32](../../results/open-assembly/n14/ia32-drift.json) 各 11 类变化及热缓存恢复。依赖批准表完整性、可信编译器和 Cargo 缓存，不防恶意构建脚本或伪造审批。|
 |S1–S3 未授权义务，资源所有者和硬件端口|CheckedBook、注册回滚、帧检查、最后访问、代际、停写、归还、待确认单槽及提交匹配全部保留。旧授权不跨域。|N13 全矩阵重跑。物理栈永久保留、单核和软件模拟停写的边界不变。自动裁剪不提供额外内存安全证明。|
+
+## N15　示例迁移与新消费者
+
+[验收记录](N15.md) · [回归清单](../../results/open-assembly/n15/regression/jobs.json) · [ARM 轨迹](../../results/open-assembly/n15/activity.json)
+
+|义务与责任方|约束与失败行为|证据和边界|
+|---|---|---|
+|S1–S3 构建输入，消费者、Cargo 和审核者|旧角色 feature 限于兼容入口。新连接不携带旧实例的裁剪授权。编译器拒绝缺失 DMA 接口、没有同伴的切换、事件与确认冲突。|[包清单](../../results/open-assembly/n15/external-arm/package.json)、[拒绝](../../results/open-assembly/n15/external-ia32/negative.json)、[迁移](../../results/open-assembly/n15/coverage.csv)。文件只读与摘要复核依赖可信宿主。|
+|S1 路由，Router 与下游 Mapper|只有采样者可提交和读取确认，工作者才能取单及完成。拒绝未注册服务、错误调用方和不匹配的完成，不推进已提交状态。当前单槽忙时不覆盖。|[路由与测试](../../examples/n15/downstream/application/src/lib.rs)、[Miri](../../results/open-assembly/n15/regression/miri-direct.json)。路由器约束目标和权限，下游仍负责在拒绝前避免不可逆副作用。|
+|S2 停写与归还，Delivery 和通道所有者|取消不等于停写。未停写不归还，重复归还无效，迟到写入和通知不能污染新实例。确认前保持唯一 pending，错确认和重复确认失败，拒收后允许重试。|[确认版](../../results/open-assembly/n15/external-arm/held.json)、[双替换](../../results/open-assembly/n15/external-ia32/held-queue-pool.json)。启动探针与软件停写，非硬件 DMA 证明。|
+|S1、S2 暂存和应用状态，外部池、队列与应用|暂存顺序为前值再现值，满时拒绝且保留已有样本。应用确认服务编号 44 校验请求序号、值和判定结果。直接交付不开放资源确认接口。|三种执行关系各四组暂存组合和统计版。两槽外部暂存与受保护传输分离，有限测试不保证任意外部实现满足 FIFO。|
+|S3 证据隔离，审核者|重建候选与已批准的 ELF、记录分别保存。仅轨迹一致不能继承批准。|[重建候选](../../results/open-assembly/n15/regression/candidate.tsv)、[固定路径](../../results/open-assembly/n15/regression/fixed.json)。不扩展 N14 授权域。|
+|S1–S3 机器状态，单核端口|应用仅经服务完成交接。ARM 单事件没有工作者切换，双任务每个合法样本一次往返。非法样本不推进。|[单事件](../../results/open-assembly/n15/external-arm/event.json)、[双任务](../../results/open-assembly/n15/external-arm/direct.json)。IA-32 只有观测帧与串口，缺少等价活动栈数据。填充水位不证明不存在栈溢出。|

@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "field-observer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "node"
+path = "../../../systems/monitor/src/main.rs"
+test = false
+bench = false
+
+[features]
+replace = []
+
+[dependencies]
+tinkertoy-rs = { path = "../../.." }
+application = { package = "demo-monitor", path = "../../../apps/monitor" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[lints.rust]
+# The shared compatibility port has mutually exclusive cfg branches.
+unexpected_cfgs = "allow"
