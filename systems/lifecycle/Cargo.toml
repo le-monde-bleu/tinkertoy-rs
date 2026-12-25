@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "image-lifecycle"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../common/build.rs"
+
+[[bin]]
+name = "lifecycle"
+path = "src/main.rs"
+test = false
+bench = false
+
+[features]
+alloc = ["tinkertoy-rs/alloc"]
+buddy-heap = ["alloc"]
+
+[dependencies]
+tinkertoy-rs = { path = "../.." }
+application = { package = "iot-lifecycle", path = "../../apps/lifecycle" }
+guards = { package = "tt-resource-guards", path = "../../components/resource-guards" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

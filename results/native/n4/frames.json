@@ -1,0 +1,2162 @@
+[
+  {
+    "arch": "arm",
+    "case": "lazy-free_list",
+    "child_stack": [
+      "0x200005a0",
+      "0x200009a0"
+    ],
+    "events": [
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 1,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x134a"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 2,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x134a"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 3,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x134a"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 4,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x134a"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 5,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x134a"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 6,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x134a"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      }
+    ],
+    "saved_frame": "0x200008e0",
+    "sha256": "395047026bb03db31a2212fe263440c4724f8962bbcdc766a1f335000eb7181a"
+  },
+  {
+    "arch": "arm",
+    "case": "lazy-free_list-kill",
+    "child_stack": [
+      "0x200005a0",
+      "0x200009a0"
+    ],
+    "events": [
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 1,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x137c"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 2,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x137c"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 3,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x137c"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 4,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x137c"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 5,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x137c"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 6,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x137c"
+          ]
+        ],
+        "resumed": "0x200004d0"
+      }
+    ],
+    "saved_frame": "0x200008e0",
+    "sha256": "4385c0d9c468f85a065b7503888e13e7b2611eede9d4bc028eca442a5777ed11"
+  },
+  {
+    "arch": "arm",
+    "case": "lazy-buddy",
+    "child_stack": [
+      "0x20000588",
+      "0x20000988"
+    ],
+    "events": [
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 1,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x143e"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 2,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x143e"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 3,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x143e"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 4,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x143e"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 5,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x143e"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 6,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x143e"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      }
+    ],
+    "saved_frame": "0x200008c8",
+    "sha256": "a028f3a5a6808346d71096fad73df1472da9915c183d39c46ab221aecb4d5d5d"
+  },
+  {
+    "arch": "arm",
+    "case": "lazy-buddy-kill",
+    "child_stack": [
+      "0x20000588",
+      "0x20000988"
+    ],
+    "events": [
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 1,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x146c"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 2,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x146c"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 3,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x146c"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 4,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x146c"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 5,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x146c"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 6,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x146c"
+          ]
+        ],
+        "resumed": "0x200004b8"
+      }
+    ],
+    "saved_frame": "0x200008c8",
+    "sha256": "a1b3c2ec2ffe7bc0748830238435f33dc3cf9b86221698c17327da0a633c870b"
+  },
+  {
+    "arch": "arm",
+    "case": "linked-free_list",
+    "child_stack": [
+      "0x20000590",
+      "0x20000990"
+    ],
+    "events": [
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 1,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x126e"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 2,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x126e"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 3,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x126e"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 4,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x126e"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 5,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x126e"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 6,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x126e"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      }
+    ],
+    "saved_frame": "0x200008d0",
+    "sha256": "83e07d1680d40c7b25014800f03401b91957763f1c6db3258212536bb0b32cf6"
+  },
+  {
+    "arch": "arm",
+    "case": "linked-free_list-kill",
+    "child_stack": [
+      "0x20000590",
+      "0x20000990"
+    ],
+    "events": [
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 1,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x12aa"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 2,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x12aa"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 3,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x12aa"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 4,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x12aa"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 5,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x12aa"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 6,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ae",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x12aa"
+          ]
+        ],
+        "resumed": "0x200004c0"
+      }
+    ],
+    "saved_frame": "0x200008d0",
+    "sha256": "5e3f24b5fb57291de653484b61e4c79c4f866ff5c2dc54ac0cdfbe89c9758609"
+  },
+  {
+    "arch": "arm",
+    "case": "linked-buddy",
+    "child_stack": [
+      "0x20000578",
+      "0x20000978"
+    ],
+    "events": [
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 1,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x1362"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 2,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x1362"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 3,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x1362"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 4,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x1362"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 5,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x1362"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 6,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x1362"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      }
+    ],
+    "saved_frame": "0x200008b8",
+    "sha256": "33ab603c0a404a54b6985cf72f2f317a04a0cacda9f40ca8d153e3f2ca9ef323"
+  },
+  {
+    "arch": "arm",
+    "case": "linked-buddy-kill",
+    "child_stack": [
+      "0x20000578",
+      "0x20000978"
+    ],
+    "events": [
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 1,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x139e"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 2,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x139e"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 3,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x139e"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 4,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x139e"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 5,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x139e"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 6,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x2ac",
+            "0x20001fc8"
+          ],
+          [
+            "returned",
+            "0x139e"
+          ]
+        ],
+        "resumed": "0x200004a8"
+      }
+    ],
+    "saved_frame": "0x200008b8",
+    "sha256": "8f07c759ffe8a5a8cf335993e826b88653891f7e8ab0a96c57985699ff056776"
+  },
+  {
+    "arch": "ia32",
+    "case": "lazy-free_list",
+    "child_stack": [
+      "0x10b8a0",
+      "0x10c8a0"
+    ],
+    "events": [
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 1,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x101265"
+          ]
+        ],
+        "resumed": "0x10b7f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 2,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x101265"
+          ]
+        ],
+        "resumed": "0x10b7f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 3,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x101265"
+          ]
+        ],
+        "resumed": "0x10b7f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 4,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x101265"
+          ]
+        ],
+        "resumed": "0x10b7f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 5,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x101265"
+          ]
+        ],
+        "resumed": "0x10b7f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 6,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x101265"
+          ]
+        ],
+        "resumed": "0x10b7f0"
+      }
+    ],
+    "saved_frame": "0x10c7f0",
+    "sha256": "0bc2f30134e04504522e50ff4a3f6a9afba2813bc69faf0d8e9ad014af30e2cc"
+  },
+  {
+    "arch": "ia32",
+    "case": "lazy-free_list-kill",
+    "child_stack": [
+      "0x10b900",
+      "0x10c900"
+    ],
+    "events": [
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 1,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b850"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 2,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b850"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 3,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b850"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 4,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b850"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 5,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b850"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 6,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b850"
+      }
+    ],
+    "saved_frame": "0x10c850",
+    "sha256": "d38171b4091eb9e96244bb3b18f3ee4fb851be5d683360165df72a93883d5e6e"
+  },
+  {
+    "arch": "ia32",
+    "case": "lazy-buddy",
+    "child_stack": [
+      "0x10baa0",
+      "0x10caa0"
+    ],
+    "events": [
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 1,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1013c7"
+          ]
+        ],
+        "resumed": "0x10b9f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 2,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1013c7"
+          ]
+        ],
+        "resumed": "0x10b9f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 3,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1013c7"
+          ]
+        ],
+        "resumed": "0x10b9f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 4,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1013c7"
+          ]
+        ],
+        "resumed": "0x10b9f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 5,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1013c7"
+          ]
+        ],
+        "resumed": "0x10b9f0"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 6,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1013c7"
+          ]
+        ],
+        "resumed": "0x10b9f0"
+      }
+    ],
+    "saved_frame": "0x10c9f0",
+    "sha256": "ed60804b9c0a857917265c398da7623f2b2f3b28f0471030b1675d37c0e8ecb2"
+  },
+  {
+    "arch": "ia32",
+    "case": "lazy-buddy-kill",
+    "child_stack": [
+      "0x10bb10",
+      "0x10cb10"
+    ],
+    "events": [
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 1,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10ba60"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 2,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10ba60"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 3,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10ba60"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 4,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10ba60"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 5,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10ba60"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 6,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10ba60"
+      }
+    ],
+    "saved_frame": "0x10ca60",
+    "sha256": "911b6c1798c114798db04168d7508f79db2a6971b1d3a6f69f11abcf1a32884e"
+  },
+  {
+    "arch": "ia32",
+    "case": "linked-free_list",
+    "child_stack": [
+      "0x10b700",
+      "0x10c700"
+    ],
+    "events": [
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 1,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x10116d"
+          ]
+        ],
+        "resumed": "0x10b650"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 2,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x10116d"
+          ]
+        ],
+        "resumed": "0x10b650"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 3,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x10116d"
+          ]
+        ],
+        "resumed": "0x10b650"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 4,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x10116d"
+          ]
+        ],
+        "resumed": "0x10b650"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 5,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x10116d"
+          ]
+        ],
+        "resumed": "0x10b650"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 6,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x10116d"
+          ]
+        ],
+        "resumed": "0x10b650"
+      }
+    ],
+    "saved_frame": "0x10c650",
+    "sha256": "2a145a0ba41441044c1e09079c3b64625286fb42edddfb14235df0c2eca60b51"
+  },
+  {
+    "arch": "ia32",
+    "case": "linked-free_list-kill",
+    "child_stack": [
+      "0x10b770",
+      "0x10c770"
+    ],
+    "events": [
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 1,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b6c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 2,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b6c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 3,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b6c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 4,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b6c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 5,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b6c0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 6,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b6c0"
+      }
+    ],
+    "saved_frame": "0x10c6c0",
+    "sha256": "62fa888c419892e5b09d8bcebc9350fc3b370863706164917fa1ea4078c8426c"
+  },
+  {
+    "arch": "ia32",
+    "case": "linked-buddy",
+    "child_stack": [
+      "0x10b8f0",
+      "0x10c8f0"
+    ],
+    "events": [
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 1,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1012cf"
+          ]
+        ],
+        "resumed": "0x10b840"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 2,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1012cf"
+          ]
+        ],
+        "resumed": "0x10b840"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 3,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1012cf"
+          ]
+        ],
+        "resumed": "0x10b840"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 4,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1012cf"
+          ]
+        ],
+        "resumed": "0x10b840"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 5,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1012cf"
+          ]
+        ],
+        "resumed": "0x10b840"
+      },
+      {
+        "exit_caller": "child",
+        "exit_replies": [],
+        "instance": 6,
+        "last_child_reply": 15,
+        "release": [
+          [
+            "free",
+            "0x10045f",
+            "0x1effac"
+          ],
+          [
+            "returned",
+            "0x1012cf"
+          ]
+        ],
+        "resumed": "0x10b840"
+      }
+    ],
+    "saved_frame": "0x10c840",
+    "sha256": "65e1da70b2ab11937a9ac02f421b2d5d26d9786b128a22464dd458db9e2abf99"
+  },
+  {
+    "arch": "ia32",
+    "case": "linked-buddy-kill",
+    "child_stack": [
+      "0x10b960",
+      "0x10c960"
+    ],
+    "events": [
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 1,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b8b0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 2,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b8b0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 3,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b8b0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 4,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b8b0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 5,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b8b0"
+      },
+      {
+        "exit_caller": "parent",
+        "exit_replies": [
+          [
+            "parent",
+            0
+          ]
+        ],
+        "instance": 6,
+        "last_child_reply": 10,
+        "release": [
+          [
+            "free",
+            "0x1004eb",
+            "0x1eff8c"
+          ],
+          [
+            "returned",
+            "0x1004a9"
+          ]
+        ],
+        "resumed": "0x10b8b0"
+      }
+    ],
+    "saved_frame": "0x10c8b0",
+    "sha256": "297e3e84e527232883a0363cddb7ac8a853846148d1338d126d6de1bb2eb8c26"
+  }
+]

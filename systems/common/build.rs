@@ -35,8 +35,16 @@ fn main() {
     // the idle instruction on it. Component selection stays in system.rs.
     let name = env::var("CARGO_PKG_NAME").unwrap();
     let role = name.strip_prefix("image-").expect("expected image-<role>");
-    assert!(matches!(role, "pipeline" | "monitor" | "actuator"));
+    assert!(matches!(
+        role,
+        "pipeline" | "monitor" | "actuator" | "lifecycle"
+    ));
     println!("cargo:rustc-cfg={role}");
+    println!("cargo:rustc-check-cfg=cfg(heap_buddy)");
+    println!("cargo:rustc-check-cfg=cfg(feature, values(\"parent-kill\"))");
+    if role == "lifecycle" && env::var_os("CARGO_FEATURE_BUDDY_HEAP").is_some() {
+        println!("cargo:rustc-cfg=heap_buddy");
+    }
     if env::var_os("CARGO_FEATURE_FIXED").is_some() {
         assert_eq!(role, "actuator", "Monitor needs a replaceable reader");
         assert!(

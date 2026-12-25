@@ -1,0 +1,116 @@
+{
+  "arm": [
+    {
+      "case": "alignment",
+      "exit": 101,
+      "expected": "invalid alignment"
+    },
+    {
+      "case": "zero-budget",
+      "exit": 101,
+      "expected": "invalid quantum"
+    },
+    {
+      "case": "large-budget",
+      "exit": 101,
+      "expected": "invalid quantum"
+    },
+    {
+      "case": "rotate-budget",
+      "exit": 101,
+      "expected": "invalid quantum"
+    },
+    {
+      "case": "feedback",
+      "exit": 101,
+      "expected": "feedback requires"
+    },
+    {
+      "case": "fifo",
+      "exit": 101,
+      "expected": "fifo requires"
+    },
+    {
+      "case": "retain",
+      "exit": 101,
+      "expected": "no rules expected"
+    },
+    {
+      "case": "heap",
+      "exit": 101,
+      "expected": "sparse requires"
+    },
+    {
+      "case": "no-heap",
+      "exit": 101,
+      "expected": "sparse requires"
+    },
+    {
+      "case": "level",
+      "exit": 101,
+      "expected": "levels outside"
+    },
+    {
+      "case": "event",
+      "exit": 101,
+      "expected": "OnCreate"
+    }
+  ],
+  "ia32": [
+    {
+      "case": "alignment",
+      "exit": 101,
+      "expected": "invalid alignment"
+    },
+    {
+      "case": "zero-budget",
+      "exit": 101,
+      "expected": "invalid quantum"
+    },
+    {
+      "case": "large-budget",
+      "exit": 101,
+      "expected": "invalid quantum"
+    },
+    {
+      "case": "rotate-budget",
+      "exit": 101,
+      "expected": "invalid quantum"
+    },
+    {
+      "case": "feedback",
+      "exit": 101,
+      "expected": "feedback requires"
+    },
+    {
+      "case": "fifo",
+      "exit": 101,
+      "expected": "fifo requires"
+    },
+    {
+      "case": "retain",
+      "exit": 101,
+      "expected": "no rules expected"
+    },
+    {
+      "case": "heap",
+      "exit": 101,
+      "expected": "sparse requires"
+    },
+    {
+      "case": "no-heap",
+      "exit": 101,
+      "expected": "sparse requires"
+    },
+    {
+      "case": "level",
+      "exit": 101,
+      "expected": "levels outside"
+    },
+    {
+      "case": "event",
+      "exit": 101,
+      "expected": "OnCreate"
+    }
+  ]
+}

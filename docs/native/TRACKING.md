@@ -9,7 +9,7 @@
 | N1 | 已完成，保留尺寸与哈希差异 | R36 构建、行为、Python 依赖和契约映射 |
 | N2 | 已完成（Pipeline 默认配方） | [双端无 Python 独立构建与启动](N2.md) |
 | N3 | 已完成 | [统一接口、外部队列与 ARM 解耦](N3.md) |
-| N4 | 待实施 | Lifecycle、队列与栈 |
+| N4 | 已完成 | [Lifecycle 原生配方、完整保护与回收验证](N4.md) |
 | N5 | 待实施 | Sampler、Edge 与端点 |
 | N6 | 待实施 | Rust 契约判定和证据失效 |
 | N7 | 待实施 | 八角色及独立下游 |
@@ -113,3 +113,11 @@ N2 已推送至 research/native-assembly 的 [f979888](https://github.com/le-mon
 从事件应用和 Pipeline 提取 Assemble，分开处理事件状态构造和作业函数绑定。独立下游 Pair 只需实现 Queue<Job>。ARM 按职责拆开回调，原共享端口保留作对照。修正固定启动地址误判，调整初始化与内联以消除 Monitor 内核水位增长。
 
 两端覆盖全部 74 个 R36 合法项，加上下游、隔离、桥接与 SDK 共 98 份镜像记录。三类预期拒绝命中。原路径 18 组 59 条回归通过，主机 Miri 46 + 1。保持旧回调的两端镜像与 N2 原生哈希相同。ARM Pipeline 去除额外处理后 Flash 减少 1632 B、静态 RAM 减少 80 B，任务水位增加 8 B。Monitor、Actuator 的 ARM 默认 Flash 各增加 18、22 B。下一阶段转向 Lifecycle、队列与栈的资源保护，不能从当前类型可接入性推导行为安全。
+
+## N4　Lifecycle 与资源保护
+
+N3 提交 [149e7a1](https://github.com/le-monde-bleu/tinkertoy-rs/commit/149e7a1782ae485ebfe8e43e4fd877072322940d) 已推送。原生路径迁入 Lifecycle，配方覆盖内存、调度事件与任务属性，静态绑定 CheckedReady 和 CheckedBook。保持旧 SDK 对照。Miri 暴露父入口地址重复取值不一致，统一静态表后重测。本轮 [实验报告](N4.md) · [原始数据](../../results/native/n4/) · [责任边界](INVARIANTS.md)。
+
+每平台 56 个用例、52 种不同配置，覆盖 24 对队列与栈分配器。两个平台共 112 个原生 Lifecycle 镜像、46 个 SDK 对照、76 个既有原生镜像、22 次预期编译拒绝。16 个 ELF 的 96 次受控回收均通过。18 组 59 条历史回归、46 项历史和 8 项新增 Miri 通过。ARM 默认配置相对 SDK full 减少 4 B Flash，静态 RAM 和栈水位不变。相对普通 SDK 的 MSP 水位增加 360 B，不能忽略完整保护的成本。
+
+保留 R34 准入与历史配对证据的区别。N5 再迁移 Sampler 和 Edge 的异步所有权，当前结果不授权省略任何保护。

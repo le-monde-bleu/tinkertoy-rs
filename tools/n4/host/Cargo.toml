@@ -1,0 +1,12 @@
+[workspace]
+[package]
+name = "n4-dispatch-audit"
+version = "0.1.0"
+publish = false
+edition = "2021"
+[features]
+parent-kill = []
+[dependencies]
+tinkertoy-rs = {path="../../.."}
+application = {package="iot-lifecycle",path="../../../apps/lifecycle"}
+guards = {package="tt-resource-guards",path="../../../components/resource-guards"}

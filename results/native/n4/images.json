@@ -1,0 +1,7428 @@
+{
+  "base/arm/attributes": {
+    "arch": "arm",
+    "case": "attributes",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "attributes"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 16,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 280,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9663
+    },
+    "sha256": "4c580a3efe77ff006bfbe81d93fbf6f3cf6b867ff50fef9c715e6e8d2475ae6c",
+    "sizes": [
+      9755,
+      280,
+      824,
+      128
+    ],
+    "trace": "CST*WCST*WCST*WCST*WCST*WCST*WPASS\n"
+  },
+  "base/arm/bounded": {
+    "arch": "arm",
+    "case": "bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "level"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "rotate",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 216,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 8339
+    },
+    "sha256": "d4969f4ba0aa18a7107a524f5d520c5d2486b48a6b1146062efb980d2ba71cda",
+    "sizes": [
+      8431,
+      216,
+      632,
+      128
+    ],
+    "trace": "CST*WCST*WCST*WCST*WCST*WCST*WPASS\n"
+  },
+  "base/arm/bounded_fast": {
+    "arch": "arm",
+    "case": "bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "fields"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 1,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 168,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 8187
+    },
+    "sha256": "ae257b97ef9c8e3d8debbf68363f38f37bf62f115b3136e385615a214bd7c9bc",
+    "sizes": [
+      8279,
+      168,
+      464,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "base/arm/buddy": {
+    "arch": "arm",
+    "case": "buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 248,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 8950
+    },
+    "sha256": "d988e8f9f7d1feb2797573ee8c31f22ab9526f03e41a900784247f7af5133761",
+    "sizes": [
+      9042,
+      248,
+      752,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/arm/buddy_heap": {
+    "arch": "arm",
+    "case": "buddy_heap",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "buddy"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 1216,
+      ".data": 300,
+      ".stacks": 4160,
+      ".text": 16162
+    },
+    "sha256": "20749bb9f8a94e421bd684042d244ec0af9962cd1444e055ac7884c1fd4fe68e",
+    "sizes": [
+      16254,
+      1516,
+      572,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/arm/default": {
+    "arch": "arm",
+    "case": "default",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 280,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9766
+    },
+    "sha256": "18c45272bc046d1b44d66621751adc5477254e3a0ca387b3e51e8ee3a50bb7be",
+    "sizes": [
+      9858,
+      280,
+      820,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/arm/fast": {
+    "arch": "arm",
+    "case": "fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "id"
+      },
+      "memory": {
+        "align_bytes": 0,
+        "alignment": "power_of_two",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "standard",
+        "levels": 3,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "standard",
+        "quantum": 3,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "standard",
+        "tick": "standard",
+        "wake": "standard"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 224,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 8371
+    },
+    "sha256": "703fbc269939c53094274a9e6690b5262e6ee4b30ee58fccd2687b4e40e2c979",
+    "sizes": [
+      8463,
+      224,
+      696,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/arm/feedback": {
+    "arch": "arm",
+    "case": "feedback",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 2,
+        "policy": "feedback",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 240,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9726
+    },
+    "sha256": "d1ef3b28017f24aa4b1acdcec066cd1f2dea8ab4b8bb4854ef2ed4af3862f57d",
+    "sizes": [
+      9818,
+      240,
+      748,
+      128
+    ],
+    "trace": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n"
+  },
+  "base/arm/fixed": {
+    "arch": "arm",
+    "case": "fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "drop",
+        "initializer": "frame",
+        "properties": "none"
+      },
+      "memory": {
+        "align_bytes": 0,
+        "alignment": "exact",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": false,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "ignore",
+        "wake": "keep"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 136,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 7799
+    },
+    "sha256": "793d2554cd0706e2895a46d4f7950b6773aca670d818af50b2c85666370c09ee",
+    "sizes": [
+      7891,
+      136,
+      440,
+      128
+    ],
+    "trace": "CTSW*CTSW*CTSW*CTSW*CTSW*CTSW*PASS\n"
+  },
+  "base/arm/heap": {
+    "arch": "arm",
+    "case": "heap",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 1216,
+      ".data": 188,
+      ".stacks": 4160,
+      ".text": 15698
+    },
+    "sha256": "529b6109c41579fb2c6bea39b5fe9d5c9f68c6c819c999c55e394938e75693d3",
+    "sizes": [
+      15790,
+      1404,
+      572,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/arm/linked": {
+    "arch": "arm",
+    "case": "linked",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 264,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9526
+    },
+    "sha256": "9ec64d43012108a5f954a2245a3599d4cc657dd8f33c0eef96fdb214ebdcc212",
+    "sizes": [
+      9618,
+      264,
+      764,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/arm/retain": {
+    "arch": "arm",
+    "case": "retain",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "buddy"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "retain",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 1216,
+      ".data": 300,
+      ".stacks": 4160,
+      ".text": 16162
+    },
+    "sha256": "63f501760c620a8c20dcb23daa9bc895c77f059c0d5ec7b48bae2fd0b06a7ec3",
+    "sizes": [
+      16254,
+      1516,
+      572,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/arm/state": {
+    "arch": "arm",
+    "case": "state",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "state"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "ignore",
+        "wake": "keep"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 248,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9427
+    },
+    "sha256": "11ea2c22ccbc53d93fed8823116c92a1a1e197d070cdab608862749cc9d6f6ed",
+    "sizes": [
+      9519,
+      248,
+      768,
+      128
+    ],
+    "trace": "CTSW*CTSW*CTSW*CTSW*CTSW*CTSW*PASS\n"
+  },
+  "base/arm/static": {
+    "arch": "arm",
+    "case": "static",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 2,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 240,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9710
+    },
+    "sha256": "1c29cce559faa53ed52623bb3798a058d588105810181bafcd18c22da1126c5f",
+    "sizes": [
+      9802,
+      240,
+      748,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/arm/wide": {
+    "arch": "arm",
+    "case": "wide",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "wide"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "standard",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": false,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "standard",
+        "wake": "standard"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 296,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9567
+    },
+    "sha256": "e5de941c941c799fee1ffe585c61a13f8bda4bd3c557e4b6f274496cf911d3dc",
+    "sizes": [
+      9659,
+      296,
+      848,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "base/ia32/attributes": {
+    "arch": "ia32",
+    "case": "attributes",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "attributes"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 16,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43412,
+      ".data": 60,
+      ".rodata": 2748,
+      ".text": 12461
+    },
+    "sha256": "c4a47c9c3c47b3ad9108ff952c0458c781588fc9e851fe8a234102b752ffbf81",
+    "sizes": [
+      15269,
+      58685,
+      "",
+      ""
+    ],
+    "trace": "CST*WCST*WCST*WCST*WCST*WCST*WPASS\n"
+  },
+  "base/ia32/bounded": {
+    "arch": "ia32",
+    "case": "bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "level"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "rotate",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43352,
+      ".data": 60,
+      ".rodata": 2159,
+      ".text": 8829
+    },
+    "sha256": "d712fb7bf98f54f077a9f30248661f00e0124b2f154ed1b1443db64a5d706de7",
+    "sizes": [
+      11048,
+      54404,
+      "",
+      ""
+    ],
+    "trace": "CST*WCST*WCST*WCST*WCST*WCST*WPASS\n"
+  },
+  "base/ia32/bounded_fast": {
+    "arch": "ia32",
+    "case": "bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "fields"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 1,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43300,
+      ".data": 60,
+      ".rodata": 2199,
+      ".text": 8829
+    },
+    "sha256": "6bb51faa97e488541b9205d12f2332b301ecf0c67d5851eebfd95f46b01a802d",
+    "sizes": [
+      11088,
+      54400,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "base/ia32/buddy": {
+    "arch": "ia32",
+    "case": "buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43384,
+      ".data": 60,
+      ".rodata": 2232,
+      ".text": 9677
+    },
+    "sha256": "fa57e30d97f23b1e41a99dd9e7b24196e51c9f3e6112e5ce3d8ca0bbf9790c6d",
+    "sizes": [
+      11969,
+      55365,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/ia32/buddy_heap": {
+    "arch": "ia32",
+    "case": "buddy_heap",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "buddy"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 44345,
+      ".data": 360,
+      ".rodata": 4324,
+      ".text": 21341
+    },
+    "sha256": "d91939af33565013945bb8ff76fad9c8b1d9655eaa1605b372a371060a2fac56",
+    "sizes": [
+      26025,
+      70370,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/ia32/default": {
+    "arch": "ia32",
+    "case": "default",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43412,
+      ".data": 60,
+      ".rodata": 2812,
+      ".text": 12573
+    },
+    "sha256": "08908008be2430133741901c28e22c3e0dd432c08d0f7db5e6208077a390f422",
+    "sizes": [
+      15445,
+      58861,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/ia32/fast": {
+    "arch": "ia32",
+    "case": "fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "id"
+      },
+      "memory": {
+        "align_bytes": 0,
+        "alignment": "power_of_two",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "standard",
+        "levels": 3,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "standard",
+        "quantum": 3,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "standard",
+        "tick": "standard",
+        "wake": "standard"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43360,
+      ".data": 60,
+      ".rodata": 2167,
+      ".text": 8861
+    },
+    "sha256": "3018564f54b7142db4479e5541bab0b6fcc87dca39ff75a191aa14f7aab5c694",
+    "sizes": [
+      11088,
+      54460,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/ia32/feedback": {
+    "arch": "ia32",
+    "case": "feedback",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 2,
+        "policy": "feedback",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43372,
+      ".data": 60,
+      ".rodata": 2812,
+      ".text": 12557
+    },
+    "sha256": "25c485597df96a67a04021b84bfb172380072a50ef59be1e8faeeae7f04aedcf",
+    "sizes": [
+      15429,
+      58805,
+      "",
+      ""
+    ],
+    "trace": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n"
+  },
+  "base/ia32/fixed": {
+    "arch": "ia32",
+    "case": "fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "drop",
+        "initializer": "frame",
+        "properties": "none"
+      },
+      "memory": {
+        "align_bytes": 0,
+        "alignment": "exact",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": false,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "ignore",
+        "wake": "keep"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43272,
+      ".data": 60,
+      ".rodata": 1991,
+      ".text": 8109
+    },
+    "sha256": "e5f23f52441839b35db05c169f6f30a8047d2d2d035056c7a71f0cd9bd9c53e8",
+    "sizes": [
+      10160,
+      53444,
+      "",
+      ""
+    ],
+    "trace": "CTSW*CTSW*CTSW*CTSW*CTSW*CTSW*PASS\n"
+  },
+  "base/ia32/heap": {
+    "arch": "ia32",
+    "case": "heap",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 44345,
+      ".data": 248,
+      ".rodata": 4032,
+      ".text": 20605
+    },
+    "sha256": "2e9cd2b3748310be11be14c4a28ccb24799321062caa7a59b21b25e54a45d478",
+    "sizes": [
+      24885,
+      69238,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/ia32/linked": {
+    "arch": "ia32",
+    "case": "linked",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43396,
+      ".data": 60,
+      ".rodata": 2684,
+      ".text": 12237
+    },
+    "sha256": "233081571097ea439a2e03825b852f074cc6a93f5398a337c04446493ed9b841",
+    "sizes": [
+      14981,
+      58381,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/ia32/retain": {
+    "arch": "ia32",
+    "case": "retain",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "buddy"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "retain",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 44345,
+      ".data": 360,
+      ".rodata": 4324,
+      ".text": 21341
+    },
+    "sha256": "3f2673dad453bc1255025a3ec2a65190d6430787cf14ef56ad2c93300e2dcaa3",
+    "sizes": [
+      26025,
+      70370,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/ia32/state": {
+    "arch": "ia32",
+    "case": "state",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "state"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "ignore",
+        "wake": "keep"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43384,
+      ".data": 60,
+      ".rodata": 2732,
+      ".text": 12141
+    },
+    "sha256": "efb197d407324b8491dcbda0c37c3eeefeff3d0eebff6b1f9e46ade3fd2749c3",
+    "sizes": [
+      14933,
+      58321,
+      "",
+      ""
+    ],
+    "trace": "CTSW*CTSW*CTSW*CTSW*CTSW*CTSW*PASS\n"
+  },
+  "base/ia32/static": {
+    "arch": "ia32",
+    "case": "static",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 2,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43372,
+      ".data": 60,
+      ".rodata": 2812,
+      ".text": 12541
+    },
+    "sha256": "7baa14d136421c2ef21fdd5cfd3ffd7b40ecbf60676ff2bb032cd1c391d33e66",
+    "sizes": [
+      15413,
+      58789,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "base/ia32/wide": {
+    "arch": "ia32",
+    "case": "wide",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "wide"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "standard",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": false,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "standard",
+        "wake": "standard"
+      }
+    },
+    "mode": "base",
+    "sections": {
+      ".bss": 43428,
+      ".data": 60,
+      ".rodata": 2748,
+      ".text": 12317
+    },
+    "sha256": "da80f5a75c3ff2c2d90ea26403dfd2aa33ea7c633966cd14580caab5d5a62fe1",
+    "sizes": [
+      15125,
+      58557,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "full/arm/lazy-buddy": {
+    "arch": "arm",
+    "case": "lazy-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 360,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10566
+    },
+    "sha256": "14cd232c22ecfda72f3d5ea34aa38f0d2a1e911e52e45f32ca4b9a844111c147",
+    "sizes": [
+      10658,
+      360,
+      1064,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/arm/lazy-buddy-kill": {
+    "arch": "arm",
+    "case": "lazy-buddy-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 360,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10598
+    },
+    "sha256": "c08864fa895415c761a215a627d0b7fdadd9197c5c494e537243aa3bf423684d",
+    "sizes": [
+      10690,
+      360,
+      1064,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/arm/lazy-free_list": {
+    "arch": "arm",
+    "case": "lazy-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10350
+    },
+    "sha256": "f1af0f558433087c70d9e2cbacb9eb70d1fb1c1962d6e5c6012dc71efe07ea13",
+    "sizes": [
+      10442,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/arm/lazy-free_list-kill": {
+    "arch": "arm",
+    "case": "lazy-free_list-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10386
+    },
+    "sha256": "4a4114cbe95d714d074027172a11df3b821973504713798e753ad5c88373dcd9",
+    "sizes": [
+      10478,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/arm/linked-buddy": {
+    "arch": "arm",
+    "case": "linked-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 344,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10330
+    },
+    "sha256": "1731029829e3625375ace44555fd0508c9624a6ea3c978e8cb83bc7824719bab",
+    "sizes": [
+      10422,
+      344,
+      984,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/arm/linked-buddy-kill": {
+    "arch": "arm",
+    "case": "linked-buddy-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 344,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10378
+    },
+    "sha256": "507a4c6f4ae1f9ebf441c81abb02552ad98d28ece79b09a5f4d5d0946369f163",
+    "sizes": [
+      10470,
+      344,
+      984,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/arm/linked-free_list": {
+    "arch": "arm",
+    "case": "linked-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 368,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10114
+    },
+    "sha256": "0c7a6e89940bb612af7343d5a6f144f44896991e35bea3d8019a6bfab0cafcfe",
+    "sizes": [
+      10206,
+      368,
+      1100,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/arm/linked-free_list-kill": {
+    "arch": "arm",
+    "case": "linked-free_list-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 368,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10158
+    },
+    "sha256": "d133896f38731b6fde001676de1b9ebf337fec82ead2aca622dba26ceac61796",
+    "sizes": [
+      10250,
+      368,
+      1100,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/ia32/lazy-buddy": {
+    "arch": "ia32",
+    "case": "lazy-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 43492,
+      ".data": 60,
+      ".rodata": 3264,
+      ".text": 14013
+    },
+    "sha256": "24fd852964c02d03c46d53c3cd13a8009eb75c0f85100ede6d9971cb3f063120",
+    "sizes": [
+      17337,
+      60833,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/ia32/lazy-buddy-kill": {
+    "arch": "ia32",
+    "case": "lazy-buddy-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 43492,
+      ".data": 60,
+      ".rodata": 3280,
+      ".text": 14109
+    },
+    "sha256": "0283015fb24dea8106aa19368a8b2c9616435b4325c1f1588d18ef1600c9dd71",
+    "sizes": [
+      17449,
+      60945,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/ia32/lazy-free_list": {
+    "arch": "ia32",
+    "case": "lazy-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 3192,
+      ".text": 13597
+    },
+    "sha256": "dc5a26b2e2e98fa6bdca6af7840f0f0b0d76d41cf29cc2b86e57f3656a725dbc",
+    "sizes": [
+      16849,
+      60381,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/ia32/lazy-free_list-kill": {
+    "arch": "ia32",
+    "case": "lazy-free_list-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 3208,
+      ".text": 13677
+    },
+    "sha256": "bd60cc5a0ac9aeb4b836cfcb85ff74e46eacd8e51b2309074a8cb7d092f25e53",
+    "sizes": [
+      16945,
+      60477,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/ia32/linked-buddy": {
+    "arch": "ia32",
+    "case": "linked-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 43476,
+      ".data": 60,
+      ".rodata": 3136,
+      ".text": 13677
+    },
+    "sha256": "4496d8ce40e6ab86c1961e26160df898e21a3c29f33bcb88e749d963135469b0",
+    "sizes": [
+      16873,
+      60353,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/ia32/linked-buddy-kill": {
+    "arch": "ia32",
+    "case": "linked-buddy-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 43476,
+      ".data": 60,
+      ".rodata": 3152,
+      ".text": 13773
+    },
+    "sha256": "e9eee051e40cdc3fce08dbb88ab9b7121ff3e5100e8a0aebe2248f9fa51ca4cb",
+    "sizes": [
+      16985,
+      60465,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/ia32/linked-free_list": {
+    "arch": "ia32",
+    "case": "linked-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 43504,
+      ".data": 60,
+      ".rodata": 3064,
+      ".text": 13261
+    },
+    "sha256": "0dfac415f67e3148e83b6197421f06db55999df485a7e8d549f06e0f852a0151",
+    "sizes": [
+      16385,
+      59901,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "full/ia32/linked-free_list-kill": {
+    "arch": "ia32",
+    "case": "linked-free_list-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "full",
+    "sections": {
+      ".bss": 43504,
+      ".data": 60,
+      ".rodata": 3080,
+      ".text": 13357
+    },
+    "sha256": "513bc4897d0f6e9f13045157cf665dc2f971202d95875a2d6c31f6f90ae6b71e",
+    "sizes": [
+      16497,
+      60013,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/align16": {
+    "arch": "arm",
+    "case": "align16",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 16,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 6,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "218b4bdf4508f1a050a5feda5fae9e45367f70688918ab8ec25cf4503634703e",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/align2": {
+    "arch": "arm",
+    "case": "align2",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 2,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 4,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "36022250395e45be60dbfb0fceb82942647b5f87cd3e69d4183e8299f40cc512",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/align32": {
+    "arch": "arm",
+    "case": "align32",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 32,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 7,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "98b6d64542d8a20906369778079a3f2d54328bce515944ca63833bfc95713f8f",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/align4": {
+    "arch": "arm",
+    "case": "align4",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 4,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 5,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "df1ed2afe3970614b3ffc90caeea33192370d4e0fba283a898a5fb0b996ca20f",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/align64": {
+    "arch": "arm",
+    "case": "align64",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 64,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 8,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10334
+    },
+    "sha256": "2d11e1a8f88218eba7956e578d53041c1e8a8d90fd8e90ab5272d7ed6a361a29",
+    "sizes": [
+      10426,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/attributes": {
+    "arch": "arm",
+    "case": "attributes",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "attributes"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 16,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10251
+    },
+    "sha256": "2844560c1773291108f5bba1f1cffa9219a3d5dbe3ec48d98f799a7dbd5090dc",
+    "sizes": [
+      10343,
+      384,
+      1260,
+      128
+    ],
+    "trace": "CST*WCST*WCST*WCST*WCST*WCST*WPASS\n"
+  },
+  "native/arm/bounded": {
+    "arch": "arm",
+    "case": "bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "level"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "rotate",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 328,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9971
+    },
+    "sha256": "2b68d76a4c6daf5fea4b9457591685a81ce549dd79be6ded5ba4275bb881c159",
+    "sizes": [
+      10063,
+      328,
+      1044,
+      128
+    ],
+    "trace": "CST*WCST*WCST*WCST*WCST*WCST*WPASS\n"
+  },
+  "native/arm/bounded_fast": {
+    "arch": "arm",
+    "case": "bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "fields"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 1,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 272,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9811
+    },
+    "sha256": "44d76c2ee989c1769b6d5875909e7d2a2397b82936cf7b32d978ec441a4b603c",
+    "sizes": [
+      9903,
+      272,
+      760,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/arm/buddy": {
+    "arch": "arm",
+    "case": "buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 360,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10590
+    },
+    "sha256": "a028f3a5a6808346d71096fad73df1472da9915c183d39c46ab221aecb4d5d5d",
+    "sizes": [
+      10682,
+      360,
+      1072,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/buddy_heap": {
+    "arch": "arm",
+    "case": "buddy_heap",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "buddy"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1320,
+      ".data": 300,
+      ".stacks": 4160,
+      ".text": 16834
+    },
+    "sha256": "22100dabcdba2b9a8a5a2d5e6f94157512af09b03781910c05d64fff82b2075a",
+    "sizes": [
+      16926,
+      1620,
+      916,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/default": {
+    "arch": "arm",
+    "case": "default",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10346
+    },
+    "sha256": "395047026bb03db31a2212fe263440c4724f8962bbcdc766a1f335000eb7181a",
+    "sizes": [
+      10438,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/fast": {
+    "arch": "arm",
+    "case": "fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "id"
+      },
+      "memory": {
+        "align_bytes": 0,
+        "alignment": "power_of_two",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "standard",
+        "levels": 3,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "standard",
+        "quantum": 3,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "standard",
+        "tick": "standard",
+        "wake": "standard"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 336,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9959
+    },
+    "sha256": "949c1f100732b68b0cb7f39f286e33d88c218ee653eba166fbe44b8d8953e5c2",
+    "sizes": [
+      10051,
+      336,
+      1092,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/feedback": {
+    "arch": "arm",
+    "case": "feedback",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 2,
+        "policy": "feedback",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 344,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10302
+    },
+    "sha256": "0c1c0fd649eb0b3dfe0d8499c90f6be56ab40f9ec5af3e0f94afd9eb06e6255e",
+    "sizes": [
+      10394,
+      344,
+      980,
+      128
+    ],
+    "trace": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n"
+  },
+  "native/arm/fifo-bounded": {
+    "arch": "arm",
+    "case": "fifo-bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 272,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9871
+    },
+    "sha256": "a81e7f15200c793b64660befdd53077649705465b2b4461322167a77fea62ab2",
+    "sizes": [
+      9963,
+      272,
+      768,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/arm/fifo-bounded_fast": {
+    "arch": "arm",
+    "case": "fifo-bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 272,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9823
+    },
+    "sha256": "362bfc48c9302acf86c99d5abea5c530d2f21aa90e45bb6ce232d00c10514fad",
+    "sizes": [
+      9915,
+      272,
+      768,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/arm/fifo-buddy": {
+    "arch": "arm",
+    "case": "fifo-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 280,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10111
+    },
+    "sha256": "ace7189161e49bfaa70ee274042d46dc750bafdc50d937bb38eeea86dc1886a0",
+    "sizes": [
+      10203,
+      280,
+      792,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/arm/fifo-fast": {
+    "arch": "arm",
+    "case": "fifo-fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 272,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9823
+    },
+    "sha256": "a6baa258a4098afc137b19ece29868760de551192b1a27c081dc437b1594e4b5",
+    "sizes": [
+      9915,
+      272,
+      768,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/arm/fifo-fixed": {
+    "arch": "arm",
+    "case": "fifo-fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 272,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9871
+    },
+    "sha256": "a9e470f391da0c75ea2a36536087d0c6618ec6a71619c5f574e3a898470d1f9e",
+    "sizes": [
+      9963,
+      272,
+      768,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/arm/fifo-free_list": {
+    "arch": "arm",
+    "case": "fifo-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 304,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9895
+    },
+    "sha256": "ede9a8686e4c4fe3532ebfa2bffd850fa6b9c03e4a5a08779e06fe394b6c12ae",
+    "sizes": [
+      9987,
+      304,
+      908,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/arm/fixed": {
+    "arch": "arm",
+    "case": "fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "drop",
+        "initializer": "frame",
+        "properties": "none"
+      },
+      "memory": {
+        "align_bytes": 0,
+        "alignment": "exact",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": false,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "ignore",
+        "wake": "keep"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 248,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 9415
+    },
+    "sha256": "c7fadcecd17bca6c61f6943fec966078cce1acbd84d4a7d9e8af92b22c5267f9",
+    "sizes": [
+      9507,
+      248,
+      828,
+      128
+    ],
+    "trace": "CTSW*CTSW*CTSW*CTSW*CTSW*CTSW*PASS\n"
+  },
+  "native/arm/heap": {
+    "arch": "arm",
+    "case": "heap",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1320,
+      ".data": 188,
+      ".stacks": 4160,
+      ".text": 16386
+    },
+    "sha256": "b7ba6629cf20312653c4dc073ccec1afdb42faa05ad871cf2dd26e742f1476c0",
+    "sizes": [
+      16478,
+      1508,
+      916,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/lazy-bounded": {
+    "arch": "arm",
+    "case": "lazy-bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 352,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10326
+    },
+    "sha256": "a72b0acca6480b0ebee7558a6ceaf62022570063632690ee1286e4268e78de84",
+    "sizes": [
+      10418,
+      352,
+      1048,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/lazy-bounded_fast": {
+    "arch": "arm",
+    "case": "lazy-bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 352,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10282
+    },
+    "sha256": "3259b5dc9b255a431766861162dd6dfd34c53c042779594b15afe6910b84e581",
+    "sizes": [
+      10374,
+      352,
+      1040,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/lazy-buddy": {
+    "arch": "arm",
+    "case": "lazy-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 360,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10590
+    },
+    "sha256": "a028f3a5a6808346d71096fad73df1472da9915c183d39c46ab221aecb4d5d5d",
+    "sizes": [
+      10682,
+      360,
+      1072,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/lazy-buddy-kill": {
+    "arch": "arm",
+    "case": "lazy-buddy-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 360,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10622
+    },
+    "sha256": "a1b3c2ec2ffe7bc0748830238435f33dc3cf9b86221698c17327da0a633c870b",
+    "sizes": [
+      10714,
+      360,
+      1072,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/lazy-fast": {
+    "arch": "arm",
+    "case": "lazy-fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 352,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10282
+    },
+    "sha256": "b5a4f1c6e43bcfbebf1d4f36aa72f24db973bdc9eb451fb0b2930b1da285ac23",
+    "sizes": [
+      10374,
+      352,
+      1040,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/lazy-fixed": {
+    "arch": "arm",
+    "case": "lazy-fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 352,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10326
+    },
+    "sha256": "0695b977cd5dd1e0bee781099e176e7e473cb86f9eb1c0cdb0b905ae7c5413cd",
+    "sizes": [
+      10418,
+      352,
+      1048,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/lazy-free_list": {
+    "arch": "arm",
+    "case": "lazy-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10346
+    },
+    "sha256": "395047026bb03db31a2212fe263440c4724f8962bbcdc766a1f335000eb7181a",
+    "sizes": [
+      10438,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/lazy-free_list-kill": {
+    "arch": "arm",
+    "case": "lazy-free_list-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10382
+    },
+    "sha256": "4385c0d9c468f85a065b7503888e13e7b2611eede9d4bc028eca442a5777ed11",
+    "sizes": [
+      10474,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/linked": {
+    "arch": "arm",
+    "case": "linked",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 368,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10110
+    },
+    "sha256": "83e07d1680d40c7b25014800f03401b91957763f1c6db3258212536bb0b32cf6",
+    "sizes": [
+      10202,
+      368,
+      1100,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/linked-bounded": {
+    "arch": "arm",
+    "case": "linked-bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 336,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10094
+    },
+    "sha256": "5dd8c84cdd991da250d7cdce713bcc0b6ec36ffe032e4fcf2e997b50e7fbc1c8",
+    "sizes": [
+      10186,
+      336,
+      968,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/linked-bounded_fast": {
+    "arch": "arm",
+    "case": "linked-bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 336,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10050
+    },
+    "sha256": "c40482f7bce698730d6e17a1c8912d58c3d5d51a99d53559ba9d8ff893575d2b",
+    "sizes": [
+      10142,
+      336,
+      960,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/linked-buddy": {
+    "arch": "arm",
+    "case": "linked-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 344,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10354
+    },
+    "sha256": "33ab603c0a404a54b6985cf72f2f317a04a0cacda9f40ca8d153e3f2ca9ef323",
+    "sizes": [
+      10446,
+      344,
+      992,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/linked-buddy-kill": {
+    "arch": "arm",
+    "case": "linked-buddy-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 344,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10402
+    },
+    "sha256": "8f07c759ffe8a5a8cf335993e826b88653891f7e8ab0a96c57985699ff056776",
+    "sizes": [
+      10494,
+      344,
+      992,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/linked-fast": {
+    "arch": "arm",
+    "case": "linked-fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 336,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10050
+    },
+    "sha256": "20ee4f9c70c33edf5478c16ac5f6f957ea3302360ec20876f0c433724bca2b62",
+    "sizes": [
+      10142,
+      336,
+      960,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/linked-fixed": {
+    "arch": "arm",
+    "case": "linked-fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 336,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10094
+    },
+    "sha256": "e73481a6da3f119517db7324fddea7833b11079d020957b93013e62e7712f231",
+    "sizes": [
+      10186,
+      336,
+      968,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/linked-free_list": {
+    "arch": "arm",
+    "case": "linked-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 368,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10110
+    },
+    "sha256": "83e07d1680d40c7b25014800f03401b91957763f1c6db3258212536bb0b32cf6",
+    "sizes": [
+      10202,
+      368,
+      1100,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/linked-free_list-kill": {
+    "arch": "arm",
+    "case": "linked-free_list-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 368,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10154
+    },
+    "sha256": "5e3f24b5fb57291de653484b61e4c79c4f866ff5c2dc54ac0cdfbe89c9758609",
+    "sizes": [
+      10246,
+      368,
+      1100,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/quantum10": {
+    "arch": "arm",
+    "case": "quantum10",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 10,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "93ee1847c0fecab0f93c58af913ac81039487eb77c7967dc4769065f2a079a87",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/quantum11": {
+    "arch": "arm",
+    "case": "quantum11",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 11,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "82e97e6fa20b90995d84d8f10f3943de7609a7eff75d47d888f2cacce3659544",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/quantum12": {
+    "arch": "arm",
+    "case": "quantum12",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 12,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "82fa093e5e2bb39b14339eb8d019b1e605090f519b7e90881bdcbfeab7bf52ff",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/quantum13": {
+    "arch": "arm",
+    "case": "quantum13",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 13,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "0ccd7bf218529729931d7f46098a3f12ec7d09e6b9732f64ae3f7e7e4bc5971f",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/quantum14": {
+    "arch": "arm",
+    "case": "quantum14",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 14,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "0e505ac9106f593e6ab21d47dd171833ae96cec2e76c4a12ebe1b78fc159932f",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/quantum15": {
+    "arch": "arm",
+    "case": "quantum15",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 15,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "0a9e9667b1d68c2e534bbb3846cfa4ecf4463bc40e0fe7e5815b80b017ac8a91",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/quantum9": {
+    "arch": "arm",
+    "case": "quantum9",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 9,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 384,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10338
+    },
+    "sha256": "ab56514c4a8a7c6a66bac14590134b4f40e5ed6b8e54e262a522307b50d64248",
+    "sizes": [
+      10430,
+      384,
+      1180,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/retain": {
+    "arch": "arm",
+    "case": "retain",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "buddy"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "retain",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1320,
+      ".data": 300,
+      ".stacks": 4160,
+      ".text": 16834
+    },
+    "sha256": "e25cca0e948c5e1f952c2c6d1a5bccdce7aedaf50861c41c307fb6bf66838db3",
+    "sizes": [
+      16926,
+      1620,
+      916,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/retain-free": {
+    "arch": "arm",
+    "case": "retain-free",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "retain",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1320,
+      ".data": 188,
+      ".stacks": 4160,
+      ".text": 16386
+    },
+    "sha256": "23ad31dad9b7bcd0afc697520acdd21eb644c5599bc63e3c55a729ef7987382c",
+    "sizes": [
+      16478,
+      1508,
+      916,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/sparse-bounded": {
+    "arch": "arm",
+    "case": "sparse-bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1288,
+      ".data": 188,
+      ".stacks": 4160,
+      ".text": 16374
+    },
+    "sha256": "d6fa1c5eace6764786e214c450dbf8c277e2df48cbbb4fe93737e45537e97337",
+    "sizes": [
+      16466,
+      1476,
+      784,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/sparse-bounded_fast": {
+    "arch": "arm",
+    "case": "sparse-bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1288,
+      ".data": 188,
+      ".stacks": 4160,
+      ".text": 16330
+    },
+    "sha256": "9eef2a776fa69b65fdcb97edb6912644ff12e54ba27ea1013943d9be61f65a62",
+    "sizes": [
+      16422,
+      1476,
+      776,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/sparse-buddy": {
+    "arch": "arm",
+    "case": "sparse-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1296,
+      ".data": 188,
+      ".stacks": 4160,
+      ".text": 16638
+    },
+    "sha256": "407dd8b90c4cf41390da31196d77abc1fdc4b035ae3e29bdbf6a1cd93b16d724",
+    "sizes": [
+      16730,
+      1484,
+      808,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/sparse-fast": {
+    "arch": "arm",
+    "case": "sparse-fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fast",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1288,
+      ".data": 188,
+      ".stacks": 4160,
+      ".text": 16330
+    },
+    "sha256": "06c89e8864b5faf524d34cbc057d28f56e86d0307c4291efd51d46ea7cf201a7",
+    "sizes": [
+      16422,
+      1476,
+      776,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/sparse-fixed": {
+    "arch": "arm",
+    "case": "sparse-fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fixed",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1288,
+      ".data": 188,
+      ".stacks": 4160,
+      ".text": 16374
+    },
+    "sha256": "985850ef1cf2e09fa5862c819adaa8cc5594956d7f23a1d5fa45dc87e394f7dd",
+    "sizes": [
+      16466,
+      1476,
+      784,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/sparse-free_list": {
+    "arch": "arm",
+    "case": "sparse-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 1320,
+      ".data": 188,
+      ".stacks": 4160,
+      ".text": 16386
+    },
+    "sha256": "b7ba6629cf20312653c4dc073ccec1afdb42faa05ad871cf2dd26e742f1476c0",
+    "sizes": [
+      16478,
+      1508,
+      916,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/state": {
+    "arch": "arm",
+    "case": "state",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "state"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "ignore",
+        "wake": "keep"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 360,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10191
+    },
+    "sha256": "185624c96f5dac4bbdff1956cc9878ddcf785d639203e1cb1bd24710108db845",
+    "sizes": [
+      10283,
+      360,
+      1196,
+      128
+    ],
+    "trace": "CTSW*CTSW*CTSW*CTSW*CTSW*CTSW*PASS\n"
+  },
+  "native/arm/static": {
+    "arch": "arm",
+    "case": "static",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 2,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 344,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10282
+    },
+    "sha256": "bc99ae301423a19ee3c5063cb336672cc40237c398055e8d7dc96434afdff146",
+    "sizes": [
+      10374,
+      344,
+      980,
+      128
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/arm/wide": {
+    "arch": "arm",
+    "case": "wide",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "wide"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "standard",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": false,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "standard",
+        "wake": "standard"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 400,
+      ".data": 0,
+      ".stacks": 4160,
+      ".text": 10107
+    },
+    "sha256": "fa237c08cba369456aea6c14a7afd62210a748b409ae90dba25d38322e4f6659",
+    "sizes": [
+      10199,
+      400,
+      1284,
+      128
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/ia32/align16": {
+    "arch": "ia32",
+    "case": "align16",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 16,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 6,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "3000daf19508a84a510ed0699a1f8f2de86a89b320b6a49657f7ade4ed4b4d0e",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/align2": {
+    "arch": "ia32",
+    "case": "align2",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 2,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 4,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "802edcd9491ff53f56fc79bcbaeb294b87878cdd42ee6e09f30b917b08b14109",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/align32": {
+    "arch": "ia32",
+    "case": "align32",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 32,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 7,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "483fb66e634781899d436ca3d62f8ddc10be2c525343c3faf8f6dcea4ae23d9e",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/align4": {
+    "arch": "ia32",
+    "case": "align4",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 4,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 5,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "a8d43cf548a8df48df82c2ca6f17450f61feaeb95e790b18f62d88e8db8a8760",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/align64": {
+    "arch": "ia32",
+    "case": "align64",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 64,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 8,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "84f3d017e1cade3420879373f437cd9a6586b540d476d36babbe91aa3300e68c",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/attributes": {
+    "arch": "ia32",
+    "case": "attributes",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "attributes"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 16,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2696,
+      ".text": 13485
+    },
+    "sha256": "ef005473afb0ed30284e2e16f5de53470c027d67a7cbdd15a775ec9d96b5acd8",
+    "sizes": [
+      16241,
+      59773,
+      "",
+      ""
+    ],
+    "trace": "CST*WCST*WCST*WCST*WCST*WCST*WPASS\n"
+  },
+  "native/ia32/bounded": {
+    "arch": "ia32",
+    "case": "bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "level"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "rotate",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43460,
+      ".data": 60,
+      ".rodata": 2672,
+      ".text": 13053
+    },
+    "sha256": "290144c931320937289a22004219a5e639d1435593157068fbf75de11b35982a",
+    "sizes": [
+      15785,
+      59249,
+      "",
+      ""
+    ],
+    "trace": "CST*WCST*WCST*WCST*WCST*WCST*WPASS\n"
+  },
+  "native/ia32/bounded_fast": {
+    "arch": "ia32",
+    "case": "bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "fields"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 1,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43408,
+      ".data": 60,
+      ".rodata": 2664,
+      ".text": 12845
+    },
+    "sha256": "b8bcb64bd946a348a2a3544ed13918a3983404d342fee5baefbf36fbc444950c",
+    "sizes": [
+      15569,
+      58989,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/ia32/buddy": {
+    "arch": "ia32",
+    "case": "buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43492,
+      ".data": 60,
+      ".rodata": 2836,
+      ".text": 14013
+    },
+    "sha256": "ed60804b9c0a857917265c398da7623f2b2f3b28f0471030b1675d37c0e8ecb2",
+    "sizes": [
+      16909,
+      60413,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/buddy_heap": {
+    "arch": "ia32",
+    "case": "buddy_heap",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "buddy"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44453,
+      ".data": 360,
+      ".rodata": 4248,
+      ".text": 22301
+    },
+    "sha256": "894800e5ab0b8805f63232e7ad3bb74215aa0172f8ffc905e76155fc65734c88",
+    "sizes": [
+      26909,
+      71362,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/default": {
+    "arch": "ia32",
+    "case": "default",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13581
+    },
+    "sha256": "0bc2f30134e04504522e50ff4a3f6a9afba2813bc69faf0d8e9ad014af30e2cc",
+    "sizes": [
+      16405,
+      59929,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/fast": {
+    "arch": "ia32",
+    "case": "fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "id"
+      },
+      "memory": {
+        "align_bytes": 0,
+        "alignment": "power_of_two",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "standard",
+        "levels": 3,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "standard",
+        "quantum": 3,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "standard",
+        "tick": "standard",
+        "wake": "standard"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43468,
+      ".data": 60,
+      ".rodata": 2548,
+      ".text": 13005
+    },
+    "sha256": "f4216735ab51a74100f4afae8022d4e7c7988478c4ec6911b1c8f81da9478c77",
+    "sizes": [
+      15613,
+      59093,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/feedback": {
+    "arch": "ia32",
+    "case": "feedback",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 2,
+        "policy": "feedback",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43480,
+      ".data": 60,
+      ".rodata": 2680,
+      ".text": 13469
+    },
+    "sha256": "dee3abd5997cd15f29ed33ef0dd96cde4a11def7346c5db1de95b5309060bd70",
+    "sizes": [
+      16209,
+      59701,
+      "",
+      ""
+    ],
+    "trace": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n"
+  },
+  "native/ia32/fifo-bounded": {
+    "arch": "ia32",
+    "case": "fifo-bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43408,
+      ".data": 60,
+      ".rodata": 2648,
+      ".text": 12861
+    },
+    "sha256": "0ae5e9dd222cdff9b711dd1629145c8a712a0ae20c90e369bbc9b973213fd810",
+    "sizes": [
+      15569,
+      58989,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/ia32/fifo-bounded_fast": {
+    "arch": "ia32",
+    "case": "fifo-bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43408,
+      ".data": 60,
+      ".rodata": 2648,
+      ".text": 12797
+    },
+    "sha256": "8ecd60fdb7986ed276fb44447533ea9c80dcf606193b7d7d167c09a0a00a13da",
+    "sizes": [
+      15505,
+      58925,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/ia32/fifo-buddy": {
+    "arch": "ia32",
+    "case": "fifo-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43412,
+      ".data": 60,
+      ".rodata": 2768,
+      ".text": 13405
+    },
+    "sha256": "4c9be3b8bff1038230ab41505c9d7970efdf7f212d16a4c1c05a69098dc8f3b3",
+    "sizes": [
+      16233,
+      59649,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/ia32/fifo-fast": {
+    "arch": "ia32",
+    "case": "fifo-fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43408,
+      ".data": 60,
+      ".rodata": 2648,
+      ".text": 12797
+    },
+    "sha256": "936767b48a0773faa541f85322bf0b043a8ac42409724ad5b1da58de624bba0a",
+    "sizes": [
+      15505,
+      58925,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/ia32/fifo-fixed": {
+    "arch": "ia32",
+    "case": "fifo-fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43408,
+      ".data": 60,
+      ".rodata": 2648,
+      ".text": 12861
+    },
+    "sha256": "ff7d577991f3896bbdebc4f1167be257b6e5b6bcb72dd91ef3e84d73dbd29871",
+    "sizes": [
+      15569,
+      58989,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/ia32/fifo-free_list": {
+    "arch": "ia32",
+    "case": "fifo-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43440,
+      ".data": 60,
+      ".rodata": 2696,
+      ".text": 12957
+    },
+    "sha256": "b3d4ff9900f619d604093ec6ea550d8f75b3a847b4539bd55ca2f40afb919856",
+    "sizes": [
+      15713,
+      59165,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  },
+  "native/ia32/fixed": {
+    "arch": "ia32",
+    "case": "fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "drop",
+        "initializer": "frame",
+        "properties": "none"
+      },
+      "memory": {
+        "align_bytes": 0,
+        "alignment": "exact",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 1,
+        "policy": "round_robin",
+        "preempt": false,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "fifo",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "ignore",
+        "wake": "keep"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43380,
+      ".data": 60,
+      ".rodata": 2516,
+      ".text": 12253
+    },
+    "sha256": "902e94e57f4acb035c2d602d7c333a910f944615f878f20bc9f011572d2c0ce1",
+    "sizes": [
+      14829,
+      58221,
+      "",
+      ""
+    ],
+    "trace": "CTSW*CTSW*CTSW*CTSW*CTSW*CTSW*PASS\n"
+  },
+  "native/ia32/heap": {
+    "arch": "ia32",
+    "case": "heap",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44453,
+      ".data": 248,
+      ".rodata": 4024,
+      ".text": 21581
+    },
+    "sha256": "8234ce2fee2295c9a778adcf36e278d42e5099cf75662fbe0fc0f1325d5adf2b",
+    "sizes": [
+      25853,
+      70306,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/lazy-bounded": {
+    "arch": "ia32",
+    "case": "lazy-bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43488,
+      ".data": 60,
+      ".rodata": 2716,
+      ".text": 13549
+    },
+    "sha256": "345a062d4dd988321340fe8489d9b04c32ab9813927aab0b966a7ffd04386434",
+    "sizes": [
+      16325,
+      59817,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/lazy-bounded_fast": {
+    "arch": "ia32",
+    "case": "lazy-bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43488,
+      ".data": 60,
+      ".rodata": 2716,
+      ".text": 13421
+    },
+    "sha256": "debb08f815dea744dabae1a95a61e8f530588aec943bab276e0b89ea43a2c934",
+    "sizes": [
+      16197,
+      59689,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/lazy-buddy": {
+    "arch": "ia32",
+    "case": "lazy-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43492,
+      ".data": 60,
+      ".rodata": 2836,
+      ".text": 14013
+    },
+    "sha256": "ed60804b9c0a857917265c398da7623f2b2f3b28f0471030b1675d37c0e8ecb2",
+    "sizes": [
+      16909,
+      60413,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/lazy-buddy-kill": {
+    "arch": "ia32",
+    "case": "lazy-buddy-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43492,
+      ".data": 60,
+      ".rodata": 2852,
+      ".text": 14109
+    },
+    "sha256": "911b6c1798c114798db04168d7508f79db2a6971b1d3a6f69f11abcf1a32884e",
+    "sizes": [
+      17021,
+      60525,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/lazy-fast": {
+    "arch": "ia32",
+    "case": "lazy-fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43488,
+      ".data": 60,
+      ".rodata": 2716,
+      ".text": 13421
+    },
+    "sha256": "b22174391c9a19161bcb31e1af84daa7c7a181fbdae9373c19d4a88e0aa264e0",
+    "sizes": [
+      16197,
+      59689,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/lazy-fixed": {
+    "arch": "ia32",
+    "case": "lazy-fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43488,
+      ".data": 60,
+      ".rodata": 2716,
+      ".text": 13549
+    },
+    "sha256": "869897b379051cabd56ed31654669d22ca0d419e6d5046832b6678fb614876cc",
+    "sizes": [
+      16325,
+      59817,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/lazy-free_list": {
+    "arch": "ia32",
+    "case": "lazy-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13581
+    },
+    "sha256": "0bc2f30134e04504522e50ff4a3f6a9afba2813bc69faf0d8e9ad014af30e2cc",
+    "sizes": [
+      16405,
+      59929,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/lazy-free_list-kill": {
+    "arch": "ia32",
+    "case": "lazy-free_list-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2780,
+      ".text": 13661
+    },
+    "sha256": "d38171b4091eb9e96244bb3b18f3ee4fb851be5d683360165df72a93883d5e6e",
+    "sizes": [
+      16501,
+      60025,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/linked": {
+    "arch": "ia32",
+    "case": "linked",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43504,
+      ".data": 60,
+      ".rodata": 2680,
+      ".text": 13245
+    },
+    "sha256": "2a145a0ba41441044c1e09079c3b64625286fb42edddfb14235df0c2eca60b51",
+    "sizes": [
+      15985,
+      59501,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/linked-bounded": {
+    "arch": "ia32",
+    "case": "linked-bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43472,
+      ".data": 60,
+      ".rodata": 2632,
+      ".text": 13213
+    },
+    "sha256": "004d08909cbd69131003190591781b091c45c72ecd1bf4a63f271c2a78cf640d",
+    "sizes": [
+      15905,
+      59389,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/linked-bounded_fast": {
+    "arch": "ia32",
+    "case": "linked-bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43472,
+      ".data": 60,
+      ".rodata": 2632,
+      ".text": 13085
+    },
+    "sha256": "22aab85e89d1bc59dbb6ec65b804238eadfaf3b882ea8c4104aee18f06cd7693",
+    "sizes": [
+      15777,
+      59261,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/linked-buddy": {
+    "arch": "ia32",
+    "case": "linked-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43476,
+      ".data": 60,
+      ".rodata": 2752,
+      ".text": 13677
+    },
+    "sha256": "65e1da70b2ab11937a9ac02f421b2d5d26d9786b128a22464dd458db9e2abf99",
+    "sizes": [
+      16489,
+      59969,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/linked-buddy-kill": {
+    "arch": "ia32",
+    "case": "linked-buddy-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43476,
+      ".data": 60,
+      ".rodata": 2768,
+      ".text": 13773
+    },
+    "sha256": "297e3e84e527232883a0363cddb7ac8a853846148d1338d126d6de1bb2eb8c26",
+    "sizes": [
+      16601,
+      60081,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/linked-fast": {
+    "arch": "ia32",
+    "case": "linked-fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fast",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43472,
+      ".data": 60,
+      ".rodata": 2632,
+      ".text": 13085
+    },
+    "sha256": "32fc14b238f1527b970e2a38c98fa149aed7c222cdc8048be99fbc9a01242a8c",
+    "sizes": [
+      15777,
+      59261,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/linked-fixed": {
+    "arch": "ia32",
+    "case": "linked-fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fixed",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43472,
+      ".data": 60,
+      ".rodata": 2632,
+      ".text": 13213
+    },
+    "sha256": "8c146d052d25e40eeb657006be56b5d4052850c240ed1b75a713ca5927772a62",
+    "sizes": [
+      15905,
+      59389,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/linked-free_list": {
+    "arch": "ia32",
+    "case": "linked-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43504,
+      ".data": 60,
+      ".rodata": 2680,
+      ".text": 13245
+    },
+    "sha256": "2a145a0ba41441044c1e09079c3b64625286fb42edddfb14235df0c2eca60b51",
+    "sizes": [
+      15985,
+      59501,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/linked-free_list-kill": {
+    "arch": "ia32",
+    "case": "linked-free_list-kill",
+    "config": {
+      "lifecycle": {
+        "exit": "kill",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43504,
+      ".data": 60,
+      ".rodata": 2696,
+      ".text": 13341
+    },
+    "sha256": "62fa888c419892e5b09d8bcebc9350fc3b370863706164917fa1ea4078c8426c",
+    "sizes": [
+      16097,
+      59613,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/quantum10": {
+    "arch": "ia32",
+    "case": "quantum10",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 10,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "553263d54db6df1f45116dd3ef608e9b46a3301c1b495b5bc8ed708cb85a5cbc",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/quantum11": {
+    "arch": "ia32",
+    "case": "quantum11",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 11,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "b0f7ec6da4786f2cbf5db90c07138f831108c8ed7996dc08014cb79769b47757",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/quantum12": {
+    "arch": "ia32",
+    "case": "quantum12",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 12,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "0f654cd1b4180953195565b618052864f8a261cb4d99aa693b5354d2b692ddb6",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/quantum13": {
+    "arch": "ia32",
+    "case": "quantum13",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 13,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "4278087898c5fbac1f62652adfec2494716fbd79eb16c12350f7d0ab480dd497",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/quantum14": {
+    "arch": "ia32",
+    "case": "quantum14",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 14,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "25cbc20b48511d7525e7875e2eb2e9a3a32ac557ec4c8f6f80b068ad3095cfff",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/quantum15": {
+    "arch": "ia32",
+    "case": "quantum15",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 15,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "33bc8db80913179eb23ad7af1c50c56f09e9cffb833d979da9a9dc283f844fc2",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/quantum9": {
+    "arch": "ia32",
+    "case": "quantum9",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 9,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43520,
+      ".data": 60,
+      ".rodata": 2764,
+      ".text": 13565
+    },
+    "sha256": "0e66a4813feaab11071534d8ce24f5f37db03ee853b3c99ad450ae21102777ed",
+    "sizes": [
+      16389,
+      59913,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/retain": {
+    "arch": "ia32",
+    "case": "retain",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "buddy"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "retain",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44453,
+      ".data": 360,
+      ".rodata": 4248,
+      ".text": 22301
+    },
+    "sha256": "ba48f33c0c8d1742d108df71f4985d04e237553bd023ceaee471b79c73fd364e",
+    "sizes": [
+      26909,
+      71362,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/retain-free": {
+    "arch": "ia32",
+    "case": "retain-free",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "retain",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44453,
+      ".data": 248,
+      ".rodata": 4024,
+      ".text": 21581
+    },
+    "sha256": "9068db1eceeeae77e43b2b70ba8254ee9a094c4ebcb22ad328c04f03d5c83118",
+    "sizes": [
+      25853,
+      70306,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/sparse-bounded": {
+    "arch": "ia32",
+    "case": "sparse-bounded",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44421,
+      ".data": 248,
+      ".rodata": 4056,
+      ".text": 21533
+    },
+    "sha256": "c8054b2f8724f310b1710b94dfceae76a76d2477ce9ac840d01ee9c86239455b",
+    "sizes": [
+      25837,
+      70258,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/sparse-bounded_fast": {
+    "arch": "ia32",
+    "case": "sparse-bounded_fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "bounded_fast",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44421,
+      ".data": 248,
+      ".rodata": 4056,
+      ".text": 21421
+    },
+    "sha256": "85b95ce19fad8f69ce37b8f49ee8527753d57d73ed5b7f81eb7aa34fbb0055de",
+    "sizes": [
+      25725,
+      70146,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/sparse-buddy": {
+    "arch": "ia32",
+    "case": "sparse-buddy",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "buddy",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44425,
+      ".data": 248,
+      ".rodata": 4176,
+      ".text": 22013
+    },
+    "sha256": "39504cdf060181b8a6965cb70f27d84e144cdc1716a05daa83738bb51ed78da9",
+    "sizes": [
+      26437,
+      70870,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/sparse-fast": {
+    "arch": "ia32",
+    "case": "sparse-fast",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fast",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44421,
+      ".data": 248,
+      ".rodata": 4056,
+      ".text": 21421
+    },
+    "sha256": "2adc11566537d4c95665c111086ec31c6eea7e7ef4de391a85d566b5619f9471",
+    "sizes": [
+      25725,
+      70146,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/sparse-fixed": {
+    "arch": "ia32",
+    "case": "sparse-fixed",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "fixed",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44421,
+      ".data": 248,
+      ".rodata": 4056,
+      ".text": 21533
+    },
+    "sha256": "34ed9a1f7c30fde117ca7c937feb0064d796d92fd117cd910ba3481c587dcbb8",
+    "sizes": [
+      25837,
+      70258,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/sparse-free_list": {
+    "arch": "ia32",
+    "case": "sparse-free_list",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "free_list"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "sparse",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 44453,
+      ".data": 248,
+      ".rodata": 4024,
+      ".text": 21581
+    },
+    "sha256": "8234ce2fee2295c9a778adcf36e278d42e5099cf75662fbe0fc0f1325d5adf2b",
+    "sizes": [
+      25853,
+      70306,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/state": {
+    "arch": "ia32",
+    "case": "state",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "state"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "keep",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 0,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "ignore",
+        "wake": "keep"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43492,
+      ".data": 60,
+      ".rodata": 2680,
+      ".text": 13181
+    },
+    "sha256": "d538813224eb975761bc624a55b505692091fa0d158c74f7eafaf8b037889553",
+    "sizes": [
+      15921,
+      59425,
+      "",
+      ""
+    ],
+    "trace": "CTSW*CTSW*CTSW*CTSW*CTSW*CTSW*PASS\n"
+  },
+  "native/ia32/static": {
+    "arch": "ia32",
+    "case": "static",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "packed"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "higher",
+        "levels": 2,
+        "policy": "round_robin",
+        "preempt": true,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "wake": "balance"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43480,
+      ".data": 60,
+      ".rodata": 2680,
+      ".text": 13437
+    },
+    "sha256": "9c75fa9e53690e932090db0e4054be9c273177c32f3c8aa4d812ca846bd94f5c",
+    "sizes": [
+      16177,
+      59669,
+      "",
+      ""
+    ],
+    "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n"
+  },
+  "native/ia32/wide": {
+    "arch": "ia32",
+    "case": "wide",
+    "config": {
+      "lifecycle": {
+        "exit": "terminate",
+        "finalizer": "count",
+        "initializer": "checked",
+        "properties": "wide"
+      },
+      "memory": {
+        "align_bytes": 8,
+        "alignment": "constant",
+        "allocator": "free_list",
+        "heap": "none"
+      },
+      "role": "lifecycle",
+      "scheduler": {
+        "create": "standard",
+        "levels": 4,
+        "policy": "round_robin",
+        "preempt": false,
+        "priority": "keep",
+        "quantum": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "self_priority": "balance",
+        "tick": "standard",
+        "wake": "standard"
+      }
+    },
+    "mode": "native",
+    "sections": {
+      ".bss": 43536,
+      ".data": 60,
+      ".rodata": 2664,
+      ".text": 13229
+    },
+    "sha256": "0de5b4a003cef9654420ac74acb3647f3f2af6410b08c70b5466618b12f8b5f5",
+    "sizes": [
+      15953,
+      59501,
+      "",
+      ""
+    ],
+    "trace": "CSTW*CSTW*CSTW*CSTW*CSTW*CSTW*PASS\n"
+  }
+}
