@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N11
+
+[公共构造器](components/composition/src/lib.rs) · [下游调度示例](examples/n11/relay/application/src/lib.rs) · [N11 接入与实验](docs/open-assembly/N11.md)
+
+在 examples/n11/relay 目录运行 `cargo build --release --frozen --target thumbv7m-none-eabi --features priority,array`，或改用 i686-unknown-linux-gnu。示例用真实定时事件驱动逻辑调度，机器上下文仍归 N10 端口控制。
+
 ## research/open-assembly · N10
 
 [开放启动示例](examples/n10/water/application/src/lib.rs) · [接入、回归与资源对照](docs/open-assembly/N10.md) · [追踪](docs/open-assembly/TRACKING.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)

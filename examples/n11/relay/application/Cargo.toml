@@ -1,0 +1,13 @@
+[package]
+name="relay-logic"
+version="0.1.0"
+edition="2021"
+publish=false
+[dependencies]
+tt-compose={path="../../../../components/composition"}
+tt-startup={path="../../../../assembly"}
+[features]
+priority=[]
+array=[]
+compact=[]
+pipeline=["priority","compact"]

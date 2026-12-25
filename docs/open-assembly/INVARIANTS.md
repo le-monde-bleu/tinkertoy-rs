@@ -30,3 +30,18 @@ N8 保证只适用于原实现及其约束范围。N9 的外部包沿用 Field �
 |S1 常驻任务与上下文。State::control、Mapper::route、app::State::service|只创建一或两份常驻栈，帧来自端口初始化或当前异常。双任务让出后只切换到另一栈，恢复前检查所选帧边界，业务不提供裸 SP。三轮工作任务计数后才能输出 73。|不向任意调度策略转移该结论。无分配和回收操作，活动栈回收不在该实验中。帧范围检查不能证明越界写前保护。|
 |S2、S3 异步资源与提交。原受检系统及检查器|旧指纹拒绝后以 full 重新观测。8 项镜像、轨迹与当前授权文件对应，N6 决策、失效检查和 N9 裁剪拒绝重跑。开放入口只交付字节值，配对对照保留 full 暂存检查。|无设备异步借用、代际确认、停写证明或自动裁剪接口。禁止将旧端点证据外推到新应用。N13、N14 继续验证。|
 |新增可信代码审查。端口与适配层维护者|新增 Rust 调用既有 frame、service、output、reply、read_byte 和 require。通用层不解引用裸指针，单字节发送依赖同步完成及原栈窗口检查。IRQ、帧检查和服务号解释仍需信任。unsafe 词行 50、汇编宏 16、独立汇编 270 行不变。|可信逻辑增加，不能由 unsafe 计数相同推出 TCB 大小不变。Miri 只覆盖可在宿主执行的路径。|
+
+## N11　外部构件与逻辑调度提交
+
+[设计与实测](N11.md) · [实现](../../components/composition/src/lib.rs) · [主机与 Miri](../../results/open-assembly/n11/tests.json) · [ARM 编译拒绝](../../results/open-assembly/n11/arm-rejects.json) · [IA-32 编译拒绝](../../results/open-assembly/n11/ia32-rejects.json)
+
+|范围与责任|实施与证据|边界|
+|---|---|---|
+|S1 创建候选。Admit、Multi、Controller|Local 只收到一次性 View。拒绝、无效 ID 或不满足更高等级条件的提名不提交。由框架决定 Keep / Higher，发布失败退还预留。rejected_candidate_returns_stack 反复拒绝后仍可填满容量。|等级来自框架状态，不依赖下游可写镜像。回调自身的外部副作用不回滚。|
+|S1 就绪成员。Checked 与 Multi|独立成员表记录 ID 的有效等级。push 要求尚未入队，remove 要求匹配，top 不信任后端报告的等级。空队列须与登记一致。duplicate_wake_and_invalid_id 和 vacant_queue_candidate_stops 验证重复、无效候选与失败停机。|普通请求拒绝与后端违约不同。后端谎报时终止，不能保证恶意后端的可用性、公平或顺序。当前检查按槽位，不证明跨代旧通知安全。|
+|S1 任务和逻辑栈。Lifecycle 与 Controller|初始化失败不发布。先撤销调度资格，再执行属性终结，最后释放预留。rejected_initializer_and_recycling、replace_worker 检查容量耗尽、多轮回收和重复退出。外部无法直接写私有控制器。|依赖既有 Book 实现和回调正常返回。未证明任意 Book、硬件栈最后访问或栈越界保护。N11 没有将外部 ID 或地址直接作为物理恢复帧。|
+|S1 路由。Routes 与 Assembler|缺少必用 Wake 或 Tick 编译失败，compact 允许删除计时路径，错误 Fits 被拒绝。真实计时、阻塞唤醒、空闲和退出在串口轨迹复核。|开放创建决策和 Rules 钩子，其余受控转换选择标准处理器。编译器检查连接，运行检查处理候选，均不保证处理器功能正确。|
+|S2、S3 通道与提交。原 Inbox、Sampler 及提供者|Queue 拒绝后退还槽位，绑定未被错误占用。queue_rejection_refunds_pool 与 bounded_inbox_retains_accepted_jobs 验证拒绝、容量、待处理解绑和顺序。Pipeline 保留 OneShot 的停止、归还与分派顺序。|仍须信任所选 Pool、Queue、Bindings、Tasks 的语义。没有向新图提供自动省略授权，不把测试扩展为真实异步设备停写保证。|
+|可信范围|新增 tt-compose 使用 no_std 和 forbid(unsafe_code)，不改原移植层。Checked、Admit 和生命周期适配需要纳入相关行为不变量的审查。|未增加 unsafe 和汇编，不等于行为可信代码量不变。Miri 不运行中断、汇编或模拟器。|
+
+**兼容证据**　[历史与原生复核](../../results/open-assembly/n11/regression/) 对比原 68 项 Miri 身份，8 份 full 观测的授权指纹仍与 N10 相同。原有义务没有因 N11 开放新构件而被视作自动满足。N4 路径变化触发严格尺寸断言，固定路径后对比原 ELF 摘要通过。不得用只匹配执行轨迹的镜像替代有身份绑定的证据。
