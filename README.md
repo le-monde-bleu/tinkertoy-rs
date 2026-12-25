@@ -1,5 +1,9 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N13 跨构件资源契约
+
+[保护机制与复现](docs/open-assembly/N13.md) · [资源所有者](components/protection/src/lib.rs) · [下游应用](examples/n13/level/application/src/lib.rs) · [20 项契约](results/open-assembly/n13/contract-map.csv) · [开销](results/open-assembly/n13/sizes.csv)
+
 ## research/open-assembly · N12 按需裁剪
 
 [优化与实测](docs/open-assembly/N12-OPT.md) · [服务与调度接口](components/dispatch/src/lib.rs) · [下游水位应用](examples/n12/level/application/src/lib.rs) · [机器切换与实验](docs/open-assembly/N12.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)

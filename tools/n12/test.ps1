@@ -3,6 +3,7 @@ $env:CARGO_NET_OFFLINE='true'
 $env:CARGO_INCREMENTAL=0
 $root=$PWD.Path
 $out="$root/results/open-assembly/n12-opt"
+if($env:TT_REPLAY_OUT){$out=Join-Path $PWD $env:TT_REPLAY_OUT}
 [IO.Directory]::CreateDirectory($out)|Out-Null
 [IO.Directory]::CreateDirectory("$root/target/opt")|Out-Null
 Push-Location examples/n12/level

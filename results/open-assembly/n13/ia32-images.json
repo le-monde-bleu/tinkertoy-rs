@@ -1,0 +1,3094 @@
+{
+  "direct": {
+    "sha": "c6fcc5f2fe2a6a81be34ed285701a6b4d85d4f9fa23e175cd555c15ad87a2013",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      7362,
+      42354,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 5674,
+      ".rodata": 1628,
+      ".data": 60,
+      ".bss": 34980
+    },
+    "symbols": {
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17h8b46d6bb8f5a010dE": 762,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 11,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 11,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h23d19d22ffddc6e1E": 1751,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN5level4port7machine2pc5fatal17h9e93d332f32238d2E": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17h0a3ce09f532bbb30E": 95,
+      "_ZN5level4port7machine5reply17h69f2c1d880447c29E": 68,
+      "_ZN5level4port6worker17h481e48da84adf639E": 8,
+      "_ZN5level4port3run17h1c6efd0b1693dd09E": 15,
+      "_ZN5level4port5State11route_value17h3311ec75eeb8177dE": 628,
+      "_ZN5level9main_task17hae665984f3facfeaE": 8,
+      "_ZN5level10other_task17h280a6cd44aa299bdE": 8,
+      "_ZN11sense_logic6worker17hf6ddb06544e98fa8E": 271,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "route": 528,
+      "setup": 604
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1050760
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051683
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051731
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051683
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051731
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051683
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051731
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051683
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051731
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051683
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051731
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051683
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054132
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051731
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054132
+          }
+        ]
+      }
+    ]
+  },
+  "held": {
+    "sha": "dc84d3f6c487393a4eb06369e7043458ea634c261d0f7a7d15c457daa067e036",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      7602,
+      42594,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 5866,
+      ".rodata": 1676,
+      ".data": 60,
+      ".bss": 34980
+    },
+    "symbols": {
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17hf1ec1e1f6b0ce616E": 762,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 11,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 11,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17hb21197803b131dc2E": 1950,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN5level4port7machine2pc5fatal17h8e2d9768b1d06e07E": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17hff7354ff049ca2d8E": 95,
+      "_ZN5level4port7machine5reply17he63219bdad36b2cdE": 68,
+      "_ZN5level4port6worker17h527448c7faa92030E": 8,
+      "_ZN5level4port3run17h2ccbfee59b0acf21E": 15,
+      "_ZN5level4port5State11route_value17hc5ab0bd0d4dd955fE": 628,
+      "_ZN5level9main_task17h8b1feeb8d53073bbE": 8,
+      "_ZN5level10other_task17hc599e11468841c41E": 8,
+      "_ZN11sense_logic6worker17h8d0b85a93914757bE": 271,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "route": 528,
+      "setup": 604
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1050769
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051860
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051908
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051860
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051908
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051860
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051908
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051860
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051908
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051860
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051908
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051860
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054324
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051908
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054324
+          }
+        ]
+      }
+    ]
+  },
+  "managed": {
+    "sha": "aa6c1f1949f5cb054f52ea95a6666e54a740b18532da2a1691fbe776ad82e72b",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      20269,
+      55569,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 16041,
+      ".rodata": 4168,
+      ".data": 60,
+      ".bss": 35288
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17h431086ffb1978863E": 93,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17he811b1d7aa88fc8fE": 750,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h996ff6be02a9696cE": 1471,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN5level4port7machine2pc5fatal17h0c54f8e9bb5b963bE": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17h4c4e627949db2454E": 95,
+      "_ZN5level4port7machine5reply17hf575e1ff48ba8346E": 68,
+      "_ZN5level4port6worker17h5c3c10465fd15b3bE": 8,
+      "_ZN5level4port3run17h9915c213a8eeba42E": 15,
+      "_ZN18tt_resource_guards6guards29CheckedReady$LT$Q$C$_$C$_$GT$5check17hab908b2dcdc43507E": 152,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17hb46aa78825524800E": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17hb95474c7bb75104aE": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17ha898c58e77952c52E": 72,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$7current17hfe7eb98cd066396bE": 87,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h00cef61a42325843E": 417,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h923d3c8d12b3a8e0E": 492,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4park17h8a56bdc03e4290d9E": 380,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17h8259824ee95a6db0E": 217,
+      "_ZN5level4port5State11route_value17h844f675e700be947E": 910,
+      "_ZN5level9main_task17h874e10ccec3f3c9dE": 8,
+      "_ZN5level10other_task17hd452e2fc9a3c50b4E": 8,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4wake17h2dd9c0d1912d830cE": 130,
+      "_ZN11sense_logic6worker17haa402a51f6fc836eE": 271,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h8d2ab55fe33908a7E": 128,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17h21c3082909bf7a62E": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h444d8e0d558a5ce6E": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17hacf62165c637a434E": 44,
+      "route": 528,
+      "setup": 2470
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1050563
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051504
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051552
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051504
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051552
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051504
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051552
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051504
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051552
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051504
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051552
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051504
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064499
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051552
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064499
+          }
+        ]
+      }
+    ]
+  },
+  "held,managed": {
+    "sha": "a2ab6e523869845097500ed8421b840f58e3de580630b77c37bf1d590257be1f",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      20509,
+      55809,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 16233,
+      ".rodata": 4216,
+      ".data": 60,
+      ".bss": 35288
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17h5147a13a302c5863E": 93,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17hc8a6c4d9c0356cbbE": 750,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17he09f49f4c5b17b5eE": 1661,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN5level4port7machine2pc5fatal17heba15d7299a87756E": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17he3b8826bdd08f6ccE": 95,
+      "_ZN5level4port7machine5reply17h155cc2c9d4cd7b79E": 68,
+      "_ZN5level4port6worker17h82d9f80141fcc923E": 8,
+      "_ZN5level4port3run17h6791d3d762d410eaE": 15,
+      "_ZN18tt_resource_guards6guards29CheckedReady$LT$Q$C$_$C$_$GT$5check17h2e7611409143688aE": 152,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17h51e40411fefa1e2dE": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17h958782d3dd87039eE": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17h6ead043a5a596c7cE": 72,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$7current17h3ae6c50e555e06d8E": 87,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h9c5e61c03472e4f5E": 417,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h717df359a6d58748E": 492,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4park17h86d65fc49a809eabE": 380,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17h8a0b709a7cfe5fdaE": 217,
+      "_ZN5level4port5State11route_value17h8012522d2f853169E": 910,
+      "_ZN5level9main_task17h64881d1defbb57c7E": 8,
+      "_ZN5level10other_task17hf627f2c01582e2ecE": 8,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4wake17h9c57e70bcebc94a5E": 130,
+      "_ZN11sense_logic6worker17h3950aa7f61f2489dE": 271,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h008634f64bcf83a1E": 128,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17h21c3082909bf7a62E": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hce8aab6195dce1c4E": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17hacf62165c637a434E": 44,
+      "route": 528,
+      "setup": 2470
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1050563
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051672
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051720
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051672
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051720
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051672
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051720
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051672
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051720
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051672
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051720
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051672
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064691
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3588,
+            "eax": 4,
+            "pc": 1051720
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064691
+          }
+        ]
+      }
+    ]
+  },
+  "shift": {
+    "sha": "97dcc0d3bb7e53b6886f579da56a766a12c591425e99a6b99e68a35be367e829",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      7118,
+      42110,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 5578,
+      ".rodata": 1480,
+      ".data": 60,
+      ".bss": 34980
+    },
+    "symbols": {
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17h54028098222b666aE": 679,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 11,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h0dca26d6a323a103E": 1740,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN5level4port7machine2pc5fatal17h88d5eee836e207c9E": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17hf0d73f74261b630aE": 95,
+      "_ZN5level4port7machine5reply17h56721b2185cbab17E": 68,
+      "_ZN5level4port6worker17h8a89f3fa510fe06cE": 8,
+      "_ZN5level4port3run17h1d1872e7f6e59118E": 15,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 11,
+      "_ZN5level4port5State11route_value17h6b86ac54316b2690E": 628,
+      "_ZN5level9main_task17h32c8445f58794de6E": 8,
+      "_ZN5level10other_task17h8a2c65af3dac9f8dE": 8,
+      "_ZN11sense_logic6worker17h9d511da45eb723dbE": 271,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "route": 528,
+      "setup": 604
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1050666
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051589
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051637
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051589
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051637
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051589
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051637
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051589
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051637
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051589
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051637
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051589
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054036
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051637
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054036
+          }
+        ]
+      }
+    ]
+  },
+  "held,shift": {
+    "sha": "dddbbf874b72c8e5a069f255fe16a49dfb655ebc32d8ee205c115576fc0607c5",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      7358,
+      42350,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 5770,
+      ".rodata": 1528,
+      ".data": 60,
+      ".bss": 34980
+    },
+    "symbols": {
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17h01867fc86ca3191aE": 679,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 11,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h656f9b3c2f7d7e05E": 1930,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN5level4port7machine2pc5fatal17hfa93a41656a82cb1E": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17hf6676b333a716744E": 95,
+      "_ZN5level4port7machine5reply17h99f5edd81fb9e869E": 68,
+      "_ZN5level4port6worker17hfa501c95b266392eE": 8,
+      "_ZN5level4port3run17hc7efc75ac3451588E": 15,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 11,
+      "_ZN5level4port5State11route_value17h5b58d11526b0d389E": 628,
+      "_ZN5level9main_task17h1e1ca788ff070e0eE": 8,
+      "_ZN5level10other_task17hc8b70e8733377414E": 8,
+      "_ZN11sense_logic6worker17h77b80693905aaa3cE": 271,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "route": 528,
+      "setup": 604
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1050666
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051757
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051805
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051757
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051805
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051757
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051805
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051757
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051805
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051757
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051805
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051757
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054228
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3700,
+            "eax": 4,
+            "pc": 1051805
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054228
+          }
+        ]
+      }
+    ]
+  },
+  "held,managed,shift": {
+    "sha": "908a0562e77949e24c17bf7216caed98e03edef631a1638ecff38a743c7c1dd0",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      20297,
+      55589,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 16169,
+      ".rodata": 4068,
+      ".data": 60,
+      ".bss": 35288
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17hd6604aaee139b56aE": 90,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17h453a0ffc0ed862beE": 679,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h55ce9eebb8dd1b4cE": 1661,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN5level4port7machine2pc5fatal17h195ba686caef0a9cE": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17hcd044543924f0052E": 95,
+      "_ZN5level4port7machine5reply17h99e12724666937e9E": 68,
+      "_ZN5level4port6worker17hd71dd07883d84bbbE": 8,
+      "_ZN5level4port3run17h8c37d91e3263e020E": 15,
+      "_ZN18tt_resource_guards6guards29CheckedReady$LT$Q$C$_$C$_$GT$5check17h344dea99357cd3c4E": 152,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17hc1b45e8acd30e7e0E": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17h680739da1f3097c3E": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17h81fc66c0cf488955E": 72,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$7current17hc218d679593119a4E": 87,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h1b591b9809bf3385E": 417,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17hb54e443a3e26827bE": 492,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4park17h389480864b428f72E": 380,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17h18663e1faf20a0ecE": 217,
+      "_ZN5level4port5State11route_value17hc6e6a3595c99181eE": 910,
+      "_ZN5level9main_task17h619e001215894f8aE": 8,
+      "_ZN5level10other_task17h9db9d438ed0a609dE": 8,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4wake17h825f0c729f6a1f85E": 130,
+      "_ZN11sense_logic6worker17h8a3ccb1a68bfa7bcE": 271,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h5b7b5b77c96d7b18E": 128,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17h21c3082909bf7a62E": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hd64b9b28d26371aaE": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17hacf62165c637a434E": 44,
+      "route": 528,
+      "setup": 2470
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1050489
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051598
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051646
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051598
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051646
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051598
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051646
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051598
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051646
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051598
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051646
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051598
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064627
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3604,
+            "eax": 4,
+            "pc": 1051646
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064627
+          }
+        ]
+      }
+    ]
+  },
+  "probe": {
+    "sha": "267a479cfb2fff4b5da668e5e070b681128bdbd00890416f408a348fc02e882a",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      24889,
+      60181,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 19377,
+      ".rodata": 5452,
+      ".data": 60,
+      ".bss": 35288
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17h26d8a26dc95a33a6E": 93,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17hd2950bf096af505eE": 787,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN13tt_protection21Delivery$LT$_$C$Q$GT$6commit17h3d72ec39b10725bbE": 170,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h0abf35cc364fb050E": 2937,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN5level4port7machine2pc5fatal17hd7d37be3cde70885E": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17hf26d0e1bbe5cf08eE": 95,
+      "_ZN5level4port7machine5reply17h379e08251e6efcefE": 68,
+      "_ZN5level4port6worker17h3134eebd3af133c1E": 8,
+      "_ZN5level4port3run17h01c8b7cf952d692aE": 15,
+      "_ZN18tt_resource_guards6guards29CheckedReady$LT$Q$C$_$C$_$GT$5check17h4307dc2df4a2ccb2E": 152,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17h243c2c8caa7e4ff1E": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17h804b97ccb0d6b830E": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17h2211fd94f9cb69b2E": 72,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17hef2cf96e126ccab8E": 217,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$7current17hf015d1cd5abe97a3E": 87,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$6retire17h147635ad5d580d0bE": 176,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h3d2b6f14c447abd3E": 417,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h7c91946a8e4a0018E": 175,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4park17h83f041e58227634bE": 362,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4wake17h3d134dec6bd5f4a3E": 127,
+      "_ZN5level4port5State11route_value17hf66cf4ba13807293E": 915,
+      "_ZN5level9main_task17h7b9b8a0d43aa3258E": 8,
+      "_ZN5level10other_task17ha0d2c64e3c7b5321E": 8,
+      "_ZN11sense_logic6worker17habf7eaf10ad3fa17E": 453,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h3884a9255773d0aeE": 128,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7release17hb54d133c3447a308E": 136,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17h21c3082909bf7a62E": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h7b5c5e6c30f61ae1E": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6remove17h1e1b18a4df469877E": 348,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4slot17hac10df5b64f31cf4E": 48,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17hacf62165c637a434E": 44,
+      "route": 528,
+      "setup": 3574
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1050767
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1052971
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650800545,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1053022
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650800545,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1052971
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 486540448,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1053022
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 486540448,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1052971
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 520095648,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1053022
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 520095648,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1052971
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650802849,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1053022
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650802849,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1052971
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 536874400,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1053022
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 536874400,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1052971
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650804385,
+            "pc": 1067761
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1053022
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650804385,
+            "pc": 1067761
+          }
+        ]
+      }
+    ]
+  },
+  "probe,shift": {
+    "sha": "4f9d78467283a50111282ed301ba78c9b9d0e3adec19dc1bdf9d5230524c5834",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      24709,
+      60001,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 19345,
+      ".rodata": 5304,
+      ".data": 60,
+      ".bss": 35288
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17ha2a97af1ef67a413E": 90,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17hbcf3231d9325ed92E": 728,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN13tt_protection21Delivery$LT$_$C$Q$GT$6commit17h6c4e604af7af2101E": 170,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h9322207dd8a469f5E": 2967,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN5level4port7machine2pc5fatal17hcfb3c8196780d6bcE": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17h2412aaede21b2958E": 95,
+      "_ZN5level4port7machine5reply17h32a44f26a5f3fe3cE": 68,
+      "_ZN5level4port6worker17h9150b7482ca4e69cE": 8,
+      "_ZN5level4port3run17h991e30c94ba7226aE": 15,
+      "_ZN18tt_resource_guards6guards29CheckedReady$LT$Q$C$_$C$_$GT$5check17h7351753684023b9fE": 152,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17h85f4e2865cde79e4E": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17h38e7a69fffdea7e1E": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17h75df08ea888f16fdE": 72,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17h4ad5a3ceace80032E": 217,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$7current17h611bedb1097565abE": 87,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$6retire17h2913f10d395e967cE": 176,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h12249c671a28c6c0E": 417,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h4b1a8df6b4a85d54E": 175,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4park17h4335af4f08c39e80E": 362,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4wake17h5849deaf32c7d064E": 127,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN5level4port5State11route_value17h7d896a54462cf87fE": 915,
+      "_ZN5level9main_task17h017e5d8e4534093bE": 8,
+      "_ZN5level10other_task17h5a01fd949d7cccddE": 8,
+      "_ZN11sense_logic6worker17h078b20a7c9aa539fE": 453,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17hc31ddcfd9831f1b7E": 128,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7release17h5645d57307eecac2E": 136,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17h21c3082909bf7a62E": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h7f9928eb09a35d2dE": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6remove17h045626230ac5be02E": 348,
+      "_ZN13tt_protection19Domain$LT$B$C$Q$GT$4slot17heb8c8038cf444276E": 48,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17hacf62165c637a434E": 44,
+      "route": 528,
+      "setup": 3574
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1050723
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052936
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650800545,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052990
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650800545,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052936
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 486540448,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052990
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 486540448,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052936
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 520095648,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052990
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 520095648,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052936
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650802849,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052990
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650802849,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052936
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 536874400,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052990
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 536874400,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052936
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650804385,
+            "pc": 1067729
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3572,
+            "eax": 4,
+            "pc": 1052990
+          },
+          {
+            "slot": 1,
+            "offset": 3924,
+            "eax": 2650804385,
+            "pc": 1067729
+          }
+        ]
+      }
+    ]
+  },
+  "held,stats": {
+    "sha": "67d26704b10321a910033b479d9f03a652fc3919caba86028c9c1473ac07eeea",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a10101"
+      ],
+      [
+        "1c",
+        "a00202"
+      ],
+      [
+        "1e",
+        "a00303"
+      ],
+      [
+        "1d",
+        "a10404"
+      ],
+      [
+        "1f",
+        "a00505"
+      ],
+      [
+        "1d",
+        "a10606"
+      ]
+    ],
+    "sizes": [
+      7738,
+      42726,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 5994,
+      ".rodata": 1684,
+      ".data": 60,
+      ".bss": 34984
+    },
+    "symbols": {
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17h274ad10daecde2fbE": 762,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 11,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 11,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h34c94d67000b6113E": 2011,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN5level4port7machine2pc5fatal17hd80209de05ecafceE": 26,
+      "rust_begin_unwind": 8,
+      "_ZN5level4port7machine6region17h50c785b2e6a6ebc1E": 95,
+      "_ZN5level4port7machine5reply17h0485a03f2a19c269E": 68,
+      "_ZN5level4port6worker17h8fe2ef1c75656e08E": 8,
+      "_ZN5level4port3run17he71016b1b6cb9691E": 15,
+      "_ZN5level4port5State11route_value17h0a3d36b679c6acb5E": 683,
+      "_ZN5level9main_task17h67c7eac162310f8dE": 8,
+      "_ZN5level10other_task17hc55aab410a69ca39E": 8,
+      "_ZN11sense_logic6worker17hd405e7261c159ba6E": 271,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "route": 528,
+      "setup": 610
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1050769
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051881
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051931
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051967
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051881
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051931
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051967
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051881
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051931
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051967
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051881
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051931
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051967
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051881
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051931
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051967
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051881
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051931
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054452
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3684,
+            "eax": 4,
+            "pc": 1051967
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1054452
+          }
+        ]
+      }
+    ]
+  }
+}

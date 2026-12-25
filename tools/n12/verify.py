@@ -1,6 +1,7 @@
 """Audit open composition and rerun stack analysis without booting an ELF."""
 
 from pathlib import Path as P
+import os
 import sys, hashlib, csv, gzip, json, re, tomllib
 import subprocess as sp
 from observe import history, levels, sequence
@@ -15,7 +16,7 @@ import active_report
 assert __debug__
 assert sys.argv[1:] in ([], ["--record"])
 record = bool(sys.argv[1:])
-out = P("results/open-assembly/n12-opt")
+out = P(os.getenv("TT_REPLAY_OUT", "results/open-assembly/n12-opt"))
 prior = out.parent / "n10"
 
 

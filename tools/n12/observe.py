@@ -1,6 +1,7 @@
 """Test transport names monitor/pipeline select emulators only."""
 
 from pathlib import Path as P
+import os
 import json, sys, shutil, gzip, socket, subprocess as sp
 from contextlib import contextmanager
 
@@ -9,7 +10,7 @@ from boot import sha, board, measure
 import active_trace as at, active_report as ar
 
 assert __debug__
-out = P("results/open-assembly/n12-opt")
+out = P(os.getenv("TT_REPLAY_OUT", "results/open-assembly/n12-opt"))
 targets = {"arm": "thumbv7m-none-eabi", "ia32": "i686-unknown-linux-gnu"}
 levels = [29, 28, 30, 29, 31, 29]
 

@@ -99,9 +99,13 @@ save(
             ".",
             "rev-parse",
             (
-                "f809a80"
-                if out.parent.name == "n12-opt"
-                else "ff44026" if os.getenv("TT_REPLAY_OUT") else "9081bf2"
+                "1eb9e6b"
+                if out.parent.name == "n13-replay"
+                else (
+                    "f809a80"
+                    if out.parent.name == "n12-opt"
+                    else "ff44026" if os.getenv("TT_REPLAY_OUT") else "9081bf2"
+                )
             ),
         ),
     ),

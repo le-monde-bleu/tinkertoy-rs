@@ -4,6 +4,7 @@ $ErrorActionPreference='Stop'
 $env:CARGO_NET_OFFLINE='true'
 $env:CARGO_INCREMENTAL=0
 $out='results/open-assembly/n12-opt'
+if($env:TT_REPLAY_OUT){$out=$env:TT_REPLAY_OUT}
 foreach($path in 'target/opt',$out){[IO.Directory]::CreateDirectory((Join-Path $PWD $path))|Out-Null}
 foreach($runner in 'host','miri'){
     $file="target/opt/geometry-$runner"

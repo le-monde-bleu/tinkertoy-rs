@@ -1,0 +1,10 @@
+[package]
+name="tt-protection"
+version="0.1.0"
+edition="2021"
+publish=false
+
+[dependencies]
+tinkertoy-rs={path="../..",features=["contracts"]}
+tt-resource-guards={path="../resource-guards"}
+tt-control={path="../control"}
