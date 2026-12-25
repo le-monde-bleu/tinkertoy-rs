@@ -1,0 +1,41 @@
+{
+  "case": "lazy-buddy",
+  "mode": "observe",
+  "arch": "arm",
+  "config": {
+    "role": "lifecycle",
+    "memory": {
+      "heap": "none",
+      "allocator": "buddy",
+      "alignment": "constant",
+      "align_bytes": 8
+    },
+    "scheduler": {
+      "levels": 4,
+      "queue": "lazy",
+      "retention": "drop",
+      "policy": "round_robin",
+      "preempt": true,
+      "create": "higher",
+      "wake": "balance",
+      "priority": "keep",
+      "self_priority": "balance",
+      "tick": "countdown",
+      "quantum": 2
+    },
+    "lifecycle": {
+      "properties": "packed",
+      "initializer": "checked",
+      "finalizer": "count",
+      "exit": "terminate"
+    }
+  },
+  "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+    10682,
+    360,
+    1072,
+    128
+  ],
+  "sha256": "e5508247c68b6a3f61a0aba75470eedd430a477bab628000206f02461a56abfe"
+}

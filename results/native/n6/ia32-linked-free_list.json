@@ -1,0 +1,41 @@
+{
+  "case": "linked-free_list",
+  "mode": "observe",
+  "arch": "ia32",
+  "config": {
+    "role": "lifecycle",
+    "memory": {
+      "heap": "none",
+      "allocator": "free_list",
+      "alignment": "constant",
+      "align_bytes": 8
+    },
+    "scheduler": {
+      "levels": 4,
+      "queue": "linked",
+      "retention": "drop",
+      "policy": "round_robin",
+      "preempt": true,
+      "create": "higher",
+      "wake": "balance",
+      "priority": "keep",
+      "self_priority": "balance",
+      "tick": "countdown",
+      "quantum": 2
+    },
+    "lifecycle": {
+      "properties": "packed",
+      "initializer": "checked",
+      "finalizer": "count",
+      "exit": "terminate"
+    }
+  },
+  "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+    16193,
+    59709,
+    "",
+    ""
+  ],
+  "sha256": "3708ccb0bea2ea01091d569eb9c16ff2433ca413a5ed150cc26c605f0df0a911"
+}

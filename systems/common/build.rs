@@ -1,7 +1,8 @@
 //! Only target and linker setup. Application and component selection live in Rust.
 use std::{env, path::PathBuf};
 
-fn main() {
+pub fn main() {
+    for f in ["n6_checked","n6_omit_book","n6_omit_ready"] { println!("cargo:rustc-check-cfg=cfg({f})"); }
     let target = env::var("TARGET").unwrap();
     let (script, required): (_, &[&str]) = match target.as_str() {
         "thumbv7m-none-eabi" => ("board.ld", &["--cfg=tt_board_arm"]),

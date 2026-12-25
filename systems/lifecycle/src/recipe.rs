@@ -1,4 +1,4 @@
-// Closed R36 choices. No text generator, plan file or unguarded mode.
+// Closed R36 choices. Guard selection is reserved to the checked package.
 macro_rules! book {
     (free_list) => { FreeList<4> };
     (fixed) => { Fixed<SLOT> };
@@ -162,6 +162,13 @@ macro_rules! lifecycle {
 
         type Props = props!($props);
         type BookType = book!($book);
+        #[cfg(n6_omit_ready)]
+        type ReadyQueue = queue_type!($queue);
+        #[cfg(n6_omit_book)]
+        type StackBook = BookType;
+        #[cfg(not(n6_omit_book))]
+        type StackBook = guards::CheckedBook<BookType, 4>;
+        #[cfg(not(n6_omit_ready))]
         type ReadyQueue = guards::CheckedReady<queue_type!($queue), 4, L>;
         type Engine = Multi<4, L, PRE, rules!($rules), ReadyQueue, rank!($levels), clock_type!($q)>;
         tinkertoy_rs::schedule_profile!(Routes {
@@ -170,15 +177,21 @@ macro_rules! lifecycle {
             Terminate => Standard, Kill => Keep
         });
         type Tasks = Controller<
-            guards::CheckedBook<BookType, 4>, align_type!($align, $a),
+            StackBook, align_type!($align, $a),
             4, L, PRE, Assembler<Engine, Routes>, Props
         >;
         struct System;
         impl crate::assembly::Assemble for System {
             type Product = Tasks;
             fn assemble() -> Tasks {
+                #[cfg(n6_omit_book)]
+                let book = new_book!($book);
+                #[cfg(not(n6_omit_book))]
                 let book = guards::CheckedBook::new(new_book!($book), 4 * SLOT, 8);
                 let stacks = Allocator::new(book);
+                #[cfg(n6_omit_ready)]
+                let ready = new_queue!($queue, $ret);
+                #[cfg(not(n6_omit_ready))]
                 let ready = ReadyQueue::new(new_queue!($queue, $ret));
                 let engine = Engine::fresh(budget!($q), rules!($rules), ready);
                 Tasks::from_fresh(stacks, engine.profile())

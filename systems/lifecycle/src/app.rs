@@ -43,7 +43,10 @@ fn base(id: usize) -> usize {
 }
 include!("recipe.rs");
 #[cfg(not(all(test, feature = "parent-kill")))]
+#[cfg(not(n6_checked))]
 include!("system.rs");
+#[cfg(n6_checked)]
+include!("../../checked-lifecycle/profile.rs");
 #[cfg(all(test, feature = "parent-kill"))]
 lifecycle! {
     memory: free_list, constant(8),

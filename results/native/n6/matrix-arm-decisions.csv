@@ -1,0 +1,112 @@
+arch,role,case,mode,obligation,owner,location,action,reason,evidence
+arm,lifecycle,default,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,default,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,default,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,default,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,default,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,default,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,default,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,default,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,default,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,default,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,default,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,default,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,linked,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,linked,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,linked,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,linked,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,linked,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,linked,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,linked,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,linked,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,linked,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,linked,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,linked,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,linked,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,buddy,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,buddy,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,buddy,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,buddy,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,buddy,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,buddy,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,buddy,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,buddy,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,buddy,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,buddy,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,buddy,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,buddy,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,kill,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,kill,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,kill,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,kill,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,kill,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,kill,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,kill,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,kill,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,kill,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,kill,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,kill,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,kill,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,new,full,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,new,full,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,new,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,new,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,new,auto,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,new,auto,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,new,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,new,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,new,manual,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,new,manual,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,new,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,new,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-ready,full,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-ready,full,book,Controller,runtime,keep,explicit guard,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-ready,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-ready,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-ready,auto,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-ready,auto,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-ready,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-ready,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-ready,manual,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-ready,manual,book,Controller,assembly,omit,pinned built-in under matched N6 history,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-ready,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-ready,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-book,full,ready,Multi,runtime,keep,explicit guard,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-book,full,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-book,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-book,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-book,auto,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-book,auto,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-book,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-book,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-book,manual,ready,Multi,assembly,omit,pinned built-in under matched N6 history,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-book,manual,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-book,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-book,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-proof,full,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-proof,full,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-proof,full,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-proof,full,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-proof,auto,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-proof,auto,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-proof,auto,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-proof,auto,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,lifecycle,no-proof,manual,ready,Multi,runtime,keep,missing paired evidence,observed_pair+fifo_peers+ready_history
+arm,lifecycle,no-proof,manual,book,Controller,runtime,keep,missing paired evidence,observed_pair+fixed_slots+book_history
+arm,lifecycle,no-proof,manual,frame,port,runtime,keep,check slot and saved SP before publication,fixed_slots+lifecycle
+arm,lifecycle,no-proof,manual,retire,port,trusted,keep,kernel stack and no restore after exit,lifecycle+arm
+arm,edge,edge,full,wire,Lane,runtime,keep,match the current request,Tagged+Ring
+arm,edge,edge,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,edge,edge,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+edge_app
+arm,edge,edge,full,loan,Channel,type+runtime,keep,stop before return; match domain independently of notice,edge+core
+arm,edge,edge,full,alarm,Edge,runtime,keep,confirm after restoration and goal match,arm+edge
+arm,edge,edge,auto,wire,Lane,runtime,keep,match the current request,Tagged+Ring
+arm,edge,edge,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,edge,edge,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+edge_app
+arm,edge,edge,auto,loan,Channel,type+runtime,keep,stop before return; match domain independently of notice,edge+core
+arm,edge,edge,auto,alarm,Edge,runtime,keep,confirm after restoration and goal match,arm+edge
+arm,edge,edge,manual,wire,Lane,runtime,keep,match the current request,Tagged+Ring
+arm,edge,edge,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,edge,edge,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+edge_app
+arm,edge,edge,manual,loan,Channel,type+runtime,keep,stop before return; match domain independently of notice,edge+core
+arm,edge,edge,manual,alarm,Edge,runtime,keep,confirm after restoration and goal match,arm+edge
