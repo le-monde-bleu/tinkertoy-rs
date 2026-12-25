@@ -1,0 +1,35 @@
+[workspace]
+members=["provider"]
+resolver = "2"
+
+[package]
+name = "field-meter"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../kit/systems/role-build.rs"
+
+[[bin]]
+name = "pipeline"
+path = "../kit/systems/field/entry.rs"
+test = false
+bench = false
+
+[features]
+default=["meter"]
+meter=[]
+prune=[]
+full=[]
+
+
+queue=["application/queue"]
+pool=["queue","application/pool"]
+[dependencies]
+tinkertoy-rs={path="../kit", features=["contracts"]}
+application={package="meter-app",path="provider"}
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

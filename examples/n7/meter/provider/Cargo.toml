@@ -1,0 +1,10 @@
+[package]
+name="meter-app"
+version="0.1.0"
+edition="2021"
+[features]
+queue=[]
+pool=["queue"]
+[dependencies]
+tinkertoy-rs={path="../../kit",features=["contracts"]}
+native-requests={path="../../kit/systems/requests"}
