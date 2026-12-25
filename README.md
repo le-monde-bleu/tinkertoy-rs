@@ -1,6 +1,23 @@
 # Tinkertoy-RS
 
-[当前项目架构与验收](docs/route-a/ARCHITECTURE.md) · [六类应用](apps/) · [R21 构件模型与 TOML](docs/route-a/R21.md) · [独立构件库](components/) · [统一配置入口](sdk/catalog.py) · [平台适配](platforms/)
+## research/native-assembly · Cargo 原生组装
+
+[八角色与外部接入](docs/native/DEVELOPER.md) · [最终验收](docs/native/N8.md) · [开发追踪](docs/native/TRACKING.md) · [安全不变量](docs/native/INVARIANTS.md)
+
+安装 Rust 1.82.0 与相应目标库。从系统包目录构建，加载该包的板级配置。系统组装和链接无需 Python。
+
+```powershell
+Push-Location systems/edge
+cargo build --release --frozen --target thumbv7m-none-eabi
+cargo build --release --frozen --target i686-unknown-linux-gnu
+Pop-Location
+```
+
+需要按证据裁剪时使用 systems/checked-* 并遵守配对授权。历史 SDK、模拟器驱动和统计脚本用于复核。
+
+## 历史路线与对照工具
+
+[R21 项目架构与验收](docs/route-a/ARCHITECTURE.md) · [六类应用](apps/) · [R21 构件模型与 TOML](docs/route-a/R21.md) · [独立构件库](components/) · [历史 TOML 配置入口](sdk/catalog.py) · [平台适配](platforms/)
 
 在仓库根目录用 `python sdk/compose.py catalog` 查看可选构件，用 `python sdk/compose.py plan apps/pipeline --platform ia32` 查看组装结果。目标可选 arm、ia32，默认 arm。
 

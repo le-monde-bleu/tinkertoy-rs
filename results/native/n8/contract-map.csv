@@ -1,0 +1,21 @@
+scope,operation,authority,obligations,invalidated_by,source,digest,stage,scenario,checks
+async,issue,issuer,S1,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,write,producer,S1 S2,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,cancel,waiter,S2,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,stop,producer,S2,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,give,producer,S1 S2,control,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,fifo,transport,S3,queue,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,notice,channel,S1 S3,control+queue,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,ready,channel,S1 S2,control+queue,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,pool,storage,S1 S3,storage,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,commit,consumer,S3,control+queue+storage,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+async,ack,Edge,S1 S3,app+control+queue+storage,tools/r31/contracts.csv,7bfc09ca66d3e24e1249872d9679bf31869505ed51be9fdeb9bbbe17680aed90,N5,edge sampler,producer wire commit loan alarm
+ready,admit,Multi,S1 S2,policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4,lifecycle,ready frame
+ready,choose,Multi,S1 S3,policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4,lifecycle,ready frame
+ready,withdraw,Multi,S2 S3,policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4,lifecycle,ready frame
+ready,rotate,Multi,S1 S2,policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4,lifecycle,ready frame
+stack,reserve,CheckedBook,S2,book,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4,lifecycle,book retire frame
+stack,publish,Tasks,S1 S3,book+controller+policy+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4,lifecycle,book retire frame
+stack,save,port,S2,book+controller+policy+port+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4,lifecycle,book retire frame
+stack,retire,controller,S1 S2 S3,book+controller+policy+port+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4,lifecycle,book retire frame
+stack,reclaim,CheckedBook,S2 S3,book+controller+policy+port+ready_store,tools/r33/contracts.csv,e0ed20e0a76e7dc704cf1be48b5fff57f445946c6c3965f86ec07c74efa06c60,N4,lifecycle,book retire frame

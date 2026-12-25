@@ -1,0 +1,31 @@
+{
+  "drift": [
+    "clean 0",
+    "changed 101 stale source or toolchain",
+    "added 101 stale source or toolchain"
+  ],
+  "host": [
+    "test target_bound ... ok",
+    "test policy::conservative ... ok",
+    "test graph::empty - should panic ... ok",
+    "test stale - should panic ... ok",
+    "test graph::cyclic - should panic ... ok",
+    "test graph::missing - should panic ... ok",
+    "test graph::ambiguous - should panic ... ok",
+    "test impact::stale_cache ... ok",
+    "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+    "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  ],
+  "miri": [
+    "test graph::ambiguous - should panic ... ok",
+    "test graph::cyclic - should panic ... ok",
+    "test graph::empty - should panic ... ok",
+    "test graph::missing - should panic ... ok",
+    "test impact::stale_cache ... ok",
+    "test policy::conservative ... ok",
+    "test stale - should panic ... ok",
+    "test target_bound ... ok",
+    "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 70.22s"
+  ]
+}

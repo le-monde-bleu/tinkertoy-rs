@@ -1,0 +1,181 @@
+arch,role,case,mode,obligation,owner,location,action,reason,evidence
+arm,sampler,0,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,0,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,0,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,0,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,0,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,0,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,0,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,0,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,0,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,1,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,1,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,1,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,1,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,1,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,1,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,1,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,1,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,1,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,2,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,2,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,2,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,2,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,2,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,2,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,2,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,2,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,2,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,3,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,3,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,3,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,3,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,3,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,3,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,3,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Ring
+arm,sampler,3,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,3,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,4,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,4,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,4,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,4,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,4,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,4,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,4,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,4,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,4,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,5,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,5,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,5,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,5,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,5,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,5,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,5,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,5,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,5,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,6,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,6,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,6,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,6,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,6,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,6,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,6,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Ring
+arm,sampler,6,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,6,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,8,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,8,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,8,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,8,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,8,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,8,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,8,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,8,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,8,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,9,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,9,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,9,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,9,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,9,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,9,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,9,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,9,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,9,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,10,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,10,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,10,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,10,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,10,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,10,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,10,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Ring
+arm,sampler,10,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,10,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,12,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,12,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,12,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,12,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,12,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,12,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,12,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,12,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,12,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,13,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,13,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,13,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,13,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,13,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,13,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,13,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,13,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,13,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,14,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,14,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,14,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,14,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,14,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,14,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,14,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,14,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,14,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,15,full,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,15,full,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,15,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,15,auto,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,15,auto,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,15,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,15,manual,wire,Endpoint,runtime,keep,match the current request,Tagged+Shift
+arm,sampler,15,manual,producer,peer,trusted,keep,one clean session per boot,tagged
+arm,sampler,15,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,16,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,16,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,16,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,16,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,16,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,16,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,16,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,16,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,16,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,17,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,17,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,17,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,17,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,17,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,17,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,17,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,17,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,17,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,18,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,18,full,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,18,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,18,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,18,auto,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,18,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,18,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,OneShot+Shift
+arm,sampler,18,manual,producer,peer,trusted,keep,one terminal response per issue,single
+arm,sampler,18,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,20,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,20,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,20,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,20,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,20,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,20,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,20,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,20,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,20,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,21,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,21,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,21,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,21,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,21,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,21,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,21,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,21,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,21,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,22,full,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,22,full,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,22,full,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,22,auto,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,22,auto,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,22,auto,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app
+arm,sampler,22,manual,wire,Endpoint,runtime,keep,quarantine until terminal or barrier,Draining+Shift
+arm,sampler,22,manual,producer,peer,trusted,keep,ordered barrier after producer stops,drain
+arm,sampler,22,manual,commit,consumer,runtime,keep,retain on refusal; compare original byte,core+sampler_app

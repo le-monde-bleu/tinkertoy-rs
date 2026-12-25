@@ -1,0 +1,63 @@
+"""Executed in the fresh N7 clone. Verify local observations independently of release pins."""
+
+import sys
+from pathlib import Path as P
+
+root = P(__file__).resolve().parents[2]
+sys.path.insert(0, "tools/n5")
+import verify
+
+sys.path.insert(0, "tools/n6")
+import verify6 as v
+
+assert __debug__
+v.collect(P("../tinkertoy-rs-n8test"))
+v.sections()
+fresh = {}
+for k, h in verify.load(v.out / "prior.json").items():
+    if k.startswith("N3/"):
+        rel = k[3:]
+        f = P("target/n3") / rel
+        x = verify.load(f.with_suffix(".json"))
+        old = verify.load(P("results/native/n3/images.json"))[rel]
+        assert x["sha256"] == h == v.sha(f.with_suffix(".elf"))
+        assert x["boot"] == old["boot"] and x["features"] == old["features"]
+        fresh[rel] = dict(
+            sha256=h, original=old["sha256"], sizes=x["sizes"], frames=x["frames"]
+        )
+assert len(fresh) == 76
+verify.save("relinked.json", fresh)
+candidate = P("target/n6/candidate.tsv")
+before = v.pin.read_text().splitlines()
+after = candidate.read_text().splitlines()
+assert before[0] == after[0] and len(after) == 9
+for prev, line in zip(before[1:], after[1:], strict=True):
+    target, pair, h, trace = line.split()
+    assert prev.split()[:2] == [target, pair]
+    arch = next(a for a, t in v.targets.items() if t == target)
+    name = next(n for n, p in v.pairs.items() if p == pair)
+    assert v.sha(P("target/n6") / arch / f"observe-{name}-full.elf") == h
+    path = v.out / f"{arch}-{pair}.json"
+    x, y = verify.load(path), verify.load(root / path)
+    assert x.pop("sha256") == h and y.pop("sha256") == prev.split()[2] and x == y
+# Keep historical archives and authority unchanged. The validator resolves
+# sibling files relative to D, so use a separate observation-only directory.
+import shutil, tempfile
+
+with tempfile.TemporaryDirectory(dir="target") as folder:
+    verify.D = P(folder) / "n6"
+    shutil.copytree(v.out, verify.D)
+    (verify.D.parent / "n3").mkdir()
+    shutil.copyfile(v.out / "relinked.json", verify.D.parent / "n3/images.json")
+    v.pin = candidate
+    v.validate()
+verify.D = v.out
+(v.out / "observed.tsv").write_bytes(candidate.read_bytes())
+verify.save(
+    "sha256.json",
+    {
+        p.name: v.hashlib.sha256(p.read_text().encode()).hexdigest()
+        for p in v.out.iterdir()
+        if p.name != "sha256.json"
+    },
+)

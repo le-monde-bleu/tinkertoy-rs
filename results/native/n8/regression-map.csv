@@ -1,0 +1,60 @@
+group,command,exit,path,related_native_evidence_not_equivalent
+arm-run,python tools/assembly/run.py,0,A R36 only,B ARM default
+arm-run,python tools/round12/compare.py,0,A R36 only,B ARM default
+arm-run,python tools/buddy.py,0,A R36 only,B ARM default
+arm-run,python tools/acceptance/run.py,0,A R36 only,B ARM default
+arm-run,python tools/build.py,0,A R36 only,B ARM default
+arm-run,python tools/build.py --fmt,0,A R36 only,B ARM default
+arm-run,python tools/build.py --probes,0,A R36 only,B ARM default
+arm-run,python tools/build.py --stack-exp,0,A R36 only,B ARM default
+arm-run,python tools/regression.py,0,A R36 only,B ARM default
+arm-run,python tools/board.py rust 1000,0,A R36 only,B ARM default
+arm-run,python tools/board.py fmt 1000 gateway,0,A R36 only,B ARM default
+arm-run,python tools/acceptance/applications.py,0,A R36 only,B ARM default
+arm-run,python tools/cpp.py --demo --uart,0,A R36 only,B ARM default
+arm-run,python tools/board.py demo-uart 10,0,A R36 only,B ARM default
+arm-run,python tools/parity.py --built --demo-uart,0,A R36 only,B ARM default
+attribution-run,python tools/acceptance/run.py --r18,0,A R36 only,B active
+attribution-run,python tools/route_a/history18.py,0,A R36 only,B active
+attribution-run,python tools/route_a/attribute18.py,0,A R36 only,B active
+baseline-run,python tools/route_a/machine.py before --r15,0,A R36 only,-
+baseline-run,python tools/round12/arm.py --r15-before --write,0,A R36 only,-
+check-run,python tools/route_a/boundary.py --r15,0,A R36 only,-
+check-run,python tools/route_a/owners.py compare --r15,0,A R36 only,-
+check-run,python tools/route_a/verify_transfers.py --r15,0,A R36 only,-
+check-run,python tools/route_a/verify15.py,0,A R36 only,-
+check-run,python tools/route_a/verify16.py,0,A R36 only,-
+check-run,python tools/route_a/verify17.py,0,A R36 only,-
+check-run,python tools/route_a/verify18.py,0,A R36 only,-
+check-run,python tools/route_a/platform20.py --check,0,A R36 only,-
+check-run,python tools/route_a/extension20.py --check,0,A R36 only,-
+check-run,python tools/route_a/model21.py --check,0,A R36 only,-
+check-run,python tools/route_a/deliver19.py --check,0,A R36 only,-
+delivery-run,python tools/route_a/deliver19.py,0,A R36 only,-
+exceptions-run,python tools/route_a/trace19.py,0,A R36 only,-
+extension-run,python tools/route_a/extension20.py,0,A R36 only,C n7 meter
+extra-run,python tools/route_a/contracts15.py,0,A R36 only,-
+extra-run,python tools/route_a/cold15.py,0,A R36 only,-
+history-run,python tools/route_a/history16.py,0,A R36 only,-
+host-run,cargo fmt --check,0,A R36 only,C n6 checks
+host-run,cargo clippy --offline --all-targets -- -D warnings,0,A R36 only,C n6 checks
+host-run,cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --example sensor --example actuator --example gateway -- -D warnings,0,A R36 only,C n6 checks
+host-run,cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --features transfer-probe -- -D warnings,0,A R36 only,C n6 checks
+host-run,python tools/route_a/owners.py host --r15,0,A R36 only,C n6 checks
+host-run,python tools/route_a/owners.py probe --r15,0,A R36 only,C n6 checks
+host-run,python tools/route_a/transfers.py --r15,0,A R36 only,C n6 checks
+images-run,python tools/route_a/machine.py after --r15,0,A R36 only,B proof and checked
+images-run,python tools/round12/arm.py --r15 --write,0,A R36 only,B proof and checked
+images-run,python tools/route_a/live.py --r15,0,A R36 only,B proof and checked
+model-run,cargo test --offline --test model21,0,A R36 only,C n6 decisions
+model-run,python tools/route_a/model21.py,0,A R36 only,C n6 decisions
+modules-run,python tools/route_a/modules15.py,0,A R36 only,C n6 prior
+modules-run,python tools/route_a/board15.py,0,A R36 only,C n6 prior
+platforms-run,python tools/route_a/platform20.py,0,A R36 only,B default both
+repeat-run,python tools/route_a/repeat18.py,0,A R36 only,B paired edge
+routes-run,python tools/route_a/run.py,0,A R36 only,B lifecycle and edge
+routes-run,python tools/route_a/compare.py,0,A R36 only,B lifecycle and edge
+sdk-run,python tools/route_a/develop17.py,0,A R36 only,C n7 downstream
+sdk-run,python tools/route_a/board17.py,0,A R36 only,C n7 downstream
+sdk-run,python tools/route_a/matched17.py,0,A R36 only,C n7 downstream
+uart-run,python tools/route_a/interaction16.py,0,A R36 only,B sampler and edge

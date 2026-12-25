@@ -1,0 +1,103 @@
+--- a/kit/systems/field/stage.rs
++++ b/kit/systems/field/stage.rs
+@@ -1,51 +1,33 @@
+-//! Only pass validated readings to evaluate. The caller owns fault handling.
++//! A two-sample window. Validate both keys before consuming either one.
+ #![forbid(unsafe_code)]
+ use tinkertoy_rs::{modules::Pool, request::Queue};
+ 
+-#[derive(Debug, PartialEq, Eq)]
+-pub enum Fault {
+-    Capacity,
+-    Key,
+-    Order,
+-    Missing,
+-    Corrupt,
+-    Duplicate,
+-    Extra,
+-}
+-
+-pub fn run<Q: Queue<usize>, P: Pool>([first, second]: [u8; 2]) -> Result<[u8; 2], Fault> {
++pub fn run<Q: Queue<usize>, P: Pool>([first, second]: [u8; 2]) -> [u8; 2] {
+     let mut q = Q::default();
+     let mut p = P::default();
+-    let a = p.put(first).ok_or(Fault::Capacity)?;
+-    if !q.push(a) {
+-        return Err(Fault::Capacity);
++    let a = p.put(first).expect("first slot");
++    assert!(q.push(a));
++    let b = p.put(second).expect("second slot");
++    if cfg!(feature = "full") {
++        assert!(a < 2 && b < 2 && a != b, "duplicate or invalid slot");
+     }
+-    let b = p.put(second).ok_or(Fault::Capacity)?;
+-    if cfg!(feature = "full") && (a >= 2 || b >= 2 || a == b) {
+-        return Err(Fault::Key);
++    assert!(q.push(b));
++
++    let mut read = |expected, original| {
++        let key = q.pop().expect("lost reading");
++        if cfg!(feature = "full") {
++            assert!(key == expected, "out of order");
++        }
++        let sample = p.take(key).expect("missing value");
++        if cfg!(feature = "full") {
++            assert!(sample == original, "corrupt sample");
++            assert!(p.take(key).is_none(), "double release");
++        }
++        sample
++    };
++    let result = [read(a, first), read(b, second)];
++    if cfg!(feature = "full") {
++        assert!(q.pop().is_none(), "duplicate reading");
+     }
+-    if !q.push(b) {
+-        return Err(Fault::Capacity);
+-    }
+-    let mut read = |expected, original| {
+-        let key = q.pop().ok_or(Fault::Missing)?;
+-        if cfg!(feature = "full") && key != expected {
+-            return Err(Fault::Order);
+-        }
+-        let sample = p.take(key).ok_or(Fault::Missing)?;
+-        if cfg!(feature = "full") {
+-            if sample != original {
+-                return Err(Fault::Corrupt);
+-            }
+-            if p.take(key).is_some() {
+-                return Err(Fault::Duplicate);
+-            }
+-        }
+-        Ok(sample)
+-    };
+-    let result = [read(a, first)?, read(b, second)?];
+-    if cfg!(feature = "full") && q.pop().is_some() {
+-        return Err(Fault::Extra);
+-    }
+-    Ok(result)
++    result
+ }
+--- a/kit/systems/field/entry.rs
++++ b/kit/systems/field/entry.rs
+@@ -3,13 +3,9 @@
+ #![deny(unsafe_op_in_unsafe_fn)]
+ mod stage;
+ fn pipeline() -> u8 {
+-    match stage::run::<application::Buffer<usize>, application::Store>(application::acquire()) {
+-        Ok(values) => application::evaluate(values),
+-        #[cfg(target_arch = "x86")]
+-        Err(_) => machine::fatal(),
+-        #[cfg(target_arch = "arm")]
+-        Err(_) => panic!("meter contract"),
+-    }
++    application::evaluate(
++        stage::run::<application::Buffer<usize>, application::Store>(application::acquire()),
++    )
+ }
+ #[cfg(target_arch = "x86")]
+ #[path = "../../platforms/ia32/app_pipeline.rs"]
+@@ -22,3 +18,4 @@
+ mod machine;
+ #[cfg(target_arch = "x86")]
+ use machine::*;
++

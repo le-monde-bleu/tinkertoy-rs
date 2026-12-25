@@ -1,0 +1,60 @@
+group,command,exit
+arm-run,python tools/assembly/run.py,0
+arm-run,python tools/round12/compare.py,0
+arm-run,python tools/buddy.py,0
+arm-run,python tools/acceptance/run.py,0
+arm-run,python tools/build.py,0
+arm-run,python tools/build.py --fmt,0
+arm-run,python tools/build.py --probes,0
+arm-run,python tools/build.py --stack-exp,0
+arm-run,python tools/regression.py,0
+arm-run,python tools/board.py rust 1000,0
+arm-run,python tools/board.py fmt 1000 gateway,0
+arm-run,python tools/acceptance/applications.py,0
+arm-run,python tools/cpp.py --demo --uart,0
+arm-run,python tools/board.py demo-uart 10,0
+arm-run,python tools/parity.py --built --demo-uart,0
+attribution-run,python tools/acceptance/run.py --r18,0
+attribution-run,python tools/route_a/history18.py,0
+attribution-run,python tools/route_a/attribute18.py,0
+baseline-run,python tools/route_a/machine.py before --r15,0
+baseline-run,python tools/round12/arm.py --r15-before --write,0
+check-run,python tools/route_a/boundary.py --r15,0
+check-run,python tools/route_a/owners.py compare --r15,0
+check-run,python tools/route_a/verify_transfers.py --r15,0
+check-run,python tools/route_a/verify15.py,0
+check-run,python tools/route_a/verify16.py,0
+check-run,python tools/route_a/verify17.py,0
+check-run,python tools/route_a/verify18.py,0
+check-run,python tools/route_a/platform20.py --check,0
+check-run,python tools/route_a/extension20.py --check,0
+check-run,python tools/route_a/model21.py --check,0
+check-run,python tools/route_a/deliver19.py --check,0
+delivery-run,python tools/route_a/deliver19.py,0
+exceptions-run,python tools/route_a/trace19.py,0
+extension-run,python tools/route_a/extension20.py,0
+extra-run,python tools/route_a/contracts15.py,0
+extra-run,python tools/route_a/cold15.py,0
+history-run,python tools/route_a/history16.py,0
+host-run,cargo fmt --check,0
+host-run,cargo clippy --offline --all-targets -- -D warnings,0
+host-run,cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --example sensor --example actuator --example gateway -- -D warnings,0
+host-run,cargo clippy --offline --target thumbv7m-none-eabi --example lifecycle --features transfer-probe -- -D warnings,0
+host-run,python tools/route_a/owners.py host --r15,0
+host-run,python tools/route_a/owners.py probe --r15,0
+host-run,python tools/route_a/transfers.py --r15,0
+images-run,python tools/route_a/machine.py after --r15,0
+images-run,python tools/round12/arm.py --r15 --write,0
+images-run,python tools/route_a/live.py --r15,0
+model-run,cargo test --offline --test model21,0
+model-run,python tools/route_a/model21.py,0
+modules-run,python tools/route_a/modules15.py,0
+modules-run,python tools/route_a/board15.py,0
+platforms-run,python tools/route_a/platform20.py,0
+repeat-run,python tools/route_a/repeat18.py,0
+routes-run,python tools/route_a/run.py,0
+routes-run,python tools/route_a/compare.py,0
+sdk-run,python tools/route_a/develop17.py,0
+sdk-run,python tools/route_a/board17.py,0
+sdk-run,python tools/route_a/matched17.py,0
+uart-run,python tools/route_a/interaction16.py,0

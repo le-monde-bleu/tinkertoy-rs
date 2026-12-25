@@ -145,3 +145,11 @@ N5 以 6af7bf3 推送并冻结。原生包保留原默认保护，新增三个 c
 N6 已以 4924418 推送。Gateway 两种格式化、Thermal 紧急调度均已在 ARM 与 IA-32 由 Cargo 原生组装，补齐 N1 范围内八角色入口。238 行中 222 项有运行记录、16 项非法，前六个角色复用 N3–N6 数据。当前新跑 6 个 SDK、6 个原生、14 个外部镜像。10 次不支持的构建、2 个 Rust 反例均拒绝，主机和 Miri 各 7 项通过。无需修改 N6 来源清单。
 
 仓库外 Meter 在 SingleFlight 和两样本窗口替换队列，再切换池。Alarm 保留 Thermal 应用、替换为 FIFO，实测高温时输出顺序变化。检查路径改为分类错误与端口停机后，Meter 双替换 full 相对普通模式增加 56 B ARM Flash，112 B IA-32 文件量。接入成本及变体见报告。没有独立人员参与。保留普通、局部完整检查、请求裁剪三类结果；N8 仍负责全新环境和最终交付复核。
+
+## N8　独立重建与最终验收
+
+[N7 已推送 aabe95b](https://github.com/le-monde-bleu/tinkertoy-rs/commit/aabe95b8c3c3ef2275eac5959347cd41fd4def3c) · [报告和复现步骤](N8.md) · [数据](../../results/native/n8/) · [只读复核](../../tools/n8/verify.py)
+
+在 R36 与 N7 的独立检出上分别重建。另从 N7 提取不含 Python 的源码，Linux 断网构建、Windows 按 SHA-256 接收。两平台 16 个默认镜像和 28 个变体验证通过，另有两次热构建。历史 59 条命令、46 项 Miri 与新增 22 项 Miri 分列。N3–N7 重新执行组合、非法接入、增量失效和下游实验。N3 重链接摘要与旧值分列，未覆盖旧授权。修正 Pipeline 活动栈检查条件。Gateway 和 Thermal 跟踪超时的处理及旧 N5 清单版本要求见报告。
+
+Edge 的 ARM Flash、静态 RAM 和联合峰值持平。Monitor 和 Actuator 的 Flash 增加 18 和 22 B。自动复核与精确手写各执行 68 次，checked 冷构建变慢。IA-32 记录到正的宿主中位配对差。保留这三项限制，不承诺普遍性能或开发成本收益。后续组装以系统包 Cargo 入口为准。
