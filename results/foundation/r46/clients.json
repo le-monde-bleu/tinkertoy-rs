@@ -1,0 +1,828 @@
+{
+  "arm-hello": {
+    "package": "hello",
+    "arch": "arm",
+    "config": "model = \"events\"\ntimer = false\nfeatures = []\n",
+    "lines": {
+      "package": "hello",
+      "limit": "10",
+      "rust": "9",
+      "cargo": "8",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "87ad768d6b001d5041043427a116dd26135aed4810d3e40876dd305bf4937f54",
+    "independent_check": "cargo check --offline --target thumbv7m-none-eabi --features tt-foundation/lm3s811,tt-foundation/event-only",
+    "build": "python -B sdk/kit.py downstream/hello --platform arm -o downstream/hello/arm-hello.elf",
+    "deadline": "240 polls x 50 ms",
+    "expected": "Hello World! DONE",
+    "actual": "Hello World!\nDONE\n",
+    "sha256": "ec960af008ba2c3379e45303ce7dcaa2ab5e9a3398587cae9ad4e77756e2177b",
+    "initialized": 1266,
+    "writable": 1072,
+    "reserved": 1024,
+    "areas": [
+      {
+        "name": "MSP",
+        "low": 536877056,
+        "high": 536879104,
+        "required": 132,
+        "capacity": 2048,
+        "margin": 1916
+      },
+      {
+        "name": "task0",
+        "low": 536870960,
+        "high": 536871984,
+        "required": 108,
+        "capacity": 1024,
+        "margin": 916
+      }
+    ],
+    "indirect": {
+      "0x32e": [
+        "_ZN13tt_foundation6rotate"
+      ],
+      "0x254": [
+        "_ZN6client5hello"
+      ],
+      "0x262": [
+        "_ZN6client5hello"
+      ]
+    },
+    "graph_nodes": 13,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "ia32-hello": {
+    "package": "hello",
+    "arch": "ia32",
+    "config": "model = \"events\"\ntimer = false\nfeatures = []\n",
+    "lines": {
+      "package": "hello",
+      "limit": "10",
+      "rust": "9",
+      "cargo": "8",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "87ad768d6b001d5041043427a116dd26135aed4810d3e40876dd305bf4937f54",
+    "independent_check": "cargo check --offline --target i686-unknown-linux-gnu --features tt-foundation/ia32,tt-foundation/event-only",
+    "build": "python -B sdk/kit.py downstream/hello --platform ia32 -o downstream/hello/ia32-hello.elf",
+    "deadline": "25 s guest, 45 s host",
+    "expected": "Hello World! DONE",
+    "actual": "Hello World!\nDONE\n",
+    "sha256": "451d7eeb04aecbc0204bf28482916648d14ceb09efaad9b14a9fa8cbf442cbb4",
+    "initialized": 2389,
+    "writable": 30956,
+    "reserved": 4096,
+    "areas": [
+      {
+        "name": "bootstrap",
+        "low": 1053152,
+        "high": 1057248,
+        "required": 96,
+        "capacity": 4096,
+        "margin": 4000
+      },
+      {
+        "name": "kernel",
+        "low": 1069536,
+        "high": 1077728,
+        "required": 144,
+        "capacity": 8192,
+        "margin": 8048
+      },
+      {
+        "name": "task0",
+        "low": 1077728,
+        "high": 1081824,
+        "required": 124,
+        "capacity": 4096,
+        "margin": 3972
+      }
+    ],
+    "indirect": {
+      "0x100651": [
+        "_ZN13tt_foundation6rotate"
+      ],
+      "0x100520": [
+        "_ZN6client5hello"
+      ],
+      "0x100537": [
+        "_ZN6client5hello"
+      ]
+    },
+    "graph_nodes": 15,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "arm-dual": {
+    "package": "dual",
+    "arch": "arm",
+    "config": "model = \"threads\"\ntimer = false\nfeatures = []\n",
+    "lines": {
+      "package": "dual",
+      "limit": "30",
+      "rust": "16",
+      "cargo": "8",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cf9c1d35ec21aced8d2c2a95086b3362db5c8588e527bb2cf3c45df53839b7da",
+    "independent_check": "cargo check --offline --target thumbv7m-none-eabi --features tt-foundation/lm3s811",
+    "build": "python -B sdk/kit.py downstream/dual --platform arm -o downstream/dual/arm-dual.elf",
+    "deadline": "240 polls x 50 ms",
+    "expected": "A1 B1 A2 B2 DONE",
+    "actual": "A1\nB1\nA2\nB2\nDONE\n",
+    "sha256": "85133c930c0296a069e2f0181acbd0590a9fb1fa9eb5849c6ab7f25581cba650",
+    "initialized": 1417,
+    "writable": 2096,
+    "reserved": 2048,
+    "areas": [
+      {
+        "name": "MSP",
+        "low": 536877056,
+        "high": 536879104,
+        "required": 132,
+        "capacity": 2048,
+        "margin": 1916
+      },
+      {
+        "name": "task0",
+        "low": 536870960,
+        "high": 536871984,
+        "required": 108,
+        "capacity": 1024,
+        "margin": 916
+      },
+      {
+        "name": "task1",
+        "low": 536871984,
+        "high": 536873008,
+        "required": 108,
+        "capacity": 1024,
+        "margin": 916
+      }
+    ],
+    "indirect": {
+      "0x3ca": [
+        "_ZN13tt_foundation6rotate"
+      ],
+      "0x2aa": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x2b8": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 14,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "ia32-dual": {
+    "package": "dual",
+    "arch": "ia32",
+    "config": "model = \"threads\"\ntimer = false\nfeatures = []\n",
+    "lines": {
+      "package": "dual",
+      "limit": "30",
+      "rust": "16",
+      "cargo": "8",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cf9c1d35ec21aced8d2c2a95086b3362db5c8588e527bb2cf3c45df53839b7da",
+    "independent_check": "cargo check --offline --target i686-unknown-linux-gnu --features tt-foundation/ia32",
+    "build": "python -B sdk/kit.py downstream/dual --platform ia32 -o downstream/dual/ia32-dual.elf",
+    "deadline": "25 s guest, 45 s host",
+    "expected": "A1 B1 A2 B2 DONE",
+    "actual": "A1\nB1\nA2\nB2\nDONE\n",
+    "sha256": "8a79b7c19bebf123c87d4184a8d094593b1d77aec3bff748c6a1ddecd89852f4",
+    "initialized": 2550,
+    "writable": 35052,
+    "reserved": 8192,
+    "areas": [
+      {
+        "name": "bootstrap",
+        "low": 1053312,
+        "high": 1057408,
+        "required": 112,
+        "capacity": 4096,
+        "margin": 3984
+      },
+      {
+        "name": "kernel",
+        "low": 1069696,
+        "high": 1077888,
+        "required": 144,
+        "capacity": 8192,
+        "margin": 8048
+      },
+      {
+        "name": "task0",
+        "low": 1077888,
+        "high": 1081984,
+        "required": 124,
+        "capacity": 4096,
+        "margin": 3972
+      },
+      {
+        "name": "task1",
+        "low": 1081984,
+        "high": 1086080,
+        "required": 124,
+        "capacity": 4096,
+        "margin": 3972
+      }
+    ],
+    "indirect": {
+      "0x1006fa": [
+        "_ZN13tt_foundation6rotate"
+      ],
+      "0x100583": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x10059a": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 16,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "arm-custom": {
+    "package": "custom",
+    "arch": "arm",
+    "config": "model = \"threads\"\ntimer = true\nfeatures = []\n",
+    "lines": {
+      "package": "custom",
+      "limit": "100",
+      "rust": "82",
+      "cargo": "13",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cc98d865080d46b6db538e0057cf004180fead01429d3906d39b067cd95487a1",
+    "independent_check": "cargo check --offline --target thumbv7m-none-eabi --features tt-foundation/lm3s811,tt-foundation/timer",
+    "build": "python -B sdk/kit.py downstream/custom --platform arm -o downstream/custom/arm-custom.elf",
+    "deadline": "240 polls x 50 ms",
+    "expected": "A1 TICK A2 B1 B2 DONE",
+    "actual": "A1\nTICK\nA2\nB1\nB2\nDONE\n",
+    "sha256": "806728c09b3731e1ad80e6704482458aad1cd4298584749d3a9239eeec3557e7",
+    "initialized": 1655,
+    "writable": 2096,
+    "reserved": 2048,
+    "areas": [
+      {
+        "name": "MSP",
+        "low": 536877056,
+        "high": 536879104,
+        "required": 156,
+        "capacity": 2048,
+        "margin": 1892
+      },
+      {
+        "name": "task0",
+        "low": 536870960,
+        "high": 536871984,
+        "required": 124,
+        "capacity": 1024,
+        "margin": 900
+      },
+      {
+        "name": "task1",
+        "low": 536871984,
+        "high": 536873008,
+        "required": 124,
+        "capacity": 1024,
+        "margin": 900
+      }
+    ],
+    "indirect": {
+      "0x456": [
+        "_ZN13tt_foundation6rotate",
+        "_ZN6client6choose"
+      ],
+      "0x336": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x344": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 16,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "ia32-custom": {
+    "package": "custom",
+    "arch": "ia32",
+    "config": "model = \"threads\"\ntimer = true\nfeatures = []\n",
+    "lines": {
+      "package": "custom",
+      "limit": "100",
+      "rust": "82",
+      "cargo": "13",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cc98d865080d46b6db538e0057cf004180fead01429d3906d39b067cd95487a1",
+    "independent_check": "cargo check --offline --target i686-unknown-linux-gnu --features tt-foundation/ia32,tt-foundation/timer",
+    "build": "python -B sdk/kit.py downstream/custom --platform ia32 -o downstream/custom/ia32-custom.elf",
+    "deadline": "25 s guest, 45 s host",
+    "expected": "A1 TICK A2 B1 B2 DONE",
+    "actual": "A1\nTICK\nA2\nB1\nB2\nDONE\n",
+    "sha256": "f9604ffeca5927d1249a0643a8f69292bc6533d076bc5dbfdb1e681985dc83e4",
+    "initialized": 2962,
+    "writable": 35052,
+    "reserved": 8192,
+    "areas": [
+      {
+        "name": "bootstrap",
+        "low": 1053728,
+        "high": 1057824,
+        "required": 112,
+        "capacity": 4096,
+        "margin": 3984
+      },
+      {
+        "name": "kernel",
+        "low": 1070112,
+        "high": 1078304,
+        "required": 160,
+        "capacity": 8192,
+        "margin": 8032
+      },
+      {
+        "name": "task0",
+        "low": 1078304,
+        "high": 1082400,
+        "required": 140,
+        "capacity": 4096,
+        "margin": 3956
+      },
+      {
+        "name": "task1",
+        "low": 1082400,
+        "high": 1086496,
+        "required": 140,
+        "capacity": 4096,
+        "margin": 3956
+      }
+    ],
+    "indirect": {
+      "0x1007aa": [
+        "_ZN13tt_foundation6rotate",
+        "_ZN6client6choose"
+      ],
+      "0x100633": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x10064a": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 18,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "arm-standard": {
+    "package": "custom",
+    "arch": "arm",
+    "config": "model = \"threads\"\ntimer = true\nfeatures = [\"standard\"]\n",
+    "lines": {
+      "package": "custom",
+      "limit": "100",
+      "rust": "82",
+      "cargo": "13",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cc98d865080d46b6db538e0057cf004180fead01429d3906d39b067cd95487a1",
+    "independent_check": "cargo check --offline --target thumbv7m-none-eabi --features tt-foundation/lm3s811,standard,tt-foundation/timer",
+    "build": "python -B sdk/kit.py downstream/custom --platform arm -o downstream/custom/arm-standard.elf",
+    "deadline": "240 polls x 50 ms",
+    "expected": "A1 TICK B1 A2 B2 DONE",
+    "actual": "A1\nTICK\nB1\nA2\nB2\nDONE\n",
+    "sha256": "62ffecdf5a7986126a4cf53eeaf30e908b79117f6c82d7309c94ec8480eb8db8",
+    "initialized": 1559,
+    "writable": 2096,
+    "reserved": 2048,
+    "areas": [
+      {
+        "name": "MSP",
+        "low": 536877056,
+        "high": 536879104,
+        "required": 132,
+        "capacity": 2048,
+        "margin": 1916
+      },
+      {
+        "name": "task0",
+        "low": 536870960,
+        "high": 536871984,
+        "required": 124,
+        "capacity": 1024,
+        "margin": 900
+      },
+      {
+        "name": "task1",
+        "low": 536871984,
+        "high": 536873008,
+        "required": 124,
+        "capacity": 1024,
+        "margin": 900
+      }
+    ],
+    "indirect": {
+      "0x3f6": [
+        "_ZN13tt_foundation6rotate"
+      ],
+      "0x2d6": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x2e4": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 15,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "ia32-standard": {
+    "package": "custom",
+    "arch": "ia32",
+    "config": "model = \"threads\"\ntimer = true\nfeatures = [\"standard\"]\n",
+    "lines": {
+      "package": "custom",
+      "limit": "100",
+      "rust": "82",
+      "cargo": "13",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cc98d865080d46b6db538e0057cf004180fead01429d3906d39b067cd95487a1",
+    "independent_check": "cargo check --offline --target i686-unknown-linux-gnu --features tt-foundation/ia32,standard,tt-foundation/timer",
+    "build": "python -B sdk/kit.py downstream/custom --platform ia32 -o downstream/custom/ia32-standard.elf",
+    "deadline": "25 s guest, 45 s host",
+    "expected": "A1 TICK B1 A2 B2 DONE",
+    "actual": "A1\nTICK\nB1\nA2\nB2\nDONE\n",
+    "sha256": "30d10a77f14a31fcf88766dd6b336ec30c9c433f52208bc838c5cce21cfff41b",
+    "initialized": 2782,
+    "writable": 35052,
+    "reserved": 8192,
+    "areas": [
+      {
+        "name": "bootstrap",
+        "low": 1053552,
+        "high": 1057648,
+        "required": 112,
+        "capacity": 4096,
+        "margin": 3984
+      },
+      {
+        "name": "kernel",
+        "low": 1069936,
+        "high": 1078128,
+        "required": 144,
+        "capacity": 8192,
+        "margin": 8048
+      },
+      {
+        "name": "task0",
+        "low": 1078128,
+        "high": 1082224,
+        "required": 140,
+        "capacity": 4096,
+        "margin": 3956
+      },
+      {
+        "name": "task1",
+        "low": 1082224,
+        "high": 1086320,
+        "required": 140,
+        "capacity": 4096,
+        "margin": 3956
+      }
+    ],
+    "indirect": {
+      "0x10072a": [
+        "_ZN13tt_foundation6rotate"
+      ],
+      "0x1005b3": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x1005ca": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 17,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "arm-pool": {
+    "package": "custom",
+    "arch": "arm",
+    "config": "model = \"threads\"\ntimer = true\nfeatures = [\"pool\"]\n",
+    "lines": {
+      "package": "custom",
+      "limit": "100",
+      "rust": "82",
+      "cargo": "13",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cc98d865080d46b6db538e0057cf004180fead01429d3906d39b067cd95487a1",
+    "independent_check": "cargo check --offline --target thumbv7m-none-eabi --features tt-foundation/lm3s811,pool,tt-foundation/timer",
+    "build": "python -B sdk/kit.py downstream/custom --platform arm -o downstream/custom/arm-pool.elf",
+    "deadline": "240 polls x 50 ms",
+    "expected": "A1 HIGH TICK A2 B1 B2 DONE",
+    "actual": "A1\nHIGH\nTICK\nA2\nB1\nB2\nDONE\n",
+    "sha256": "ded705cde7ee1facdfbfd88ebe93d5a1e86e36190a6e9e33e8ba94e45eb214f0",
+    "initialized": 2774,
+    "writable": 2096,
+    "reserved": 2048,
+    "areas": [
+      {
+        "name": "MSP",
+        "low": 536877056,
+        "high": 536879104,
+        "required": 156,
+        "capacity": 2048,
+        "margin": 1892
+      },
+      {
+        "name": "task0",
+        "low": 536870960,
+        "high": 536871984,
+        "required": 272,
+        "capacity": 1024,
+        "margin": 752
+      },
+      {
+        "name": "task1",
+        "low": 536871984,
+        "high": 536873008,
+        "required": 272,
+        "capacity": 1024,
+        "margin": 752
+      }
+    ],
+    "indirect": {
+      "0x562": [
+        "_ZN13tt_foundation6rotate",
+        "_ZN6client6choose"
+      ],
+      "0x440": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x44e": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 20,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "ia32-pool": {
+    "package": "custom",
+    "arch": "ia32",
+    "config": "model = \"threads\"\ntimer = true\nfeatures = [\"pool\"]\n",
+    "lines": {
+      "package": "custom",
+      "limit": "100",
+      "rust": "82",
+      "cargo": "13",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cc98d865080d46b6db538e0057cf004180fead01429d3906d39b067cd95487a1",
+    "independent_check": "cargo check --offline --target i686-unknown-linux-gnu --features tt-foundation/ia32,pool,tt-foundation/timer",
+    "build": "python -B sdk/kit.py downstream/custom --platform ia32 -o downstream/custom/ia32-pool.elf",
+    "deadline": "25 s guest, 45 s host",
+    "expected": "A1 HIGH TICK A2 B1 B2 DONE",
+    "actual": "A1\nHIGH\nTICK\nA2\nB1\nB2\nDONE\n",
+    "sha256": "9ade50d8d38b80d24e7b0ee9e217159d5f1f0e84d5507586f593145262cd91df",
+    "initialized": 7392,
+    "writable": 35052,
+    "reserved": 8192,
+    "areas": [
+      {
+        "name": "bootstrap",
+        "low": 1058160,
+        "high": 1062256,
+        "required": 144,
+        "capacity": 4096,
+        "margin": 3952
+      },
+      {
+        "name": "kernel",
+        "low": 1074544,
+        "high": 1082736,
+        "required": 192,
+        "capacity": 8192,
+        "margin": 8000
+      },
+      {
+        "name": "task0",
+        "low": 1082736,
+        "high": 1086832,
+        "required": 332,
+        "capacity": 4096,
+        "margin": 3764
+      },
+      {
+        "name": "task1",
+        "low": 1086832,
+        "high": 1090928,
+        "required": 332,
+        "capacity": 4096,
+        "margin": 3764
+      }
+    ],
+    "indirect": {
+      "0x101696": [
+        "_ZN13tt_foundation6rotate",
+        "_ZN6client6choose"
+      ],
+      "0x101518": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x10152f": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 22,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "arm-first": {
+    "package": "custom",
+    "arch": "arm",
+    "config": "model = \"threads\"\ntimer = true\nfeatures = [\"pool\", \"first\"]\n",
+    "lines": {
+      "package": "custom",
+      "limit": "100",
+      "rust": "82",
+      "cargo": "13",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cc98d865080d46b6db538e0057cf004180fead01429d3906d39b067cd95487a1",
+    "independent_check": "cargo check --offline --target thumbv7m-none-eabi --features tt-foundation/lm3s811,pool,first,tt-foundation/timer",
+    "build": "python -B sdk/kit.py downstream/custom --platform arm -o downstream/custom/arm-first.elf",
+    "deadline": "240 polls x 50 ms",
+    "expected": "A1 LOW TICK A2 B1 B2 DONE",
+    "actual": "A1\nLOW\nTICK\nA2\nB1\nB2\nDONE\n",
+    "sha256": "ac545afb0e8d971f2bf3d99c337f01c06bc919735fe677521ac228d70690e567",
+    "initialized": 2794,
+    "writable": 2096,
+    "reserved": 2048,
+    "areas": [
+      {
+        "name": "MSP",
+        "low": 536877056,
+        "high": 536879104,
+        "required": 156,
+        "capacity": 2048,
+        "margin": 1892
+      },
+      {
+        "name": "task0",
+        "low": 536870960,
+        "high": 536871984,
+        "required": 272,
+        "capacity": 1024,
+        "margin": 752
+      },
+      {
+        "name": "task1",
+        "low": 536871984,
+        "high": 536873008,
+        "required": 272,
+        "capacity": 1024,
+        "margin": 752
+      }
+    ],
+    "indirect": {
+      "0x576": [
+        "_ZN13tt_foundation6rotate",
+        "_ZN6client6choose"
+      ],
+      "0x454": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x462": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 20,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  },
+  "ia32-first": {
+    "package": "custom",
+    "arch": "ia32",
+    "config": "model = \"threads\"\ntimer = true\nfeatures = [\"pool\", \"first\"]\n",
+    "lines": {
+      "package": "custom",
+      "limit": "100",
+      "rust": "82",
+      "cargo": "13",
+      "system": "3",
+      "build_rs": "0"
+    },
+    "source_sha256": "cc98d865080d46b6db538e0057cf004180fead01429d3906d39b067cd95487a1",
+    "independent_check": "cargo check --offline --target i686-unknown-linux-gnu --features tt-foundation/ia32,pool,first,tt-foundation/timer",
+    "build": "python -B sdk/kit.py downstream/custom --platform ia32 -o downstream/custom/ia32-first.elf",
+    "deadline": "25 s guest, 45 s host",
+    "expected": "A1 LOW TICK A2 B1 B2 DONE",
+    "actual": "A1\nLOW\nTICK\nA2\nB1\nB2\nDONE\n",
+    "sha256": "a66aa0e4caa312545faa549f7a7651bd9bd62a9bf7c18f10ebc48a1dd9bde411",
+    "initialized": 7392,
+    "writable": 35052,
+    "reserved": 8192,
+    "areas": [
+      {
+        "name": "bootstrap",
+        "low": 1058160,
+        "high": 1062256,
+        "required": 144,
+        "capacity": 4096,
+        "margin": 3952
+      },
+      {
+        "name": "kernel",
+        "low": 1074544,
+        "high": 1082736,
+        "required": 192,
+        "capacity": 8192,
+        "margin": 8000
+      },
+      {
+        "name": "task0",
+        "low": 1082736,
+        "high": 1086832,
+        "required": 332,
+        "capacity": 4096,
+        "margin": 3764
+      },
+      {
+        "name": "task1",
+        "low": 1086832,
+        "high": 1090928,
+        "required": 332,
+        "capacity": 4096,
+        "margin": 3764
+      }
+    ],
+    "indirect": {
+      "0x101696": [
+        "_ZN13tt_foundation6rotate",
+        "_ZN6client6choose"
+      ],
+      "0x101518": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ],
+      "0x10152f": [
+        "_ZN6client1a",
+        "_ZN6client1b"
+      ]
+    },
+    "graph_nodes": 22,
+    "functionality": true,
+    "admission": true,
+    "line_limit": true
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "context-rejections": {
+    "forge": "E0423",
+    "write_sp": "E0609",
+    "saved_frame": "E0603",
+    "raw_entry": "E0308",
+    "return_address": "E0599",
+    "stale": "lifetime may not live long enough"
+  },
+  "grant-rejections": {
+    "double release": [
+      "E0382"
+    ],
+    "forged": [
+      "E0616"
+    ],
+    "foreign": [
+      "E0521",
+      "E0521"
+    ],
+    "borrowed": [
+      "E0499"
+    ],
+    "copied": [
+      "E0599"
+    ]
+  },
+  "rejections": [
+    [
+      "unsafe",
+      "usage of an `unsafe` block"
+    ],
+    [
+      "native",
+      "client not reviewed for linking"
+    ],
+    [
+      "private",
+      "E0603"
+    ],
+    [
+      "cap",
+      "E0451"
+    ],
+    [
+      "dep",
+      "E0463"
+    ],
+    [
+      "send",
+      "E0277"
+    ],
+    [
+      "sync",
+      "E0277"
+    ],
+    [
+      "relax",
+      "E0453"
+    ],
+    [
+      "link",
+      "link_section"
+    ],
+    [
+      "symbol",
+      "no_mangle"
+    ]
+  ],
+  "sdk": [
+    [
+      "arm",
+      "mandatory"
+    ],
+    [
+      "arm",
+      "mandatory"
+    ],
+    [
+      "arm",
+      "placement requires pool"
+    ],
+    [
+      "arm",
+      "wait_tick"
+    ],
+    [
+      "arm",
+      "unsafe"
+    ],
+    [
+      "arm",
+      "client not reviewed"
+    ],
+    [
+      "ia32",
+      "mandatory"
+    ],
+    [
+      "ia32",
+      "mandatory"
+    ],
+    [
+      "ia32",
+      "placement requires pool"
+    ],
+    [
+      "ia32",
+      "wait_tick"
+    ],
+    [
+      "ia32",
+      "unsafe"
+    ],
+    [
+      "ia32",
+      "client not reviewed"
+    ]
+  ]
+}

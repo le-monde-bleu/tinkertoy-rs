@@ -1,0 +1,530 @@
+[
+  {
+    "role": "pipeline",
+    "arch": "arm",
+    "policy": "multi",
+    "queue": "shift",
+    "config": {
+      "role": "pipeline",
+      "registry": "sparse",
+      "controller": "fixed",
+      "scheduler": "multi",
+      "queue": "shift",
+      "pool": "bitmap"
+    },
+    "expected": "2a",
+    "observed": "2a",
+    "sizes": [
+      13829,
+      96,
+      104,
+      504
+    ],
+    "sha256": "0f89028a35172449e592c44aa82b21a640fb7885f8c5d773bc6b900f07d5aeb8"
+  },
+  {
+    "role": "pipeline",
+    "arch": "arm",
+    "policy": "multi",
+    "queue": "circular",
+    "config": {
+      "role": "pipeline",
+      "registry": "sparse",
+      "controller": "fixed",
+      "scheduler": "multi",
+      "queue": "circular",
+      "pool": "bitmap"
+    },
+    "expected": "2a",
+    "observed": "2a",
+    "sizes": [
+      13821,
+      96,
+      104,
+      504
+    ],
+    "sha256": "7afdf6b7c8396d7c610b6f04be2f4c412e70846c87b43c4f92e6e61aa67e83c8"
+  },
+  {
+    "role": "pipeline",
+    "arch": "arm",
+    "policy": "scan",
+    "queue": "shift",
+    "config": {
+      "role": "pipeline",
+      "registry": "sparse",
+      "controller": "fixed",
+      "scheduler": "scan",
+      "queue": "shift",
+      "pool": "bitmap"
+    },
+    "expected": "2a",
+    "observed": "2a",
+    "sizes": [
+      12849,
+      96,
+      104,
+      288
+    ],
+    "sha256": "7ce15d9619a259c328a4abfeec9eaa829fe8c0100ffffb1aa256bf736fd10343"
+  },
+  {
+    "role": "pipeline",
+    "arch": "arm",
+    "policy": "scan",
+    "queue": "circular",
+    "config": {
+      "role": "pipeline",
+      "registry": "sparse",
+      "controller": "fixed",
+      "scheduler": "scan",
+      "queue": "circular",
+      "pool": "bitmap"
+    },
+    "expected": "2a",
+    "observed": "2a",
+    "sizes": [
+      12821,
+      96,
+      104,
+      288
+    ],
+    "sha256": "ebe144bc3eac3cf9d805a8eff1987a936628fef8663544900acc49159b5df09f"
+  },
+  {
+    "role": "pipeline",
+    "arch": "ia32",
+    "policy": "multi",
+    "queue": "shift",
+    "config": {
+      "role": "pipeline",
+      "registry": "sparse",
+      "controller": "fixed",
+      "scheduler": "multi",
+      "queue": "shift",
+      "pool": "bitmap"
+    },
+    "expected": "2a",
+    "observed": "2a",
+    "sizes": [
+      13153,
+      44021,
+      "",
+      ""
+    ],
+    "sha256": "aa9c38b8bcfd40b9a33a182b2cf073002de34113c3c1c1dcaa7a73cc073214ea"
+  },
+  {
+    "role": "pipeline",
+    "arch": "ia32",
+    "policy": "multi",
+    "queue": "circular",
+    "config": {
+      "role": "pipeline",
+      "registry": "sparse",
+      "controller": "fixed",
+      "scheduler": "multi",
+      "queue": "circular",
+      "pool": "bitmap"
+    },
+    "expected": "2a",
+    "observed": "2a",
+    "sizes": [
+      13321,
+      44181,
+      "",
+      ""
+    ],
+    "sha256": "bcee0ae2d234a31b28c9135a932bf5243ba8db383ab153aefa8d411ed7de9322"
+  },
+  {
+    "role": "pipeline",
+    "arch": "ia32",
+    "policy": "scan",
+    "queue": "shift",
+    "config": {
+      "role": "pipeline",
+      "registry": "sparse",
+      "controller": "fixed",
+      "scheduler": "scan",
+      "queue": "shift",
+      "pool": "bitmap"
+    },
+    "expected": "2a",
+    "observed": "2a",
+    "sizes": [
+      12165,
+      43025,
+      "",
+      ""
+    ],
+    "sha256": "74ed95bd138fa75487bb7d4da35ac5aee831224e1e2d0373257a823e66e61211"
+  },
+  {
+    "role": "pipeline",
+    "arch": "ia32",
+    "policy": "scan",
+    "queue": "circular",
+    "config": {
+      "role": "pipeline",
+      "registry": "sparse",
+      "controller": "fixed",
+      "scheduler": "scan",
+      "queue": "circular",
+      "pool": "bitmap"
+    },
+    "expected": "2a",
+    "observed": "2a",
+    "sizes": [
+      12333,
+      43201,
+      "",
+      ""
+    ],
+    "sha256": "898ea9265f26d7d73b4b27318b4467141ef708096354dcab733ec277847c798f"
+  },
+  {
+    "role": "lifecycle",
+    "arch": "arm",
+    "policy": "round_robin",
+    "queue": "lazy",
+    "config": {
+      "role": "lifecycle",
+      "memory": {
+        "heap": "none",
+        "allocator": "free_list",
+        "alignment": "constant",
+        "align_bytes": 8
+      },
+      "scheduler": {
+        "levels": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "policy": "round_robin",
+        "preempt": true,
+        "create": "higher",
+        "wake": "balance",
+        "priority": "keep",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "quantum": 2
+      },
+      "lifecycle": {
+        "properties": "packed",
+        "initializer": "checked",
+        "finalizer": "count",
+        "exit": "terminate"
+      }
+    },
+    "expected": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+    "observed": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+    "sizes": [
+      11450,
+      344,
+      1004,
+      128
+    ],
+    "sha256": "ab6db9ce0da690ddd0723bdeda915fec8d3f34ce19562249c9d6f662512ca3e5"
+  },
+  {
+    "role": "lifecycle",
+    "arch": "arm",
+    "policy": "round_robin",
+    "queue": "linked",
+    "config": {
+      "role": "lifecycle",
+      "memory": {
+        "heap": "none",
+        "allocator": "free_list",
+        "alignment": "constant",
+        "align_bytes": 8
+      },
+      "scheduler": {
+        "levels": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "policy": "round_robin",
+        "preempt": true,
+        "create": "higher",
+        "wake": "balance",
+        "priority": "keep",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "quantum": 2
+      },
+      "lifecycle": {
+        "properties": "packed",
+        "initializer": "checked",
+        "finalizer": "count",
+        "exit": "terminate"
+      }
+    },
+    "expected": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+    "observed": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+    "sizes": [
+      11302,
+      336,
+      956,
+      128
+    ],
+    "sha256": "e0c748288cc14b001ecb0a28752c4d9b42ca2cf13ce3bf090cc0a7856acfba35"
+  },
+  {
+    "role": "lifecycle",
+    "arch": "arm",
+    "policy": "feedback",
+    "queue": "lazy",
+    "config": {
+      "role": "lifecycle",
+      "memory": {
+        "heap": "none",
+        "allocator": "free_list",
+        "alignment": "constant",
+        "align_bytes": 8
+      },
+      "scheduler": {
+        "levels": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "policy": "feedback",
+        "preempt": true,
+        "create": "higher",
+        "wake": "balance",
+        "priority": "keep",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "quantum": 2
+      },
+      "lifecycle": {
+        "properties": "packed",
+        "initializer": "checked",
+        "finalizer": "count",
+        "exit": "terminate"
+      }
+    },
+    "expected": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n",
+    "observed": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n",
+    "sizes": [
+      11466,
+      344,
+      1004,
+      128
+    ],
+    "sha256": "229ea71596978ea2cdf89db7ada63a85f7245a67cb56decadf70269dbb95d695"
+  },
+  {
+    "role": "lifecycle",
+    "arch": "arm",
+    "policy": "feedback",
+    "queue": "linked",
+    "config": {
+      "role": "lifecycle",
+      "memory": {
+        "heap": "none",
+        "allocator": "free_list",
+        "alignment": "constant",
+        "align_bytes": 8
+      },
+      "scheduler": {
+        "levels": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "policy": "feedback",
+        "preempt": true,
+        "create": "higher",
+        "wake": "balance",
+        "priority": "keep",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "quantum": 2
+      },
+      "lifecycle": {
+        "properties": "packed",
+        "initializer": "checked",
+        "finalizer": "count",
+        "exit": "terminate"
+      }
+    },
+    "expected": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n",
+    "observed": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n",
+    "sizes": [
+      11318,
+      336,
+      956,
+      128
+    ],
+    "sha256": "f5bc3caa618f41dc3ec73e49d54a34f5395f2ad8280484390b86663d02eb4d0f"
+  },
+  {
+    "role": "lifecycle",
+    "arch": "ia32",
+    "policy": "round_robin",
+    "queue": "lazy",
+    "config": {
+      "role": "lifecycle",
+      "memory": {
+        "heap": "none",
+        "allocator": "free_list",
+        "alignment": "constant",
+        "align_bytes": 8
+      },
+      "scheduler": {
+        "levels": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "policy": "round_robin",
+        "preempt": true,
+        "create": "higher",
+        "wake": "balance",
+        "priority": "keep",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "quantum": 2
+      },
+      "lifecycle": {
+        "properties": "packed",
+        "initializer": "checked",
+        "finalizer": "count",
+        "exit": "terminate"
+      }
+    },
+    "expected": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+    "observed": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+    "sizes": [
+      17989,
+      61473,
+      "",
+      ""
+    ],
+    "sha256": "4d399f0f1a894d43743b4385aa7b3ed08695d01b42612b12d7b6a3288d73aa7a"
+  },
+  {
+    "role": "lifecycle",
+    "arch": "ia32",
+    "policy": "round_robin",
+    "queue": "linked",
+    "config": {
+      "role": "lifecycle",
+      "memory": {
+        "heap": "none",
+        "allocator": "free_list",
+        "alignment": "constant",
+        "align_bytes": 8
+      },
+      "scheduler": {
+        "levels": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "policy": "round_robin",
+        "preempt": true,
+        "create": "higher",
+        "wake": "balance",
+        "priority": "keep",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "quantum": 2
+      },
+      "lifecycle": {
+        "properties": "packed",
+        "initializer": "checked",
+        "finalizer": "count",
+        "exit": "terminate"
+      }
+    },
+    "expected": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+    "observed": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+    "sizes": [
+      17621,
+      61097,
+      "",
+      ""
+    ],
+    "sha256": "7591425d751e1e84446ba84957e17f72df1732c38c89ae011cc7643475a362c3"
+  },
+  {
+    "role": "lifecycle",
+    "arch": "ia32",
+    "policy": "feedback",
+    "queue": "lazy",
+    "config": {
+      "role": "lifecycle",
+      "memory": {
+        "heap": "none",
+        "allocator": "free_list",
+        "alignment": "constant",
+        "align_bytes": 8
+      },
+      "scheduler": {
+        "levels": 2,
+        "queue": "lazy",
+        "retention": "drop",
+        "policy": "feedback",
+        "preempt": true,
+        "create": "higher",
+        "wake": "balance",
+        "priority": "keep",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "quantum": 2
+      },
+      "lifecycle": {
+        "properties": "packed",
+        "initializer": "checked",
+        "finalizer": "count",
+        "exit": "terminate"
+      }
+    },
+    "expected": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n",
+    "observed": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n",
+    "sizes": [
+      18021,
+      61505,
+      "",
+      ""
+    ],
+    "sha256": "046324969b5ece1b64e5d9eef71087a8a578ce7ca40d89b2a2cd05f0ca0b4663"
+  },
+  {
+    "role": "lifecycle",
+    "arch": "ia32",
+    "policy": "feedback",
+    "queue": "linked",
+    "config": {
+      "role": "lifecycle",
+      "memory": {
+        "heap": "none",
+        "allocator": "free_list",
+        "alignment": "constant",
+        "align_bytes": 8
+      },
+      "scheduler": {
+        "levels": 2,
+        "queue": "linked",
+        "retention": "drop",
+        "policy": "feedback",
+        "preempt": true,
+        "create": "higher",
+        "wake": "balance",
+        "priority": "keep",
+        "self_priority": "balance",
+        "tick": "countdown",
+        "quantum": 2
+      },
+      "lifecycle": {
+        "properties": "packed",
+        "initializer": "checked",
+        "finalizer": "count",
+        "exit": "terminate"
+      }
+    },
+    "expected": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n",
+    "observed": "SCTW*SCTW*SCTW*SCTW*SCTW*SCTW*PASS\n",
+    "sizes": [
+      17653,
+      61129,
+      "",
+      ""
+    ],
+    "sha256": "e84d7c39e83f4ae94abb5588356ce48c1d7e821b599f449f22e311192463a8e0"
+  }
+]
