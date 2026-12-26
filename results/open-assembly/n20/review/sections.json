@@ -1,0 +1,458 @@
+{
+  "arm-lazy-buddy": {
+    "approved": "8ebaf196bb8678566a3038c53fc1d490f99edca8879ca68b0dc6a6ef50393d05",
+    "candidate": "10da9b6c0d228e1fded641f92d377336a404652736a914aa8955c69469872239",
+    "sections": {
+      ".ARM.attributes": {
+        "after": "1c38993170d2b3516a15b90655a9e143b8d1c316156d1289ea3e46d0cd977af9",
+        "before": "1c38993170d2b3516a15b90655a9e143b8d1c316156d1289ea3e46d0cd977af9",
+        "new_bytes": 48,
+        "old_bytes": 48
+      },
+      ".bss": {
+        "after": "d3df611a0ed2e328b050d285287637c60643ba96ec09e4aaefaad7f2cd114b77",
+        "before": "d3df611a0ed2e328b050d285287637c60643ba96ec09e4aaefaad7f2cd114b77",
+        "new_bytes": 360,
+        "old_bytes": 360
+      },
+      ".comment": {
+        "after": "038effb8099d449c131e135693206ecaf1dcb947371da85dfc282b37d486e4c0",
+        "before": "038effb8099d449c131e135693206ecaf1dcb947371da85dfc282b37d486e4c0",
+        "new_bytes": 153,
+        "old_bytes": 153
+      },
+      ".data": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "new_bytes": 0,
+        "old_bytes": 0
+      },
+      ".shstrtab": {
+        "after": "2e4443e4973070403b8d6ebef443b324d5ed85c81fc1e43c1c6e48e0bfbd9914",
+        "before": "2e4443e4973070403b8d6ebef443b324d5ed85c81fc1e43c1c6e48e0bfbd9914",
+        "new_bytes": 86,
+        "old_bytes": 86
+      },
+      ".stacks": {
+        "after": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+        "before": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+        "new_bytes": 4160,
+        "old_bytes": 4160
+      },
+      ".strtab": {
+        "after": "aa24e52278dc11fd1284ff3f9c8ef6933cd7f7c45295730d342fb1b1fe4c4fea",
+        "before": "2e7eeeaa64e2ad66eb77c8cccbf5f8b012b5238fbf7039096744debaf1133f12",
+        "new_bytes": 5203,
+        "old_bytes": 5203
+      },
+      ".symtab": {
+        "after": "ca4aaa1d336014e00673967ad1f863250cae0eeec66411c4d861ccd45856e51f",
+        "before": "ca4aaa1d336014e00673967ad1f863250cae0eeec66411c4d861ccd45856e51f",
+        "new_bytes": 2528,
+        "old_bytes": 2528
+      },
+      ".text": {
+        "after": "addfaca9f8d97bb8c852c75be5a06f6579f2750ba0d23f7c76c12b813e9106ee",
+        "before": "addfaca9f8d97bb8c852c75be5a06f6579f2750ba0d23f7c76c12b813e9106ee",
+        "new_bytes": 10590,
+        "old_bytes": 10590
+      },
+      ".vectors": {
+        "after": "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6",
+        "before": "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6",
+        "new_bytes": 92,
+        "old_bytes": 92
+      }
+    }
+  },
+  "arm-lazy-free_list": {
+    "approved": "0ca974b407314b355042521648a9fa979f8fa820e596078247c0628d4c8b6b08",
+    "candidate": "b55d5cc2d1dfeff1be34c6e94441781faf0278889bd0be2be4130765be06ccd1",
+    "sections": {
+      ".ARM.attributes": {
+        "after": "1c38993170d2b3516a15b90655a9e143b8d1c316156d1289ea3e46d0cd977af9",
+        "before": "1c38993170d2b3516a15b90655a9e143b8d1c316156d1289ea3e46d0cd977af9",
+        "new_bytes": 48,
+        "old_bytes": 48
+      },
+      ".bss": {
+        "after": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+        "before": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+        "new_bytes": 384,
+        "old_bytes": 384
+      },
+      ".comment": {
+        "after": "038effb8099d449c131e135693206ecaf1dcb947371da85dfc282b37d486e4c0",
+        "before": "038effb8099d449c131e135693206ecaf1dcb947371da85dfc282b37d486e4c0",
+        "new_bytes": 153,
+        "old_bytes": 153
+      },
+      ".data": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "new_bytes": 0,
+        "old_bytes": 0
+      },
+      ".shstrtab": {
+        "after": "2e4443e4973070403b8d6ebef443b324d5ed85c81fc1e43c1c6e48e0bfbd9914",
+        "before": "2e4443e4973070403b8d6ebef443b324d5ed85c81fc1e43c1c6e48e0bfbd9914",
+        "new_bytes": 86,
+        "old_bytes": 86
+      },
+      ".stacks": {
+        "after": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+        "before": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+        "new_bytes": 4160,
+        "old_bytes": 4160
+      },
+      ".strtab": {
+        "after": "567ce6082c9a624574a7d30fdb61266a232338e894dbced17c7041b3247f1b3c",
+        "before": "dceb155c5b8e898fdbdb98cf87f68b9b11479351ff70e258bd270ac4e251af19",
+        "new_bytes": 5203,
+        "old_bytes": 5203
+      },
+      ".symtab": {
+        "after": "7578edbeabe75a13c65682ef07e48cd3d8510472e1db6413f30bfad4da2a9d38",
+        "before": "81e04b481d43a6783b1d9c64e1516fc03d960c51e8718015d9cd3faf0ea9efcc",
+        "new_bytes": 2528,
+        "old_bytes": 2528
+      },
+      ".text": {
+        "after": "657cc7d48d55fe945fc5520606f8ca142c8435c9d3118d7ee5b467b7812ed55b",
+        "before": "270a16489e2a42c1d9a80e1b205a5a7bd6c8a2fecbed9d3be506f7b28760673f",
+        "new_bytes": 10346,
+        "old_bytes": 10346
+      },
+      ".vectors": {
+        "after": "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6",
+        "before": "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6",
+        "new_bytes": 92,
+        "old_bytes": 92
+      }
+    }
+  },
+  "arm-lazy-free_list-kill": {
+    "approved": "35da2d143758868760c25f4ca1939a988d7ca0e018f298b421477f47320272b6",
+    "candidate": "e3d0bd17852481844ebe76612a541bd7f139e5d6264701314234abf4099d20d3",
+    "sections": {
+      ".ARM.attributes": {
+        "after": "1c38993170d2b3516a15b90655a9e143b8d1c316156d1289ea3e46d0cd977af9",
+        "before": "1c38993170d2b3516a15b90655a9e143b8d1c316156d1289ea3e46d0cd977af9",
+        "new_bytes": 48,
+        "old_bytes": 48
+      },
+      ".bss": {
+        "after": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+        "before": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+        "new_bytes": 384,
+        "old_bytes": 384
+      },
+      ".comment": {
+        "after": "038effb8099d449c131e135693206ecaf1dcb947371da85dfc282b37d486e4c0",
+        "before": "038effb8099d449c131e135693206ecaf1dcb947371da85dfc282b37d486e4c0",
+        "new_bytes": 153,
+        "old_bytes": 153
+      },
+      ".data": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "new_bytes": 0,
+        "old_bytes": 0
+      },
+      ".shstrtab": {
+        "after": "2e4443e4973070403b8d6ebef443b324d5ed85c81fc1e43c1c6e48e0bfbd9914",
+        "before": "2e4443e4973070403b8d6ebef443b324d5ed85c81fc1e43c1c6e48e0bfbd9914",
+        "new_bytes": 86,
+        "old_bytes": 86
+      },
+      ".stacks": {
+        "after": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+        "before": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+        "new_bytes": 4160,
+        "old_bytes": 4160
+      },
+      ".strtab": {
+        "after": "61a3953d4d69625d651eb57922e461e26bc1f486955e2e3b6fff81e78c239ed0",
+        "before": "a717f636f4942a82e12392f1b25f5a75926895f9a4765e3e7ac16544bf04c683",
+        "new_bytes": 5203,
+        "old_bytes": 5203
+      },
+      ".symtab": {
+        "after": "f3b6fca00575f38f52c8a7f284892b98ad52e1065118d2e79a14ec27f41f7475",
+        "before": "4b2356f8c84acc46c01f579928c72951239ecf528c586c91882668fb347eff83",
+        "new_bytes": 2528,
+        "old_bytes": 2528
+      },
+      ".text": {
+        "after": "0b33a014fb968e695b24f118cc8fedd4a31646f66fa70bdffaa92d6e8665eda8",
+        "before": "bb2e4eec99cf8e1698d102e59bed2a981ac763dad4150dce1ae82164bd183867",
+        "new_bytes": 10382,
+        "old_bytes": 10382
+      },
+      ".vectors": {
+        "after": "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6",
+        "before": "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6",
+        "new_bytes": 92,
+        "old_bytes": 92
+      }
+    }
+  },
+  "arm-linked-free_list": {
+    "approved": "e7dd702a346b73acf4de77983a7d85da196e206b4345180ec2574fbcfd7a5bdf",
+    "candidate": "661bea43a788a18f23adecdec0b366cd1506dc024d434ce9600736385a546931",
+    "sections": {
+      ".ARM.attributes": {
+        "after": "1c38993170d2b3516a15b90655a9e143b8d1c316156d1289ea3e46d0cd977af9",
+        "before": "1c38993170d2b3516a15b90655a9e143b8d1c316156d1289ea3e46d0cd977af9",
+        "new_bytes": 48,
+        "old_bytes": 48
+      },
+      ".bss": {
+        "after": "71818ecc26433c32172dd9a3544657971c7078daa2257da7c3c303e08693cb23",
+        "before": "71818ecc26433c32172dd9a3544657971c7078daa2257da7c3c303e08693cb23",
+        "new_bytes": 368,
+        "old_bytes": 368
+      },
+      ".comment": {
+        "after": "038effb8099d449c131e135693206ecaf1dcb947371da85dfc282b37d486e4c0",
+        "before": "038effb8099d449c131e135693206ecaf1dcb947371da85dfc282b37d486e4c0",
+        "new_bytes": 153,
+        "old_bytes": 153
+      },
+      ".data": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "new_bytes": 0,
+        "old_bytes": 0
+      },
+      ".shstrtab": {
+        "after": "2e4443e4973070403b8d6ebef443b324d5ed85c81fc1e43c1c6e48e0bfbd9914",
+        "before": "2e4443e4973070403b8d6ebef443b324d5ed85c81fc1e43c1c6e48e0bfbd9914",
+        "new_bytes": 86,
+        "old_bytes": 86
+      },
+      ".stacks": {
+        "after": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+        "before": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+        "new_bytes": 4160,
+        "old_bytes": 4160
+      },
+      ".strtab": {
+        "after": "fbd755ba7114498992faf95ea5ce67c720776d8e643411ebad7488939f952067",
+        "before": "f40bcdc0f9f3c4e7320bc2e674445c92e0b3050630eb1bf6312dcc24e0ffd4b3",
+        "new_bytes": 5141,
+        "old_bytes": 5141
+      },
+      ".symtab": {
+        "after": "ae556944ca5937f095321bc5309fac0f5129f4a7f945ada311245f6c29d18a49",
+        "before": "f896635088ac1ff065b9775d2d8c1474a502dbc8ef34b6c977acb692f0528115",
+        "new_bytes": 2496,
+        "old_bytes": 2496
+      },
+      ".text": {
+        "after": "34697cdc1624731fa3c6212356f89d0a754d44eec0ac36b139a91fff0c4f5d16",
+        "before": "655f738f86d939ff5ff5a8cd4c0e6376f6c98323d0d9ed48a47b8d1530043b32",
+        "new_bytes": 10110,
+        "old_bytes": 10110
+      },
+      ".vectors": {
+        "after": "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6",
+        "before": "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6",
+        "new_bytes": 92,
+        "old_bytes": 92
+      }
+    }
+  },
+  "ia32-lazy-buddy": {
+    "approved": "314b34dfbd50f8dd200fd6d7c2c7c0eb21c02d60b874390d5fe0abf9b99d4ad3",
+    "candidate": "14d766a795f39544bf1b89bbda27674466c5dd971c860d1093b9bf274243c846",
+    "sections": {
+      ".bss": {
+        "after": "5904332af72a6dccf0c20d69a91d2ffffc4b8a7f6a885fcaea3a8eb5c10160b9",
+        "before": "5904332af72a6dccf0c20d69a91d2ffffc4b8a7f6a885fcaea3a8eb5c10160b9",
+        "new_bytes": 43492,
+        "old_bytes": 43492
+      },
+      ".data": {
+        "after": "ddec1ec0d240dbcde9c32198952d39ee727fdad13a564fb41b3c667bc7a3dcc2",
+        "before": "ddec1ec0d240dbcde9c32198952d39ee727fdad13a564fb41b3c667bc7a3dcc2",
+        "new_bytes": 60,
+        "old_bytes": 60
+      },
+      ".rodata": {
+        "after": "2db89d4574bff0d5a8680cf652ad4b6299903a76f0662c0b458d6ca1dad5dfb9",
+        "before": "3ff55609b15676944fc11ba91ca37772f1d9df26e8d474b4086a447643ed1ea7",
+        "new_bytes": 3080,
+        "old_bytes": 3080
+      },
+      ".shstrtab": {
+        "after": "6c61e4e7374e46f86d342d9a3e1c58f2859f44423cbe92484da8bc54d1d9507f",
+        "before": "6c61e4e7374e46f86d342d9a3e1c58f2859f44423cbe92484da8bc54d1d9507f",
+        "new_bytes": 52,
+        "old_bytes": 52
+      },
+      ".strtab": {
+        "after": "8aea5d043cdfbecd3b69287b3e655d1406f0a2cf0bc2ba4758f15f585c9dee8f",
+        "before": "f499bd92ecef9547e1e107a1dc84f20dda981a4330ee2bed2dbacbb6b9f2cbb3",
+        "new_bytes": 4072,
+        "old_bytes": 4072
+      },
+      ".symtab": {
+        "after": "000a55fe3b69f4f68d71200f24ab961aad9fad066375939d8f9ffa41b7039b5d",
+        "before": "000a55fe3b69f4f68d71200f24ab961aad9fad066375939d8f9ffa41b7039b5d",
+        "new_bytes": 2016,
+        "old_bytes": 2016
+      },
+      ".text": {
+        "after": "14b486691093a3b7a683d7336f4f162eaeda875e39279a1e646c195eaa07cf06",
+        "before": "66dbe9add4c3455cb3247bf7b22777bd50db496ddb6b9c14e3bbfb0e8e63bec5",
+        "new_bytes": 14013,
+        "old_bytes": 14013
+      }
+    }
+  },
+  "ia32-lazy-free_list": {
+    "approved": "7edac5c9b3a9fb80ae11f5e323ba9f1fb26d03fcefc366e40ea42125a262ad03",
+    "candidate": "924334ba0969d5b76496d980fb4552f40258e34cbc24a4b1f730066f20b7a86a",
+    "sections": {
+      ".bss": {
+        "after": "6766d5bcf90d69555d68f81e8818b4aa517a40a82332b219b269b40d2b430996",
+        "before": "6766d5bcf90d69555d68f81e8818b4aa517a40a82332b219b269b40d2b430996",
+        "new_bytes": 43520,
+        "old_bytes": 43520
+      },
+      ".data": {
+        "after": "406773c6c2b05f5eaf026d403cbb36af767f89d918ffbc72569544422117dc8e",
+        "before": "406773c6c2b05f5eaf026d403cbb36af767f89d918ffbc72569544422117dc8e",
+        "new_bytes": 60,
+        "old_bytes": 60
+      },
+      ".rodata": {
+        "after": "265a2cad32240ef4f68edb7046a9390eaca1b4dfe8c79e5279ef33278da20a0a",
+        "before": "c41f82f0e31dcaedf8082d4ff9f8e949b7ab7a06172a1068efeaf837a711d5ea",
+        "new_bytes": 3004,
+        "old_bytes": 3004
+      },
+      ".shstrtab": {
+        "after": "6c61e4e7374e46f86d342d9a3e1c58f2859f44423cbe92484da8bc54d1d9507f",
+        "before": "6c61e4e7374e46f86d342d9a3e1c58f2859f44423cbe92484da8bc54d1d9507f",
+        "new_bytes": 52,
+        "old_bytes": 52
+      },
+      ".strtab": {
+        "after": "602c910d074023fc262ba7ae1477b440c0b48724e73ec4a1bb046124397aed52",
+        "before": "d50e233692b14badd458c5c9c206a17eefd2333f20fb2d63afe04811b249b2fe",
+        "new_bytes": 3918,
+        "old_bytes": 3918
+      },
+      ".symtab": {
+        "after": "3f04d242d85f20c5a4188836c835e6b10a199a46fd0279007520eda4b0af1c7c",
+        "before": "3f04d242d85f20c5a4188836c835e6b10a199a46fd0279007520eda4b0af1c7c",
+        "new_bytes": 1984,
+        "old_bytes": 1984
+      },
+      ".text": {
+        "after": "2297df94ab3aff66c824008f220836ab5deed71ae8f1ce472cdeca19854d3fbb",
+        "before": "6e0aaf06437d3cb9d30e0c3493c9ad2183aeb2b7d317d700d810eb870d3736ca",
+        "new_bytes": 13581,
+        "old_bytes": 13581
+      }
+    }
+  },
+  "ia32-lazy-free_list-kill": {
+    "approved": "4eecf774e9e893f1b59f2738279499f737041727ae284fb55fa4641a7da6c5b5",
+    "candidate": "88c9f43db3a73b08dbbf3e2ee4dd9cd245d3b71a520ee20c33c8ac6ff5d63834",
+    "sections": {
+      ".bss": {
+        "after": "6766d5bcf90d69555d68f81e8818b4aa517a40a82332b219b269b40d2b430996",
+        "before": "6766d5bcf90d69555d68f81e8818b4aa517a40a82332b219b269b40d2b430996",
+        "new_bytes": 43520,
+        "old_bytes": 43520
+      },
+      ".data": {
+        "after": "e038d7b67de2b913773d3351820109fdbd9d3f28e71b5eba3b27781847d8a2d5",
+        "before": "e038d7b67de2b913773d3351820109fdbd9d3f28e71b5eba3b27781847d8a2d5",
+        "new_bytes": 60,
+        "old_bytes": 60
+      },
+      ".rodata": {
+        "after": "8a6dbb87abca0ead6580c1c3e85316e819813cdde553b54333e0949ec91574af",
+        "before": "550d267c54435778ef55ad2c8717e785d6476b260fdce07703e7d6539a0434fe",
+        "new_bytes": 3020,
+        "old_bytes": 3020
+      },
+      ".shstrtab": {
+        "after": "6c61e4e7374e46f86d342d9a3e1c58f2859f44423cbe92484da8bc54d1d9507f",
+        "before": "6c61e4e7374e46f86d342d9a3e1c58f2859f44423cbe92484da8bc54d1d9507f",
+        "new_bytes": 52,
+        "old_bytes": 52
+      },
+      ".strtab": {
+        "after": "753ed52a94b445b4a4b4628c4e79ca601290a25ceeb1234bb31333e3352c69e7",
+        "before": "e2d86b352181762697acb18c1b31e4b09e99ef0eb0f64b81644cc75707607091",
+        "new_bytes": 4021,
+        "old_bytes": 4021
+      },
+      ".symtab": {
+        "after": "0d5613075bd4257617ff555ccbd44253e6bc1c972033d3f19dab0086d8ab84b0",
+        "before": "0d5613075bd4257617ff555ccbd44253e6bc1c972033d3f19dab0086d8ab84b0",
+        "new_bytes": 2000,
+        "old_bytes": 2000
+      },
+      ".text": {
+        "after": "70ecfcffa1f031fdbc625eac3b617e182c7cd4b55984d0840d0d1a2c424714b7",
+        "before": "739ca65ae16b2d91da32cabf0821248a10a26a8b3003677a11239906851a5734",
+        "new_bytes": 13661,
+        "old_bytes": 13661
+      }
+    }
+  },
+  "ia32-linked-free_list": {
+    "approved": "2d2bfa3b6350d7a6c6c691f7ecb18e9bf5bfcf2071ad3c445be920ffcb89500b",
+    "candidate": "099271b6ad0d49b4b4350aad7b08b42cc56d8b23068b0ab3f018a86dbf9db220",
+    "sections": {
+      ".bss": {
+        "after": "ab0ba987b60d288d38ba85d37776cba4cc67a16137dd5a6fc5072fdb47827b6c",
+        "before": "ab0ba987b60d288d38ba85d37776cba4cc67a16137dd5a6fc5072fdb47827b6c",
+        "new_bytes": 43504,
+        "old_bytes": 43504
+      },
+      ".data": {
+        "after": "20f43100c8c66ce1501c8cdcb41d389a7647a6c189f4c1c27760c55c98486af4",
+        "before": "20f43100c8c66ce1501c8cdcb41d389a7647a6c189f4c1c27760c55c98486af4",
+        "new_bytes": 60,
+        "old_bytes": 60
+      },
+      ".rodata": {
+        "after": "6cdcca6e27793f0a5277f2be4a1d0500a4bdbf2542e380d1bd61240c96bb5512",
+        "before": "48882ab26d5c2f122ab84b66e1225316afd2dce16f5fe0e74ea721198081596f",
+        "new_bytes": 2880,
+        "old_bytes": 2880
+      },
+      ".shstrtab": {
+        "after": "6c61e4e7374e46f86d342d9a3e1c58f2859f44423cbe92484da8bc54d1d9507f",
+        "before": "6c61e4e7374e46f86d342d9a3e1c58f2859f44423cbe92484da8bc54d1d9507f",
+        "new_bytes": 52,
+        "old_bytes": 52
+      },
+      ".strtab": {
+        "after": "d399af6f23cd9e4f08709db335e0eeaaec37f85b40b5fb02900e3d39d1d89674",
+        "before": "4e8a8407197084b374244837f0ed640fd1f38c6ddf5401dc5b20cfd57ea2afe6",
+        "new_bytes": 3859,
+        "old_bytes": 3859
+      },
+      ".symtab": {
+        "after": "2e9a522438aa8f1ef6f0d1f274850abe00f53d9e82eb3b175026eb0668e84df0",
+        "before": "2e9a522438aa8f1ef6f0d1f274850abe00f53d9e82eb3b175026eb0668e84df0",
+        "new_bytes": 1968,
+        "old_bytes": 1968
+      },
+      ".text": {
+        "after": "da6ea047c563d7155b3c7832f7ca805cf29713e5f7d222e110d220a1bac6acf2",
+        "before": "46ea7587fdbf1d9e61732eb54530b65b02227ae9c4208f43b9e6d5bfab7cd804",
+        "new_bytes": 13245,
+        "old_bytes": 13245
+      }
+    }
+  }
+}

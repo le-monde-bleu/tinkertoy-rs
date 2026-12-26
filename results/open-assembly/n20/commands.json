@@ -1,0 +1,107 @@
+{
+  "base": "8facad23ac28fa5ece2712a185f614edd054432f",
+  "env": "$env:PYTHONUTF8=1;$env:PYTHONDONTWRITEBYTECODE=1;$env:CARGO_INCREMENTAL=0;$env:CARGO_NET_OFFLINE='true';",
+  "setupA": "$ErrorActionPreference=\"Stop\"; Set-Location ../tinkertoy-rs-native;../tinkertoy-rs-open/tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-20test -Jobs setup",
+  "setupBD": "$ErrorActionPreference=\"Stop\";$root=$PWD.Path;foreach($n in 'o020','f020'){$p=\"../tinkertoy-rs-$n\";git clone -q --no-checkout --local . $p;if($LASTEXITCODE){throw 'clone'};git -C $p -c core.autocrlf=false checkout -q --detach 8facad2;if($LASTEXITCODE){throw 'checkout'};New-Item -Type Directory \"$p/target/trace\" |Out-Null;Copy-Item target/trace/sp.dll \"$p/target/trace\";foreach($t in '.emu','target/ia32','target/xpack-qemu-arm-9.2.4-1'){New-Item -ItemType Junction -Path \"$p/$t\" -Target \"$root/$t\"|Out-Null};Write-Output $p}",
+  "setupC": "Use detached N10 compatibility tree ../tinkertoy-rs-10work at d2891b4eb07e8e8993f540b08918206f503a6798 with fixed N8 tooling as in N19. For setupA the native checkout provides the existing pinned tools and tar files.",
+  "overlay": [
+    "assembly/src/lib.rs",
+    "assembly/port.rs",
+    "assembly/arm.rs",
+    "assembly/ia32.rs",
+    "assembly/entry.rs",
+    "components/dispatch/entry.rs"
+  ],
+  "legacy": [
+    "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-20test -Jobs arm,plat,host",
+    "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-20test -Jobs cpp,idle,eval,cppEnd,base,uart,attr",
+    "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-20test -Jobs miriAll,migration,newMiri",
+    "foreach($n in 'host','attr','plat','uart'){while(!(Test-Path ../tinkertoy-rs-20test/target/$n.exit)){Start-Sleep 10}};./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-20test -Jobs last"
+  ],
+  "compat": [
+    "$env:N10_R36=(Resolve-Path ../tinkertoy-rs-20test).Path;pwsh -NoProfile -File tools/n6/replay.ps1 checks *> target/o20checks.log; Set-Content target/checks.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o20checks.log -Tail 5;throw 'checks'};pwsh -NoProfile -File tools/n6/replay.ps1 observe *> target/o20obs.log; Set-Content target/obs.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o20obs.log -Tail 5;throw 'obs'};pwsh -NoProfile -File tools/n6/replay.ps1 matrix *> target/o20matrix.log; Set-Content target/matrix.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o20matrix.log -Tail 5;throw 'matrix'};",
+    "$env:N10_R36=(Resolve-Path ../tinkertoy-rs-20test).Path;pwsh -NoProfile -File tools/n6/replay.ps1 native *> target/o20native.log; Set-Content target/native.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o20native.log -Tail 5;throw 'native'};",
+    "$env:N10_R36=(Resolve-Path ../tinkertoy-rs-20test).Path;pwsh -NoProfile -File tools/n7/replay.ps1 *> target/o20down.log; Set-Content target/down.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o20down.log -Tail 5;throw 'down'};pwsh -NoProfile -File tools/n9/test.ps1 *> target/o20n9run.log; Set-Content target/n9run.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o20n9run.log -Tail 5;throw 'n9run'};python -B tools/n9/boot.py *> target/o20n9boot.log; Set-Content target/n9boot.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o20n9boot.log -Tail 5;throw 'n9boot'};"
+  ],
+  "candidate_env": "$env:TT_REPLAY_OUT='results/open-assembly/n14-replay';[IO.Directory]::CreateDirectory(\"$PWD/target/n14\")|Out-Null;[IO.Directory]::CreateDirectory(\"$PWD/$env:TT_REPLAY_OUT\")|Out-Null;$env:TT_CHECK_OUT='results/open-assembly/n14/legacy';$env:N10_R36=(Resolve-Path ../tinkertoy-rs-20test).Path;$env:TT_PROTECTION_OUT='results/open-assembly/n14-full';[IO.Directory]::CreateDirectory(\"$PWD/$env:TT_PROTECTION_OUT\")|Out-Null;",
+  "common": [
+    [
+      "pwsh -NoProfile -File tools/n11/test.ps1",
+      "relay"
+    ],
+    [
+      "python -B tools/n11/images.py arm open",
+      "relayarm"
+    ],
+    [
+      "python -B tools/n11/images.py ia32 open",
+      "relayia32"
+    ],
+    [
+      "python -B tools/n11/prior.py",
+      "prior"
+    ],
+    [
+      "pwsh -NoProfile -File tools/n12/test.ps1",
+      "level"
+    ],
+    [
+      "pwsh -NoProfile -File tools/n12/windows.ps1",
+      "windows"
+    ],
+    [
+      "python -B tools/n12/images.py arm",
+      "levelarm"
+    ],
+    [
+      "python -B tools/n12/images.py ia32",
+      "levelia32"
+    ],
+    [
+      "$c='../tinkertoy-rs-10work/target'; $pin=(Get-Item ../tinkertoy-rs-20test/target/pins36.json).LastWriteTime;while((Get-Item \"$c/n6prioria32.exit\").LastWriteTime -lt $pin){Start-Sleep 10}; if((Get-Content \"$c/n6prioria32.exit\") -ne 0){throw 'ia32'};foreach($a in 'arm','ia32'){ $line=Get-Content \"$c/o20native.log\"|Where-Object {$_.StartsWith(\"$HOME\\N4 $a \")};if(@($line).Count -ne 1){throw $a};Set-Content \"$c/n6prior4$a.log\" $line};python -B tools/n11/path_control.py ../tinkertoy-rs-10work \"$HOME/N4 arm 681377c\" \"$HOME/N4 ia32 a38948a\"",
+      "paths"
+    ],
+    [
+      "python -B tools/n11/collect.py ../tinkertoy-rs-20test ../tinkertoy-rs-10work",
+      "collect"
+    ]
+  ],
+  "n14": {
+    "B": "checker pin recheck same ready matrixarm matrixia32",
+    "D": "contracts fullarm fullia32 reviewarm reviewia32 runarm runia32 driftarm driftia32 stack"
+  },
+  "B": {
+    "common": "relay, paths and collect. Also ran relayarm, relayia32 and prior as baseline controls. Only B supplies non-fixed N12 variants of levelarm and levelia32.",
+    "cases": [
+      "$a='arm';python -B tools/n15/examples.py $a;if($LASTEXITCODE){return};python -B tools/n15/examples.py $a --controls;if($LASTEXITCODE){return}",
+      "$a='ia32';python -B tools/n15/examples.py $a;if($LASTEXITCODE){return};python -B tools/n15/examples.py $a --controls;if($LASTEXITCODE){return}"
+    ],
+    "sections20": "python -B tools/n18/sections.py ../tinkertoy-rs-o017 .",
+    "activity": "python -B tools/n15/examples.py arm --life --defaults;foreach($name in 'activity18','repeat19'){python -B tools/n15/trace.py --paced-thermal *> \"target/$name.log\"; Set-Content \"target/$name.exit\" $LASTEXITCODE; if($LASTEXITCODE){throw $name}; Copy-Item -Recurse results/open-assembly/n15/activity \"target/$name-traces\"}"
+  },
+  "D": {
+    "common": "relayarm relayia32 prior level windows levelarm (fixed) levelia32 (fixed)",
+    "install20": "$lab=\"$HOME/N20-final\";./tools/n15/install.ps1 $lab;if($LASTEXITCODE){throw 'install'};Push-Location \"$lab/client\";try {cargo +nightly-2025-02-01 miri test --frozen -p station-logic -p meter-app -p local-policy --lib *> ../miri-direct.log;if($LASTEXITCODE){throw 'direct'};cargo +nightly-2025-02-01 miri test --frozen -p station-logic -p meter-app -p local-policy --lib --features station-logic/held,station-logic/queue,station-logic/pool,station-logic/stats *> \"../miri-held,queue,pool,stats.log\";if($LASTEXITCODE){throw 'held'}} finally{Pop-Location}",
+    "stations": [
+      "pwsh -NoProfile -File tools/n18/test.ps1",
+      "python -B ../tinkertoy-rs-open/tools/n20/stations.py arm",
+      "python -B ../tinkertoy-rs-open/tools/n20/stations.py ia32",
+      "python -B tools/n18/external.py \"$HOME/N20-final\"",
+      "python -B tools/n18/external.py \"$HOME/N20-final\" --irq",
+      "python -B tools/n18/limits.py"
+    ],
+    "fields": [
+      "$lab=\"$HOME/N20-final\";$a='arm';python -B tools/n15/field.py $lab $a;if($LASTEXITCODE){return};python -B tools/n15/field.py $lab $a --rename",
+      "$lab=\"$HOME/N20-final\";$a='ia32';python -B tools/n15/field.py $lab $a;if($LASTEXITCODE){return};python -B tools/n15/field.py $lab $a --rename"
+    ],
+    "bind20": "foreach($a in 'arm','ia32'){python -B ../tinkertoy-rs-open/tools/n20/binding.py $a}"
+  },
+  "root": {
+    "routes20": "Push-Location examples/n19;try{cargo test --release --frozen --test routes;if($LASTEXITCODE){throw 'host'};cargo +nightly-2025-02-01 miri test --frozen --test routes}finally{Pop-Location}",
+    "isolate20": "python -B tools/n20/isolate.py",
+    "collect": "$env:PYTHONUTF8=1;python -B tools/n20/collect.py ../tinkertoy-rs-o020 ../tinkertoy-rs-f020 \"$HOME/N20-final\"",
+    "record": "python -B tools/n20/verify.py --record",
+    "verify": "python -B tools/n20/verify.py",
+    "recheck20": "python -B tools/n20/recheck.py ../tinkertoy-rs-f019 ../tinkertoy-rs-f020"
+  }
+}

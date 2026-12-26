@@ -1,41 +1,33 @@
-//! A trusted binary target; the application is a separate safe crate.
+//! Minimal cooperative image. The foundation knows neither the application nor its policy.
 #![no_std]
 #![no_main]
-#![deny(unsafe_op_in_unsafe_fn)]
+#![forbid(unsafe_code)]
 #[cfg(not(tt_open))]
 compile_error!("use the startup linker");
-#[cfg(target_arch = "arm")]
-use port::{init, sibling};
-#[path = "port.rs"]
-mod port;
-
 use application::System as Selected;
-use tt_startup::System;
-const TIMER: bool = Selected::TIMER;
-const RX: bool = Selected::RX;
+use tt_startup::{Device, Policy, System, Trap};
 const COUNT: usize = if Selected::WORKER.is_some() { 2 } else { 1 };
-
-const CUSTOM: bool = false;
-const fn size(_: usize) -> usize {
-    port::DEFAULT
-}
-use tinkertoy_rs::task::Request;
-struct Program;
-impl Program {
+struct Cooperative;
+impl Policy<COUNT> for Cooperative {
+    const TIMER: bool = Selected::TIMER;
+    const RX: bool = Selected::RX;
+    const CUSTOM: bool = false;
+    const STACKS: [usize; COUNT] = [tt_startup::DEFAULT; COUNT];
     fn boot() -> Self {
         Self
     }
-    fn dispatch(&mut self, id: usize, request: Request, _: u32) -> (usize, u32) {
-        if request == Request::Service(2) && COUNT == 2 {
+    fn dispatch(&mut self, id: usize, trap: Trap, _: u32) -> (usize, u32) {
+        if trap == Trap::Service(2) && COUNT == 2 {
             (id ^ 1, 0)
         } else {
             (id, u32::MAX)
         }
     }
+    fn main(io: Device) -> ! {
+        Selected::start(io)
+    }
+    fn worker(_: Device) -> ! {
+        Selected::WORKER.unwrap()(tt_startup::pass)
+    }
 }
-fn main_task(io: port::Device) -> ! {
-    Selected::start(io)
-}
-fn other_task(_: port::Device) -> ! {
-    Selected::WORKER.unwrap()(port::pass)
-}
+tt_startup::install!(crate::Cooperative, crate::COUNT);

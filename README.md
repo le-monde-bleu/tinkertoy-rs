@@ -1,5 +1,9 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N20 独立轻量级可信底座
+
+[依赖与测试](docs/open-assembly/N20.md) · [策略接口](assembly/src/lib.rs) · [独立镜像](examples/n20/src/main.rs) · [复现说明](tools/n20/README.md) · [安全不变量](docs/open-assembly/INVARIANTS.md#n20-独立轻量级可信底座)
+
 ## research/open-assembly · N19 通用分派优化
 
 [Flash 归因与复现](docs/open-assembly/N19.md) · [查找差分测试](examples/n19/routes.rs) · [逐配置对照](results/open-assembly/n19/station-comparison.json) · [安全不变量](docs/open-assembly/INVARIANTS.md#n19-通用分派优化)

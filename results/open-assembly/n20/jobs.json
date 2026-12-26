@@ -1,0 +1,313 @@
+{
+  "activity18": {
+    "exit": 0,
+    "lines": 40,
+    "passed": []
+  },
+  "bind20arm": {
+    "exit": 0,
+    "lines": 1,
+    "passed": [
+      "PASS arm foundation change, manual refusal, restoration"
+    ]
+  },
+  "bind20ia32": {
+    "exit": 0,
+    "lines": 1,
+    "passed": [
+      "PASS ia32 foundation change, manual refusal, restoration"
+    ]
+  },
+  "capacity18": {
+    "exit": 0,
+    "lines": 32,
+    "passed": [
+      "test capacity_and_high_initial_bit ... ok",
+      "test high_caller_can_restore_zero_but_cannot_empty_the_set ... ok",
+      "test veto_and_bad_range_commit_nothing ... ok",
+      "test byte_boundaries_match_independent_set ... ok",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test byte_boundaries_match_independent_set ... ok",
+      "test capacity_and_high_initial_bit ... ok",
+      "test high_caller_can_restore_zero_but_cannot_empty_the_set ... ok",
+      "test veto_and_bad_range_commit_nothing ... ok",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.81s"
+    ]
+  },
+  "cases18arm": {
+    "exit": 0,
+    "lines": 152,
+    "passed": []
+  },
+  "cases18ia32": {
+    "exit": 0,
+    "lines": 143,
+    "passed": []
+  },
+  "checker": {
+    "exit": 0,
+    "lines": 56,
+    "passed": [
+      "test graph::ambiguous - should panic ... ok",
+      "test graph::empty - should panic ... ok",
+      "test graph::cyclic - should panic ... ok",
+      "test graph::missing - should panic ... ok",
+      "test target_bound ... ok",
+      "test stale - should panic ... ok",
+      "test policy::conservative ... ok",
+      "test impact::stale_cache ... ok",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test graph::ambiguous - should panic ... ok",
+      "test graph::cyclic - should panic ... ok",
+      "test graph::empty - should panic ... ok",
+      "test graph::missing - should panic ... ok",
+      "test impact::stale_cache ... ok",
+      "test policy::conservative ... ok",
+      "test stale - should panic ... ok",
+      "test target_bound ... ok",
+      "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 70.18s",
+      "clean 0 ",
+      "changed 101 stale source or toolchain",
+      "added 101 stale source or toolchain"
+    ]
+  },
+  "collect": {
+    "exit": 0,
+    "lines": 5,
+    "passed": [
+      "PASS 188 previous images, 59 legacy commands, 46+7 Miri",
+      "PASS N6: 174 boots, 582 obligations, 126 invalidations, 280 unit runs, 8 checker Miri, 112 N5",
+      "PASS 238 candidate mappings, 26 boots, 10 rejected builds, 2 compile failures, 7 Miri tests",
+      "PASS 238 candidate mappings, 26 boots, 10 rejected builds, 2 compile failures, 7 Miri tests",
+      "PASS 836 compatibility source files, 38 completed jobs"
+    ]
+  },
+  "contracts": {
+    "exit": 0,
+    "lines": 16,
+    "passed": []
+  },
+  "controlarm": {
+    "exit": 0,
+    "lines": 186,
+    "passed": []
+  },
+  "controlia32": {
+    "exit": 0,
+    "lines": 124,
+    "passed": []
+  },
+  "driftarm": {
+    "exit": 0,
+    "lines": 0,
+    "passed": []
+  },
+  "driftia32": {
+    "exit": 0,
+    "lines": 0,
+    "passed": []
+  },
+  "field20arm": {
+    "exit": 0,
+    "lines": 20,
+    "passed": []
+  },
+  "field20ia32": {
+    "exit": 0,
+    "lines": 20,
+    "passed": []
+  },
+  "fullarm": {
+    "exit": 0,
+    "lines": 30,
+    "passed": []
+  },
+  "fullia32": {
+    "exit": 0,
+    "lines": 20,
+    "passed": []
+  },
+  "install20": {
+    "exit": 0,
+    "lines": 1,
+    "passed": []
+  },
+  "irq18": {
+    "exit": 0,
+    "lines": 3,
+    "passed": []
+  },
+  "isolate20": {
+    "exit": 0,
+    "lines": 9,
+    "passed": [
+      "PASS isolated foundation, two injected policies on both ports"
+    ]
+  },
+  "level": {
+    "exit": 0,
+    "lines": 28,
+    "passed": []
+  },
+  "levelarm": {
+    "exit": 0,
+    "lines": 45,
+    "passed": []
+  },
+  "levelia32": {
+    "exit": 0,
+    "lines": 30,
+    "passed": []
+  },
+  "limits18": {
+    "exit": 0,
+    "lines": 2,
+    "passed": []
+  },
+  "matrixarm": {
+    "exit": 0,
+    "lines": 195,
+    "passed": []
+  },
+  "matrixia32": {
+    "exit": 0,
+    "lines": 195,
+    "passed": []
+  },
+  "miri18": {
+    "exit": 0,
+    "lines": 16,
+    "passed": []
+  },
+  "n18arm": {
+    "exit": 0,
+    "lines": 20,
+    "passed": []
+  },
+  "n18ia32": {
+    "exit": 0,
+    "lines": 22,
+    "passed": []
+  },
+  "outer18": {
+    "exit": 0,
+    "lines": 5,
+    "passed": []
+  },
+  "paths": {
+    "exit": 0,
+    "lines": 24,
+    "passed": []
+  },
+  "pin": {
+    "exit": 0,
+    "lines": 16,
+    "passed": []
+  },
+  "prior": {
+    "exit": 0,
+    "lines": 16,
+    "passed": []
+  },
+  "ready": {
+    "exit": 0,
+    "lines": 28,
+    "passed": [
+      "test linked_fifo ... ok",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test linked_fifo ... ok",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.16s"
+    ]
+  },
+  "recheck": {
+    "exit": 0,
+    "lines": 35,
+    "passed": []
+  },
+  "recheck20": {
+    "exit": 0,
+    "lines": 22,
+    "passed": []
+  },
+  "relay": {
+    "exit": 0,
+    "lines": 14,
+    "passed": []
+  },
+  "relayarm": {
+    "exit": 0,
+    "lines": 7,
+    "passed": []
+  },
+  "relayia32": {
+    "exit": 0,
+    "lines": 7,
+    "passed": []
+  },
+  "repeat19": {
+    "exit": 0,
+    "lines": 40,
+    "passed": []
+  },
+  "reviewarm": {
+    "exit": 0,
+    "lines": 2,
+    "passed": []
+  },
+  "reviewia32": {
+    "exit": 0,
+    "lines": 1,
+    "passed": []
+  },
+  "routes20": {
+    "exit": 0,
+    "lines": 29,
+    "passed": [
+      "test compact ... ok",
+      "test dynamic_range ... ok",
+      "test peer ... ok",
+      "test wide ... ok",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test compact ... ok",
+      "test dynamic_range ... ok",
+      "test peer ... ok",
+      "test wide ... ok",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.49s"
+    ]
+  },
+  "runarm": {
+    "exit": 0,
+    "lines": 10,
+    "passed": []
+  },
+  "runia32": {
+    "exit": 0,
+    "lines": 5,
+    "passed": []
+  },
+  "same": {
+    "exit": 0,
+    "lines": 27,
+    "passed": []
+  },
+  "sections20": {
+    "exit": 0,
+    "lines": 0,
+    "passed": []
+  },
+  "stack": {
+    "exit": 0,
+    "lines": 9,
+    "passed": []
+  },
+  "station20": {
+    "exit": 0,
+    "lines": 0,
+    "passed": []
+  },
+  "windows": {
+    "exit": 0,
+    "lines": 0,
+    "passed": []
+  }
+}

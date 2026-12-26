@@ -1,262 +1,214 @@
-use super::{size, Program, COUNT, CUSTOM, RX, TIMER};
-#[cfg(target_arch = "arm")]
-pub(super) const DEFAULT: usize = 1024;
-#[cfg(target_arch = "x86")]
-pub(super) const DEFAULT: usize = 4096;
-#[cfg(target_arch = "arm")]
-const GAP: usize = tinkertoy_rs::heap::HEADER;
-#[cfg(target_arch = "x86")]
-const GAP: usize = 0;
+//! Single-core machine boundary. The image chooses P, never an address or a saved frame.
+use super::*;
+use core::mem::MaybeUninit;
+#[cfg(tt_board_arm)]
+#[path = "arm.rs"]
+mod hw;
+#[cfg(tt_board_ia32)]
+#[path = "ia32.rs"]
+mod hw;
 
-// One immutable prefix table drives allocation, initialization and every
-// restore. No pointers or permissions originate in the application.
-const ENDS: [usize; COUNT] = {
-    assert!(COUNT > 0);
-    let mut ends = [0; COUNT];
-    let mut i = 0;
-    let mut offset = 0;
-    while i < COUNT {
-        assert!(size(i) >= 512 && size(i) <= 65536 && size(i) % 16 == 0);
-        offset += size(i) + GAP;
-        ends[i] = offset;
-        i += 1;
-    }
-    ends
-};
-const BYTES: usize = ENDS[COUNT - 1];
-fn offset(id: usize) -> usize {
-    if !CUSTOM {
-        id * (DEFAULT + GAP)
-    } else if id == 0 {
-        0
-    } else {
-        ENDS[id - 1]
-    }
+/// The macro contributes only typed static storage and two assembly ABI shims.
+/// They are trusted glue even when invoked from an otherwise safe image.
+#[macro_export]
+macro_rules! install {
+    ($policy:ty,$count:expr) => {
+        mod machine {
+            const N: usize = $count;
+            type Runtime = $crate::Machine<$policy, N>;
+            #[cfg_attr(target_arch = "arm", link_section = ".stacks")]
+            static mut STACKS: core::mem::MaybeUninit<$crate::Arena<{ Runtime::BYTES }>> =
+                core::mem::MaybeUninit::uninit();
+            static mut STATE: core::mem::MaybeUninit<Runtime> = core::mem::MaybeUninit::uninit();
+            #[cfg_attr(target_arch = "arm", export_name = "boot")]
+            #[cfg_attr(target_arch = "x86", export_name = "setup")]
+            unsafe extern "C" fn initialize() -> usize {
+                // SAFETY: reset only, interrupts masked or serialized by SVC.
+                unsafe {
+                    Runtime::initialize(
+                        core::ptr::addr_of_mut!(STATE),
+                        core::ptr::addr_of_mut!(STACKS),
+                    )
+                }
+            }
+            #[cfg_attr(target_arch = "arm", export_name = "handle")]
+            #[cfg_attr(target_arch = "x86", export_name = "route")]
+            unsafe extern "C" fn interrupt(sp: usize, vector: u32) -> usize {
+                // SAFETY: the port serializes handlers after initialize.
+                unsafe {
+                    Runtime::interrupt(
+                        core::ptr::addr_of_mut!(STATE),
+                        core::ptr::addr_of_mut!(STACKS),
+                        sp,
+                        vector,
+                    )
+                }
+            }
+        }
+    };
 }
-fn slot(delta: usize) -> usize {
-    if !CUSTOM {
-        return delta / (DEFAULT + GAP);
-    }
-    ENDS.partition_point(|&end| end <= delta)
-}
-fn window<const F: usize, const A: usize>(base: usize, id: usize) -> tt_startup::Window<F, A> {
-    machine::require(id < COUNT);
-    let start = offset(id);
-    tt_startup::Window::new(base + start, ENDS[id] - start - GAP)
-}
-#[allow(dead_code)]
-pub(super) fn current() -> usize {
-    machine::service(7, [0; 3]) as usize
-}
-use tinkertoy_rs::task::Request;
-use tt_startup::{Console, Event};
-#[cfg(target_arch = "arm")]
-#[path = "../platforms/arm/board/machine.rs"]
-#[allow(dead_code, unexpected_cfgs)]
-mod machine;
-#[cfg(target_arch = "arm")]
-const STACK: usize = 1024;
-#[cfg(target_arch = "arm")]
-const STRIDE: usize = STACK + tinkertoy_rs::heap::HEADER;
-#[cfg(target_arch = "arm")]
-extern "C" fn exit() -> ! {
-    machine::halt()
-}
+#[cfg_attr(target_arch = "arm", repr(align(8)))]
+#[cfg_attr(target_arch = "x86", repr(align(16)))]
+#[doc(hidden)]
+pub struct Arena<const B: usize>([u8; B]);
 
-#[cfg(target_arch = "x86")]
-#[path = "../platforms/ia32/machine.rs"]
-#[allow(dead_code, unexpected_cfgs, unused_imports)]
-mod machine;
-
-pub(super) struct Device;
 impl Device {
-    #[allow(dead_code)] // Only the dispatch entry offers application services.
-    pub(super) fn call(&mut self, id: u8, arg: u32) -> u32 {
+    pub fn current(&self) -> usize {
+        hw::service(7, [0; 3]) as usize
+    }
+    pub fn call(&mut self, id: u8, arg: u32) -> u32 {
         if id < 16 {
             return u32::MAX;
         }
-        machine::service(id as u32, [arg as usize, 0, 0])
+        hw::service(id as u32, [arg as usize, 0, 0])
     }
 }
 impl Console for Device {
     fn fail(&self) -> ! {
-        machine::require(false);
-        loop {
-            core::hint::spin_loop()
-        }
+        hw::fatal()
     }
     fn send(&mut self, byte: u8) {
         let bytes = [byte];
-        machine::require(machine::service(4, [bytes.as_ptr() as usize, 1, 0]) == 1);
+        require(hw::service(4, [bytes.as_ptr() as usize, 1, 0]) == 1);
     }
     fn poll(&mut self) -> Option<Event> {
-        match machine::service(6, [0; 3]) {
+        match hw::service(6, [0; 3]) {
             n @ 0..=255 => Some(Event::Byte(n as u8)),
             256 => Some(Event::Tick),
             258 => Some(Event::Overrun),
             257 => None,
-            _ => {
-                machine::require(false);
-                None
-            }
+            _ => hw::fatal(),
         }
     }
     fn yield_now(&mut self) {
-        pass()
+        if self.pair {
+            pass()
+        }
     }
 }
-pub(super) fn pass() {
-    if COUNT == 2 {
-        machine::require(machine::service(2, [0; 3]) == 0);
+pub fn pass() {
+    require(hw::service(2, [0; 3]) == 0)
+}
+#[inline(always)]
+fn require(ok: bool) {
+    if !ok {
+        hw::fatal()
     }
-}
-extern "C" fn run() -> ! {
-    #[cfg(target_arch = "x86")]
-    machine::ready();
-    super::main_task(Device)
-}
-extern "C" fn worker() -> ! {
-    super::other_task(Device)
 }
 
-// Callbacks receive only scalar input. No borrowed frame crosses the application boundary.
-pub(super) struct State {
-    program: Program,
-    current: usize,
-    frames: [usize; COUNT],
+#[doc(hidden)]
+pub struct Machine<P, const N: usize> {
+    policy: P,
+    frames: Frames<N>,
     tick_pending: bool,
     byte: Option<u8>,
     overflow: bool,
 }
-impl State {
-    fn new() -> (Self, usize) {
-        // All port tasks are permanent. Each id owns the same payload window
-        // used by frame_valid; the leading header-sized gap stays reserved.
-        let frames = core::array::from_fn(|id| {
-            #[cfg(target_arch = "arm")]
-            let top = machine::base(id) + size(id);
-            #[cfg(target_arch = "x86")]
-            let top = machine::top(id);
-            machine::frame(
-                top,
-                if id == 0 {
-                    run as usize
-                } else {
-                    worker as usize
-                },
-            )
-        });
-        (
-            Self {
-                program: Program::boot(),
-                current: 0,
-                frames,
-                tick_pending: false,
-                byte: None,
-                overflow: false,
-            },
-            frames[0],
-        )
+impl<P: Policy<N>, const N: usize> Machine<P, N> {
+    const LAYOUT: Layout<N> = Layout::new(P::STACKS);
+    pub const BYTES: usize = Self::LAYOUT.bytes();
+    extern "C" fn run() -> ! {
+        hw::ready();
+        P::main(Device { pair: N == 2 })
     }
-    fn tick(&mut self, sp: usize) -> usize {
-        self.tick_pending = TIMER;
-        self.route_value(sp, Request::Tick, 0).0
+    extern "C" fn worker() -> ! {
+        P::worker(Device { pair: N == 2 })
     }
-    fn receive(&mut self, sp: usize) -> usize {
-        while let Some(b) = machine::read_byte() {
-            if self.byte.is_some() {
-                self.overflow = true
+    /// # Safety
+    /// Called once from reset with disjoint static storage, before enabling IRQs.
+    pub unsafe fn initialize<const B: usize>(
+        state: *mut MaybeUninit<Self>,
+        arena: *mut MaybeUninit<Arena<B>>,
+    ) -> usize {
+        const { assert!(B == Self::BYTES) };
+        #[cfg(tt_board_ia32)]
+        unsafe {
+            hw::configure()
+        };
+        let base = arena as usize + GAP;
+        let saved = core::array::from_fn(|id| {
+            let top = base + Self::LAYOUT.0[id] - GAP;
+            let entry = if id == 0 {
+                Self::run as usize
             } else {
-                self.byte = Some(b)
-            }
-        }
-        self.route_value(sp, Request::Receive, 0).0
+                Self::worker as usize
+            };
+            // SAFETY: layout checked at const eval, each new stack initialized exactly once.
+            unsafe { hw::frame(top, entry, Self::LAYOUT.window(base, id)) }
+        });
+        let first = saved[0];
+        let value = Self {
+            policy: P::boot(),
+            frames: Frames { current: 0, saved },
+            tick_pending: false,
+            byte: None,
+            overflow: false,
+        };
+        unsafe { state.write(MaybeUninit::new(value)) };
+        hw::enable(P::RX, P::TIMER);
+        first
     }
-    fn route_value(&mut self, sp: usize, request: Request, arg: u32) -> (usize, u32) {
-        let (next, value) = self.program.dispatch(self.current, request, arg);
-        machine::require(next < COUNT);
-        if next == self.current {
-            return (sp, value);
-        }
-        let restore = self.frames[next];
-        #[cfg(target_arch = "arm")]
-        machine::require(machine::frame_valid(next, restore));
-        #[cfg(target_arch = "x86")]
-        {
-            machine::require(machine::valid(next, restore));
-        }
-        self.frames[self.current] = sp;
-        self.current = next;
-        (restore, value)
-    }
-    fn control(&mut self, sp: usize, code: u32, arg: u32) -> (usize, u32) {
-        match code {
-            7 if CUSTOM => (sp, self.current as u32),
-            6 if self.current == 0 => {
-                let value = if core::mem::take(&mut self.overflow) {
-                    self.byte = None;
+    /// # Safety
+    /// Same initialized storage as reset. Only serialized hardware entries,
+    /// with a live frame on the interrupted task's stack, may call this.
+    pub unsafe fn interrupt<const B: usize>(
+        state: *mut MaybeUninit<Self>,
+        arena: *mut MaybeUninit<Arena<B>>,
+        sp: usize,
+        vector: u32,
+    ) -> usize {
+        const { assert!(B == Self::BYTES) };
+        let this = unsafe { (*state).assume_init_mut() };
+        let base = arena as usize + GAP;
+        let current = this.frames.current;
+        let region = Self::LAYOUT.window(base, current);
+        require(region.frame(sp));
+        // SAFETY: validated frame of the interrupted task, no callback gets its address.
+        let Some((request, arg)) = (unsafe { hw::decode(region, sp, vector) }) else {
+            return sp;
+        };
+        let (next, result) = match request {
+            Trap::Service(7) if P::CUSTOM => (current, current as u32),
+            Trap::Service(6) if current == 0 => {
+                let v = if core::mem::take(&mut this.overflow) {
+                    this.byte = None;
                     258
-                } else if let Some(b) = self.byte.take() {
+                } else if let Some(b) = this.byte.take() {
                     b as u32
-                } else if core::mem::take(&mut self.tick_pending) {
+                } else if core::mem::take(&mut this.tick_pending) {
                     256
                 } else {
                     257
                 };
-                (sp, value)
+                (current, v)
             }
-            16..=255 | 2 => self.route_value(sp, Request::Service(code as u8), arg),
-            _ => (sp, u32::MAX),
-        }
-    }
-}
-#[cfg(target_arch = "arm")]
-use tinkertoy_rs::task::{Call, Frame, Mapper};
-#[cfg(target_arch = "arm")]
-impl Mapper<Frame> for State {
-    type Next = usize;
-    fn route(&mut self, r: Request, f: &mut Frame) -> usize {
-        let sp = f as *mut Frame as usize;
-        machine::require(machine::frame_valid(self.current, sp));
-        let next = match r {
-            Request::Tick => self.tick(sp),
-            Request::Receive => self.receive(sp),
-            Request::Service(4) => {
-                machine::output(r, f);
-                sp
+            Trap::Service(16..=255 | 2) => this.policy.dispatch(current, request, arg),
+            Trap::Service(_) => (current, u32::MAX),
+            Trap::Tick => {
+                this.tick_pending = P::TIMER;
+                this.policy.dispatch(current, request, 0)
             }
-            Request::Service(n) => {
-                let (next, value) = self.control(sp, n as u32, f.args[1]);
-                f.reply(value);
-                next
+            Trap::Receive => {
+                while let Some(b) = hw::read_byte() {
+                    if this.byte.is_some() {
+                        this.overflow = true
+                    } else {
+                        this.byte = Some(b)
+                    }
+                }
+                this.policy.dispatch(current, request, 0)
             }
-            _ => sp,
         };
-        machine::require(machine::frame_valid(self.current, next));
-        next
-    }
-}
-#[cfg(target_arch = "arm")]
-pub(super) fn init() -> (State, usize) {
-    State::new()
-}
-#[cfg(target_arch = "arm")]
-pub(super) fn sibling(_: &State, _: usize) -> usize {
-    machine::halt()
-}
-
-#[cfg(target_arch = "x86")]
-mod app {
-    use super::machine;
-    pub(super) use super::{State, COUNT, RX, TIMER};
-    impl State {
-        pub(super) fn current(&self) -> usize {
-            self.current
-        }
-        pub(super) fn service(&mut self, sp: usize, r: machine::Request) -> usize {
-            let (next, value) = self.control(sp, r.code, r.a as u32);
-            machine::reply(sp, value);
-            next
-        }
+        let restore = this
+            .frames
+            .select(sp, next, |id, p| {
+                Self::LAYOUT
+                    .window::<{ hw::F }, { hw::ALIGN }>(base, id)
+                    .frame(p)
+            })
+            .unwrap_or_else(|| hw::fatal());
+        // SAFETY: write the scalar result only to the original checked frame.
+        unsafe { hw::finish(sp, request, result) };
+        restore
     }
 }

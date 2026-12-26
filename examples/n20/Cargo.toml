@@ -1,0 +1,20 @@
+[workspace]
+
+[package]
+name = "isolated-image"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../../assembly/link.rs"
+
+[dependencies]
+tt-startup = { path = "../../assembly" }
+
+[features]
+local = []
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
