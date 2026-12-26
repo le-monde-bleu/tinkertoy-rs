@@ -20,11 +20,22 @@ pub const fn bytes(count: usize) -> usize {
 #[derive(Clone, Copy)]
 struct Ready<const B: usize>([u8; B]);
 impl<const B: usize> Ready<B> {
+    // Callers check the task domain first. For B == 1 the offset is always
+    // zero and no valid ID can shift by more than seven.
+    #[inline(always)]
     const fn has(&self, id: usize) -> bool {
-        self.0[id / 8] & (1 << (id % 8)) != 0
+        if B == 1 {
+            self.0[0] & (1 << id) != 0
+        } else {
+            self.0[id / 8] & (1 << (id % 8)) != 0
+        }
     }
     fn toggle(&mut self, id: usize) {
-        self.0[id / 8] ^= 1 << (id % 8)
+        if B == 1 {
+            self.0[0] ^= 1 << id
+        } else {
+            self.0[id / 8] ^= 1 << (id % 8)
+        }
     }
 }
 pub struct Context<const B: usize = 1> {
@@ -71,12 +82,30 @@ pub enum Callers {
     All,
     Tasks(&'static [usize]),
 }
+const fn singleton<S: System>() -> bool {
+    let mut i = 0;
+    while i < S::TABLE.len() {
+        if let Callers::Tasks(ids) = S::TABLE[i].callers {
+            if ids.len() != 1 {
+                return false;
+            }
+        }
+        i += 1;
+    }
+    true
+}
 impl Callers {
-    fn permits(self, id: usize) -> bool {
+    fn permits<S: System>(self, id: usize) -> bool {
         match self {
             Self::Mask(m) => id < 8 && m & (1 << id) != 0,
             Self::All => true,
-            Self::Tasks(ids) => ids.binary_search(&id).is_ok(),
+            Self::Tasks(ids) => {
+                if const { singleton::<S>() } {
+                    ids[0] == id
+                } else {
+                    ids.binary_search(&id).is_ok()
+                }
+            }
         }
     }
     const fn check(self, n: usize, irq: bool, op: Action) {
@@ -247,12 +276,60 @@ pub const fn validate<S: System>() {
     assert!(tick == S::TIMER && rx == S::RX, "unbound interrupt");
 }
 
-pub struct Router<S: System, const B: usize = 1> {
+// The table is private. Router::boot validates the original declarations first.
+// A compact row carries no pointer, wide task ID or dynamic wake range.
+#[derive(Clone, Copy)]
+enum Small {
+    Local,
+    Choose,
+    Park,
+    Peer,
+    Wake(u8),
+}
+type Row = (Request, u8, Small);
+const fn compact<S: System, const L: usize>() -> Option<[Row; L]> {
+    if L == 0 || L != S::TABLE.len() || count::<S>() > 8 {
+        return None;
+    }
+    let mut rows = [(Request::Unknown, 0, Small::Local); L];
+    let mut i = 0;
+    while i < L {
+        let b = &S::TABLE[i];
+        let mask = match b.callers {
+            Callers::Mask(m) => m,
+            Callers::All => 255,
+            Callers::Tasks(ids) => {
+                let mut j = 0;
+                let mut bits = 0;
+                while j < ids.len() {
+                    bits |= 1 << ids[j];
+                    j += 1;
+                }
+                bits
+            }
+        };
+        let op = match b.action {
+            Action::Local => Small::Local,
+            Action::Choose => Small::Choose,
+            Action::Park => Small::Park,
+            Action::WakePeer => Small::Peer,
+            Action::Wake(id) => Small::Wake(id),
+            Action::WakeIn(..) => return None,
+        };
+        rows[i] = (b.source, mask, op);
+        i += 1;
+    }
+    Some(rows)
+}
+
+/// The machine entry supplies L = TABLE.len(). The default L = 0 keeps
+/// direct callers on the generic lookup. Both use the same commit checks.
+pub struct Router<S: System, const B: usize = 1, const L: usize = 0> {
     map: S::Map,
     hook: S::Hook,
     ready: Ready<B>,
 }
-impl<S: System, const B: usize> Router<S, B>
+impl<S: System, const B: usize, const L: usize> Router<S, B, L>
 where
     S::Map: Mapper<Context<B>, Next = usize>,
 {
@@ -265,6 +342,23 @@ where
             ready: const { initial::<S, B>() },
         }
     }
+    #[inline(always)]
+    fn action(caller: usize, r: Request) -> Option<Action> {
+        if let Some(rows) = &const { compact::<S, L>() } {
+            let row = rows.iter().find(|b| b.0 == r && b.1 & (1 << caller) != 0)?;
+            return Some(match row.2 {
+                Small::Local => Action::Local,
+                Small::Choose => Action::Choose,
+                Small::Park => Action::Park,
+                Small::Peer => Action::WakePeer,
+                Small::Wake(i) => Action::Wake(i),
+            });
+        }
+        S::TABLE
+            .iter()
+            .find(|b| b.source == r && b.callers.permits::<S>(caller))
+            .map(|b| b.action)
+    }
     /// Only the port supplies caller. A refusal never commits a frame or ready
     /// mask. Mapper-owned effects must be staged by the mapper if fallible.
     pub fn dispatch(&mut self, caller: usize, r: Request, value: u32) -> (usize, u32) {
@@ -272,14 +366,11 @@ where
         if caller >= count::<S>() || !self.ready.has(caller) {
             return refuse;
         }
-        let Some(b) = S::TABLE
-            .iter()
-            .find(|b| b.source == r && b.callers.permits(caller))
-        else {
+        let Some(action) = Self::action(caller, r) else {
             return refuse;
         };
         let mut next_mask = self.ready;
-        match b.action {
+        match action {
             Action::Park => {
                 next_mask.toggle(caller);
                 if next_mask.0.iter().all(|&v| v == 0) {
@@ -320,7 +411,7 @@ where
         if view.result == DENIED
             || id >= count::<S>()
             || !next_mask.has(id)
-            || (b.action == Action::Local && id != caller)
+            || (matches!(action, Action::Local) && id != caller)
         {
             return refuse;
         }

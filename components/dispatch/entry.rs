@@ -6,7 +6,7 @@ compile_error!("use the startup linker");
 use application::System as Selected;
 use tt_dispatch::{Event, Input, Router, Services, System};
 use tt_startup::Console;
-type Program = Router<Selected, { tt_dispatch::bytes(COUNT) }>;
+type Program = Router<Selected, { tt_dispatch::bytes(COUNT) }, { Selected::TABLE.len() }>;
 const TIMER: bool = Selected::TIMER;
 const RX: bool = Selected::RX;
 const COUNT: usize = tt_dispatch::count::<Selected>();

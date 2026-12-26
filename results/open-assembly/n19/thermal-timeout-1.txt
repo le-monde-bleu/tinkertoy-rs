@@ -1,0 +1,43 @@
+control-actuator
+target\xpack-qemu-arm-9.2.4-1\bin\qemu-system-arm.exe: warning: icount sleep disabled and no active timers
+232
+actuator-0
+target\xpack-qemu-arm-9.2.4-1\bin\qemu-system-arm.exe: warning: icount sleep disabled and no active timers
+248
+control-edge
+432
+edge-12
+432
+control-gateway
+target\xpack-qemu-arm-9.2.4-1\bin\qemu-system-arm.exe: warning: icount sleep disabled and no active timers
+912
+gateway-0
+target\xpack-qemu-arm-9.2.4-1\bin\qemu-system-arm.exe: warning: icount sleep disabled and no active timers
+912
+control-lifecycle
+target\xpack-qemu-arm-9.2.4-1\bin\qemu-system-arm.exe: warning: icount sleep disabled and no active timers
+468
+lifecycle-default
+target\xpack-qemu-arm-9.2.4-1\bin\qemu-system-arm.exe: warning: icount sleep disabled and no active timers
+468
+control-monitor
+320
+monitor-0
+320
+control-pipeline
+320
+pipeline-31
+320
+control-sampler
+192
+sampler-10
+192
+control-thermal
+target\xpack-qemu-arm-9.2.4-1\bin\qemu-system-arm.exe: warning: icount sleep disabled and no active timers
+Traceback (most recent call last):
+  File "<control>\tools\n15\trace.py", line 54, in <module>
+    board.receive(sock, bytes.fromhex(rx))
+  File "<control>\tools\board.py", line 30, in receive
+    part = sock.recv(len(expected) - len(data))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out

@@ -1,0 +1,14 @@
+[workspace]
+
+[package]
+name = "dispatch-equivalence"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[test]]
+name = "routes"
+path = "routes.rs"
+
+[dependencies]
+tt-dispatch = { path = "../../components/dispatch" }

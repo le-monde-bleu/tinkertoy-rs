@@ -1,5 +1,9 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N19 通用分派优化
+
+[Flash 归因与复现](docs/open-assembly/N19.md) · [查找差分测试](examples/n19/routes.rs) · [逐配置对照](results/open-assembly/n19/station-comparison.json) · [安全不变量](docs/open-assembly/INVARIANTS.md#n19-通用分派优化)
+
 ## research/open-assembly · N18 静态任务容量泛型化
 
 [设计、实验与复现](docs/open-assembly/N18.md) · [自定义任务数量与权限](examples/n18/station/application/src/lib.rs) · [九任务时钟抢占](examples/n18/timed.rs) · [安全不变量](docs/open-assembly/INVARIANTS.md#n18-静态任务容量)

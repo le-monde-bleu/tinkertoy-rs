@@ -1,7 +1,7 @@
 """Observe both ARM binaries using the exact ELF and UART archive."""
 
 from pathlib import Path as P
-import sys, json, gzip, shutil, hashlib
+import sys, json, gzip, shutil, hashlib, time
 
 sys.path[:0] = ["tools/n12", "tools/n10"]
 import observe as obs
@@ -50,7 +50,14 @@ for key, default in json.loads((root / "defaults.json").read_bytes()).items():
                 for frame in frames:
                     tx, rx = (frame["tx"], frame["rx"]) if role == "edge" else frame
                     if tx:
-                        sock.sendall(bytes.fromhex(tx))
+                        data = bytes.fromhex(tx)
+                        if role == "thermal" and "--paced-thermal" in sys.argv:
+                            # Keep wire bytes and order, space the 8-byte records.
+                            for i in range(0, len(data), 8):
+                                time.sleep(0.01)
+                                sock.sendall(data[i : i + 8])
+                        else:
+                            sock.sendall(data)
                     board.receive(sock, bytes.fromhex(rx))
         raw = probe.path.read_bytes()
         meta.update(
