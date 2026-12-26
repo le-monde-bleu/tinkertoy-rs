@@ -1,0 +1,21 @@
+[package]
+name = "station-tasks"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+tt-dispatch = { path = "../../../../components/dispatch" }
+
+[features]
+ten = []
+seventeen = []
+sixtyfive = []
+wide = []
+bad-list = []
+bad-irq = []
+bad-overlap = []
+bad-range = []
+
+[dev-dependencies]
+tt-startup = { path = "../../../../assembly" }

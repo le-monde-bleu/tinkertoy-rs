@@ -11,7 +11,7 @@ const GAP: usize = 0;
 // One immutable prefix table drives allocation, initialization and every
 // restore. No pointers or permissions originate in the application.
 const ENDS: [usize; COUNT] = {
-    assert!(COUNT > 0 && COUNT <= 8);
+    assert!(COUNT > 0);
     let mut ends = [0; COUNT];
     let mut i = 0;
     let mut offset = 0;
@@ -37,7 +37,7 @@ fn slot(delta: usize) -> usize {
     if !CUSTOM {
         return delta / (DEFAULT + GAP);
     }
-    ENDS.iter().position(|&end| delta < end).unwrap_or(COUNT)
+    ENDS.partition_point(|&end| end <= delta)
 }
 fn window<const F: usize, const A: usize>(base: usize, id: usize) -> tt_startup::Window<F, A> {
     machine::require(id < COUNT);

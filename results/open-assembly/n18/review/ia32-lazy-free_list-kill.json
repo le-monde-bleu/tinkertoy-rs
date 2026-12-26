@@ -1,0 +1,41 @@
+{
+  "case": "lazy-free_list-kill",
+  "mode": "observe",
+  "arch": "ia32",
+  "config": {
+    "role": "lifecycle",
+    "memory": {
+      "heap": "none",
+      "allocator": "free_list",
+      "alignment": "constant",
+      "align_bytes": 8
+    },
+    "scheduler": {
+      "levels": 4,
+      "queue": "lazy",
+      "retention": "drop",
+      "policy": "round_robin",
+      "preempt": true,
+      "create": "higher",
+      "wake": "balance",
+      "priority": "keep",
+      "self_priority": "balance",
+      "tick": "countdown",
+      "quantum": 2
+    },
+    "lifecycle": {
+      "properties": "packed",
+      "initializer": "checked",
+      "finalizer": "count",
+      "exit": "kill"
+    }
+  },
+  "trace": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+    16741,
+    60265,
+    "",
+    ""
+  ],
+  "sha256": "4eecf774e9e893f1b59f2738279499f737041727ae284fb55fa4641a7da6c5b5"
+}

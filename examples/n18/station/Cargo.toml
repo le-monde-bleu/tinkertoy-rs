@@ -1,0 +1,38 @@
+[workspace]
+members = ["application"]
+resolver = "2"
+
+[package]
+name = "station"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../../../assembly/link.rs"
+
+[[bin]]
+name = "station"
+path = "../../../components/dispatch/entry.rs"
+test = false
+bench = false
+
+[dependencies]
+application = { package = "station-tasks", path = "application" }
+tt-dispatch = { path = "../../../components/dispatch" }
+tt-startup = { path = "../../../assembly" }
+tinkertoy-rs = { path = "../../.." }
+
+[features]
+ten = ["application/ten"]
+seventeen = ["application/seventeen"]
+sixtyfive = ["application/sixtyfive"]
+wide = ["application/wide"]
+bad-list = ["application/bad-list"]
+bad-irq = ["application/bad-irq"]
+bad-overlap = ["application/bad-overlap"]
+bad-range = ["application/bad-range"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

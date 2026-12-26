@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N18 静态任务容量泛型化
+
+[设计、实验与复现](docs/open-assembly/N18.md) · [自定义任务数量与权限](examples/n18/station/application/src/lib.rs) · [九任务时钟抢占](examples/n18/timed.rs) · [安全不变量](docs/open-assembly/INVARIANTS.md#n18-静态任务容量)
+
+tt_dispatch 按静态任务表长度生成就绪集合、栈区和帧表。任务数量受目标资源约束。N17 的八任务限制仅适用于当时的实现。
+
 ## research/open-assembly · N17 静态多任务组装
 
 [1–8 任务组装与实验](docs/open-assembly/N17.md) · [自定义入口、栈和调度](examples/n17/station/application/src/lib.rs) · [时钟分派](examples/n17/timed.rs) · [安全边界](docs/open-assembly/INVARIANTS.md#n17-静态多任务)

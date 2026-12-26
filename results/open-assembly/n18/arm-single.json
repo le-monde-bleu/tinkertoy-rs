@@ -1,0 +1,79 @@
+{
+  "exit": 0,
+  "sha": "efe6e4f35f8bad0f781aa4d7665692695b64e1a94420215b00b92fc4a6a24154",
+  "serial": "710102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+  "sections": {
+    ".vectors": 92,
+    ".text": 4880,
+    ".data": 0,
+    ".bss": 32,
+    ".stacks": 1040
+  },
+  "stack": [
+    1024
+  ],
+  "meta": {
+    "stacks": {
+      "0": [
+        536870960,
+        1024
+      ],
+      "irq": [
+        536877056,
+        2048
+      ]
+    },
+    "save": 178,
+    "system": "rust",
+    "role": "pipeline",
+    "sha256": "efe6e4f35f8bad0f781aa4d7665692695b64e1a94420215b00b92fc4a6a24154",
+    "icount": "shift=8,sleep=off",
+    "records": 857,
+    "instructions": 131479
+  },
+  "active": {
+    "kernel": 96,
+    "user": 152,
+    "total": 248,
+    "joint": 216,
+    "concurrent_user": 152,
+    "raw_psp_sum": 120,
+    "raw_peaks": {
+      "0": 120
+    },
+    "peaks": {
+      "0": 152
+    },
+    "first": 6296,
+    "exception_entries": {
+      "11": 65
+    },
+    "saves": 65,
+    "witness": {
+      "0": [
+        6326,
+        "0xb6",
+        11,
+        32
+      ],
+      "joint": [
+        6558,
+        "0x446",
+        11,
+        96,
+        {
+          "0": 120
+        }
+      ],
+      "irq": [
+        6558,
+        "0x446",
+        11,
+        0
+      ]
+    }
+  },
+  "sequence": [
+    0
+  ]
+}

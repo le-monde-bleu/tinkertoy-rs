@@ -1,9 +1,20 @@
 """Executed in the fresh N7 clone. Verify local observations independently of release pins."""
 
-import sys
+import os, subprocess, sys
 from pathlib import Path as P
 
 root = P(__file__).resolve().parents[2]
+# N4 and N5 import compose at module scope. Bind the requested reference
+# before either can cache a module from the compatibility checkout.
+if "N10_R36" in os.environ:
+    oracle = P(os.environ["N10_R36"]).resolve()
+    assert len(sys.argv) > 1 and oracle == P(sys.argv[1]).resolve()
+    assert subprocess.check_output(
+        ["git", "-C", oracle, "rev-parse", "HEAD"], text=True
+    ).strip() == "6ab3f0e4372546619b2c816e57063401ff15431b"
+    sys.path.insert(0, str(oracle / "sdk"))
+    import compose, resource_contracts
+
 sys.path.insert(0, str(root / "tools/n5"))
 import verify
 
