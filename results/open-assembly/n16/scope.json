@@ -1,0 +1,1678 @@
+{
+  "envelope": 10423,
+  "n8": {
+    "files": {
+      "components/control/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 143,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/fifo/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 37,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/fixed/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 47,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/pool/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 31,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/resource-guards/src/guards.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 143,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/resource-guards/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 8,
+        "lines": 79,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/scan/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 104,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/table/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 37,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/urgent/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 52,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/graph.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 51,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/impact.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 111,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 3,
+        "lines": 138,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/main.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 30,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/policy.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 2,
+        "lines": 208,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/applications.rs": {
+        "asm": 0,
+        "cfg": 11,
+        "functions": 0,
+        "lines": 62,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/assembly.rs": {
+        "asm": 0,
+        "cfg": 11,
+        "functions": 0,
+        "lines": 88,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/edge.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 22,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/interaction.rs": {
+        "asm": 0,
+        "cfg": 4,
+        "functions": 0,
+        "lines": 43,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/machine.rs": {
+        "asm": 5,
+        "cfg": 6,
+        "functions": 0,
+        "lines": 359,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 19
+      },
+      "platforms/arm/board/mod.rs": {
+        "asm": 0,
+        "cfg": 11,
+        "functions": 0,
+        "lines": 62,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/services.rs": {
+        "asm": 0,
+        "cfg": 7,
+        "functions": 0,
+        "lines": 173,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/switch.s": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 47,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_edge.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 23,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_events.rs": {
+        "asm": 0,
+        "cfg": 25,
+        "functions": 5,
+        "lines": 189,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_gateway.rs": {
+        "asm": 0,
+        "cfg": 2,
+        "functions": 5,
+        "lines": 71,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_lifecycle.rs": {
+        "asm": 0,
+        "cfg": 13,
+        "functions": 5,
+        "lines": 116,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_pipeline.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 29,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_sampler.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 50,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/apps.rs": {
+        "asm": 0,
+        "cfg": 11,
+        "functions": 0,
+        "lines": 34,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/boot.s": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 223,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/machine.rs": {
+        "asm": 2,
+        "cfg": 10,
+        "functions": 0,
+        "lines": 179,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 12
+      },
+      "platforms/ia32/pc.rs": {
+        "asm": 5,
+        "cfg": 3,
+        "functions": 7,
+        "lines": 83,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 7
+      },
+      "platforms/ia32/policies.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 114,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/arena.rs": {
+        "asm": 4,
+        "cfg": 13,
+        "functions": 3,
+        "lines": 148,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 12
+      },
+      "platforms/shared/buddy.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 32,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/callbacks.rs": {
+        "asm": 0,
+        "cfg": 6,
+        "functions": 0,
+        "lines": 89,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/edge.rs": {
+        "asm": 0,
+        "cfg": 6,
+        "functions": 2,
+        "lines": 181,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/lifecycle.rs": {
+        "asm": 0,
+        "cfg": 9,
+        "functions": 5,
+        "lines": 196,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/session.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 98,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/thermal.rs": {
+        "asm": 0,
+        "cfg": 1,
+        "functions": 0,
+        "lines": 25,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/contracts/identity.rs": {
+        "asm": 0,
+        "cfg": 3,
+        "functions": 11,
+        "lines": 155,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/contracts/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 6,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/contracts/request.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 8,
+        "lines": 231,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/contracts/tickets.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 42,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/contracts/transfer.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 14,
+        "lines": 240,
+        "macros": 1,
+        "traits": 4,
+        "unsafe": 0
+      },
+      "src/interfaces/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 4,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/interfaces/ports.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 41,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/lib.rs": {
+        "asm": 0,
+        "cfg": 5,
+        "functions": 0,
+        "lines": 49,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/scheduling/events.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 58,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/scheduling/scheduler.rs": {
+        "asm": 0,
+        "cfg": 1,
+        "functions": 17,
+        "lines": 586,
+        "macros": 0,
+        "traits": 6,
+        "unsafe": 0
+      },
+      "src/scheduling/scheduler/assembly.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 3,
+        "lines": 268,
+        "macros": 3,
+        "traits": 6,
+        "unsafe": 0
+      },
+      "src/services/interaction.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 7,
+        "lines": 189,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/services/print.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 273,
+        "macros": 0,
+        "traits": 1,
+        "unsafe": 0
+      },
+      "src/services/wire.rs": {
+        "asm": 0,
+        "cfg": 4,
+        "functions": 5,
+        "lines": 128,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/storage/heap.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 7,
+        "lines": 161,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/storage/memory.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 15,
+        "lines": 330,
+        "macros": 0,
+        "traits": 2,
+        "unsafe": 0
+      },
+      "src/storage/overlay.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 72,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/system/app.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 30,
+        "macros": 0,
+        "traits": 5,
+        "unsafe": 0
+      },
+      "src/system/kernel.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 6,
+        "lines": 128,
+        "macros": 0,
+        "traits": 4,
+        "unsafe": 0
+      },
+      "src/system/modules.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 16,
+        "lines": 243,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/system/port.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 2,
+        "lines": 25,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/system/runtime.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 17,
+        "lines": 208,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/tasks/attributes.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 83,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/tasks/controller.rs": {
+        "asm": 0,
+        "cfg": 1,
+        "functions": 22,
+        "lines": 445,
+        "macros": 0,
+        "traits": 2,
+        "unsafe": 0
+      },
+      "src/tasks/task.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 6,
+        "lines": 219,
+        "macros": 0,
+        "traits": 6,
+        "unsafe": 0
+      },
+      "systems/common/assembly.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 8,
+        "macros": 0,
+        "traits": 1,
+        "unsafe": 0
+      },
+      "systems/common/build.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 96,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/checked.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 6,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/event_arm.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 21,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/event_board.rs": {
+        "asm": 0,
+        "cfg": 5,
+        "functions": 0,
+        "lines": 112,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/event_pc.rs": {
+        "asm": 0,
+        "cfg": 3,
+        "functions": 0,
+        "lines": 70,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/events.rs": {
+        "asm": 0,
+        "cfg": 46,
+        "functions": 0,
+        "lines": 223,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/job_arm.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 42,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/jobs.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 17,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/serial.rs": {
+        "asm": 0,
+        "cfg": 16,
+        "functions": 1,
+        "lines": 82,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/wire.rs": {
+        "asm": 0,
+        "cfg": 15,
+        "functions": 0,
+        "lines": 49,
+        "macros": 0,
+        "traits": 1,
+        "unsafe": 0
+      },
+      "systems/field/arm.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 8,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/field/entry.rs": {
+        "asm": 0,
+        "cfg": 6,
+        "functions": 0,
+        "lines": 24,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/field/stage.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 48,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/gateway/src/arm.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 108,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/lifecycle/src/board.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 25,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/lifecycle/src/recipe.rs": {
+        "asm": 0,
+        "cfg": 8,
+        "functions": 0,
+        "lines": 227,
+        "macros": 15,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/requests/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 18,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/role-build.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 73,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/staging/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 23,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/thermal/src/main.rs": {
+        "asm": 0,
+        "cfg": 10,
+        "functions": 0,
+        "lines": 35,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      }
+    },
+    "totals": {
+      "asm": 16,
+      "assembly": 270,
+      "cfg": 272,
+      "functions": 254,
+      "lines": 9476,
+      "macros": 19,
+      "runtime": 8763,
+      "scripts": 3,
+      "traits": 53,
+      "unsafe": 50
+    }
+  },
+  "open": {
+    "files": {
+      "assembly/entry.rs": {
+        "asm": 0,
+        "cfg": 2,
+        "functions": 0,
+        "lines": 34,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "assembly/link.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 21,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "assembly/port.rs": {
+        "asm": 0,
+        "cfg": 16,
+        "functions": 0,
+        "lines": 214,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "assembly/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 20,
+        "macros": 0,
+        "traits": 2,
+        "unsafe": 0
+      },
+      "components/composition/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 10,
+        "lines": 186,
+        "macros": 1,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/control/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 143,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/dispatch/entry.rs": {
+        "asm": 0,
+        "cfg": 2,
+        "functions": 0,
+        "lines": 35,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/dispatch/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 151,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "components/fifo/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 37,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/fixed/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 47,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/pool/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 31,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/protection/src/lib.rs": {
+        "asm": 0,
+        "cfg": 4,
+        "functions": 21,
+        "lines": 225,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/resource-guards/src/guards.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 143,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/resource-guards/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 8,
+        "lines": 79,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/scan/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 104,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/table/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 37,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "components/urgent/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 52,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/open.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 59,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/graph.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 51,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/impact.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 111,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 145,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/main.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 30,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "host/contract-check/src/policy.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 3,
+        "lines": 161,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/applications.rs": {
+        "asm": 0,
+        "cfg": 11,
+        "functions": 0,
+        "lines": 62,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/assembly.rs": {
+        "asm": 0,
+        "cfg": 11,
+        "functions": 0,
+        "lines": 88,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/edge.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 22,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/interaction.rs": {
+        "asm": 0,
+        "cfg": 4,
+        "functions": 0,
+        "lines": 43,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/machine.rs": {
+        "asm": 5,
+        "cfg": 13,
+        "functions": 0,
+        "lines": 371,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 19
+      },
+      "platforms/arm/board/mod.rs": {
+        "asm": 0,
+        "cfg": 11,
+        "functions": 0,
+        "lines": 62,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/services.rs": {
+        "asm": 0,
+        "cfg": 7,
+        "functions": 0,
+        "lines": 173,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/arm/board/switch.s": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 47,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_edge.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 23,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_events.rs": {
+        "asm": 0,
+        "cfg": 25,
+        "functions": 5,
+        "lines": 189,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_gateway.rs": {
+        "asm": 0,
+        "cfg": 2,
+        "functions": 5,
+        "lines": 71,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_lifecycle.rs": {
+        "asm": 0,
+        "cfg": 13,
+        "functions": 5,
+        "lines": 116,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_pipeline.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 29,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/app_sampler.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 50,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/apps.rs": {
+        "asm": 0,
+        "cfg": 11,
+        "functions": 0,
+        "lines": 34,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/boot.s": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 223,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/ia32/machine.rs": {
+        "asm": 2,
+        "cfg": 14,
+        "functions": 0,
+        "lines": 185,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 12
+      },
+      "platforms/ia32/pc.rs": {
+        "asm": 5,
+        "cfg": 3,
+        "functions": 7,
+        "lines": 83,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 7
+      },
+      "platforms/ia32/policies.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 114,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/arena.rs": {
+        "asm": 4,
+        "cfg": 13,
+        "functions": 3,
+        "lines": 148,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 12
+      },
+      "platforms/shared/buddy.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 32,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/callbacks.rs": {
+        "asm": 0,
+        "cfg": 6,
+        "functions": 0,
+        "lines": 89,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/edge.rs": {
+        "asm": 0,
+        "cfg": 6,
+        "functions": 2,
+        "lines": 181,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/lifecycle.rs": {
+        "asm": 0,
+        "cfg": 9,
+        "functions": 5,
+        "lines": 196,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/session.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 98,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "platforms/shared/thermal.rs": {
+        "asm": 0,
+        "cfg": 1,
+        "functions": 0,
+        "lines": 25,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/contracts/identity.rs": {
+        "asm": 0,
+        "cfg": 3,
+        "functions": 11,
+        "lines": 155,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/contracts/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 6,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/contracts/request.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 8,
+        "lines": 231,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/contracts/tickets.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 42,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/contracts/transfer.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 14,
+        "lines": 240,
+        "macros": 1,
+        "traits": 4,
+        "unsafe": 0
+      },
+      "src/interfaces/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 4,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/interfaces/ports.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 41,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/lib.rs": {
+        "asm": 0,
+        "cfg": 5,
+        "functions": 0,
+        "lines": 49,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/scheduling/events.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 58,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/scheduling/scheduler.rs": {
+        "asm": 0,
+        "cfg": 1,
+        "functions": 17,
+        "lines": 586,
+        "macros": 0,
+        "traits": 6,
+        "unsafe": 0
+      },
+      "src/scheduling/scheduler/assembly.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 3,
+        "lines": 268,
+        "macros": 3,
+        "traits": 6,
+        "unsafe": 0
+      },
+      "src/services/interaction.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 7,
+        "lines": 189,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/services/print.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 4,
+        "lines": 273,
+        "macros": 0,
+        "traits": 1,
+        "unsafe": 0
+      },
+      "src/services/wire.rs": {
+        "asm": 0,
+        "cfg": 4,
+        "functions": 5,
+        "lines": 128,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/storage/heap.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 7,
+        "lines": 161,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/storage/memory.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 15,
+        "lines": 330,
+        "macros": 0,
+        "traits": 2,
+        "unsafe": 0
+      },
+      "src/storage/overlay.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 5,
+        "lines": 72,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/system/app.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 30,
+        "macros": 0,
+        "traits": 5,
+        "unsafe": 0
+      },
+      "src/system/kernel.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 6,
+        "lines": 128,
+        "macros": 0,
+        "traits": 4,
+        "unsafe": 0
+      },
+      "src/system/modules.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 16,
+        "lines": 243,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/system/port.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 2,
+        "lines": 25,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/system/runtime.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 17,
+        "lines": 208,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "src/tasks/attributes.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 83,
+        "macros": 0,
+        "traits": 3,
+        "unsafe": 0
+      },
+      "src/tasks/controller.rs": {
+        "asm": 0,
+        "cfg": 1,
+        "functions": 22,
+        "lines": 445,
+        "macros": 0,
+        "traits": 2,
+        "unsafe": 0
+      },
+      "src/tasks/task.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 6,
+        "lines": 219,
+        "macros": 0,
+        "traits": 6,
+        "unsafe": 0
+      },
+      "systems/common/assembly.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 8,
+        "macros": 0,
+        "traits": 1,
+        "unsafe": 0
+      },
+      "systems/common/build.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 97,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/checked.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 6,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/event_arm.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 21,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/event_board.rs": {
+        "asm": 0,
+        "cfg": 5,
+        "functions": 0,
+        "lines": 112,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/event_pc.rs": {
+        "asm": 0,
+        "cfg": 3,
+        "functions": 0,
+        "lines": 70,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/events.rs": {
+        "asm": 0,
+        "cfg": 46,
+        "functions": 0,
+        "lines": 223,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/job_arm.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 42,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/jobs.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 17,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/serial.rs": {
+        "asm": 0,
+        "cfg": 16,
+        "functions": 1,
+        "lines": 82,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/common/wire.rs": {
+        "asm": 0,
+        "cfg": 15,
+        "functions": 0,
+        "lines": 49,
+        "macros": 0,
+        "traits": 1,
+        "unsafe": 0
+      },
+      "systems/field/arm.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 8,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/field/entry.rs": {
+        "asm": 0,
+        "cfg": 6,
+        "functions": 0,
+        "lines": 24,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/field/stage.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 1,
+        "lines": 48,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/gateway/src/arm.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 108,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/lifecycle/src/board.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 25,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/lifecycle/src/recipe.rs": {
+        "asm": 0,
+        "cfg": 8,
+        "functions": 0,
+        "lines": 227,
+        "macros": 15,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/requests/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 18,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/role-build.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 74,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/staging/src/lib.rs": {
+        "asm": 0,
+        "cfg": 0,
+        "functions": 0,
+        "lines": 23,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      },
+      "systems/thermal/src/main.rs": {
+        "asm": 0,
+        "cfg": 10,
+        "functions": 0,
+        "lines": 35,
+        "macros": 0,
+        "traits": 0,
+        "unsafe": 0
+      }
+    },
+    "totals": {
+      "asm": 16,
+      "assembly": 270,
+      "cfg": 307,
+      "functions": 293,
+      "lines": 10401,
+      "macros": 20,
+      "runtime": 9646,
+      "scripts": 5,
+      "traits": 58,
+      "unsafe": 50
+    }
+  },
+  "versions": {
+    "linux": {
+      "files": 704,
+      "inputs": "db034184c737edca0cf7a7b5438e42d8a9269acf0ad392d095240df047de3858",
+      "scope": "92a0805862c06b9086c8c6643f710bd528333e30a145f96c92bcb6b99af1a461",
+      "version": "rustc 1.82.0 (f6e511eec 2024-10-15)\nbinary: rustc\ncommit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14\ncommit-date: 2024-10-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.82.0\nLLVM version: 19.1.1\n"
+    },
+    "windows": {
+      "files": 704,
+      "inputs": "db034184c737edca0cf7a7b5438e42d8a9269acf0ad392d095240df047de3858",
+      "scope": "8d3a2a4c9d71a0888e9bc2f5a095a9ecd66fc06b5b2efb61ffd94ae643cb818f",
+      "version": "rustc 1.82.0 (f6e511eec 2024-10-15)\nbinary: rustc\ncommit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14\ncommit-date: 2024-10-15\nhost: x86_64-pc-windows-msvc\nrelease: 1.82.0\nLLVM version: 19.1.1\n"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "sha": "7a0788ff22782a9e942bf7a22ace4d8c57f10fb674b6c80843c1f70196b108a7",
+  "frames": [
+    [
+      "",
+      "73"
+    ],
+    [
+      "1d",
+      "a101"
+    ],
+    [
+      "1c",
+      "a002"
+    ],
+    [
+      "1e",
+      "a003"
+    ],
+    [
+      "1d",
+      "a104"
+    ],
+    [
+      "1f",
+      "a005"
+    ],
+    [
+      "1d",
+      "a106"
+    ]
+  ],
+  "loads": [
+    [
+      0,
+      92,
+      92
+    ],
+    [
+      92,
+      12488,
+      12488
+    ],
+    [
+      536870912,
+      0,
+      2424
+    ]
+  ],
+  "sections": {
+    ".vectors": 92,
+    ".text": 12488,
+    ".data": 0,
+    ".bss": 344,
+    ".stacks": 2080
+  },
+  "meta": {
+    "system": "rust",
+    "role": "contract-auto",
+    "sha256": "7a0788ff22782a9e942bf7a22ace4d8c57f10fb674b6c80843c1f70196b108a7",
+    "original": false,
+    "stacks": {
+      "owner": [
+        536871272,
+        1024
+      ],
+      "worker": [
+        536872312,
+        1024
+      ],
+      "irq": [
+        536877056,
+        2048
+      ]
+    },
+    "save": 178,
+    "icount": "shift=3,sleep=off",
+    "records": 9401,
+    "instructions": 159007
+  },
+  "active": {
+    "kernel": 300,
+    "user": 664,
+    "total": 964,
+    "joint": 932,
+    "concurrent_user": 664,
+    "raw_psp_sum": 600,
+    "raw_peaks": {
+      "owner": 496,
+      "worker": 104
+    },
+    "peaks": {
+      "owner": 528,
+      "worker": 136
+    },
+    "first": 9986,
+    "exception_entries": {
+      "11": 1011,
+      "22": 6
+    },
+    "saves": 1017,
+    "witness": {
+      "owner": [
+        11021,
+        "0xb6",
+        11,
+        32
+      ],
+      "irq": [
+        45176,
+        "0x2872",
+        11,
+        0
+      ],
+      "worker": [
+        45663,
+        "0xb6",
+        11,
+        32
+      ],
+      "joint": [
+        49203,
+        "0x2872",
+        11,
+        300,
+        {
+          "owner": 496,
+          "worker": 136
+        }
+      ]
+    }
+  },
+  "sizes": [
+    12580,
+    344,
+    1196,
+    528
+  ]
+}

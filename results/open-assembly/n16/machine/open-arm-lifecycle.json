@@ -1,0 +1,117 @@
+{
+  "sha": "1919ce733455b831567584c0e2c8960617dbad1758683a535c4f08fe3505ba9e",
+  "frames": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "loads": [
+    [
+      0,
+      92,
+      92
+    ],
+    [
+      92,
+      10346,
+      10346
+    ],
+    [
+      536870912,
+      0,
+      4544
+    ]
+  ],
+  "sections": {
+    ".vectors": 92,
+    ".text": 10346,
+    ".data": 0,
+    ".bss": 384,
+    ".stacks": 4160
+  },
+  "meta": {
+    "system": "rust",
+    "role": "lifecycle",
+    "sha256": "1919ce733455b831567584c0e2c8960617dbad1758683a535c4f08fe3505ba9e",
+    "original": false,
+    "stacks": {
+      "parent": [
+        536871312,
+        1024
+      ],
+      "child": [
+        536872352,
+        1024
+      ],
+      "unused2": [
+        536873392,
+        1024
+      ],
+      "unused3": [
+        536874432,
+        1024
+      ],
+      "irq": [
+        536877056,
+        2048
+      ]
+    },
+    "save": 178,
+    "icount": "shift=8,sleep=off",
+    "records": 4383,
+    "instructions": 63480
+  },
+  "active": {
+    "kernel": 244,
+    "user": 256,
+    "total": 500,
+    "joint": 468,
+    "concurrent_user": 256,
+    "raw_psp_sum": 192,
+    "raw_peaks": {
+      "parent": 96,
+      "child": 96
+    },
+    "peaks": {
+      "parent": 128,
+      "child": 128
+    },
+    "first": 9645,
+    "exception_entries": {
+      "11": 110
+    },
+    "saves": 110,
+    "witness": {
+      "parent": [
+        9660,
+        "0xb6",
+        11,
+        32
+      ],
+      "irq": [
+        15520,
+        "0x22b2",
+        11,
+        0
+      ],
+      "child": [
+        17158,
+        "0xb6",
+        11,
+        32
+      ],
+      "joint": [
+        15520,
+        "0x22b2",
+        11,
+        244,
+        {
+          "parent": 128,
+          "child": 96
+        }
+      ]
+    }
+  },
+  "sizes": [
+    10438,
+    384,
+    1180,
+    128
+  ]
+}

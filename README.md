@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N16 开放组装验收
+
+[从独立应用开始](docs/open-assembly/N15.md) · [开发包](tools/n15/export.ps1) · [站点应用](examples/n15/downstream/application/src/lib.rs) · [双平台验收与限制](docs/open-assembly/N16.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)
+
+新应用在本地定义服务、任务与资源连接，无需注册业务名。八个原有示例沿用兼容适配。镜像组装和构建使用 Rust 与 Cargo。归档只读复核运行 `python -B tools/n16/verify.py`。
+
 ## research/open-assembly · N14 按连接审核与自动裁剪
 
 [使用与复核](docs/open-assembly/N14.md) · [下游工程](examples/n14/level/Cargo.toml) · [审核与类型绑定](host/contract-check/open.rs) · [同功能开销](results/open-assembly/n14/sizes.csv) · [安全边界](docs/open-assembly/INVARIANTS.md)

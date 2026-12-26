@@ -1,0 +1,917 @@
+{
+  "client/arm/alarm": {
+    "heap": [],
+    "paths": [],
+    "sha": "c4ad163d0876129696bff8b57593d3d80b29b62568cf0592ad4422864caf4279",
+    "water": false,
+    "worker": false
+  },
+  "client/arm/direct": {
+    "heap": [],
+    "paths": [],
+    "sha": "544f9c39734d56200dba2f878eb4485038dcad741bc5ddf6dfee66ead4b6374d",
+    "water": true,
+    "worker": true
+  },
+  "client/arm/event": {
+    "heap": [],
+    "paths": [],
+    "sha": "f89ed037956b3045a8d562b8d0d4656d7ae50fa90cd11dd6e6bbfbf7d0bb9f5a",
+    "water": true,
+    "worker": false
+  },
+  "client/arm/fifo": {
+    "heap": [],
+    "paths": [],
+    "sha": "cae45c1aece1e1109586e42cb98fc0bfd7fe94905bee4a791ba3444f55522756",
+    "water": false,
+    "worker": false
+  },
+  "client/arm/held": {
+    "heap": [],
+    "paths": [],
+    "sha": "1c1626fe71f82cb813430a501b29eb77286d27f99ca921295fb09110eddd0999",
+    "water": true,
+    "worker": true
+  },
+  "client/arm/held,pool": {
+    "heap": [],
+    "paths": [],
+    "sha": "6f4e9ab481ee963dd8a32a4c0b4122eeb545c03d86821982f9d7b954277787f5",
+    "water": true,
+    "worker": true
+  },
+  "client/arm/held,queue": {
+    "heap": [],
+    "paths": [],
+    "sha": "23a668d75f0347d197db3b1679bb9883942f236d05fad1a2287da6feb2e8b521",
+    "water": true,
+    "worker": true
+  },
+  "client/arm/held,queue,pool": {
+    "heap": [],
+    "paths": [],
+    "sha": "ad565a2898c5a6bbf71c9d3c6f75bee4d097ffff6dda94e6817429ad1bef414d",
+    "water": true,
+    "worker": true
+  },
+  "client/arm/held,stats": {
+    "heap": [],
+    "paths": [],
+    "sha": "3a163d67760db61ceada18a572478027a787dd77480e46d1f23ca943443f3210",
+    "water": true,
+    "worker": true
+  },
+  "client/arm/held-repeat": {
+    "heap": [],
+    "paths": [],
+    "sha": "1c1626fe71f82cb813430a501b29eb77286d27f99ca921295fb09110eddd0999",
+    "water": true,
+    "worker": true
+  },
+  "client/arm/meter": {
+    "heap": [],
+    "paths": [],
+    "sha": "4bafea3c95102097bc78924b6ae94c74121939292a00acaed61a12742228dfa6",
+    "water": false,
+    "worker": false
+  },
+  "client/arm/meter,pool": {
+    "heap": [],
+    "paths": [],
+    "sha": "89a529694abc2a8c4f7f56690e31f004accbcd68ae0f2f35bc306c165baeca26",
+    "water": false,
+    "worker": false
+  },
+  "client/arm/meter,queue": {
+    "heap": [],
+    "paths": [],
+    "sha": "7722bd769a05da719146510daaecd5043bdc28ca54236cfa130347010f8a9599",
+    "water": false,
+    "worker": false
+  },
+  "client/arm/meter,queue,pool": {
+    "heap": [],
+    "paths": [],
+    "sha": "458fb438672470d3f603d5f5a77269133bd4ac5a72a2e481f61c228fa0603511",
+    "water": false,
+    "worker": false
+  },
+  "client/ia32/alarm": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/machine.rs"
+    ],
+    "sha": "55ed6b0df86a0d7390833d62672fc4c7f4f8026626274cd6bcf8434efe77de59",
+    "water": false,
+    "worker": false
+  },
+  "client/ia32/direct": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "/src/kit/components/control/src/lib.rs",
+      "/src/kit/src/contracts/transfer.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "5be5f9e28347c4fe1a8617da9f903b71a391e7b3507871cec392a6d8acae763b",
+    "water": true,
+    "worker": true
+  },
+  "client/ia32/event": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/machine.rs",
+      "/src/kit/components/control/src/lib.rs",
+      "/src/kit/src/contracts/transfer.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "4f12dda4e2b8c7ddd0b2e3acc7eb3107776599cd342715047294b7bd3a698806",
+    "water": true,
+    "worker": false
+  },
+  "client/ia32/fifo": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/machine.rs"
+    ],
+    "sha": "d2e56cde8f3158041f7b425ba8136d34ca86901c8823a0442bd3f9c695ad831f",
+    "water": false,
+    "worker": false
+  },
+  "client/ia32/held": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "/src/kit/components/control/src/lib.rs",
+      "/src/kit/src/contracts/transfer.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "dc5a3564cf4cd2decd56e637ca546bc35554dba77559ba3cc2662f9e2164a77a",
+    "water": true,
+    "worker": true
+  },
+  "client/ia32/held,pool": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "/src/kit/components/control/src/lib.rs",
+      "/src/kit/src/contracts/transfer.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "447c5600601175dcb30b38aa830845f3a0dbf5802e86ebb2a7447f1d92630792",
+    "water": true,
+    "worker": true
+  },
+  "client/ia32/held,queue": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "/src/kit/components/control/src/lib.rs",
+      "/src/kit/src/contracts/transfer.rs",
+      "/src/client/meter/src/lib.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "4e02de3ace1831e035ed5ffe498917065d8ccb221ad57579bc4c816978199bcf",
+    "water": true,
+    "worker": true
+  },
+  "client/ia32/held,queue,pool": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "/src/kit/components/control/src/lib.rs",
+      "/src/kit/src/contracts/transfer.rs",
+      "/src/client/meter/src/lib.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "823a6385b172add9600a285b5a07283da94865c52f1b5dbc038cf75f04d57c49",
+    "water": true,
+    "worker": true
+  },
+  "client/ia32/held,stats": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "/src/kit/components/control/src/lib.rs",
+      "/src/kit/src/contracts/transfer.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "ba4d75cb871aeff8d26681c7e6528f6ad89b06b1d899b41ef3c030cde68eb557",
+    "water": true,
+    "worker": true
+  },
+  "client/ia32/held-repeat": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "/src/kit/components/control/src/lib.rs",
+      "/src/kit/src/contracts/transfer.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "dc5a3564cf4cd2decd56e637ca546bc35554dba77559ba3cc2662f9e2164a77a",
+    "water": true,
+    "worker": true
+  },
+  "client/ia32/meter": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/machine.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "0a455234803a2408ee27e6985a7689e5c44d11df69bb3109822cb07c60089195",
+    "water": false,
+    "worker": false
+  },
+  "client/ia32/meter,pool": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/machine.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "cc617fff192c65dc124419cf624e01c02a8029e1b04057497c6781dc875db1cc",
+    "water": false,
+    "worker": false
+  },
+  "client/ia32/meter,queue": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/machine.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "c1d5e538aa881af1788055181850cd4d3d5c81530006d79d788b7705284cb230",
+    "water": false,
+    "worker": false
+  },
+  "client/ia32/meter,queue,pool": {
+    "heap": [],
+    "paths": [
+      "/src/client/application/src/lib.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../kit/components/dispatch/../../assembly/../platforms/ia32/machine.rs",
+      "/src/kit/src/contracts/request.rs",
+      "/src/lib.rs"
+    ],
+    "sha": "80049bbcf768a03c184fccb49e0a9456ce59f3477a13f9926a42c62d11b1e01f",
+    "water": false,
+    "worker": false
+  },
+  "compat/ia32/actuator": {
+    "heap": [],
+    "paths": [
+      "/src/src/system/kernel.rs",
+      "/src/src/system/runtime.rs",
+      "/src/src/contracts/identity.rs",
+      "src/../../common/events.rs",
+      "src/../../common/event_pc.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs"
+    ],
+    "sha": "ce3353e883efb04edf049ba97d8da5706c3fa1b0aae9d370a5206020cceb4480",
+    "water": false,
+    "worker": false
+  },
+  "compat/ia32/edge": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/src/contracts/request.rs",
+      "../common/../../platforms/ia32/pc.rs",
+      "../common/../../platforms/ia32/machine.rs",
+      "../common/../../platforms/ia32/../shared/edge.rs"
+    ],
+    "sha": "fafe2213cf6b303fdd6b5b3a41eb4de0a4d8deee5b23ef4a14c562b7566a1e3c",
+    "water": false,
+    "worker": false
+  },
+  "compat/ia32/edge-repeat": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/src/contracts/request.rs",
+      "../common/../../platforms/ia32/pc.rs",
+      "../common/../../platforms/ia32/machine.rs",
+      "../common/../../platforms/ia32/../shared/edge.rs"
+    ],
+    "sha": "fafe2213cf6b303fdd6b5b3a41eb4de0a4d8deee5b23ef4a14c562b7566a1e3c",
+    "water": false,
+    "worker": false
+  },
+  "compat/ia32/gateway": {
+    "heap": [],
+    "paths": [
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/app_gateway.rs",
+      "/src/src/system/kernel.rs",
+      "/src/src/system/runtime.rs",
+      "/src/src/services/wire.rs"
+    ],
+    "sha": "8bffb6d85464aab7bba74975d9fc2e73ce26d4aaf8c0bc491a22c418e26350d0",
+    "water": false,
+    "worker": false
+  },
+  "compat/ia32/lifecycle": {
+    "heap": [],
+    "paths": [
+      "/src/src/scheduling/scheduler/assembly.rs",
+      "/src/components/resource-guards/src/guards.rs",
+      "/src/src/scheduling/scheduler.rs",
+      "/src/src/storage/memory.rs",
+      "src/app.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs",
+      "/src/fmt/num.rs",
+      "/src/src/tasks/controller.rs"
+    ],
+    "sha": "cad49913b166b04071aa6007f0f11b38bd1e78c1f70056b0519061d5fcfeaf7e",
+    "water": false,
+    "worker": false
+  },
+  "compat/ia32/monitor": {
+    "heap": [],
+    "paths": [
+      "/src/src/system/kernel.rs",
+      "/src/src/system/runtime.rs",
+      "/src/src/contracts/identity.rs",
+      "src/../../common/events.rs",
+      "src/../../common/event_pc.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs"
+    ],
+    "sha": "3005a85013344ac60910638fd5425dbdc33262ec362d7d363d45216117263a34",
+    "water": false,
+    "worker": false
+  },
+  "compat/ia32/pipeline": {
+    "heap": [],
+    "paths": [
+      "/src/apps/pipeline/src/lib.rs",
+      "/src/src/system/modules.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/components/fixed/src/lib.rs",
+      "/src/components/fifo/src/lib.rs",
+      "/src/src/contracts/request.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs",
+      "/src/components/scan/src/lib.rs"
+    ],
+    "sha": "c35f78f83c579e69c40600e6dd03d43d7fae35a90597d2d73d2f59577f0cbeb3",
+    "water": false,
+    "worker": false
+  },
+  "compat/ia32/sampler": {
+    "heap": [],
+    "paths": [
+      "/src/src/services/interaction.rs",
+      "/src/src/contracts/request.rs",
+      "../common/../../platforms/ia32/pc.rs",
+      "../common/../../platforms/ia32/machine.rs",
+      "../common/../../platforms/ia32/../shared/session.rs"
+    ],
+    "sha": "55f3843cc701c9e6ffb66e5e48c3cc36b47a70848c36bd616300aa1ada8af742",
+    "water": false,
+    "worker": false
+  },
+  "compat/ia32/thermal": {
+    "heap": [],
+    "paths": [
+      "/src/src/contracts/identity.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs",
+      "src/../../../platforms/ia32/app_events.rs"
+    ],
+    "sha": "0c22c6808a14a9a8334e7d64e2de979c11fc8a01e695d50c51b05886e6ed8293",
+    "water": false,
+    "worker": false
+  },
+  "n8/arm/actuator": {
+    "heap": [],
+    "paths": [],
+    "sha": "801a4be6eb44eb8f6586ba1619e572f68751ec18b50cd82e8f03987d2015b79f",
+    "water": false,
+    "worker": false
+  },
+  "n8/arm/edge": {
+    "heap": [],
+    "paths": [],
+    "sha": "e86e3fb356f12a713d8be97ea21321289ff7b270d6d6dad86cdcb0403353818e",
+    "water": false,
+    "worker": false
+  },
+  "n8/arm/edge-repeat": {
+    "heap": [],
+    "paths": [],
+    "sha": "e86e3fb356f12a713d8be97ea21321289ff7b270d6d6dad86cdcb0403353818e",
+    "water": false,
+    "worker": false
+  },
+  "n8/arm/gateway": {
+    "heap": [],
+    "paths": [],
+    "sha": "f907c833430ffa7eafceed3b16896429eae18ff1e4de4739b4311c8ca0cfdf62",
+    "water": false,
+    "worker": false
+  },
+  "n8/arm/lifecycle": {
+    "heap": [],
+    "paths": [],
+    "sha": "5a08964fc69e91bd841f115efa867a93f8f40a7af438f9ec0a06f0e349b9b641",
+    "water": false,
+    "worker": false
+  },
+  "n8/arm/monitor": {
+    "heap": [],
+    "paths": [],
+    "sha": "acf29f80ab6fe8a3fbb75151bf63c41f28523b832180c3a08d5f3a0d1bcea17b",
+    "water": false,
+    "worker": false
+  },
+  "n8/arm/pipeline": {
+    "heap": [],
+    "paths": [],
+    "sha": "0b1877ceb8b5c44dfb971b8a4030e52f12202e09f6d04fd863d142c93fde89a6",
+    "water": false,
+    "worker": false
+  },
+  "n8/arm/sampler": {
+    "heap": [],
+    "paths": [],
+    "sha": "5e861d8ac52638a99113afcba690ed35dfd5fb252b712de4da8d2627f55158ca",
+    "water": false,
+    "worker": false
+  },
+  "n8/arm/thermal": {
+    "heap": [],
+    "paths": [],
+    "sha": "e2c672dec98f1223dc151d4339408c407250756a012de833c1e760d61ae69577",
+    "water": false,
+    "worker": false
+  },
+  "n8/ia32/actuator": {
+    "heap": [],
+    "paths": [
+      "/src/src/system/kernel.rs",
+      "/src/src/system/runtime.rs",
+      "/src/src/contracts/identity.rs",
+      "src/../../common/events.rs",
+      "src/../../common/event_pc.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs"
+    ],
+    "sha": "8ea06d9faaf1c50ca595b089640fde967cc039874e6b16188ba8b3a275ecdca6",
+    "water": false,
+    "worker": false
+  },
+  "n8/ia32/edge": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/src/contracts/request.rs",
+      "../common/../../platforms/ia32/pc.rs",
+      "../common/../../platforms/ia32/machine.rs",
+      "../common/../../platforms/ia32/../shared/edge.rs"
+    ],
+    "sha": "d7cbdf621b829c07d3d1bd519db693513bf1882daff421fe859c21db8eb38e82",
+    "water": false,
+    "worker": false
+  },
+  "n8/ia32/edge-repeat": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/src/contracts/request.rs",
+      "../common/../../platforms/ia32/pc.rs",
+      "../common/../../platforms/ia32/machine.rs",
+      "../common/../../platforms/ia32/../shared/edge.rs"
+    ],
+    "sha": "d7cbdf621b829c07d3d1bd519db693513bf1882daff421fe859c21db8eb38e82",
+    "water": false,
+    "worker": false
+  },
+  "n8/ia32/gateway": {
+    "heap": [],
+    "paths": [
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/app_gateway.rs",
+      "/src/src/system/kernel.rs",
+      "/src/src/system/runtime.rs",
+      "/src/src/services/wire.rs"
+    ],
+    "sha": "8bffb6d85464aab7bba74975d9fc2e73ce26d4aaf8c0bc491a22c418e26350d0",
+    "water": false,
+    "worker": false
+  },
+  "n8/ia32/lifecycle": {
+    "heap": [],
+    "paths": [
+      "/src/src/scheduling/scheduler/assembly.rs",
+      "/src/components/resource-guards/src/guards.rs",
+      "/src/src/scheduling/scheduler.rs",
+      "/src/src/storage/memory.rs",
+      "src/app.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs",
+      "/src/fmt/num.rs",
+      "/src/src/tasks/controller.rs"
+    ],
+    "sha": "82ef93db6e701cccd409558f652bbdbce63dea68b69f9bfc14e698199d6ae340",
+    "water": false,
+    "worker": false
+  },
+  "n8/ia32/monitor": {
+    "heap": [],
+    "paths": [
+      "/src/src/system/kernel.rs",
+      "/src/src/system/runtime.rs",
+      "/src/src/contracts/identity.rs",
+      "src/../../common/events.rs",
+      "src/../../common/event_pc.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs"
+    ],
+    "sha": "975fbff29bbf17f1715d2e0a47846ffa7769fa1e790ea71227034f46169fc52b",
+    "water": false,
+    "worker": false
+  },
+  "n8/ia32/pipeline": {
+    "heap": [],
+    "paths": [
+      "/src/apps/pipeline/src/lib.rs",
+      "/src/src/system/modules.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/components/fixed/src/lib.rs",
+      "/src/components/fifo/src/lib.rs",
+      "/src/src/contracts/request.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs",
+      "/src/components/scan/src/lib.rs"
+    ],
+    "sha": "b563485c00fb6afef3ad0326b39b9ea705474e31916847733bd6f42515baf667",
+    "water": false,
+    "worker": false
+  },
+  "n8/ia32/sampler": {
+    "heap": [],
+    "paths": [
+      "/src/src/services/interaction.rs",
+      "/src/src/contracts/request.rs",
+      "../common/../../platforms/ia32/pc.rs",
+      "../common/../../platforms/ia32/machine.rs",
+      "../common/../../platforms/ia32/../shared/session.rs"
+    ],
+    "sha": "871402548fc9cb38b1156c05a3ab6022e2167400d892020294144b29e618ae8e",
+    "water": false,
+    "worker": false
+  },
+  "n8/ia32/thermal": {
+    "heap": [],
+    "paths": [
+      "/src/src/contracts/identity.rs",
+      "src/../../../platforms/ia32/pc.rs",
+      "src/../../../platforms/ia32/machine.rs",
+      "src/../../../platforms/ia32/app_events.rs"
+    ],
+    "sha": "058406c69b33c9435bc90095542132b0f710391ceb0405c09ac6eac934107f05",
+    "water": false,
+    "worker": false
+  },
+  "open/arm/actuator": {
+    "heap": [],
+    "paths": [],
+    "sha": "06e9cd32fcdd9f952f4c1804c9971ddf5fd17028d78cc0134d1439e8be9cdd9f",
+    "water": false,
+    "worker": false
+  },
+  "open/arm/contract-auto": {
+    "heap": [],
+    "paths": [],
+    "sha": "7a0788ff22782a9e942bf7a22ace4d8c57f10fb674b6c80843c1f70196b108a7",
+    "water": false,
+    "worker": true
+  },
+  "open/arm/contract-full": {
+    "heap": [],
+    "paths": [],
+    "sha": "db137e024e83519d18878411dfff92f5612067e9ba79b55456dc3c56b1272ccd",
+    "water": false,
+    "worker": true
+  },
+  "open/arm/contract-manual": {
+    "heap": [],
+    "paths": [],
+    "sha": "e6de4589ce48456f0a78d080a05f199f62784a22a748eb3d256ac23e4f38e2aa",
+    "water": false,
+    "worker": true
+  },
+  "open/arm/contract-repeat": {
+    "heap": [],
+    "paths": [],
+    "sha": "e6de4589ce48456f0a78d080a05f199f62784a22a748eb3d256ac23e4f38e2aa",
+    "water": false,
+    "worker": true
+  },
+  "open/arm/edge": {
+    "heap": [],
+    "paths": [],
+    "sha": "caa09d4fb69903111938b7f5dc413fcaed27b57ab9eb6d0b6724d15e4084bf68",
+    "water": false,
+    "worker": false
+  },
+  "open/arm/edge-repeat": {
+    "heap": [],
+    "paths": [],
+    "sha": "caa09d4fb69903111938b7f5dc413fcaed27b57ab9eb6d0b6724d15e4084bf68",
+    "water": false,
+    "worker": false
+  },
+  "open/arm/gateway": {
+    "heap": [],
+    "paths": [],
+    "sha": "9ed881ff2911a539a3f138f1c6b342ebe174d51f4f2b28e8656196e1aeaeb5ee",
+    "water": false,
+    "worker": false
+  },
+  "open/arm/lifecycle": {
+    "heap": [],
+    "paths": [],
+    "sha": "1919ce733455b831567584c0e2c8960617dbad1758683a535c4f08fe3505ba9e",
+    "water": false,
+    "worker": false
+  },
+  "open/arm/monitor": {
+    "heap": [],
+    "paths": [],
+    "sha": "e57d5903c94953c07ea229af1506cc07fa5fd00ab9145832ee3ea4220f653c74",
+    "water": false,
+    "worker": false
+  },
+  "open/arm/pipeline": {
+    "heap": [],
+    "paths": [],
+    "sha": "e19bfe1e94fc47e8c065d43158b2659d6f71461d1d7966a68c8d7c9e74ae4070",
+    "water": false,
+    "worker": false
+  },
+  "open/arm/sampler": {
+    "heap": [],
+    "paths": [],
+    "sha": "11a019f062a1ec1003653a33afc47d977f7644e714387ed31c966b2b06443cb7",
+    "water": false,
+    "worker": false
+  },
+  "open/arm/thermal": {
+    "heap": [],
+    "paths": [],
+    "sha": "cf3b6fed574da719564d9e7d9704aecb31cf8c0fb7078caeacccc22b1297773c",
+    "water": false,
+    "worker": false
+  },
+  "open/ia32/actuator": {
+    "heap": [],
+    "paths": [
+      "/src/src/system/kernel.rs",
+      "/src/src/system/runtime.rs",
+      "/src/src/contracts/identity.rs",
+      "../../../systems/actuator/src/../../common/events.rs",
+      "../../../systems/actuator/src/../../common/event_pc.rs",
+      "../../../systems/actuator/src/../../../platforms/ia32/pc.rs",
+      "../../../systems/actuator/src/../../../platforms/ia32/machine.rs"
+    ],
+    "sha": "95a43702a3fef1c1434e0fe781760866ce753d3b62b2f73a25468355cd3aea13",
+    "water": false,
+    "worker": false
+  },
+  "open/ia32/contract-auto": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/examples/n14/level/application/../../../n13/level/application/src/lib.rs",
+      "/src/src/scheduling/scheduler.rs",
+      "/src/src/contracts/request.rs",
+      "../../../components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../../../components/dispatch/../../assembly/port.rs",
+      "/src/fmt/num.rs",
+      "/src/components/resource-guards/src/guards.rs",
+      "/src/src/tasks/controller.rs",
+      "/src/examples/n14/level/binding/../../../../components/protection/src/lib.rs",
+      "/src/src/storage/memory.rs",
+      "../../../n13/level/application/src/lib.rs"
+    ],
+    "sha": "8e32e6b57f0fef47d6926b09147635ca9d8539b856c34354eef9631b55cebfc3",
+    "water": false,
+    "worker": true
+  },
+  "open/ia32/contract-full": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/examples/n14/level/application/../../../n13/level/application/src/lib.rs",
+      "/src/src/scheduling/scheduler.rs",
+      "/src/src/contracts/request.rs",
+      "../../../components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../../../components/dispatch/../../assembly/port.rs",
+      "/src/fmt/num.rs",
+      "/src/components/resource-guards/src/guards.rs",
+      "/src/src/tasks/controller.rs",
+      "/src/examples/n14/level/binding/../../../../components/protection/src/lib.rs",
+      "/src/src/storage/memory.rs",
+      "../../../n13/level/application/src/lib.rs"
+    ],
+    "sha": "059b49f839aba37f0dc90aec1d3b4795dda4942490b23d5259b6416bce0ff2b1",
+    "water": false,
+    "worker": true
+  },
+  "open/ia32/contract-manual": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/examples/n14/level/application/../../../n13/level/application/src/lib.rs",
+      "/src/src/scheduling/scheduler.rs",
+      "/src/src/contracts/request.rs",
+      "../../../components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../../../components/dispatch/../../assembly/port.rs",
+      "/src/fmt/num.rs",
+      "/src/components/resource-guards/src/guards.rs",
+      "/src/src/tasks/controller.rs",
+      "/src/examples/n14/level/binding/../../../../components/protection/src/lib.rs",
+      "/src/src/storage/memory.rs",
+      "../../../n13/level/application/src/lib.rs"
+    ],
+    "sha": "a0fbd95cac26c85318a38199a23f6ab211db88ed2d0435982a8013ba75d64e82",
+    "water": false,
+    "worker": true
+  },
+  "open/ia32/contract-repeat": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/examples/n14/level/application/../../../n13/level/application/src/lib.rs",
+      "/src/src/scheduling/scheduler.rs",
+      "/src/src/contracts/request.rs",
+      "../../../components/dispatch/../../assembly/../platforms/ia32/pc.rs",
+      "../../../components/dispatch/../../assembly/port.rs",
+      "/src/fmt/num.rs",
+      "/src/components/resource-guards/src/guards.rs",
+      "/src/src/tasks/controller.rs",
+      "/src/examples/n14/level/binding/../../../../components/protection/src/lib.rs",
+      "/src/src/storage/memory.rs",
+      "../../../n13/level/application/src/lib.rs"
+    ],
+    "sha": "a0fbd95cac26c85318a38199a23f6ab211db88ed2d0435982a8013ba75d64e82",
+    "water": false,
+    "worker": true
+  },
+  "open/ia32/edge": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/src/contracts/request.rs",
+      "../../../systems/common/../../platforms/ia32/pc.rs",
+      "../../../systems/common/../../platforms/ia32/machine.rs",
+      "../../../systems/common/../../platforms/ia32/../shared/edge.rs"
+    ],
+    "sha": "fe6b3567382f42228e307ff462d73d1ab56f31b9cb8f63e2a71de860514b3aee",
+    "water": false,
+    "worker": false
+  },
+  "open/ia32/edge-repeat": {
+    "heap": [],
+    "paths": [
+      "/src/components/control/src/lib.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/src/contracts/request.rs",
+      "../../../systems/common/../../platforms/ia32/pc.rs",
+      "../../../systems/common/../../platforms/ia32/machine.rs",
+      "../../../systems/common/../../platforms/ia32/../shared/edge.rs"
+    ],
+    "sha": "fe6b3567382f42228e307ff462d73d1ab56f31b9cb8f63e2a71de860514b3aee",
+    "water": false,
+    "worker": false
+  },
+  "open/ia32/gateway": {
+    "heap": [],
+    "paths": [
+      "../../../systems/gateway/src/../../../platforms/ia32/pc.rs",
+      "../../../systems/gateway/src/../../../platforms/ia32/app_gateway.rs",
+      "/src/src/system/kernel.rs",
+      "/src/src/system/runtime.rs",
+      "/src/src/services/wire.rs"
+    ],
+    "sha": "cea6edc0b5065d57a7e19e766dec81f6aa43328ea14ec1c569b56aaf82377a2c",
+    "water": false,
+    "worker": false
+  },
+  "open/ia32/lifecycle": {
+    "heap": [],
+    "paths": [
+      "/src/src/scheduling/scheduler/assembly.rs",
+      "/src/components/resource-guards/src/guards.rs",
+      "/src/src/scheduling/scheduler.rs",
+      "/src/src/storage/memory.rs",
+      "../../../systems/lifecycle/src/app.rs",
+      "../../../systems/lifecycle/src/../../../platforms/ia32/pc.rs",
+      "../../../systems/lifecycle/src/../../../platforms/ia32/machine.rs",
+      "/src/fmt/num.rs",
+      "/src/src/tasks/controller.rs"
+    ],
+    "sha": "d87c312e6f308d335516704fb9d1a58e94cd5178ace49e7a81b5154f95235bf7",
+    "water": false,
+    "worker": false
+  },
+  "open/ia32/monitor": {
+    "heap": [],
+    "paths": [
+      "/src/src/system/kernel.rs",
+      "/src/src/system/runtime.rs",
+      "/src/src/contracts/identity.rs",
+      "../../../systems/monitor/src/../../common/events.rs",
+      "../../../systems/monitor/src/../../common/event_pc.rs",
+      "../../../systems/monitor/src/../../../platforms/ia32/pc.rs",
+      "../../../systems/monitor/src/../../../platforms/ia32/machine.rs"
+    ],
+    "sha": "cc5e5958a7dbfdbcf6dc1a683debbed81ccb2bdc65b8d13211c5607104877de5",
+    "water": false,
+    "worker": false
+  },
+  "open/ia32/pipeline": {
+    "heap": [],
+    "paths": [
+      "/src/apps/pipeline/src/lib.rs",
+      "/src/src/system/modules.rs",
+      "/src/src/contracts/transfer.rs",
+      "/src/components/fixed/src/lib.rs",
+      "/src/components/fifo/src/lib.rs",
+      "/src/src/contracts/request.rs",
+      "../../../systems/pipeline/src/../../../platforms/ia32/pc.rs",
+      "../../../systems/pipeline/src/../../../platforms/ia32/machine.rs",
+      "/src/components/scan/src/lib.rs"
+    ],
+    "sha": "59c9d6144d0d701300561a7483d214f38decf92f97876c8317abf9ec693ab4cc",
+    "water": false,
+    "worker": false
+  },
+  "open/ia32/sampler": {
+    "heap": [],
+    "paths": [
+      "/src/src/services/interaction.rs",
+      "/src/src/contracts/request.rs",
+      "../../../systems/common/../../platforms/ia32/pc.rs",
+      "../../../systems/common/../../platforms/ia32/machine.rs",
+      "../../../systems/common/../../platforms/ia32/../shared/session.rs"
+    ],
+    "sha": "edf2ba157688cc451897cb93b1159c94055a9ae121a538e2c1ebbc01eff2e30d",
+    "water": false,
+    "worker": false
+  },
+  "open/ia32/thermal": {
+    "heap": [],
+    "paths": [
+      "/src/src/contracts/identity.rs",
+      "../../../systems/thermal/src/../../../platforms/ia32/pc.rs",
+      "../../../systems/thermal/src/../../../platforms/ia32/machine.rs",
+      "../../../systems/thermal/src/../../../platforms/ia32/app_events.rs"
+    ],
+    "sha": "49b176a3c0d5de329bddb069111de46e7387e295ebfac0f5ff23c8b4f6081a91",
+    "water": false,
+    "worker": false
+  }
+}

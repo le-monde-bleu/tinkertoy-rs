@@ -1,0 +1,1208 @@
+{
+  "client/arm": {
+    "compiler": "99aa02926be9c0e66eb66a3580c8fb81e9b2202d166dce8e922928c99b37c542",
+    "images": {
+      "alarm": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-5bdb548376e919de/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3099824651,
+        "sha": "c4ad163d0876129696bff8b57593d3d80b29b62568cf0592ad4422864caf4279"
+      },
+      "direct": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-f4daf193ac7ba7fc/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 6368041659,
+        "sha": "544f9c39734d56200dba2f878eb4485038dcad741bc5ddf6dfee66ead4b6374d"
+      },
+      "event": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-52127bdac9c4c454/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5124445751,
+        "sha": "f89ed037956b3045a8d562b8d0d4656d7ae50fa90cd11dd6e6bbfbf7d0bb9f5a"
+      },
+      "fifo": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-fafe818f2ea1f8a7/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3608406973,
+        "sha": "cae45c1aece1e1109586e42cb98fc0bfd7fe94905bee4a791ba3444f55522756"
+      },
+      "held": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-e90fcfee318df822/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 12267895030,
+        "sha": "1c1626fe71f82cb813430a501b29eb77286d27f99ca921295fb09110eddd0999"
+      },
+      "held,pool": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-f5b2af2bc7178ac0/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5221794404,
+        "sha": "6f4e9ab481ee963dd8a32a4c0b4122eeb545c03d86821982f9d7b954277787f5"
+      },
+      "held,queue": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-efbaddb6766aa1e1/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 4817093405,
+        "sha": "23a668d75f0347d197db3b1679bb9883942f236d05fad1a2287da6feb2e8b521"
+      },
+      "held,queue,pool": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-8444fbe9407d8db0/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 8057539652,
+        "sha": "ad565a2898c5a6bbf71c9d3c6f75bee4d097ffff6dda94e6817429ad1bef414d"
+      },
+      "held,stats": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-a6e3c3d831450de3/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 6937525387,
+        "sha": "3a163d67760db61ceada18a572478027a787dd77480e46d1f23ca943443f3210"
+      },
+      "held-repeat": {
+        "exec": [
+          "/rust/bin/cargo"
+        ],
+        "ns": 101384470,
+        "sha": "1c1626fe71f82cb813430a501b29eb77286d27f99ca921295fb09110eddd0999"
+      },
+      "meter": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-e35f1562d32ab807/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3998516986,
+        "sha": "4bafea3c95102097bc78924b6ae94c74121939292a00acaed61a12742228dfa6"
+      },
+      "meter,pool": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-6651a4d3bfaee94f/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3984982203,
+        "sha": "89a529694abc2a8c4f7f56690e31f004accbcd68ae0f2f35bc306c165baeca26"
+      },
+      "meter,queue": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-df42e1a1628fa49c/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5080633401,
+        "sha": "7722bd769a05da719146510daaecd5043bdc28ca54236cfa130347010f8a9599"
+      },
+      "meter,queue,pool": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/river-station-d14c42f75450ad71/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3737981254,
+        "sha": "458fb438672470d3f603d5f5a77269133bd4ac5a72a2e481f61c228fa0603511"
+      }
+    },
+    "source": "aff73d16465228c2e291f00c128116fe82c50e3de3a7b66810909e48035443c1",
+    "sources": 64
+  },
+  "client/ia32": {
+    "compiler": "99aa02926be9c0e66eb66a3580c8fb81e9b2202d166dce8e922928c99b37c542",
+    "images": {
+      "alarm": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-5bdb548376e919de/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 7127773223,
+        "sha": "55ed6b0df86a0d7390833d62672fc4c7f4f8026626274cd6bcf8434efe77de59"
+      },
+      "direct": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-f4daf193ac7ba7fc/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5914065981,
+        "sha": "5be5f9e28347c4fe1a8617da9f903b71a391e7b3507871cec392a6d8acae763b"
+      },
+      "event": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-52127bdac9c4c454/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3116490812,
+        "sha": "4f12dda4e2b8c7ddd0b2e3acc7eb3107776599cd342715047294b7bd3a698806"
+      },
+      "fifo": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-fafe818f2ea1f8a7/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 7299613383,
+        "sha": "d2e56cde8f3158041f7b425ba8136d34ca86901c8823a0442bd3f9c695ad831f"
+      },
+      "held": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-e90fcfee318df822/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 9937108541,
+        "sha": "dc5a3564cf4cd2decd56e637ca546bc35554dba77559ba3cc2662f9e2164a77a"
+      },
+      "held,pool": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-f5b2af2bc7178ac0/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 10006567735,
+        "sha": "447c5600601175dcb30b38aa830845f3a0dbf5802e86ebb2a7447f1d92630792"
+      },
+      "held,queue": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-efbaddb6766aa1e1/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 8227475053,
+        "sha": "4e02de3ace1831e035ed5ffe498917065d8ccb221ad57579bc4c816978199bcf"
+      },
+      "held,queue,pool": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-8444fbe9407d8db0/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 4882189744,
+        "sha": "823a6385b172add9600a285b5a07283da94865c52f1b5dbc038cf75f04d57c49"
+      },
+      "held,stats": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-a6e3c3d831450de3/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5023772104,
+        "sha": "ba4d75cb871aeff8d26681c7e6528f6ad89b06b1d899b41ef3c030cde68eb557"
+      },
+      "held-repeat": {
+        "exec": [
+          "/rust/bin/cargo"
+        ],
+        "ns": 114262620,
+        "sha": "dc5a3564cf4cd2decd56e637ca546bc35554dba77559ba3cc2662f9e2164a77a"
+      },
+      "meter": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-e35f1562d32ab807/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5614735570,
+        "sha": "0a455234803a2408ee27e6985a7689e5c44d11df69bb3109822cb07c60089195"
+      },
+      "meter,pool": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-6651a4d3bfaee94f/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 7094543764,
+        "sha": "cc617fff192c65dc124419cf624e01c02a8029e1b04057497c6781dc875db1cc"
+      },
+      "meter,queue": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-df42e1a1628fa49c/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5476149667,
+        "sha": "c1d5e538aa881af1788055181850cd4d3d5c81530006d79d788b7705284cb230"
+      },
+      "meter,queue,pool": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/river-station-d14c42f75450ad71/build-script-link",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 7282790064,
+        "sha": "80049bbcf768a03c184fccb49e0a9456ce59f3477a13f9926a42c62d11b1e01f"
+      }
+    },
+    "source": "aff73d16465228c2e291f00c128116fe82c50e3de3a7b66810909e48035443c1",
+    "sources": 64
+  },
+  "compat/ia32": {
+    "compiler": "99aa02926be9c0e66eb66a3580c8fb81e9b2202d166dce8e922928c99b37c542",
+    "images": {
+      "actuator": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-actuator-ac22b677b37ee93b/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 2260857356,
+        "sha": "ce3353e883efb04edf049ba97d8da5706c3fa1b0aae9d370a5206020cceb4480"
+      },
+      "edge": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-edge-933ffceda02ac204/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 6626172166,
+        "sha": "fafe2213cf6b303fdd6b5b3a41eb4de0a4d8deee5b23ef4a14c562b7566a1e3c"
+      },
+      "edge-repeat": {
+        "exec": [
+          "/rust/bin/cargo"
+        ],
+        "ns": 64609570,
+        "sha": "fafe2213cf6b303fdd6b5b3a41eb4de0a4d8deee5b23ef4a14c562b7566a1e3c"
+      },
+      "gateway": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-gateway-2c3411f342705354/build-script-role-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 2629166343,
+        "sha": "8bffb6d85464aab7bba74975d9fc2e73ce26d4aaf8c0bc491a22c418e26350d0"
+      },
+      "lifecycle": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-lifecycle-eed8821ec86b8e3d/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 6053470618,
+        "sha": "cad49913b166b04071aa6007f0f11b38bd1e78c1f70056b0519061d5fcfeaf7e"
+      },
+      "monitor": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-monitor-7f3f940272e1a7d7/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 2670567813,
+        "sha": "3005a85013344ac60910638fd5425dbdc33262ec362d7d363d45216117263a34"
+      },
+      "pipeline": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-pipeline-7bc3b39c198a7316/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3958733580,
+        "sha": "c35f78f83c579e69c40600e6dd03d43d7fae35a90597d2d73d2f59577f0cbeb3"
+      },
+      "sampler": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-sampler-4279977193fadc85/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3562915007,
+        "sha": "55f3843cc701c9e6ffb66e5e48c3cc36b47a70848c36bd616300aa1ada8af742"
+      },
+      "thermal": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-thermal-681fd6d5ad48d1b4/build-script-role-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 2703752334,
+        "sha": "0c22c6808a14a9a8334e7d64e2de979c11fc8a01e695d50c51b05886e6ed8293"
+      }
+    },
+    "source": "4b5ae4843afce2f222a0719ed272fa77666fb7e13bd3af26c2d353fbbdf303f1",
+    "sources": 887
+  },
+  "n8/arm": {
+    "compiler": "99aa02926be9c0e66eb66a3580c8fb81e9b2202d166dce8e922928c99b37c542",
+    "images": {
+      "actuator": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/image-actuator-ac22b677b37ee93b/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 4725833450,
+        "sha": "801a4be6eb44eb8f6586ba1619e572f68751ec18b50cd82e8f03987d2015b79f"
+      },
+      "edge": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/image-edge-933ffceda02ac204/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 9684952967,
+        "sha": "e86e3fb356f12a713d8be97ea21321289ff7b270d6d6dad86cdcb0403353818e"
+      },
+      "edge-repeat": {
+        "exec": [
+          "/rust/bin/cargo"
+        ],
+        "ns": 126860486,
+        "sha": "e86e3fb356f12a713d8be97ea21321289ff7b270d6d6dad86cdcb0403353818e"
+      },
+      "gateway": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/image-gateway-2c3411f342705354/build-script-role-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 6763829295,
+        "sha": "f907c833430ffa7eafceed3b16896429eae18ff1e4de4739b4311c8ca0cfdf62"
+      },
+      "lifecycle": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/image-lifecycle-eed8821ec86b8e3d/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 8410249449,
+        "sha": "5a08964fc69e91bd841f115efa867a93f8f40a7af438f9ec0a06f0e349b9b641"
+      },
+      "monitor": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/image-monitor-7f3f940272e1a7d7/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 4829421490,
+        "sha": "acf29f80ab6fe8a3fbb75151bf63c41f28523b832180c3a08d5f3a0d1bcea17b"
+      },
+      "pipeline": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/image-pipeline-7bc3b39c198a7316/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 7222181928,
+        "sha": "0b1877ceb8b5c44dfb971b8a4030e52f12202e09f6d04fd863d142c93fde89a6"
+      },
+      "sampler": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/image-sampler-4279977193fadc85/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 7297487178,
+        "sha": "5e861d8ac52638a99113afcba690ed35dfd5fb252b712de4da8d2627f55158ca"
+      },
+      "thermal": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/image-thermal-681fd6d5ad48d1b4/build-script-role-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 4660078554,
+        "sha": "e2c672dec98f1223dc151d4339408c407250756a012de833c1e760d61ae69577"
+      }
+    },
+    "source": "87a35ee446a75fa15d3bb81eb3451a0d283ba83e071ffe5dcd7a84082ffb97f0",
+    "sources": 826
+  },
+  "n8/ia32": {
+    "compiler": "99aa02926be9c0e66eb66a3580c8fb81e9b2202d166dce8e922928c99b37c542",
+    "images": {
+      "actuator": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-actuator-ac22b677b37ee93b/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3720523899,
+        "sha": "8ea06d9faaf1c50ca595b089640fde967cc039874e6b16188ba8b3a275ecdca6"
+      },
+      "edge": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-edge-933ffceda02ac204/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 7029384851,
+        "sha": "d7cbdf621b829c07d3d1bd519db693513bf1882daff421fe859c21db8eb38e82"
+      },
+      "edge-repeat": {
+        "exec": [
+          "/rust/bin/cargo"
+        ],
+        "ns": 773036604,
+        "sha": "d7cbdf621b829c07d3d1bd519db693513bf1882daff421fe859c21db8eb38e82"
+      },
+      "gateway": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-gateway-2c3411f342705354/build-script-role-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3362286334,
+        "sha": "8bffb6d85464aab7bba74975d9fc2e73ce26d4aaf8c0bc491a22c418e26350d0"
+      },
+      "lifecycle": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-lifecycle-eed8821ec86b8e3d/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 6308356867,
+        "sha": "82ef93db6e701cccd409558f652bbdbce63dea68b69f9bfc14e698199d6ae340"
+      },
+      "monitor": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-monitor-7f3f940272e1a7d7/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3420854466,
+        "sha": "975fbff29bbf17f1715d2e0a47846ffa7769fa1e790ea71227034f46169fc52b"
+      },
+      "pipeline": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-pipeline-7bc3b39c198a7316/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3956126161,
+        "sha": "b563485c00fb6afef3ad0326b39b9ea705474e31916847733bd6f42515baf667"
+      },
+      "sampler": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-sampler-4279977193fadc85/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3009220495,
+        "sha": "871402548fc9cb38b1156c05a3ab6022e2167400d892020294144b29e618ae8e"
+      },
+      "thermal": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/image-thermal-681fd6d5ad48d1b4/build-script-role-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5122598061,
+        "sha": "058406c69b33c9435bc90095542132b0f710391ceb0405c09ac6eac934107f05"
+      }
+    },
+    "source": "87a35ee446a75fa15d3bb81eb3451a0d283ba83e071ffe5dcd7a84082ffb97f0",
+    "sources": 826
+  },
+  "open/arm": {
+    "compiler": "99aa02926be9c0e66eb66a3580c8fb81e9b2202d166dce8e922928c99b37c542",
+    "images": {
+      "actuator": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/field-pump-6be5f0aabd7e78dc/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 7110608850,
+        "sha": "06e9cd32fcdd9f952f4c1804c9971ddf5fd17028d78cc0134d1439e8be9cdd9f"
+      },
+      "contract-auto": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/sense-node-69612262e39d13da/build-script-link",
+          "/out/arm/release/build/tt-protection-0a5ca974c45ec2e2/build-script-open",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 9520401796,
+        "sha": "7a0788ff22782a9e942bf7a22ace4d8c57f10fb674b6c80843c1f70196b108a7"
+      },
+      "contract-full": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/generic-array-3dcecc93cd64239b/build-script-build",
+          "/out/arm/release/build/sense-node-31fe01a3a88dc4c8/build-script-link",
+          "/out/arm/release/build/tt-protection-dc91a623392ab5e8/build-script-open",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 24018836949,
+        "sha": "db137e024e83519d18878411dfff92f5612067e9ba79b55456dc3c56b1272ccd"
+      },
+      "contract-manual": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/sense-node-2ad3264c5f131f31/build-script-link",
+          "/out/arm/release/build/tt-protection-6d98a090161b57d2/build-script-open",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 12965089614,
+        "sha": "e6de4589ce48456f0a78d080a05f199f62784a22a748eb3d256ac23e4f38e2aa"
+      },
+      "contract-repeat": {
+        "exec": [
+          "/out/arm/release/build/tt-protection-6d98a090161b57d2/build-script-open",
+          "/rust/bin/cargo",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld"
+        ],
+        "ns": 8214464619,
+        "sha": "e6de4589ce48456f0a78d080a05f199f62784a22a748eb3d256ac23e4f38e2aa"
+      },
+      "edge": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/field-feedback-77b9e0aac83626b3/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 10012331944,
+        "sha": "caa09d4fb69903111938b7f5dc413fcaed27b57ab9eb6d0b6724d15e4084bf68"
+      },
+      "edge-repeat": {
+        "exec": [
+          "/rust/bin/cargo"
+        ],
+        "ns": 91223240,
+        "sha": "caa09d4fb69903111938b7f5dc413fcaed27b57ab9eb6d0b6724d15e4084bf68"
+      },
+      "gateway": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/field-bridge-c5ffb33a43741dd6/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5931260670,
+        "sha": "9ed881ff2911a539a3f138f1c6b342ebe174d51f4f2b28e8656196e1aeaeb5ee"
+      },
+      "lifecycle": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/field-worker-078080816f51f525/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 11336104237,
+        "sha": "1919ce733455b831567584c0e2c8960617dbad1758683a535c4f08fe3505ba9e"
+      },
+      "monitor": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/field-observer-31d5a52f0f23efed/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 5055712404,
+        "sha": "e57d5903c94953c07ea229af1506cc07fa5fd00ab9145832ee3ea4220f653c74"
+      },
+      "pipeline": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/field-stream-4fc76307b6d514fd/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 8733469446,
+        "sha": "e19bfe1e94fc47e8c065d43158b2659d6f71461d1d7966a68c8d7c9e74ae4070"
+      },
+      "sampler": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/field-acquisition-d8d0d08a41e29acc/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 4785474442,
+        "sha": "11a019f062a1ec1003653a33afc47d977f7644e714387ed31c966b2b06443cb7"
+      },
+      "thermal": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/arm/release/build/field-temperature-416aae90a6763071/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 4201319373,
+        "sha": "cf3b6fed574da719564d9e7d9704aecb31cf8c0fb7078caeacccc22b1297773c"
+      }
+    },
+    "source": "4b5ae4843afce2f222a0719ed272fa77666fb7e13bd3af26c2d353fbbdf303f1",
+    "sources": 887
+  },
+  "open/ia32": {
+    "compiler": "99aa02926be9c0e66eb66a3580c8fb81e9b2202d166dce8e922928c99b37c542",
+    "images": {
+      "actuator": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/field-pump-6be5f0aabd7e78dc/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3974809639,
+        "sha": "95a43702a3fef1c1434e0fe781760866ce753d3b62b2f73a25468355cd3aea13"
+      },
+      "contract-auto": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/sense-node-69612262e39d13da/build-script-link",
+          "/out/ia32/release/build/tt-protection-0a5ca974c45ec2e2/build-script-open",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 9076719567,
+        "sha": "8e32e6b57f0fef47d6926b09147635ca9d8539b856c34354eef9631b55cebfc3"
+      },
+      "contract-full": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/generic-array-3dcecc93cd64239b/build-script-build",
+          "/out/ia32/release/build/sense-node-31fe01a3a88dc4c8/build-script-link",
+          "/out/ia32/release/build/tt-protection-dc91a623392ab5e8/build-script-open",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 26867887004,
+        "sha": "059b49f839aba37f0dc90aec1d3b4795dda4942490b23d5259b6416bce0ff2b1"
+      },
+      "contract-manual": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/sense-node-2ad3264c5f131f31/build-script-link",
+          "/out/ia32/release/build/tt-protection-6d98a090161b57d2/build-script-open",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 9923778662,
+        "sha": "a0fbd95cac26c85318a38199a23f6ab211db88ed2d0435982a8013ba75d64e82"
+      },
+      "contract-repeat": {
+        "exec": [
+          "/out/ia32/release/build/tt-protection-6d98a090161b57d2/build-script-open",
+          "/rust/bin/cargo",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld"
+        ],
+        "ns": 6725969426,
+        "sha": "a0fbd95cac26c85318a38199a23f6ab211db88ed2d0435982a8013ba75d64e82"
+      },
+      "edge": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/field-feedback-77b9e0aac83626b3/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 12565364032,
+        "sha": "fe6b3567382f42228e307ff462d73d1ab56f31b9cb8f63e2a71de860514b3aee"
+      },
+      "edge-repeat": {
+        "exec": [
+          "/rust/bin/cargo"
+        ],
+        "ns": 138105969,
+        "sha": "fe6b3567382f42228e307ff462d73d1ab56f31b9cb8f63e2a71de860514b3aee"
+      },
+      "gateway": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/field-bridge-c5ffb33a43741dd6/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 4385197739,
+        "sha": "cea6edc0b5065d57a7e19e766dec81f6aa43328ea14ec1c569b56aaf82377a2c"
+      },
+      "lifecycle": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/field-worker-078080816f51f525/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 12850705652,
+        "sha": "d87c312e6f308d335516704fb9d1a58e94cd5178ace49e7a81b5154f95235bf7"
+      },
+      "monitor": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/field-observer-31d5a52f0f23efed/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 4009967648,
+        "sha": "cc5e5958a7dbfdbcf6dc1a683debbed81ccb2bdc65b8d13211c5607104877de5"
+      },
+      "pipeline": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/field-stream-4fc76307b6d514fd/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 7664863064,
+        "sha": "59c9d6144d0d701300561a7483d214f38decf92f97876c8317abf9ec693ab4cc"
+      },
+      "sampler": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/field-acquisition-d8d0d08a41e29acc/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3807652237,
+        "sha": "edf2ba157688cc451897cb93b1159c94055a9ae121a538e2c1ebbc01eff2e30d"
+      },
+      "thermal": {
+        "exec": [
+          "/bin/cc",
+          "/bin/ld",
+          "/out/ia32/release/build/field-temperature-416aae90a6763071/build-script-build",
+          "/rust/bin/cargo",
+          "/rust/bin/cc",
+          "/rust/bin/rustc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+          "/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+          "/usr/libexec/gcc/x86_64-linux-gnu/13/collect2"
+        ],
+        "ns": 3345595115,
+        "sha": "49b176a3c0d5de329bddb069111de46e7387e295ebfac0f5ff23c8b4f6081a91"
+      }
+    },
+    "source": "4b5ae4843afce2f222a0719ed272fa77666fb7e13bd3af26c2d353fbbdf303f1",
+    "sources": 887
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "sha": "23a668d75f0347d197db3b1679bb9883942f236d05fad1a2287da6feb2e8b521",
+  "frames": [
+    [
+      "",
+      "7303"
+    ],
+    [
+      "ff",
+      "ff"
+    ],
+    [
+      "1d",
+      "a10104"
+    ],
+    [
+      "1c",
+      "a00205"
+    ],
+    [
+      "1e",
+      "a00306"
+    ],
+    [
+      "1d",
+      "a10407"
+    ],
+    [
+      "1f",
+      "a00508"
+    ],
+    [
+      "1d",
+      "a10609"
+    ]
+  ],
+  "loads": [
+    [
+      0,
+      92,
+      92
+    ],
+    [
+      92,
+      6844,
+      6844
+    ],
+    [
+      536870912,
+      0,
+      2112
+    ]
+  ],
+  "sections": {
+    ".vectors": 92,
+    ".text": 6844,
+    ".data": 0,
+    ".bss": 32,
+    ".stacks": 2080
+  },
+  "meta": {
+    "system": "rust",
+    "role": "held,queue",
+    "sha256": "23a668d75f0347d197db3b1679bb9883942f236d05fad1a2287da6feb2e8b521",
+    "original": false,
+    "stacks": {
+      "owner": [
+        536870960,
+        1024
+      ],
+      "worker": [
+        536872000,
+        1024
+      ],
+      "irq": [
+        536877056,
+        2048
+      ]
+    },
+    "save": 178,
+    "icount": "shift=3,sleep=off",
+    "records": 11147,
+    "instructions": 187232
+  },
+  "active": {
+    "kernel": 72,
+    "user": 640,
+    "total": 712,
+    "joint": 688,
+    "concurrent_user": 640,
+    "raw_psp_sum": 592,
+    "raw_peaks": {
+      "owner": 520,
+      "worker": 72
+    },
+    "peaks": {
+      "owner": 536,
+      "worker": 104
+    },
+    "first": 6385,
+    "exception_entries": {
+      "11": 1281,
+      "22": 7
+    },
+    "saves": 1288,
+    "witness": {
+      "owner": [
+        8894,
+        "0xb6",
+        11,
+        32
+      ],
+      "irq": [
+        6579,
+        "0xc1e",
+        11,
+        0
+      ],
+      "worker": [
+        63427,
+        "0xb6",
+        11,
+        32
+      ],
+      "joint": [
+        65070,
+        "0x87c",
+        11,
+        48,
+        {
+          "owner": 536,
+          "worker": 104
+        }
+      ]
+    }
+  },
+  "sizes": [
+    6936,
+    32,
+    68,
+    536
+  ]
+}

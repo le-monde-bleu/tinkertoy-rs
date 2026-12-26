@@ -1,0 +1,115 @@
+{
+  "sha": "acf29f80ab6fe8a3fbb75151bf63c41f28523b832180c3a08d5f3a0d1bcea17b",
+  "frames": [
+    [
+      "",
+      "5746000068000020"
+    ],
+    [
+      "",
+      "5746050000000000"
+    ],
+    [
+      "5746030033000000",
+      "5746060000000000"
+    ],
+    [
+      "574603001d000000",
+      "5746050000000000"
+    ]
+  ],
+  "loads": [
+    [
+      0,
+      92,
+      92
+    ],
+    [
+      92,
+      5832,
+      5832
+    ],
+    [
+      536870912,
+      0,
+      1128
+    ]
+  ],
+  "sections": {
+    ".vectors": 92,
+    ".text": 5832,
+    ".data": 0,
+    ".bss": 88,
+    ".stacks": 1040
+  },
+  "meta": {
+    "system": "rust",
+    "role": "monitor",
+    "sha256": "acf29f80ab6fe8a3fbb75151bf63c41f28523b832180c3a08d5f3a0d1bcea17b",
+    "original": false,
+    "stacks": {
+      "shared": [
+        536871016,
+        1024
+      ],
+      "irq": [
+        536877056,
+        2048
+      ]
+    },
+    "save": 178,
+    "icount": "shift=3,sleep=off",
+    "records": 104212,
+    "instructions": 509179
+  },
+  "active": {
+    "kernel": 72,
+    "user": 280,
+    "total": 352,
+    "joint": 320,
+    "concurrent_user": 280,
+    "raw_psp_sum": 248,
+    "raw_peaks": {
+      "shared": 248
+    },
+    "peaks": {
+      "shared": 280
+    },
+    "first": 6951,
+    "exception_entries": {
+      "11": 18,
+      "15": 10385,
+      "22": 2
+    },
+    "saves": 10405,
+    "witness": {
+      "shared": [
+        248756,
+        "0xb6",
+        11,
+        32
+      ],
+      "joint": [
+        248762,
+        "0xe6e",
+        11,
+        40,
+        {
+          "shared": 280
+        }
+      ],
+      "irq": [
+        7233,
+        "0x1b2",
+        11,
+        0
+      ]
+    }
+  },
+  "sizes": [
+    5924,
+    88,
+    176,
+    280
+  ]
+}

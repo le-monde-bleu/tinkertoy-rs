@@ -1,0 +1,68 @@
+{
+  "version": "552f2a67115de3059dda6f0def6032912c61b811",
+  "environment": "$env:PYTHONUTF8=1;$env:PYTHONDONTWRITEBYTECODE=1;$env:CARGO_INCREMENTAL=0;$env:CARGO_NET_OFFLINE='true';",
+  "r36": {
+    "cwd": "tinkertoy-rs-native",
+    "setup": "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-16test -Jobs setup",
+    "groups": [
+      "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-16test -Jobs arm,plat,host",
+      "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-16test -Jobs cpp,idle,eval,cppEnd,base,uart,attr",
+      "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-16test -Jobs miriAll,migration,newMiri",
+      "foreach($n in 'host','attr','plat','uart'){while(!(Test-Path ../tinkertoy-rs-16test/target/$n.exit)){Start-Sleep 10}};./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-16test -Jobs last"
+    ]
+  },
+  "compatibility": {
+    "cwd": "tinkertoy-rs-10work",
+    "groups": [
+      "$env:N10_R36=(Resolve-Path ../tinkertoy-rs-16test).Path;pwsh -NoProfile -File tools/n6/replay.ps1 checks *> target/o16checks.log; Set-Content target/checks.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o16checks.log -Tail 5;throw 'checks'};pwsh -NoProfile -File tools/n6/replay.ps1 observe *> target/o16obs.log; Set-Content target/obs.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o16obs.log -Tail 5;throw 'obs'};pwsh -NoProfile -File tools/n6/replay.ps1 matrix *> target/o16matrix.log; Set-Content target/matrix.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o16matrix.log -Tail 5;throw 'matrix'};",
+      "$env:N10_R36=(Resolve-Path ../tinkertoy-rs-16test).Path;pwsh -NoProfile -File tools/n6/replay.ps1 native *> target/o16native.log; Set-Content target/native.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o16native.log -Tail 5;throw 'native'};",
+      "$env:N10_R36=(Resolve-Path ../tinkertoy-rs-16test).Path;pwsh -NoProfile -File tools/n7/replay.ps1 *> target/o16down.log; Set-Content target/down.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o16down.log -Tail 5;throw 'down'};pwsh -NoProfile -File tools/n9/test.ps1 *> target/o16n9run.log; Set-Content target/n9run.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o16n9run.log -Tail 5;throw 'n9run'};python -B tools/n9/boot.py *> target/o16n9boot.log; Set-Content target/n9boot.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o16n9boot.log -Tail 5;throw 'n9boot'};"
+    ]
+  },
+  "candidate": {
+    "cwd": "tinkertoy-rs-o016",
+    "initialization": "$env:TT_REPLAY_OUT='results/open-assembly/n14-replay';[IO.Directory]::CreateDirectory(\"$PWD/target/n14\")|Out-Null;[IO.Directory]::CreateDirectory(\"$PWD/$env:TT_REPLAY_OUT\")|Out-Null;",
+    "jobs": {
+      "relay": "pwsh -NoProfile -File tools/n11/test.ps1",
+      "relayarm": "python -B tools/n11/images.py arm open",
+      "relayia32": "python -B tools/n11/images.py ia32 open",
+      "prior": "python -B tools/n11/prior.py",
+      "level": "pwsh -NoProfile -File tools/n12/test.ps1",
+      "windows": "pwsh -NoProfile -File tools/n12/windows.ps1",
+      "levelarm": "python -B tools/n12/images.py arm",
+      "levelia32": "python -B tools/n12/images.py ia32",
+      "paths": "$c='../tinkertoy-rs-10work/target'; $pin=(Get-Item ../tinkertoy-rs-16test/target/pins36.json).LastWriteTime;while((Get-Item \"$c/n6prioria32.exit\").LastWriteTime -lt $pin){Start-Sleep 10}; if((Get-Content \"$c/n6prioria32.exit\") -ne 0){throw 'ia32'};foreach($a in 'arm','ia32'){ $line=Get-Content \"$c/o16native.log\"|Where-Object {$_.StartsWith(\"$HOME\\N4 $a \")};if(@($line).Count -ne 1){throw $a};Set-Content \"$c/n6prior4$a.log\" $line};python -B tools/n11/path_control.py ../tinkertoy-rs-10work \"$HOME/N4 arm 681377c\" \"$HOME/N4 ia32 a38948a\"",
+      "collect": "$a='../tinkertoy-rs-16test/target';$c='../tinkertoy-rs-10work/target';$pin=(Get-Item \"$a/pins36.json\").LastWriteTime;foreach($path in \"$a/last.exit\",\"$a/newMiri.exit\",\"$c/matrix.exit\",\"$c/native.exit\",\"target/n14/paths.exit\"){while((-not(Test-Path $path)) -or ((Get-Item $path).LastWriteTime -lt $pin)){Start-Sleep 10};if((Get-Content $path) -ne 0){throw $path}};python -B tools/n11/collect.py ../tinkertoy-rs-16test ../tinkertoy-rs-10work"
+    },
+    "split_n14": [
+      "from pathlib import Path as P",
+      "d=P('../tinkertoy-rs-o016')",
+      "s=(d/'tools/n14/replay.ps1').read_text().replace(\"14test\",\"16test\")",
+      "a,b=s.split(\"Invoke-Experiment checker {\")",
+      "c,e=b.split(\"Invoke-Experiment recheck {\")",
+      "f,g=e.split(\"foreach($a in 'arm','ia32') {\")",
+      "h,i=g.split('    Invoke-Experiment \"full$a\"')",
+      "j,k=i.split(\"Invoke-Experiment stack\")",
+      "for key,body in {\"prep\":\"Invoke-Experiment checker {\"+c+\"Invoke-Experiment recheck {\"+f,**{arch:\"$a='\"+arch+\"'\\n\"+'    Invoke-Experiment \"full$a\"'+j.rsplit('}',1)[0]+('Invoke-Experiment stack {python -B tools/n14/stack.py}\\n' if arch=='arm' else '')+'''while(!(Test-Path target/n14/pin.exit)){Start-Sleep 10}",
+      "if((Get-Content target/n14/pin.exit) -ne 0){throw 'pin'}",
+      "'''+h for arch in ['arm','ia32']}}.items():",
+      " (d/f'target/n14/{key}.ps1').write_text(a+body,newline='\\n')"
+    ],
+    "accept": "foreach($name in 'collect','matrixarm','matrixia32','contracts','level','levelarm','levelia32','relay','relayarm','relayia32','prior','windows','same','recheck'){while(!(Test-Path target/n14/$name.exit) -or (Get-Content target/n14/$name.exit) -ne '0'){Start-Sleep 6}};$env:TT_CHECK_OUT='results/open-assembly/n14/legacy';$env:N10_R36=(Resolve-Path ../tinkertoy-rs-16test).Path;$env:TT_PROTECTION_OUT='results/open-assembly/n14-full';[IO.Directory]::CreateDirectory(\"$PWD/$env:TT_PROTECTION_OUT\")|Out-Null;& {python -B tools/n12/verify.py --record;if($LASTEXITCODE){return};python -B tools/n12/verify.py;if($LASTEXITCODE){return};python -B tools/n13/verify.py --record;if($LASTEXITCODE){return};python -B tools/n15/pinned.py ../tinkertoy-rs-open;if($LASTEXITCODE){return};foreach($a in 'arm','ia32'){python -B ../tinkertoy-rs-open/tools/n15/fixed.py $a run ../tinkertoy-rs-open;if($LASTEXITCODE){return}};python -B tools/n14/stack.py;if($LASTEXITCODE){return};python -B tools/n14/verify.py --record;if($LASTEXITCODE){return};python -B tools/n14/verify.py}",
+    "external": {
+      "install16": "./tools/n15/install.ps1 $lab",
+      "miri_workdir": "$lab/client",
+      "miri": [
+        "cargo +nightly-2025-02-01 miri test --frozen -p station-logic -p meter-app -p local-policy --lib *> \"../miri-direct.log\"",
+        "cargo +nightly-2025-02-01 miri test --frozen -p station-logic -p meter-app -p local-policy --lib --features station-logic/held,station-logic/queue,station-logic/pool,station-logic/stats *> \"../miri-held,queue,pool,stats.log\""
+      ],
+      "cases16": [
+        "python -B tools/n15/examples.py $a",
+        "python -B tools/n15/examples.py $a --controls",
+        "python -B tools/n15/field.py $lab $a",
+        "python -B tools/n15/field.py $lab $a --rename"
+      ]
+    },
+    "finish": "pwsh -NoProfile -File ../tinkertoy-rs-open/tools/n16/finish.ps1 -Source (Resolve-Path ../tinkertoy-rs-open).Path -Lab \"$HOME/N16-workbench\""
+  }
+}
