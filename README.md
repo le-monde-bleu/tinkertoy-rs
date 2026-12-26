@@ -1,5 +1,9 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N17 静态多任务组装
+
+[1–8 任务组装与实验](docs/open-assembly/N17.md) · [自定义入口、栈和调度](examples/n17/station/application/src/lib.rs) · [时钟分派](examples/n17/timed.rs) · [安全边界](docs/open-assembly/INVARIANTS.md#n17-静态多任务)
+
 ## research/open-assembly · N16 开放组装验收
 
 [从独立应用开始](docs/open-assembly/N15.md) · [开发包](tools/n15/export.ps1) · [站点应用](examples/n15/downstream/application/src/lib.rs) · [双平台验收与限制](docs/open-assembly/N16.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)

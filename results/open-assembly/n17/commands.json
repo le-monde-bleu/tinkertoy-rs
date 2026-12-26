@@ -1,0 +1,72 @@
+{
+  "base": "3bdef1d700d7ddccac8e1e41ea65a55f12eae7fb",
+  "env": "$env:PYTHONUTF8=1;$env:PYTHONDONTWRITEBYTECODE=1;$env:CARGO_INCREMENTAL=0;$env:CARGO_NET_OFFLINE='true';",
+  "legacy": [
+    "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-17test -Jobs arm,plat,host",
+    "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-17test -Jobs cpp,idle,eval,cppEnd,base,uart,attr",
+    "./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-17test -Jobs miriAll,migration,newMiri",
+    "foreach($n in 'host','attr','plat','uart'){while(!(Test-Path ../tinkertoy-rs-17test/target/$n.exit)){Start-Sleep 10}};./tools/n8/legacy.ps1 -Clone ../tinkertoy-rs-17test -Jobs last"
+  ],
+  "compat": [
+    "$env:N10_R36=(Resolve-Path ../tinkertoy-rs-17test).Path;pwsh -NoProfile -File tools/n6/replay.ps1 checks *> target/o17checks.log; Set-Content target/checks.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o17checks.log -Tail 5;throw 'checks'};pwsh -NoProfile -File tools/n6/replay.ps1 observe *> target/o17obs.log; Set-Content target/obs.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o17obs.log -Tail 5;throw 'obs'};pwsh -NoProfile -File tools/n6/replay.ps1 matrix *> target/o17matrix.log; Set-Content target/matrix.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o17matrix.log -Tail 5;throw 'matrix'};",
+    "$env:N10_R36=(Resolve-Path ../tinkertoy-rs-17test).Path;pwsh -NoProfile -File tools/n6/replay.ps1 native *> target/o17native.log; Set-Content target/native.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o17native.log -Tail 5;throw 'native'};",
+    "$env:N10_R36=(Resolve-Path ../tinkertoy-rs-17test).Path;pwsh -NoProfile -File tools/n7/replay.ps1 *> target/o17down.log; Set-Content target/down.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o17down.log -Tail 5;throw 'down'};pwsh -NoProfile -File tools/n9/test.ps1 *> target/o17n9run.log; Set-Content target/n9run.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o17n9run.log -Tail 5;throw 'n9run'};python -B tools/n9/boot.py *> target/o17n9boot.log; Set-Content target/n9boot.exit $LASTEXITCODE;if($LASTEXITCODE){Get-Content target/o17n9boot.log -Tail 5;throw 'n9boot'};"
+  ],
+  "candidate_env": "$env:TT_REPLAY_OUT='results/open-assembly/n14-replay';[IO.Directory]::CreateDirectory(\"$PWD/target/n14\")|Out-Null;[IO.Directory]::CreateDirectory(\"$PWD/$env:TT_REPLAY_OUT\")|Out-Null;$env:TT_CHECK_OUT='results/open-assembly/n14/legacy';$env:N10_R36=(Resolve-Path ../tinkertoy-rs-17test).Path;$env:TT_PROTECTION_OUT='results/open-assembly/n14-full';[IO.Directory]::CreateDirectory(\"$PWD/$env:TT_PROTECTION_OUT\")|Out-Null;",
+  "common": [
+    [
+      "pwsh -NoProfile -File tools/n11/test.ps1",
+      "relay"
+    ],
+    [
+      "python -B tools/n11/images.py arm open",
+      "relayarm"
+    ],
+    [
+      "python -B tools/n11/images.py ia32 open",
+      "relayia32"
+    ],
+    [
+      "python -B tools/n11/prior.py",
+      "prior"
+    ],
+    [
+      "pwsh -NoProfile -File tools/n12/test.ps1",
+      "level"
+    ],
+    [
+      "pwsh -NoProfile -File tools/n12/windows.ps1",
+      "windows"
+    ],
+    [
+      "python -B tools/n12/images.py arm",
+      "levelarm"
+    ],
+    [
+      "python -B tools/n12/images.py ia32",
+      "levelia32"
+    ],
+    [
+      "$c='../tinkertoy-rs-10work/target'; $pin=(Get-Item ../tinkertoy-rs-17test/target/pins36.json).LastWriteTime;while((Get-Item \"$c/n6prioria32.exit\").LastWriteTime -lt $pin){Start-Sleep 10}; if((Get-Content \"$c/n6prioria32.exit\") -ne 0){throw 'ia32'};foreach($a in 'arm','ia32'){ $line=Get-Content \"$c/o17native.log\"|Where-Object {$_.StartsWith(\"$HOME\\N4 $a \")};if(@($line).Count -ne 1){throw $a};Set-Content \"$c/n6prior4$a.log\" $line};python -B tools/n11/path_control.py ../tinkertoy-rs-10work \"$HOME/N4 arm 681377c\" \"$HOME/N4 ia32 a38948a\"",
+      "paths"
+    ],
+    [
+      "python -B tools/n11/collect.py ../tinkertoy-rs-17test ../tinkertoy-rs-10work",
+      "collect"
+    ]
+  ],
+  "n14": "Run tools/n14/replay.ps1 groups individually with -Oracle ../tinkertoy-rs-17test. Review the 8 full observations and both full port results before issuing evidence. Use tools/n17/post.ps1 for stack and activity. N17 verify.py supersedes historical size gates.",
+  "install": "$lab=\"$HOME/N17-workbench\";./tools/n15/install.ps1 $lab;if($LASTEXITCODE){throw 'install'};Push-Location \"$lab/client\";try {cargo +nightly-2025-02-01 miri test --frozen -p station-logic -p meter-app -p local-policy --lib *> ../miri-direct.log;if($LASTEXITCODE){throw 'direct'};cargo +nightly-2025-02-01 miri test --frozen -p station-logic -p meter-app -p local-policy --lib --features station-logic/held,station-logic/queue,station-logic/pool,station-logic/stats *> \"../miri-held,queue,pool,stats.log\";if($LASTEXITCODE){throw 'held'}} finally{Pop-Location}",
+  "consumers": [
+    "$lab=\"$HOME/N17-workbench\";$a='arm';python -B tools/n15/examples.py $a;if($LASTEXITCODE){return};python -B tools/n15/examples.py $a --controls;if($LASTEXITCODE){return};python -B tools/n15/field.py $lab $a;if($LASTEXITCODE){return};python -B tools/n15/field.py $lab $a --rename",
+    "$lab=\"$HOME/N17-workbench\";$a='ia32';python -B tools/n15/examples.py $a;if($LASTEXITCODE){return};python -B tools/n15/examples.py $a --controls;if($LASTEXITCODE){return};python -B tools/n15/field.py $lab $a;if($LASTEXITCODE){return};python -B tools/n15/field.py $lab $a --rename"
+  ],
+  "n17": [
+    "pwsh -NoProfile -File tools/n17/test.ps1",
+    "python -B tools/n17/station.py arm",
+    "python -B tools/n17/station.py ia32",
+    "python -B tools/n17/external.py \"$HOME/N17-workbench\" *> target/outer17.log;Set-Content target/outer17.exit $LASTEXITCODE",
+    "python -B tools/n17/collect.py ../tinkertoy-rs-o017 \"$HOME/N17-workbench\"; if($LASTEXITCODE){exit 1};python -B tools/n17/verify.py --record",
+    "python -B tools/n17/verify.py"
+  ]
+}

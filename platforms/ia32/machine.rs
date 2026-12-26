@@ -28,6 +28,9 @@ pub(super) const COUNT: usize = super::app::COUNT;
 pub(super) const COUNT: usize = if cfg!(any(gateway, lifecycle)) { 4 } else { 1 };
 #[repr(align(16))]
 struct Stacks {
+    #[cfg(tt_open)]
+    _bytes: [u8; super::BYTES],
+    #[cfg(not(tt_open))]
     _bytes: [[u8; SIZE]; COUNT],
 }
 static mut STACKS: MaybeUninit<Stacks> = MaybeUninit::uninit();
@@ -39,16 +42,27 @@ pub(super) fn require(ok: bool) {
 }
 pub(super) fn top(id: usize) -> usize {
     require(id < COUNT);
-    addr_of_mut!(STACKS) as usize + (id + 1) * SIZE
+    #[cfg(tt_open)]
+    return addr_of_mut!(STACKS) as usize + super::ENDS[id];
+    #[cfg(not(tt_open))]
+    { addr_of_mut!(STACKS) as usize + (id + 1) * SIZE }
 }
 pub(super) fn frame(limit: usize, entry: usize) -> usize {
     // i386 SysV expects ESP+4 aligned to 16 on function entry. Tasks never return.
     let sp = (limit & !15)
         .checked_sub(4 + size_of::<X86Frame>())
         .unwrap();
-    let base = top(0) - SIZE;
-    require(sp >= base && limit <= top(COUNT - 1));
-    require((sp - base) / SIZE == (limit - 1 - base) / SIZE);
+    #[cfg(tt_open)]
+    {
+        let id = super::slot(sp.wrapping_sub(addr_of_mut!(STACKS) as usize));
+        require(valid(id, sp) && limit == top(id));
+    }
+    #[cfg(not(tt_open))]
+    {
+        let base = top(0) - SIZE;
+        require(sp >= base && limit <= top(COUNT - 1));
+        require((sp - base) / SIZE == (limit - 1 - base) / SIZE);
+    }
     let initial = X86Frame {
         eip: entry as u32,
         cs: 8,
@@ -104,9 +118,17 @@ impl Request {
     }
 }
 
+#[cfg(tt_open)]
+pub(super) fn valid(id: usize, sp: usize) -> bool { window(id).frame(sp) }
+#[cfg(tt_open)]
+type Window = tt_startup::Window<{size_of::<X86Frame>()},4>;
+#[cfg(not(tt_open))]
 type Window = tinkertoy_rs::port::Stack<SIZE, { size_of::<X86Frame>() }, 4>;
 #[inline(always)]
 fn window(id: usize) -> Window {
+    #[cfg(tt_open)]
+    return super::window(addr_of_mut!(STACKS) as usize, id);
+    #[cfg(not(tt_open))]
     Window::new(top(id) - SIZE)
 }
 pub(super) fn region(sp: usize, id: usize, p: usize, n: usize) -> bool {
@@ -137,6 +159,9 @@ pub(super) fn receive_bytes(workers: &mut tinkertoy_rs::runtime::Workers) -> Opt
         .unwrap_or_else(|_| fatal())
 }
 pub(super) fn reply(sp: usize, n: u32) {
+    #[cfg(tt_open)]
+    let id = super::slot(sp.wrapping_sub(addr_of_mut!(STACKS) as usize));
+    #[cfg(not(tt_open))]
     let id = sp.wrapping_sub(top(0) - SIZE) / SIZE;
     require(window(id).frame(sp));
     // SAFETY: called only for a suspended task's saved frame.

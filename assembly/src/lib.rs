@@ -23,3 +23,28 @@ pub trait System {
     const WORKER: Option<fn(fn()) -> !> = None;
     fn start(console: impl Console) -> !;
 }
+
+/// A single statically reserved stack. The header is outside this range.
+#[derive(Clone, Copy)]
+pub struct Window<const F: usize, const A: usize> {
+    base: usize,
+    len: usize,
+}
+impl<const F: usize, const A: usize> Window<F, A> {
+    pub fn new(base: usize, len: usize) -> Self {
+        Self { base, len }
+    }
+    pub fn frame(self, sp: usize) -> bool {
+        sp % A == 0
+            && self.base <= usize::MAX - self.len
+            && self.len >= F
+            && sp.wrapping_sub(self.base) <= self.len - F
+    }
+    pub fn payload(self, sp: usize, addr: usize, len: usize) -> bool {
+        self.frame(sp)
+            && addr >= sp + F
+            && addr
+                .checked_add(len)
+                .is_some_and(|end| end <= self.base + self.len)
+    }
+}

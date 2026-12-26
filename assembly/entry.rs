@@ -15,6 +15,10 @@ const TIMER: bool = Selected::TIMER;
 const RX: bool = Selected::RX;
 const COUNT: usize = if Selected::WORKER.is_some() { 2 } else { 1 };
 
+const CUSTOM: bool = false;
+const fn size(_: usize) -> usize {
+    port::DEFAULT
+}
 use tinkertoy_rs::task::Request;
 struct Program;
 impl Program {

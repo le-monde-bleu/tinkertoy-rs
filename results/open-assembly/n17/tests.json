@@ -1,0 +1,110 @@
+{
+  "host/default": [
+    "stack_frame_and_payload_bounds",
+    "application_order_and_restart",
+    "no_partial_ready_commit",
+    "arbitrary_wake_and_irq"
+  ],
+  "host/eight": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "host/four": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "host/pair": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "host/reverse": [
+    "arbitrary_wake_and_irq",
+    "application_order_and_restart",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "host/single": [
+    "no_partial_ready_commit",
+    "arbitrary_wake_and_irq",
+    "application_order_and_restart",
+    "stack_frame_and_payload_bounds"
+  ],
+  "host/triple": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "host/uniform": [
+    "arbitrary_wake_and_irq",
+    "application_order_and_restart",
+    "stack_frame_and_payload_bounds",
+    "no_partial_ready_commit"
+  ],
+  "legacy/direct": [
+    "parent",
+    "exercise",
+    "check_lanes",
+    "check_receipt"
+  ],
+  "legacy/held,queue,pool,stats": [
+    "parent",
+    "exercise",
+    "check_lanes",
+    "check_receipt"
+  ],
+  "miri/default": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "miri/eight": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "miri/four": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "miri/pair": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "miri/reverse": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "miri/single": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "miri/triple": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ],
+  "miri/uniform": [
+    "application_order_and_restart",
+    "arbitrary_wake_and_irq",
+    "no_partial_ready_commit",
+    "stack_frame_and_payload_bounds"
+  ]
+}

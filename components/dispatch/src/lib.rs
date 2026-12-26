@@ -15,7 +15,8 @@ pub trait Input: Services {
 }
 pub struct Context {
     caller: usize,
-    peer_ready: bool,
+    ready: u8,
+    count: usize,
     value: u32,
     result: u32,
 }
@@ -23,7 +24,10 @@ impl Context {
     /// Eligible peer after the proposed operation, before the hook and commit.
     /// This view grants neither a wake permission nor access to a saved frame.
     pub fn peer(&self) -> Option<usize> {
-        self.peer_ready.then_some(self.caller ^ 1)
+        (self.count == 2 && self.is_ready(self.caller ^ 1)).then_some(self.caller ^ 1)
+    }
+    pub fn is_ready(&self, id: usize) -> bool {
+        id < self.count && self.ready & (1 << id) != 0
     }
     pub fn caller(&self) -> usize {
         self.caller
@@ -42,11 +46,23 @@ pub enum Action {
     Local,
     Choose,
     WakePeer,
+    Wake(u8),
     Park,
 }
 /// Caller bit i permits task i. IRQ bindings cover every task.
 pub struct Binding(pub Request, pub u8, pub Action);
+/// Index zero runs System::start. Other entries are permanent service clients.
+/// Priority is policy input, not an implicit scheduling decision.
+#[derive(Clone, Copy)]
+pub struct Task {
+    pub entry: Option<fn(&mut dyn Services) -> !>,
+    pub stack: usize,
+    pub priority: u8,
+    pub ready: bool,
+}
 pub trait System: Sized {
+    /// Empty selects the original start + optional WORKER convention.
+    const TASKS: &'static [Task] = &[];
     type Map: Mapper<Context, Next = usize>;
     type Hook: Injector<Self::Map, usize>;
     const TABLE: &'static [Binding];
@@ -57,14 +73,54 @@ pub trait System: Sized {
     fn start(io: &mut impl Input) -> !;
 }
 
+pub const fn count<S: System>() -> usize {
+    if !S::TASKS.is_empty() {
+        S::TASKS.len()
+    } else if S::WORKER.is_some() {
+        2
+    } else {
+        1
+    }
+}
+const fn initial<S: System>() -> u8 {
+    let mut bits = 1;
+    let mut i = 0;
+    while i < S::TASKS.len() {
+        let task = S::TASKS[i];
+        assert!(task.entry.is_some() == (i != 0), "invalid task entry");
+        assert!(i != 0 || task.ready, "main must start ready");
+        assert!(
+            task.stack >= 512 && task.stack <= 65536 && task.stack % 16 == 0,
+            "invalid task stack"
+        );
+        if task.ready {
+            bits |= 1 << i;
+        }
+        i += 1;
+    }
+    bits
+}
 pub const fn validate<S: System>() {
-    let all = if S::WORKER.is_some() { 3 } else { 1 };
+    let n = count::<S>();
+    assert!(n <= 8, "task mask capacity");
+    assert!(
+        S::TASKS.is_empty() || S::WORKER.is_none(),
+        "mixed task declarations"
+    );
+    let _ = initial::<S>();
+    let all = u8::MAX >> (8 - n);
     let (mut tick, mut rx, mut i) = (false, false, 0);
     while i < S::TABLE.len() {
         let Binding(r, mask, op) = S::TABLE[i];
         assert!(mask != 0 && mask & !all == 0, "invalid caller mask");
-        if matches!(op, Action::WakePeer | Action::Park) {
-            assert!(all == 3, "missing peer")
+        match op {
+            Action::WakePeer => assert!(n == 2, "missing peer"),
+            Action::Wake(id) => assert!(
+                (id as usize) < n && mask & (1 << id) == 0,
+                "invalid wake target"
+            ),
+            Action::Park => assert!(n > 1, "missing peer"),
+            _ => {}
         }
         match r {
             Request::Service(n) => {
@@ -110,14 +166,14 @@ impl<S: System> Router<S> {
         Self {
             map,
             hook,
-            ready: 1,
+            ready: const { initial::<S>() },
         }
     }
     /// Only the port supplies caller. A refusal never commits a frame or ready
     /// mask. Mapper-owned effects must be staged by the mapper if fallible.
     pub fn dispatch(&mut self, caller: usize, r: Request, value: u32) -> (usize, u32) {
         let refuse = (caller, DENIED);
-        if caller >= 2 || self.ready & (1 << caller) == 0 {
+        if caller >= count::<S>() || self.ready & (1 << caller) == 0 {
             return refuse;
         }
         let Some(b) = S::TABLE
@@ -126,16 +182,31 @@ impl<S: System> Router<S> {
         else {
             return refuse;
         };
-        let peer = 1 << (caller ^ 1);
         let next_mask = match b.2 {
-            Action::WakePeer if self.ready & peer == 0 => self.ready | peer,
-            Action::Park if self.ready & peer != 0 => peer,
-            Action::WakePeer | Action::Park => return refuse,
+            Action::WakePeer | Action::Wake(_) => {
+                let id = if let Action::Wake(i) = b.2 {
+                    i as usize
+                } else {
+                    caller ^ 1
+                };
+                if self.ready & (1 << id) != 0 {
+                    return refuse;
+                }
+                self.ready | (1 << id)
+            }
+            Action::Park => {
+                let pending = self.ready & !(1 << caller);
+                if pending == 0 {
+                    return refuse;
+                }
+                pending
+            }
             _ => self.ready,
         };
         let mut view = Context {
             caller,
-            peer_ready: next_mask & peer != 0,
+            ready: next_mask,
+            count: count::<S>(),
             value,
             result: 0,
         };
@@ -148,7 +219,7 @@ impl<S: System> Router<S> {
             |m: &mut S::Map, p, n: &mut usize| hook.inject(m, p, n),
         );
         if view.result == DENIED
-            || id >= 2
+            || id >= count::<S>()
             || next_mask & (1 << id) == 0
             || (b.2 == Action::Local && id != caller)
         {

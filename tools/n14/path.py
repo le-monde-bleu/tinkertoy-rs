@@ -36,6 +36,13 @@ for rev in ["76f1dc6", "current"]:
             if rev == "current"
             else sp.check_output(["git", "show", rev + ":" + f.as_posix()])
         )
+    # Rebuild full protection only. In the scratch copy bind the historical
+    # checker to the current input scope without granting any exemptions.
+    if rev != "current":
+        sp.run(["cargo","build","--frozen","--offline"],cwd=base/library,check=True)
+        seal=sp.check_output([(library/"target/debug/contract-check.exe").as_posix(),"seal"],cwd=base).strip()
+        assert len(seal)==64
+        (base/sources[-1]).write_bytes(seal+b"\n")
     record = {}
     for a in ["arm", "ia32"]:
         sp.run(

@@ -41,7 +41,9 @@ prod = {
 if out.parent.name == "n14-replay":
     # Replay the frozen checker from C. N14 also runs its revised checker independently.
     for f in prod:
-        if f.startswith("host/contract-check/") and digest(c/f) != prod[f]:
+        # The N17 port geometry is absent from the frozen N6 replay.
+        if (f.startswith("host/contract-check/") or f in
+            ("platforms/arm/board/machine.rs","platforms/ia32/machine.rs")) and digest(c/f) != prod[f]:
             raw = sp.check_output(["git","show","76f1dc6:"+f])
             prod[f]=hashlib.sha256(raw.replace(b"\r\n",b"\n")).hexdigest()
 assert all(digest(c / f) == h for f, h in prod.items())

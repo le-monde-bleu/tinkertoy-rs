@@ -94,6 +94,11 @@ def suite(d, prefix):
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(P("components") / f, dest)
 
+    # Pre-N17 experiments swap the port. Keep its private machine ABI together.
+    if prefix != "fixed":
+        for f in ("assembly/src/lib.rs","platforms/arm/board/machine.rs","platforms/ia32/machine.rs","components/dispatch/entry.rs","components/dispatch/src/lib.rs"):
+            if (d/f).exists():
+                (d/f).write_bytes(sp.check_output(["git","show","3bdef1d:"+f]))
     if prefix in ("old", "pool", "open", "index", "borrow"):
         (d / "assembly/port.rs").write_bytes(
             sp.check_output(["git", "show", "f809a80:assembly/port.rs"])

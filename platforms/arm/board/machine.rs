@@ -16,15 +16,24 @@ use tinkertoy_rs::{
 };
 #[cfg(not(tt_open))]
 use tinkertoy_rs::wire::message;
+#[cfg(tt_open)]
+type Window = tt_startup::Window<{core::mem::size_of::<Frame>()},8>;
+#[cfg(not(tt_open))]
 type Window = tinkertoy_rs::port::Stack<STACK, { core::mem::size_of::<Frame>() }, 8>;
 #[inline(always)]
 fn window(id: usize) -> Window {
     require(id < COUNT);
+    #[cfg(tt_open)]
+    return super::window(bottom(), id);
+    #[cfg(not(tt_open))]
     Window::new(base(id))
 }
 #[inline(always)]
 fn slot(sp: usize) -> usize {
-    sp.wrapping_sub(bottom()) / STRIDE
+    #[cfg(tt_open)]
+    return super::slot(sp.wrapping_sub(bottom()));
+    #[cfg(not(tt_open))]
+    { sp.wrapping_sub(bottom()) / STRIDE }
 }
 #[inline(always)]
 pub(super) fn frame_valid(id: usize, sp: usize) -> bool {
@@ -77,10 +86,14 @@ enum Register {
 }
 use Register::{Console as CONSOLE, Data as UART};
 pub(crate) fn base(id: usize) -> usize {
-    bottom() + id * STRIDE
+    #[cfg(tt_open)]
+    return bottom() + super::offset(id);
+    #[cfg(not(tt_open))]
+    { bottom() + id * STRIDE }
 }
 /// Only called in boot, before a PSP can point into the arena. Release
 /// the unique arena borrow before writing any execution frame.
+#[cfg(not(tt_open))]
 pub(crate) fn stack_tops() -> [usize; COUNT] {
     let arena = unsafe {
         core::slice::from_raw_parts_mut(addr_of_mut!(SPACE).cast::<u8>(), STRIDE * COUNT)
@@ -94,7 +107,11 @@ pub(crate) fn stack_tops() -> [usize; COUNT] {
 global_asm!(include_str!("switch.s"), options(raw));
 
 #[repr(align(8))]
-struct Space([u8; STRIDE * COUNT]);
+struct Space([u8; ARENA]);
+#[cfg(tt_open)]
+const ARENA: usize = super::BYTES;
+#[cfg(not(tt_open))]
+const ARENA: usize = STRIDE * COUNT;
 #[link_section = ".stacks"]
 static mut SPACE: MaybeUninit<Space> = MaybeUninit::uninit();
 pub(crate) fn bottom() -> usize {
@@ -235,7 +252,10 @@ mod print {
         fn string(&self, address: u32, limit: Option<usize>) -> Option<&[u8]> {
             let start = address as usize;
             let end = if user_region(self.sp, start, 0) {
-                base((self.sp - bottom()) / STRIDE) + STACK
+                #[cfg(tt_open)]
+                { let i = slot(self.sp); base(i) + super::super::size(i) }
+                #[cfg(not(tt_open))]
+                { base((self.sp - bottom()) / STRIDE) + STACK }
             } else if start >= 92 && start < core::ptr::addr_of!(__flash_end) as usize {
                 core::ptr::addr_of!(__flash_end) as usize
             } else {

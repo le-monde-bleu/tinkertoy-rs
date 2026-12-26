@@ -1,0 +1,44 @@
+[workspace]
+members = ["application"]
+resolver = "2"
+
+[package]
+name = "station"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../../../assembly/link.rs"
+
+[[bin]]
+name = "station"
+path = "../../../components/dispatch/entry.rs"
+test = false
+bench = false
+
+[dependencies]
+application = { package = "station-tasks", path = "application" }
+tt-dispatch = { path = "../../../components/dispatch" }
+tt-startup = { path = "../../../assembly" }
+tinkertoy-rs = { path = "../../.." }
+
+[features]
+single = ["application/single"]
+pair = ["application/pair"]
+triple = ["application/triple"]
+four = ["application/four"]
+eight = ["application/eight"]
+reverse = ["application/reverse"]
+uniform = ["application/uniform"]
+bad-stack = ["application/bad-stack"]
+bad-mask = ["application/bad-mask"]
+bad-target = ["application/bad-target"]
+bad-entry = ["application/bad-entry"]
+bad-count = ["application/bad-count"]
+bad-main = ["application/bad-main"]
+too-large = ["application/too-large"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

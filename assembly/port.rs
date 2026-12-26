@@ -1,4 +1,53 @@
-use super::{Program, COUNT, RX, TIMER};
+use super::{size, Program, COUNT, CUSTOM, RX, TIMER};
+#[cfg(target_arch = "arm")]
+pub(super) const DEFAULT: usize = 1024;
+#[cfg(target_arch = "x86")]
+pub(super) const DEFAULT: usize = 4096;
+#[cfg(target_arch = "arm")]
+const GAP: usize = tinkertoy_rs::heap::HEADER;
+#[cfg(target_arch = "x86")]
+const GAP: usize = 0;
+
+// One immutable prefix table drives allocation, initialization and every
+// restore. No pointers or permissions originate in the application.
+const ENDS: [usize; COUNT] = {
+    assert!(COUNT > 0 && COUNT <= 8);
+    let mut ends = [0; COUNT];
+    let mut i = 0;
+    let mut offset = 0;
+    while i < COUNT {
+        assert!(size(i) >= 512 && size(i) <= 65536 && size(i) % 16 == 0);
+        offset += size(i) + GAP;
+        ends[i] = offset;
+        i += 1;
+    }
+    ends
+};
+const BYTES: usize = ENDS[COUNT - 1];
+fn offset(id: usize) -> usize {
+    if !CUSTOM {
+        id * (DEFAULT + GAP)
+    } else if id == 0 {
+        0
+    } else {
+        ENDS[id - 1]
+    }
+}
+fn slot(delta: usize) -> usize {
+    if !CUSTOM {
+        return delta / (DEFAULT + GAP);
+    }
+    ENDS.iter().position(|&end| delta < end).unwrap_or(COUNT)
+}
+fn window<const F: usize, const A: usize>(base: usize, id: usize) -> tt_startup::Window<F, A> {
+    machine::require(id < COUNT);
+    let start = offset(id);
+    tt_startup::Window::new(base + start, ENDS[id] - start - GAP)
+}
+#[allow(dead_code)]
+pub(super) fn current() -> usize {
+    machine::service(7, [0; 3]) as usize
+}
 use tinkertoy_rs::task::Request;
 use tt_startup::{Console, Event};
 #[cfg(target_arch = "arm")]
@@ -83,13 +132,9 @@ impl State {
     fn new() -> (Self, usize) {
         // All port tasks are permanent. Each id owns the same payload window
         // used by frame_valid; the leading header-sized gap stays reserved.
-        #[cfg(target_arch = "arm")]
-        const {
-            assert!(COUNT > 0 && COUNT <= 2 && STACK % 8 == 0 && STRIDE % 8 == 0)
-        }
         let frames = core::array::from_fn(|id| {
             #[cfg(target_arch = "arm")]
-            let top = machine::base(id) + STACK;
+            let top = machine::base(id) + size(id);
             #[cfg(target_arch = "x86")]
             let top = machine::top(id);
             machine::frame(
@@ -138,12 +183,7 @@ impl State {
         machine::require(machine::frame_valid(next, restore));
         #[cfg(target_arch = "x86")]
         {
-            type Stack = tinkertoy_rs::port::Stack<
-                { machine::SIZE },
-                { core::mem::size_of::<tinkertoy_rs::task::X86Frame>() },
-                4,
-            >;
-            machine::require(Stack::new(machine::top(next) - machine::SIZE).frame(restore));
+            machine::require(machine::valid(next, restore));
         }
         self.frames[self.current] = sp;
         self.current = next;
@@ -151,6 +191,7 @@ impl State {
     }
     fn control(&mut self, sp: usize, code: u32, arg: u32) -> (usize, u32) {
         match code {
+            7 if CUSTOM => (sp, self.current as u32),
             6 if self.current == 0 => {
                 let value = if core::mem::take(&mut self.overflow) {
                     self.byte = None;

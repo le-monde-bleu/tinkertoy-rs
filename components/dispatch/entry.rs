@@ -9,7 +9,15 @@ use tt_startup::Console;
 type Program = Router<Selected>;
 const TIMER: bool = Selected::TIMER;
 const RX: bool = Selected::RX;
-const COUNT: usize = if Selected::WORKER.is_some() { 2 } else { 1 };
+const COUNT: usize = tt_dispatch::count::<Selected>();
+const CUSTOM: bool = !Selected::TASKS.is_empty();
+const fn size(id: usize) -> usize {
+    if CUSTOM {
+        Selected::TASKS[id].stack
+    } else {
+        port::DEFAULT
+    }
+}
 #[path = "../../assembly/port.rs"]
 mod port;
 #[cfg(target_arch = "arm")]
@@ -31,5 +39,10 @@ fn main_task(mut io: port::Device) -> ! {
     Selected::start(&mut io)
 }
 fn other_task(mut io: port::Device) -> ! {
-    Selected::WORKER.unwrap()(&mut io)
+    let entry = if CUSTOM {
+        Selected::TASKS[port::current()].entry
+    } else {
+        Selected::WORKER
+    };
+    entry.unwrap()(&mut io)
 }
