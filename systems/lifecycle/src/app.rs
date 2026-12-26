@@ -8,17 +8,6 @@ use tinkertoy_rs::{
     scheduler::{self, assembly::*, Multi, RoundRobin},
     task,
 };
-#[cfg(feature = "alloc")]
-extern crate alloc;
-#[cfg(feature = "alloc")]
-use {
-    alloc::boxed::Box,
-    scheduler::sparse::{Ordered, Policy, Sparse},
-};
-#[cfg(feature = "alloc")]
-fn factory(_: usize) -> Box<dyn Policy> {
-    Box::new(Ordered::new(|_, _| false))
-}
 struct Levels;
 impl PolicyMaker for Levels {
     fn create(&mut self, _: usize) -> Order {
@@ -31,82 +20,80 @@ impl scheduler::Rules for Feedback {
         level > 0
     }
 }
-#[cfg(target_arch = "arm")]
-use super::board::{base, emit, frame, idle, service};
-#[cfg(target_arch = "arm")]
-const SLOT: usize = 1024;
-#[cfg(target_arch = "x86")]
-use super::{emit, frame, idle, service, SIZE as SLOT};
-#[cfg(target_arch = "x86")]
-fn base(id: usize) -> usize {
-    super::top(id) - SLOT
-}
+#[cfg(feature = "bounded-sparse")]
+use crate::bounded::Sparse;
+#[cfg(not(test))]
+use tt_startup::{invoke,write};
+#[cfg(test)]
+use crate::{invoke,write};
+use tt_startup::{Action, Context, Device, Policy, Trap, DEFAULT as SLOT};
 include!("recipe.rs");
-#[cfg(not(all(test, feature = "parent-kill")))]
-#[cfg(not(n6_checked))]
+#[cfg(not(test))]
 include!("system.rs");
-#[cfg(n6_checked)]
-include!("../../checked-lifecycle/profile.rs");
-#[cfg(all(test, feature = "parent-kill"))]
-lifecycle! {
-    memory: free_list, constant(8),
-    ready: lazy, drop, 4, round_robin, true,
-    events: Higher, Balance, Keep, Balance, countdown(2),
-    task: packed, checked, count, kill
-}
 #[cfg(test)]
-use crate::{base, emit, frame, idle, probe as guards, service, SLOT};
-#[cfg(test)]
-mod audit;
-
-// Reifying a function item at two sites need not yield the same address.
-// Publish each entry once for both submission and validation.
-static ENTRIES: [extern "C" fn() -> !; 2] = [parent, child];
-fn entry_for(id: usize) -> usize {
-    ENTRIES[id] as usize
-}
-
+include!("audit.rs");
 pub struct State(Tasks, u32);
-impl State {
-    pub fn new() -> (Self, usize) {
+impl Policy<4> for State {
+    const STACKS: [usize; 4] = [SLOT; 4];
+    const DIRECT: bool = true;
+    const DEFER_WORKERS: bool = true;
+    const RX: bool = false;
+    const TIMER: bool = false;
+    fn boot() -> Self {
         let mut s = Self(crate::assembly::assemble::<System>(), 0);
-        assert_eq!(s.spawn(0, entry_for(0)), 0);
-        let sp = s.resume();
-        (s, sp)
+        assert_eq!(s.spawn(0, 0), 0);
+        s
     }
+    fn main(_: Device) -> ! {
+        parent()
+    }
+    fn worker(_: Device) -> ! {
+        child()
+    }
+    fn handle(&mut self, c: Context, t: Trap, a: u32) -> Action {
+        let id = c.current;
+        assert_eq!(self.current(), id);
+        let Trap::Service(n @ 16..=255) = t else {
+            return Action::Run(id, u32::MAX);
+        };
+        assert!(c.offset < SLOT);
+        self.0.save_current(id * SLOT + c.offset).unwrap();
+        let value = self.dispatch(n as u32 - 16, a as usize);
+        let next = self.current();
+        match value {
+            None => Action::Retire(next),
+            Some(0) if n == 18 && KILL => Action::Discard { slot: 1, next },
+            Some(1) if n == 24 => Action::Restart {
+                slot: 1,
+                next,
+                result: 1,
+            },
+            Some(v) => Action::Run(next, v),
+        }
+    }
+}
+impl State {
     fn spawn(&mut self, id: usize, entry: usize) -> u32 {
         let level = if id == 0 { 0 } else { L - 1 };
         self.0
             .create_initialized(SLOT, level as u8, |block, _| {
                 // Physical slot and scheduler ID must agree for both machine ports.
-                if block.offset() != id * SLOT
-                    || block.size() != SLOT
-                    || entry != entry_for(id)
-                {
+                if block.offset() != id * SLOT || block.size() != SLOT || entry != id {
                     return None;
                 }
-                let lo = base(id);
-                let sp = frame(lo + SLOT, entry);
-                if CHECKED && (sp < lo || sp >= lo + SLOT || sp % 4 != 0) {
+                // Logical offsets only. Actual restore frames belong to tt-startup.
+                if CHECKED && block.offset() % 4 != 0 {
                     return None;
                 }
-                Some(block.offset() + sp.checked_sub(lo)?)
+                Some(block.offset())
             })
             .map_or(u32::MAX, |n| n as u32)
     }
     pub fn current(&self) -> usize {
         self.0.current().unwrap()
     }
-    fn resume(&self) -> usize {
+    fn dispatch(&mut self, code: u32, arg: usize) -> Option<u32> {
         let id = self.current();
-        let stack = &self.0.get(id).unwrap().stack;
-        base(id) + (stack.sp - stack.allocation.offset())
-    }
-    fn dispatch(&mut self, sp: usize, code: u32, arg: usize) -> Option<u32> {
-        let id = self.current();
-        let offset = sp.checked_sub(base(id)).unwrap();
-        assert!(offset < SLOT);
-        self.0.save_current(id * SLOT + offset).unwrap();
         match code {
             8 if id == 0 && self.0.get(1).is_none() => return Some(self.spawn(1, arg)),
             2 if (!KILL && id == 1)
@@ -139,47 +126,11 @@ impl State {
         Some(0)
     }
 }
-#[cfg(target_arch = "arm")]
-impl task::Mapper<task::Frame> for State {
-    type Next = usize;
-    fn route(&mut self, r: task::Request, f: &mut task::Frame) -> usize {
-        use task::*;
-        match r {
-            Request::Service(n) if n != 4 => {
-                let sp = f as *mut Frame as usize;
-                if let Some(result) = self.dispatch(sp, n as u32, f.args[1] as usize) {
-                    f.reply(result);
-                }
-            }
-            _ => {
-                super::board::output(r, f);
-                return f as *mut Frame as usize;
-            }
-        }
-        self.resume()
-    }
-}
-#[cfg(target_arch = "x86")]
-impl State {
-    pub fn tick(&mut self, sp: usize) -> usize {
-        let _ = self.dispatch(sp, 12, 0);
-        self.resume()
-    }
-    pub fn receive(&mut self, sp: usize) -> usize {
-        sp
-    }
-    pub fn service(&mut self, sp: usize, r: super::Request) -> usize {
-        if let Some(result) = self.dispatch(sp, r.code, r.a) {
-            super::reply(sp, result);
-        }
-        self.resume()
-    }
-}
-fn call(n: u32) -> u32 {
-    service(n, [0; 3])
+fn call(n: u8) -> u32 {
+    invoke(n + 16, 0)
 }
 fn mark(b: u8) {
-    let _ = emit(&core::hint::black_box([b]));
+    write(&[b])
 }
 extern "C" fn child() -> ! {
     mark(b'S');
@@ -198,7 +149,7 @@ extern "C" fn child() -> ! {
 extern "C" fn parent() -> ! {
     assert_eq!(call(8), u32::MAX);
     for i in 0..application::CYCLES {
-        assert_eq!(service(8, [entry_for(1), 0, 0]), 1);
+        assert_eq!(invoke(24, 1), 1);
         mark(b'C');
         for _ in 0..TICKS {
             call(12);
@@ -214,6 +165,6 @@ extern "C" fn parent() -> ! {
         }
         assert_eq!(call(13), if COUNTED { i as u32 + 1 } else { 0 });
     }
-    let _ = emit(&core::hint::black_box(*b"PASS\n"));
-    idle()
+    write(b"PASS\n");
+    crate::idle()
 }

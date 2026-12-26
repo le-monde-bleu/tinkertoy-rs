@@ -96,7 +96,9 @@ def suite(d, prefix):
 
     # Pre-N17 experiments swap the port. Keep its private machine ABI together.
     if prefix != "fixed":
-        for f in ("assembly/src/lib.rs","platforms/arm/board/machine.rs","platforms/ia32/machine.rs","components/dispatch/entry.rs","components/dispatch/src/lib.rs"):
+        for f in ("platforms/arm/board/machine.rs","platforms/ia32/machine.rs","platforms/ia32/pc.rs","platforms/ia32/boot.s"):
+            (d/f).write_bytes(sp.check_output(["git","show","3bdef1d:"+f]))
+        for f in ("assembly/src/lib.rs","components/dispatch/entry.rs","components/dispatch/src/lib.rs"):
             if (d/f).exists():
                 (d/f).write_bytes(sp.check_output(["git","show","3bdef1d:"+f]))
     if prefix in ("old", "pool", "open", "index", "borrow"):

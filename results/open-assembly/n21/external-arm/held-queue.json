@@ -1,0 +1,143 @@
+{
+  "active": {
+    "concurrent_user": 640,
+    "exception_entries": {
+      "11": 740,
+      "22": 7
+    },
+    "first": 6375,
+    "joint": 728,
+    "kernel": 88,
+    "peaks": {
+      "owner": 536,
+      "worker": 104
+    },
+    "raw_peaks": {
+      "owner": 520,
+      "worker": 72
+    },
+    "raw_psp_sum": 592,
+    "saves": 747,
+    "total": 728,
+    "user": 640,
+    "witness": {
+      "irq": [
+        6554,
+        "0x8ae",
+        11,
+        0
+      ],
+      "joint": [
+        25843,
+        "0x8ae",
+        22,
+        88,
+        {
+          "owner": 536,
+          "worker": 104
+        }
+      ],
+      "owner": [
+        8860,
+        "0xb6",
+        11,
+        32
+      ],
+      "worker": [
+        11699,
+        "0xb6",
+        11,
+        32
+      ]
+    }
+  },
+  "features": "held,queue",
+  "frames": [
+    [
+      "",
+      "7303"
+    ],
+    [
+      "ff",
+      "ff"
+    ],
+    [
+      "1d",
+      "a10104"
+    ],
+    [
+      "1c",
+      "a00205"
+    ],
+    [
+      "1e",
+      "a00306"
+    ],
+    [
+      "1d",
+      "a10407"
+    ],
+    [
+      "1f",
+      "a00508"
+    ],
+    [
+      "1d",
+      "a10609"
+    ]
+  ],
+  "meta": {
+    "icount": "shift=3,sleep=off",
+    "instructions": 104757,
+    "original": false,
+    "records": 9831,
+    "role": "monitor",
+    "save": 178,
+    "sha256": "4d46d5bd899e9d1f2683cb867be98a471045952e4894516a7f126ee193345507",
+    "stacks": {
+      "irq": [
+        536877056,
+        2048
+      ],
+      "owner": [
+        536870960,
+        1024
+      ],
+      "worker": [
+        536872000,
+        1024
+      ]
+    },
+    "system": "rust"
+  },
+  "mode": "held",
+  "sections": {
+    ".bss": 32,
+    ".data": 0,
+    ".stacks": 2080,
+    ".text": 6849,
+    ".vectors": 92
+  },
+  "sha256": "4d46d5bd899e9d1f2683cb867be98a471045952e4894516a7f126ee193345507",
+  "sizes": [
+    6941,
+    32,
+    84,
+    536
+  ],
+  "switches": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ]
+}

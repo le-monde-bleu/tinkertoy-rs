@@ -59,16 +59,77 @@ pub enum Trap {
     Service(u8),
 }
 
+/// Numeric observations only. Neither this snapshot nor a caller-supplied
+/// address can be passed back as a restore target.
+pub struct Context {
+    pub current: usize,
+    pub sp: usize,
+    pub offset: usize,
+    pub read: fn() -> Option<u8>,
+}
+pub type Handler = extern "C" fn() -> !;
+pub enum Action {
+    Run(usize, u32),
+    Enter(Handler),
+    Return(Option<Handler>),
+    Retire(usize),
+    Discard {
+        slot: usize,
+        next: usize,
+    },
+    Restart {
+        slot: usize,
+        next: usize,
+        result: u32,
+    },
+}
+
+/// A nested return always consumes the most recent machine-owned frame.
+struct Parents<const D: usize>([usize; D]);
+impl<const D: usize> Parents<D> {
+    fn push(&mut self, sp: usize) -> bool {
+        if sp == 0 {
+            return false;
+        }
+        let Some(p) = self.0.iter_mut().find(|p| **p == 0) else {
+            return false;
+        };
+        *p = sp;
+        true
+    }
+    fn pop(&mut self) -> Option<usize> {
+        self.0
+            .iter_mut()
+            .rev()
+            .find(|p| **p != 0)
+            .map(core::mem::take)
+    }
+    fn empty(&self) -> bool {
+        self.0.first().copied().unwrap_or(0) == 0
+    }
+}
 /// Injected by the final image. N and the stack description are compile-time data.
 pub trait Policy<const N: usize>: Sized {
+    /// Opt in to explicit interrupt actions instead of the console mailbox.
+    const DIRECT: bool = false;
+    const DEFER_WORKERS: bool = false;
+    const DEPTH: usize = 0;
+    fn greet(_base: u32, _write: fn(&[u8])) {}
+    fn handle(&mut self, _ctx: Context, _trap: Trap, _arg: u32) -> Action {
+        unreachable!()
+    }
     const TIMER: bool;
     const RX: bool;
-    const CUSTOM: bool;
+    const CUSTOM: bool = false;
     const STACKS: [usize; N];
     fn boot() -> Self;
-    fn dispatch(&mut self, current: usize, trap: Trap, arg: u32) -> (usize, u32);
+    fn dispatch(&mut self, _: usize, _: Trap, _: u32) -> (usize, u32) {
+        unreachable!()
+    }
     fn main(io: Device) -> !;
-    fn worker(io: Device) -> !;
+    fn worker(_: Device) -> ! {
+        unreachable!()
+    }
 }
 
 #[cfg(target_arch = "arm")]
@@ -116,6 +177,9 @@ struct Frames<const N: usize> {
 }
 #[cfg(any(tt_board_arm, tt_board_ia32, test))]
 impl<const N: usize> Frames<N> {
+    fn dormant(&self, slot: usize) -> bool {
+        slot != 0 && slot != self.current && self.saved.get(slot) == Some(&0)
+    }
     #[inline(always)]
     fn select(
         &mut self,
@@ -130,7 +194,7 @@ impl<const N: usize> Frames<N> {
             return Some(sp);
         }
         let restore = self.saved[next];
-        if !valid(next, restore) {
+        if restore == 0 || !valid(next, restore) {
             return None;
         }
         self.saved[self.current] = sp;
@@ -150,10 +214,18 @@ pub struct Device {
 #[allow(unsafe_code)]
 mod port;
 #[cfg(any(tt_board_arm, tt_board_ia32))]
-pub use port::{pass, Arena, Machine};
+pub use port::{invoke, pass, wait, write, Arena, Machine};
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn nesting() {
+        let mut p = super::Parents([0; 2]);
+        assert!(p.empty() && !p.push(0) && p.push(64) && p.push(32));
+        assert!(!p.push(16));
+        assert_eq!([p.pop(), p.pop(), p.pop()], [Some(32), Some(64), None]);
+        assert!(p.empty());
+    }
     use super::*;
     #[test]
     fn geometry() {
@@ -164,6 +236,19 @@ mod tests {
         assert!(w.frame(low) && w.frame(low + 960));
         assert!(!w.frame(low - 8) && !w.frame(low + 968) && !w.frame(low + 1));
         assert!(!w.payload(low, low + 56, 8) && w.payload(low, low + 64, 960));
+    }
+    #[test]
+    fn reuse() {
+        let mut f = Frames {
+            current: 0,
+            saved: [64, 0],
+        };
+        assert!(f.dormant(1) && !f.dormant(0) && !f.dormant(2));
+        assert_eq!(f.select(64, 1, |_, _| true), None);
+        f.saved[1] = 128;
+        assert!(!f.dormant(1));
+        assert_eq!(f.select(96, 1, |_, _| true), Some(128));
+        assert!(!f.dormant(1));
     }
     #[test]
     fn checked_handoff() {

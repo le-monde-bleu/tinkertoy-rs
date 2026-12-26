@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N21 统一机器底座与开放组装入口
+
+[当前架构及八个应用](docs/open-assembly/N21.md) · [公共入口](systems/common/node.rs) · [Edge 组装](examples/n15/edge/system.rs) · [复核与重测](tools/n21/README.md) · [安全不变量](docs/open-assembly/INVARIANTS.md#n21-统一机器底座与开放组装入口)
+
+在 examples/n15/edge 下执行 `cargo build --release --frozen --target thumbv7m-none-eabi`。IA-32 目标为 i686-unknown-linux-gnu。下方各阶段说明对应历史版本，原系统包和平台专用入口已移除，请在相应提交复现旧命令。
+
 ## research/open-assembly · N20 独立轻量级可信底座
 
 [依赖与测试](docs/open-assembly/N20.md) · [策略接口](assembly/src/lib.rs) · [独立镜像](examples/n20/src/main.rs) · [复现说明](tools/n20/README.md) · [安全不变量](docs/open-assembly/INVARIANTS.md#n20-独立轻量级可信底座)

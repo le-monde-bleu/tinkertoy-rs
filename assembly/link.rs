@@ -2,7 +2,7 @@
 #![forbid(unsafe_code)]
 use std::{env, path::Path};
 
-fn main() {
+pub fn main() {
     let (script, flags) = match env::var("TARGET").unwrap().as_str() {
         "thumbv7m-none-eabi" => ("board.ld", "--cfg=tt_board_arm"),
         "i686-unknown-linux-gnu" => ("platforms/ia32/link.ld", "--cfg=tt_board_ia32 -Crelocation-model=static -Ctarget-feature=-sse,-sse2 -Clinker=rust-lld -Clinker-flavor=ld.lld"),

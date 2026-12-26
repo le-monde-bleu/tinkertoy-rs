@@ -173,3 +173,16 @@ N18 的任务域、就绪集合、栈与帧、异步写权限和证据审核边�
 |S3 证据有效范围|两端全保护重审原连接，核对原历史、切换或槽位与结果，更新两张[回执](../../host/contract-check/review/)。新增机器后端纳入摘要。改变后端后 auto 保留检查、manual 省略拒绝，恢复才重新匹配。[ARM](../../results/open-assembly/n20/bind20arm.json) · [IA-32](../../results/open-assembly/n20/bind20ia32.json)|不授权新策略、新任务图或新硬件。Lifecycle 原八项批准表未更新。|
 
 [设计、测试与代价](N20.md)
+
+## N21 统一机器底座与开放组装入口
+
+|不变量或边界|机制与证据|限制|
+|---|---|---|
+|单向源码依赖|八工程使用禁止 unsafe 的公共 node.rs，消费方注入 Driver。tt-startup 无 Cargo 依赖，单独构建后再装入调用方。[隔离与拒绝](../../results/open-assembly/n21/isolation.json)|仍需信任 ABI 桥、汇编、寄存器访问与工具链。直接策略本身负责任务语义，未证明完整内存安全 TCB。|
+|S1 分派、就绪与现场|当前帧解码前检查窗口，恢复目标由机器槽表选取。Enter 仅允许单任务域，按深度有界的 Parents 后进先出，Return 检查服务来源、父帧位置及窗口，连续处理复用原父帧。Router 保留权限和就绪检查。[静态任务](../../results/open-assembly/n21/station-comparison.json) 与 [交接代码](../../assembly/port.rs)|单核、中断串行、复位一次。直接 Policy 不自动获得 Router 的逻辑保证。窗口检查不能阻止发生在检查之前的栈越界写。|
+|S2 任务实例与栈回收|Lifecycle 的 CheckedBook、CheckedReady 持有逻辑分配和就绪关系。Retire 选定其他目标后清除旧现场，不向旧帧写回。Discard 仅淘汰非当前、非下一目标的已保存工作槽。Restart 只接受空闲槽并重建初始帧。[测试](../../tools/n21/host/src/lib.rs) 与 [配方](../../results/open-assembly/n21/recipes-arm/)|策略负责逻辑静止点与实例结束。静态物理槽留存，未提供任意裸指针回收或动态堆替换。|
+|S2 异步所有权与事件|Sampler 协议兼容检查，Edge 保留请求身份、取消、迟到完成及归还约束。Gateway 只读已完成的专属槽。Thermal 持有活动读数并最多暂存一个新读数，额外输入不覆盖已接收值。[交错测试](../../tools/n21/host/tests/thermal.rs) 与 [即时回包](../../results/open-assembly/n21/stress.json)|不保证无界突发无丢包、DMA 静止或任意设备时序。IRQ 时和后续服务测得 SP 相同只是一项指定负载的回归条件。|
+|零堆|固定数组、静态 Arena、栈内有界消息与有界稀疏就绪队列。[应用测试](../../tools/n21/apps.py) 对每个可运行配置检查 ELF 分配器符号。|覆盖交付的固件配置，主机测试与工具不受限。历史 heap 标签不再表示真实堆实验。|
+|S3 证据与失效|两个目标分别重审完整保护轨迹、历史、切换或槽位及返回值。仅匹配的具体 Ready 边可省略。变更底座文件时自动保留、手写省略失败、恢复后重新命中。[证据记录](../../results/open-assembly/n21/review/)|授权不跨目标、构件图或任意直接策略传播。未把旧 Lifecycle 证据用于新的直接入口。|
+
+[完整验收与代价](N21.md)

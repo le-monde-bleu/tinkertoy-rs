@@ -2,6 +2,7 @@
 resolver = "2"
 
 [package]
+build = "../../../assembly/link.rs"
 name = "field-bridge"
 version = "0.1.0"
 edition = "2021"
@@ -9,7 +10,7 @@ publish = false
 
 [[bin]]
 name = "node"
-path = "../../../systems/gateway/src/main.rs"
+path = "../../../systems/common/node.rs"
 test = false
 bench = false
 
@@ -17,6 +18,7 @@ bench = false
 fmt = ["tinkertoy-rs/fmt-http"]
 
 [dependencies]
+tt-startup = {path="../../../assembly"}
 tinkertoy-rs = { path = "../../.." }
 application = { package = "demo-gateway", path = "../../../apps/gateway" }
 
@@ -25,7 +27,3 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
-
-[lints.rust]
-# The shared compatibility port has mutually exclusive cfg branches.
-unexpected_cfgs = "allow"

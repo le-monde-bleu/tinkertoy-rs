@@ -2,6 +2,7 @@
 resolver = "2"
 
 [package]
+build="../../../assembly/link.rs"
 name = "field-acquisition"
 version = "0.1.0"
 edition = "2021"
@@ -9,7 +10,7 @@ publish = false
 
 [[bin]]
 name = "node"
-path = "../../../systems/common/serial.rs"
+path = "../../../systems/common/node.rs"
 test = false
 bench = false
 
@@ -24,6 +25,7 @@ single-peer = []
 drain-peer = []
 
 [dependencies]
+tt-startup = {path="../../../assembly"}
 tinkertoy-rs = { path = "../../..", features = ["contracts"] }
 application = { package = "demo-sampler", path = "../../../apps/sampler" }
 backend = { package = "native-staging", path = "../../../systems/staging", optional = true }
@@ -33,7 +35,3 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
-
-[lints.rust]
-# The shared compatibility port has mutually exclusive cfg branches.
-unexpected_cfgs = "allow"

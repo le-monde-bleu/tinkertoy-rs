@@ -2,6 +2,7 @@
 resolver = "2"
 
 [package]
+build="../../../assembly/link.rs"
 name = "field-feedback"
 version = "0.1.0"
 edition = "2021"
@@ -9,7 +10,7 @@ publish = false
 
 [[bin]]
 name = "node"
-path = "../../../systems/common/serial.rs"
+path = "../../../systems/common/node.rs"
 test = false
 bench = false
 
@@ -20,6 +21,7 @@ cooperative = []
 one-client = []
 
 [dependencies]
+tt-startup = {path="../../../assembly"}
 tinkertoy-rs = { path = "../../..", features = ["contracts"] }
 application = { package = "demo-edge", path = "../../../apps/edge" }
 backend = { package = "native-staging", path = "../../../systems/staging", optional = true }
@@ -30,7 +32,3 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
-
-[lints.rust]
-# The shared compatibility port has mutually exclusive cfg branches.
-unexpected_cfgs = "allow"

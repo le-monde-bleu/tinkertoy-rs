@@ -1,0 +1,28 @@
+{
+  "arch": "ia32",
+  "role": "lifecycle",
+  "case": "buddy_heap",
+  "result": "plan",
+  "evidence": "N4/N6",
+  "key": "native/ia32/buddy_heap",
+  "digest": "c2e810e2f24b5300de5982991ac3ba7b64e2aab293fc814ed0cec3131f963a14",
+  "features": [
+    "bounded-sparse"
+  ],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "aed82437ed63834b98840d780516ef9f34facd997ac974ee655395540ad4491c",
+  "frames": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+    17710,
+    52966,
+    "",
+    ""
+  ],
+  "sections": {
+    ".text": 13681,
+    ".rodata": 3969,
+    ".data": 60,
+    ".bss": 35244
+  }
+}

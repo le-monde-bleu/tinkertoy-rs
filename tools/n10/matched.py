@@ -7,27 +7,22 @@ records = {}
 with tempfile.TemporaryDirectory(prefix="tt10-control-", dir=P.home()) as directory:
     base = P(directory)
     kit = base / "kit"
-    install(kit)
-    for p in [
-        "systems/common/assembly.rs",
-        "systems/common/job_arm.rs",
-        "systems/role-build.rs",
-        "systems/field",
-        "systems/requests/src",
-        "systems/requests/Cargo.toml",
-        "platforms/ia32/app_pipeline.rs",
-    ]:
-        dest = kit / p
-        dest.parent.mkdir(exist_ok=True, parents=True)
-        if P(p).is_dir():
-            shutil.copytree(p, dest)
-        else:
-            shutil.copyfile(p, dest)
+    # Keep retired machine sources in the frozen N20 Git tree only.
+    import io,tarfile
+    baseline="db59acc5652f6500239971fa02ec071fa1cbf870"
+    def historical(*paths):
+        data=sp.check_output(["git","archive",baseline,*paths])
+        with tarfile.open(fileobj=io.BytesIO(data)) as t:
+            t.extractall(kit,filter="data")
+    historical("Cargo.toml","src","platforms","systems","board.ld")
     for mode in ["legacy", "native"]:
         p = base / mode
         shutil.copytree("tools/n9/reservoir", p)
         shutil.copytree(src / ".cargo", p / ".cargo")
         if mode == "native":
+            kit.rename(base / "historical-kit")
+            install(kit)
+            historical("systems/field/stage.rs","systems/requests","systems/common/assembly.rs")
             manifest = p / "Cargo.toml"
             body = (
                 manifest.read_text()

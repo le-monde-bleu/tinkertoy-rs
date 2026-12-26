@@ -2,6 +2,7 @@
 resolver = "2"
 
 [package]
+build = "../../../assembly/link.rs"
 name = "field-worker"
 version = "0.1.0"
 edition = "2021"
@@ -9,15 +10,15 @@ publish = false
 
 [[bin]]
 name = "node"
-path = "../../../systems/lifecycle/src/main.rs"
+path = "../../../systems/common/node.rs"
 test = false
 bench = false
 
 [features]
-alloc = ["tinkertoy-rs/alloc"]
-buddy-heap = ["alloc"]
+bounded-sparse = []
 
 [dependencies]
+tt-startup = {path="../../../assembly"}
 tinkertoy-rs = { path = "../../.." }
 application = { package = "iot-lifecycle", path = "../../../apps/lifecycle" }
 guards = { package = "tt-resource-guards", path = "../../../components/resource-guards" }
@@ -27,7 +28,3 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
-
-[lints.rust]
-# The shared compatibility port has mutually exclusive cfg branches.
-unexpected_cfgs = "allow"

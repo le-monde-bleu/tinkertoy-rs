@@ -1,9 +1,10 @@
-#[path = "../link.rs"]
+#[path = "../../../assembly/link.rs"]
 mod link;
 fn main() {
-    link::bind(&[
-        "monitor",
-        #[cfg(feature = "replace")]
-        "route_replace",
-    ]);
+    link::main();
+    println!(r#"cargo:rustc-check-cfg=cfg(feature,values("replace","fixed"))"#);
+    for flag in ["monitor", "actuator", "thermal", "sampler", "edge"] {
+        println!("cargo:rustc-check-cfg=cfg({flag})");
+    }
+    println!("cargo:rustc-cfg=monitor");
 }

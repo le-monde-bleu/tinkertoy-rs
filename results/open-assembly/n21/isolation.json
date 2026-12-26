@@ -1,0 +1,107 @@
+{
+  "arm": {
+    "bytes": 129792,
+    "local": {
+      "sections": {
+        ".bss": 16,
+        ".data": 0,
+        ".stacks": 1824,
+        ".text": 1473,
+        ".vectors": 92
+      },
+      "serial": "M34.",
+      "sha": "885afcaa5430bcf86319da7978e20e3f60add649d837c0da211ff3445e17737e"
+    },
+    "private": {
+      "diagnostic": "E0616",
+      "exit": 101
+    },
+    "raw": {
+      "diagnostic": "usage of an `unsafe` block",
+      "exit": 101
+    },
+    "rlib": "324dc4253fb9ea2efc08fe22becd26a2ba93f8c768a042a1966e80c3e4246610",
+    "switch": {
+      "sections": {
+        ".bss": 16,
+        ".data": 0,
+        ".stacks": 1824,
+        ".text": 1489,
+        ".vectors": 92
+      },
+      "serial": "MW2W3.",
+      "sha": "0073a27f0b99629757712151af47e9713000467f6f1bbef57c5322ab8060fe82"
+    },
+    "unknown": {
+      "diagnostic": "E0432",
+      "exit": 101
+    }
+  },
+  "graph": {
+    "isolated-image": [
+      "tt-startup"
+    ],
+    "tt-startup": []
+  },
+  "host": [
+    "tests::checked_handoff",
+    "tests::geometry",
+    "tests::nesting",
+    "tests::reuse"
+  ],
+  "ia32": {
+    "bytes": 127824,
+    "local": {
+      "sections": {
+        ".bss": 20352,
+        ".data": 60,
+        ".rodata": 418,
+        ".text": 2530
+      },
+      "serial": "M34.",
+      "sha": "47214380762d149c8fd83f750f484a8b56836c723fe0caf3066cc3c471b8e732"
+    },
+    "private": {
+      "diagnostic": "E0616",
+      "exit": 101
+    },
+    "raw": {
+      "diagnostic": "usage of an `unsafe` block",
+      "exit": 101
+    },
+    "rlib": "b0dd0b6561b31d9e6e0b37a218f38493d47c512dab5d95837e95592eee86adb3",
+    "switch": {
+      "sections": {
+        ".bss": 20352,
+        ".data": 60,
+        ".rodata": 418,
+        ".text": 2530
+      },
+      "serial": "MW2W3.",
+      "sha": "0512455a5810be8aedcb3592ffb80e2106cb29e3154fa5f695ac32c4b3786e8d"
+    },
+    "unknown": {
+      "diagnostic": "E0432",
+      "exit": 101
+    }
+  },
+  "inputs": {
+    "assembly/Cargo.toml": "46bd3c9d392fb7acc93968ba7529e52435ba347613acc30cf47c97ec799e1e57",
+    "assembly/arm.rs": "8e752024b52b781cee698324d5b9934f45de7393216a823e450824635677818a",
+    "assembly/ia32.rs": "bddba2a4c52274382c76485d0eb3b03d293391035064f51ea11156984c2a032f",
+    "assembly/link.rs": "b7ebcb12d2f669f83fdb9e6f8eb05498a549ecacbc2273cd0b202e8f635d30c8",
+    "assembly/port.rs": "1c70a7aaa011e889571a1018cca0460d15975848718994a6fdc95299f054685d",
+    "assembly/src/lib.rs": "5fdc8c22e070025dc24186bd3edd213b6d87ba0d538b8c740c69a1c81badbef0",
+    "board.ld": "9b48b1d88273cc11c6152675599d8bc1e09e913b3200ac6ba9ab29f2f0def0c0",
+    "platforms/arm/board/switch.s": "3bc1401724b3fdb28595110c8e202d82ee8a89f4d26b0963fc56fe0484860732",
+    "platforms/ia32/boot.s": "21b9d22c621ebdde590338b76310ce2888edb319f612d7d9c28b4df1523e9e89",
+    "platforms/ia32/link.ld": "0a152b9020164f9205ec9200314d82793df32b45dd7c3e447d7ecb07399994a2",
+    "platforms/ia32/pc.rs": "631ce664a080645b7054054cde6d52c420ce46656cf48712b2502686c811351b"
+  },
+  "miri": [
+    "tests::checked_handoff",
+    "tests::geometry",
+    "tests::nesting",
+    "tests::reuse"
+  ]
+}

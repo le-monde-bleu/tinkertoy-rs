@@ -1,30 +1,51 @@
-//! Host trap model. This does not execute machine instructions.
-use super::*;
-use crate::probe::{log, LOG};
-use tinkertoy_rs::memory::{Block, Book, FreeList};
-
-fn trap(state: &mut State, code: u32, arg: usize) -> Option<u32> {
+// Compile the real dispatcher with the two ways to retire a child.
+#[cfg(not(feature = "parent-kill"))]
+include!("system.rs");
+#[cfg(feature = "parent-kill")]
+lifecycle! {
+ memory: free_list, constant(8), ready: lazy, drop, 4, round_robin, true,
+ events: Higher, Balance, Keep, Balance, countdown(2),
+ task: packed, checked, count, kill
+}
+fn trap(state: &mut State, n: u8, a: u32) -> Option<u32> {
     let caller = state.current();
-    let sp = state.resume();
-    assert_eq!(sp, base(caller) + SLOT - 64);
-    log(format!("trap:{caller}/{code}"));
-    let result = state.dispatch(sp, code, arg);
-    if result.is_some() {
-        assert!(state.0.get(caller).is_some(), "reply to retired caller");
-        log(format!("reply:{caller}/{code}"));
+    let ctx = Context {
+        current: caller,
+        offset: SLOT - 64,
+        sp: 0,
+        read: || None,
+    };
+    let action = state.handle(ctx, Trap::Service(n + 16), a);
+    match action {
+        Action::Retire(next) => {
+            assert!(!KILL && caller == 1 && next == 0 && state.0.get(1).is_none());
+            None
+        }
+        Action::Discard { slot, next } => {
+            assert!(KILL && slot == 1 && caller == 0 && next == 0 && state.0.get(1).is_none());
+            Some(0)
+        }
+        Action::Restart { slot, next, result } => {
+            assert_eq!((slot, next, result), (1, 1, 1));
+            Some(result)
+        }
+        Action::Run(next, v) => {
+            assert_eq!(state.current(), next);
+            assert!(state.0.get(caller).is_some());
+            Some(v)
+        }
+        _ => unreachable!(),
     }
-    result
 }
 #[test]
 fn six_incarnations() {
-    let (mut s, _) = State::new();
+    let mut s = State::boot();
     for generation in 1..=6 {
-        LOG.with(|v| v.borrow_mut().clear());
-        assert_eq!(trap(&mut s, 8, entry_for(1)), Some(1));
+        assert_eq!(trap(&mut s, 8, 1), Some(1));
         assert_eq!(s.current(), 1);
         assert_eq!(trap(&mut s, 10, 0), Some(0));
         assert_eq!(s.current(), 0);
-        assert_eq!(trap(&mut s, 8, entry_for(1)), Some(u32::MAX));
+        assert_eq!(trap(&mut s, 8, 1), Some(u32::MAX));
         assert_eq!(trap(&mut s, 11, 0), Some(1));
         assert_eq!(s.current(), 1);
         assert_eq!(trap(&mut s, 15, 0), Some(0));
@@ -38,30 +59,22 @@ fn six_incarnations() {
         assert_eq!(s.current(), 0);
         assert!(s.0.get(1).is_none());
         assert_eq!(s.1, generation);
-        let trace = LOG.with(|v| v.borrow().join(" "));
-        let tail = if KILL {
-            "reply:1/10 trap:0/2 released:1 reply:0/2"
-        } else {
-            "reply:1/15 trap:1/2 released:1"
-        };
-        assert!(trace.ends_with(tail), "{trace}");
-        assert_eq!(trace.matches("released:1").count(), 1);
-        println!("instance={generation} {trace}");
     }
 }
+use tinkertoy_rs::memory::{Block as MemoryBlock, Book, FreeList as PlainBook};
 #[test]
 fn failed_initialization_rolls_back() {
-    let (mut s, _) = State::new();
+    let mut s = State::boot();
     assert_eq!(trap(&mut s, 8, 0), Some(u32::MAX));
     assert_eq!(s.current(), 0);
     assert!(s.0.get(1).is_none());
-    assert_eq!(trap(&mut s, 8, entry_for(1)), Some(1));
+    assert_eq!(trap(&mut s, 8, 1), Some(1));
 }
 #[test]
 fn wrong_extent() {
-    let mut b = ::guards::CheckedBook::<_, 4>::new(FreeList::<4>::new(4096), 4096, 8);
+    let mut b = ::guards::CheckedBook::<_, 4>::new(PlainBook::<4>::new(4096), 4096, 8);
     let live = b.take(1024).unwrap();
-    let other = FreeList::<4>::new(4096).take(512).unwrap();
+    let other = PlainBook::<4>::new(4096).take(512).unwrap();
     assert!(b.put(other).is_err());
     assert_eq!(b.live(), 1);
     assert!(b.put(live).is_ok());
@@ -69,10 +82,10 @@ fn wrong_extent() {
 }
 struct Alias;
 impl Book for Alias {
-    fn take(&mut self, size: usize) -> Option<Block> {
-        FreeList::<4>::new(4096).take(size)
+    fn take(&mut self, size: usize) -> Option<MemoryBlock> {
+        PlainBook::<4>::new(4096).take(size)
     }
-    fn put(&mut self, _: Block) -> Result<(), Block> {
+    fn put(&mut self, _: MemoryBlock) -> Result<(), MemoryBlock> {
         Ok(())
     }
 }

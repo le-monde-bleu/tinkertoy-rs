@@ -4,11 +4,7 @@ use core::arch::{asm, global_asm};
 #[path = "../platforms/ia32/pc.rs"]
 mod pc;
 pub(super) use pc::{configure, fatal};
-global_asm!(
-    ".set APP,1",
-    include_str!("../platforms/ia32/boot.s"),
-    options(raw)
-);
+global_asm!(include_str!("../platforms/ia32/boot.s"), options(raw));
 #[repr(C)]
 #[derive(Default)]
 struct Frame {
@@ -92,4 +88,9 @@ pub(super) unsafe fn finish(sp: usize, r: Trap, value: u32) {
     } else {
         pc::out(0x20, 32)
     }
+}
+
+pub(super) use pc::write;
+pub(super) fn wait() {
+    unsafe { asm!("hlt") }
 }

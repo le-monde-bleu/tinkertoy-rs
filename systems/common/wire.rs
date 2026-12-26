@@ -3,7 +3,7 @@
 #![forbid(unsafe_code)]
 #![allow(dead_code)]
 use tinkertoy_rs::transfer::{Draining, OneShot, Tagged};
-pub(crate) struct Image<W, P>(core::marker::PhantomData<(W, P)>);
+
 pub trait Compatible<W> {}
 pub struct CleanSession;
 pub struct SingleTerminal;
@@ -36,9 +36,7 @@ pub type Wire = Draining;
 #[cfg(not(any(feature = "one-shot", feature = "draining")))]
 pub type Wire = Tagged;
 
-#[cfg(sampler)]
 pub use sample::*;
-#[cfg(sampler)]
 mod sample {
     #[cfg(feature = "external")]
     pub use backend::Storage;

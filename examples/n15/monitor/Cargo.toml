@@ -9,7 +9,7 @@ publish = false
 
 [[bin]]
 name = "node"
-path = "../../../systems/monitor/src/main.rs"
+path = "../../../systems/common/node.rs"
 test = false
 bench = false
 
@@ -17,6 +17,7 @@ bench = false
 replace = []
 
 [dependencies]
+tt-startup = {path="../../../assembly"}
 tinkertoy-rs = { path = "../../.." }
 application = { package = "demo-monitor", path = "../../../apps/monitor" }
 
@@ -25,7 +26,3 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
-
-[lints.rust]
-# The shared compatibility port has mutually exclusive cfg branches.
-unexpected_cfgs = "allow"

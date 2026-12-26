@@ -40,7 +40,7 @@ macro_rules! queue_type {
     (fifo) => { Fifo<4> };
     (lazy) => { Lazy<4,L,Levels> };
     (linked) => { scheduler::Linked<4,L> };
-    (sparse) => { Sparse<fn(usize)->Box<dyn Policy>> };
+    (sparse) => { Sparse<L> };
 }
 
 macro_rules! new_queue {
@@ -54,10 +54,10 @@ macro_rules! new_queue {
         scheduler::Linked::default()
     };
     (sparse,drop) => {
-        Sparse::new(factory as fn(usize) -> Box<dyn Policy>)
+        Sparse::new(false)
     };
     (sparse,retain) => {
-        Sparse::retained(factory as fn(usize) -> Box<dyn Policy>)
+        Sparse::new(true)
     };
 }
 
@@ -151,8 +151,8 @@ macro_rules! lifecycle {
                 "invalid alignment");
             assert!(!matches!(QueueKind::$queue, QueueKind::fifo) || L == 1,
                 "fifo requires one level");
-            assert!(matches!(QueueKind::$queue, QueueKind::sparse) == cfg!(feature="alloc"),
-                "sparse requires exactly one heap");
+            assert!(matches!(QueueKind::$queue, QueueKind::sparse) == cfg!(feature="bounded-sparse"),
+                "sparse requires bounded storage");
             let timed = matches!(TickKind::$tick, TickKind::countdown | TickKind::standard);
             assert!($q <= 16 && ($q > 0) == timed, "invalid quantum");
             assert!(!matches!(PolicyKind::$rules, PolicyKind::feedback) || (L > 1 && timed),
@@ -162,13 +162,9 @@ macro_rules! lifecycle {
 
         type Props = props!($props);
         type BookType = book!($book);
-        #[cfg(n6_omit_ready)]
-        type ReadyQueue = queue_type!($queue);
-        #[cfg(n6_omit_book)]
-        type StackBook = BookType;
-        #[cfg(not(n6_omit_book))]
+
+
         type StackBook = guards::CheckedBook<BookType, 4>;
-        #[cfg(not(n6_omit_ready))]
         type ReadyQueue = guards::CheckedReady<queue_type!($queue), 4, L>;
         type Engine = Multi<4, L, PRE, rules!($rules), ReadyQueue, rank!($levels), clock_type!($q)>;
         tinkertoy_rs::schedule_profile!(Routes {
@@ -184,14 +180,10 @@ macro_rules! lifecycle {
         impl crate::assembly::Assemble for System {
             type Product = Tasks;
             fn assemble() -> Tasks {
-                #[cfg(n6_omit_book)]
-                let book = new_book!($book);
-                #[cfg(not(n6_omit_book))]
+
                 let book = guards::CheckedBook::new(new_book!($book), 4 * SLOT, 8);
                 let stacks = Allocator::new(book);
-                #[cfg(n6_omit_ready)]
-                let ready = new_queue!($queue, $ret);
-                #[cfg(not(n6_omit_ready))]
+
                 let ready = ReadyQueue::new(new_queue!($queue, $ret));
                 let engine = Engine::fresh(budget!($q), rules!($rules), ready);
                 Tasks::from_fresh(stacks, engine.profile())

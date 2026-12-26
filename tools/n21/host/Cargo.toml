@@ -1,0 +1,17 @@
+[workspace]
+[package]
+name="machine-audit"
+version="0.1.0"
+edition="2021"
+[dependencies]
+tt-startup={path="../../../assembly"}
+tinkertoy-rs={path="../../.."}
+guards={package="tt-resource-guards",path="../../../components/resource-guards"}
+application={package="iot-lifecycle",path="../../../apps/lifecycle"}
+[features]
+parent-kill=[]
+bounded-sparse=[]
+
+[dev-dependencies]
+urgent={package="tt-urgent",path="../../../components/urgent"}
+temperature={package="tt-temperature",path="../../../apps/thermal"}

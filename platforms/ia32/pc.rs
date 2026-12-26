@@ -11,7 +11,6 @@ pub fn write(bytes: &[u8]) {
         out(0x3f8, b)
     }
 }
-#[cfg(not(lifecycle))]
 pub fn input(port: u16) -> u8 {
     let b: u8;
     unsafe { asm!("in al,dx",in("dx")port,out("al")b) }
@@ -55,18 +54,6 @@ fn initialize(entries: &[u32; 49], table: &mut [u64; 256]) {
     ] {
         out(port, byte)
     }
-}
-#[cfg(dynamic)]
-pub fn interrupts_enabled() -> bool {
-    let flags: u32;
-    // SAFETY: balanced flags read on the active kernel stack.
-    unsafe { asm!("pushfd","pop {}",out(reg) flags) };
-    flags & 512 != 0
-}
-#[cfg(any(tt_open, monitor, actuator, thermal, gateway, sampler, pipeline, lifecycle))]
-pub fn wait_for_irq() {
-    // SAFETY: same-privilege application tasks execute at CPL0.
-    unsafe { asm!("hlt") }
 }
 pub fn stop() -> ! {
     loop {

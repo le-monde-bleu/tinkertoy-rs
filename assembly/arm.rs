@@ -158,3 +158,10 @@ pub(super) fn fatal() -> ! {
     send(CONSOLE, b"PANIC");
     halt()
 }
+
+pub(super) fn write(data: &[u8]) {
+    send(UART, data)
+}
+pub(super) fn wait() {
+    unsafe { asm!("wfi") }
+}

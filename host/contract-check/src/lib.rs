@@ -7,7 +7,7 @@ use std::{env, fs, path::Path, process::Command};
 pub fn digest(data: &[u8]) -> String {
     format!("{:x}", Sha256::digest(data))
 }
-const INPUTS:&str="Cargo.toml board.ld src apps/lifecycle apps/sampler apps/edge components/control components/resource-guards systems/common systems/lifecycle systems/checked-lifecycle systems/checked-edge systems/checked-sampler systems/staging platforms/arm/board platforms/ia32 platforms/shared host/contract-check/src host/contract-check/Cargo.lock host/contract-check/Cargo.toml host/contract-check/.cargo";
+const INPUTS:&str="Cargo.toml board.ld src apps/lifecycle apps/sampler apps/edge components/control components/resource-guards systems/common systems/lifecycle assembly examples/n15 components/bounded.rs systems/staging platforms/arm/board platforms/ia32 platforms/shared host/contract-check/src host/contract-check/Cargo.lock host/contract-check/Cargo.toml host/contract-check/.cargo";
 fn collect(p: &Path, list: &mut Vec<String>) {
     assert!(!p.is_symlink(), "symlink {}", p.display());
     if p.is_dir() {

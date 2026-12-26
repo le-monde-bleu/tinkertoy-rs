@@ -1,13 +1,10 @@
-#[path = "../link.rs"]
+#[path = "../../../assembly/link.rs"]
 mod link;
-#[cfg(all(feature = "fixed", feature = "replace"))]
-compile_error!("choose one registry");
 fn main() {
-    link::bind(&[
-        "actuator",
-        #[cfg(feature = "replace")]
-        "route_replace",
-        #[cfg(feature = "fixed")]
-        "route_fixed",
-    ]);
+    link::main();
+    println!(r#"cargo:rustc-check-cfg=cfg(feature,values("replace","fixed"))"#);
+    for flag in ["monitor", "actuator", "thermal", "sampler", "edge"] {
+        println!("cargo:rustc-check-cfg=cfg({flag})");
+    }
+    println!("cargo:rustc-cfg=actuator");
 }

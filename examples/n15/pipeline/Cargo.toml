@@ -2,6 +2,7 @@
 resolver = "2"
 
 [package]
+build = "../../../assembly/link.rs"
 name = "field-stream"
 version = "0.1.0"
 edition = "2021"
@@ -9,7 +10,7 @@ publish = false
 
 [[bin]]
 name = "node"
-path = "../../../systems/pipeline/src/main.rs"
+path = "../../../systems/common/node.rs"
 test = false
 bench = false
 
@@ -21,6 +22,7 @@ multi = []
 dynamic = []
 
 [dependencies]
+tt-startup = {path="../../../assembly"}
 tinkertoy-rs = { path = "../../.." }
 application = { package = "iot-pipeline", path = "../../../apps/pipeline" }
 table = { package = "iot-table", path = "../../../components/table" }
@@ -34,7 +36,3 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
-
-[lints.rust]
-# The shared compatibility port has mutually exclusive cfg branches.
-unexpected_cfgs = "allow"

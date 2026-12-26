@@ -1,0 +1,8 @@
+{
+  "opaque": "error[E0616]: field `0` of struct `tt_protection::Task` is private",
+  "issuer": "error[E0603]: tuple struct constructor `Request` is private",
+  "no_ack": "error[E0599]: no method named `ack` found for mutable reference `&mut Delivery<'_, false>` in the current scope",
+  "foreign_fifo": "error[E0277]: the trait bound `(): tt_contracts::request::Queue<Ticket>` is not satisfied",
+  "last_access": "error[E0502]: cannot borrow `*d` as mutable because it is also borrowed as immutable",
+  "aliased": "error[E0499]: cannot borrow `*b` as mutable more than once at a time"
+}
