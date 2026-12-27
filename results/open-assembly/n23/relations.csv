@@ -1,0 +1,17 @@
+id,app,from,to,resource,authority,wait_callback_notify,capacity,reject_retry,session,RP1,RP2,RP3,RP4,RP5,RP6,evidence,source,anchor
+M1,monitor,UART与Tick,Domain,湿度与读事件,系统持最新值,节拍触发并由完成回调切换监听,单值及3层入口,忙时跳过本次节拍不保证缓存所有读数,启动期事件表,事件ID,无外借,完成后切换,忙检查,父帧恢复,保留Domain和时钟,状态机+底座,systems/common/events.rs,self.due
+A1,actuator,DRY或WET,阀门Gate,阀门状态与处理资格,服务独占,中断投递完成时继续排空,1层处理入口,投递失败返回拒绝且不承诺串口无限缓存,同一次启动,处理槽,无外借,业务关闭确认,Domain拒绝,处理结束返回,保留Gate不加通道,状态机+底座,systems/common/events.rs,self.gate.set
+T1,thermal,串口样本,Urgent,当前值及待处理值,事件域独占,忙时延后完成后补发,1个pending,只保留首个待处理值且不覆盖当前值,启动内有效,当前事件,无外借,完成后取pending,额外输入不保证接纳,完成后进入下一个处理者,保留pending,状态机,systems/common/events.rs,pending.get_or_insert
+G1,gateway,UART,Workers,三份输入帧,读取进度决定写槽,阻塞满帧唤醒,3×32字节,未满不准读且无待收者不保证接纳,无超时重同步,线程与偏移绑定,满帧后按值读,progress等于32,只处理挂起读者,三工作栈和空闲栈,保留帧边界检查,状态机+底座+有序输入,examples/n15/gateway/system.rs,self.tasks.progress
+L1,lifecycle,Controller,ReadyQueue,任务就绪资格,控制器经守卫更新,调度事件及候选返回,4个任务槽,候选异常不得提交非法选择,任务代次内,槽与成员资格,无外借,一次就绪区间,已接受任务不得丢失,联合退役检查,不扩张Ready裁剪授权,守卫+调度约束,systems/lifecycle/src/recipe.rs,guards::CheckedReady
+L2,lifecycle,Controller,StackBook,逻辑栈区间,CheckedBook及控制器,初始化终结与释放,4×SLOT,区间冲突拒绝且不得重复释放,仅本arena,区间与申请者,退役前不归还,只释放一次,失败隔离,依赖L3最后访问,保留CheckedBook,守卫+控制器,systems/lifecycle/src/recipe.rs,guards::CheckedBook
+L3,lifecycle,任务控制器,机器底座,机器保存帧,底座控制恢复,陷入后保存并退役,4个物理栈窗口,不可恢复已退役帧,物理栈静态预留,当前槽,最后访问后方可重用,退役与丢弃分流,拒绝非法帧,依赖机器上下文,不由会话选择裁剪,底座+平台假设,systems/lifecycle/src/app.rs,Action::Retire
+P1,pipeline,Bindings和Pool,Inbox,Job绑定及池槽,入队后由Inbox持有,两次投递后循环按值接收,默认2槽2作业,队列满回滚池且忙时不能解绑,本次run,ID与槽,接收按值取回,出队一次,失败后可再次投递,保留任务控制,shift仍替换作业队列,状态机+Pool语义,src/system/modules.rs,self.queue.push
+P2,pipeline,Inbox,Sampler阶段,样本写权,当前OneShot通道持有,同步写停还通知和回调,1字节1请求,固定输入假定可接纳否则断言,单调用无独立回调,单在途,先停写后归还,回调一次,仅在约定输入内成功,挂起恢复不可省,可试Inline Stage,类型+状态机+调用顺序,apps/pipeline/src/lib.rs,channel.start
+P3,pipeline,阶段,Tasks,逻辑任务执行资格,控制器持有,启动挂起恢复后回调,2逻辑任务1机器主任务,拒绝提交不得挂起,禁止把可重入回调泛化为同步,当前任务,无外借,恢复后回调,重启后不覆盖新状态,保留控制器生命周期,固定或动态均要测,调用顺序+控制器,src/system/modules.rs,self.tasks.suspend
+S1,sampler,UART和Tick,Endpoint,命令和等待槽,端点独占,中断解帧及相对超时,8字节命令及1或2缓存,Busy拒绝且未读回复期间不接纳突发,对端干净且协议匹配,Tagged或隔离,无设备直接写入,首终止事件,超时取消迟到不串用,中断串行,保留Endpoint,类型+状态机+对端假设,systems/common/session.rs,self.link.begin
+S2,sampler,Endpoint,inbox,完成消息,端点保留Held,队满后随出队补投,2个队列位及最多B个Held,按first_held补投不覆盖,同一端点,客户和序号,无外借,完成次序,满时保留,单消费者,保留Held及协议隔离,状态机+传输约束,src/services/interaction.rs,self.first_held
+S3,sampler,Delivery,应用暂存池,待处理回复字,任务独占,轮询拒绝后重试,1个重试位,Refused不取下一条且Corrupt单独报错,同一持续服务,原客户和编号,按值传入,只交付一次,保留失败字,主任务串行,保留Delivery,状态机+池约束,src/services/interaction.rs,StageError::Refused
+E1,edge,串行命令,WithQueue,客户写槽和结果,每通道一份Loan,通知和归还可乱序,1或2客户各1字节,错误编号或忙拒绝且不推进last,单签发者无脏重连,Ticket及全局递增u16,取消不等于归还,通知与归还齐备,未消费不能重发,同一主循环,可试Closed Session,类型+状态机+会话假设,components/control/src/lib.rs,self.last.checked_add
+E2,edge,WithQueue,stage池,待消费结果,暂存成功后转移,同步调用try_consume,每客户最多一结果,stage拒绝保留原结果可重试,同一编号,按id选槽,不外借给stage,成功才清空,保留暂存责任,主循环串行,外部池可替换,状态机+应用约束,components/control/src/lib.rs,stage(sample)
+E3,edge,窗口与告警,ACK,暂存槽和保护状态,等待方持有,窗口末告警可抢占后等确认,4样本窗口及1个waiting,错ACK不释放且等待中拒绝新交付,确认匹配当前请求,匹配id和hot,确认前不回收,一次确认,待确认期间保留,父帧及恢复点检查,保留抢占与协作,状态机+底座+对端,examples/n15/edge/system.rs,pool.take(slot)

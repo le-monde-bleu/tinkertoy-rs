@@ -1,0 +1,70 @@
+{
+ "run": {
+  "arch": "arm",
+  "role": "pipeline",
+  "case": "31",
+  "result": "plan",
+  "evidence": "N3/N6",
+  "key": "pipeline-arm/0",
+  "digest": "cef363123cdb0268ef93df10a9219415bcc323d629a89df51efb19ea3a0dff0d",
+  "features": [],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "153b9dc85a42da7ba224fe82491a7000d6cb5c10f430482b2179e21f3139ab66",
+  "frames": [
+   [
+    "",
+    "5746000020000020"
+   ],
+   [
+    "",
+    "2a"
+   ]
+  ],
+  "sizes": [
+   6336,
+   16,
+   40,
+   256
+  ],
+  "sections": {
+   ".vectors": 92,
+   ".text": 6244,
+   ".data": 0,
+   ".bss": 16,
+   ".stacks": 1040
+  }
+ },
+ "alloc": {
+  ".vectors": [
+   0,
+   92,
+   2,
+   "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6"
+  ],
+  ".text": [
+   92,
+   6244,
+   22,
+   "db67f062ba353bcc2b6f8b7c6cd2e48f3bdcc4543cdcb36f852b8ba4e4b30475"
+  ],
+  ".data": [
+   536870912,
+   0,
+   2,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  ".bss": [
+   536870912,
+   16,
+   3,
+   "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+  ],
+  ".stacks": [
+   536870928,
+   1040,
+   3,
+   "256fb9c4796b15a7ec4b0d5319e9e493ca4cffda658310420bdfd31e1c59da79"
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "run": {
+  "arch": "arm",
+  "role": "lifecycle",
+  "case": "default",
+  "result": "plan",
+  "evidence": "N4/N6",
+  "key": "native/arm/default",
+  "digest": "6ecd9a91e073e0ea623d42d80aa0647eb78b4445a9c88fa5db573c396f7a4d2b",
+  "features": [],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "5f4913c5adfeb3ddac5dddf7ed3ace466b34e9df903a13513da6241573514ef7",
+  "frames": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+   10059,
+   408,
+   1180,
+   216
+  ],
+  "sections": {
+   ".vectors": 92,
+   ".text": 9967,
+   ".data": 0,
+   ".bss": 408,
+   ".stacks": 4160
+  }
+ },
+ "alloc": {
+  ".vectors": [
+   0,
+   92,
+   2,
+   "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6"
+  ],
+  ".text": [
+   92,
+   9967,
+   22,
+   "012daa5f57069c062870a5a667a0c6909b9fe9d23db8a4667ea2dd4dceed243f"
+  ],
+  ".data": [
+   536870912,
+   0,
+   2,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  ".bss": [
+   536870912,
+   408,
+   3,
+   "c76903cde8580d1c809ac5352aab33af5a310ad05126294d66e06db880c463ed"
+  ],
+  ".stacks": [
+   536871320,
+   4160,
+   3,
+   "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba"
+  ]
+ }
+}

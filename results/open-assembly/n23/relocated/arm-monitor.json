@@ -1,0 +1,78 @@
+{
+ "run": {
+  "arch": "arm",
+  "role": "monitor",
+  "case": "0",
+  "result": "plan",
+  "evidence": "N3/N6",
+  "key": "monitor-arm/0",
+  "digest": "ded58c2b149474ea201ac32cb4247bf61194c6b6f3e23b3de9ba321a32aafbb0",
+  "features": [],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "f175c3725306d9d469e51fbe35733177d2e176dbb244ae8f820ad86262455b7b",
+  "frames": [
+   [
+    "",
+    "5746000078000020"
+   ],
+   [
+    "",
+    "5746050000000000"
+   ],
+   [
+    "5746030033000000",
+    "5746060000000000"
+   ],
+   [
+    "574603001d000000",
+    "5746050000000000"
+   ]
+  ],
+  "sizes": [
+   2884,
+   104,
+   64,
+   320
+  ],
+  "sections": {
+   ".vectors": 92,
+   ".text": 2792,
+   ".data": 0,
+   ".bss": 104,
+   ".stacks": 1040
+  }
+ },
+ "alloc": {
+  ".vectors": [
+   0,
+   92,
+   2,
+   "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6"
+  ],
+  ".text": [
+   92,
+   2792,
+   6,
+   "4a8d1c9e46fd35159971431d10afbcd3408baa75c17aab91e2403a2b64808ea9"
+  ],
+  ".data": [
+   536870912,
+   0,
+   2,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  ".bss": [
+   536870912,
+   104,
+   3,
+   "39f37f8d1931b3bdf767e7510dd69509fbf23af1f7654933d0a4d291cbdd4418"
+  ],
+  ".stacks": [
+   536871016,
+   1040,
+   3,
+   "256fb9c4796b15a7ec4b0d5319e9e493ca4cffda658310420bdfd31e1c59da79"
+  ]
+ }
+}

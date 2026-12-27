@@ -1,0 +1,54 @@
+{
+ "run": {
+  "arch": "ia32",
+  "role": "lifecycle",
+  "case": "default",
+  "result": "plan",
+  "evidence": "N4/N6",
+  "key": "native/ia32/default",
+  "digest": "6517cb9ea4c318e3b1a448380e2b07ecc4e7bad47bb60819b8cd3c9c966ceb1a",
+  "features": [],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "55d0335ca6a1bac283c886a7b002e578d8575ca8cf5fc2650a8a55ab03faeab3",
+  "frames": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+   17478,
+   52814,
+   "",
+   ""
+  ],
+  "sections": {
+   ".text": 13649,
+   ".rodata": 3769,
+   ".data": 60,
+   ".bss": 35332
+  }
+ },
+ "alloc": {
+  ".text": [
+   1048576,
+   13649,
+   6,
+   "99d565dbd1c6ed57a9c1e5f94c776fbeb1d881a0313d4741680ab6b02716c9c6"
+  ],
+  ".rodata": [
+   1062228,
+   3769,
+   18,
+   "2d8f62b7848ecf1054a1d51b0baba58d435087b456ddc721b03d736cadacc84c"
+  ],
+  ".data": [
+   1066000,
+   60,
+   3,
+   "83e8a65e5d4177540474c0492e63d46a9b4fc29479fa6459c479a29c2ff46d63"
+  ],
+  ".bss": [
+   1066064,
+   35332,
+   3,
+   "7b47978cfd9557c4e42074e0112f34a5f6f38271f2aa005823603931c7a9b596"
+  ]
+ }
+}

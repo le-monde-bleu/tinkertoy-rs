@@ -149,3 +149,13 @@ ARM、IA-32 回归以及 Miri 通过。站点相关与新增底座测试 Host �
 框架有效行 8165→8215，含 unsafe 的行仍为 45。应用矩阵全部缩小，ARM 减 4–216 字节，IA-32 文件减 112–240 字节。454 项历史配对 356 减、98 平。未把共享 ABI、未插桩常量和文件内部所有候选实现纳入完全消除结论。
 
 [报告](N22.md) · [不变量](INVARIANTS.md#n22-模块级按需裁剪与验证) · [复核命令](../../tools/n22/README.md) · [归档](../../results/open-assembly/n22/)
+
+## N23　已完成基线冻结与资源关系审计
+
+[N23–N30 工程方案](N23-N30.md)已推送至 [6d1b10be](https://github.com/le-monde-bleu/tinkertoy-rs/commit/6d1b10bea37a735c0adbeda57fa4caad4c41bded)。冻结 N22、补充实验和第六轮 F/R 摘要。按 8 个应用登记 16 条资源关系，标出失败后责任和 RP1–RP6 的证据边界。
+
+实际启动 38 个镜像。同路径 16 个默认 ELF 均与 N22 完全相同。异路径 16 个对照揭示 IA-32 文件量可因路径改变而减少 8–16 B，不计收益。历史 6 个 ARM 对照复现 Edge 回退增加 96 B Flash 和 24 B 任务栈水位。六项主机测试及补充实验回放通过。238 项配置与 220 次 Miri 属历史清单。
+
+下一步 N24 先用原实现验证窄接口。Pipeline 作业队列与 Edge 通知队列的 shift 不同义。保留现有默认路径，N26 再定位回退增量。
+
+[报告](N23.md) · [关系清单](../../results/open-assembly/n23/relations.csv) · [台账](INVARIANTS.md#n23-跨-module-资源保护基线) · [复核命令](../../tools/n23/README.md)

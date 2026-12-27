@@ -1,0 +1,74 @@
+{
+ "run": {
+  "arch": "arm",
+  "role": "actuator",
+  "case": "0",
+  "result": "plan",
+  "evidence": "N3/N6",
+  "key": "actuator-arm/0",
+  "digest": "c71ab9b139c955e0cdddaf65c9cab60c04248d16646fb946a3d0540d8098c497",
+  "features": [],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "5eb74db57334c9c1e27f15dfbb95fd4da1f0068cd0ed4701e1128432801efba8",
+  "frames": [
+   [
+    "",
+    "5746010070000020"
+   ],
+   [
+    "574604000100000057460500000000005746060000000000",
+    "5746070000000000"
+   ],
+   [
+    "57460400000000005746050000000000",
+    "5746080000000000"
+   ]
+  ],
+  "sizes": [
+   2736,
+   96,
+   88,
+   240
+  ],
+  "sections": {
+   ".vectors": 92,
+   ".text": 2644,
+   ".data": 0,
+   ".bss": 96,
+   ".stacks": 1040
+  }
+ },
+ "alloc": {
+  ".vectors": [
+   0,
+   92,
+   2,
+   "a9ab9edf3eff3ce13ad73c6da51fe44dfd48ce4e392df5066b5d61f9a22b04b6"
+  ],
+  ".text": [
+   92,
+   2644,
+   6,
+   "6393ff9a1a01950ff9512158425c879b55ff3a295b2a48b4daaf66dbe06c1ef0"
+  ],
+  ".data": [
+   536870912,
+   0,
+   2,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  ".bss": [
+   536870912,
+   96,
+   3,
+   "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4"
+  ],
+  ".stacks": [
+   536871008,
+   1040,
+   3,
+   "256fb9c4796b15a7ec4b0d5319e9e493ca4cffda658310420bdfd31e1c59da79"
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "run": {
+  "arch": "ia32",
+  "role": "monitor",
+  "case": "0",
+  "result": "plan",
+  "evidence": "N3/N6",
+  "key": "monitor-ia32/0",
+  "digest": "1269d4946df93205ae9da6a46b09af6af8ebe4b55a96ba0b86dee32466fe9881",
+  "features": [],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "3e480b1298d65e655206492c8ac555e3d53cdd3646c2070f2bf592ddeadd4faf",
+  "frames": [
+   [
+    "",
+    "57460000e05e1000"
+   ],
+   [
+    "",
+    "5746050000000000"
+   ],
+   [
+    "5746030033000000",
+    "5746060000000000"
+   ],
+   [
+    "574603001d000000",
+    "5746050000000000"
+   ]
+  ],
+  "sizes": [
+   5725,
+   28481,
+   "",
+   ""
+  ],
+  "sections": {
+   ".text": 3828,
+   ".rodata": 1837,
+   ".data": 60,
+   ".bss": 22744
+  }
+ },
+ "alloc": {
+  ".text": [
+   1048576,
+   3828,
+   6,
+   "a3950542bce4e19171b39a43d0e2f3304cfb2bdc44edf7ad7f0c8d274a449f15"
+  ],
+  ".rodata": [
+   1052404,
+   1837,
+   2,
+   "7dd65fd55a695ab796eab1303e0cb8e30e3b17698370a43ed2803f792031c287"
+  ],
+  ".data": [
+   1054248,
+   60,
+   3,
+   "4698298fac73fc272cd2d5d97c8440f39ecf077a388a8e2d20ff0ebff21eabde"
+  ],
+  ".bss": [
+   1054320,
+   22744,
+   3,
+   "033633d8b6932b9dd93fac35d5711b0c132eeed7d772e2bd248f45a77a3eb90b"
+  ]
+ }
+}
