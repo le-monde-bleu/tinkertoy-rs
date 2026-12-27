@@ -15,7 +15,15 @@ macro_rules! install {
     ($policy:ty,$count:expr) => {
         mod machine {
             const N: usize = $count;
-            type Runtime = $crate::Machine<$policy, N, { <$policy as $crate::Policy<N>>::DEPTH }>;
+            type Driver = $policy;
+            use $crate::Policy;
+            type Runtime = $crate::Machine<
+                Driver,
+                N,
+                { Driver::DEPTH },
+                { (!Driver::DIRECT && Driver::RX) as usize },
+                { (!Driver::DIRECT && Driver::TIMER) as usize },
+            >;
             #[cfg_attr(target_arch = "arm", link_section = ".stacks")]
             static mut STACKS: core::mem::MaybeUninit<$crate::Arena<{ Runtime::BYTES }>> =
                 core::mem::MaybeUninit::uninit();
@@ -113,15 +121,16 @@ fn require(ok: bool) {
 }
 
 #[doc(hidden)]
-pub struct Machine<P, const N: usize, const D: usize> {
+pub struct Machine<P, const N: usize, const D: usize, const R: usize, const T: usize> {
     parents: Parents<D>,
     policy: P,
     frames: Frames<N>,
-    tick_pending: bool,
-    byte: Option<u8>,
-    overflow: bool,
+    // Only mailbox clients need storage. Direct handlers consume the trap.
+    inbox: Inbox<R, T>,
 }
-impl<P: Policy<N>, const N: usize, const D: usize> Machine<P, N, D> {
+impl<P: Policy<N>, const N: usize, const D: usize, const R: usize, const T: usize>
+    Machine<P, N, D, R, T>
+{
     const LAYOUT: Layout<N> = Layout::new(P::STACKS);
     pub const BYTES: usize = Self::LAYOUT.bytes();
     extern "C" fn run() -> ! {
@@ -140,7 +149,7 @@ impl<P: Policy<N>, const N: usize, const D: usize> Machine<P, N, D> {
         const { assert!(B == Self::BYTES) };
         #[cfg(tt_board_ia32)]
         unsafe {
-            hw::configure()
+            hw::configure(P::RX, P::TIMER)
         };
         let base = arena as usize + GAP;
         let saved = core::array::from_fn(|id| {
@@ -161,9 +170,7 @@ impl<P: Policy<N>, const N: usize, const D: usize> Machine<P, N, D> {
             policy: P::boot(),
             parents: Parents([0; D]),
             frames: Frames { current: 0, saved },
-            tick_pending: false,
-            byte: None,
-            overflow: false,
+            inbox: Inbox::new(),
         };
         unsafe { state.write(MaybeUninit::new(value)) };
         hw::enable(P::RX, P::TIMER);
@@ -186,7 +193,8 @@ impl<P: Policy<N>, const N: usize, const D: usize> Machine<P, N, D> {
         let region = Self::LAYOUT.window(base, current);
         require(region.frame(sp));
         // SAFETY: validated frame of the interrupted task, only the numeric position is observed.
-        let Some((request, arg)) = (unsafe { hw::decode(region, sp, vector) }) else {
+        let Some((request, arg)) = (unsafe { hw::decode(region, sp, vector, P::RX, P::TIMER) })
+        else {
             return sp;
         };
         if P::DIRECT {
@@ -194,7 +202,7 @@ impl<P: Policy<N>, const N: usize, const D: usize> Machine<P, N, D> {
                 current,
                 sp,
                 offset: sp - region.base,
-                read: hw::read_byte,
+                read: if P::RX { hw::read_byte } else { || None },
             };
             let action = this.policy.handle(ctx, request, arg);
             let mut enter = |parent: usize, entry: Handler| {
@@ -262,31 +270,17 @@ impl<P: Policy<N>, const N: usize, const D: usize> Machine<P, N, D> {
         }
         let (next, result) = match request {
             Trap::Service(7) if P::CUSTOM => (current, current as u32),
-            Trap::Service(6) if current == 0 => {
-                let v = if core::mem::take(&mut this.overflow) {
-                    this.byte = None;
-                    258
-                } else if let Some(b) = this.byte.take() {
-                    b as u32
-                } else if core::mem::take(&mut this.tick_pending) {
-                    256
-                } else {
-                    257
-                };
-                (current, v)
-            }
+            Trap::Service(6) if current == 0 => (current, this.inbox.poll()),
             Trap::Service(16..=255 | 2) => this.policy.dispatch(current, request, arg),
             Trap::Service(_) => (current, u32::MAX),
             Trap::Tick => {
-                this.tick_pending = P::TIMER;
+                this.inbox.tick();
                 this.policy.dispatch(current, request, 0)
             }
             Trap::Receive => {
-                while let Some(b) = hw::read_byte() {
-                    if this.byte.is_some() {
-                        this.overflow = true
-                    } else {
-                        this.byte = Some(b)
+                if P::RX {
+                    while let Some(b) = hw::read_byte() {
+                        this.inbox.push(b);
                     }
                 }
                 this.policy.dispatch(current, request, 0)

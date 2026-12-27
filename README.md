@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N22 模块级按需裁剪与验证
+
+[模块检查和资源对照](docs/open-assembly/N22.md) · [实验复核](tools/n22/README.md) · [不变量](docs/open-assembly/INVARIANTS.md#n22-模块级按需裁剪与验证) · [镜像证据](results/open-assembly/n22/audit.json)
+
+应用构建入口沿用 N21。只读核验执行 `python -B tools/n22/check.py`。Python 与语法探针仅用于实验。
+
 ## research/open-assembly · N21 统一机器底座与开放组装入口
 
 [当前架构及八个应用](docs/open-assembly/N21.md) · [公共入口](systems/common/node.rs) · [Edge 组装](examples/n15/edge/system.rs) · [复核与重测](tools/n21/README.md) · [安全不变量](docs/open-assembly/INVARIANTS.md#n21-统一机器底座与开放组装入口)

@@ -50,10 +50,16 @@ pub(super) unsafe fn frame(top: usize, entry: usize, w: Region) -> usize {
     };
     sp
 }
-pub(super) unsafe fn decode(w: Region, sp: usize, vector: u32) -> Option<(Trap, u32)> {
+pub(super) unsafe fn decode(
+    w: Region,
+    sp: usize,
+    vector: u32,
+    rx: bool,
+    timer: bool,
+) -> Option<(Trap, u32)> {
     match vector {
-        32 => return Some((Trap::Tick, 0)),
-        36 => return Some((Trap::Receive, 0)),
+        32 if timer => return Some((Trap::Tick, 0)),
+        36 if rx => return Some((Trap::Receive, 0)),
         255 => {}
         _ => {
             pc::write(b"FAULT");

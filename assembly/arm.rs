@@ -38,12 +38,18 @@ pub(super) unsafe fn frame(top: usize, entry: usize, w: Region) -> usize {
     f.xpsr = 1 << 24;
     sp
 }
-pub(super) unsafe fn decode(w: Region, sp: usize, vector: u32) -> Option<(Trap, u32)> {
+pub(super) unsafe fn decode(
+    w: Region,
+    sp: usize,
+    vector: u32,
+    rx: bool,
+    timer: bool,
+) -> Option<(Trap, u32)> {
     // SAFETY: the port checked this PSP against the current task window.
     let f = unsafe { &mut *(sp as *mut Frame) };
     let code = match vector {
-        15 => return Some((Trap::Tick, 0)),
-        22 => return Some((Trap::Receive, 0)),
+        15 if timer => return Some((Trap::Tick, 0)),
+        22 if rx => return Some((Trap::Receive, 0)),
         11 if f.args[0] <= 255 => f.args[0] as u8,
         _ => return None,
     };
@@ -127,7 +133,9 @@ pub(super) fn enable(receive: bool, periodic: bool) {
     set(Register::Clear, 0x7ff);
     set(Register::Mask, if receive { 16 } else { 0 });
     set(Register::Control, 0x301);
-    set(Register::Enable, 1 << 6);
+    if receive {
+        set(Register::Enable, 1 << 6);
+    }
     if periodic {
         set(Register::Reload, 24999);
         set(Register::Current, 0);

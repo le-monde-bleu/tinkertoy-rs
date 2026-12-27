@@ -1,0 +1,29 @@
+{
+  "arch": "arm",
+  "role": "lifecycle",
+  "case": "buddy_heap",
+  "result": "plan",
+  "evidence": "N4/N6",
+  "key": "native/arm/buddy_heap",
+  "digest": "04337a082591f788b3d1d988033147778d1d86766bfcb6b51cf797826b5db099",
+  "features": [
+    "bounded-sparse"
+  ],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "558dfe30f8910a3c8cb5834b9b70dce29d36577fc4d3eaffcdccfc4439d1eac9",
+  "frames": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+    10011,
+    312,
+    924,
+    216
+  ],
+  "sections": {
+    ".vectors": 92,
+    ".text": 9919,
+    ".data": 0,
+    ".bss": 312,
+    ".stacks": 4160
+  }
+}

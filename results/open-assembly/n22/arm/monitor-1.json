@@ -1,0 +1,46 @@
+{
+  "arch": "arm",
+  "role": "monitor",
+  "case": "1",
+  "result": "plan",
+  "evidence": "N3/N6",
+  "key": "monitor-arm/1",
+  "digest": "9b70be0bf05884af92693c285ec76e9ae1559bb127d884740b705a980d417a13",
+  "features": [
+    "replace"
+  ],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "c231fae3c7a3ef07844a0d9761b86bea6de3b41ee3f343803f0c0fbd10ae7740",
+  "frames": [
+    [
+      "",
+      "5746000078000020"
+    ],
+    [
+      "",
+      "5746050000000000"
+    ],
+    [
+      "5746030033000000",
+      "5746060000000000"
+    ],
+    [
+      "574603001d000000",
+      "5746050000000000"
+    ]
+  ],
+  "sizes": [
+    2884,
+    104,
+    64,
+    320
+  ],
+  "sections": {
+    ".vectors": 92,
+    ".text": 2792,
+    ".data": 0,
+    ".bss": 104,
+    ".stacks": 1040
+  }
+}

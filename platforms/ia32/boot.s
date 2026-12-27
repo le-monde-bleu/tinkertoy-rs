@@ -66,6 +66,7 @@ enter:
     popad
     iretd
 .global bcmp, memmove
+.section .text.bcmp,"ax"
 bcmp:
     push esi
     push edi
@@ -78,6 +79,7 @@ bcmp:
     pop edi
     pop esi
     ret
+.section .text.memmove,"ax"
 memmove:
     mov eax,[esp+4]
     cmp eax,[esp+8]
@@ -95,6 +97,7 @@ memmove:
     pop esi
     ret
 .global memcpy
+.section .text.memcpy,"ax"
 memcpy:
     push esi
     push edi
@@ -107,6 +110,7 @@ memcpy:
     pop esi
     ret
 .global memset
+.section .text.memset,"ax"
 memset:
     push edi
     mov edi,[esp+8]

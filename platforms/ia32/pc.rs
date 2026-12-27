@@ -18,13 +18,13 @@ pub fn input(port: u16) -> u8 {
 }
 /// # Safety
 /// Called once with interrupts masked, before LIDT in boot.s.
-pub unsafe fn configure() {
+pub unsafe fn configure(rx: bool, timer: bool) {
     // SAFETY: the linker supplies 49 immutable entries and 256 exclusive slots.
-    initialize(unsafe { &vectors }, unsafe {
+    initialize(rx, timer, unsafe { &vectors }, unsafe {
         &mut *core::ptr::addr_of_mut!(idt)
     })
 }
-fn initialize(entries: &[u32; 49], table: &mut [u64; 256]) {
+fn initialize(rx: bool, timer: bool, entries: &[u32; 49], table: &mut [u64; 256]) {
     for (index, &entry) in entries.iter().enumerate() {
         let (n, flags) = match index {
             0..=31 => (index, 0x8f),
@@ -33,7 +33,7 @@ fn initialize(entries: &[u32; 49], table: &mut [u64; 256]) {
         };
         table[n] = (entry & 65535) as u64 | 8 << 16 | flags << 40 | ((entry >> 16) as u64) << 48;
     }
-    // Remap both 8259s, enable IRQ0 and COM1 and program PIT channel 0 at ~100 Hz.
+    // Remap both 8259s, keep all IRQs masked until the machine has live frames.
     for (port, byte) in [
         (0x20, 17),
         (0xa0, 17),
@@ -44,15 +44,19 @@ fn initialize(entries: &[u32; 49], table: &mut [u64; 256]) {
         (0x21, 1),
         (0xa1, 1),
         (0xa1, 255),
-        (0x21, 238),
+        (0x21, 255),
         (0x3fb, 3),
         (0x3fc, 11),
-        (0x3f9, 1),
-        (0x43, 0x36),
-        (0x40, 0x9c),
-        (0x40, 0x2e),
     ] {
         out(port, byte)
+    }
+    if rx {
+        out(0x3f9, 1);
+    }
+    if timer {
+        out(0x43, 0x36);
+        out(0x40, 0x9c);
+        out(0x40, 0x2e);
     }
 }
 pub fn stop() -> ! {

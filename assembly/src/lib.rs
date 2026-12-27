@@ -203,6 +203,43 @@ impl<const N: usize> Frames<N> {
     }
 }
 
+/// At most one pending byte and one coalesced tick. Overrun supersedes the byte.
+#[cfg(any(tt_board_arm, tt_board_ia32, test))]
+struct Inbox<const R: usize, const T: usize> {
+    rx: [u16; R],
+    tick: [bool; T],
+}
+#[cfg(any(tt_board_arm, tt_board_ia32, test))]
+impl<const R: usize, const T: usize> Inbox<R, T> {
+    const EMPTY: u16 = 257;
+    fn new() -> Self {
+        Self {
+            rx: [Self::EMPTY; R],
+            tick: [false; T],
+        }
+    }
+    fn push(&mut self, b: u8) {
+        if let Some(v) = self.rx.first_mut() {
+            *v = if *v == Self::EMPTY { b as u16 } else { 258 };
+        }
+    }
+    fn tick(&mut self) {
+        self.tick.fill(true)
+    }
+    fn poll(&mut self) -> u32 {
+        if let Some(v) = self.rx.first_mut() {
+            if *v != Self::EMPTY {
+                return core::mem::replace(v, Self::EMPTY) as u32;
+            }
+        }
+        if self.tick.first_mut().is_some_and(core::mem::take) {
+            256
+        } else {
+            Self::EMPTY as u32
+        }
+    }
+}
+
 /// The task entry receives this handle from the machine. No constructor is exported.
 pub struct Device {
     #[allow(dead_code)]
@@ -229,6 +266,24 @@ mod tests {
     use super::*;
     #[test]
     fn geometry() {
+        assert_eq!(core::mem::size_of::<Inbox<0, 0>>(), 0);
+        let mut both = Inbox::<1, 1>::new();
+        both.tick();
+        both.tick();
+        both.push(255);
+        assert_eq!([both.poll(), both.poll(), both.poll()], [255, 256, 257]);
+        both.push(0);
+        both.push(1);
+        both.push(2);
+        assert_eq!([both.poll(), both.poll()], [258, 257]);
+        let mut timer = Inbox::<0, 1>::new();
+        timer.push(1);
+        timer.tick();
+        assert_eq!(timer.poll(), 256);
+        let mut rx = Inbox::<1, 0>::new();
+        rx.tick();
+        rx.push(0);
+        assert_eq!([rx.poll(), rx.poll()], [0, 257]);
         let l = Layout::new([512, 1024, 768]);
         assert_eq!(l.bytes(), 2304 + 3 * GAP);
         let w = l.window::<64, 8>(4096, 1);

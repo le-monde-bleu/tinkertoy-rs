@@ -1,0 +1,27 @@
+{
+  "arch": "arm",
+  "role": "lifecycle",
+  "case": "sparse-free_list",
+  "key": "native/arm/sparse-free_list",
+  "result": "plan",
+  "features": [
+    "bounded-sparse"
+  ],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "31d4b73f6edfb45095c10eb6eebf878e4aa16309fbc64d179b5a7a121428a0bb",
+  "frames": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+    10011,
+    312,
+    924,
+    216
+  ],
+  "sections": {
+    ".vectors": 92,
+    ".text": 9919,
+    ".data": 0,
+    ".bss": 312,
+    ".stacks": 4160
+  }
+}
