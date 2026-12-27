@@ -1,0 +1,153 @@
+{
+ "sha": "68d0683726a6ca5f963143cd65bb6128278d92441d1d7e2755f56271fc934286",
+ "history": [
+  [
+   "",
+   "73"
+  ],
+  [
+   "00",
+   "80"
+  ],
+  [
+   "08",
+   "88"
+  ],
+  [
+   "01",
+   "41"
+  ],
+  [
+   "11",
+   "81"
+  ],
+  [
+   "18",
+   "88"
+  ],
+  [
+   "18",
+   "48"
+  ],
+  [
+   "02",
+   "82"
+  ],
+  [
+   "10",
+   "80"
+  ],
+  [
+   "21",
+   "41"
+  ],
+  [
+   "51",
+   "41"
+  ],
+  [
+   "91",
+   "41"
+  ],
+  [
+   "ff",
+   "4f"
+  ]
+ ],
+ "sizes": [
+  1089,
+  8,
+  32,
+  136
+ ],
+ "sections": {
+  ".vectors": 92,
+  ".text": 997,
+  ".data": 0,
+  ".bss": 8,
+  ".stacks": 1040
+ },
+ "symbols": {
+  "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$3run17hb0905e4ee1cd6135E": 8,
+  "_ZN74_$LT$resource_lab..Driver$u20$as$u20$tt_startup..Policy$LT$1_usize$GT$$GT$4main17h40b87dc77f573837E": 126,
+  "_ZN10tt_startup4port68_$LT$impl$u20$tt_startup..Console$u20$for$u20$tt_startup..Device$GT$4send17h1c534f40f87b0552E": 46,
+  "_ZN10tt_startup4port68_$LT$impl$u20$tt_startup..Console$u20$for$u20$tt_startup..Device$GT$4fail17h14392ab4fc0a7011E": 8,
+  "_ZN10tt_startup4port2hw5fatal17h04e0ee3a9dc7c2d1E": 38,
+  "_ZN10tt_startup4port2hw4exit17h58684b58cb34cac9E": 4,
+  "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E": 8,
+  "_ZN4core9panicking9panic_fmt17h82f66880cc5941a0E": 8,
+  "_ZN4core9panicking5panic17hedd45eda50d3d39bE": 8,
+  "__aeabi_memclr8": 164,
+  "boot": 162,
+  "handle": 280,
+  "reset": 0,
+  "switch": 0,
+  "fault": 0
+ },
+ "meta": {
+  "system": "rust",
+  "role": "monitor",
+  "sha256": "68d0683726a6ca5f963143cd65bb6128278d92441d1d7e2755f56271fc934286",
+  "original": false,
+  "stacks": {
+   "shared": [
+    536870936,
+    1024
+   ],
+   "irq": [
+    536877056,
+    2048
+   ]
+  },
+  "save": 178,
+  "icount": "shift=3,sleep=off",
+  "records": 15064,
+  "instructions": 142049
+ },
+ "active": {
+  "kernel": 16,
+  "user": 136,
+  "total": 152,
+  "joint": 152,
+  "concurrent_user": 136,
+  "raw_psp_sum": 104,
+  "raw_peaks": {
+   "shared": 104
+  },
+  "peaks": {
+   "shared": 136
+  },
+  "first": 6267,
+  "exception_entries": {
+   "11": 2490,
+   "22": 12
+  },
+  "saves": 2502,
+  "witness": {
+   "shared": [
+    6296,
+    "0xb6",
+    11,
+    32
+   ],
+   "joint": [
+    6299,
+    "0x20a",
+    11,
+    16,
+    {
+     "shared": 136
+    }
+   ],
+   "irq": [
+    6299,
+    "0x20a",
+    11,
+    0
+   ]
+  }
+ },
+ "switches": [
+  0
+ ]
+}

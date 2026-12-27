@@ -1,0 +1,276 @@
+{
+  "rust": "rustc 1.82.0 (f6e511eec 2024-10-15)\nbinary: rustc\ncommit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14\ncommit-date: 2024-10-15\nhost: x86_64-pc-windows-msvc\nrelease: 1.82.0\nLLVM version: 19.1.1\n",
+  "cases": {
+    "small": "442f91ded4493f3e4522654c5021cb571a438ee3f75c4bd617bcfd5c64326e7f",
+    "full": "296ec8996deae5879145bfc2efff0a9c9c5e3c4a8829dd4dc8ade00e82f4d364",
+    "queue": "3e78f86fa8ae206170c580a79372fe1bd002c2837e92a727e72c873d4e973fb7",
+    "stack": "8954bf89b4839c83b3b995e92eb875c0ddaf315c22c4af7a9bbd1305b8806e79",
+    "joint": "c2840dd9ab22bade4991d21a079b69cdaf2b9eecc36c408b2f4bf17de1d4a65d",
+    "loan": "0f7f702ff94e04c119872f775b5aede113e5403bcaaca294375faa33890e5d70",
+    "bench": "854677a7a2cd4de9105c471a0e14905af1c577b5c6d30be3730e909058ca2f9d"
+  },
+  "groups": {
+    "a-full": {
+      "errors": 0,
+      "rejected": 584530,
+      "state": 6,
+      "elapsed_ns": [
+        15738300,
+        15186200,
+        14909700,
+        15096200,
+        15517400,
+        14667700,
+        15503900,
+        15510900,
+        15454100,
+        15244200,
+        15769300
+      ],
+      "median_ns": 8.0785
+    },
+    "a-swap": {
+      "errors": 0,
+      "rejected": 584530,
+      "state": 6,
+      "elapsed_ns": [
+        15331700,
+        14993000,
+        14943200,
+        15621800,
+        16209900,
+        15314800,
+        15255200,
+        16748000,
+        15703100,
+        15553900,
+        15455600
+      ],
+      "median_ns": 8.160394736842106
+    },
+    "a-small": {
+      "errors": 0,
+      "rejected": 180975,
+      "state": 2,
+      "elapsed_ns": []
+    },
+    "b-full": {
+      "errors": 0,
+      "rejected": 584530,
+      "state": 6,
+      "elapsed_ns": [
+        17072800,
+        17085200,
+        16135300,
+        16545000,
+        17098000,
+        14721400,
+        14796600,
+        14814400,
+        15334900,
+        14973400,
+        14793200
+      ],
+      "median_ns": 7.975868421052631
+    },
+    "b-swap": {
+      "errors": 0,
+      "rejected": 584530,
+      "state": 6,
+      "elapsed_ns": [
+        18416800,
+        17790900,
+        17518600,
+        17620400,
+        17154400,
+        17422200,
+        17165900,
+        16985800,
+        19938100,
+        33319600,
+        29714600
+      ],
+      "median_ns": 9.247105263157895
+    },
+    "b-small": {
+      "errors": 0,
+      "rejected": 180975,
+      "state": 2,
+      "elapsed_ns": []
+    },
+    "c-full": {
+      "errors": 0,
+      "rejected": 584530,
+      "state": 6,
+      "elapsed_ns": [
+        15376900,
+        15383800,
+        14973900,
+        14726200,
+        15130700,
+        15090100,
+        14636400,
+        15017400,
+        14902900,
+        14826200,
+        14588600
+      ],
+      "median_ns": 7.862315789473684
+    },
+    "c-swap": {
+      "errors": 0,
+      "rejected": 584530,
+      "state": 6,
+      "elapsed_ns": [
+        16569100,
+        16318900,
+        16296600,
+        16544200,
+        16387600,
+        16260300,
+        16111400,
+        16228100,
+        16198400,
+        16125400,
+        16355800
+      ],
+      "median_ns": 8.567605263157894
+    },
+    "c-small": {
+      "errors": 0,
+      "rejected": 180975,
+      "state": 2,
+      "elapsed_ns": []
+    },
+    "d-full": {
+      "errors": 0,
+      "rejected": 584530,
+      "state": 6,
+      "elapsed_ns": [
+        17185000,
+        17134900,
+        17090300,
+        17184400,
+        17868000,
+        17143500,
+        17041500,
+        16853200,
+        17015200,
+        16966200,
+        17500800
+      ],
+      "median_ns": 9.006631578947369
+    },
+    "d-swap": {
+      "errors": 0,
+      "rejected": 584530,
+      "state": 6,
+      "elapsed_ns": [
+        15761700,
+        15349600,
+        15645400,
+        15769900,
+        15095800,
+        15968900,
+        15009000,
+        15663300,
+        16243800,
+        15547300,
+        14662800
+      ],
+      "median_ns": 8.208605263157894
+    },
+    "d-small": {
+      "errors": 0,
+      "rejected": 180975,
+      "state": 2,
+      "elapsed_ns": []
+    }
+  },
+  "mutations": {
+    "a-retire": {
+      "queue": 0,
+      "stack": 0,
+      "joint": 5,
+      "loan": 0,
+      "full": 802
+    },
+    "a-alias": {
+      "queue": 1,
+      "stack": 0,
+      "joint": 0,
+      "loan": 0,
+      "full": 1359
+    },
+    "a-early": {
+      "queue": 0,
+      "stack": 0,
+      "joint": 0,
+      "loan": 3,
+      "full": 872
+    },
+    "b-retire": {
+      "queue": 0,
+      "stack": 0,
+      "joint": 5,
+      "loan": 0,
+      "full": 802
+    },
+    "b-alias": {
+      "queue": 1,
+      "stack": 0,
+      "joint": 0,
+      "loan": 0,
+      "full": 1359
+    },
+    "b-early": {
+      "queue": 0,
+      "stack": 0,
+      "joint": 0,
+      "loan": 3,
+      "full": 872
+    },
+    "c-retire": {
+      "queue": 0,
+      "stack": 0,
+      "joint": 5,
+      "loan": 0,
+      "full": 802
+    },
+    "c-alias": {
+      "queue": 1,
+      "stack": 0,
+      "joint": 0,
+      "loan": 0,
+      "full": 1359
+    },
+    "c-early": {
+      "queue": 0,
+      "stack": 0,
+      "joint": 0,
+      "loan": 3,
+      "full": 872
+    },
+    "d-retire": {
+      "queue": 0,
+      "stack": 0,
+      "joint": 5,
+      "loan": 0,
+      "full": 802
+    },
+    "d-alias": {
+      "queue": 1,
+      "stack": 0,
+      "joint": 0,
+      "loan": 0,
+      "full": 1359
+    },
+    "d-early": {
+      "queue": 0,
+      "stack": 0,
+      "joint": 0,
+      "loan": 3,
+      "full": 872
+    }
+  }
+}
