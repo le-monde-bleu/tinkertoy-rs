@@ -288,3 +288,22 @@ impl<C: Tasks> Step
         sample
     }
 }
+
+/// For owned samples completed on this control flow, with no external writer.
+pub struct InlineStage;
+struct Inline<C>(C);
+
+impl<C: Tasks> Stage<C> for InlineStage {
+    type Storage = ();
+    fn bind(_: &mut ()) -> impl Step {
+        Inline(C::boot())
+    }
+}
+
+impl<C: Tasks> Step for Inline<C> {
+    fn process(&mut self, value: u8) -> u8 {
+        self.0.suspend();
+        self.0.resume();
+        value
+    }
+}

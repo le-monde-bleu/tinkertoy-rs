@@ -1,0 +1,15 @@
+[workspace]
+[package]
+name="inline25"
+version="0.1.0"
+edition="2021"
+publish=false
+[dependencies]
+tinkertoy-rs={path="../../..",features=["contracts"]}
+control={package="tt-control",path="../../../components/control"}
+application={package="iot-pipeline",path="../../../apps/pipeline"}
+table={package="iot-table",path="../../../components/table"}
+fifo={package="iot-fifo",path="../../../components/fifo"}
+pool={package="iot-pool",path="../../../components/pool"}
+fixed={package="iot-fixed",path="../../../components/fixed"}
+scan={package="iot-scan",path="../../../components/scan"}

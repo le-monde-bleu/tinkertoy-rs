@@ -1,4 +1,4 @@
-//! Default uses Sparse, Circular, Bitmap and Fixed<Scan>. The five
+//! Default uses Sparse, Circular, Bitmap and Fixed<Scan>. The first five
 //! switches select dependency-free alternatives without changing the port.
 #![forbid(unsafe_code)]
 use tinkertoy_rs::modules::Job;
@@ -23,4 +23,8 @@ type Policy = tinkertoy_rs::scheduler::Multi<2, 4, true>;
 type Control = fixed::Fixed<Policy>;
 #[cfg(feature = "dynamic")]
 type Control = tinkertoy_rs::modules::Dynamic<Policy>;
-pub type System = crate::jobs::Pipeline<Registry, Jobs, Buffers, Control>;
+#[cfg(feature = "inline-stage")]
+type Stage = tinkertoy_rs::modules::InlineStage;
+#[cfg(not(feature = "inline-stage"))]
+type Stage = tinkertoy_rs::modules::ChannelStage;
+pub type System = crate::jobs::Pipeline<Registry, Jobs, Buffers, Control, Stage>;
