@@ -1,0 +1,948 @@
+{
+  "arm/factors": {
+    "current": {
+      "active": [
+        16,
+        296,
+        296
+      ],
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 21,
+      "ir_defs": 15,
+      "sizes": [
+        3873,
+        16,
+        40,
+        296
+      ]
+    },
+    "dynamic": {
+      "active": [
+        16,
+        444,
+        444
+      ],
+      "copies": 2,
+      "fills": 5,
+      "fmt": 0,
+      "functions": 30,
+      "ir_defs": 20,
+      "sizes": [
+        5958,
+        16,
+        40,
+        420
+      ]
+    },
+    "dynamic-old": {
+      "active": [
+        16,
+        452,
+        452
+      ],
+      "copies": 2,
+      "fills": 5,
+      "fmt": 3552,
+      "functions": 62,
+      "ir_defs": 52,
+      "sizes": [
+        10426,
+        16,
+        40,
+        428
+      ]
+    },
+    "fmt-app": {
+      "active": [
+        16,
+        304,
+        304
+      ],
+      "copies": 2,
+      "fills": 3,
+      "fmt": 72,
+      "functions": 26,
+      "ir_defs": 20,
+      "sizes": [
+        3904,
+        16,
+        40,
+        304
+      ]
+    },
+    "fmt-dynamic": {
+      "active": [
+        16,
+        444,
+        444
+      ],
+      "copies": 2,
+      "fills": 5,
+      "fmt": 2102,
+      "functions": 43,
+      "ir_defs": 33,
+      "sizes": [
+        9060,
+        16,
+        40,
+        420
+      ]
+    },
+    "fmt-refusal": {
+      "active": [
+        16,
+        296,
+        296
+      ],
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 16,
+      "sizes": [
+        3835,
+        16,
+        40,
+        296
+      ]
+    },
+    "fmt-return": {
+      "active": [
+        16,
+        296,
+        296
+      ],
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 16,
+      "sizes": [
+        3821,
+        16,
+        40,
+        296
+      ]
+    },
+    "fmt-rollback": {
+      "active": [
+        16,
+        320,
+        320
+      ],
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 23,
+      "ir_defs": 17,
+      "sizes": [
+        3871,
+        16,
+        40,
+        320
+      ]
+    },
+    "fmt-tasks": {
+      "active": [
+        16,
+        328,
+        328
+      ],
+      "copies": 2,
+      "fills": 3,
+      "fmt": 1880,
+      "functions": 38,
+      "ir_defs": 32,
+      "sizes": [
+        6652,
+        16,
+        40,
+        328
+      ]
+    },
+    "inline": {
+      "active": [
+        16,
+        224,
+        224
+      ],
+      "copies": 1,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 21,
+      "ir_defs": 15,
+      "sizes": [
+        3088,
+        8,
+        40,
+        224
+      ]
+    },
+    "inline-old": {
+      "active": [
+        16,
+        264,
+        264
+      ],
+      "copies": 1,
+      "fills": 3,
+      "fmt": 2290,
+      "functions": 44,
+      "ir_defs": 38,
+      "sizes": [
+        6216,
+        8,
+        40,
+        264
+      ]
+    },
+    "inline-outline": {
+      "active": [
+        16,
+        224,
+        224
+      ],
+      "copies": 1,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 16,
+      "sizes": [
+        3092,
+        8,
+        40,
+        224
+      ]
+    },
+    "n28": {
+      "active": [
+        16,
+        336,
+        336
+      ],
+      "copies": 2,
+      "fills": 3,
+      "fmt": 3480,
+      "functions": 54,
+      "ir_defs": 48,
+      "sizes": [
+        8206,
+        16,
+        40,
+        336
+      ]
+    },
+    "outline": {
+      "active": [
+        16,
+        288,
+        288
+      ],
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 16,
+      "sizes": [
+        3893,
+        16,
+        40,
+        288
+      ]
+    }
+  },
+  "arm/layout": {
+    "combined": {
+      "active": [
+        16,
+        328,
+        344
+      ],
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 17,
+      "sizes": [
+        4567,
+        24,
+        32,
+        328
+      ]
+    },
+    "packed": {
+      "active": [
+        16,
+        336,
+        352
+      ],
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 17,
+      "sizes": [
+        4395,
+        24,
+        32,
+        336
+      ]
+    },
+    "reference": {
+      "active": [
+        16,
+        352,
+        368
+      ],
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 17,
+      "sizes": [
+        4388,
+        24,
+        32,
+        352
+      ]
+    },
+    "unroll": {
+      "active": [
+        16,
+        344,
+        360
+      ],
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 17,
+      "sizes": [
+        4568,
+        24,
+        32,
+        344
+      ]
+    }
+  },
+  "arm/relations": {
+    "central": {
+      "active": [
+        16,
+        328,
+        344
+      ],
+      "copies": 3,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 17,
+      "sizes": [
+        4289,
+        24,
+        32,
+        328
+      ]
+    },
+    "debug": {
+      "active": [
+        16,
+        352,
+        368
+      ],
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 23,
+      "ir_defs": 18,
+      "sizes": [
+        4321,
+        24,
+        32,
+        352
+      ]
+    },
+    "direct": {
+      "active": [
+        16,
+        312,
+        328
+      ],
+      "copies": 3,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 20,
+      "ir_defs": 15,
+      "sizes": [
+        3744,
+        24,
+        32,
+        312
+      ]
+    },
+    "full": {
+      "active": [
+        16,
+        352,
+        368
+      ],
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 17,
+      "sizes": [
+        4388,
+        24,
+        32,
+        352
+      ]
+    },
+    "local": {
+      "active": [
+        16,
+        336,
+        352
+      ],
+      "copies": 5,
+      "fills": 2,
+      "fmt": 0,
+      "functions": 22,
+      "ir_defs": 17,
+      "sizes": [
+        3894,
+        24,
+        32,
+        336
+      ]
+    },
+    "nostage": {
+      "active": [
+        16,
+        328,
+        344
+      ],
+      "copies": 4,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 20,
+      "ir_defs": 15,
+      "sizes": [
+        3669,
+        24,
+        32,
+        328
+      ]
+    },
+    "plain": {
+      "active": [
+        16,
+        256,
+        272
+      ],
+      "copies": 3,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 21,
+      "ir_defs": 16,
+      "sizes": [
+        3575,
+        24,
+        32,
+        256
+      ]
+    }
+  },
+  "arm/rollback": {
+    "block": {
+      "active": [
+        16,
+        436,
+        436
+      ],
+      "copies": 2,
+      "fills": 5,
+      "fmt": 0,
+      "functions": 29,
+      "ir_defs": 19,
+      "sizes": [
+        6044,
+        16,
+        40,
+        412
+      ]
+    },
+    "inline": {
+      "active": [
+        16,
+        372,
+        372
+      ],
+      "copies": 1,
+      "fills": 5,
+      "fmt": 0,
+      "functions": 29,
+      "ir_defs": 19,
+      "sizes": [
+        5191,
+        8,
+        40,
+        348
+      ]
+    },
+    "joined": {
+      "active": [
+        16,
+        436,
+        436
+      ],
+      "copies": 2,
+      "fills": 5,
+      "fmt": 0,
+      "functions": 29,
+      "ir_defs": 19,
+      "sizes": [
+        5992,
+        16,
+        40,
+        412
+      ]
+    },
+    "rollback": {
+      "active": [
+        16,
+        436,
+        436
+      ],
+      "copies": 2,
+      "fills": 5,
+      "fmt": 0,
+      "functions": 29,
+      "ir_defs": 19,
+      "sizes": [
+        6044,
+        16,
+        40,
+        412
+      ]
+    },
+    "stock": {
+      "active": [
+        16,
+        444,
+        444
+      ],
+      "copies": 2,
+      "fills": 5,
+      "fmt": 0,
+      "functions": 30,
+      "ir_defs": 20,
+      "sizes": [
+        5958,
+        16,
+        40,
+        420
+      ]
+    }
+  },
+  "ia32/factors": {
+    "current": {
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 14,
+      "ir_defs": 15,
+      "sizes": [
+        6908,
+        29572,
+        "",
+        ""
+      ]
+    },
+    "dynamic": {
+      "copies": 2,
+      "fills": 5,
+      "fmt": 4510,
+      "functions": 36,
+      "ir_defs": 37,
+      "sizes": [
+        14974,
+        37638,
+        "",
+        ""
+      ]
+    },
+    "dynamic-old": {
+      "copies": 3,
+      "fills": 5,
+      "fmt": 6408,
+      "functions": 57,
+      "ir_defs": 58,
+      "sizes": [
+        17518,
+        40182,
+        "",
+        ""
+      ]
+    },
+    "fmt-app": {
+      "copies": 2,
+      "fills": 3,
+      "fmt": 88,
+      "functions": 19,
+      "ir_defs": 20,
+      "sizes": [
+        6948,
+        29604,
+        "",
+        ""
+      ]
+    },
+    "fmt-dynamic": {
+      "copies": 2,
+      "fills": 5,
+      "fmt": 4554,
+      "functions": 37,
+      "ir_defs": 38,
+      "sizes": [
+        15102,
+        37766,
+        "",
+        ""
+      ]
+    },
+    "fmt-refusal": {
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 15,
+      "ir_defs": 16,
+      "sizes": [
+        6868,
+        29524,
+        "",
+        ""
+      ]
+    },
+    "fmt-return": {
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 15,
+      "ir_defs": 16,
+      "sizes": [
+        6856,
+        29512,
+        "",
+        ""
+      ]
+    },
+    "fmt-rollback": {
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 16,
+      "ir_defs": 17,
+      "sizes": [
+        6924,
+        29588,
+        "",
+        ""
+      ]
+    },
+    "fmt-tasks": {
+      "copies": 2,
+      "fills": 3,
+      "fmt": 2092,
+      "functions": 31,
+      "ir_defs": 32,
+      "sizes": [
+        10135,
+        32791,
+        "",
+        ""
+      ]
+    },
+    "inline": {
+      "copies": 1,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 14,
+      "ir_defs": 15,
+      "sizes": [
+        5468,
+        28128,
+        "",
+        ""
+      ]
+    },
+    "inline-old": {
+      "copies": 1,
+      "fills": 3,
+      "fmt": 2616,
+      "functions": 37,
+      "ir_defs": 38,
+      "sizes": [
+        9195,
+        31855,
+        "",
+        ""
+      ]
+    },
+    "inline-outline": {
+      "copies": 1,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 15,
+      "ir_defs": 16,
+      "sizes": [
+        5484,
+        28144,
+        "",
+        ""
+      ]
+    },
+    "n28": {
+      "copies": 2,
+      "fills": 3,
+      "fmt": 4159,
+      "functions": 47,
+      "ir_defs": 48,
+      "sizes": [
+        12290,
+        34946,
+        "",
+        ""
+      ]
+    },
+    "outline": {
+      "copies": 2,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 15,
+      "ir_defs": 16,
+      "sizes": [
+        6844,
+        29508,
+        "",
+        ""
+      ]
+    }
+  },
+  "ia32/layout": {
+    "combined": {
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 16,
+      "ir_defs": 17,
+      "sizes": [
+        7900,
+        30576,
+        "",
+        ""
+      ]
+    },
+    "packed": {
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 16,
+      "ir_defs": 17,
+      "sizes": [
+        7760,
+        30436,
+        "",
+        ""
+      ]
+    },
+    "reference": {
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 16,
+      "ir_defs": 17,
+      "sizes": [
+        7776,
+        30452,
+        "",
+        ""
+      ]
+    },
+    "unroll": {
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 16,
+      "ir_defs": 17,
+      "sizes": [
+        7964,
+        30640,
+        "",
+        ""
+      ]
+    }
+  },
+  "ia32/relations": {
+    "central": {
+      "copies": 3,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 16,
+      "ir_defs": 17,
+      "sizes": [
+        7605,
+        30273,
+        "",
+        ""
+      ]
+    },
+    "debug": {
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 17,
+      "ir_defs": 18,
+      "sizes": [
+        7708,
+        30384,
+        "",
+        ""
+      ]
+    },
+    "direct": {
+      "copies": 3,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 14,
+      "ir_defs": 15,
+      "sizes": [
+        6764,
+        29440,
+        "",
+        ""
+      ]
+    },
+    "full": {
+      "copies": 5,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 16,
+      "ir_defs": 17,
+      "sizes": [
+        7776,
+        30452,
+        "",
+        ""
+      ]
+    },
+    "local": {
+      "copies": 5,
+      "fills": 2,
+      "fmt": 0,
+      "functions": 16,
+      "ir_defs": 17,
+      "sizes": [
+        6984,
+        29652,
+        "",
+        ""
+      ]
+    },
+    "nostage": {
+      "copies": 4,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 14,
+      "ir_defs": 15,
+      "sizes": [
+        6321,
+        28997,
+        "",
+        ""
+      ]
+    },
+    "plain": {
+      "copies": 3,
+      "fills": 3,
+      "fmt": 0,
+      "functions": 15,
+      "ir_defs": 16,
+      "sizes": [
+        6589,
+        29261,
+        "",
+        ""
+      ]
+    }
+  },
+  "ia32/rollback": {
+    "block": {
+      "copies": 2,
+      "fills": 5,
+      "fmt": 2977,
+      "functions": 23,
+      "ir_defs": 24,
+      "sizes": [
+        12301,
+        34965,
+        "",
+        ""
+      ]
+    },
+    "inline": {
+      "copies": 1,
+      "fills": 5,
+      "fmt": 2977,
+      "functions": 23,
+      "ir_defs": 24,
+      "sizes": [
+        10773,
+        33425,
+        "",
+        ""
+      ]
+    },
+    "joined": {
+      "copies": 2,
+      "fills": 5,
+      "fmt": 2977,
+      "functions": 23,
+      "ir_defs": 24,
+      "sizes": [
+        12205,
+        34869,
+        "",
+        ""
+      ]
+    },
+    "rollback": {
+      "copies": 2,
+      "fills": 5,
+      "fmt": 2977,
+      "functions": 23,
+      "ir_defs": 24,
+      "sizes": [
+        12301,
+        34965,
+        "",
+        ""
+      ]
+    },
+    "stock": {
+      "copies": 2,
+      "fills": 5,
+      "fmt": 4510,
+      "functions": 36,
+      "ir_defs": 37,
+      "sizes": [
+        15018,
+        37682,
+        "",
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,1590 @@
+{
+  "default": {
+    "exit": 0,
+    "report": "i686-unknown-linux-gnu 950ced595b3f0270d8b7b1e38d406190abec43759e68dfbc86ac6d786bf6f7a5 47b03f3831ca05276b1f49c7fb6a54d0b791e59557d1dd3c3eb9704e5c8c396e boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:explicit book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+    "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n",
+    "sha": "d281d29708e8343b67a8b4b05518a65ef06bc01112739143c632462514283137",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      20583,
+      47667,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 15875,
+      ".rodata": 4648,
+      ".data": 60,
+      ".bss": 27080
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17h280021c65c1ab139E": 93,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17h69202211c85f0e2aE": 750,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN10tt_startup15Layout$LT$_$GT$6window17hfd92001e46b321c8E": 89,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$3run17hf468b2ad4ed0551aE": 15,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$4main17h1117b4aedca4a87eE": 8,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$6worker17h0da4f5cfdf9f3feeE": 8,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$6worker17h640c5f7cd76dee25E": 8,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h4f4dd095ff028d23E": 1476,
+      "_ZN10tt_startup4port68_$LT$impl$u20$tt_startup..Console$u20$for$u20$tt_startup..Device$GT$4send17h70b53801a3fbea95E": 50,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN10tt_startup4port2hw2pc5fatal17h1879ddda28be1351E": 26,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$8dispatch17h430c334766493646E": 834,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4wake17h500c9cf49cf07087E": 130,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4park17h034f1e2b8c13028dE": 380,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$7current17h837d00da4672111aE": 87,
+      "_ZN11sense_logic6worker17h1b6c5ee065301724E": 271,
+      "_ZN10tt_startup4port2hw5frame17hd350716de4ff95e1E": 102,
+      "_ZN18tt_resource_guards6guards29CheckedReady$LT$Q$C$_$C$_$GT$5check17h4c8bf712d1728fcaE": 152,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17ha80ac46ac2d66b00E": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17hcf0f33eb7703e2e2E": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17h638c8c453ec8f8bbE": 72,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h5beff8545d2d8244E": 417,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h90b8bdbea4fc2643E": 492,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17h9de16b34dcd984a4E": 217,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "rust_begin_unwind": 8,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17hbb5a3c4cce6c7946E": 128,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17had64925c5138c5dcE": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hb118f3a705d1419cE": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17h4da12d8243d2edb3E": 44,
+      "route": 616,
+      "setup": 2220
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064147
+          }
+        ]
+      }
+    ]
+  },
+  "full": {
+    "exit": 0,
+    "report": "i686-unknown-linux-gnu 950ced595b3f0270d8b7b1e38d406190abec43759e68dfbc86ac6d786bf6f7a5 47b03f3831ca05276b1f49c7fb6a54d0b791e59557d1dd3c3eb9704e5c8c396e boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:explicit book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+    "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n",
+    "sha": "e805d4da9f9caa7173d60d8c078a603128784e2dd4c5aaf66457262c7ce086ae",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      20583,
+      47667,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 15875,
+      ".rodata": 4648,
+      ".data": 60,
+      ".bss": 27080
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17hd7d6625790340389E": 93,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17hb595f43289b806fbE": 750,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN10tt_startup15Layout$LT$_$GT$6window17ha6f3b402b42dee89E": 89,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$3run17h1a832334507bea08E": 15,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$4main17h92621ddec93317b5E": 8,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$6worker17h89ef8b175e6a4ad4E": 8,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$6worker17hab8e7fc54f16a08dE": 8,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17hd0d35557cbc72aabE": 1476,
+      "_ZN10tt_startup4port68_$LT$impl$u20$tt_startup..Console$u20$for$u20$tt_startup..Device$GT$4send17h70b53801a3fbea95E": 50,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN10tt_startup4port2hw2pc5fatal17h1879ddda28be1351E": 26,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$8dispatch17h483f64ea30e81916E": 834,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4wake17h8ac796206250a712E": 130,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4park17hf5643b0c3058bad4E": 380,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$7current17hdca9b793f857f884E": 87,
+      "_ZN11sense_logic6worker17haed1dd814c5fe467E": 271,
+      "_ZN10tt_startup4port2hw5frame17hd350716de4ff95e1E": 102,
+      "_ZN18tt_resource_guards6guards29CheckedReady$LT$Q$C$_$C$_$GT$5check17hd41473bc05c9a56dE": 152,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17h1db523ca2e895e88E": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17hb0c9311fef85e324E": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17hfc968cb979ca7aa5E": 72,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h18383be27023885bE": 417,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17hd5c01f249ca9b5f8E": 492,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17hd7ca9d3feb059a05E": 217,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "rust_begin_unwind": 8,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17hfbe0898badc561e7E": 128,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17had64925c5138c5dcE": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17ha72890476ef707a8E": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17h4da12d8243d2edb3E": 44,
+      "route": 616,
+      "setup": 2220
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064147
+          }
+        ]
+      }
+    ]
+  },
+  "auto": {
+    "exit": 0,
+    "report": "i686-unknown-linux-gnu 950ced595b3f0270d8b7b1e38d406190abec43759e68dfbc86ac6d786bf6f7a5 47b03f3831ca05276b1f49c7fb6a54d0b791e59557d1dd3c3eb9704e5c8c396e boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=omit:reviewed book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+    "binding": "\npub type Domain<B> = Machine<B, Linked<2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, Linked::default())\n    }\n}\n",
+    "sha": "57628d82f8393bb9a82057dc56821da4d4c507c5fe1ad5f3ebf618eab61c562c",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      19749,
+      46809,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 15413,
+      ".rodata": 4276,
+      ".data": 60,
+      ".bss": 27056
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17h9245b9dde10a5ce3E": 93,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17h5e7dd300e3eb5918E": 750,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN10tt_startup15Layout$LT$_$GT$6window17h4f9bbbabfad4f037E": 89,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$3run17h146fa66479d2386dE": 15,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$4main17hd6a3ebe98f37bcc8E": 8,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$6worker17hd27fa4ea0a5f859aE": 8,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$6worker17h703d283284610499E": 8,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h2ac9d160a5193f39E": 1476,
+      "_ZN10tt_startup4port68_$LT$impl$u20$tt_startup..Console$u20$for$u20$tt_startup..Device$GT$4send17h70b53801a3fbea95E": 50,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN10tt_startup4port2hw2pc5fatal17h1879ddda28be1351E": 26,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$8dispatch17h45fe2499559b7fdeE": 834,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4wake17h6349a1f0138afc20E": 130,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4park17h30420d2b46dc4ddfE": 380,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$7current17ha61b56c8bd9e495dE": 87,
+      "_ZN11sense_logic6worker17h9bffcfa34f93120bE": 271,
+      "_ZN10tt_startup4port2hw5frame17hd350716de4ff95e1E": 102,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17h27a443af8b15181eE": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17h5ee6019d59d88726E": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17h282259f446ef435fE": 72,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17hb7b6a93234765cf4E": 250,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h909d05ec1cf31ccbE": 381,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17hdb5d35eae6219d12E": 217,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "rust_begin_unwind": 8,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h994947e9e89fe5abE": 128,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17had64925c5138c5dcE": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hb7d96519ad40881fE": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17h4da12d8243d2edb3E": 44,
+      "route": 616,
+      "setup": 2184
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1063685
+          }
+        ]
+      }
+    ]
+  },
+  "manual": {
+    "exit": 0,
+    "report": "i686-unknown-linux-gnu 950ced595b3f0270d8b7b1e38d406190abec43759e68dfbc86ac6d786bf6f7a5 47b03f3831ca05276b1f49c7fb6a54d0b791e59557d1dd3c3eb9704e5c8c396e boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=omit:reviewed book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+    "binding": "\npub type Domain<B> = Machine<B, Linked<2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, Linked::default())\n    }\n}\n",
+    "sha": "61190b16f9ec91f817e2aaab681e40bac165dccfc0d79131f6c79bc961a08ee6",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      19749,
+      46809,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 15413,
+      ".rodata": 4276,
+      ".data": 60,
+      ".bss": 27056
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17h01005117fa449a78E": 93,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17h2c7b470c15160149E": 750,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN10tt_startup15Layout$LT$_$GT$6window17h26f362de93671767E": 89,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$3run17hcbc5490425e94172E": 15,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$4main17h867f3945fd0365c1E": 8,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$6worker17he02d566ac630489aE": 8,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$6worker17h349172a510117004E": 8,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17h8808b0b8174b505cE": 1476,
+      "_ZN10tt_startup4port68_$LT$impl$u20$tt_startup..Console$u20$for$u20$tt_startup..Device$GT$4send17h70b53801a3fbea95E": 50,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN10tt_startup4port2hw2pc5fatal17h1879ddda28be1351E": 26,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$8dispatch17ha25d36664adf5bf9E": 834,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4wake17hc53713cf3b700213E": 130,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4park17h3de1b6086d49d3c7E": 380,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$7current17hc64da65048a5a568E": 87,
+      "_ZN11sense_logic6worker17h92cd1de95482ce26E": 271,
+      "_ZN10tt_startup4port2hw5frame17hd350716de4ff95e1E": 102,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17h6251848af7bafcf0E": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17h1a0b9e150016e0e2E": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17hf546166b2d4a284eE": 72,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h46df0ed82dabbcc2E": 250,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h5b1492bc7a6602baE": 381,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17hf0f3e01821effa88E": 217,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "rust_begin_unwind": 8,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h151c7fa3407320c5E": 128,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17had64925c5138c5dcE": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h98ba13e883ed72f4E": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17h4da12d8243d2edb3E": 44,
+      "route": 616,
+      "setup": 2184
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1063685
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1063975
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1063685
+          }
+        ]
+      }
+    ]
+  },
+  "manual,ready": {
+    "exit": 0,
+    "report": "i686-unknown-linux-gnu 950ced595b3f0270d8b7b1e38d406190abec43759e68dfbc86ac6d786bf6f7a5 47b03f3831ca05276b1f49c7fb6a54d0b791e59557d1dd3c3eb9704e5c8c396e boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:explicit book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+    "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n",
+    "sha": "59ba5b46e4d8e51393ce20f965bb0fcbc688d578b9a31f55249fceb4be3069b9",
+    "history": [
+      [
+        "",
+        "73"
+      ],
+      [
+        "1d",
+        "a101"
+      ],
+      [
+        "1c",
+        "a002"
+      ],
+      [
+        "1e",
+        "a003"
+      ],
+      [
+        "1d",
+        "a104"
+      ],
+      [
+        "1f",
+        "a005"
+      ],
+      [
+        "1d",
+        "a106"
+      ]
+    ],
+    "sizes": [
+      20583,
+      47667,
+      "",
+      ""
+    ],
+    "sections": {
+      ".text": 15875,
+      ".rodata": 4648,
+      ".data": 60,
+      ".bss": 27080
+    },
+    "symbols": {
+      "_ZN10tt_control13Lane$LT$Q$GT$3new17hff7dd08f287cbe07E": 93,
+      "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E": 24,
+      "_ZN10tt_control22WithQueue$LT$_$C$Q$GT$7command17h8e5fe8a86437496fE": 750,
+      "_ZN4core6option13expect_failed17h97a55185abeaa06dE": 72,
+      "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E": 85,
+      "_ZN10tt_startup15Layout$LT$_$GT$6window17hd94b9e026ea199f9E": 89,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$3run17h3c55acfcf0b21e99E": 15,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$4main17h4290b1adb311c9b5E": 8,
+      "_ZN10tt_startup4port32Machine$LT$P$C$_$C$_$C$_$C$_$GT$6worker17hc33eb8c8a92717d8E": 8,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$6worker17h3fd94b27fc81a588E": 8,
+      "_ZN59_$LT$sense_logic..System$u20$as$u20$tt_dispatch..System$GT$5start17he759bb3f0bae9524E": 1476,
+      "_ZN10tt_startup4port68_$LT$impl$u20$tt_startup..Console$u20$for$u20$tt_startup..Device$GT$4send17h70b53801a3fbea95E": 50,
+      "_ZN4core9panicking5panic17hc7b6648255276084E": 59,
+      "_ZN10tt_startup4port2hw2pc5fatal17h1879ddda28be1351E": 26,
+      "_ZN62_$LT$level..Adapter$u20$as$u20$tt_startup..Policy$LT$_$GT$$GT$8dispatch17h4db5ad751c7e7c54E": 834,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4wake17h43c36416f24516feE": 130,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$4park17heb310b29dc575d56E": 380,
+      "_ZN13tt_protection20Machine$LT$B$C$Q$GT$7current17hdbe41d560f67dc21E": 87,
+      "_ZN11sense_logic6worker17h45e7c556795288d9E": 271,
+      "_ZN10tt_startup4port2hw5frame17hd350716de4ff95e1E": 102,
+      "_ZN18tt_resource_guards6guards29CheckedReady$LT$Q$C$_$C$_$GT$5check17h051964abe4f687cdE": 152,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$4take17h53a13361c4c73095E": 359,
+      "_ZN134_$LT$tinkertoy_rs..scheduler..Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$$u20$as$u20$tinkertoy_rs..scheduler..assembly..Handle$LT$E$GT$$GT$4send17ha64caae555b5c85cE": 86,
+      "_ZN12tinkertoy_rs10controller43Controller$LT$B$C$A$C$_$C$_$C$_$C$S$C$T$GT$7refresh17h2a2b0d646ebbdb2bE": 72,
+      "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E": 99,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h6414fdeeb2b0efc4E": 417,
+      "_ZN12tinkertoy_rs9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h2a7df336b52a0e08E": 492,
+      "_ZN99_$LT$tt_resource_guards..guards..CheckedBook$LT$B$C$_$GT$$u20$as$u20$tinkertoy_rs..memory..Book$GT$3put17h446bff1fb4a24030E": 217,
+      "_ZN4core5slice5index26slice_start_index_len_fail17hba98214341ffddaaE": 89,
+      "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE": 253,
+      "_ZN4core9panicking9panic_fmt17h4b83eb597f43a2ccE": 11,
+      "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E": 524,
+      "rust_begin_unwind": 8,
+      "_ZN4core3fmt9Formatter12pad_integral12write_prefix17h7aebe2c9187eba5aE": 67,
+      "_ZN4core5slice5index24slice_end_index_len_fail17h0a7a7a3a14e3fa12E": 84,
+      "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E": 2162,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h8267b0fd1a341918E": 28,
+      "_ZN4core3fmt8builders11DebugStruct5field17h7fcd922630cc3a7aE": 387,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E": 603,
+      "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h983056a9aabcea5dE": 78,
+      "_ZN4core3fmt5Write9write_fmt17h6caa5c55af530cacE": 510,
+      "_ZN4core5slice5index22slice_index_order_fail17hc0d25f35593a3d7bE": 85,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h49223519523c3188E": 141,
+      "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17he924b2959c19e287E": 141,
+      "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17hcafd08008a7c576bE": 128,
+      "_ZN64_$LT$tinkertoy_rs..memory..Block$u20$as$u20$core..fmt..Debug$GT$3fmt17had64925c5138c5dcE": 191,
+      "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hc668c1f958def27dE": 54,
+      "_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17hcb27b5f014822b8dE": 52,
+      "_ZN70_$LT$tinkertoy_rs..controller..Failure$u20$as$u20$core..fmt..Debug$GT$3fmt17h4da12d8243d2edb3E": 44,
+      "route": 616,
+      "setup": 2220
+    },
+    "ia32_frames": [
+      {
+        "byte": 115,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 1,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650800545,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 2,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 486539936,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 3,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 520094624,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 4,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801313,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 160,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 5,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 536872352,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 161,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064147
+          }
+        ]
+      },
+      {
+        "byte": 6,
+        "frames": [
+          {
+            "slot": 0,
+            "offset": 3556,
+            "eax": 4,
+            "pc": 1064437
+          },
+          {
+            "slot": 1,
+            "offset": 3940,
+            "eax": 2650801825,
+            "pc": 1064147
+          }
+        ]
+      }
+    ]
+  }
+}

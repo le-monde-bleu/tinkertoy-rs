@@ -40,19 +40,19 @@ pub type Dynamic<S = Multi<2, 4, true>> = Controller<FreeList<2>, Constant<8>, 2
 impl<S: Scheduler> Tasks for Dynamic<S> {
     fn boot() -> Self {
         let mut tasks = Self::assemble(Allocator::new(FreeList::<2>::new(128)), S::empty());
-        assert_eq!(tasks.create(64, 1, |b| Some(b.offset())), Ok(0));
-        assert_eq!(tasks.create(64, 3, |b| Some(b.offset())), Ok(1));
+        assert!(matches!(tasks.create(64, 1, |b| Some(b.offset())), Ok(0)));
+        assert!(matches!(tasks.create(64, 3, |b| Some(b.offset())), Ok(1)));
         tasks
     }
     fn suspend(&mut self) {
-        self.block().unwrap()
+        assert!(self.block().is_ok())
     }
     fn resume(&mut self) {
-        self.wake(1).unwrap()
+        assert!(self.wake(1).is_ok())
     }
     fn replace(&mut self) {
-        self.kill(1).unwrap();
-        assert_eq!(self.create(64, 3, |b| Some(b.offset())), Ok(1));
+        assert!(self.kill(1).is_ok());
+        assert!(matches!(self.create(64, 3, |b| Some(b.offset())), Ok(1)));
     }
     fn running(&self) -> usize {
         self.current().unwrap()
@@ -146,7 +146,7 @@ impl<R: Bindings, Q: Queue<Job>, B: Pool> Inbox<R, Q, B> {
         self.table.get(id).ok_or(Rejected::Missing)?;
         let k = self.pool.put(v).ok_or(Rejected::Storage)?;
         if !self.queue.push(Job(id, k)) {
-            assert_eq!(self.pool.take(k), Some(v));
+            assert!(self.pool.take(k) == Some(v));
             return Err(Rejected::Queue);
         }
         self.pending[i] += 1;
@@ -210,7 +210,7 @@ impl<'a, P: Protocol, Q: Transport<P::Record>, const L: u32, T: Tasks> Sampler<'
     pub fn release(&mut self) -> bool {
         match core::mem::take(&mut self.device) {
             Device::Halted(token) => {
-                self.port.give_back(token).unwrap();
+                assert!(self.port.give_back(token).is_ok());
                 true
             }
             other => {
@@ -280,7 +280,7 @@ impl<C: Tasks> Step
     for Sampler<'_, crate::transfer::OneShot, crate::request::Ring<()>, { u32::MAX }, C>
 {
     fn process(&mut self, value: u8) -> u8 {
-        self.start().unwrap();
+        assert!(self.start().is_ok());
         assert!(self.write(value) && self.stop() && self.release());
         assert!(self.signal() == Notice::Queued);
         let mut sample = 0;

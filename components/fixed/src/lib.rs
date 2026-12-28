@@ -13,7 +13,7 @@ pub struct Fixed<S> {
 impl<S: Scheduler> Fixed<S> {
     fn create(&mut self, id: usize) {
         assert!(self.sp[id].is_none());
-        self.sched.send(Create(id, 1 + id * 2)).unwrap();
+        assert!(self.sched.send(Create(id, 1 + id * 2)).is_ok());
         self.sp[id] = Some(id * 64);
     }
 }
@@ -25,19 +25,19 @@ impl<S: Scheduler> Tasks for Fixed<S> {
         };
         t.create(0);
         t.create(1);
-        assert_eq!(t.running(), 1);
+        assert!(matches!(t.running(), 1));
         t
     }
     fn suspend(&mut self) {
-        assert_eq!(self.sched.send(Block), Ok(Some(0)))
+        assert!(matches!(self.sched.send(Block), Ok(Some(0))))
     }
     fn resume(&mut self) {
-        assert_eq!(self.sched.send(Wake(1)), Ok(Some(1)))
+        assert!(matches!(self.sched.send(Wake(1)), Ok(Some(1))))
     }
     fn replace(&mut self) {
-        assert_eq!(self.running(), 1);
-        self.sched.send(Terminate).unwrap();
-        assert_eq!(self.sched.state(1), Some(State::Vacant));
+        assert!(matches!(self.running(), 1));
+        assert!(self.sched.send(Terminate).is_ok());
+        assert!(matches!(self.sched.state(1), Some(State::Vacant)));
         self.sp[1] = None;
         self.create(1)
     }

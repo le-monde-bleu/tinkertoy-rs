@@ -1,0 +1,705 @@
+{
+  "edges": 22,
+  "fallback": {
+    "cycle": [
+      "conflict",
+      "duplicate",
+      "early",
+      "fifo_order",
+      "foreign",
+      "inbox",
+      "joined",
+      "pipeline",
+      "pressure",
+      "protocol",
+      "retire",
+      "reuse",
+      "rollback",
+      "stage",
+      "strong::common",
+      "strong::reconnect"
+    ],
+    "drift": [
+      "conflict",
+      "duplicate",
+      "early",
+      "fifo_order",
+      "foreign",
+      "inbox",
+      "joined",
+      "pipeline",
+      "pressure",
+      "protocol",
+      "retire",
+      "reuse",
+      "rollback",
+      "stage",
+      "strong::common",
+      "strong::reconnect"
+    ],
+    "missing-root": [
+      "conflict",
+      "duplicate",
+      "early",
+      "fifo_order",
+      "foreign",
+      "inbox",
+      "joined",
+      "pipeline",
+      "pressure",
+      "protocol",
+      "retire",
+      "reuse",
+      "rollback",
+      "stage",
+      "strong::common",
+      "strong::reconnect"
+    ],
+    "missing-unit": [
+      "conflict",
+      "duplicate",
+      "early",
+      "fifo_order",
+      "foreign",
+      "inbox",
+      "joined",
+      "pipeline",
+      "pressure",
+      "protocol",
+      "retire",
+      "reuse",
+      "rollback",
+      "stage",
+      "strong::common",
+      "strong::reconnect"
+    ],
+    "omitted-edge": [
+      "conflict",
+      "duplicate",
+      "early",
+      "fifo_order",
+      "foreign",
+      "inbox",
+      "joined",
+      "pipeline",
+      "pressure",
+      "protocol",
+      "retire",
+      "reuse",
+      "rollback",
+      "stage",
+      "strong::common",
+      "strong::reconnect"
+    ],
+    "unknown": [
+      "conflict",
+      "duplicate",
+      "early",
+      "fifo_order",
+      "foreign",
+      "inbox",
+      "joined",
+      "pipeline",
+      "pressure",
+      "protocol",
+      "retire",
+      "reuse",
+      "rollback",
+      "stage",
+      "strong::common",
+      "strong::reconnect"
+    ],
+    "unregistered": [
+      "conflict",
+      "duplicate",
+      "early",
+      "fifo_order",
+      "foreign",
+      "inbox",
+      "joined",
+      "pipeline",
+      "pressure",
+      "protocol",
+      "retire",
+      "reuse",
+      "rollback",
+      "stage",
+      "strong::common",
+      "strong::reconnect"
+    ]
+  },
+  "groups": {
+    "internal": {
+      "all": 112,
+      "cases": 23,
+      "compile_us": 58674833,
+      "full": 4764024,
+      "hand": 1486758,
+      "selected": 1645640
+    },
+    "legal": {
+      "all": 96,
+      "cases": 21,
+      "compile_us": 29592322,
+      "full": 4455504,
+      "hand": 1540415,
+      "selected": 1544307
+    },
+    "replacement": {
+      "all": 96,
+      "cases": 21,
+      "compile_us": 48956226,
+      "full": 43010121,
+      "hand": 892554,
+      "selected": 1110969
+    }
+  },
+  "inputs": {
+    "controller": "7c29df7b3f1e6c5c64ef184595f9f8cb978e9e615896434037ee8b1350c75989",
+    "d": "deef2ce0cb02b2381988432addb42cdb869c684c1f6782ed71ac0d319e50e7ee",
+    "epoch": "6b5876a9f0dd7e0f04e23e900202871fa3688a0de856c89b071847be02d07796",
+    "machine": "7fe3f01d21aaa6a167cf28052383d92beeb8c511343e1d6313b62864e35d7a60",
+    "method": "7c29df7b3f1e6c5c64ef184595f9f8cb978e9e615896434037ee8b1350c75989",
+    "pool": "7c29df7b3f1e6c5c64ef184595f9f8cb978e9e615896434037ee8b1350c75989",
+    "queue": "7c29df7b3f1e6c5c64ef184595f9f8cb978e9e615896434037ee8b1350c75989",
+    "session": "72396061b0a07954b2edc4e06770919970b228811a4592e6f7a77ced03d1d21f",
+    "transfer": "94e6f5c82af0cc944e2520abb9bba59f6e9949c652b65c529e12f988eedf2400",
+    "wire": "7c29df7b3f1e6c5c64ef184595f9f8cb978e9e615896434037ee8b1350c75989"
+  },
+  "missed": {
+    "queue pool": [
+      "inbox",
+      "joined"
+    ]
+  },
+  "paired": {
+    "controller": {
+      "full": {
+        "select_ns": 8600.0,
+        "test_us": 76268.0
+      },
+      "hand": {
+        "select_ns": 6750.0,
+        "test_us": 58257.5
+      },
+      "selected": {
+        "select_ns": 221850.0,
+        "test_us": 70272.0
+      }
+    },
+    "method": {
+      "full": {
+        "select_ns": 8350.0,
+        "test_us": 74518.0
+      },
+      "hand": {
+        "select_ns": 7000.0,
+        "test_us": 60696.0
+      },
+      "selected": {
+        "select_ns": 184050.0,
+        "test_us": 70281.5
+      }
+    },
+    "pool": {
+      "full": {
+        "select_ns": 7950.0,
+        "test_us": 77048.0
+      },
+      "hand": {
+        "select_ns": 7550.0,
+        "test_us": 71613.0
+      },
+      "selected": {
+        "select_ns": 230300.0,
+        "test_us": 68689.5
+      }
+    },
+    "queue": {
+      "full": {
+        "select_ns": 9000.0,
+        "test_us": 77435.0
+      },
+      "hand": {
+        "select_ns": 7800.0,
+        "test_us": 72277.5
+      },
+      "selected": {
+        "select_ns": 238200.0,
+        "test_us": 71053.5
+      }
+    },
+    "queue pool": {
+      "full": {
+        "select_ns": 9450.0,
+        "test_us": 67905.0
+      },
+      "hand": {
+        "select_ns": 7900.0,
+        "test_us": 61734.0
+      },
+      "selected": {
+        "select_ns": 216100.0,
+        "test_us": 57866.0
+      }
+    },
+    "wire": {
+      "full": {
+        "select_ns": 8800.0,
+        "test_us": 63843.0
+      },
+      "hand": {
+        "select_ns": 6200.0,
+        "test_us": 87237.0
+      },
+      "selected": {
+        "select_ns": 175000.0,
+        "test_us": 68319.5
+      }
+    }
+  },
+  "rows": {
+    "baseline": {
+      "cases": 16,
+      "compile_us": 32382404,
+      "failed": [],
+      "full": 41659719,
+      "hand": 513086,
+      "selected": 298347
+    },
+    "controller": {
+      "cases": 3,
+      "compile_us": 6818108,
+      "failed": [],
+      "full": 682868,
+      "hand": 200024,
+      "selected": 201843
+    },
+    "fault-alias": {
+      "cases": 2,
+      "compile_us": 4099498,
+      "failed": [
+        "conflict"
+      ],
+      "full": 550574,
+      "hand": 183426,
+      "selected": 193836
+    },
+    "fault-domain": {
+      "cases": 6,
+      "compile_us": 9170670,
+      "failed": [
+        "foreign"
+      ],
+      "full": 478454,
+      "hand": 169344,
+      "selected": 144097
+    },
+    "fault-duplicate": {
+      "cases": 3,
+      "compile_us": 11219092,
+      "failed": [
+        "duplicate",
+        "strong::common"
+      ],
+      "full": 552277,
+      "hand": 202437,
+      "selected": 208405
+    },
+    "fault-pending": {
+      "cases": 2,
+      "compile_us": 4375807,
+      "failed": [
+        "retire"
+      ],
+      "full": 736743,
+      "hand": 164802,
+      "selected": 189322
+    },
+    "fault-pressure": {
+      "cases": 6,
+      "compile_us": 11035450,
+      "failed": [
+        "pressure"
+      ],
+      "full": 657308,
+      "hand": 298796,
+      "selected": 295387
+    },
+    "fault-reuse": {
+      "cases": 1,
+      "compile_us": 4364561,
+      "failed": [
+        "early"
+      ],
+      "full": 681872,
+      "hand": 158206,
+      "selected": 175066
+    },
+    "fault-rollback": {
+      "cases": 3,
+      "compile_us": 14409755,
+      "failed": [
+        "rollback",
+        "strong::common"
+      ],
+      "full": 1106796,
+      "hand": 309747,
+      "selected": 439527
+    },
+    "method": {
+      "cases": 3,
+      "compile_us": 4278068,
+      "failed": [],
+      "full": 772837,
+      "hand": 202260,
+      "selected": 239626
+    },
+    "negative-controller": {
+      "cases": 3,
+      "compile_us": 14459820,
+      "failed": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "full": 339459,
+      "hand": 105551,
+      "selected": 115151
+    },
+    "negative-method": {
+      "cases": 3,
+      "compile_us": 5618546,
+      "failed": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "full": 290875,
+      "hand": 72328,
+      "selected": 76746
+    },
+    "negative-pool": {
+      "cases": 4,
+      "compile_us": 11935308,
+      "failed": [
+        "inbox",
+        "joined",
+        "pipeline",
+        "reuse"
+      ],
+      "full": 641418,
+      "hand": 170134,
+      "selected": 288368
+    },
+    "negative-queue": {
+      "cases": 4,
+      "compile_us": 10170776,
+      "failed": [
+        "fifo_order",
+        "inbox",
+        "joined",
+        "pipeline"
+      ],
+      "full": 41138973,
+      "hand": 317294,
+      "selected": 416906
+    },
+    "negative-queue pool": {
+      "cases": 5,
+      "compile_us": 2305541,
+      "failed": [
+        "inbox",
+        "joined"
+      ],
+      "full": 314968,
+      "hand": 115143,
+      "selected": 119778
+    },
+    "negative-wire": {
+      "cases": 2,
+      "compile_us": 4466235,
+      "failed": [
+        "joined",
+        "protocol"
+      ],
+      "full": 284428,
+      "hand": 112104,
+      "selected": 94020
+    },
+    "pool": {
+      "cases": 4,
+      "compile_us": 4534473,
+      "failed": [],
+      "full": 817718,
+      "hand": 501006,
+      "selected": 349289
+    },
+    "queue": {
+      "cases": 4,
+      "compile_us": 3397586,
+      "failed": [],
+      "full": 623938,
+      "hand": 159975,
+      "selected": 116518
+    },
+    "queue pool": {
+      "cases": 5,
+      "compile_us": 3971835,
+      "failed": [],
+      "full": 591135,
+      "hand": 146648,
+      "selected": 213101
+    },
+    "wire": {
+      "cases": 2,
+      "compile_us": 6592252,
+      "failed": [],
+      "full": 967008,
+      "hand": 330502,
+      "selected": 423930
+    }
+  },
+  "target": {
+    "arm/controller": {
+      "after": [
+        5958,
+        16,
+        40,
+        420
+      ],
+      "before": [
+        3873,
+        16,
+        40,
+        296
+      ],
+      "delta": [
+        2085,
+        0,
+        0,
+        124
+      ]
+    },
+    "arm/method": {
+      "after": [
+        3088,
+        8,
+        40,
+        224
+      ],
+      "before": [
+        3873,
+        16,
+        40,
+        296
+      ],
+      "delta": [
+        -785,
+        -8,
+        0,
+        -72
+      ]
+    },
+    "arm/pool": {
+      "after": [
+        3777,
+        16,
+        40,
+        296
+      ],
+      "before": [
+        3873,
+        16,
+        40,
+        296
+      ],
+      "delta": [
+        -96,
+        0,
+        0,
+        0
+      ]
+    },
+    "arm/queue": {
+      "after": [
+        3707,
+        16,
+        40,
+        296
+      ],
+      "before": [
+        3873,
+        16,
+        40,
+        296
+      ],
+      "delta": [
+        -166,
+        0,
+        0,
+        0
+      ]
+    },
+    "arm/queue pool": {
+      "after": [
+        3593,
+        16,
+        40,
+        296
+      ],
+      "before": [
+        3873,
+        16,
+        40,
+        296
+      ],
+      "delta": [
+        -280,
+        0,
+        0,
+        0
+      ]
+    },
+    "arm/wire": {
+      "after": [
+        2764,
+        64,
+        96,
+        136
+      ],
+      "before": [
+        2758,
+        64,
+        96,
+        136
+      ],
+      "delta": [
+        6,
+        0,
+        0,
+        0
+      ]
+    },
+    "ia32/controller": {
+      "after": [
+        14990,
+        37654,
+        "",
+        ""
+      ],
+      "before": [
+        6916,
+        29572,
+        "",
+        ""
+      ],
+      "delta": [
+        8074,
+        8082,
+        null,
+        null
+      ]
+    },
+    "ia32/method": {
+      "after": [
+        5476,
+        28128,
+        "",
+        ""
+      ],
+      "before": [
+        6916,
+        29572,
+        "",
+        ""
+      ],
+      "delta": [
+        -1440,
+        -1444,
+        null,
+        null
+      ]
+    },
+    "ia32/pool": {
+      "after": [
+        6756,
+        29412,
+        "",
+        ""
+      ],
+      "before": [
+        6916,
+        29572,
+        "",
+        ""
+      ],
+      "delta": [
+        -160,
+        -160,
+        null,
+        null
+      ]
+    },
+    "ia32/queue": {
+      "after": [
+        6676,
+        29332,
+        "",
+        ""
+      ],
+      "before": [
+        6916,
+        29572,
+        "",
+        ""
+      ],
+      "delta": [
+        -240,
+        -240,
+        null,
+        null
+      ]
+    },
+    "ia32/queue pool": {
+      "after": [
+        6532,
+        29188,
+        "",
+        ""
+      ],
+      "before": [
+        6916,
+        29572,
+        "",
+        ""
+      ],
+      "delta": [
+        -384,
+        -384,
+        null,
+        null
+      ]
+    },
+    "ia32/wire": {
+      "after": [
+        4747,
+        27463,
+        "",
+        ""
+      ],
+      "before": [
+        4715,
+        27431,
+        "",
+        ""
+      ],
+      "delta": [
+        32,
+        32,
+        null,
+        null
+      ]
+    }
+  }
+}

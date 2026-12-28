@@ -15,15 +15,15 @@ pub fn run_with<R: Bindings, Q: Queue<Job>, B: Pool, C: Tasks, S: Stage<C>>() ->
     let mut input = Inbox::<R, Q, B>::default();
     let mut storage = S::Storage::default();
     let mut stage = S::bind(&mut storage);
-    input.bind(Id(1), 1).unwrap();
+    assert!(input.bind(Id(1), 1).is_ok());
     for sample in [17, 25] {
-        input.post(Id(1), sample).unwrap();
+        assert!(input.post(Id(1), sample).is_ok());
     }
     let mut sum = 0;
     while let Some((handler, value)) = input.receive() {
-        assert_eq!(handler, 1);
+        assert!(matches!(handler, 1));
         sum += stage.process(value);
     }
-    input.remove(Id(1)).unwrap();
+    assert!(input.remove(Id(1)).is_ok());
     sum
 }

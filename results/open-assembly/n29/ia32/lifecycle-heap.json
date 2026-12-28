@@ -1,0 +1,28 @@
+{
+  "arch": "ia32",
+  "role": "lifecycle",
+  "case": "heap",
+  "result": "plan",
+  "evidence": "N4/N6",
+  "key": "native/ia32/heap",
+  "digest": "94b4754856e752668f11db36db676506c48faf42a689207c661c0fa8861507fc",
+  "features": [
+    "bounded-sparse"
+  ],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "50ce88cbdd0cb742fcc4c647599b85712111b12c097a5b1f2b9824bd8efb8757",
+  "frames": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+    17518,
+    52770,
+    "",
+    ""
+  ],
+  "sections": {
+    ".text": 13489,
+    ".rodata": 3969,
+    ".data": 60,
+    ".bss": 35240
+  }
+}

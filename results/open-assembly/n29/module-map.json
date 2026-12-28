@@ -1,0 +1,687 @@
+{
+  "anchors": {
+    "channel": [
+      "src/contracts/transfer.rs",
+      "pub fn give_back(&mut self, loan: Stopped<'a, N>)"
+    ],
+    "endpoint": [
+      "src/services/interaction.rs",
+      "pub fn begin(&mut self, client: u8, ticks: u16)"
+    ],
+    "session": [
+      "components/control/src/lib.rs",
+      "impl<const N: usize> Session for ClosedSession<N>"
+    ],
+    "stage": [
+      "src/system/modules.rs",
+      "impl<C: Tasks> Step for Inline<C>"
+    ]
+  },
+  "mapping": {
+    "arm/actuator": {
+      "alternative": [
+        "apps/actuator/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "src/contracts/identity.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ],
+      "positive": [
+        "apps/actuator/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "src/contracts/identity.rs",
+        "src/scheduling/events.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ]
+    },
+    "arm/edge": {
+      "alternative": [
+        "apps/edge/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/control/src/lib.rs",
+        "examples/n15/edge/system.rs",
+        "src/contracts/request.rs",
+        "src/contracts/tickets.rs",
+        "src/contracts/transfer.rs",
+        "src/services/wire.rs",
+        "systems/staging/src/lib.rs"
+      ],
+      "positive": [
+        "apps/edge/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/control/src/lib.rs",
+        "examples/n15/edge/system.rs",
+        "src/contracts/request.rs",
+        "src/contracts/tickets.rs",
+        "src/contracts/transfer.rs",
+        "src/services/wire.rs",
+        "src/system/modules.rs"
+      ]
+    },
+    "arm/edge-closed": {
+      "evidence": "prune-arm.json",
+      "excluded": [
+        "WithQueue",
+        "Lane"
+      ],
+      "kept": [
+        "ClosedSession",
+        "Session.try_consume"
+      ]
+    },
+    "arm/gateway": {
+      "alternative": [
+        "apps/gateway/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/gateway/system.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/node.rs"
+      ],
+      "positive": [
+        "apps/gateway/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/gateway/system.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/node.rs"
+      ]
+    },
+    "arm/lifecycle": {
+      "alternative": [
+        "apps/lifecycle/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/bounded.rs",
+        "components/resource-guards/src/guards.rs",
+        "src/scheduling/scheduler.rs",
+        "src/scheduling/scheduler/assembly.rs",
+        "src/storage/memory.rs",
+        "src/tasks/attributes.rs",
+        "src/tasks/controller.rs",
+        "src/tasks/task.rs",
+        "systems/common/assembly.rs",
+        "systems/common/node.rs",
+        "systems/lifecycle/src/app.rs"
+      ],
+      "positive": [
+        "apps/lifecycle/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/resource-guards/src/guards.rs",
+        "src/scheduling/scheduler.rs",
+        "src/scheduling/scheduler/assembly.rs",
+        "src/storage/memory.rs",
+        "src/tasks/attributes.rs",
+        "src/tasks/controller.rs",
+        "src/tasks/task.rs",
+        "systems/common/assembly.rs",
+        "systems/common/node.rs",
+        "systems/lifecycle/src/app.rs"
+      ]
+    },
+    "arm/mixed-central": {
+      "evidence": "relations/arm.json",
+      "excluded": [
+        "channel"
+      ],
+      "kept": [
+        "endpoint",
+        "stage",
+        "session",
+        "Q+ pool and gate"
+      ]
+    },
+    "arm/mixed-debug": {
+      "evidence": "relations/arm.json",
+      "excluded": [],
+      "kept": [
+        "endpoint",
+        "stage",
+        "session",
+        "channel"
+      ]
+    },
+    "arm/mixed-direct": {
+      "evidence": "relations/arm.json",
+      "excluded": [
+        "endpoint"
+      ],
+      "kept": [
+        "stage",
+        "session",
+        "channel"
+      ]
+    },
+    "arm/mixed-full": {
+      "evidence": "relations/arm.json",
+      "excluded": [],
+      "kept": [
+        "endpoint",
+        "stage",
+        "session",
+        "channel"
+      ]
+    },
+    "arm/mixed-local": {
+      "evidence": "relations/arm.json",
+      "excluded": [
+        "session"
+      ],
+      "kept": [
+        "endpoint",
+        "stage",
+        "channel"
+      ]
+    },
+    "arm/mixed-nostage": {
+      "evidence": "relations/arm.json",
+      "excluded": [
+        "stage"
+      ],
+      "kept": [
+        "endpoint",
+        "session",
+        "channel"
+      ]
+    },
+    "arm/mixed-plain": {
+      "evidence": "relations/arm.json",
+      "excluded": [
+        "channel"
+      ],
+      "kept": [
+        "endpoint",
+        "stage",
+        "session"
+      ]
+    },
+    "arm/monitor": {
+      "alternative": [
+        "apps/monitor/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "src/contracts/identity.rs",
+        "src/scheduling/events.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ],
+      "positive": [
+        "apps/monitor/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "src/contracts/identity.rs",
+        "src/scheduling/events.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ]
+    },
+    "arm/pipeline": {
+      "alternative": [
+        "apps/pipeline/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/pipeline/system.rs",
+        "src/contracts/request.rs",
+        "src/contracts/tickets.rs",
+        "src/contracts/transfer.rs",
+        "src/scheduling/events.rs",
+        "src/scheduling/scheduler.rs",
+        "src/scheduling/scheduler/assembly.rs",
+        "src/services/wire.rs",
+        "src/storage/memory.rs",
+        "src/system/modules.rs",
+        "src/tasks/controller.rs",
+        "systems/common/assembly.rs",
+        "systems/common/jobs.rs",
+        "systems/common/node.rs"
+      ],
+      "positive": [
+        "apps/pipeline/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/fifo/src/lib.rs",
+        "components/fixed/src/lib.rs",
+        "components/pool/src/lib.rs",
+        "components/scan/src/lib.rs",
+        "components/table/src/lib.rs",
+        "examples/n15/pipeline/system.rs",
+        "src/contracts/request.rs",
+        "src/contracts/tickets.rs",
+        "src/contracts/transfer.rs",
+        "src/services/wire.rs",
+        "src/system/modules.rs",
+        "systems/common/assembly.rs",
+        "systems/common/jobs.rs",
+        "systems/common/node.rs"
+      ]
+    },
+    "arm/pipeline-inline": {
+      "evidence": "cut-arm.json",
+      "excluded": [
+        "Sampler.start",
+        "Sampler.write",
+        "Sampler.stop",
+        "Sampler.release",
+        "Sampler.signal",
+        "Sampler.dispatch"
+      ],
+      "kept": [
+        "Inbox",
+        "Tasks",
+        "Step"
+      ]
+    },
+    "arm/sampler": {
+      "alternative": [
+        "apps/sampler/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/sampler/system.rs",
+        "src/contracts/request.rs",
+        "src/services/interaction.rs",
+        "src/services/wire.rs",
+        "systems/common/session.rs",
+        "systems/staging/src/lib.rs"
+      ],
+      "positive": [
+        "apps/sampler/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/sampler/system.rs",
+        "src/contracts/request.rs",
+        "src/services/interaction.rs",
+        "src/services/wire.rs",
+        "src/system/modules.rs",
+        "systems/common/session.rs"
+      ]
+    },
+    "arm/thermal": {
+      "positive": [
+        "apps/thermal/src/lib.rs",
+        "assembly/arm.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/urgent/src/lib.rs",
+        "src/contracts/identity.rs",
+        "src/services/wire.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ]
+    },
+    "ia32/actuator": {
+      "alternative": [
+        "apps/actuator/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/identity.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ],
+      "positive": [
+        "apps/actuator/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/identity.rs",
+        "src/scheduling/events.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ]
+    },
+    "ia32/edge": {
+      "alternative": [
+        "apps/edge/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/control/src/lib.rs",
+        "examples/n15/edge/system.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/request.rs",
+        "src/contracts/tickets.rs",
+        "src/contracts/transfer.rs",
+        "src/services/wire.rs",
+        "systems/staging/src/lib.rs"
+      ],
+      "positive": [
+        "apps/edge/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/control/src/lib.rs",
+        "examples/n15/edge/system.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/request.rs",
+        "src/contracts/tickets.rs",
+        "src/contracts/transfer.rs",
+        "src/services/wire.rs",
+        "src/system/modules.rs"
+      ]
+    },
+    "ia32/edge-closed": {
+      "evidence": "prune-ia32.json",
+      "excluded": [
+        "WithQueue",
+        "Lane"
+      ],
+      "kept": [
+        "ClosedSession",
+        "Session.try_consume"
+      ]
+    },
+    "ia32/gateway": {
+      "alternative": [
+        "apps/gateway/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/gateway/system.rs",
+        "platforms/ia32/pc.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/node.rs"
+      ],
+      "positive": [
+        "apps/gateway/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/gateway/system.rs",
+        "platforms/ia32/pc.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/node.rs"
+      ]
+    },
+    "ia32/lifecycle": {
+      "alternative": [
+        "apps/lifecycle/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/bounded.rs",
+        "components/resource-guards/src/guards.rs",
+        "platforms/ia32/pc.rs",
+        "src/scheduling/scheduler.rs",
+        "src/scheduling/scheduler/assembly.rs",
+        "src/storage/memory.rs",
+        "src/tasks/attributes.rs",
+        "src/tasks/controller.rs",
+        "src/tasks/task.rs",
+        "systems/common/assembly.rs",
+        "systems/common/node.rs",
+        "systems/lifecycle/src/app.rs"
+      ],
+      "positive": [
+        "apps/lifecycle/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/resource-guards/src/guards.rs",
+        "platforms/ia32/pc.rs",
+        "src/scheduling/scheduler.rs",
+        "src/scheduling/scheduler/assembly.rs",
+        "src/storage/memory.rs",
+        "src/tasks/attributes.rs",
+        "src/tasks/controller.rs",
+        "src/tasks/task.rs",
+        "systems/common/assembly.rs",
+        "systems/common/node.rs",
+        "systems/lifecycle/src/app.rs"
+      ]
+    },
+    "ia32/mixed-central": {
+      "evidence": "relations/ia32.json",
+      "excluded": [
+        "channel"
+      ],
+      "kept": [
+        "endpoint",
+        "stage",
+        "session",
+        "Q+ pool and gate"
+      ]
+    },
+    "ia32/mixed-debug": {
+      "evidence": "relations/ia32.json",
+      "excluded": [],
+      "kept": [
+        "endpoint",
+        "stage",
+        "session",
+        "channel"
+      ]
+    },
+    "ia32/mixed-direct": {
+      "evidence": "relations/ia32.json",
+      "excluded": [
+        "endpoint"
+      ],
+      "kept": [
+        "stage",
+        "session",
+        "channel"
+      ]
+    },
+    "ia32/mixed-full": {
+      "evidence": "relations/ia32.json",
+      "excluded": [],
+      "kept": [
+        "endpoint",
+        "stage",
+        "session",
+        "channel"
+      ]
+    },
+    "ia32/mixed-local": {
+      "evidence": "relations/ia32.json",
+      "excluded": [
+        "session"
+      ],
+      "kept": [
+        "endpoint",
+        "stage",
+        "channel"
+      ]
+    },
+    "ia32/mixed-nostage": {
+      "evidence": "relations/ia32.json",
+      "excluded": [
+        "stage"
+      ],
+      "kept": [
+        "endpoint",
+        "session",
+        "channel"
+      ]
+    },
+    "ia32/mixed-plain": {
+      "evidence": "relations/ia32.json",
+      "excluded": [
+        "channel"
+      ],
+      "kept": [
+        "endpoint",
+        "stage",
+        "session"
+      ]
+    },
+    "ia32/monitor": {
+      "alternative": [
+        "apps/monitor/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/identity.rs",
+        "src/scheduling/events.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ],
+      "positive": [
+        "apps/monitor/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/identity.rs",
+        "src/scheduling/events.rs",
+        "src/services/wire.rs",
+        "src/system/kernel.rs",
+        "src/system/runtime.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ]
+    },
+    "ia32/pipeline": {
+      "alternative": [
+        "apps/pipeline/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/pipeline/system.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/request.rs",
+        "src/contracts/tickets.rs",
+        "src/contracts/transfer.rs",
+        "src/scheduling/events.rs",
+        "src/scheduling/scheduler.rs",
+        "src/scheduling/scheduler/assembly.rs",
+        "src/storage/memory.rs",
+        "src/system/modules.rs",
+        "src/tasks/controller.rs",
+        "systems/common/assembly.rs",
+        "systems/common/jobs.rs",
+        "systems/common/node.rs"
+      ],
+      "positive": [
+        "apps/pipeline/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/fifo/src/lib.rs",
+        "components/fixed/src/lib.rs",
+        "components/pool/src/lib.rs",
+        "components/scan/src/lib.rs",
+        "components/table/src/lib.rs",
+        "examples/n15/pipeline/system.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/request.rs",
+        "src/contracts/tickets.rs",
+        "src/contracts/transfer.rs",
+        "src/system/modules.rs",
+        "systems/common/assembly.rs",
+        "systems/common/jobs.rs",
+        "systems/common/node.rs"
+      ]
+    },
+    "ia32/pipeline-inline": {
+      "evidence": "cut-ia32.json",
+      "excluded": [
+        "Sampler.start",
+        "Sampler.write",
+        "Sampler.stop",
+        "Sampler.release",
+        "Sampler.signal",
+        "Sampler.dispatch"
+      ],
+      "kept": [
+        "Inbox",
+        "Tasks",
+        "Step"
+      ]
+    },
+    "ia32/sampler": {
+      "alternative": [
+        "apps/sampler/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/sampler/system.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/request.rs",
+        "src/services/interaction.rs",
+        "src/services/wire.rs",
+        "systems/common/session.rs",
+        "systems/staging/src/lib.rs"
+      ],
+      "positive": [
+        "apps/sampler/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "examples/n15/sampler/system.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/request.rs",
+        "src/services/interaction.rs",
+        "src/services/wire.rs",
+        "src/system/modules.rs",
+        "systems/common/session.rs"
+      ]
+    },
+    "ia32/thermal": {
+      "positive": [
+        "apps/thermal/src/lib.rs",
+        "assembly/ia32.rs",
+        "assembly/port.rs",
+        "assembly/src/lib.rs",
+        "components/urgent/src/lib.rs",
+        "platforms/ia32/pc.rs",
+        "src/contracts/identity.rs",
+        "src/services/wire.rs",
+        "systems/common/events.rs",
+        "systems/common/node.rs"
+      ]
+    }
+  }
+}

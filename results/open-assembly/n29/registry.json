@@ -1,0 +1,311 @@
+{
+  "edges": {
+    "conflict": [
+      "d"
+    ],
+    "duplicate": [
+      "session"
+    ],
+    "early": [
+      "machine"
+    ],
+    "fifo_order": [
+      "queue"
+    ],
+    "foreign": [
+      "transfer"
+    ],
+    "inbox": [
+      "pool",
+      "queue"
+    ],
+    "joined": [
+      "controller",
+      "method",
+      "pool",
+      "queue",
+      "transfer",
+      "wire"
+    ],
+    "pipeline": [
+      "controller",
+      "method",
+      "pool",
+      "queue",
+      "transfer"
+    ],
+    "pressure": [
+      "transfer"
+    ],
+    "protocol": [
+      "wire"
+    ],
+    "retire": [
+      "d"
+    ],
+    "reuse": [
+      "pool"
+    ],
+    "rollback": [
+      "session"
+    ],
+    "stage": [
+      "controller",
+      "method",
+      "transfer"
+    ],
+    "strong::common": [
+      "session",
+      "transfer"
+    ],
+    "strong::reconnect": [
+      "epoch"
+    ]
+  },
+  "inputs": {
+    "overlays": {
+      "baseline": [
+        "tools/n28/lab/src/lib.rs",
+        [],
+        []
+      ],
+      "controller": [
+        "tools/n28/lab/src/lib.rs",
+        [
+          [
+            "fixed::Fixed<scan::Scan>",
+            "tinkertoy_rs::modules::Dynamic<scan::Scan>"
+          ]
+        ],
+        [
+          "controller"
+        ]
+      ],
+      "fault-alias": [
+        "tools/n28/lab/src/model/d.rs",
+        [
+          [
+            "r.put(i, ready",
+            "r.put(0, ready"
+          ]
+        ],
+        [
+          "d"
+        ]
+      ],
+      "fault-domain": [
+        "src/contracts/transfer.rs",
+        [
+          [
+            "self.active.as_ref().map(|p| p.id) != Some(loan.0)",
+            "self.active.is_none()"
+          ]
+        ],
+        [
+          "transfer"
+        ]
+      ],
+      "fault-duplicate": [
+        "components/control/src/lib.rs",
+        [
+          [
+            "let staged = stage(value)?;\n        slot.id = 0;",
+            "let staged = stage(value)?;"
+          ]
+        ],
+        [
+          "session"
+        ]
+      ],
+      "fault-pending": [
+        "tools/n28/lab/src/model/d.rs",
+        [
+          [
+            "(r.get(i) == 0).then_some",
+            "true.then_some"
+          ]
+        ],
+        [
+          "d"
+        ]
+      ],
+      "fault-pressure": [
+        "src/contracts/transfer.rs",
+        [
+          [
+            "return Notice::Backpressure;",
+            "return Notice::Queued;"
+          ]
+        ],
+        [
+          "transfer"
+        ]
+      ],
+      "fault-reuse": [
+        "tools/n28/lab/src/model/mod.rs",
+        [
+          [
+            "(8, 3) if v == 48 + g",
+            "(8, 1 | 3) if v & 7 == g"
+          ]
+        ],
+        [
+          "machine"
+        ]
+      ],
+      "fault-rollback": [
+        "components/control/src/lib.rs",
+        [
+          [
+            "let staged = stage(value)?;\n        slot.id = 0;",
+            "slot.id = 0;\n        let staged = stage(value)?;"
+          ]
+        ],
+        [
+          "session"
+        ]
+      ],
+      "method": [
+        "tools/n28/lab/src/lib.rs",
+        [
+          [
+            "modules::ChannelStage",
+            "modules::InlineStage"
+          ]
+        ],
+        [
+          "method"
+        ]
+      ],
+      "pool": [
+        "tools/n28/lab/src/lib.rs",
+        [
+          [
+            "pool::Bitmap<2>",
+            "tinkertoy_rs::modules::Slots"
+          ]
+        ],
+        [
+          "pool"
+        ]
+      ],
+      "queue": [
+        "tools/n28/lab/src/lib.rs",
+        [
+          [
+            "fifo::Circular<u8, 2>",
+            "tinkertoy_rs::request::Shift<u8>"
+          ],
+          [
+            "fifo::Circular<Job, 2>",
+            "tinkertoy_rs::request::Shift<Job>"
+          ]
+        ],
+        [
+          "queue"
+        ]
+      ],
+      "queue pool": [
+        "tools/n28/lab/src/lib.rs",
+        [
+          [
+            "fifo::Circular<u8, 2>",
+            "tinkertoy_rs::request::Shift<u8>"
+          ],
+          [
+            "fifo::Circular<Job, 2>",
+            "tinkertoy_rs::request::Shift<Job>"
+          ],
+          [
+            "pool::Bitmap<2>",
+            "tinkertoy_rs::modules::Slots"
+          ]
+        ],
+        [
+          "pool",
+          "queue"
+        ]
+      ],
+      "wire": [
+        "tools/n28/lab/src/lib.rs",
+        [
+          [
+            "type Wire = Tagged;",
+            "type Wire = tinkertoy_rs::transfer::OneShot;"
+          ],
+          [
+            "type Peer = CleanSession;",
+            "type Peer = tinkertoy_rs::interaction::SingleTerminal;"
+          ],
+          [
+            "const REPLY: u16 = 1;",
+            "const REPLY: u16 = 0;"
+          ]
+        ],
+        [
+          "wire"
+        ]
+      ]
+    },
+    "registry": "controller d epoch machine method pool queue session transfer wire\nconflict d\nduplicate session\nearly machine\nfifo_order queue\nforeign transfer\ninbox fifo_order reuse\njoined pipeline protocol\npipeline inbox stage\npressure transfer\nprotocol wire\nretire d\nreuse pool\nrollback session\nstage controller method transfer\nstrong::common session transfer\nstrong::reconnect epoch\n",
+    "rust": "rustc 1.82.0 (f6e511eec 2024-10-15)\nbinary: rustc\ncommit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14\ncommit-date: 2024-10-15\nhost: x86_64-pc-windows-msvc\nrelease: 1.82.0\nLLVM version: 19.1.1\n",
+    "sources": {
+      "Cargo.toml": "af1158f840ae9a54179bf0414feea558775f44708239796ab0fe6e04a08cf76f",
+      "apps/pipeline/Cargo.toml": "2114cdeed83caa5b93e582fbd28c9260a0a31e6c0d4114be37762355b8aa0856",
+      "apps/pipeline/src/lib.rs": "b408db4e930e72b067bce914123b540ac9062f4c1a0fc1a8499564fbb95ed57f",
+      "apps/pipeline/system.toml": "03c9bd861007053a665ab4a5218e108ac11d408719fa6d4ffe963c0cd0970cdb",
+      "components/control/Cargo.toml": "a65224bf773270f6ff5f17926c6a427dc372d4bb32399f50522fec98e4901705",
+      "components/control/src/lib.rs": "72396061b0a07954b2edc4e06770919970b228811a4592e6f7a77ced03d1d21f",
+      "components/fifo/Cargo.toml": "e3d800107959e58611216c76bb7c5aa7e599d80a54ad0d8c416cb86745afa03a",
+      "components/fifo/src/lib.rs": "5137422389aee56f9ebe777c12a9e3a044012710abbe6a4b96364b3fba28537a",
+      "components/fixed/Cargo.toml": "1503978b986941305930ecc4a4bc7154f04b1e186b7f7f5c3004d5d9c3aa9cd6",
+      "components/fixed/src/lib.rs": "0c2ddcedddecfee1830eba76ae2d45a2d6f47703293302d5aa42a8ab58d51f0d",
+      "components/pool/Cargo.toml": "2005f34184c0cd70468cccb7342cbc5e816ab8ace9d81cab5a5c25ec282e20c9",
+      "components/pool/src/lib.rs": "70b233caaa355845ad37ad0fd51517d02dbf16c46f97c9aedeb4847ae7453d48",
+      "components/scan/Cargo.toml": "60052cd23cd58362f70f6b371d2f243d0274ccaeac104c9309d3abefc96dab7e",
+      "components/scan/src/lib.rs": "a3a31340afe84380791cfce45676cc0bc3442628abddffe6903a6326e53ee55e",
+      "components/table/Cargo.toml": "d1b582d9335f0bc6c9884f269316c36a1afb7595ab63d0e99f6158a68ff38ce3",
+      "components/table/src/lib.rs": "795e8adbf28e61c1765882376dd69d65c85282d39a4561875998da93eebe975f",
+      "host/contract-check/src/graph.rs": "8c7b5090c3f7f23c94eef2b241e69fa4c22b9fcf9dee2387389ab6cea61c869b",
+      "src/contracts/Cargo.toml": "c99101f99cc2e2a42d0a68997d303e5ef4bad7b41a197cb3264aacee30d64eaf",
+      "src/contracts/identity.rs": "880654c429e8a288b9b882ec46993751f5f412ce898197b727b6b79213820d80",
+      "src/contracts/lib.rs": "ddd3faab1d1393812b4115b9611dfb698357fc073dfc59acdf82e30cbb886d32",
+      "src/contracts/request.rs": "3b66e210c00cda828cea7c81497c8cf404ef723130dd908417b605a8e65943d8",
+      "src/contracts/tickets.rs": "27df9b2ccc3a28f449a09222d542f21dfc7e87eb6831691a0581ec2b9a33e29b",
+      "src/contracts/transfer.rs": "94e6f5c82af0cc944e2520abb9bba59f6e9949c652b65c529e12f988eedf2400",
+      "src/interfaces/Cargo.toml": "cf09b00a07307da800029db297aca9883704fc679077aa4223cd8ee0088c603a",
+      "src/interfaces/lib.rs": "5f5891fd633a36a2117e14ce792a6e82683107704aff524f7514c466733173c1",
+      "src/interfaces/ports.rs": "5e1c8da6e2ecf092f132bc6b68ba9ff3a85b73f478d3d7737398d2938d0ee39a",
+      "src/lib.rs": "4f29739df96b98b02ccd2fb041f67dbee0ad06db152383beebc1de0249c53b0e",
+      "src/scheduling/events.rs": "0c7d2fc5ff1af92030bb00e223e1ed675757dfc586285e318413fafde7e22ee8",
+      "src/scheduling/scheduler.rs": "a28b1a0f1085484369eb35abc0276668037f3f4023779dae6afd7afdf07b3e41",
+      "src/scheduling/scheduler/assembly.rs": "aab57bd9ed5f21613596554473dab48d1e428b3f418bff6c824f1212bcc5dd5a",
+      "src/services/interaction.rs": "c6d7084725fa1c7f3b1eb59541a8f0b7bc68a0b6058d54f65ab12752bd8d10da",
+      "src/services/print.rs": "5f1b9dacc13026c8350f7515fad2fb2a392a5cd2f2ae076ccfacd50bbb563dbe",
+      "src/services/wire.rs": "e8ed22c6af4f6b555a6e1780fa57440f075dc3dd180af3bc4de3cdc75940525d",
+      "src/storage/heap.rs": "4a0c5325db29369c1f5b9afc1ff0c00cdef356985d4aa20eb02957f003b6eb60",
+      "src/storage/memory.rs": "a1abc8cd22db7c97787d5b4222380b8a26ebeae3bbbae41585a39c36e47cfa28",
+      "src/storage/overlay.rs": "0808e3e0af024b327722b35c20ebd601866aac952620cc2cdef75391a3add259",
+      "src/system/app.rs": "b01f535d09c00120cc7de778a47e42c43c5099cf57ceab3690034797518a959f",
+      "src/system/kernel.rs": "ea690771acb18e97b31ce1a0eef69ab724c89a5c210edb1a38b4818fe77cb34f",
+      "src/system/modules.rs": "6e3004c0da7061d6d51489efb23f9019d695255727f6bdafc883db204b2cb5a9",
+      "src/system/port.rs": "e3b475588a8a145e312098fa291f2742e11aa85892a6b4eea0c549c588890886",
+      "src/system/runtime.rs": "590f282dd3127e59efbee9fa97e519dc769940bbc95393cf71aa08958f222f9a",
+      "src/tasks/attributes.rs": "86c3790764f81503bd6302f1630e01629725685be1488e08b1438432d38734d9",
+      "src/tasks/controller.rs": "148b83953ee58eb6cb69886d8549e4ca3e0313533b0d59b249f591d34ae890e1",
+      "src/tasks/task.rs": "38bb32a7b8c5c62606f3ef973ec8cea3614e5e9a479d05e8a1c50b1d7ea9f260",
+      "tools/n28/graph.rs": "3f1f8e623206d90345153a7629883547a4c2726e2336b94d9ac5ccef0dd940dd",
+      "tools/n28/lab/Cargo.lock": "e9915de590006f500e605406776c12a245ac83ed3b6d9b6d231cf7c87d0e89e2",
+      "tools/n28/lab/Cargo.toml": "8b55677bbd1da7c3eb7bf3ca2a6cd5883fe2c11d7a0670ae74ffad6e7831acb1",
+      "tools/n28/lab/src/lib.rs": "7c29df7b3f1e6c5c64ef184595f9f8cb978e9e615896434037ee8b1350c75989",
+      "tools/n28/lab/src/strong.rs": "6b5876a9f0dd7e0f04e23e900202871fa3688a0de856c89b071847be02d07796",
+      "tools/resource-lab/src/host.rs": "8bf66ca1ef964bc67d25866e78e08b27ac99e87645f13dc8ffa491780b47e082",
+      "tools/resource-lab/src/main.rs": "043aed9a188f99fe761a5fcf02cbccf070acb0a25c4df42b65fda6aff0aa9ab1",
+      "tools/resource-lab/src/model.rs": "7fe3f01d21aaa6a167cf28052383d92beeb8c511343e1d6313b62864e35d7a60",
+      "tools/resource-lab/src/model/a.rs": "64849272002775cc6c375629b33f9ea333a7be2bebb3a11272ad7f766e2d241f",
+      "tools/resource-lab/src/model/b.rs": "71086a53e8b8c5dc98cf195758c7c81b07006820cad8a0f689529d73f2b574c3",
+      "tools/resource-lab/src/model/c.rs": "0fcc37f6fea1ff361b08006c0e96c8c9d13c9acec3724e0f00c3d11b97ec0cc5",
+      "tools/resource-lab/src/model/d.rs": "deef2ce0cb02b2381988432addb42cdb869c684c1f6782ed71ac0d319e50e7ee"
+    }
+  }
+}
