@@ -11,9 +11,7 @@ impl Policy<COUNT> for Driver {
     const TIMER: bool = true;
     const RX: bool = true;
     fn boot() -> Self {
-        fn require<P: wire::Compatible<W>, W>() {}
-        require::<wire::Peer, wire::Wire>();
-        Self::default()
+        Self::new(Link::connect::<wire::Peer>())
     }
     fn greet(base: u32, send: fn(&[u8])) {
         send(&tinkertoy_rs::wire::message(0, base))

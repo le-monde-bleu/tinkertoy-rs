@@ -159,3 +159,13 @@ ARM、IA-32 回归以及 Miri 通过。站点相关与新增底座测试 Host �
 下一步 N24 先用原实现验证窄接口。Pipeline 作业队列与 Edge 通知队列的 shift 不同义。保留现有默认路径，N26 再定位回退增量。
 
 [报告](N23.md) · [关系清单](../../results/open-assembly/n23/relations.csv) · [台账](INVARIANTS.md#n23-跨-module-资源保护基线) · [复核命令](../../tools/n23/README.md)
+
+## N24　统一组装接口与编译期约束
+
+从 N23 `37ef6fc3` 继续。见 [报告](N24.md)、[复现步骤](../../tools/n24/README.md)、[归档](../../results/open-assembly/n24/) 和 [安全不变量](INVARIANTS.md)。
+
+1. 保留四参数 Pipeline 配方，增加按实例绑定的 Stage 和 Step。Edge 命令循环只依赖 Session。Sampler 将对端声明与实际 Endpoint 构造绑定。默认仍用原完整协议。
+2. 仓库外双配方在 ARM 和 IA-32 均输出 2a2a。动态配置 ARM 任务水位达到 940/1024 B，默认示例改用固定控制器与 Scan 后为 392 B，动态配置继续测试。通过 12 个定因编译反例，包含下游特性合并。
+3. 重新审查两平台证据。47 组回归、234 次 Miri、222 个有效应用配置、16 个预期拒绝、112 次 Lifecycle 和 222 次裁剪扰动重建符合预期。记录后独立回放通过。
+4. 框架 8215 → 8277 行，分支、循环、cfg 与底座不变。Pipeline 默认 ARM 少 16 B，IA-32 文件量少 12 B，恢复断言长度可消除差异。Thermal 联合峰值有时序波动，已保留交替复测。
+5. N25 接入 Inline Stage，N26 接入 Closed Session。下游冲突试验只冻结开关语义，不代表生产轻量实现已交付。

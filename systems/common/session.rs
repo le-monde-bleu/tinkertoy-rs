@@ -1,7 +1,6 @@
 #![forbid(unsafe_code)]
 use crate::Link;
 use tinkertoy_rs::interaction::{Error, ResultKind};
-#[derive(Default)]
 pub(crate) struct State {
     link: Link,
     frame: [u8; 8],
@@ -14,6 +13,15 @@ fn packet(code: u8, id: u16, value: u8) -> u32 {
     u32::from_le_bytes([code, lo, hi, value])
 }
 impl State {
+    pub(crate) fn new(link: Link) -> Self {
+        Self {
+            link,
+            frame: [0; 8],
+            used: 0,
+            reply: 0,
+            read: 0,
+        }
+    }
     pub(crate) fn byte(&mut self, b: u8) {
         if self.used == 0 && b != 0xa5 {
             return;

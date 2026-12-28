@@ -256,3 +256,35 @@ impl<Q: Transport<()>, const L: u32, T: Tasks> Sampler<'_, Draining, Q, L, T> {
         self.port.drain()
     }
 }
+
+/// One synchronous value in, one owned result out. No completion handle escapes.
+pub trait Step {
+    fn process(&mut self, value: u8) -> u8;
+}
+
+/// Storage belongs to the caller. Each binding has its own state and task policy.
+pub trait Stage<C: Tasks> {
+    type Storage: Default;
+    fn bind(storage: &mut Self::Storage) -> impl Step;
+}
+
+/// Drive the original single-terminal channel to completion within one call.
+pub struct ChannelStage;
+impl<C: Tasks> Stage<C> for ChannelStage {
+    type Storage = [u8; 1];
+    fn bind(storage: &mut Self::Storage) -> impl Step {
+        Sampler::<crate::transfer::OneShot, crate::request::Ring<()>, { u32::MAX }, C>::new(storage)
+    }
+}
+impl<C: Tasks> Step
+    for Sampler<'_, crate::transfer::OneShot, crate::request::Ring<()>, { u32::MAX }, C>
+{
+    fn process(&mut self, value: u8) -> u8 {
+        self.start().unwrap();
+        assert!(self.write(value) && self.stop() && self.release());
+        assert!(self.signal() == Notice::Queued);
+        let mut sample = 0;
+        assert!(self.dispatch(|_, v| sample = v));
+        sample
+    }
+}

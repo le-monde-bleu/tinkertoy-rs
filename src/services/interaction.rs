@@ -210,3 +210,27 @@ impl Delivery {
         }
     }
 }
+
+/// Peer declarations describe the environment, not proof of physical shutdown.
+/// Only the three protocol pairs below can be selected by the assembly entry.
+pub struct CleanSession;
+pub struct SingleTerminal;
+pub struct OrderedBarrier;
+mod peer {
+    pub trait Sealed {}
+    impl Sealed for super::CleanSession {}
+    impl Sealed for super::SingleTerminal {}
+    impl Sealed for super::OrderedBarrier {}
+}
+pub trait Compatible<W: Protocol>: peer::Sealed {}
+impl Compatible<crate::transfer::Tagged> for CleanSession {}
+impl Compatible<crate::transfer::OneShot> for SingleTerminal {}
+impl Compatible<crate::transfer::Draining> for OrderedBarrier {}
+
+impl<P: Protocol, Q: Transport<Message>, const SHARED: bool, const B: usize>
+    Endpoint<P, Q, SHARED, B>
+{
+    pub fn connect<Peer: Compatible<P>>() -> Self {
+        Self::default()
+    }
+}

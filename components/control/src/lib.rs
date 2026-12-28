@@ -150,3 +150,18 @@ impl<'a, Q: Transport<Ticket>> WithQueue<'a, 2, Q> {
         }
     }
 }
+
+/// A serial command consumer sees values only. A refused stage leaves the result pending.
+pub trait Session {
+    fn command(&mut self, op: u8, id: u16, value: u8) -> bool;
+    fn try_consume<T>(&mut self, id: u16, stage: impl FnOnce(u8) -> Option<T>) -> Option<(u8, T)>;
+}
+
+impl<const N: usize, Q: Transport<Ticket>> Session for WithQueue<'_, N, Q> {
+    fn command(&mut self, op: u8, id: u16, value: u8) -> bool {
+        WithQueue::command(self, op, id, value)
+    }
+    fn try_consume<T>(&mut self, id: u16, stage: impl FnOnce(u8) -> Option<T>) -> Option<(u8, T)> {
+        WithQueue::try_consume(self, id, stage)
+    }
+}

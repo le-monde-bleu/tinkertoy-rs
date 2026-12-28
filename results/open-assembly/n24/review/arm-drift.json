@@ -1,0 +1,140 @@
+{
+  "hot": {
+    "exit": 0,
+    "report": "thumbv7m-none-eabi 97074a6eb13349a0dbb1776d09e069a7d9e57a84a9030bf3cd6a52c1014d010d 949ad6318741ed1a0069023ae269bb4f504256eaa8d366da4b2bb98694ee7d8c boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=omit:reviewed book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+    "binding": "\npub type Domain<B> = Machine<B, Linked<2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, Linked::default())\n    }\n}\n"
+  },
+  "edge": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 85a4144b85998e8ad659504bdd498d37a260ca9feb418b69c0950813ac1aa86c e75502c7ff8ecf30df2c55559d4ea4eecdb43a8e292c34b5ce8c0d9848625dbb boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "instance": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 16618ba97d42f36da3655cf5d3308c98805c117ffe4c31dcf229cf7b2c19645e 12d2378641e8825bde41e7c558dec1a2d12b64e5a2b122f5631f0d4cb6c9c0a2 boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "capacity": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 476c6f9f9bef19e1d0a6e257336661debc6371d87f22c24289218e395e865ad4 8dea77042cfba9dafdcefd4b79e41d8335b728d06811dd58ba1fa4797f671a86 boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "same_package": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 721905e44aa5bfba7ebf541c725186c747c9ee53785b81af3bd7c73662046882 55ca35535d483244d5643df5f772f9ec5b8b1006d85929742bdeb1b2e5b5777a boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "add": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 7875c0e7ad5105b6c21c7190bed5ddec3fa6a0ace61918da630ec620d1351510 ad7e7fb8191ff36e8f1922866294d17d94bdc88de2f00d0e230e7baf4c64e992 boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "remove": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 30be3dcf23f23dfaa1c5df3e8d536c6bd26a2e378beb2c492799eec7e1ac36f8 ed71d8cbb4059c9f1a658a6569a39cfc07a6aa4d34a9e76b09669619fb62ae4c boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "lock": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 94c840303f639bd4e9f297c96689568660282b1660932c05e017e33c0bc63d1c a1b9997d395e2d0922f030bd17ca2fc362c6f3626b3fedff9cc5f17f63fef809 boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "missing": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 97074a6eb13349a0dbb1776d09e069a7d9e57a84a9030bf3cd6a52c1014d010d 949ad6318741ed1a0069023ae269bb4f504256eaa8d366da4b2bb98694ee7d8c boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "duplicate": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 97074a6eb13349a0dbb1776d09e069a7d9e57a84a9030bf3cd6a52c1014d010d 949ad6318741ed1a0069023ae269bb4f504256eaa8d366da4b2bb98694ee7d8c boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "stale": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 97074a6eb13349a0dbb1776d09e069a7d9e57a84a9030bf3cd6a52c1014d010d 949ad6318741ed1a0069023ae269bb4f504256eaa8d366da4b2bb98694ee7d8c boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "other_target": [
+    {
+      "exit": 0,
+      "report": "thumbv7m-none-eabi 97074a6eb13349a0dbb1776d09e069a7d9e57a84a9030bf3cd6a52c1014d010d 949ad6318741ed1a0069023ae269bb4f504256eaa8d366da4b2bb98694ee7d8c boot/0:Multi->fresh/Linked<2,4>:fifo:rr:v1 ready=keep:unmatched book=keep:unproved frame=keep:port retire=keep:live delivery=keep:async",
+      "binding": "\npub type Domain<B> = Machine<B, tt_resource_guards::CheckedReady<Linked<2,4>,2,4>>;\nimpl<B: Book> Domain<B> {\n    pub fn new(book: B, limit: usize, _prototype: Linked<2,4>) -> Option<Self> {\n        Self::create(book, limit, tt_resource_guards::CheckedReady::new(Linked::default()))\n    }\n}\n"
+    },
+    {
+      "exit": 101,
+      "reason": "manual omission lacks proof"
+    }
+  ],
+  "manual,auto": {
+    "exit": 101,
+    "reason": "invalid mode"
+  },
+  "auto,ready": {
+    "exit": 101,
+    "reason": "unexpected manual set"
+  },
+  "cfg": {
+    "exit": 101,
+    "reason": "unexpected flags"
+  }
+}

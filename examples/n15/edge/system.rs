@@ -122,15 +122,20 @@ extern "C" fn alarm() -> ! {
     panic!()
 }
 
-fn run(mut io: Device) -> ! {
+fn run(io: Device) -> ! {
     let mut buffers = [[0u8; 1]; CLIENTS];
     // Construct the two disjoint lanes directly, without an intermediate array.
     #[cfg(not(feature = "one-client"))]
-    let mut sessions =
+    let sessions =
         control::WithQueue::<CLIENTS, Queue<tinkertoy_rs::identity::Ticket>>::pair(&mut buffers);
     #[cfg(not(not(feature = "one-client")))]
-    let mut sessions =
+    let sessions =
         control::WithQueue::<CLIENTS, Queue<tinkertoy_rs::identity::Ticket>>::new(&mut buffers);
+    serve(io, sessions)
+}
+
+#[inline(always)]
+fn serve(mut io: Device, mut sessions: impl control::Session) -> ! {
     let mut pool = Slots::default();
     let mut waiting = None;
     let mut protected = false;

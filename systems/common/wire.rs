@@ -4,13 +4,7 @@
 #![allow(dead_code)]
 use tinkertoy_rs::transfer::{Draining, OneShot, Tagged};
 
-pub trait Compatible<W> {}
-pub struct CleanSession;
-pub struct SingleTerminal;
-pub struct OrderedBarrier;
-impl Compatible<Tagged> for CleanSession {}
-impl Compatible<OneShot> for SingleTerminal {}
-impl Compatible<Draining> for OrderedBarrier {}
+use tinkertoy_rs::interaction::{CleanSession, OrderedBarrier, SingleTerminal};
 
 #[cfg(all(feature = "single-peer", feature = "drain-peer"))]
 compile_error!("conflicting peer declarations");
