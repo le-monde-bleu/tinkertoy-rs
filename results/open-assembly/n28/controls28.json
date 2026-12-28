@@ -1,0 +1,106 @@
+{
+  "ad": [
+    "a-full 61 5 6 1355 8 16 144 2525 25179 1172 1668",
+    "b-full 31 8 6 1335 8 16 144 2461 25115 1152 1810",
+    "c-full 52 8 6 1395 8 16 144 2557 25211 1212 1678",
+    "d-full 59 11 6 1393 8 16 144 2513 25167 1210 1613",
+    "a-swap 61 5 6 1367 8 16 144 2477 25131 1184 1639",
+    "b-swap 31 8 6 1379 8 16 144 2493 25147 1196 1830",
+    "c-swap 52 8 6 1391 8 16 144 2557 25211 1208 1636",
+    "d-swap 59 11 6 1413 8 16 144 2513 25167 1230 1547",
+    "a-small 61 5 2 1089 8 16 136 2073 24719 906 349",
+    "b-small 31 8 2 1089 8 16 136 2073 24719 906 349",
+    "c-small 52 8 2 1089 8 16 136 2073 24719 906 349",
+    "d-small 59 11 2 1089 8 16 136 2073 24719 906 349"
+  ],
+  "host-a": [
+    "test conflict ... ok",
+    "test early ... ok",
+    "test retire ... ok",
+    "test strong::common ... host bytes Q+=12 Closed=10 Queue+buffer=137",
+    "ok",
+    "test strong::reconnect ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.04s"
+  ],
+  "host-b": [
+    "test conflict ... ok",
+    "test early ... ok",
+    "test retire ... ok",
+    "test strong::common ... host bytes Q+=12 Closed=10 Queue+buffer=137",
+    "ok",
+    "test strong::reconnect ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.06s"
+  ],
+  "host-c": [
+    "test conflict ... ok",
+    "test early ... ok",
+    "test retire ... ok",
+    "test strong::common ... host bytes Q+=12 Closed=10 Queue+buffer=137",
+    "ok",
+    "test strong::reconnect ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.05s"
+  ],
+  "host-central": [
+    "test cancel ... ok",
+    "test stale ... ok",
+    "test stress ... ok",
+    "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+  ],
+  "host-d": [
+    "test conflict ... ok",
+    "test early ... ok",
+    "test retire ... ok",
+    "test strong::common ... host bytes Q+=12 Closed=10 Queue+buffer=137",
+    "ok",
+    "test strong::reconnect ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.03s"
+  ],
+  "late": [
+    "E0382"
+  ],
+  "miri-a": [
+    "test conflict ... ok",
+    "test early ... ok",
+    "test retire ... ok",
+    "test strong::common ... host bytes Q+=12 Closed=10 Queue+buffer=137",
+    "ok",
+    "test strong::reconnect ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 1.01s"
+  ],
+  "miri-b": [
+    "test conflict ... ok",
+    "test early ... ok",
+    "test retire ... ok",
+    "test strong::common ... host bytes Q+=12 Closed=10 Queue+buffer=137",
+    "ok",
+    "test strong::reconnect ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.95s"
+  ],
+  "miri-c": [
+    "test conflict ... ok",
+    "test early ... ok",
+    "test retire ... ok",
+    "test strong::common ... host bytes Q+=12 Closed=10 Queue+buffer=137",
+    "ok",
+    "test strong::reconnect ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.95s"
+  ],
+  "miri-central": [
+    "test cancel ... ok",
+    "test stale ... ok",
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s"
+  ],
+  "miri-d": [
+    "test conflict ... ok",
+    "test early ... ok",
+    "test retire ... ok",
+    "test strong::common ... host bytes Q+=12 Closed=10 Queue+buffer=137",
+    "ok",
+    "test strong::reconnect ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.99s"
+  ],
+  "ok": [],
+  "unstopped": [
+    "E0308"
+  ]
+}

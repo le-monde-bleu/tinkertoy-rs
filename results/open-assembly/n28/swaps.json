@@ -1,0 +1,1225 @@
+{
+  "dependencies": {
+    "conflict": "d",
+    "duplicate": "session",
+    "early": "machine",
+    "fifo_order": "queue",
+    "foreign": "transfer",
+    "inbox": "fifo_order reuse",
+    "joined": "pipeline protocol",
+    "pipeline": "inbox stage",
+    "pressure": "transfer",
+    "protocol": "wire",
+    "retire": "d",
+    "reuse": "pool",
+    "rollback": "session",
+    "stage": "controller method transfer",
+    "strong::common": "session transfer",
+    "strong::reconnect": "epoch"
+  },
+  "rows": {
+    "baseline": {
+      "added": 0,
+      "compile_us": 3195528,
+      "diff": [],
+      "file": null,
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [],
+        "us": 298992
+      },
+      "hand": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [],
+        "us": 64998
+      },
+      "local": [
+        "conflict",
+        "duplicate",
+        "early",
+        "fifo_order",
+        "foreign",
+        "inbox",
+        "joined",
+        "pipeline",
+        "pressure",
+        "protocol",
+        "retire",
+        "reuse",
+        "rollback",
+        "stage",
+        "strong::common",
+        "strong::reconnect"
+      ],
+      "manual": [
+        "conflict",
+        "duplicate",
+        "early",
+        "fifo_order",
+        "foreign",
+        "inbox",
+        "joined",
+        "pipeline",
+        "pressure",
+        "protocol",
+        "retire",
+        "reuse",
+        "rollback",
+        "stage",
+        "strong::common",
+        "strong::reconnect"
+      ],
+      "miri": [
+        "conflict",
+        "duplicate",
+        "early",
+        "fifo_order",
+        "foreign",
+        "inbox",
+        "joined",
+        "pipeline",
+        "pressure",
+        "protocol",
+        "retire",
+        "reuse",
+        "rollback",
+        "stage",
+        "strong::common",
+        "strong::reconnect"
+      ],
+      "miri_us": 143604430,
+      "removed": 0,
+      "roots": [],
+      "selected": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [],
+        "us": 62057
+      },
+      "witness": ""
+    },
+    "controller": {
+      "added": 1,
+      "compile_us": 2075711,
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -14 +14 @@",
+        "-type Controller = fixed::Fixed<scan::Scan>;",
+        "+type Controller = tinkertoy_rs::modules::Dynamic<scan::Scan>;"
+      ],
+      "file": "tools/n28/lab/src/lib.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [],
+        "us": 261768
+      },
+      "hand": {
+        "cases": {
+          "joined": "ok",
+          "pipeline": "ok",
+          "stage": "ok"
+        },
+        "fail": [],
+        "us": 61855
+      },
+      "local": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "manual": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "miri": [
+        "conflict",
+        "duplicate",
+        "early",
+        "fifo_order",
+        "foreign",
+        "inbox",
+        "joined",
+        "pipeline",
+        "pressure",
+        "protocol",
+        "retire",
+        "reuse",
+        "rollback",
+        "stage",
+        "strong::common",
+        "strong::reconnect"
+      ],
+      "miri_us": 17485123,
+      "removed": 1,
+      "roots": [
+        "controller"
+      ],
+      "selected": {
+        "cases": {
+          "joined": "ok",
+          "pipeline": "ok",
+          "stage": "ok"
+        },
+        "fail": [],
+        "us": 59882
+      },
+      "witness": ""
+    },
+    "fault-alias": {
+      "added": 1,
+      "compile_us": 2313179,
+      "diagnostic": "failures:\n\n---- conflict stdout ----\nthread 'conflict' panicked at src\\lib.rs:96:9:\nassertion `left == right` failed: step 3\n  left: 137\n right: 73\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    conflict\n\ntest result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -26 +26 @@",
+        "-        r.put(i, ready(r.get(i), op)?);",
+        "+        r.put(0, ready(r.get(i), op)?);"
+      ],
+      "file": "tools/n28/lab/src/model/d.rs",
+      "full": {
+        "cases": {
+          "conflict": "FAILED",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [
+          "conflict"
+        ],
+        "us": 297075
+      },
+      "hand": {
+        "cases": {
+          "conflict": "FAILED",
+          "retire": "ok"
+        },
+        "fail": [
+          "conflict"
+        ],
+        "us": 64760
+      },
+      "local": [
+        "conflict",
+        "retire"
+      ],
+      "manual": [
+        "conflict",
+        "retire"
+      ],
+      "removed": 1,
+      "roots": [
+        "d"
+      ],
+      "selected": {
+        "cases": {
+          "conflict": "FAILED",
+          "retire": "ok"
+        },
+        "fail": [
+          "conflict"
+        ],
+        "us": 60908
+      },
+      "witness": "29 09 09"
+    },
+    "fault-domain": {
+      "added": 1,
+      "compile_us": 5738658,
+      "diagnostic": "failures:\n\n---- foreign stdout ----\nthread 'foreign' panicked at src\\lib.rs:119:5:\nassertion failed: b.give_back(w.stop()).is_err()\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    foreign\n\ntest result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s\n\n",
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -189 +189 @@",
+        "-        if self.active.as_ref().map(|p| p.id) != Some(loan.0) || self.home.is_some() {",
+        "+        if self.active.is_none() || self.home.is_some() {"
+      ],
+      "file": "src/contracts/transfer.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "FAILED",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [
+          "foreign"
+        ],
+        "us": 522282
+      },
+      "hand": {
+        "cases": {
+          "foreign": "FAILED",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "stage": "ok",
+          "strong::common": "ok"
+        },
+        "fail": [
+          "foreign"
+        ],
+        "us": 164128
+      },
+      "local": [
+        "foreign",
+        "joined",
+        "pipeline",
+        "pressure",
+        "stage",
+        "strong::common"
+      ],
+      "manual": [
+        "foreign",
+        "joined",
+        "pipeline",
+        "pressure",
+        "stage",
+        "strong::common"
+      ],
+      "removed": 1,
+      "roots": [
+        "transfer"
+      ],
+      "selected": {
+        "cases": {
+          "foreign": "FAILED",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "stage": "ok",
+          "strong::common": "ok"
+        },
+        "fail": [
+          "foreign"
+        ],
+        "us": 131440
+      },
+      "witness": "submit A; submit B; stop A; return A to B"
+    },
+    "fault-duplicate": {
+      "added": 0,
+      "compile_us": 10705080,
+      "diagnostic": "failures:\n\n---- duplicate stdout ----\nthread 'duplicate' panicked at src\\lib.rs:142:5:\nassertion `left == right` failed\n  left: Some((9, 9))\n right: None\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- strong::common stdout ----\nthread 'strong::common' panicked at src\\strong.rs:117:13:\nassertion `left == right` failed\n  left: [1, 1, 1, 0, 1, 1, 2, 81, 81]\n right: [1, 1, 1, 0, 1, 1, 2, 81, 0]\n\n\nfailures:\n    duplicate\n    strong::common\n\ntest result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s\n\n",
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -252 +251,0 @@",
+        "-        slot.id = 0;"
+      ],
+      "file": "components/control/src/lib.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "FAILED",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "FAILED",
+          "strong::reconnect": "ok"
+        },
+        "fail": [
+          "duplicate",
+          "strong::common"
+        ],
+        "us": 710748
+      },
+      "hand": {
+        "cases": {
+          "duplicate": "FAILED",
+          "rollback": "ok",
+          "strong::common": "FAILED"
+        },
+        "fail": [
+          "duplicate",
+          "strong::common"
+        ],
+        "us": 157411
+      },
+      "local": [
+        "duplicate",
+        "rollback",
+        "strong::common"
+      ],
+      "manual": [
+        "duplicate",
+        "rollback",
+        "strong::common"
+      ],
+      "removed": 1,
+      "roots": [
+        "session"
+      ],
+      "selected": {
+        "cases": {
+          "duplicate": "FAILED",
+          "rollback": "ok",
+          "strong::common": "FAILED"
+        },
+        "fail": [
+          "duplicate",
+          "strong::common"
+        ],
+        "us": 175827
+      },
+      "witness": "1 2 3 4 5 accept accept"
+    },
+    "fault-pending": {
+      "added": 1,
+      "compile_us": 2513992,
+      "diagnostic": "failures:\n\n---- retire stdout ----\nthread 'retire' panicked at src\\lib.rs:96:9:\nassertion `left == right` failed: step 3\n  left: 129\n right: 65\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    retire\n\ntest result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s\n\n",
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -23 +23 @@",
+        "-        (r.get(i) == 0).then_some(Absent(i, r))",
+        "+        true.then_some(Absent(i, r))"
+      ],
+      "file": "tools/n28/lab/src/model/d.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "FAILED",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [
+          "retire"
+        ],
+        "us": 329030
+      },
+      "hand": {
+        "cases": {
+          "conflict": "ok",
+          "retire": "FAILED"
+        },
+        "fail": [
+          "retire"
+        ],
+        "us": 85146
+      },
+      "local": [
+        "conflict",
+        "retire"
+      ],
+      "manual": [
+        "conflict",
+        "retire"
+      ],
+      "removed": 1,
+      "roots": [
+        "d"
+      ],
+      "selected": {
+        "cases": {
+          "conflict": "ok",
+          "retire": "FAILED"
+        },
+        "fail": [
+          "retire"
+        ],
+        "us": 108174
+      },
+      "witness": "21 01 31"
+    },
+    "fault-pressure": {
+      "added": 1,
+      "compile_us": 10901940,
+      "diagnostic": "failures:\n\n---- pressure stdout ----\nthread 'pressure' panicked at src\\lib.rs:129:5:\nassertion `left == right` failed\n  left: Queued\n right: Backpressure\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    pressure\n\ntest result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s\n\n",
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -182 +182 @@",
+        "-            return Notice::Backpressure;",
+        "+            return Notice::Queued;"
+      ],
+      "file": "src/contracts/transfer.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "FAILED",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [
+          "pressure"
+        ],
+        "us": 453968
+      },
+      "hand": {
+        "cases": {
+          "foreign": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "FAILED",
+          "stage": "ok",
+          "strong::common": "ok"
+        },
+        "fail": [
+          "pressure"
+        ],
+        "us": 178203
+      },
+      "local": [
+        "foreign",
+        "joined",
+        "pipeline",
+        "pressure",
+        "stage",
+        "strong::common"
+      ],
+      "manual": [
+        "foreign",
+        "joined",
+        "pipeline",
+        "pressure",
+        "stage",
+        "strong::common"
+      ],
+      "removed": 1,
+      "roots": [
+        "transfer"
+      ],
+      "selected": {
+        "cases": {
+          "foreign": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "FAILED",
+          "stage": "ok",
+          "strong::common": "ok"
+        },
+        "fail": [
+          "pressure"
+        ],
+        "us": 159546
+      },
+      "witness": "submit; notify; notify; notify"
+    },
+    "fault-reuse": {
+      "added": 1,
+      "compile_us": 3203168,
+      "diagnostic": "failures:\n\n---- early stdout ----\nthread 'early' panicked at src\\lib.rs:96:9:\nassertion `left == right` failed: step 2\n  left: 129\n right: 65\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    early\n\ntest result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n\n",
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -66 +66 @@",
+        "-        (8, 3) if v == 48 + g => Some(g),",
+        "+        (8, 1 | 3) if v & 7 == g => Some(g),"
+      ],
+      "file": "tools/n28/lab/src/model/mod.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "FAILED",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [
+          "early"
+        ],
+        "us": 358737
+      },
+      "hand": {
+        "cases": {
+          "early": "FAILED"
+        },
+        "fail": [
+          "early"
+        ],
+        "us": 72904
+      },
+      "local": [
+        "early"
+      ],
+      "manual": [
+        "early"
+      ],
+      "removed": 1,
+      "roots": [
+        "machine"
+      ],
+      "selected": {
+        "cases": {
+          "early": "FAILED"
+        },
+        "fail": [
+          "early"
+        ],
+        "us": 65531
+      },
+      "witness": "51 81"
+    },
+    "fault-rollback": {
+      "added": 1,
+      "compile_us": 9164176,
+      "diagnostic": "failures:\n\n---- rollback stdout ----\nthread 'rollback' panicked at src\\lib.rs:148:5:\nassertion `left == right` failed\n  left: None\n right: Some((9, 9))\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- strong::common stdout ----\nthread 'strong::common' panicked at src\\strong.rs:117:13:\nassertion `left == right` failed\n  left: [1, 1, 1, 0, 1, 1, 2, 0, 0]\n right: [1, 1, 1, 0, 1, 1, 2, 81, 0]\n\n\nfailures:\n    rollback\n    strong::common\n\ntest result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s\n\n",
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -250,0 +251 @@",
+        "+        slot.id = 0;",
+        "@@ -252 +252,0 @@",
+        "-        slot.id = 0;"
+      ],
+      "file": "components/control/src/lib.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "FAILED",
+          "stage": "ok",
+          "strong::common": "FAILED",
+          "strong::reconnect": "ok"
+        },
+        "fail": [
+          "rollback",
+          "strong::common"
+        ],
+        "us": 894154
+      },
+      "hand": {
+        "cases": {
+          "duplicate": "ok",
+          "rollback": "FAILED",
+          "strong::common": "FAILED"
+        },
+        "fail": [
+          "rollback",
+          "strong::common"
+        ],
+        "us": 219074
+      },
+      "local": [
+        "duplicate",
+        "rollback",
+        "strong::common"
+      ],
+      "manual": [
+        "duplicate",
+        "rollback",
+        "strong::common"
+      ],
+      "removed": 1,
+      "roots": [
+        "session"
+      ],
+      "selected": {
+        "cases": {
+          "duplicate": "ok",
+          "rollback": "FAILED",
+          "strong::common": "FAILED"
+        },
+        "fail": [
+          "rollback",
+          "strong::common"
+        ],
+        "us": 276418
+      },
+      "witness": "1 2 3 4 5 refuse accept"
+    },
+    "method": {
+      "added": 1,
+      "compile_us": 2035940,
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -15 +15 @@",
+        "-type Method = tinkertoy_rs::modules::ChannelStage;",
+        "+type Method = tinkertoy_rs::modules::InlineStage;"
+      ],
+      "file": "tools/n28/lab/src/lib.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [],
+        "us": 278864
+      },
+      "hand": {
+        "cases": {
+          "joined": "ok",
+          "pipeline": "ok",
+          "stage": "ok"
+        },
+        "fail": [],
+        "us": 59875
+      },
+      "local": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "manual": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "miri": [
+        "conflict",
+        "duplicate",
+        "early",
+        "fifo_order",
+        "foreign",
+        "inbox",
+        "joined",
+        "pipeline",
+        "pressure",
+        "protocol",
+        "retire",
+        "reuse",
+        "rollback",
+        "stage",
+        "strong::common",
+        "strong::reconnect"
+      ],
+      "miri_us": 20069402,
+      "removed": 1,
+      "roots": [
+        "method"
+      ],
+      "selected": {
+        "cases": {
+          "joined": "ok",
+          "pipeline": "ok",
+          "stage": "ok"
+        },
+        "fail": [],
+        "us": 59798
+      },
+      "witness": ""
+    },
+    "pool": {
+      "added": 1,
+      "compile_us": 2895907,
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -13 +13 @@",
+        "-type Storage = pool::Bitmap<2>;",
+        "+type Storage = tinkertoy_rs::modules::Slots;"
+      ],
+      "file": "tools/n28/lab/src/lib.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [],
+        "us": 372223
+      },
+      "hand": {
+        "cases": {
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "reuse": "ok"
+        },
+        "fail": [],
+        "us": 82436
+      },
+      "local": [
+        "inbox",
+        "joined",
+        "pipeline",
+        "reuse"
+      ],
+      "manual": [
+        "inbox",
+        "joined",
+        "pipeline",
+        "reuse"
+      ],
+      "miri": [
+        "conflict",
+        "duplicate",
+        "early",
+        "fifo_order",
+        "foreign",
+        "inbox",
+        "joined",
+        "pipeline",
+        "pressure",
+        "protocol",
+        "retire",
+        "reuse",
+        "rollback",
+        "stage",
+        "strong::common",
+        "strong::reconnect"
+      ],
+      "miri_us": 22216527,
+      "removed": 1,
+      "roots": [
+        "pool"
+      ],
+      "selected": {
+        "cases": {
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "reuse": "ok"
+        },
+        "fail": [],
+        "us": 78722
+      },
+      "witness": ""
+    },
+    "queue": {
+      "added": 2,
+      "compile_us": 2066689,
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -12 +12 @@",
+        "-type Jobs = fifo::Circular<u8, 2>;",
+        "+type Jobs = tinkertoy_rs::request::Shift<u8>;",
+        "@@ -61 +61 @@",
+        "-type JobQueue = fifo::Circular<Job, 2>;",
+        "+type JobQueue = tinkertoy_rs::request::Shift<Job>;"
+      ],
+      "file": "tools/n28/lab/src/lib.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [],
+        "us": 296946
+      },
+      "hand": {
+        "cases": {
+          "fifo_order": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok"
+        },
+        "fail": [],
+        "us": 72099
+      },
+      "local": [
+        "fifo_order",
+        "inbox",
+        "joined",
+        "pipeline"
+      ],
+      "manual": [
+        "fifo_order",
+        "inbox",
+        "joined",
+        "pipeline"
+      ],
+      "miri": [
+        "conflict",
+        "duplicate",
+        "early",
+        "fifo_order",
+        "foreign",
+        "inbox",
+        "joined",
+        "pipeline",
+        "pressure",
+        "protocol",
+        "retire",
+        "reuse",
+        "rollback",
+        "stage",
+        "strong::common",
+        "strong::reconnect"
+      ],
+      "miri_us": 17163357,
+      "removed": 2,
+      "roots": [
+        "queue"
+      ],
+      "selected": {
+        "cases": {
+          "fifo_order": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok"
+        },
+        "fail": [],
+        "us": 56302
+      },
+      "witness": ""
+    },
+    "queue pool": {
+      "added": 3,
+      "compile_us": 3040306,
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -12,2 +12,2 @@",
+        "-type Jobs = fifo::Circular<u8, 2>;",
+        "-type Storage = pool::Bitmap<2>;",
+        "+type Jobs = tinkertoy_rs::request::Shift<u8>;",
+        "+type Storage = tinkertoy_rs::modules::Slots;",
+        "@@ -61 +61 @@",
+        "-type JobQueue = fifo::Circular<Job, 2>;",
+        "+type JobQueue = tinkertoy_rs::request::Shift<Job>;"
+      ],
+      "file": "tools/n28/lab/src/lib.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [],
+        "us": 439216
+      },
+      "hand": {
+        "cases": {
+          "fifo_order": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "reuse": "ok"
+        },
+        "fail": [],
+        "us": 105112
+      },
+      "local": [
+        "fifo_order",
+        "inbox",
+        "joined",
+        "pipeline",
+        "reuse"
+      ],
+      "manual": [
+        "fifo_order",
+        "inbox",
+        "joined",
+        "pipeline",
+        "reuse"
+      ],
+      "miri": [
+        "conflict",
+        "duplicate",
+        "early",
+        "fifo_order",
+        "foreign",
+        "inbox",
+        "joined",
+        "pipeline",
+        "pressure",
+        "protocol",
+        "retire",
+        "reuse",
+        "rollback",
+        "stage",
+        "strong::common",
+        "strong::reconnect"
+      ],
+      "miri_us": 22803057,
+      "removed": 3,
+      "roots": [
+        "pool",
+        "queue"
+      ],
+      "selected": {
+        "cases": {
+          "fifo_order": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "reuse": "ok"
+        },
+        "fail": [],
+        "us": 97309
+      },
+      "witness": ""
+    },
+    "wire": {
+      "added": 3,
+      "compile_us": 2901458,
+      "diff": [
+        "--- ",
+        "+++ ",
+        "@@ -16,3 +16,3 @@",
+        "-type Wire = Tagged;",
+        "-type Peer = CleanSession;",
+        "-const REPLY: u16 = 1;",
+        "+type Wire = tinkertoy_rs::transfer::OneShot;",
+        "+type Peer = tinkertoy_rs::interaction::SingleTerminal;",
+        "+const REPLY: u16 = 0;"
+      ],
+      "file": "tools/n28/lab/src/lib.rs",
+      "full": {
+        "cases": {
+          "conflict": "ok",
+          "duplicate": "ok",
+          "early": "ok",
+          "fifo_order": "ok",
+          "foreign": "ok",
+          "inbox": "ok",
+          "joined": "ok",
+          "pipeline": "ok",
+          "pressure": "ok",
+          "protocol": "ok",
+          "retire": "ok",
+          "reuse": "ok",
+          "rollback": "ok",
+          "stage": "ok",
+          "strong::common": "ok",
+          "strong::reconnect": "ok"
+        },
+        "fail": [],
+        "us": 388056
+      },
+      "hand": {
+        "cases": {
+          "joined": "ok",
+          "protocol": "ok"
+        },
+        "fail": [],
+        "us": 127843
+      },
+      "local": [
+        "joined",
+        "protocol"
+      ],
+      "manual": [
+        "joined",
+        "protocol"
+      ],
+      "miri": [
+        "conflict",
+        "duplicate",
+        "early",
+        "fifo_order",
+        "foreign",
+        "inbox",
+        "joined",
+        "pipeline",
+        "pressure",
+        "protocol",
+        "retire",
+        "reuse",
+        "rollback",
+        "stage",
+        "strong::common",
+        "strong::reconnect"
+      ],
+      "miri_us": 28655204,
+      "removed": 3,
+      "roots": [
+        "wire"
+      ],
+      "selected": {
+        "cases": {
+          "joined": "ok",
+          "protocol": "ok"
+        },
+        "fail": [],
+        "us": 148696
+      },
+      "witness": ""
+    }
+  }
+}

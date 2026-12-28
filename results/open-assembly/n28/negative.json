@@ -1,0 +1,443 @@
+{
+  "controller": {
+    "compile_us": 10333217,
+    "diagnostic": "failures:\n\n---- joined stdout ----\nthread 'joined' panicked at C:\\Users\\47794\\research\\componentize\\\u7814\u7a76\u6545\u4e8b\\IoT\\tinkertoy-rs-open\\target\\negative28\\src\\system\\modules.rs:51:22:\ncalled `Result::unwrap()` on an `Err` value: NotRunnable\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- pipeline stdout ----\nthread 'pipeline' panicked at C:\\Users\\47794\\research\\componentize\\\u7814\u7a76\u6545\u4e8b\\IoT\\tinkertoy-rs-open\\target\\negative28\\src\\system\\modules.rs:51:22:\ncalled `Result::unwrap()` on an `Err` value: NotRunnable\n\n---- stage stdout ----\nthread 'stage' panicked at C:\\Users\\47794\\research\\componentize\\\u7814\u7a76\u6545\u4e8b\\IoT\\tinkertoy-rs-open\\target\\negative28\\src\\system\\modules.rs:51:22:\ncalled `Result::unwrap()` on an `Err` value: NotRunnable\n\n\nfailures:\n    joined\n    pipeline\n    stage\n\ntest result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s\n\n",
+    "diff": {
+      "src/system/modules.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -51 +51 @@",
+        "-        self.wake(1).unwrap()",
+        "+        self.wake(0).unwrap()"
+      ],
+      "tools/n28/lab/src/lib.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -14 +14 @@",
+        "-type Controller = fixed::Fixed<scan::Scan>;",
+        "+type Controller = tinkertoy_rs::modules::Dynamic<scan::Scan>;"
+      ]
+    },
+    "full": {
+      "cases": {
+        "conflict": "ok",
+        "duplicate": "ok",
+        "early": "ok",
+        "fifo_order": "ok",
+        "foreign": "ok",
+        "inbox": "ok",
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "pressure": "ok",
+        "protocol": "ok",
+        "retire": "ok",
+        "reuse": "ok",
+        "rollback": "ok",
+        "stage": "FAILED",
+        "strong::common": "ok",
+        "strong::reconnect": "ok"
+      },
+      "fail": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "us": 601456
+    },
+    "hand": {
+      "cases": {
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "stage": "FAILED"
+      },
+      "fail": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "us": 196902
+    },
+    "selected": {
+      "cases": {
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "stage": "FAILED"
+      },
+      "fail": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "us": 171579
+    }
+  },
+  "method": {
+    "compile_us": 8315099,
+    "diagnostic": "failures:\n\n---- joined stdout ----\nthread 'joined' panicked at src\\lib.rs:56:5:\nassertion `left == right` failed\n  left: 44\n right: 42\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- pipeline stdout ----\nthread 'pipeline' panicked at src\\lib.rs:56:5:\nassertion `left == right` failed\n  left: 44\n right: 42\n\n---- stage stdout ----\nthread 'stage' panicked at src\\lib.rs:51:9:\nassertion `left == right` failed\n  left: 1\n right: 0\n\n\nfailures:\n    joined\n    pipeline\n    stage\n\ntest result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s\n\n",
+    "diff": {
+      "src/system/modules.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -307,3 +307,3 @@",
+        "-        value",
+        "-    }",
+        "-}",
+        "+        value.wrapping_add(1)",
+        "+    }",
+        "+}"
+      ],
+      "tools/n28/lab/src/lib.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -15 +15 @@",
+        "-type Method = tinkertoy_rs::modules::ChannelStage;",
+        "+type Method = tinkertoy_rs::modules::InlineStage;"
+      ]
+    },
+    "full": {
+      "cases": {
+        "conflict": "ok",
+        "duplicate": "ok",
+        "early": "ok",
+        "fifo_order": "ok",
+        "foreign": "ok",
+        "inbox": "ok",
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "pressure": "ok",
+        "protocol": "ok",
+        "retire": "ok",
+        "reuse": "ok",
+        "rollback": "ok",
+        "stage": "FAILED",
+        "strong::common": "ok",
+        "strong::reconnect": "ok"
+      },
+      "fail": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "us": 856515
+    },
+    "hand": {
+      "cases": {
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "stage": "FAILED"
+      },
+      "fail": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "us": 242116
+    },
+    "selected": {
+      "cases": {
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "stage": "FAILED"
+      },
+      "fail": [
+        "joined",
+        "pipeline",
+        "stage"
+      ],
+      "us": 221535
+    }
+  },
+  "pool": {
+    "compile_us": 10793399,
+    "diagnostic": "failures:\n\n---- inbox stdout ----\nthread 'inbox' panicked at src\\lib.rs:43:9:\nassertion `left == right` failed\n  left: Some(8)\n right: Some(7)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- joined stdout ----\nthread 'joined' panicked at src\\lib.rs:43:9:\nassertion `left == right` failed\n  left: Some(8)\n right: Some(7)\n\n---- pipeline stdout ----\nthread 'pipeline' panicked at src\\lib.rs:56:5:\nassertion `left == right` failed\n  left: 44\n right: 42\n\n---- reuse stdout ----\nthread 'reuse' panicked at src\\lib.rs:33:5:\nassertion `left == right` failed\n  left: (Some(3), None, Some(8))\n right: (Some(2), None, Some(7))\n\n\nfailures:\n    inbox\n    joined\n    pipeline\n    reuse\n\ntest result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s\n\n",
+    "diff": {
+      "src/system/modules.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -90 +90 @@",
+        "-        self.0[i] = Some(sample);",
+        "+        self.0[i] = Some(sample.wrapping_add(1));"
+      ],
+      "tools/n28/lab/src/lib.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -13 +13 @@",
+        "-type Storage = pool::Bitmap<2>;",
+        "+type Storage = tinkertoy_rs::modules::Slots;"
+      ]
+    },
+    "full": {
+      "cases": {
+        "conflict": "ok",
+        "duplicate": "ok",
+        "early": "ok",
+        "fifo_order": "ok",
+        "foreign": "ok",
+        "inbox": "FAILED",
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "pressure": "ok",
+        "protocol": "ok",
+        "retire": "ok",
+        "reuse": "FAILED",
+        "rollback": "ok",
+        "stage": "ok",
+        "strong::common": "ok",
+        "strong::reconnect": "ok"
+      },
+      "fail": [
+        "inbox",
+        "joined",
+        "pipeline",
+        "reuse"
+      ],
+      "us": 683876
+    },
+    "hand": {
+      "cases": {
+        "inbox": "FAILED",
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "reuse": "FAILED"
+      },
+      "fail": [
+        "inbox",
+        "joined",
+        "pipeline",
+        "reuse"
+      ],
+      "us": 183605
+    },
+    "selected": {
+      "cases": {
+        "inbox": "FAILED",
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "reuse": "FAILED"
+      },
+      "fail": [
+        "inbox",
+        "joined",
+        "pipeline",
+        "reuse"
+      ],
+      "us": 215117
+    }
+  },
+  "queue": {
+    "compile_us": 7938270,
+    "diagnostic": "failures:\n\n---- fifo_order stdout ----\nthread 'fifo_order' panicked at src\\lib.rs:24:5:\nassertion `left == right` failed\n  left: (Some(9), None, None)\n right: (Some(8), Some(9), None)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- inbox stdout ----\nthread 'inbox' panicked at src\\lib.rs:43:9:\nassertion `left == right` failed\n  left: Some(9)\n right: Some(7)\n\n---- joined stdout ----\nthread 'joined' panicked at src\\lib.rs:43:9:\nassertion `left == right` failed\n  left: Some(9)\n right: Some(7)\n\n---- pipeline stdout ----\nthread 'pipeline' panicked at C:\\Users\\47794\\research\\componentize\\\u7814\u7a76\u6545\u4e8b\\IoT\\tinkertoy-rs-open\\target\\negative28\\apps\\pipeline\\src\\lib.rs:27:25:\ncalled `Result::unwrap()` on an `Err` value: Busy\n\n\nfailures:\n    fifo_order\n    inbox\n    joined\n    pipeline\n\ntest result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s\n\n",
+    "diff": {
+      "src/contracts/request.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -56 +56 @@",
+        "-        let p = self.0[0];",
+        "+        let p = self.0[1];"
+      ],
+      "tools/n28/lab/src/lib.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -12 +12 @@",
+        "-type Jobs = fifo::Circular<u8, 2>;",
+        "+type Jobs = tinkertoy_rs::request::Shift<u8>;",
+        "@@ -61 +61 @@",
+        "-type JobQueue = fifo::Circular<Job, 2>;",
+        "+type JobQueue = tinkertoy_rs::request::Shift<Job>;"
+      ]
+    },
+    "full": {
+      "cases": {
+        "conflict": "ok",
+        "duplicate": "ok",
+        "early": "ok",
+        "fifo_order": "FAILED",
+        "foreign": "ok",
+        "inbox": "FAILED",
+        "joined": "FAILED",
+        "pipeline": "FAILED",
+        "pressure": "ok",
+        "protocol": "ok",
+        "retire": "ok",
+        "reuse": "ok",
+        "rollback": "ok",
+        "stage": "ok",
+        "strong::common": "ok",
+        "strong::reconnect": "ok"
+      },
+      "fail": [
+        "fifo_order",
+        "inbox",
+        "joined",
+        "pipeline"
+      ],
+      "us": 40786386
+    },
+    "hand": {
+      "cases": {
+        "fifo_order": "FAILED",
+        "inbox": "FAILED",
+        "joined": "FAILED",
+        "pipeline": "FAILED"
+      },
+      "fail": [
+        "fifo_order",
+        "inbox",
+        "joined",
+        "pipeline"
+      ],
+      "us": 131962
+    },
+    "selected": {
+      "cases": {
+        "fifo_order": "FAILED",
+        "inbox": "FAILED",
+        "joined": "FAILED",
+        "pipeline": "FAILED"
+      },
+      "fail": [
+        "fifo_order",
+        "inbox",
+        "joined",
+        "pipeline"
+      ],
+      "us": 128582
+    }
+  },
+  "queue pool": {
+    "compile_us": 2131289,
+    "diagnostic": "failures:\n\n---- inbox stdout ----\nthread 'inbox' panicked at src\\lib.rs:43:9:\nassertion `left == right` failed\n  left: Some(9)\n right: Some(7)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- joined stdout ----\nthread 'joined' panicked at src\\lib.rs:43:9:\nassertion `left == right` failed\n  left: Some(9)\n right: Some(7)\n\n\nfailures:\n    inbox\n    joined\n\ntest result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+    "diff": {
+      "tools/n28/lab/src/lib.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -12,2 +12,2 @@",
+        "-type Jobs = fifo::Circular<u8, 2>;",
+        "-type Storage = pool::Bitmap<2>;",
+        "+type Jobs = tinkertoy_rs::request::Shift<u8>;",
+        "+type Storage = tinkertoy_rs::modules::Slots;",
+        "@@ -40 +40 @@",
+        "-        assert!(q.push(p.put(x).unwrap() as u8));",
+        "+        assert!(q.push(p.put(x).unwrap() as u8 ^ 1));",
+        "@@ -61 +61 @@",
+        "-type JobQueue = fifo::Circular<Job, 2>;",
+        "+type JobQueue = tinkertoy_rs::request::Shift<Job>;"
+      ]
+    },
+    "full": {
+      "cases": {
+        "conflict": "ok",
+        "duplicate": "ok",
+        "early": "ok",
+        "fifo_order": "ok",
+        "foreign": "ok",
+        "inbox": "FAILED",
+        "joined": "FAILED",
+        "pipeline": "ok",
+        "pressure": "ok",
+        "protocol": "ok",
+        "retire": "ok",
+        "reuse": "ok",
+        "rollback": "ok",
+        "stage": "ok",
+        "strong::common": "ok",
+        "strong::reconnect": "ok"
+      },
+      "fail": [
+        "inbox",
+        "joined"
+      ],
+      "us": 282040
+    },
+    "hand": {
+      "cases": {
+        "fifo_order": "ok",
+        "inbox": "FAILED",
+        "joined": "FAILED",
+        "pipeline": "ok",
+        "reuse": "ok"
+      },
+      "fail": [
+        "inbox",
+        "joined"
+      ],
+      "us": 60908
+    },
+    "selected": {
+      "cases": {
+        "fifo_order": "ok",
+        "inbox": "FAILED",
+        "joined": "FAILED",
+        "pipeline": "ok",
+        "reuse": "ok"
+      },
+      "fail": [
+        "inbox",
+        "joined"
+      ],
+      "us": 60446
+    }
+  },
+  "wire": {
+    "compile_us": 7837799,
+    "diagnostic": "failures:\n\n---- joined stdout ----\nthread 'joined' panicked at src\\lib.rs:66:5:\nassertion failed: e.response(REPLY, 5)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- protocol stdout ----\nthread 'protocol' panicked at src\\lib.rs:66:5:\nassertion failed: e.response(REPLY, 5)\n\n\nfailures:\n    joined\n    protocol\n\ntest result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+    "diff": {
+      "tools/n28/lab/src/lib.rs": [
+        "--- ",
+        "+++ ",
+        "@@ -16,2 +16,2 @@",
+        "-type Wire = Tagged;",
+        "-type Peer = CleanSession;",
+        "+type Wire = tinkertoy_rs::transfer::OneShot;",
+        "+type Peer = tinkertoy_rs::interaction::SingleTerminal;"
+      ]
+    },
+    "full": {
+      "cases": {
+        "conflict": "ok",
+        "duplicate": "ok",
+        "early": "ok",
+        "fifo_order": "ok",
+        "foreign": "ok",
+        "inbox": "ok",
+        "joined": "FAILED",
+        "pipeline": "ok",
+        "pressure": "ok",
+        "protocol": "FAILED",
+        "retire": "ok",
+        "reuse": "ok",
+        "rollback": "ok",
+        "stage": "ok",
+        "strong::common": "ok",
+        "strong::reconnect": "ok"
+      },
+      "fail": [
+        "joined",
+        "protocol"
+      ],
+      "us": 283252
+    },
+    "hand": {
+      "cases": {
+        "joined": "FAILED",
+        "protocol": "FAILED"
+      },
+      "fail": [
+        "joined",
+        "protocol"
+      ],
+      "us": 53539
+    },
+    "selected": {
+      "cases": {
+        "joined": "FAILED",
+        "protocol": "FAILED"
+      },
+      "fail": [
+        "joined",
+        "protocol"
+      ],
+      "us": 62019
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "active": {
+    "concurrent_user": 504,
+    "exception_entries": {
+      "11": 1034,
+      "22": 7
+    },
+    "first": 6278,
+    "joint": 520,
+    "kernel": 16,
+    "peaks": {
+      "shared": 504
+    },
+    "raw_peaks": {
+      "shared": 480
+    },
+    "raw_psp_sum": 480,
+    "saves": 1041,
+    "total": 520,
+    "user": 504,
+    "witness": {
+      "irq": [
+        6302,
+        "0x744",
+        11,
+        0
+      ],
+      "joint": [
+        8246,
+        "0x744",
+        11,
+        16,
+        {
+          "shared": 504
+        }
+      ],
+      "shared": [
+        8243,
+        "0xb6",
+        11,
+        32
+      ]
+    }
+  },
+  "features": "event,pool",
+  "frames": [
+    [
+      "",
+      "7303"
+    ],
+    [
+      "ff",
+      "ff"
+    ],
+    [
+      "1d",
+      "a10104"
+    ],
+    [
+      "1c",
+      "a00205"
+    ],
+    [
+      "1e",
+      "a00306"
+    ],
+    [
+      "1d",
+      "a10407"
+    ],
+    [
+      "1f",
+      "a00508"
+    ],
+    [
+      "1d",
+      "a10609"
+    ]
+  ],
+  "meta": {
+    "icount": "shift=3,sleep=off",
+    "instructions": 71168,
+    "original": false,
+    "records": 6507,
+    "role": "monitor",
+    "save": 178,
+    "sha256": "616ca997c9fe541e26eadceb2f29f8dda2f6b21a5a8f4ce598090d1e589a1569",
+    "stacks": {
+      "irq": [
+        536877056,
+        2048
+      ],
+      "shared": [
+        536870944,
+        1024
+      ]
+    },
+    "system": "rust"
+  },
+  "mode": "event",
+  "sections": {
+    ".bss": 16,
+    ".data": 0,
+    ".stacks": 1040,
+    ".text": 4731,
+    ".vectors": 92
+  },
+  "sha256": "616ca997c9fe541e26eadceb2f29f8dda2f6b21a5a8f4ce598090d1e589a1569",
+  "sizes": [
+    4823,
+    16,
+    32,
+    504
+  ],
+  "switches": [
+    0
+  ]
+}
