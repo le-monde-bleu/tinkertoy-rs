@@ -165,3 +165,91 @@ impl<const N: usize, Q: Transport<Ticket>> Session for WithQueue<'_, N, Q> {
         WithQueue::try_consume(self, id, stage)
     }
 }
+
+/// One serialized command stream per boot. Never reconnect a fresh instance
+/// to a stream that can still deliver old commands. No independent writer.
+pub struct ClosedSession<const N: usize> {
+    last: u16,
+    slots: [Slot; N],
+}
+
+#[derive(Default, Clone, Copy)]
+struct Slot {
+    id: u16,
+    value: Option<u8>,
+    stopped: bool,
+    returned: bool,
+    notified: bool,
+    cancelled: bool,
+}
+
+impl Slot {
+    fn ready(&self) -> bool {
+        self.returned && self.notified
+    }
+
+    fn event(&mut self, op: u8, value: u8) -> bool {
+        if self.ready() {
+            return false;
+        }
+        match op {
+            2 if !self.stopped && self.value.is_none() && value <= 125 => self.value = Some(value),
+            3 if !self.stopped && (self.value.is_some() || self.cancelled) => self.stopped = true,
+            4 if self.stopped && !self.returned => self.returned = true,
+            5 if self.value.is_some() && !self.notified => self.notified = true,
+            6 if !self.cancelled => self.cancelled = true,
+            _ => return false,
+        }
+        // Cancellation revokes delivery, not the outstanding write.
+        if self.cancelled && self.returned {
+            self.id = 0;
+        }
+        true
+    }
+}
+
+impl<const N: usize> Default for ClosedSession<N> {
+    fn default() -> Self {
+        Self {
+            last: 0,
+            slots: [Slot::default(); N],
+        }
+    }
+}
+
+impl<const N: usize> Session for ClosedSession<N> {
+    fn command(&mut self, op: u8, id: u16, value: u8) -> bool {
+        if id == 0 {
+            return false;
+        }
+        if op == 1 {
+            let Some(slot) = self.slots.get_mut(value as usize) else {
+                return false;
+            };
+            if self.last.checked_add(1) != Some(id) || slot.id != 0 {
+                return false;
+            }
+            *slot = Slot {
+                id,
+                ..Slot::default()
+            };
+            self.last = id;
+            return true;
+        }
+        self.slots
+            .iter_mut()
+            .find(|s| s.id == id)
+            .is_some_and(|s| s.event(op, value))
+    }
+
+    fn try_consume<T>(&mut self, id: u16, stage: impl FnOnce(u8) -> Option<T>) -> Option<(u8, T)> {
+        let slot = self
+            .slots
+            .iter_mut()
+            .find(|s| id != 0 && s.id == id && s.ready())?;
+        let value = slot.value?;
+        let staged = stage(value)?;
+        slot.id = 0;
+        Some((value, staged))
+    }
+}

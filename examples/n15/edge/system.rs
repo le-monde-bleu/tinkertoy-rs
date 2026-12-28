@@ -4,9 +4,9 @@ use backend::Storage as Slots;
 use tinkertoy_rs::interfaces::Pool;
 #[cfg(not(feature = "external"))]
 use tinkertoy_rs::modules::Slots;
-#[cfg(not(feature = "shift"))]
+#[cfg(not(any(feature = "shift", feature = "closed-session")))]
 use tinkertoy_rs::request::Ring as Queue;
-#[cfg(feature = "shift")]
+#[cfg(all(feature = "shift", not(feature = "closed-session")))]
 use tinkertoy_rs::request::Shift as Queue;
 
 const CLIENTS: usize = if cfg!(not(feature = "one-client")) {
@@ -121,14 +121,14 @@ extern "C" fn alarm() -> ! {
     call(2, 0, 0);
     panic!()
 }
-
+#[cfg(not(feature = "closed-session"))]
 fn run(io: Device) -> ! {
     let mut buffers = [[0u8; 1]; CLIENTS];
     // Construct the two disjoint lanes directly, without an intermediate array.
     #[cfg(not(feature = "one-client"))]
     let sessions =
         control::WithQueue::<CLIENTS, Queue<tinkertoy_rs::identity::Ticket>>::pair(&mut buffers);
-    #[cfg(not(not(feature = "one-client")))]
+    #[cfg(feature = "one-client")]
     let sessions =
         control::WithQueue::<CLIENTS, Queue<tinkertoy_rs::identity::Ticket>>::new(&mut buffers);
     serve(io, sessions)
@@ -218,4 +218,12 @@ fn serve(mut io: Device, mut sessions: impl control::Session) -> ! {
             }
         }
     }
+}
+
+#[cfg(all(feature = "closed-session", feature = "shift"))]
+compile_error!("closed sessions have no notification queue");
+
+#[cfg(feature = "closed-session")]
+fn run(io: Device) -> ! {
+    serve(io, control::ClosedSession::<CLIENTS>::default())
 }
