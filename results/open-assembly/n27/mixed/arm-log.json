@@ -1,0 +1,65 @@
+{
+  "active": {
+    "kernel": 16,
+    "user": 360,
+    "total": 376,
+    "joint": 376,
+    "concurrent_user": 360,
+    "raw_psp_sum": 328,
+    "raw_peaks": {
+      "shared": 328
+    },
+    "peaks": {
+      "shared": 360
+    },
+    "first": 6284,
+    "exception_entries": {
+      "11": 1725,
+      "22": 46
+    },
+    "saves": 1772,
+    "witness": {
+      "shared": [
+        6623,
+        "0xb6",
+        11,
+        32
+      ],
+      "joint": [
+        6626,
+        "0xba6",
+        11,
+        16,
+        {
+          "shared": 360
+        }
+      ],
+      "irq": [
+        6626,
+        "0xba6",
+        11,
+        0
+      ]
+    }
+  },
+  "meta": {
+    "system": "rust",
+    "role": "mixed",
+    "sha256": "0550a52b1cbbe93fdf51fa0e229d4259a233f6681fa5150a6076d6b49e0b68da",
+    "original": false,
+    "stacks": {
+      "shared": [
+        536870952,
+        1024
+      ],
+      "irq": [
+        536877056,
+        2048
+      ]
+    },
+    "save": 178,
+    "icount": "shift=3,sleep=off",
+    "records": 10938,
+    "instructions": 155465
+  }
+}

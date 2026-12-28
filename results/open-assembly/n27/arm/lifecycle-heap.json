@@ -1,0 +1,29 @@
+{
+  "arch": "arm",
+  "role": "lifecycle",
+  "case": "heap",
+  "result": "plan",
+  "evidence": "N4/N6",
+  "key": "native/arm/heap",
+  "digest": "bfa0fdf0989d9dfdf531b5c322b164d0ca65e41fbc76ceef0fc0a8b5169630bc",
+  "features": [
+    "bounded-sparse"
+  ],
+  "diagnostic": null,
+  "no_heap": true,
+  "sha256": "fdb80a5c0076dd68b15e3c77764e62260c715c690929ad66b6e501536ef1ab7f",
+  "frames": "SCT*WSCT*WSCT*WSCT*WSCT*WSCT*WPASS\n",
+  "sizes": [
+    10011,
+    312,
+    924,
+    216
+  ],
+  "sections": {
+    ".vectors": 92,
+    ".text": 9919,
+    ".data": 0,
+    ".bss": 312,
+    ".stacks": 4160
+  }
+}

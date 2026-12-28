@@ -1,0 +1,148 @@
+[
+  {
+    "runner": "host",
+    "features": "contracts",
+    "passed": [
+      "ack_backpressure",
+      "book_quarantine",
+      "failed_reclaim_closes_admission",
+      "fifo_loan",
+      "frame_last_use",
+      "issue_owner",
+      "producer_order",
+      "ready_isolation",
+      "registration_rollback",
+      "timeout_late"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "direct",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "held",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "managed",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "held,managed",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "probe",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "probe,shift",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "host",
+    "features": "held,stats",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "contracts",
+    "passed": [
+      "ack_backpressure",
+      "book_quarantine",
+      "failed_reclaim_closes_admission",
+      "fifo_loan",
+      "frame_last_use",
+      "issue_owner",
+      "producer_order",
+      "ready_isolation",
+      "registration_rollback",
+      "timeout_late"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "direct",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "held",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "managed",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "held,managed",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "probe",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "probe,shift",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  },
+  {
+    "runner": "miri",
+    "features": "held,stats",
+    "passed": [
+      "tests::retry_after_bad_reply"
+    ],
+    "exit": 0
+  }
+]
