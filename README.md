@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/open-assembly · N30 跨 Module 资源保护
+
+[选型、构建和排错](docs/open-assembly/RESOURCE-GUIDE.md) · [验收报告](docs/open-assembly/N30.md) · [复核与重建](tools/n30/README.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)
+
+默认组装沿用 N22。历史阶段的复核脚本须在对应源码版本上运行。当前归档复核用 `python -B tools/n30/check.py`。
+
 ## research/open-assembly · N22 模块级按需裁剪与验证
 
 [模块检查和资源对照](docs/open-assembly/N22.md) · [实验复核](tools/n22/README.md) · [不变量](docs/open-assembly/INVARIANTS.md#n22-模块级按需裁剪与验证) · [镜像证据](results/open-assembly/n22/audit.json)
