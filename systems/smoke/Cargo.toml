@@ -21,3 +21,17 @@ probe = ["boot", "tt-startup/register-probe"]
 tt-composition = { path = "../../composition" }
 tt-startup = { path = "../../foundation", optional = true }
 tt-modules = { path = "../../modules" }
+
+[[bin]]
+name = "p7"
+path = "src/p7.rs"
+test = false
+bench = false
+required-features = ["boot"]
+
+[[bin]]
+name = "clock"
+path = "src/clock.rs"
+test = false
+bench = false
+required-features = ["boot"]

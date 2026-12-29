@@ -1,5 +1,7 @@
 //! Bounded, synchronous request processing, derived from N30's Gateway port.
 
+pub mod notification;
+
 /// Write at most OUT bytes and return the number produced. None rejects the input.
 pub trait Process<const IN: usize, const OUT: usize> {
     fn handle(input: &[u8; IN], output: &mut [u8; OUT]) -> Option<usize>;
@@ -30,5 +32,26 @@ pub struct Loopback;
 impl Service for Loopback {
     fn handle(value: u32) -> u32 {
         value
+    }
+}
+
+/// The system supplies caller from Context, never from the service payload.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Request {
+    pub caller: usize,
+    pub id: u8,
+    pub value: u32,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Decision {
+    pub next: usize,
+    pub result: u32,
+}
+impl Request {
+    pub fn deny(self) -> Decision {
+        self.resume(self.caller, u32::MAX)
+    }
+    pub fn resume(self, next: usize, result: u32) -> Decision {
+        Decision { next, result }
     }
 }

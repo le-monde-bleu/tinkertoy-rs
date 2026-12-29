@@ -1,13 +1,16 @@
-//! Static scalar service bindings. Machine policy and boot stay in the system.
+//! Static service bindings. Machine policy and boot stay in the system.
 #![no_std]
 #![forbid(unsafe_code)]
+
+pub mod dispatch;
 
 use core::marker::PhantomData;
 use tt_modules::services::{Call, Service};
 
-pub struct Binding {
+pub type Scalar = fn(u32) -> u32;
+pub struct Binding<H = Scalar> {
     id: u8,
-    handle: fn(u32) -> u32,
+    handle: H,
 }
 
 impl Binding {
@@ -19,11 +22,11 @@ impl Binding {
     }
 }
 
-pub struct Table(&'static [Binding]);
+pub struct Table<H: 'static = Scalar>(&'static [Binding<H>]);
 
-impl Table {
+impl<H: 'static> Table<H> {
     /// N30's reserved-number and uniqueness rules, evaluated in Recipe::TABLE.
-    pub const fn new(entries: &'static [Binding]) -> Self {
+    pub const fn new(entries: &'static [Binding<H>]) -> Self {
         let mut i = 0;
         while i < entries.len() {
             assert!(entries[i].id >= 16, "reserved service");
@@ -37,7 +40,7 @@ impl Table {
         Self(entries)
     }
 
-    const fn find(&self, id: u8) -> Option<&Binding> {
+    const fn find(&self, id: u8) -> Option<&Binding<H>> {
         let mut i = 0;
         while i < self.0.len() {
             if self.0[i].id == id {
@@ -47,27 +50,30 @@ impl Table {
         }
         None
     }
-
+}
+impl Table {
     /// An incoming trap is dynamic, even when every application call is known.
     pub fn dispatch(&self, id: u8, value: u32) -> Option<u32> {
         self.find(id).map(|entry| (entry.handle)(value))
     }
 }
 
-pub trait Recipe {
-    const TABLE: Table;
+pub trait Recipe<H: 'static = Scalar> {
+    const TABLE: Table<H>;
 }
 
 /// Only the system supplies the transport. R carries no runtime state.
-pub struct Client<R, F>(F, PhantomData<R>);
+pub struct Client<R, F, H = Scalar>(F, PhantomData<(R, H)>);
 
-impl<R: Recipe, F: FnMut(u8, u32) -> u32> Client<R, F> {
+impl<H: 'static, R: Recipe<H>, F: FnMut(u8, u32) -> u32> Client<R, F, H> {
     pub fn new(send: F) -> Self {
         Self(send, PhantomData)
     }
 }
 
-impl<R: Recipe, F: FnMut(u8, u32) -> u32, const ID: u8> Call<ID> for Client<R, F> {
+impl<H: 'static, R: Recipe<H>, F: FnMut(u8, u32) -> u32, const ID: u8> Call<ID>
+    for Client<R, F, H>
+{
     fn call(&mut self, value: u32) -> u32 {
         const { assert!(R::TABLE.find(ID).is_some(), "missing required service") };
         (self.0)(ID, value)

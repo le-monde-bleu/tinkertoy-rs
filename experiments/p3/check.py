@@ -18,7 +18,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def verify(out):
+def verify(out, extra=None):
     assert not out.is_relative_to(ROOT)
     shutil.copytree(HERE / "downstream", out, ignore=shutil.ignore_patterns("target"))
     manifest = out / "Cargo.toml"
@@ -78,6 +78,9 @@ def verify(out):
     ]:
         config.write_text(original.replace(entry, replacement), encoding="utf8")
         result["rejections"][name] = cargo("test", "--no-run", "--test", "value", error=error)
+    if extra:
+        config.write_text(original, encoding="utf8")
+        result["extension"] = extra(check, cargo)
     assert digest(client) == result["client_sha256"]
     return result
 

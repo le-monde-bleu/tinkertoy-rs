@@ -1,6 +1,6 @@
 # Tinkertoy-RS
 
-## research/type-safe-composition · P6
+## research/type-safe-composition · P7
 
 [工程方案](docs/type-safe-composition/P1-P20.md) · [开发追踪与复核](docs/type-safe-composition/TRACKING.md) · [安全不变量](docs/type-safe-composition/INVARIANTS.md)
 
@@ -11,6 +11,8 @@ P4 新增[任务记录与控制器](modules/src/task/mod.rs)、[同一脚本下�
 P5 新增[调度器与就绪队列](modules/src/scheduler/mod.rs)、[类型化事件路由](modules/src/scheduler/assembly.rs)和[下游替换示例](experiments/p5/client.rs)。
 
 P6 新增[有界分配器](modules/src/memory/mod.rs)、[切片内空闲链表](modules/src/memory/heap.rs)与[同一控制器下的分配器替换](modules/tests/allocator.rs)。
+
+P7 新增[分派器](composition/src/dispatch.rs)、[等待与唤醒例程](modules/src/services/notification.rs)、[双任务系统](systems/smoke/src/p7.rs)和[计时系统](systems/smoke/src/clock.rs)。
 
 下文为历史资料，复现旧工程请在独立工作树检出 [N30](https://github.com/le-monde-bleu/tinkertoy-rs/tree/b8a2b0b80a55d3ec120711ef7a2f0a07739f6d92) 后执行。
 

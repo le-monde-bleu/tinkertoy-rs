@@ -241,3 +241,44 @@ cargo +nightly-2025-02-01 miri test --frozen -p tt-modules --test allocator --te
 cargo clippy --frozen -p tt-modules --tests
 python -B experiments/p6/check.py
 ```
+
+## P7　系统调用、分派器与内核服务例程
+
+基于 P6 `3d58e22d`。复用 N30 的 `src/tasks/task.rs` 中 Mapper、Injector、dispatch_with 的处理顺序，以及 `components/dispatch` 的调用者约束和调度动作思路。参照 `examples/n15/gateway/system.rs` 的 16–18 号标量入口。本轮用最小通知协议验证接口，未复刻 Gateway 串口读满 32 B 的业务。编号在各自配方内定义。
+
+### 从调用端到返回现场
+
+1. **调用端**　[类型化等待与通知](../../modules/src/services/notification.rs)只要求相应编号的 Call。WAIT 为 17，NOTIFY 为 16，参数是一个 u8 标签。成功值分别为 0x7100 或 0x8200 与标签的按位或。u32::MAX 是本配方拒绝码，P3 的通用标量服务仍可返回这个数。启动系统分别经 Device::call 和 invoke 进入同一机器 ABI。
+2. **组装与映射**　[复用 P3 的静态表](../../composition/src/lib.rs)，将表项的函数类型参数化，保留默认标量签名。需要调度的系统改用 Routine<C>，表只存函数，状态由系统持有。常量表统一检查保留号和重复号，客户端实例化时检查缺项。直接匹配的实现须自行维护映射一致性。
+3. **分派**　[dispatch_with](../../composition/src/dispatch.rs)接收已解码的 Request。调用者来自 Context.current，不从参数猜测。一次映射选中一个例程或就地拒绝，前后动作各执行一次。钩子只观察值副本，不能借此改写恢复地址。无钩子时传单元类型。没有引入第二份就绪位图。
+4. **例程**　等待要求 Handle<Block>，唤醒要求 Handle<Wake>。P5 Multi 持有唯一调度状态，Pair 另存一个待确认标签。只允许 0 号等待、1 号通知。阻塞前先确认对端就绪，调度成功后才更新标签。错误标签不消耗等待项。等待例程立即返回调度决定，原任务在被唤醒后才读到应答。该方案适用于可在挂起前确定结果的通知，不能直接传回未来才到达的数据。
+5. **机器动作**　[双任务系统](../../systems/smoke/src/p7.rs)把决定转换为 Action::Run，核对入口和出口的当前槽。底座在选择目标后仍向原调用者的 sp 写回，再恢复所选槽。返回值与恢复目标分开传递，构件不持有可写帧。底座没有代码改动，未新增 unsafe 或堆分配。
+
+### ABI 与信任边界
+
+|项目|ARM Cortex-M3|IA-32|
+|---|---|---|
+|陷阱和编号|SVC，r0|int 255，EAX|
+|业务参数|r1 指向游标，检查 4 B 游标及至少 8 B 参数窗口|EDX 指向三个 32 位字，检查 12 B 窗口|
+|返回和探针|原帧 r0，抽查 r4|原帧 EAX，抽查 EDI|
+
+通用业务只传首个 u32。0–15 保留，4 由底座处理诊断输出。Device::call 拒绝保留号，invoke 把违规视为致命错误。业务拒绝与坏帧处理不同，ARM 游标窗口失败预置拒绝值并跳过上层，IA-32 参数窗口失败走底座致命路径。沿用 P2 的边界测试，没有向实机注入损坏帧。直接获得原始入口的代码仍能发起业务调用，因此服务端也核对调用者，尚未建立通用设备授权机制。
+
+### 验证与结果
+
+- [主机对照](../../composition/tests/dispatch.rs)固定调用脚本，分别换完整调用端和 WAIT 编解码。固定例程和调度器，换直接分派和表分派，再单换映射函数。十个请求逐项核对调用者、结果、下一槽、对端状态和钩子顺序。固定通用分派函数及编号，换整组例程后再单换接收例程，两轮有效等待、完成各两次，拒绝路径不多计。
+- [外部工程](../../experiments/p7/external.json)复用 P3 临时工程，原标量提供者及两端构建通过。新增缺服务、保留号、重复号三项 E0080，以及缺 Wake 的 E0277。静态检查不能证明任意函数的行为符合其编号。
+- [两端回执](../../experiments/p7/results.json)记录 ARM QEMU 和 IA-32 v86 的 UART 和 ELF 哈希。两个目标均完成 0 → 1 → 0 → 1 → 0。先拒绝越权、超宽参数、未知号 255 和不匹配通知，再观察主任务 ACK3、工作任务 ACK3、主任务 ACK9。两种 ACK3 的原始值不同，可发现写错帧。最后一次工作任务的返回未恢复，未计入已观察应答。
+- [仅计时配方](../../systems/smoke/src/clock.rs)只绑定 18 号读时钟，关闭 RX。两端都拒绝 16 和 17，并观察到真实定时中断推进计数。对照镜像含两个输出标记及 Pair、Multi、worker 符号片段，计时镜像均缺失。此为路径裁剪抽查，共用串口诊断仍在。最终二进制全面裁剪留待 P9–P10。
+- 工作区 24 项通过。定向 Miri 3 项仅覆盖主机替换路径。Clippy 的宿主检查仍有底座既有的 Parents 未使用和 System 类型复杂度提示。P8 再验证异步抢占和事件嵌套。
+
+### 复核命令
+
+```powershell
+cargo test --frozen --workspace --lib --tests
+cargo +nightly-2025-02-01 miri test --frozen -p tt-composition --test dispatch
+python -B experiments/p7/external.py
+node experiments/p7/check.mjs ../tinkertoy-rs-open/target
+```
+
+机器实验抽取 P2 的依赖哈希校验、启动和 UART 比对为 [machine.mjs](../../experiments/machine.mjs)，直接用 Cargo 构建当前配方，不复用旧镜像。Python 和 Node 仅用于验证。
