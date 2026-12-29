@@ -15,6 +15,18 @@ pub struct Recyclable<B> {
     pub allocation: B,
 }
 
+/// Reserve a logical interval only. Dropping a rejected record rolls it back.
+pub fn reserve<A: crate::memory::Allocate>(
+    allocator: &A,
+    slot: usize,
+    bytes: usize,
+) -> Option<Recyclable<A::Block<'_>>> {
+    Some(Recyclable {
+        slot,
+        allocation: allocator.allocate(bytes)?,
+    })
+}
+
 /// Optional I/O can declare which stack forms it supports.
 pub trait Compatible<S> {}
 impl<S> Compatible<S> for () {}

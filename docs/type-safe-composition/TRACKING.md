@@ -201,3 +201,43 @@ cargo +nightly-2025-02-01 miri test --frozen -p tt-modules --test scheduler
 cargo clippy --frozen -p tt-modules --tests
 python -B experiments/p5/check.py
 ```
+
+## P6　内存分配器与存储构建块
+
+基于 P5 `f49fa193`，复用 N30 `b8a2b0b8` 的 `src/storage/memory.rs` 与 `src/storage/heap.rs`。生产实现不引入全局堆、unsafe、物理地址授予或新的底座依赖。测试中的 Vec 仅用于主机保存活动块。
+
+### 结构与设计取舍
+
+- **整体替换**　[Allocate](../../modules/src/memory/mod.rs) 用关联类型 `Block<'a>` 允许不同实现携带自己的块表示。[reserve](../../modules/src/task/mod.rs) 只把申请结果装入 Recyclable，控制器沿用 P4 的构造和终结回调。下游 [Pair](../../modules/tests/allocator.rs) 用两个 Cell 和独立 Ticket 表示两个 32 B 逻辑区间，未引用内置账本和块。五个配置共用三槽控制器、两个可分配区间。多留一个任务槽才能区分控制器满和分配器耗尽。
+- **局部替换**　固定 Exact，只换 Fixed、Fast、FreeList、Buddy 四种 Book。Fixed 逐位查找，Fast 先找非零字再计算尾零。FreeList 记录有序已占区间，删除后空隙自然合并，元数据槽数也是容量限制。Buddy 用每节点一个占用位表示子树，按最小合适区间拆分，释放时逐级重算父位。
+- **对齐**　固定 FreeList，17 B 请求用 Exact、Constant<8>、PowerOfTwo 分别占 17、24、32 B。Aligner 只上调大小，不能单独保证任意起始物理地址对齐。常量对齐要求合适的基址与步长，Buddy 另外保证对应阶的偏移对齐。
+- **签发与归还**　N30 的 Block 只记起点和长度。两个同型池可同时分配偏移 0、长度 32 的区间，单凭这两个数无法辨别归属。P6 分离账本数据 Extent 与私有构造的 Block。后者借用签发账本，禁止签发方提前失效，同型不同池在 free 时比较引用身份。显式归还失败返回原块，成功才把所有者置空，随后析构不会重复释放。Option<&...> 借用空指针表示已归还，无须额外布尔字段。
+- **回滚与成本**　RefCell 只在操作账本时短暂可变借用，允许多个块同时存活。未接纳的任务沿用 P4 的 Drop 回滚。要求串行且不可重入，第三方账本必须正确维护互斥、拒绝时不改状态、析构时接受合法归还，否则可能断言失败。类型系统不证明这些语义。禁止用逻辑块代替物理栈恢复权。
+- **真实字节视图**　另保留 N30 [切片内空闲链表](../../modules/src/memory/heap.rs)，用 16 B 头和相对偏移连接空闲块。数据视图同时受堆与 Region 借用约束。此路径需显式归还，不用于控制器自动回滚。偏移分配器不提供把任意切片解释为所属内存的接口。
+
+### 验证和复核
+
+工作区主机测试 21 项通过，定向 Miri 通过 7 项（控制器替换 1 项、内存路径 6 项）。格式和 tt-modules Clippy 检查通过。
+
+[独立区间模型](../../modules/tests/memory.rs)用 256 项逐字节占用图，每种账本执行 160 步确定性申请或归还，检查可用性、对齐、互斥、边界和最终耗尽。Buddy 只要求存在合法对齐区间，不强制与首次适配选择相同的地址。另对 FreeList、Buddy 和可接受小请求的定长池依次申请 128、128、64 B，均在第三次拒绝。切片堆单独按 256 B 含头部的口径验证，释放中间块后两侧合并，可再申请 240 B。
+
+同一控制器验证接纳失败回滚、耗尽、撤回拒绝、复用和整表析构。另测同偏移异域归还、账本暂拒后重试、33 槽位图尾部、零值和溢出。[仓库外检查](../../experiments/p6/check.py)确认伪造 Block、二次归还、提前销毁签发方分别触发 E0451、E0382、E0505。
+
+[两端回执](../../experiments/p6/results.json)来自 rustc 1.82.0 编译同一控制器客户端和读取目标对象。thumbv7m 与 i686 一致，单位 B。
+
+|测量对象|大小|
+|---|---:|
+|Fixed<32> 或 Fast<32>，一个位图字|8|
+|FreeList<2>|24|
+|Buddy<1>|12|
+|Allocator<Fixed<32>, Exact>|12|
+|对应活动 Block|12|
+
+相较裸固定池账本，组合分配器多 4 B 借用状态。相较两个 32 位区间字段，活动块多 4 B 所有者引用。对象尺寸不含被管理空间，不能推断运行时间和最终镜像变化。未改机器路径，按方案不重复 QEMU，P9–P10 验收产物裁剪。
+
+```powershell
+cargo test --frozen --workspace --lib --tests
+cargo +nightly-2025-02-01 miri test --frozen -p tt-modules --test allocator --test memory
+cargo clippy --frozen -p tt-modules --tests
+python -B experiments/p6/check.py
+```
