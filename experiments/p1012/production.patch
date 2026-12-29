@@ -1,0 +1,43 @@
+diff --git a/foundation/common/lib.rs b/foundation/common/lib.rs
+index e71dfa63..15163642 100644
+--- a/foundation/common/lib.rs
++++ b/foundation/common/lib.rs
+@@ -197 +197 @@ mod port;
+-pub use port::{bind, invoke, wait, write};
++pub use port::{bind, invoke, wait, write, write_fixed};
+diff --git a/foundation/common/port.rs b/foundation/common/port.rs
+index e40dc78f..704114a6 100644
+--- a/foundation/common/port.rs
++++ b/foundation/common/port.rs
+@@ -81,0 +82,9 @@ pub fn write(bytes: &[u8]) {
++    write_chunks::<32>(bytes)
++}
++/// Send one nonempty, fixed-size message through the same checked stack ABI.
++pub fn write_fixed<const N: usize>(bytes: &[u8; N]) {
++    const { assert!(N > 0 && N <= 32) };
++    write_chunks::<N>(bytes)
++}
++#[inline(always)]
++fn write_chunks<const N: usize>(bytes: &[u8]) {
+@@ -83,2 +92,2 @@ pub fn write(bytes: &[u8]) {
+-    for chunk in bytes.chunks(32) {
+-        let mut local = [0u8; 32];
++    for chunk in bytes.chunks(N) {
++        let mut local = [0u8; N];
+diff --git a/systems/irrigation/src/actuator.rs b/systems/irrigation/src/actuator.rs
+index 799b5a68..d63c1bf1 100644
+--- a/systems/irrigation/src/actuator.rs
++++ b/systems/irrigation/src/actuator.rs
+@@ -49,0 +50,2 @@ impl Driver {
++    // Keep the receive loop in the trap frame, including the Done fast path.
++    #[inline(always)]
+diff --git a/systems/irrigation/src/event_port.rs b/systems/irrigation/src/event_port.rs
+index dc36e13d..208d0967 100644
+--- a/systems/irrigation/src/event_port.rs
++++ b/systems/irrigation/src/event_port.rs
+@@ -3 +3 @@ use tt_irrigation::protocol::message;
+-use tt_startup::{invoke, write, Action};
++use tt_startup::{invoke, write_fixed, Action};
+@@ -9 +9 @@ pub fn emit(kind: u16) {
+-    write(&message(kind, 0))
++    write_fixed(&message(kind, 0))

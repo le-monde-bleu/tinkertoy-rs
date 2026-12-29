@@ -78,10 +78,34 @@ pub fn invoke(id: u8, value: u32) -> u32 {
     require(id >= 16);
     hw::service(id as u32, [value as usize, 0, 0])
 }
-pub fn write(bytes: &[u8]) {
+/// Arrays of 1..=32 bytes use an exact stack buffer. Slices and larger
+/// arrays use bounded chunks. Empty inputs issue no service call.
+pub fn write(bytes: &(impl Output + ?Sized)) {
+    bytes.send()
+}
+// The port module is private. Only these two representations can dispatch.
+pub trait Output {
+    fn send(&self);
+}
+impl Output for [u8] {
+    fn send(&self) {
+        write_chunks::<32>(self)
+    }
+}
+impl<const N: usize> Output for [u8; N] {
+    fn send(&self) {
+        if N > 0 && N <= 32 {
+            write_chunks::<N>(self)
+        } else {
+            write(&self[..])
+        }
+    }
+}
+#[inline(always)]
+fn write_chunks<const N: usize>(bytes: &[u8]) {
     // The ABI accepts only stack-backed slices, never an arbitrary user address.
-    for chunk in bytes.chunks(32) {
-        let mut local = [0u8; 32];
+    for chunk in bytes.chunks(N) {
+        let mut local = [0u8; N];
         local[..chunk.len()].copy_from_slice(chunk);
         require(hw::service(4, [local.as_ptr() as usize, chunk.len(), 0]) == chunk.len() as u32);
     }

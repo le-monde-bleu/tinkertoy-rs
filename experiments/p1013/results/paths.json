@@ -1,0 +1,36 @@
+{
+  "thumbv7m-none-eabi": {
+    "monitor": [
+      "array"
+    ],
+    "actuator": [
+      "array"
+    ],
+    "gateway": [
+      "slice"
+    ],
+    "p2": [
+      "array",
+      "slice"
+    ],
+    "E0603": "struct Foreign; impl tt_startup::port::Output for Foreign {fn send(&self){}}",
+    "E0277": "fn wrong(){write(&[1u16;2]);}"
+  },
+  "i686-unknown-linux-gnu": {
+    "monitor": [
+      "array"
+    ],
+    "actuator": [
+      "array"
+    ],
+    "gateway": [
+      "slice"
+    ],
+    "p2": [
+      "array",
+      "slice"
+    ],
+    "E0603": "struct Foreign; impl tt_startup::port::Output for Foreign {fn send(&self){}}",
+    "E0277": "fn wrong(){write(&[1u16;2]);}"
+  }
+}

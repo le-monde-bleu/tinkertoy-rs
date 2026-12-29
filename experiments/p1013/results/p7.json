@@ -1,0 +1,41 @@
+[
+  {
+    "target": "thumbv7m-none-eabi",
+    "bin": "p7",
+    "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+    "markers": [
+      "P7 WORKER",
+      "P7 MAIN ACK9",
+      "8services12notification13Pair",
+      "9scheduler38Multi",
+      "6worker17h"
+    ],
+    "sha256": "7ed6f5797d069141474db4ef5a972b06fcd8a734f02f77dd55bac67aadc558c3"
+  },
+  {
+    "target": "thumbv7m-none-eabi",
+    "bin": "clock",
+    "output": "P7 CLOCK OK\n",
+    "markers": [],
+    "sha256": "82170359dbaceefc9d126c056e6b269bc011f6745c4efc6aed964798c94bf982"
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "bin": "p7",
+    "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+    "markers": [
+      "P7 MAIN ACK9",
+      "8services12notification13Pair",
+      "9scheduler38Multi",
+      "6worker17h"
+    ],
+    "sha256": "06cf3b44ca2fb0de13f0d28809ad051eb0cf3b1033f2b9acb18c2125150bf313"
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "bin": "clock",
+    "output": "P7 CLOCK OK\n",
+    "markers": [],
+    "sha256": "f08d74b56483f2861381d107e55f98770e081ee7332030c6e353390a95b5433a"
+  }
+]

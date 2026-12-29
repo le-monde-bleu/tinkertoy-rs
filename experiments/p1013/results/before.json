@@ -1,0 +1,119 @@
+{
+  "results": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "p2",
+      "output": "ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEP2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+      "sha256": "79df7038d9155a04e0b0aa4f04e7ab866c6569f5cf44baef5649e4dc4419b522",
+      "code": 1959,
+      "bss": 0
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "p7",
+      "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+      "sha256": "28e090283f99a72e79aee7bc9164fcc67af19100e1be79cb8d64ee1d1c45b771",
+      "code": 6328,
+      "bss": 72
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "clock",
+      "output": "P7 CLOCK OK\n",
+      "sha256": "e15df864621ba09691151b760f654004ecdfdb623a021a73a3d14156db78aea7",
+      "code": 1124,
+      "bss": 8
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "events",
+      "output": "P8 EVENT 3300\nP8 NESTED\nP8 PARENT OK\nP8 REPLACED\nP8 EVENTS OK\n",
+      "sha256": "0b9fe82ec790893f63867e435a3a3b873c9334b6c5ef2c0b27f20b2c32bc7c4a",
+      "code": 5881,
+      "bss": 40
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "threads",
+      "output": "P8 MAIN\nP8 THREAD 3300\nP8 PREEMPT RETURN\nP8 RESUMED\nP8 WAKE RETURN\nP8 NINE OK\n",
+      "sha256": "7b41fd379b260cee74920e2e9476017e23a1338ed6b7c09d2fef7eda338398e2",
+      "code": 8548,
+      "bss": 232
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "p2",
+      "output": "ABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEP2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+      "sha256": "9e421d3aca91b34ac87eb00db70c33688593c80648282b019d64faff7177a842",
+      "code": 2669,
+      "bss": 22640
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "p7",
+      "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+      "sha256": "cccc27ad78a4a1919098ba388d07a85c4dfc70002879efcb95e01cf8dbbbff74",
+      "code": 12183,
+      "bss": 26808
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "clock",
+      "output": "P7 CLOCK OK\n",
+      "sha256": "d8a18d9417b9e613a4a810015bf1d6e2aab9096c969aaf111672aaa8bcad5b52",
+      "code": 2235,
+      "bss": 22644
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "events",
+      "output": "P8 EVENT 3300\nP8 NESTED\nP8 PARENT OK\nP8 REPLACED\nP8 EVENTS OK\n",
+      "sha256": "fa641e128712c0973bbd4f9e939f8c5ffb06f2d042f13de5f845bd51d415e885",
+      "code": 7419,
+      "bss": 20632
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "threads",
+      "output": "P8 MAIN\nP8 THREAD 3300\nP8 PREEMPT RETURN\nP8 RESUMED\nP8 WAKE RETURN\nP8 NINE OK\n",
+      "sha256": "899935616d2e75ae9800a37289d64727cc0ac8b8f69965af85c1700baf8d5844",
+      "code": 11353,
+      "bss": 23764
+    }
+  ],
+  "tests": [
+    "different_providers_share_one_checked_boundary",
+    "dispatcher::tests::rejects_unknown_numbers_without_reserving_a_result_value",
+    "gate_reports_only_transitions",
+    "rejects_short_output",
+    "strict_thresholds",
+    "tests::checked_handoff",
+    "tests::geometry",
+    "tests::nesting",
+    "tests::rejects_invalid_windows_and_payload_overflow",
+    "tests::reuse"
+  ],
+  "edges": {
+    "demo-actuator": [],
+    "demo-gateway": [],
+    "demo-monitor": [],
+    "tt-composition": [
+      "tt-modules"
+    ],
+    "tt-irrigation": [
+      "demo-actuator",
+      "demo-gateway",
+      "demo-monitor",
+      "tt-composition",
+      "tt-modules",
+      "tt-startup"
+    ],
+    "tt-modules": [],
+    "tt-smoke": [
+      "tt-composition",
+      "tt-modules",
+      "tt-startup"
+    ],
+    "tt-startup": []
+  }
+}
