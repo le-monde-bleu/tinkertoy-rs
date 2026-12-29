@@ -97,7 +97,7 @@ fn aligners_and_bitmap_tail() {
     assert_eq!(sizes::<Exact>(), [17, 17]);
     assert_eq!(sizes::<Constant<8>>(), [24, 24]);
     assert_eq!(sizes::<PowerOfTwo>(), [32, 32]);
-    assert_eq!(Constant::<0>::size(9), None);
+    assert_eq!(Constant::<8>::size(0), None);
     assert_eq!(PowerOfTwo::size(0), None);
     assert_eq!(Constant::<8>::size(usize::MAX), None);
     assert_eq!(PowerOfTwo::size(usize::MAX), None);
@@ -168,4 +168,15 @@ fn failed_put_returns_the_original_block() {
     assert!(a.allocate(8).is_none());
     assert!(a.free(x).is_ok());
     assert!(a.allocate(8).is_some());
+}
+
+#[test]
+fn const_pool_masks_unused_words() {
+    const POOL: Fast<8, 3> = Fast::new(33);
+    let mut p = POOL;
+    for i in 0..33 {
+        assert_eq!(p.take(8).unwrap().start, i * 8);
+    }
+    assert!(p.take(8).is_none());
+    assert!(Fast::<8, 0>::new(0).take(8).is_none());
 }

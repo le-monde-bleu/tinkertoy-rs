@@ -1,8 +1,12 @@
-"""Check archived runs against prior traces and current P9.5 image measurements."""
+"""Compare a measurement directory with the historical fixtures or its predecessor."""
+import sys
 import json
 from pathlib import Path
 
-root = Path(__file__).parent
+if not __debug__:
+    raise RuntimeError("run without -O")
+root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
+baseline = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 
 def load(path):
     return json.loads(path.read_text(encoding="utf8"))
@@ -17,7 +21,8 @@ def traces(path, stage):
 after = load(root / "after.json")["images"]
 seen = set()
 for stage in (2, 7, 8, 9):
-    prior = traces(root.parent / f"p{stage}" / "results.json", stage)
+    previous = baseline / f"p{stage}.json" if baseline else root.parent / f"p{stage}" / "results.json"
+    prior = traces(previous, stage)
     now = traces(root / f"p{stage}.json", stage)
     assert len(prior) == len(now) == (6 if stage == 9 else 4)
     for a,b in zip(prior, now):

@@ -11,7 +11,8 @@ pub struct Constant<const A: usize>;
 pub type Exact = Constant<1>;
 impl<const A: usize> Aligner for Constant<A> {
     fn size(n: usize) -> Option<usize> {
-        if A == 0 || n == 0 {
+        const { assert!(A > 0, "zero alignment") }
+        if n == 0 {
             return None;
         }
         n.checked_add((A - n % A) % A)
@@ -169,19 +170,18 @@ struct BitVector<const WORDS: usize> {
     count: usize,
 }
 impl<const W: usize> BitVector<W> {
-    pub fn new(count: usize, ones: bool) -> Self {
-        assert!(count.div_ceil(32) <= W);
-        Self {
-            count,
-            words: core::array::from_fn(|i| {
-                let bits = count.saturating_sub(i * 32).min(32);
-                if ones {
-                    u32::MAX.checked_shr((32 - bits) as u32).unwrap_or(0)
-                } else {
-                    0
-                }
-            }),
+    const fn full(count: usize) -> Self {
+        assert!(count.div_ceil(32) <= W, "pool bitmap too small");
+        let mut words = [0; W];
+        let mut i = 0;
+        while i < count / 32 {
+            words[i] = u32::MAX;
+            i += 1;
         }
+        if count % 32 != 0 {
+            words[i] = (1 << (count % 32)) - 1;
+        }
+        Self { words, count }
     }
     pub fn contains(&self, i: usize) -> bool {
         i < self.count && self.words[i / 32] & (1 << (i % 32)) != 0
@@ -224,14 +224,14 @@ pub type Fast<const S: usize, const W: usize = 1> = Pool<S, true, W>;
 /// Optional size class accepting any nonzero request up to S bytes.
 pub type Bounded<const S: usize, const F: bool, const W: usize = 1> = Pool<S, F, W, false>;
 impl<const S: usize, const F: bool, const W: usize, const E: bool> Pool<S, F, W, E> {
-    pub fn new(count: u32) -> Self {
+    pub const fn new(count: u32) -> Self {
         let count = count as usize;
         const {
             assert!(S != 0);
         }
-        assert!(count.div_ceil(32) <= W && S.checked_mul(count).is_some());
+        assert!(S.checked_mul(count).is_some(), "pool capacity overflow");
         Self {
-            free: BitVector::new(count, true),
+            free: BitVector::full(count),
         }
     }
 }

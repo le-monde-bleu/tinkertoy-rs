@@ -1,14 +1,15 @@
+use super::Op;
 use irrigation_protocol::message;
 use tt_startup::{invoke, write, Action};
 pub struct Port;
-pub fn call(n: u8, arg: u32) -> u32 {
-    invoke(16 + n, arg)
+pub fn call(op: Op, arg: u32) -> u32 {
+    invoke(op as u8, arg)
 }
 pub fn emit(kind: u16) {
     write(&message(kind, 0))
 }
 pub fn finish() -> ! {
-    call(2, 0);
+    call(Op::Done, 0);
     unreachable!()
 }
 pub fn post(h: Result<Option<tt_startup::Handler>, tt_modules::execution::Error>) -> Action {

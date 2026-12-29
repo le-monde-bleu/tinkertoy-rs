@@ -105,9 +105,8 @@ pub trait Startup<const N: usize>: Config<N> {
     fn boot() -> Self::State;
     fn greet(_base: u32, _write: fn(&[u8])) {}
     fn main(io: Device) -> !;
-    fn worker(_: Device) -> ! {
-        unreachable!()
-    }
+    /// A worker entry is required even if secondary slots start dormant.
+    const WORKER: Option<Handler> = None;
 }
 
 /// A policy proposes checked operations, never machine frames.
@@ -129,14 +128,17 @@ impl<const N: usize> Layout<N> {
         assert!(N > 0);
         let mut ends = [0; N];
         let mut i = 0;
-        let mut offset = 0;
+        let mut offset: usize = 0;
         while i < N {
             let bytes = sizes[i];
             assert!(
                 bytes >= 512 && bytes <= 65536 && bytes % 16 == 0,
                 "invalid stack geometry"
             );
-            offset += bytes + GAP;
+            offset = match offset.checked_add(bytes + GAP) {
+                Some(end) => end,
+                None => panic!("stack layout overflow"),
+            };
             ends[i] = offset;
             i += 1;
         }

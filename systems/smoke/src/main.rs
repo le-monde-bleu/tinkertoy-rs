@@ -61,4 +61,4 @@ impl Policy for Driver {
     }
 }
 
-tt_startup::install!(crate::Driver, 1);
+tt_startup::install!(crate::Driver);

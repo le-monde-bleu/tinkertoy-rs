@@ -9,16 +9,10 @@ use tt_composition::{
 use tt_modules::services::{Call, Decision, Request};
 use tt_startup::{write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 
-const TIME: u8 = 18;
+tt_composition::service_ids! { enum ReadTime { Now = 18 } }
+const TIME: u8 = ReadTime::Now as u8;
 struct Clock;
 struct Counter(u32);
-struct ReadTime;
-impl TryFrom<u8> for ReadTime {
-    type Error = ();
-    fn try_from(id: u8) -> Result<Self, ()> {
-        (id == TIME).then_some(Self).ok_or(())
-    }
-}
 fn read(clock: &mut Counter, r: Request) -> Decision {
     if r.value != 0 {
         return r.deny();
@@ -62,7 +56,7 @@ impl Policy for Counter {
             }
             Trap::Service(id) => {
                 let d = dispatch_with(
-                    &|_: ReadTime| Clock::TABLE.route(TIME),
+                    &|op: ReadTime| Clock::TABLE.route(op as u8),
                     self,
                     Request {
                         caller: c.current,
@@ -77,4 +71,4 @@ impl Policy for Counter {
         }
     }
 }
-tt_startup::install!(crate::Clock, 1);
+tt_startup::install!(crate::Clock);

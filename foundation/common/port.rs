@@ -12,12 +12,15 @@ mod hw;
 /// They are trusted glue even when invoked from an otherwise safe image.
 #[macro_export]
 macro_rules! install {
+    ($policy:ty) => {
+        $crate::install!($policy, <$policy>::STACKS.len());
+    };
     ($policy:ty,$count:expr) => {
         mod machine {
             const N: usize = $count;
             type Driver = $policy;
             use $crate::Config;
-            type Runtime = $crate::Machine<Driver, N, { Driver::DEPTH }>;
+            type Runtime = $crate::Machine<Driver, N, { <Driver as Config<N>>::DEPTH }>;
             #[cfg_attr(target_arch = "arm", link_section = ".stacks")]
             static mut STACKS: core::mem::MaybeUninit<$crate::Arena<{ Runtime::BYTES }>> =
                 core::mem::MaybeUninit::uninit();
@@ -92,14 +95,15 @@ pub struct Machine<P: Startup<N>, const N: usize, const D: usize> {
     frames: Frames<N>,
 }
 impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
-    const LAYOUT: Layout<N> = Layout::new(P::STACKS);
+    const LAYOUT: Layout<N> = {
+        assert!(N <= 1 || P::WORKER.is_some(), "missing worker entry");
+        assert!(D == 0 || N == 1, "nested frames require one slot");
+        Layout::new(P::STACKS)
+    };
     pub const BYTES: usize = Self::LAYOUT.bytes();
     extern "C" fn run() -> ! {
         hw::ready();
         P::main(Device(()))
-    }
-    extern "C" fn worker() -> ! {
-        P::worker(Device(()))
     }
     /// # Safety
     /// Called once from reset with disjoint static storage, before enabling IRQs.
@@ -121,7 +125,7 @@ impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
             let entry = if id == 0 {
                 Self::run as usize
             } else {
-                Self::worker as usize
+                P::WORKER.unwrap() as usize
             };
             // SAFETY: layout checked at const eval, each new stack initialized exactly once.
             unsafe { hw::frame(top, entry, Self::LAYOUT.window(base, id)) }
@@ -207,7 +211,11 @@ impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
                 let top = base + Self::LAYOUT.0[slot] - GAP;
                 // SAFETY: policy quiesced the previous instance before reuse.
                 this.frames.saved[slot] = unsafe {
-                    hw::frame(top, Self::worker as usize, Self::LAYOUT.window(base, slot))
+                    hw::frame(
+                        top,
+                        P::WORKER.unwrap() as usize,
+                        Self::LAYOUT.window(base, slot),
+                    )
                 };
                 (next, Some(result))
             }

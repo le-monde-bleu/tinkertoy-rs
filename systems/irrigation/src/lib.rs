@@ -28,24 +28,31 @@ impl Input {
     }
 }
 
+// One permanently idle slot precedes the readers on every target.
+const READERS: usize = 3;
+pub const SLOTS: usize = {
+    assert!(READERS > 0, "gateway needs a reader");
+    READERS + 1
+};
+
 /// N30 Workers with permanent private frame buffers. No pointer or saved SP.
 pub struct Readers {
-    run: Multi<4, 2, false, RoundRobin, tt_modules::scheduler::Linked<4, 2>, usize, ()>,
-    wait: Fifo<4>,
-    data: [[u8; 32]; 3],
-    filled: [usize; 3],
+    run: Multi<SLOTS, 2, false, RoundRobin, tt_modules::scheduler::Linked<SLOTS, 2>, usize, ()>,
+    wait: Fifo<SLOTS>,
+    data: [[u8; 32]; READERS],
+    filled: [usize; READERS],
 }
 impl Default for Readers {
     fn default() -> Self {
         let mut run = Multi::with_storage((), RoundRobin, Default::default());
-        for id in 0..4 {
+        for id in 0..SLOTS {
             run.send(Create(id, usize::from(id != 0))).unwrap();
         }
         Self {
             run,
             wait: Fifo::default(),
-            data: [[0; 32]; 3],
-            filled: [0; 3],
+            data: [[0; 32]; READERS],
+            filled: [0; READERS],
         }
     }
 }

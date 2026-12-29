@@ -7,6 +7,27 @@ pub mod dispatch;
 use core::marker::PhantomData;
 use tt_modules::services::{Call, Service};
 
+/// Numbers below this boundary belong to the machine ABI.
+pub const FIRST_SERVICE: u8 = 16;
+
+/// Direct dispatch has no table. One declaration fixes the wire numbers
+/// and gives the receiver a closed key for exhaustive matching.
+#[macro_export]
+macro_rules! service_ids {
+    ($vis:vis enum $name:ident { $($op:ident = $id:literal),+ $(,)? }) => {
+        #[repr(u8)]
+        $vis enum $name { $($op = $id),+ }
+        const _: () = { $(::core::assert!($name::$op as u8 >= $crate::FIRST_SERVICE, "reserved service");)+ };
+        impl ::core::convert::TryFrom<u8> for $name {
+            type Error = ();
+            fn try_from(id: u8) -> ::core::result::Result<Self, ()> {
+                use ::core::result::Result::{Ok, Err};
+                match id { $($id => Ok(Self::$op),)+ _ => Err(()) }
+            }
+        }
+    };
+}
+
 pub type Scalar = fn(u32) -> u32;
 pub struct Binding<H = Scalar> {
     id: u8,
@@ -29,7 +50,7 @@ impl<H: 'static> Table<H> {
     pub const fn new(entries: &'static [Binding<H>]) -> Self {
         let mut i = 0;
         while i < entries.len() {
-            assert!(entries[i].id >= 16, "reserved service");
+            assert!(entries[i].id >= FIRST_SERVICE, "reserved service");
             let mut j = 0;
             while j < i {
                 assert!(entries[j].id != entries[i].id, "duplicate service");
@@ -67,6 +88,10 @@ pub struct Client<R, F, H = Scalar>(F, PhantomData<(R, H)>);
 
 impl<H: 'static, R: Recipe<H>, F: FnMut(u8, u32) -> u32> Client<R, F, H> {
     pub fn new(send: F) -> Self {
+        // Force const validation even when the transport never sends a call.
+        const {
+            let _ = R::TABLE;
+        }
         Self(send, PhantomData)
     }
 }

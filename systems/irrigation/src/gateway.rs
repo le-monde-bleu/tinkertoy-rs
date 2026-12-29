@@ -6,7 +6,7 @@ use tt_composition::{
     dispatch::{dispatch_with, Routine},
     Binding, Client, Recipe, Table,
 };
-use tt_irrigation::Readers;
+use tt_irrigation::{Readers, SLOTS};
 use tt_modules::services::{Call, Decision, Request};
 use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 const START: u8 = 16;
@@ -44,16 +44,15 @@ fn receive(port: &mut (impl Call<RECEIVE> + Call<WORD>), input: &mut [u8; 32]) {
         w.copy_from_slice(&Call::<WORD>::call(port, i as u32).to_le_bytes());
     }
 }
-const COUNT: usize = 4;
 struct Driver {
     tasks: Readers,
 }
-impl Config<COUNT> for Driver {
-    const STACKS: [usize; COUNT] = [DEFAULT; COUNT];
+impl Config<SLOTS> for Driver {
+    const STACKS: [usize; SLOTS] = [DEFAULT; SLOTS];
     const TIMER: bool = false;
     const RX: bool = true;
 }
-impl Startup<COUNT> for Driver {
+impl Startup<SLOTS> for Driver {
     type State = Self;
     fn boot() -> Self {
         Self {
@@ -67,17 +66,18 @@ impl Startup<COUNT> for Driver {
             tt_startup::wait()
         }
     }
-    fn worker(_: Device) -> ! {
-        let mut input = [0; 32];
-        let mut output = [0; 64];
-        let mut port = Client::<Self, _, Routine<Readers>>::new(invoke);
-        loop {
-            receive(&mut port, &mut input);
-            if let Some(n) =
-                demo_gateway::App::handle(&input, &mut output).filter(|n| *n <= output.len())
-            {
-                write(&output[..n])
-            }
+    const WORKER: Option<tt_startup::Handler> = Some(worker);
+}
+extern "C" fn worker() -> ! {
+    let mut input = [0; 32];
+    let mut output = [0; 64];
+    let mut port = Client::<Driver, _, Routine<Readers>>::new(invoke);
+    loop {
+        receive(&mut port, &mut input);
+        if let Some(n) =
+            demo_gateway::App::handle(&input, &mut output).filter(|n| *n <= output.len())
+        {
+            write(&output[..n])
         }
     }
 }
@@ -108,4 +108,4 @@ impl Policy for Driver {
         Action::Run(self.tasks.current(), 0)
     }
 }
-tt_startup::install!(crate::Driver, crate::COUNT);
+tt_startup::install!(crate::Driver);

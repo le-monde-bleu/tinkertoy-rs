@@ -8,19 +8,22 @@ use irrigation_protocol::*;
 use tt_irrigation::Input;
 use tt_modules::execution::{Events, Registry};
 use tt_startup::{Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
+tt_composition::service_ids! {
+    enum Op { Bind = 16, Post = 17, Done = 18, Level = 19 }
+}
 impl SensorPort for Port {
     fn level(&self) -> u32 {
-        call(3, 0)
+        call(Op::Level, 0)
     }
     fn post(&mut self, w: Watch) {
-        call(1, if w == Watch::ForDry { 2 } else { 3 });
+        call(Op::Post, if w == Watch::ForDry { 2 } else { 3 });
     }
     fn report(&mut self, w: Watch) -> bool {
         emit(if w == Watch::ForDry { DRY } else { WET });
         true
     }
     fn watch(&mut self, w: Watch) {
-        call(0, if w == Watch::ForDry { 1 } else { 4 });
+        call(Op::Bind, if w == Watch::ForDry { 1 } else { 4 });
     }
 }
 extern "C" fn read() -> ! {
@@ -40,7 +43,7 @@ extern "C" fn wet() -> ! {
     finish()
 }
 struct Driver {
-    events: Events<Registry<4>, 3, 3, true>,
+    events: Events<Registry<4>, { Driver::DEPTH }, 3, true>,
     input: Input,
     level: u32,
     ticks: u16,
@@ -88,20 +91,24 @@ impl Policy for Driver {
                     }
                 }
             }
-            Trap::Service(16) if matches!((active, v), (2, 4) | (3, 1)) => self
-                .events
-                .bind(1, Some(if v == 1 { read } else { other }))
-                .unwrap(),
-            Trap::Service(17) if active == 1 && matches!(v, 2 | 3) => {
-                return post(self.events.post(v as usize))
-            }
-            Trap::Service(18) if active != 0 => {
-                return Action::Return(self.events.complete().unwrap())
-            }
-            Trap::Service(19) if active == 1 => return Action::Run(0, self.level),
-            _ => return Action::Run(0, u32::MAX),
+            Trap::Service(id) => match Op::try_from(id) {
+                Ok(Op::Bind) if matches!((active, v), (2, 4) | (3, 1)) => self
+                    .events
+                    .bind(1, Some(if v == 1 { read } else { other }))
+                    .unwrap(),
+                Ok(Op::Post) if active == 1 && matches!(v, 2 | 3) => {
+                    return post(self.events.post(v as usize))
+                }
+                Ok(Op::Done) if active != 0 => {
+                    return Action::Return(self.events.complete().unwrap())
+                }
+                Ok(Op::Level) if active == 1 => return Action::Run(0, self.level),
+                Ok(Op::Bind | Op::Post | Op::Done | Op::Level) | Err(()) => {
+                    return Action::Run(0, u32::MAX)
+                }
+            },
         }
         Action::Run(0, 0)
     }
 }
-tt_startup::install!(crate::Driver, 1);
+tt_startup::install!(crate::Driver);

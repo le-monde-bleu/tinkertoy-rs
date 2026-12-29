@@ -39,7 +39,7 @@ pub fn dispatch_with<C, Id: TryFrom<u8>>(
 ) -> Decision {
     hooks.before(r);
     let decision = match r.id {
-        0..=15 => r.deny(),
+        0..super::FIRST_SERVICE => r.deny(),
         id => Id::try_from(id)
             .ok()
             .and_then(|key| mapper.route(key))

@@ -8,15 +8,18 @@ use irrigation_protocol::*;
 use tt_irrigation::Input;
 use tt_modules::execution::{Events, Registry};
 use tt_startup::{Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
+tt_composition::service_ids! {
+    enum Op { Post = 17, Done = 18, Level = 19, Open = 22, Close = 23 }
+}
 impl ValvePort for Port {
     fn water(&self) -> u32 {
-        call(3, 0)
+        call(Op::Level, 0)
     }
     fn set(&mut self, open: bool) -> bool {
-        call(if open { 6 } else { 7 }, 0) == 1
+        call(if open { Op::Open } else { Op::Close }, 0) == 1
     }
     fn alert(&mut self) {
-        call(1, 2);
+        call(Op::Post, 2);
     }
     fn acknowledge(&mut self) {
         emit(ACK)
@@ -38,7 +41,7 @@ extern "C" fn alert() -> ! {
     finish()
 }
 struct Driver {
-    events: Events<Registry<4>, 1, 3, false>,
+    events: Events<Registry<4>, { Driver::DEPTH }, 3, false>,
     input: Input,
     level: u32,
     gate: Gate,
@@ -82,10 +85,14 @@ impl Startup<1> for Driver {
 impl Policy for Driver {
     fn handle(&mut self, c: Context, t: Trap, v: u32) -> Action {
         let active = self.events.current();
-        match t {
-            Trap::Receive => self.drain(c.read),
-            Trap::Service(17) if active == 1 && v == 2 => post(self.events.post(2)),
-            Trap::Service(18) if active != 0 => {
+        let id = match t {
+            Trap::Receive => return self.drain(c.read),
+            Trap::Tick => return Action::Run(0, u32::MAX),
+            Trap::Service(id) => id,
+        };
+        match Op::try_from(id) {
+            Ok(Op::Post) if active == 1 && v == 2 => post(self.events.post(2)),
+            Ok(Op::Done) if active != 0 => {
                 let mut sibling = self.events.complete().unwrap();
                 // A single IRQ may represent several frames. Reuse the departing frame.
                 if sibling.is_none() {
@@ -95,12 +102,13 @@ impl Policy for Driver {
                 }
                 Action::Return(sibling)
             }
-            Trap::Service(19) if active == 1 => Action::Run(0, self.level),
-            Trap::Service(n @ (22 | 23)) if matches!((active, n), (1, 22) | (3, 23)) => {
-                Action::Run(0, self.gate.set(n == 22) as u32)
+            Ok(Op::Level) if active == 1 => Action::Run(0, self.level),
+            Ok(Op::Open) if active == 1 => Action::Run(0, self.gate.set(true) as u32),
+            Ok(Op::Close) if active == 3 => Action::Run(0, self.gate.set(false) as u32),
+            Ok(Op::Post | Op::Done | Op::Level | Op::Open | Op::Close) | Err(()) => {
+                Action::Run(0, u32::MAX)
             }
-            _ => Action::Run(0, u32::MAX),
         }
     }
 }
-tt_startup::install!(crate::Driver, 1);
+tt_startup::install!(crate::Driver);

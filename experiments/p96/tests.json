@@ -1,0 +1,60 @@
+{
+  "host": [
+    "tests::rejects_unknown_numbers_without_reserving_a_result_value",
+    "direct_service_keys_round_trip_and_reject_gaps",
+    "dispatcher_mapper_and_hooks",
+    "clients",
+    "service_group_and_receive_only",
+    "typed_key_cannot_reinterpret_reserved_numbers",
+    "gateway_formats_and_rejects",
+    "split_commands_and_thresholds",
+    "readers_are_fifo_and_do_not_consume_unowned_bytes",
+    "replace_allocator",
+    "boot_and_deferred_admission",
+    "registry_replacement_and_bounds",
+    "cooperative_fifo_preserves_pending",
+    "embedded_headers_and_data",
+    "aligners_and_bitmap_tail",
+    "const_pool_masks_unused_words",
+    "failed_put_returns_the_original_block",
+    "reject_other_owner_with_identical_extent",
+    "exhaustion_and_coalescing",
+    "interval_oracle",
+    "admission_and_withdrawal",
+    "historical_fifo",
+    "storage_preserves_order_and_comparator_only_changes_one_level",
+    "packed_exhaustive_and_no_truncation",
+    "permanent_minimal_priority_and_call",
+    "rollback_and_finalization_order",
+    "single_running_slot_and_illegal_transitions",
+    "tests::different_providers_share_one_checked_boundary",
+    "tests::checked_handoff",
+    "tests::rejects_invalid_windows_and_payload_overflow",
+    "tests::geometry",
+    "tests::reuse",
+    "tests::nesting"
+  ],
+  "miri-foundation": [
+    "tests::checked_handoff",
+    "tests::geometry",
+    "tests::nesting",
+    "tests::rejects_invalid_windows_and_payload_overflow",
+    "tests::reuse"
+  ],
+  "miri-dispatch": [
+    "clients",
+    "direct_service_keys_round_trip_and_reject_gaps",
+    "dispatcher_mapper_and_hooks",
+    "service_group_and_receive_only",
+    "typed_key_cannot_reinterpret_reserved_numbers"
+  ],
+  "miri-memory": [
+    "aligners_and_bitmap_tail",
+    "const_pool_masks_unused_words",
+    "embedded_headers_and_data",
+    "exhaustion_and_coalescing",
+    "failed_put_returns_the_original_block",
+    "interval_oracle",
+    "reject_other_owner_with_identical_extent"
+  ]
+}

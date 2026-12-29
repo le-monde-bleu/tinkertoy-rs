@@ -14,7 +14,9 @@ use tt_modules::{
 };
 use tt_startup::{write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 
-type Scheduler = Multi<2, 1, true>;
+// Pair requires Schedule<2, 1, true>. Use the same slot count for the machine.
+const SLOTS: usize = 2;
+type Scheduler = Multi<SLOTS, 1, true>;
 type State = Pair<Scheduler>;
 struct Driver(State);
 impl Recipe<Routine<State>> for Driver {
@@ -23,16 +25,16 @@ impl Recipe<Routine<State>> for Driver {
         Binding::route(NOTIFY, State::wake),
     ]);
 }
-impl Config<2> for Driver {
+impl Config<SLOTS> for Driver {
     const RX: bool = false;
     const TIMER: bool = false;
-    const STACKS: [usize; 2] = [DEFAULT; 2];
+    const STACKS: [usize; SLOTS] = [DEFAULT; SLOTS];
 }
-impl Startup<2> for Driver {
+impl Startup<SLOTS> for Driver {
     type State = Self;
     fn boot() -> Self {
         let mut s = Scheduler::new(1);
-        for id in 0..2 {
+        for id in 0..SLOTS {
             assert_eq!(s.send(Create(id, 0)), Ok(Some(0)));
         }
         Self(Pair::new(s))
@@ -51,17 +53,18 @@ impl Startup<2> for Driver {
             tt_startup::wait()
         }
     }
-    fn worker(mut io: Device) -> ! {
-        write(b"P7 WORKER\n");
-        assert_eq!(io.call(255, 0), u32::MAX);
-        assert_eq!(io.call(NOTIFY, 9), u32::MAX);
-        write(b"P7 REJECT OK\n");
-        let mut p = Client::<Self, _, Routine<State>>::new(tt_startup::invoke);
-        notify(&mut p, 3).unwrap();
-        write(b"P7 WORKER ACK3\n");
-        notify(&mut p, 9).unwrap();
-        unreachable!()
-    }
+    const WORKER: Option<tt_startup::Handler> = Some(worker);
+}
+extern "C" fn worker() -> ! {
+    write(b"P7 WORKER\n");
+    assert_eq!(tt_startup::invoke(255, 0), u32::MAX);
+    assert_eq!(tt_startup::invoke(NOTIFY, 9), u32::MAX);
+    write(b"P7 REJECT OK\n");
+    let mut p = Client::<Driver, _, Routine<State>>::new(tt_startup::invoke);
+    notify(&mut p, 3).unwrap();
+    write(b"P7 WORKER ACK3\n");
+    notify(&mut p, 9).unwrap();
+    unreachable!()
 }
 impl Policy for Driver {
     fn handle(&mut self, c: Context, t: Trap, value: u32) -> Action {
@@ -81,4 +84,4 @@ impl Policy for Driver {
         Action::Run(d.next, d.result)
     }
 }
-tt_startup::install!(crate::Driver, 2);
+tt_startup::install!(crate::Driver);
