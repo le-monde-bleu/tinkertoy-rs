@@ -1,0 +1,34 @@
+{
+  "rejected": {
+    "blocking_event": [
+      "E0277",
+      "Suspend"
+    ],
+    "wrong_entry": [
+      "E0308",
+      "mismatched types"
+    ],
+    "unready_main": [
+      "E0080",
+      "missing boot task"
+    ],
+    "invalid_level": [
+      "E0080",
+      "invalid initial priority"
+    ]
+  },
+  "arm": {
+    "events": {
+      "stack_section": 2064,
+      "before_stacks": 48,
+      "unused_before_msp": 4032,
+      "reserved_msp": 2048
+    },
+    "threads": {
+      "stack_section": 5136,
+      "before_stacks": 240,
+      "unused_before_msp": 768,
+      "reserved_msp": 2048
+    }
+  }
+}

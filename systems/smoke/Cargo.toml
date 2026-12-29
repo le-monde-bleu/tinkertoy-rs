@@ -35,3 +35,17 @@ path = "src/clock.rs"
 test = false
 bench = false
 required-features = ["boot"]
+
+[[bin]]
+name = "threads"
+path = "src/threads.rs"
+test = false
+bench = false
+required-features = ["boot"]
+
+[[bin]]
+name = "events"
+path = "src/events.rs"
+test = false
+bench = false
+required-features = ["boot"]

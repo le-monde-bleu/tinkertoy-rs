@@ -38,3 +38,8 @@ mod tests {
         assert_eq!(invoke::<1, 1, Oversized>(&[42], &mut [0]), None);
     }
 }
+
+/// Same nonblocking sample conversion in both execution models.
+pub fn sample(raw: u16) -> u32 {
+    u32::from(raw) * 3300 / 4095
+}
