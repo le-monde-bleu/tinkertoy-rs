@@ -3,28 +3,6 @@
 #![no_std]
 #![deny(unsafe_code)]
 #![deny(unsafe_op_in_unsafe_fn)]
-#[derive(Debug, PartialEq, Eq)]
-pub enum Event {
-    Byte(u8),
-    Tick,
-    Overrun,
-}
-
-pub trait Console {
-    fn fail(&self) -> !;
-    fn send(&mut self, byte: u8);
-    fn poll(&mut self) -> Option<Event>;
-    fn yield_now(&mut self);
-}
-
-/// The second task can yield but has no UART handle. Both tasks are permanent.
-pub trait System {
-    const TIMER: bool = false;
-    const RX: bool = false;
-    const WORKER: Option<fn(fn()) -> !> = None;
-    fn start(console: impl Console) -> !;
-}
-
 /// A single statically reserved stack. The header is outside this range.
 #[derive(Clone, Copy)]
 pub struct Window<const F: usize, const A: usize> {
@@ -64,7 +42,8 @@ pub enum Trap {
 /// address can be passed back as a restore target.
 pub struct Context {
     pub current: usize,
-    pub sp: usize,
+    /// Relative to the arena, never a stack pointer.
+    pub window_start: usize,
     pub offset: usize,
     pub read: fn() -> Option<u8>,
 }
@@ -86,7 +65,9 @@ pub enum Action {
 }
 
 /// A nested return always consumes the most recent machine-owned frame.
+#[cfg(any(tt_board_arm, tt_board_ia32, test))]
 struct Parents<const D: usize>([usize; D]);
+#[cfg(any(tt_board_arm, tt_board_ia32, test))]
 impl<const D: usize> Parents<D> {
     fn push(&mut self, sp: usize) -> bool {
         if sp == 0 {
@@ -109,28 +90,29 @@ impl<const D: usize> Parents<D> {
         self.0.first().copied().unwrap_or(0) == 0
     }
 }
-/// Injected by the final image. N and the stack description are compile-time data.
-pub trait Policy<const N: usize>: Sized {
-    /// Opt in to explicit interrupt actions instead of the console mailbox.
-    const DIRECT: bool = false;
-    const DEFER_WORKERS: bool = false;
+/// Static machine requirements. No scheduler or service type is prescribed.
+pub trait Config<const N: usize> {
     const DEPTH: usize = 0;
-    fn greet(_base: u32, _write: fn(&[u8])) {}
-    fn handle(&mut self, _ctx: Context, _trap: Trap, _arg: u32) -> Action {
-        unreachable!()
-    }
+    const DEFER_WORKERS: bool = false;
     const TIMER: bool;
     const RX: bool;
-    const CUSTOM: bool = false;
     const STACKS: [usize; N];
-    fn boot() -> Self;
-    fn dispatch(&mut self, _: usize, _: Trap, _: u32) -> (usize, u32) {
-        unreachable!()
-    }
+}
+
+/// Boot wiring is a type only. Only the selected policy occupies storage.
+pub trait Startup<const N: usize>: Config<N> {
+    type State: Policy;
+    fn boot() -> Self::State;
+    fn greet(_base: u32, _write: fn(&[u8])) {}
     fn main(io: Device) -> !;
     fn worker(_: Device) -> ! {
         unreachable!()
     }
+}
+
+/// A policy proposes checked operations, never machine frames.
+pub trait Policy {
+    fn handle(&mut self, ctx: Context, trap: Trap, arg: u32) -> Action;
 }
 
 #[cfg(target_arch = "arm")]
@@ -204,54 +186,13 @@ impl<const N: usize> Frames<N> {
     }
 }
 
-/// At most one pending byte and one coalesced tick. Overrun supersedes the byte.
-#[cfg(any(tt_board_arm, tt_board_ia32, test))]
-struct Inbox<const R: usize, const T: usize> {
-    rx: [u16; R],
-    tick: [bool; T],
-}
-#[cfg(any(tt_board_arm, tt_board_ia32, test))]
-impl<const R: usize, const T: usize> Inbox<R, T> {
-    const EMPTY: u16 = 257;
-    fn new() -> Self {
-        Self {
-            rx: [Self::EMPTY; R],
-            tick: [false; T],
-        }
-    }
-    fn push(&mut self, b: u8) {
-        if let Some(v) = self.rx.first_mut() {
-            *v = if *v == Self::EMPTY { b as u16 } else { 258 };
-        }
-    }
-    fn tick(&mut self) {
-        self.tick.fill(true)
-    }
-    fn poll(&mut self) -> u32 {
-        if let Some(v) = self.rx.first_mut() {
-            if *v != Self::EMPTY {
-                return core::mem::replace(v, Self::EMPTY) as u32;
-            }
-        }
-        if self.tick.first_mut().is_some_and(core::mem::take) {
-            256
-        } else {
-            Self::EMPTY as u32
-        }
-    }
-}
-
-/// The task entry receives this handle from the machine. No constructor is exported.
-pub struct Device {
-    #[allow(dead_code)]
-    pair: bool,
-}
+pub struct Device(());
 
 #[cfg(any(tt_board_arm, tt_board_ia32))]
 #[allow(unsafe_code)]
 mod port;
 #[cfg(any(tt_board_arm, tt_board_ia32))]
-pub use port::{invoke, pass, wait, write, Arena, Machine};
+pub use port::{invoke, wait, write, Arena, Machine};
 
 #[cfg(test)]
 mod tests {
@@ -276,24 +217,6 @@ mod tests {
 
     #[test]
     fn geometry() {
-        assert_eq!(core::mem::size_of::<Inbox<0, 0>>(), 0);
-        let mut both = Inbox::<1, 1>::new();
-        both.tick();
-        both.tick();
-        both.push(255);
-        assert_eq!([both.poll(), both.poll(), both.poll()], [255, 256, 257]);
-        both.push(0);
-        both.push(1);
-        both.push(2);
-        assert_eq!([both.poll(), both.poll()], [258, 257]);
-        let mut timer = Inbox::<0, 1>::new();
-        timer.push(1);
-        timer.tick();
-        assert_eq!(timer.poll(), 256);
-        let mut rx = Inbox::<1, 0>::new();
-        rx.tick();
-        rx.push(0);
-        assert_eq!([rx.poll(), rx.poll()], [0, 257]);
         let l = Layout::new([512, 1024, 768]);
         assert_eq!(l.bytes(), 2304 + 3 * GAP);
         let w = l.window::<64, 8>(4096, 1);

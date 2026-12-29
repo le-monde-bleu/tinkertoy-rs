@@ -8,13 +8,14 @@ use tt_modules::{
         Multi,
     },
 };
-use tt_startup::{invoke, write, Action, Context, Device, Policy, Trap};
+use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap};
 
 const ARM_TICK: u8 = 20;
 const STATUS: u8 = 21;
 const BLOCK: u8 = 22;
 const WAKE: u8 = 23;
 const EXIT: u8 = 24;
+const CURRENT: u8 = 25;
 struct Port(usize);
 impl Suspend for Port {
     fn block(&mut self) {
@@ -93,35 +94,44 @@ struct Driver {
     scheduler: Multi<N, LEVELS, true>,
     armed: bool,
     progress: usize,
-    base: Option<usize>,
 }
-impl Policy<N> for Driver {
-    const DIRECT: bool = true;
+impl Config<N> for Driver {
     const RX: bool = false;
     const TIMER: bool = true;
     const STACKS: [usize; N] = stacks::<_, N, LEVELS>(&TASKS);
+}
+impl Startup<N> for Driver {
+    type State = Self;
     fn boot() -> Self {
         Self {
             scheduler: start(&TASKS, Multi::new(1)).unwrap(),
             armed: false,
             progress: 0,
-            base: None,
         }
     }
     fn main(_: Device) -> ! {
         (TASKS[0].entry)(&mut Port(0))
     }
-    fn worker(io: Device) -> ! {
-        let id = io.current();
+    fn worker(_: Device) -> ! {
+        let id = invoke(CURRENT, 0) as usize;
         (TASKS[id].entry)(&mut Port(id))
     }
+}
+impl Policy for Driver {
     fn handle(&mut self, c: Context, t: Trap, v: u32) -> Action {
         let id = c.current;
         assert_eq!(self.scheduler.current(), Some(id));
-        // Diagnostic only. Reconstruct the origin from each observed stack window.
-        let preceding = Self::STACKS[..id].iter().sum::<usize>() + id * tt_startup::GAP;
-        let origin = c.sp - c.offset - preceding;
-        assert_eq!(*self.base.get_or_insert(origin), origin);
+        // Independently derive the expected window within the arena.
+        const STARTS: [usize; N] = {
+            let mut starts = [0; N];
+            let mut i = 1;
+            while i < N {
+                starts[i] = starts[i - 1] + TASKS[i - 1].stack + tt_startup::GAP;
+                i += 1;
+            }
+            starts
+        };
+        assert!(c.window_start == STARTS[id]);
         assert!(c.offset < TASKS[id].stack);
         let mut result = 0;
         match t {
@@ -131,7 +141,7 @@ impl Policy<N> for Driver {
                 self.progress = 1;
             }
             Trap::Tick => {}
-            Trap::Service(7) => result = id as u32,
+            Trap::Service(CURRENT) => result = id as u32,
             Trap::Service(ARM_TICK) if id == 0 && self.progress == 0 => self.armed = true,
             Trap::Service(STATUS) => result = self.progress as u32,
             Trap::Service(BLOCK)

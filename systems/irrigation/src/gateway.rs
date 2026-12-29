@@ -8,7 +8,7 @@ use tt_composition::{
 };
 use tt_irrigation::Readers;
 use tt_modules::services::{Call, Decision, Request};
-use tt_startup::{invoke, write, Action, Context, Device, Policy, Trap, DEFAULT};
+use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 const START: u8 = 16;
 const RECEIVE: u8 = 17;
 const WORD: u8 = 18;
@@ -48,11 +48,13 @@ const COUNT: usize = 4;
 struct Driver {
     tasks: Readers,
 }
-impl Policy<COUNT> for Driver {
-    const DIRECT: bool = true;
+impl Config<COUNT> for Driver {
     const STACKS: [usize; COUNT] = [DEFAULT; COUNT];
     const TIMER: bool = false;
     const RX: bool = true;
+}
+impl Startup<COUNT> for Driver {
+    type State = Self;
     fn boot() -> Self {
         Self {
             tasks: Readers::default(),
@@ -78,6 +80,8 @@ impl Policy<COUNT> for Driver {
             }
         }
     }
+}
+impl Policy for Driver {
     fn handle(&mut self, c: Context, t: Trap, arg: u32) -> Action {
         let id = c.current;
         assert_eq!(id, self.tasks.current());

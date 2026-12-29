@@ -2,10 +2,10 @@ id,module,phase,n30_source,interface,component,public_block,owner,foundation,pos
 01,Constraints,P3/P4/P5,src/tasks/attributes.rs,where + Handle<E>,能力组合,Priority 读取,调用方,ABI 必需条件,换属性表示,缺必需事件,无运行时注册表,必要常量检查,P3 服务约束；P4 缺优先级拒编及属性替换通过；P5 缺 Tick 拒编通过
 02,Scheduler,P5,src/scheduling/scheduler/assembly.rs,Schedule + Handle<E>,策略和事件路由,Order 比较函数,调度器,Trap 与动作校验,Multi 换 Scan,缺 Tick,未选队列和时间片预算,就绪成员校验,P5 下游 Scan 与两种存储、事件路由、五项拒编和两端布局通过；镜像待 P9/P10；P9 Gateway 两级协作 FIFO
 03,Memory Allocator,P6,src/storage/memory.rs,allocate/free 与关联块类型,账本和对齐器,Aligner::size,分配器,物理内存区授予,同一控制器换独立分配器,释放异域块,未选账本和堆池,区间与归属检查,P6 独立 Pair、四账本与三对齐器通过；跨池拒绝与三项拒编通过；镜像待 P9/P10
-04,Context Switcher,P2/P7,assembly/port.rs,Policy + Action,配套进入与恢复,无公开寄存器操作,机器底座,两端切换汇编,同轨迹切换平台,非法目标槽,未用嵌套状态,真实现场与恢复校验,P2 非法槽与 P7 双端跨任务轨迹通过
-05,Execution State,P2/P7,assembly/src/lib.rs,Context 受限视图,配套帧布局和访问,参数只读视图,机器底座,Window 与 Frames,两端参数返回等义,参数越界,另一目标帧和测试模型,当前目标帧,P2 边界和 P7 双端标量返回、寄存器探针通过
-06,System Call,P2/P3/P7,assembly/port.rs,类型化服务函数,调用端和配套 ABI,受限参数转换,服务接口与机器底座,陷阱与写回,同协议换调用端,占用保留号,未选调用路径,其他服务共用陷阱,P7 同协议两种调用端、单换 WAIT 封装、拒编及越界拒绝通过；P9 Gateway 16–18
-07,Dispatcher,P3/P7,components/dispatch/src/lib.rs,请求到动作,映射器和钩子,Injector,分派器,Trap 解码,直接匹配换静态表,重复号或未知号,未选表与钩子,必要拒绝路径,P7 直接分派、静态表、单换映射与前后动作通过；P9 表与事件直分派
+04,Context Switcher,P2/P7,assembly/port.rs,Policy + Action,配套进入与恢复,无公开寄存器操作,机器底座,两端切换汇编,同轨迹切换平台,非法目标槽,未用嵌套状态,真实现场与恢复校验,P2 非法槽与 P7 双端跨任务轨迹通过；P9.5 单一动作路径与相对窗口，见 experiments/p95
+05,Execution State,P2/P7,assembly/src/lib.rs,Context 受限视图,配套帧布局和访问,参数只读视图,机器底座,Window 与 Frames,两端参数返回等义,参数越界,另一目标帧和测试模型,当前目标帧,P2 边界和 P7 双端标量返回、寄存器探针通过；P9.5 去除决策输入 sp 并核对窗口，见 experiments/p95
+06,System Call,P2/P3/P7,assembly/port.rs,类型化服务函数,调用端和配套 ABI,受限参数转换,服务接口与机器底座,陷阱与写回,同协议换调用端,占用保留号,未选调用路径,其他服务共用陷阱,P7 同协议两种调用端、单换 WAIT 封装、拒编及越界拒绝通过；P9 Gateway 16–18；P9.5 线程槽查询迁到配方 25，见 experiments/p95
+07,Dispatcher,P3/P7,components/dispatch/src/lib.rs,请求到动作,映射器和钩子,Injector,分派器,Trap 解码,直接匹配换静态表,重复号或未知号,未选表与钩子,必要拒绝路径,P7 直接分派、静态表、单换映射与前后动作通过；P9 表与事件直分派；P9.5 ReadTime 与全部编号拒绝边界，见 experiments/p95
 08,Kernel Service Routines,P7/P8,src/tasks/controller.rs,参数与最小能力到结果,接收和唤醒服务,按需阻塞操作,服务提供者,设备原语,固定清单替换整组例程,缺唤醒能力,未用接收缓冲与硬件使能,发送与诊断,P7 双任务通知清单、整组与单项替换、缺 Wake 拒编通过；P8 时钟抢占通过；P9 UART RX 分片恢复通过
-09,Execution Models,P8,src/system/runtime.rs,按能力绑定运行入口,线程与事件注册表,处理函数,执行模型,嵌套返回,同一非阻塞业务换模型,共享栈要求同步阻塞,独立工作栈或事件表,当前模型返回规则,P8 两端九线程抢占与共享栈嵌套通过；双注册表、在途替换、阻塞拒编通过；全面裁剪待 P9/P10；P9 双端事件与线程镜像标记对照通过
+09,Execution Models,P8,src/system/runtime.rs,按能力绑定运行入口,线程与事件注册表,处理函数,执行模型,嵌套返回,同一非阻塞业务换模型,共享栈要求同步阻塞,独立工作栈或事件表,当前模型返回规则,P8 两端九线程抢占与共享栈嵌套通过；双注册表、在途替换、阻塞拒编通过；全面裁剪待 P9/P10；P9 双端事件与线程镜像标记对照通过；P9.5 共享栈事件及独立栈线程共用 Startup，见 experiments/p95
 10,Task Control Block,P4,src/tasks/task.rs,构造与属性访问,栈标识和初始化链,Init 与 Finalize,任务控制器,保存槽,同控制器换完整任务记录,非法级别初始化,未选字段,必要身份与槽位,P4 三种记录同脚本及回滚通过；双端布局见 experiments/p4/results.json

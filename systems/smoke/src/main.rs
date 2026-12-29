@@ -7,7 +7,7 @@ compile_error!("missing boot configuration");
 
 use tt_composition::{Binding, Client, Recipe, Table};
 use tt_modules::services::Service;
-use tt_startup::{write, Action, Context, Device, Policy, Trap, DEFAULT};
+use tt_startup::{write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 
 struct Rotate;
 impl Service for Rotate {
@@ -21,24 +21,15 @@ impl Recipe for Driver {
     const TABLE: Table = Table::new(&[Binding::new::<Rotate>(16)]);
 }
 
-impl Policy<1> for Driver {
-    const DIRECT: bool = true;
+impl Config<1> for Driver {
     const TIMER: bool = false;
     const RX: bool = false;
     const STACKS: [usize; 1] = [DEFAULT];
-
+}
+impl Startup<1> for Driver {
+    type State = Self;
     fn boot() -> Self {
         Self
-    }
-
-    fn handle(&mut self, c: Context, trap: Trap, value: u32) -> Action {
-        assert_eq!(c.current, 0);
-        assert!(c.offset < DEFAULT);
-        let result = match trap {
-            Trap::Service(id) => Self::TABLE.dispatch(id, value).unwrap_or(u32::MAX),
-            _ => u32::MAX,
-        };
-        Action::Run(c.current, result)
     }
 
     fn main(mut io: Device) -> ! {
@@ -56,6 +47,17 @@ impl Policy<1> for Driver {
         loop {
             tt_startup::wait()
         }
+    }
+}
+impl Policy for Driver {
+    fn handle(&mut self, c: Context, trap: Trap, value: u32) -> Action {
+        assert_eq!(c.current, 0);
+        assert!(c.offset < DEFAULT);
+        let result = match trap {
+            Trap::Service(id) => Self::TABLE.dispatch(id, value).unwrap_or(u32::MAX),
+            _ => u32::MAX,
+        };
+        Action::Run(c.current, result)
     }
 }
 

@@ -16,14 +16,8 @@ macro_rules! install {
         mod machine {
             const N: usize = $count;
             type Driver = $policy;
-            use $crate::Policy;
-            type Runtime = $crate::Machine<
-                Driver,
-                N,
-                { Driver::DEPTH },
-                { (!Driver::DIRECT && Driver::RX) as usize },
-                { (!Driver::DIRECT && Driver::TIMER) as usize },
-            >;
+            use $crate::Config;
+            type Runtime = $crate::Machine<Driver, N, { Driver::DEPTH }>;
             #[cfg_attr(target_arch = "arm", link_section = ".stacks")]
             static mut STACKS: core::mem::MaybeUninit<$crate::Arena<{ Runtime::BYTES }>> =
                 core::mem::MaybeUninit::uninit();
@@ -61,37 +55,11 @@ macro_rules! install {
 pub struct Arena<const B: usize>([u8; B]);
 
 impl Device {
-    pub fn current(&self) -> usize {
-        hw::service(7, [0; 3]) as usize
-    }
     pub fn call(&mut self, id: u8, arg: u32) -> u32 {
         if id < 16 {
             return u32::MAX;
         }
         hw::service(id as u32, [arg as usize, 0, 0])
-    }
-}
-impl Console for Device {
-    fn fail(&self) -> ! {
-        hw::fatal()
-    }
-    fn send(&mut self, byte: u8) {
-        let bytes = [byte];
-        require(hw::service(4, [bytes.as_ptr() as usize, 1, 0]) == 1);
-    }
-    fn poll(&mut self) -> Option<Event> {
-        match hw::service(6, [0; 3]) {
-            n @ 0..=255 => Some(Event::Byte(n as u8)),
-            256 => Some(Event::Tick),
-            258 => Some(Event::Overrun),
-            257 => None,
-            _ => hw::fatal(),
-        }
-    }
-    fn yield_now(&mut self) {
-        if self.pair {
-            pass()
-        }
     }
 }
 /// Service arguments are scalars. Reserved port services cannot be requested.
@@ -110,9 +78,6 @@ pub fn write(bytes: &[u8]) {
 pub fn wait() {
     hw::wait()
 }
-pub fn pass() {
-    require(hw::service(2, [0; 3]) == 0)
-}
 #[inline(always)]
 fn require(ok: bool) {
     if !ok {
@@ -121,24 +86,20 @@ fn require(ok: bool) {
 }
 
 #[doc(hidden)]
-pub struct Machine<P, const N: usize, const D: usize, const R: usize, const T: usize> {
+pub struct Machine<P: Startup<N>, const N: usize, const D: usize> {
     parents: Parents<D>,
-    policy: P,
+    policy: P::State,
     frames: Frames<N>,
-    // Only mailbox clients need storage. Direct handlers consume the trap.
-    inbox: Inbox<R, T>,
 }
-impl<P: Policy<N>, const N: usize, const D: usize, const R: usize, const T: usize>
-    Machine<P, N, D, R, T>
-{
+impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
     const LAYOUT: Layout<N> = Layout::new(P::STACKS);
     pub const BYTES: usize = Self::LAYOUT.bytes();
     extern "C" fn run() -> ! {
         hw::ready();
-        P::main(Device { pair: N == 2 })
+        P::main(Device(()))
     }
     extern "C" fn worker() -> ! {
-        P::worker(Device { pair: N == 2 })
+        P::worker(Device(()))
     }
     /// # Safety
     /// Called once from reset with disjoint static storage, before enabling IRQs.
@@ -170,7 +131,6 @@ impl<P: Policy<N>, const N: usize, const D: usize, const R: usize, const T: usiz
             policy: P::boot(),
             parents: Parents([0; D]),
             frames: Frames { current: 0, saved },
-            inbox: Inbox::new(),
         };
         unsafe { state.write(MaybeUninit::new(value)) };
         hw::enable(P::RX, P::TIMER);
@@ -197,93 +157,59 @@ impl<P: Policy<N>, const N: usize, const D: usize, const R: usize, const T: usiz
         else {
             return sp;
         };
-        if P::DIRECT {
-            let ctx = Context {
-                current,
-                sp,
-                offset: sp - region.base,
-                read: if P::RX { hw::read_byte } else { || None },
-            };
-            let action = this.policy.handle(ctx, request, arg);
-            let mut enter = |parent: usize, entry: Handler| {
-                require(N == 1 && region.frame(parent) && this.parents.push(parent));
-                // SAFETY: fresh nested frame lies strictly below the suspended frame.
-                unsafe { hw::frame(parent, entry as usize, region) }
-            };
-            let (next, reply) = match action {
-                Action::Enter(f) => {
-                    unsafe { hw::finish(sp, request, 0) };
-                    return enter(sp, f);
-                }
-                Action::Return(sibling) => {
-                    require(matches!(request, Trap::Service(_)));
-                    let parent = this.parents.pop().unwrap();
-                    require(parent > sp && region.frame(parent));
-                    if let Some(f) = sibling {
-                        require(this.parents.push(parent));
-                        // SAFETY: the outgoing handler and its frame are dead.
-                        return unsafe { hw::frame(parent, f as usize, region) };
-                    }
-                    return parent;
-                }
-                Action::Run(next, v) => (next, Some(v)),
-                Action::Retire(next) => {
-                    require(next != current && matches!(request, Trap::Service(_)));
-                    (next, None)
-                }
-                Action::Discard { slot, next } => {
-                    require(
-                        slot != 0
-                            && slot < N
-                            && slot != current
-                            && slot != next
-                            && this.frames.saved[slot] != 0,
-                    );
-                    this.frames.saved[slot] = 0;
-                    (next, Some(0))
-                }
-                Action::Restart { slot, next, result } => {
-                    require(this.frames.dormant(slot) && next < N && this.parents.empty());
-                    let top = base + Self::LAYOUT.0[slot] - GAP;
-                    // SAFETY: policy quiesced the previous instance before reuse.
-                    this.frames.saved[slot] = unsafe {
-                        hw::frame(top, Self::worker as usize, Self::LAYOUT.window(base, slot))
-                    };
-                    (next, Some(result))
-                }
-            };
-            let restore = this
-                .frames
-                .select(sp, next, |id, p| {
-                    Self::LAYOUT
-                        .window::<{ hw::F }, { hw::ALIGN }>(base, id)
-                        .frame(p)
-                })
-                .unwrap_or_else(|| hw::fatal());
-            if let Some(v) = reply {
-                // SAFETY: only live callers receive a reply.
-                unsafe { hw::finish(sp, request, v) }
-            } else {
-                this.frames.saved[current] = 0;
+
+        let ctx = Context {
+            current,
+            window_start: region.base - base,
+            offset: sp - region.base,
+            read: if P::RX { hw::read_byte } else { || None },
+        };
+        let action = this.policy.handle(ctx, request, arg);
+        let mut enter = |parent: usize, entry: Handler| {
+            require(N == 1 && region.frame(parent) && this.parents.push(parent));
+            // SAFETY: fresh nested frame lies strictly below the suspended frame.
+            unsafe { hw::frame(parent, entry as usize, region) }
+        };
+        let (next, reply) = match action {
+            Action::Enter(f) => {
+                unsafe { hw::finish(sp, request, 0) };
+                return enter(sp, f);
             }
-            return restore;
-        }
-        let (next, result) = match request {
-            Trap::Service(7) if P::CUSTOM => (current, current as u32),
-            Trap::Service(6) if current == 0 => (current, this.inbox.poll()),
-            Trap::Service(16..=255 | 2) => this.policy.dispatch(current, request, arg),
-            Trap::Service(_) => (current, u32::MAX),
-            Trap::Tick => {
-                this.inbox.tick();
-                this.policy.dispatch(current, request, 0)
-            }
-            Trap::Receive => {
-                if P::RX {
-                    while let Some(b) = hw::read_byte() {
-                        this.inbox.push(b);
-                    }
+            Action::Return(sibling) => {
+                require(matches!(request, Trap::Service(_)));
+                let parent = this.parents.pop().unwrap();
+                require(parent > sp && region.frame(parent));
+                if let Some(f) = sibling {
+                    require(this.parents.push(parent));
+                    // SAFETY: the outgoing handler and its frame are dead.
+                    return unsafe { hw::frame(parent, f as usize, region) };
                 }
-                this.policy.dispatch(current, request, 0)
+                return parent;
+            }
+            Action::Run(next, v) => (next, Some(v)),
+            Action::Retire(next) => {
+                require(next != current && matches!(request, Trap::Service(_)));
+                (next, None)
+            }
+            Action::Discard { slot, next } => {
+                require(
+                    slot != 0
+                        && slot < N
+                        && slot != current
+                        && slot != next
+                        && this.frames.saved[slot] != 0,
+                );
+                this.frames.saved[slot] = 0;
+                (next, Some(0))
+            }
+            Action::Restart { slot, next, result } => {
+                require(this.frames.dormant(slot) && next < N && this.parents.empty());
+                let top = base + Self::LAYOUT.0[slot] - GAP;
+                // SAFETY: policy quiesced the previous instance before reuse.
+                this.frames.saved[slot] = unsafe {
+                    hw::frame(top, Self::worker as usize, Self::LAYOUT.window(base, slot))
+                };
+                (next, Some(result))
             }
         };
         let restore = this
@@ -294,8 +220,12 @@ impl<P: Policy<N>, const N: usize, const D: usize, const R: usize, const T: usiz
                     .frame(p)
             })
             .unwrap_or_else(|| hw::fatal());
-        // SAFETY: write the scalar result only to the original checked frame.
-        unsafe { hw::finish(sp, request, result) };
+        if let Some(v) = reply {
+            // SAFETY: only live callers receive a reply.
+            unsafe { hw::finish(sp, request, v) }
+        } else {
+            this.frames.saved[current] = 0;
+        }
         restore
     }
 }

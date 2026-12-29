@@ -227,3 +227,30 @@ fn service_group_and_receive_only() {
         assert_eq!((c.received, c.completed, c.tag), (2, 2, None));
     }
 }
+
+#[test]
+fn typed_key_cannot_reinterpret_reserved_numbers() {
+    struct Key;
+    impl TryFrom<u8> for Key {
+        type Error = ();
+        fn try_from(n: u8) -> Result<Self, ()> {
+            assert!(n >= 16);
+            (n == 200).then_some(Key).ok_or(())
+        }
+    }
+    fn serve(count: &mut u8, r: Request) -> Decision {
+        *count += 1;
+        r.resume(r.caller, r.value)
+    }
+    let mut count = 0;
+    for id in 0..=255 {
+        let r = Request {
+            caller: 3,
+            id,
+            value: 42,
+        };
+        let d = dispatch_with(&|_: Key| Some(serve as Routine<u8>), &mut count, r, &mut ());
+        assert_eq!(d, if id == 200 { r.resume(3, 42) } else { r.deny() });
+    }
+    assert_eq!(count, 1);
+}

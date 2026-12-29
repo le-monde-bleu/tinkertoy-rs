@@ -50,9 +50,6 @@ pub(super) unsafe fn decode(
         11 if f.args[0] <= 255 => f.args[0] as u8,
         _ => return None,
     };
-    if matches!(code, 2 | 6 | 7) {
-        return Some((Trap::Service(code), 0));
-    }
     // AAPCS32 cursor and words are read only above the exception frame.
     let cursor = f.args[1] as usize;
     f.args[0] = u32::MAX;

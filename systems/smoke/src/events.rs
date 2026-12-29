@@ -2,7 +2,7 @@
 #![no_main]
 #![forbid(unsafe_code)]
 use tt_modules::execution::{Events, Registry};
-use tt_startup::{invoke, write, Action, Context, Device, Policy, Trap};
+use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap};
 const POST: u8 = 16;
 const DONE: u8 = 17;
 const REPLACE: u8 = 18;
@@ -34,12 +34,14 @@ extern "C" fn replacement() -> ! {
     finish()
 }
 struct Driver(Events<Registry<3>, D, 1, true>);
-impl Policy<1> for Driver {
-    const DIRECT: bool = true;
+impl Config<1> for Driver {
     const RX: bool = false;
     const TIMER: bool = false;
     const DEPTH: usize = D;
     const STACKS: [usize; 1] = [2048];
+}
+impl Startup<1> for Driver {
+    type State = Self;
     fn boot() -> Self {
         Self(Events::new(Registry([None, Some(first), Some(nested)])))
     }
@@ -51,6 +53,8 @@ impl Policy<1> for Driver {
             tt_startup::wait()
         }
     }
+}
+impl Policy for Driver {
     fn handle(&mut self, _: Context, t: Trap, v: u32) -> Action {
         match t {
             Trap::Service(POST) => match self.0.post(v as usize) {

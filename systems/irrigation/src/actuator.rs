@@ -7,7 +7,7 @@ use event_port::*;
 use irrigation_protocol::*;
 use tt_irrigation::Input;
 use tt_modules::execution::{Events, Registry};
-use tt_startup::{Action, Context, Device, Policy, Trap, DEFAULT};
+use tt_startup::{Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 impl ValvePort for Port {
     fn water(&self) -> u32 {
         call(3, 0)
@@ -56,12 +56,14 @@ impl Driver {
         Action::Run(0, 0)
     }
 }
-impl Policy<1> for Driver {
-    const DIRECT: bool = true;
+impl Config<1> for Driver {
     const RX: bool = true;
     const TIMER: bool = false;
     const DEPTH: usize = 1;
     const STACKS: [usize; 1] = [DEFAULT];
+}
+impl Startup<1> for Driver {
+    type State = Self;
     fn greet(base: u32, send: fn(&[u8])) {
         send(&message(1, base))
     }
@@ -76,6 +78,8 @@ impl Policy<1> for Driver {
             input: Input::default(),
         }
     }
+}
+impl Policy for Driver {
     fn handle(&mut self, c: Context, t: Trap, v: u32) -> Action {
         let active = self.events.current();
         match t {

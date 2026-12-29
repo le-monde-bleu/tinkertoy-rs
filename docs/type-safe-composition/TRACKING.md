@@ -366,3 +366,13 @@ python -B experiments/p8/audit.py
 |04、05 现场与切换|两种事件深度与无嵌套线程、两套目标 ABI 已有运行轨迹|复核每目标唯一机器实现、父帧存储及非目标符号。不能只根据标记缺失判断完全消除|
 
 标记检查依赖本轮编译器和符号形态，内联、合并、剥离都可改变结果。后续先复用以上镜像，再为仍无单变量对照的部分补测。
+
+## P9.5　架构中立性与底座精简
+
+起点 `48a3d412`。原版 [Dispatcher](https://github.com/0xTinkertoy/Execution/blob/22df9e9ab55ab9e7d325504b614452e038280908/Sources/Execution/Common/Dispatcher.hpp#L91-L142) 把任务、标识、映射、切换和注入点作为模板参数。Gateway 的 ThreadDispatcher 和 Moisture 的 EventDispatcher 选择不同任务和切换器。这里复用“决策可组合”的思路，保持机器帧和实际切换由可信底座配套掌握。
+
+- **只存运行时需要的值。** [Config、Startup、Policy](../../foundation/common/lib.rs) 分别表达静态几何与 IRQ、启动接线、运行决策。Machine 只存 P::State、父帧和保存槽。Clock 选 Counter，其他配方可沿用 Self。删除 DIRECT、CUSTOM、Inbox、Console、System、pass 和默认不可达的第二分派入口。旧外部配方需迁移，八个现用配方均已更新。单槽系统可省略 worker，多槽系统需要正确提供该入口。
+- **在 ABI 边界转换一次。** [Mapper](../../composition/src/dispatch.rs) 默认仍取 u8，也可选实现 TryFrom<u8> 的键。时钟用 ReadTime，客户声明和实际路由共享 Clock::TABLE。Gateway 保留表，Monitor 和 Actuator 直接匹配。没有增加二次分派循环、堆或运行时注册表。线程自查从硬编码的 7 改到该系统的 25，ARM 删除 2、6、7 的免参数解码分支。
+- **用相对位置验证栈。** 移除 Context.sp。九线程由任务声明独立推导各栈相对起点，与底座报告的窗口逐次对照，继续检查帧偏移、抢占恢复和栈哨兵。原先从首帧推算并保存绝对基址的 Option 随之删除。启动问候基址保留以兼容 P9。机器还负责槽和父帧约束，模型选择、优先级和服务语义留在系统层。
+- **优化过程。** 第一版运行时累加前序栈尺寸，九线程 ARM / IA-32 镜像较 P9 多 52 / 184 B。仅换布尔断言仍多 36 / 124 B。改用 const 起点表后降到 8688 / 11421 B，再迁移槽查询并清理 ARM 解码后为 8536 / 11409 B。中间值只作调试记录，正式对照见[实验记录](../../experiments/p95/README.md)。不把编译器布局变化归因于某条指令。
+- **结论。** 框架 Rust 净减 127 行，配方增加 46 行，两者共减 81 行。分支代理共减 27。31 项宿主、9 项定向 Miri、两端 18 条轨迹通过。保留单核固定槽、共享栈嵌套限单槽、标量服务 ABI 和固定动作集。P10 仍需完成仓库外替换与最终裁剪验收。

@@ -12,7 +12,7 @@ use tt_modules::{
     },
     services::{notification::*, Request},
 };
-use tt_startup::{write, Action, Context, Device, Policy, Trap, DEFAULT};
+use tt_startup::{write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 
 type Scheduler = Multi<2, 1, true>;
 type State = Pair<Scheduler>;
@@ -23,33 +23,19 @@ impl Recipe<Routine<State>> for Driver {
         Binding::route(NOTIFY, State::wake),
     ]);
 }
-impl Policy<2> for Driver {
-    const DIRECT: bool = true;
+impl Config<2> for Driver {
     const RX: bool = false;
     const TIMER: bool = false;
     const STACKS: [usize; 2] = [DEFAULT; 2];
+}
+impl Startup<2> for Driver {
+    type State = Self;
     fn boot() -> Self {
         let mut s = Scheduler::new(1);
         for id in 0..2 {
             assert_eq!(s.send(Create(id, 0)), Ok(Some(0)));
         }
         Self(Pair::new(s))
-    }
-    fn handle(&mut self, c: Context, t: Trap, value: u32) -> Action {
-        let Trap::Service(id) = t else { unreachable!() };
-        assert_eq!(self.0.scheduler().current(), Some(c.current));
-        let d = dispatch_with(
-            &Self::TABLE,
-            &mut self.0,
-            Request {
-                caller: c.current,
-                id,
-                value,
-            },
-            &mut (),
-        );
-        assert_eq!(self.0.scheduler().current(), Some(d.next));
-        Action::Run(d.next, d.result)
     }
     fn main(mut io: Device) -> ! {
         write(b"P7 MAIN\n");
@@ -75,6 +61,24 @@ impl Policy<2> for Driver {
         write(b"P7 WORKER ACK3\n");
         notify(&mut p, 9).unwrap();
         unreachable!()
+    }
+}
+impl Policy for Driver {
+    fn handle(&mut self, c: Context, t: Trap, value: u32) -> Action {
+        let Trap::Service(id) = t else { unreachable!() };
+        assert_eq!(self.0.scheduler().current(), Some(c.current));
+        let d = dispatch_with(
+            &Self::TABLE,
+            &mut self.0,
+            Request {
+                caller: c.current,
+                id,
+                value,
+            },
+            &mut (),
+        );
+        assert_eq!(self.0.scheduler().current(), Some(d.next));
+        Action::Run(d.next, d.result)
     }
 }
 tt_startup::install!(crate::Driver, 2);
