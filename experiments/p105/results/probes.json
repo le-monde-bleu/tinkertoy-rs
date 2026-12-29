@@ -1,0 +1,125 @@
+{
+  "thumbv7m-none-eabi": {
+    "p95": {
+      "no_worker": "compiled",
+      "deferred_no_worker": "compiled",
+      "mixed_frames": "compiled",
+      "unused_duplicate": "compiled",
+      "zero_alignment": "compiled",
+      "single": "compiled",
+      "multi": "compiled",
+      "deferred": "compiled"
+    },
+    "p96": {
+      "no_worker": [
+        "E0080",
+        "missing worker entry"
+      ],
+      "deferred_no_worker": [
+        "E0080",
+        "missing worker entry"
+      ],
+      "mixed_frames": [
+        "E0080",
+        "nested frames require one slot"
+      ],
+      "unused_duplicate": [
+        "E0080",
+        "duplicate service"
+      ],
+      "zero_alignment": [
+        "E0080",
+        "zero alignment"
+      ],
+      "single": "compiled",
+      "multi": "compiled",
+      "deferred": "compiled",
+      "mismatched_pair": [
+        "E0599",
+        "Schedule<2, 1, true>"
+      ],
+      "empty_gateway": [
+        "E0080",
+        "gateway needs a reader"
+      ],
+      "explicit_slots": "compiled",
+      "wrong_count": [
+        "E0277",
+        "Startup<3>"
+      ],
+      "bad_stack": [
+        "E0080",
+        "invalid stack geometry"
+      ],
+      "zero_slots": [
+        "E0080",
+        "N > 0"
+      ],
+      "overflow": [
+        "E0080",
+        "stack layout overflow"
+      ],
+      "event_depth_zero": [
+        "E0080",
+        "D > 0"
+      ],
+      "bad_entry": [
+        "E0308",
+        "mismatched types"
+      ],
+      "pool_tail": "compiled",
+      "short_bitmap": [
+        "E0080",
+        "pool bitmap too small"
+      ],
+      "pool_overflow": [
+        "E0080",
+        "pool capacity overflow"
+      ],
+      "duplicate_id": [
+        "E0081",
+        "discriminant value"
+      ],
+      "reserved_id": [
+        "E0080",
+        "reserved service"
+      ],
+      "unhandled": [
+        "E0004",
+        "Op::B"
+      ],
+      "missing_call": [
+        "E0080",
+        "missing required service"
+      ]
+    }
+  },
+  "i686-unknown-linux-gnu": {
+    "p95": {
+      "no_worker": "compiled",
+      "mixed_frames": "compiled",
+      "single": "compiled",
+      "multi": "compiled"
+    },
+    "p96": {
+      "no_worker": [
+        "E0080",
+        "missing worker entry"
+      ],
+      "mixed_frames": [
+        "E0080",
+        "nested frames require one slot"
+      ],
+      "single": "compiled",
+      "multi": "compiled",
+      "overflow": [
+        "E0080",
+        "stack layout overflow"
+      ],
+      "pool_overflow": [
+        "E0080",
+        "pool capacity overflow"
+      ]
+    }
+  }
+}

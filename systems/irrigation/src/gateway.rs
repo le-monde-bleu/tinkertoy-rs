@@ -38,7 +38,7 @@ impl Recipe<Routine<Readers>> for Driver {
     ]);
 }
 fn receive(port: &mut (impl Call<RECEIVE> + Call<WORD>), input: &mut [u8; 32]) {
-    assert_eq!(Call::<RECEIVE>::call(port, 0), 0);
+    assert!(Call::<RECEIVE>::call(port, 0) == 0);
     for (i, w) in input.chunks_exact_mut(4).enumerate() {
         // All 32-bit payloads are legal, including 0xffff_ffff.
         w.copy_from_slice(&Call::<WORD>::call(port, i as u32).to_le_bytes());
@@ -61,7 +61,7 @@ impl Startup<SLOTS> for Driver {
     }
     fn main(_: Device) -> ! {
         let mut port = Client::<Self, _, Routine<Readers>>::new(invoke);
-        assert_eq!(Call::<START>::call(&mut port, 0), 0);
+        assert!(Call::<START>::call(&mut port, 0) == 0);
         loop {
             tt_startup::wait()
         }
@@ -84,7 +84,7 @@ extern "C" fn worker() -> ! {
 impl Policy for Driver {
     fn handle(&mut self, c: Context, t: Trap, arg: u32) -> Action {
         let id = c.current;
-        assert_eq!(id, self.tasks.current());
+        assert!(id == self.tasks.current());
         match t {
             Trap::Service(number) => {
                 let d = dispatch_with(

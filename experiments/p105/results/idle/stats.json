@@ -1,0 +1,157 @@
+{
+  "arm": {
+    "sha256": "67e154e02d54bada07502b4235bab3951ca62a0ef0f6109a69a27c90c97d7d46",
+    "rx_sha256": "e293957ac64db7a94260d9690bf9cf886c851fd603ae0cbbb8682a8176b728b8",
+    "code": 4220,
+    "bss": 240,
+    "memory": 8620,
+    "state": 236,
+    "stacks": 4160,
+    "functions": [
+      [
+        "handle",
+        638
+      ],
+      [
+        "_ZN7gateway6worker",
+        624
+      ],
+      [
+        "boot",
+        466
+      ],
+      [
+        "_ZN17compiler_builtins3mem6memcpy",
+        328
+      ],
+      [
+        "__aeabi_memclr4",
+        164
+      ],
+      [
+        "__aeabi_memcpy4",
+        164
+      ],
+      [
+        "__aeabi_memclr",
+        146
+      ],
+      [
+        "_ZN95_$LT$tt_modules..scheduler..assembly..Fifo$LT$_$GT$$u20$as$u20$tt_modules..scheduler..Ready$GT$4push",
+        130
+      ],
+      [
+        "_ZN91_$LT$tt_modules..scheduler..Linked$LT$_$C$_$GT$$u20$as$u20$tt_modules..scheduler..Ready$GT$6remove",
+        118
+      ],
+      [
+        "_ZN7gateway5block",
+        112
+      ],
+      [
+        "_ZN7gateway5start",
+        96
+      ],
+      [
+        "_ZN7gateway4word",
+        84
+      ],
+      [
+        "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose",
+        70
+      ],
+      [
+        "_ZN10tt_startup15Layout$LT$_$GT$6window",
+        68
+      ],
+      [
+        "_ZN64_$LT$gateway..Driver$u20$as$u20$tt_startup..Startup$LT$_$GT$$GT$4main",
+        44
+      ]
+    ]
+  },
+  "ia": {
+    "sha256": "85810e49f8ec51f2ef809bf866dd2c207125bd5f52adb97e09649cab2d722e6a",
+    "rx_sha256": "e293957ac64db7a94260d9690bf9cf886c851fd603ae0cbbb8682a8176b728b8",
+    "code": 6124,
+    "bss": 35164,
+    "memory": 41292,
+    "state": 236,
+    "stacks": 16384,
+    "functions": [
+      [
+        "_ZN7gateway6worker",
+        956
+      ],
+      [
+        "setup",
+        861
+      ],
+      [
+        "route",
+        851
+      ],
+      [
+        "_ZN91_$LT$tt_modules..scheduler..Linked$LT$_$C$_$GT$$u20$as$u20$tt_modules..scheduler..Ready$GT$6remove",
+        184
+      ],
+      [
+        "_ZN95_$LT$tt_modules..scheduler..assembly..Fifo$LT$_$GT$$u20$as$u20$tt_modules..scheduler..Ready$GT$4push",
+        179
+      ],
+      [
+        "_ZN7gateway5block",
+        149
+      ],
+      [
+        "_ZN7gateway5start",
+        112
+      ],
+      [
+        "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose",
+        94
+      ],
+      [
+        "_ZN7gateway4word",
+        93
+      ],
+      [
+        "_ZN10tt_startup15Layout$LT$_$GT$6window",
+        86
+      ],
+      [
+        "_ZN64_$LT$gateway..Driver$u20$as$u20$tt_startup..Startup$LT$_$GT$$GT$4main",
+        53
+      ],
+      [
+        "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready",
+        49
+      ],
+      [
+        "_ZN65_$LT$tt_modules..scheduler..Error$u20$as$u20$core..fmt..Debug$GT$3fmt",
+        44
+      ],
+      [
+        "_ZN65_$LT$tt_modules..scheduler..Error$u20$as$u20$core..fmt..Debug$GT$3fmt",
+        44
+      ]
+    ]
+  },
+  "source": {
+    "files": 2,
+    "lines": 199,
+    "unsafe": 0,
+    "asm": 0,
+    "cfg": 0,
+    "macros": 0,
+    "traits": 0,
+    "functions": 15,
+    "branches": 10,
+    "loops": 4,
+    "short_circuit": 6
+  },
+  "source_sha256": {
+    "lib.rs": "7a346deb66e866a000d103733748a77de813bdff8261348a241d86fcd95e7785",
+    "gateway.rs": "f0b3377426a4e4ef99d30d712909d773f4b0a1ab07478fab4bbdb481f45bae2a"
+  }
+}

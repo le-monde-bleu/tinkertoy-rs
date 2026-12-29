@@ -188,10 +188,16 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready, D: Rank<
 pub struct Fifo<const N: usize>(Linked<N, 1>);
 impl<const N: usize> Default for Fifo<N> {
     fn default() -> Self {
-        Self(Linked {
-            queues: [Queue::default()],
-            links: [None; N],
-        })
+        // Materialize the empty links at compile time, including for large N.
+        const {
+            Self(Linked {
+                queues: [Queue {
+                    head: None,
+                    tail: None,
+                }],
+                links: [None; N],
+            })
+        }
     }
 }
 impl<const N: usize, const L: usize> Fits<N, L> for Fifo<N> {}
