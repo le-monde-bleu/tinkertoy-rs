@@ -51,6 +51,10 @@
 |K6 P9.6 已查|所选直接路由键无重号、保留号，表客户端不等首次发送才验证表|service_ids! 用枚举判别值和 const，未知编号转换失败。Client 构造实例化时求值 TABLE，具体 Call 使用时核验服务存在|[直接键与空洞](../../composition/tests/dispatch.rs)、[拒编](../../experiments/p96/probes.json)和[下游](../../experiments/p96/external.json)。只检查已实例化路径。自写映射、通配分支、授权与行为语义需另审|
 |A5 P9.6 已查|固定对齐非零，位图能表示所有空闲块且字节容量无乘法溢出|Constant::size 实例化断言。Pool::new 常量求值或运行时检查，位图尾部及多余字为零|[位图边界](../../modules/tests/memory.rs)、[短位图和两端溢出](../../experiments/p96/probes.json)。不验证物理基址、外部账本及跨设备别名|
 |X6 P9.6 局部通过|通知的调度器与机器槽一致，Gateway 每个工作槽有一行缓冲|通知 SLOTS 同时约束 Multi 和 Config，Pair 的方法要求二槽。Gateway 使用 READERS 和一空闲槽派生全部尺寸，零读者拒绝|[真实配方变更](../../experiments/p96/probes.json)和[UART](../../experiments/p96/p9.json)。队列成员正确、读者顺序和进度仍须运行时维护。改变槽到缓冲行映射时重审|
+|B10 P10 已查|生产图和实验控制分离，底座不导入上层|九包图，单目标单后端，独立下游路径依赖。检查 Rust 产品无全局堆调用，显式有界账本另查|[图](../../experiments/p10/results/p2.json)、[清单](../../experiments/p10/results/inputs.json)、[ELF](../../experiments/p10/results/disassembly.json)。新增包、ABI、构建脚本或分配入口时重验|
+|X10 P10 已查|Events 保持待处理顺序，满时不写，失败不丢原项|len 小于容量后逆序右移。出队确认非空并查到处理器后顺序左移，缺失恢复深度。零容量只走拒绝|[事件测试](../../modules/tests/execution.rs)、[Miri](../../experiments/p10/results/miri.txt)、[两端](../../experiments/p10/results/p8.json)。改变移位、比较或绑定时重验，不推断任意外部注册表行为|
+|F10 P10 有界证据|逻辑作业号不能变成未核验恢复地址，父帧与工作槽遵守原窗口|下游只把作业号作为返回值，真实切换由底座检查。启动 MSP、任务活动与写水位分开重放|[两端负例](../../experiments/p10/results/p96-check.json)、[栈与节](../../experiments/p10/results/report.json)。不保证栈最坏深度、越界写前保护或任意安全 Rust 上层健全性|
+|K10 P10 已查|替换保持指定业务，移除实现不移除必要检查|直接与表路由未知号拒绝，钩子只看请求和决定。Linked、两账本及两设备使能做单点扰动，选中版必须先响应|[下游](../../experiments/p10/results/routes.json)、[扰动](../../experiments/p10/results/prune.json)。证据仅覆盖已测配方，工具链、绑定、状态布局或调用关系变化即重查。不得为 S1–S3 提前授权|
 |S1 P12/P13 待验|资源所有者唯一签发，身份、域、槽及代次匹配|凭证不可复制、构造私有。动态核验旧代次、跨域及重复签发，不能复用则拒绝|单次签发及重复、异域负例。修改设备、入口、重导出或身份表示失效|
 |S2 P14/P15 待验|控制器和底座确认最后现场访问，设备和缓冲池确认最后写入|退出或取消不足以证明可回收。没有静止或停写确认则保持占用|正常归还、迟到写、旧栈恢复及重复释放。更换控制器、分配器、后端或设备协议失效|
 |S3 P14–P18 待验|就绪队列与服务所有者保护已接纳任务和未交付值|唯一成员与一次提交，失败保留原值或回滚。更换提供者缺证明时恢复 Full 或拒绝|正常提交、队满、重复通知和错误候选。改变队列、路由、控制器或存储失效|

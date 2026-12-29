@@ -1,0 +1,1618 @@
+{
+  "arm": {
+    "gateway": {
+      "sha256": "9dfb20097d4818a0dbe17b42b32b92299964083df6de7fd33f60c861b6ee7032",
+      "mapped": "64d9297737f5e0b43368266a00f65efa8306818326810087eea5ff1d102bba8d",
+      "asm": "abb6ff66e5770a47e5cf18d340dacbc97d3189939145c0b037161fd978e07688",
+      "top": [
+        [
+          "handle",
+          788
+        ],
+        [
+          "_ZN7gateway6worker17h6409a4160e25366eE",
+          624
+        ],
+        [
+          "boot",
+          566
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+          242
+        ],
+        [
+          "_ZN7gateway5block17hd2c31f69f3cc1a21E",
+          224
+        ],
+        [
+          "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h1826b5c2de10a2a0E",
+          206
+        ]
+      ],
+      "copy": {}
+    },
+    "actuator": {
+      "sha256": "f8d8facd242422e0b1ac073be622f84316cd10db497b6c045ee3087ddb261516",
+      "mapped": "1e0c4a67cbb650ec1bd3c3acf9d36ec5acb06b68c2bcc37328c0f62ce8900816",
+      "asm": "ce2807b1f269628074ea98d6219aa909a147b0500d5befb811154ec2913e9bab",
+      "top": [
+        [
+          "handle",
+          982
+        ],
+        [
+          "boot",
+          208
+        ],
+        [
+          "__aeabi_memclr4",
+          164
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "_ZN10tt_modules9execution27Events$LT$R$C$_$C$_$C$_$GT$4post17h6680daf57096865eE",
+          100
+        ],
+        [
+          "_ZN10tt_startup4port2hw5frame17h9d9aaccf2e54d1d6E",
+          92
+        ],
+        [
+          "_ZN10tt_startup4port5write17h2644359c706c0116E",
+          66
+        ],
+        [
+          "_ZN68_$LT$demo_actuator..App$u20$as$u20$irrigation_protocol..Actuator$GT$4open17h3cd7b76b111f33a8E",
+          62
+        ]
+      ],
+      "copy": {}
+    },
+    "monitor": {
+      "sha256": "f42e994908a2aa24c624cbb66d1f3350551e2b486307f30fd8f0897b439f297b",
+      "mapped": "a34a4b18a0f0ce1871128667e6e733907a03e40fb997914402295e9fe6cd0b22",
+      "asm": "dc0bf978b2a7b3dad3dd4153294832fd2405e3608b37cc2fd08af40ae434bb53",
+      "top": [
+        [
+          "handle",
+          864
+        ],
+        [
+          "boot",
+          212
+        ],
+        [
+          "_ZN10tt_modules9execution27Events$LT$R$C$_$C$_$C$_$GT$4post17h1c5f4b6847d911baE",
+          208
+        ],
+        [
+          "__aeabi_memclr4",
+          164
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "_ZN66_$LT$demo_monitor..App$u20$as$u20$irrigation_protocol..Monitor$GT$6notify17h37cde2f0d97ebb8cE",
+          112
+        ],
+        [
+          "_ZN10tt_startup4port2hw5frame17h9d9aaccf2e54d1d6E",
+          92
+        ],
+        [
+          "_ZN66_$LT$demo_monitor..App$u20$as$u20$irrigation_protocol..Monitor$GT$4read17hb224ed65c33258e1E",
+          78
+        ]
+      ],
+      "copy": {}
+    },
+    "queue": {
+      "sha256": "4eb2a927277a12239b6265d932d8c2e9442021d085c56d5c71f7ac0463231f33",
+      "mapped": "93591af86f6a66575394f5d8b2bb024852b697fd09e4a94f926812eecd64b0d4",
+      "asm": "aba9f88a2da949978f9161456aab478a5b323736cab18c5a61000a61424e81dd",
+      "top": [
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+          558
+        ],
+        [
+          "handle",
+          484
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h56195a900f1d431dE",
+          356
+        ],
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "boot",
+          278
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h41ccfd9b82e31251E",
+          250
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+          242
+        ]
+      ],
+      "copy": {}
+    },
+    "basic": {
+      "sha256": "76a1abd57b1e30e991f93ccd3a159ed409a480fd55f524575dd431f45cbc6d2f",
+      "mapped": "db084c73c39593943cbd29996f79184cdef8f9544c0c8ea1f628f922d10a1981",
+      "asm": "431b368f10230e9a306b40aaa3b93c38dfebc8534f591be64443a80d46cfc794",
+      "top": [
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+          558
+        ],
+        [
+          "handle",
+          464
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hb673b4fbcfde003bE",
+          356
+        ],
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "boot",
+          274
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h9e5e943bcc87d258E",
+          250
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+          242
+        ]
+      ],
+      "copy": {}
+    },
+    "scan": {
+      "sha256": "8bd38e7df796b000757f456ed91f02d01eb63d471ca529cfbb3c7f45541cd310",
+      "mapped": "a0822247618790dedc69350c266a5a727a3ab28fa6e76b3eaa7a70444581eef4",
+      "asm": "b99f5b64b4109cfc6bb44dc06c84e94c9c1f1a69173bc15b30ef39d39e68ab51",
+      "top": [
+        [
+          "handle",
+          592
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+          558
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "_ZN4core3fmt5write17h4b7c9afbf58336b6E",
+          352
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+          242
+        ],
+        [
+          "_ZN4core3fmt9Formatter25debug_tuple_field1_finish17hc44543b70c386710E",
+          218
+        ],
+        [
+          "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$i32$GT$3fmt17h1826b5c2de10a2a0E",
+          206
+        ],
+        [
+          "_ZN4core3fmt3num53_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$i32$GT$3fmt17h89b9e71e44c1e0caE",
+          206
+        ]
+      ],
+      "copy": {}
+    },
+    "local": {
+      "sha256": "63a0df8a828c2549c5d32090d10831f91bbad17543640321bead8dd1fa89bce2",
+      "mapped": "e31122d9eee88da837cbd16cea3649c61f4ecaa23d903e9ea3887881ab1504f8",
+      "asm": "151b9b4635cb4a33c5fcb863eb7fc1faa45624c8068077a857085270e0ea64cb",
+      "top": [
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+          558
+        ],
+        [
+          "handle",
+          484
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h6362fee27045d1fdE",
+          356
+        ],
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "boot",
+          278
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h58dcc683497f832aE",
+          250
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+          242
+        ]
+      ],
+      "copy": {}
+    },
+    "pool": {
+      "sha256": "4845ffbf8f25a3d4bf409423dbd1f32c5063be97e0ace5d12d0031d56ec90c68",
+      "mapped": "59ccf91679e106920f863c7f5faf12c9f149e1561579b2fd3d6df038e5d4ca3e",
+      "asm": "27fc5cefa028b1e15aa4f1b16b159d5e5bf64080020096404a84a6fe5e23761d",
+      "top": [
+        [
+          "handle",
+          612
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+          558
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h9452e38c04938688E",
+          356
+        ],
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "boot",
+          286
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h2efa877d338960a5E",
+          250
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+          242
+        ]
+      ],
+      "copy": {}
+    },
+    "buddy": {
+      "sha256": "a227a5126c1120d2aa5e69287618b5f389ae6c3bfcd4516d2c7ff43fd631be09",
+      "mapped": "b01b0378592e021426a14b996afb400f727ddbfd69bc54a8f833b58ac2f731b0",
+      "asm": "4ca90a67efc4c327d6581d04b453833b66f35c7b550dd576595c0fa178da686d",
+      "top": [
+        [
+          "handle",
+          948
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+          558
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h741871869d5ee98cE",
+          356
+        ],
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "boot",
+          292
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hb8909664af5c0601E",
+          250
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+          242
+        ]
+      ],
+      "copy": {}
+    },
+    "direct": {
+      "sha256": "bf9556c4950a286e70742d289fd3e115ae7fa111ca406bc01c3e35b806b7746a",
+      "mapped": "17b0b25af980b5b76740bef954ec87b93e3824124fee3b66bddd1ce0452ff3e7",
+      "asm": "db58645efe05d17532ec5b1abf09ed8e42f8557c58db0fca64415f2855e63e5c",
+      "top": [
+        [
+          "handle",
+          362
+        ],
+        [
+          "_ZN68_$LT$field..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17h2c3e637ee98ea4eaE",
+          190
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "boot",
+          158
+        ],
+        [
+          "__aeabi_memclr",
+          146
+        ],
+        [
+          "_ZN10tt_startup4port2hw5fatal17h6ad4adc6953c8f26E",
+          38
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17h14437dc360098a06E",
+          14
+        ],
+        [
+          "_ZN10tt_startup4port24Machine$LT$P$C$_$C$_$GT$3run17hf0ff0947adaff4baE",
+          8
+        ]
+      ],
+      "copy": {}
+    },
+    "table": {
+      "sha256": "d86ba7ebfc93065a963a69869680377996280e82de3b10a883db825bbb6942bb",
+      "mapped": "17b0b25af980b5b76740bef954ec87b93e3824124fee3b66bddd1ce0452ff3e7",
+      "asm": "06ae3a2fba7cce0b4c1f3234d659e680febe3c18c3b178a877c6e365ea47621a",
+      "top": [
+        [
+          "handle",
+          362
+        ],
+        [
+          "_ZN68_$LT$field..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17h17d461ac0169bc05E",
+          190
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "boot",
+          158
+        ],
+        [
+          "__aeabi_memclr",
+          146
+        ],
+        [
+          "_ZN10tt_startup4port2hw5fatal17h6ad4adc6953c8f26E",
+          38
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17ha2a1f04ce3bea21bE",
+          14
+        ],
+        [
+          "_ZN10tt_startup4port24Machine$LT$P$C$_$C$_$GT$3run17hc33f49b0d7849129E",
+          8
+        ]
+      ],
+      "copy": {}
+    },
+    "hooks": {
+      "sha256": "dd1edfcf9533d63ee12711ef489e3bcca2bf9e8aeed6752a55bf460f58bb9d24",
+      "mapped": "0d426ba12272dfca7d4b6e548835764e38223d26e7abd097d19cc5d8c3309cc2",
+      "asm": "59cc1d02eeafbcacc65a44b0188e5e823b073cd08f08fdf459134b4759bda6db",
+      "top": [
+        [
+          "handle",
+          400
+        ],
+        [
+          "_ZN68_$LT$field..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17hb58b75661b48cdf2E",
+          190
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "boot",
+          160
+        ],
+        [
+          "__aeabi_memclr",
+          146
+        ],
+        [
+          "_ZN10tt_startup4port2hw5fatal17h6ad4adc6953c8f26E",
+          38
+        ],
+        [
+          "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E",
+          18
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17hfaf5fd21a4f6ea79E",
+          14
+        ]
+      ],
+      "copy": {}
+    },
+    "compact": {
+      "sha256": "0cc9506485364ec5801e00da74371c5035d0f2cdb3574b45a10e576374381b87",
+      "mapped": "8d433e17e6fb40f14b67be6f49527a75002daa473b31e8ea596af9bf01c56063",
+      "asm": "5e9749f332bc0daf7fec6a68427a023eb7febe128f8d6b044a5d83d5137b83f7",
+      "top": [
+        [
+          "handle",
+          360
+        ],
+        [
+          "_ZN68_$LT$field..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17hd49130e9e8934f48E",
+          190
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "boot",
+          148
+        ],
+        [
+          "__aeabi_memclr",
+          146
+        ],
+        [
+          "_ZN10tt_startup4port2hw5fatal17h6ad4adc6953c8f26E",
+          38
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17h095ca1d3d4667292E",
+          14
+        ],
+        [
+          "_ZN10tt_startup4port24Machine$LT$P$C$_$C$_$GT$3run17hab8e617dfa13e77dE",
+          8
+        ]
+      ],
+      "copy": {}
+    },
+    "p2": {
+      "sha256": "32af875f7d9815ec333ba00f6abbddcee100e9bf947ec7e5c5ca6e6b400716fc",
+      "mapped": "0ff291fc42ded97bbe0b320981f19ade8ac911d02549b83474655ad2d96e6148",
+      "asm": "ce8660a633ccea203f9115e4a42914b07fa47f878debcee35ba0e856c491bcd8",
+      "top": [
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "handle",
+          224
+        ],
+        [
+          "_ZN65_$LT$p2..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17h2c696ae78e7423fcE",
+          182
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "__aeabi_memclr",
+          146
+        ],
+        [
+          "boot",
+          146
+        ],
+        [
+          "_ZN10tt_startup4port5write17h4d53dc37e35b333bE",
+          106
+        ],
+        [
+          "_ZN10tt_startup4port36_$LT$impl$u20$tt_startup..Device$GT$4call17h85f293bb8acb8b80E",
+          46
+        ]
+      ],
+      "copy": {}
+    },
+    "p7": {
+      "sha256": "5c341b21d61b42f90d4baf56460746cab08f58fe3af60e72cb9dfffaf5e48c9b",
+      "mapped": "fa7c9e89152ba8e69e5f3bf74a8c1ed8c26020990dbf4cbd29c192ea380007ab",
+      "asm": "cd1b762585057c6509d4f6500cef2eda8e691327db49b65d1af49e91cd68619c",
+      "top": [
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+          558
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "handle",
+          418
+        ],
+        [
+          "boot",
+          362
+        ],
+        [
+          "_ZN4core3fmt5write17h4b7c9afbf58336b6E",
+          352
+        ],
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+          242
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h9a27b9e8c048451cE",
+          240
+        ]
+      ],
+      "copy": {}
+    },
+    "clock": {
+      "sha256": "ba62ede958aee36d57214f95740b8f033e0343676e37ae54c22e5e7c0b9627a5",
+      "mapped": "80a258bed20a20042e44d20edc0412cd03136ca4b481d46b7eb37590853d5df0",
+      "asm": "e291cf14c0708df759a4fc4b5a683dcfb168ab883edade70ace961c3463c7419",
+      "top": [
+        [
+          "handle",
+          224
+        ],
+        [
+          "__aeabi_memclr4",
+          164
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "boot",
+          164
+        ],
+        [
+          "_ZN67_$LT$clock..Clock$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17hb757b0ba9cf124b7E",
+          142
+        ],
+        [
+          "_ZN10tt_startup4port36_$LT$impl$u20$tt_startup..Device$GT$4call17h85f293bb8acb8b80E",
+          56
+        ],
+        [
+          "_ZN10tt_startup4port2hw5fatal17h6aac2fdba44d7be8E",
+          38
+        ],
+        [
+          "_ZN4core6option13unwrap_failed17h2620a59bb6a4b866E",
+          18
+        ]
+      ],
+      "copy": {}
+    },
+    "threads": {
+      "sha256": "977f290ac78b6b86edeee11d51ddbc78437f04db084ce44d252dede2092a08bd",
+      "mapped": "ad0ddb2fc4217a963b789dfd9b6bc44d8c8e9ba277c6d8d0564b4953f116275c",
+      "asm": "7898797cf3ad19ce5c02b02d5104a361652ddeee8d578df839477754f43a121b",
+      "top": [
+        [
+          "handle",
+          914
+        ],
+        [
+          "boot",
+          560
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+          558
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "_ZN4core3fmt5write17h4b7c9afbf58336b6E",
+          352
+        ],
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "_ZN7threads7primary17h0d1e55237bbc2dc4E",
+          272
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h5da40d77d1b48d80E",
+          258
+        ]
+      ],
+      "copy": {}
+    },
+    "events": {
+      "sha256": "a888d9b6e9ddc22819c28eaea88fc8a86706f9275c402fae6fd71bd463d5b123",
+      "mapped": "604ded747d3405556d96e752745f71f9e1586ecb8a762ee83d106c5fa7401e05",
+      "asm": "04757a22e36d249ec8936fb449ed5ded6a58e670b443d895a889b2558c47870d",
+      "top": [
+        [
+          "handle",
+          672
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+          558
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+          450
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h3b08ae1a9a96cbedE",
+          356
+        ],
+        [
+          "_ZN4core3fmt5write17h4b7c9afbf58336b6E",
+          352
+        ],
+        [
+          "_ZN17compiler_builtins3mem6memcpy17h2a56c16cb84407d5E",
+          328
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hdf540523c1a6ddf4E",
+          258
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+          242
+        ]
+      ],
+      "copy": {}
+    },
+    "before-monitor": {
+      "sha256": "a0a2a91dc749126ca13a9fcc4f30ed838fa4902fa84ef93b654f81a07e6cfda5",
+      "mapped": "d77d82e55d45ad7351136341b5c862ed63f8e124d4e498ed58fe0e710f26c0ca",
+      "asm": "a75987befaeec7e2160b06492484400a3622ae30b918d1f208e4622b7407ca51",
+      "top": [
+        [
+          "handle",
+          848
+        ],
+        [
+          "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE",
+          836
+        ],
+        [
+          "boot",
+          212
+        ],
+        [
+          "_ZN10tt_modules9execution27Events$LT$R$C$_$C$_$C$_$GT$4post17h1c5f4b6847d911baE",
+          202
+        ],
+        [
+          "__aeabi_memclr4",
+          164
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "_ZN66_$LT$demo_monitor..App$u20$as$u20$irrigation_protocol..Monitor$GT$6notify17h37cde2f0d97ebb8cE",
+          112
+        ],
+        [
+          "_ZN10tt_startup4port2hw5frame17h9d9aaccf2e54d1d6E",
+          92
+        ]
+      ],
+      "copy": {
+        "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h75f80ed47318e4efE": 64,
+        "__aeabi_memmove4": 4,
+        "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE": 836
+      }
+    },
+    "before-actuator": {
+      "sha256": "9f34fe87dd664b45d191eefe06df1b6b25e0e3b544807cf25cd0b2c627ed5e3f",
+      "mapped": "d8ec6ddb8c119524a119c17ae2cd98489f8de38c5243e4e8831b5ff5e8466b32",
+      "asm": "cadf0030f906c985cccdd9f11df67e7d717f73752da4923e4c9476de83b6689c",
+      "top": [
+        [
+          "handle",
+          956
+        ],
+        [
+          "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE",
+          836
+        ],
+        [
+          "boot",
+          208
+        ],
+        [
+          "__aeabi_memclr4",
+          164
+        ],
+        [
+          "__aeabi_memclr8",
+          164
+        ],
+        [
+          "_ZN10tt_modules9execution27Events$LT$R$C$_$C$_$C$_$GT$4post17h6680daf57096865eE",
+          122
+        ],
+        [
+          "_ZN10tt_startup4port2hw5frame17h9d9aaccf2e54d1d6E",
+          92
+        ],
+        [
+          "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h722a74d6948f9547E",
+          66
+        ]
+      ],
+      "copy": {
+        "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h722a74d6948f9547E": 66,
+        "__aeabi_memmove4": 4,
+        "_ZN17compiler_builtins3mem7memmove17hbf6b8fefb7776e7bE": 836
+      }
+    }
+  },
+  "ia": {
+    "gateway": {
+      "sha256": "ae5a8c0f0a0f371fb227a3dbebf87987297b5cfd61dfbc70b6e872360b855d59",
+      "mapped": "741db735b0d29041ca9da24230950299e4f9965baa202bb0487a070e84698c18",
+      "asm": "d9dba642849f1dafd0b44f6840723211b61a243ff537a35acc6cc5061215e558",
+      "top": [
+        [
+          "route",
+          1078
+        ],
+        [
+          "setup",
+          995
+        ],
+        [
+          "_ZN7gateway6worker17hb5ccda300716491fE",
+          961
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN7gateway5block17h88c7a22f6f53c955E",
+          333
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h387fb634fce8fbd0E",
+          278
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+          253
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h824c0f6fd5dc748eE",
+          250
+        ]
+      ],
+      "copy": {}
+    },
+    "actuator": {
+      "sha256": "dc6b32e5449fb14634774af2347b30e2d0e91b0c48327cc71c88290040c8851b",
+      "mapped": "38cbd901a5083d3b28dc7b5fc9497a436cf8d1235d54d7dac9432b4c8fe9557a",
+      "asm": "d70a0532b1677074bed9b21e9e1226c06b14e772ace05e2649c0797fb3c47034",
+      "top": [
+        [
+          "route",
+          1485
+        ],
+        [
+          "setup",
+          493
+        ],
+        [
+          "_ZN10tt_modules9execution27Events$LT$R$C$_$C$_$C$_$GT$4post17h40572512d57197cdE",
+          114
+        ],
+        [
+          "_ZN10tt_startup4port2hw5frame17h530f5e8aef34d585E",
+          103
+        ],
+        [
+          "_ZN10tt_startup4port5write17hd88a4e834ee0b563E",
+          71
+        ],
+        [
+          "_ZN68_$LT$demo_actuator..App$u20$as$u20$irrigation_protocol..Actuator$GT$4open17hacb26c90efb2cc13E",
+          66
+        ],
+        [
+          "_ZN68_$LT$demo_actuator..App$u20$as$u20$irrigation_protocol..Actuator$GT$5close17h4086d26991fd061dE",
+          43
+        ],
+        [
+          "_ZN8actuator10event_port6finish17h4eafe26861ff15eaE",
+          30
+        ]
+      ],
+      "copy": {}
+    },
+    "monitor": {
+      "sha256": "beda30e867e7dc9d945610260f96feb4ea733b957ec22119cc47c7c95cfcd8cf",
+      "mapped": "a01960a6bb90705694e6064cc8cf7e0ef8ec8e12acfab8b1e200e67cb43d53e4",
+      "asm": "d2cc09a47d0eca660fb153d7003509c04e69d78d20983ee97c84d2e86ed4963e",
+      "top": [
+        [
+          "route",
+          1331
+        ],
+        [
+          "setup",
+          512
+        ],
+        [
+          "_ZN10tt_modules9execution27Events$LT$R$C$_$C$_$C$_$GT$4post17hbbe7bcc56d784253E",
+          238
+        ],
+        [
+          "_ZN66_$LT$demo_monitor..App$u20$as$u20$irrigation_protocol..Monitor$GT$6notify17hef3e08d72be5ef93E",
+          117
+        ],
+        [
+          "_ZN10tt_startup4port2hw5frame17h530f5e8aef34d585E",
+          103
+        ],
+        [
+          "_ZN66_$LT$demo_monitor..App$u20$as$u20$irrigation_protocol..Monitor$GT$4read17h900d0d1d04aa7b4eE",
+          84
+        ],
+        [
+          "_ZN7monitor10event_port6finish17h287fa03f8df52fd8E",
+          30
+        ],
+        [
+          "_ZN10tt_startup4port2hw2pc5fatal17hc10569ac1fc24709E",
+          26
+        ]
+      ],
+      "copy": {}
+    },
+    "queue": {
+      "sha256": "49c9f9849e583f2818cc65ce6a0c13e6ac730b6f9792c7b0491afb8b92c76124",
+      "mapped": "aa2bef09863136c952f8e7ce304feff837d2b9ccc62d52789e1f537261c8d157",
+      "asm": "82123276abbc8b55396a3b0412ed5a228355385981eae3821d81901283b22664",
+      "top": [
+        [
+          "route",
+          665
+        ],
+        [
+          "setup",
+          627
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E",
+          603
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h38a2f9e59d96b2fdE",
+          285
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17hf8816d7177dc8c7cE",
+          265
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+          253
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h1122009d45b22676E",
+          230
+        ]
+      ],
+      "copy": {}
+    },
+    "basic": {
+      "sha256": "a4e3de77fc2a425d487fe0d61bef6df8733ba2f8d321e084fcc18d06c8a186fc",
+      "mapped": "15a6e1aed87f9bea5a2636f59f77ddf3892892ad40cfc79868393859b5efe1a8",
+      "asm": "f76d678d59f6751e364395c3274f37f5e3a8461f3c879a9ef5b7e4b5ea56a15c",
+      "top": [
+        [
+          "route",
+          635
+        ],
+        [
+          "setup",
+          621
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E",
+          603
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hf647dff32e3fd9bfE",
+          285
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h11d3b6154af088afE",
+          265
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+          253
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h66ea45282bb4b06eE",
+          230
+        ]
+      ],
+      "copy": {}
+    },
+    "scan": {
+      "sha256": "6e2169011b033c73c9b1d7478b4072b07fd1f46057f55107578587f5e7fecdf5",
+      "mapped": "b23cdc3c6df7cea9e836655ab00d1f31706e2f45a79f2e83ced3951f9a2cf5b8",
+      "asm": "bf5dbbda45c1902fb13bee4857717da59abb42d1e124a9666d0eaab024b6711d",
+      "top": [
+        [
+          "route",
+          827
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E",
+          603
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN4core3fmt5write17hc7800ad6659a9031E",
+          510
+        ],
+        [
+          "setup",
+          473
+        ],
+        [
+          "_ZN4core3fmt9Formatter25debug_tuple_field1_finish17h345786af9fcf6ffdE",
+          284
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+          253
+        ],
+        [
+          "_ZN68_$LT$field..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17h63609f13ae2bea64E",
+          210
+        ]
+      ],
+      "copy": {}
+    },
+    "local": {
+      "sha256": "cb5db84950e6252089c404bbf6dac7540584d2d56ee43a7b5016699a31b1e5e4",
+      "mapped": "ee36bb532a0f531457a239c05bf802b96c3941a5153124cf30decb11e5538761",
+      "asm": "74740763effbcb3c98865b78b585fbc366ff7514173ad239c9e99690c10c1410",
+      "top": [
+        [
+          "route",
+          665
+        ],
+        [
+          "setup",
+          627
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E",
+          603
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hf8fbbe010ccd6a33E",
+          285
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h6bfa8b8a245b7445E",
+          265
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+          253
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h59c183fe3ce89aabE",
+          230
+        ]
+      ],
+      "copy": {}
+    },
+    "pool": {
+      "sha256": "26b5929305792239b86fea36adf412c87875f1e8186a34734c7d17a275955e13",
+      "mapped": "7ee5ec33c1b1d2abe5175ec199bbe0f7c3d0d1ebc4a310d08d6d5ba06a750bb7",
+      "asm": "48b8ab25fd528a6f98f083995bf05db2bd1368167f97630c374971ce635e7322",
+      "top": [
+        [
+          "route",
+          801
+        ],
+        [
+          "setup",
+          647
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E",
+          603
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h271c6b05ae572500E",
+          285
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h988e8918e2ca810fE",
+          265
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+          253
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17ha3400154ec053b8eE",
+          230
+        ]
+      ],
+      "copy": {}
+    },
+    "buddy": {
+      "sha256": "e9f9b17af1c76619dbc2e8131d0ae8b1cdd4abc0b3d3ae45bc261b92153f12ff",
+      "mapped": "9842944e0520af900f9e82399de524a62fc6f386cb00984adf20f7a327db6ec3",
+      "asm": "c3dc4f009e83879e29bcde900428a4b59ed31b03c124dee0d02743b5d3cd4d4e",
+      "top": [
+        [
+          "route",
+          1266
+        ],
+        [
+          "setup",
+          662
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E",
+          603
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h53c9fa44f5180276E",
+          285
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$5ready17h2f9488111f606612E",
+          265
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+          253
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h2aff98b7aed2a04eE",
+          230
+        ]
+      ],
+      "copy": {}
+    },
+    "direct": {
+      "sha256": "1d334102405ab411bde9f512a3a6dac324feba0ce7fe75f7f2157a2537311288",
+      "mapped": "31259825b82778c67ad22f4e2bcd2b11f69abf8d62433f3a801c374fbcb3ef09",
+      "asm": "080ddbf921845521363148a02923a54b1346b6fe07891d613d66a36d6d5c48a2",
+      "top": [
+        [
+          "setup",
+          495
+        ],
+        [
+          "route",
+          475
+        ],
+        [
+          "_ZN68_$LT$field..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17h4c8096fb4d6bdcb7E",
+          275
+        ],
+        [
+          "_ZN10tt_startup4port2hw2pc5fatal17hc8902bd537b47690E",
+          26
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17h5367431cb8e74becE",
+          24
+        ],
+        [
+          "_ZN10tt_startup4port24Machine$LT$P$C$_$C$_$GT$3run17h276753534baafef3E",
+          15
+        ],
+        [
+          "_ZN4core9panicking19assert_failed_inner17hcd7c34275ef3a608E",
+          11
+        ],
+        [
+          "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E",
+          11
+        ]
+      ],
+      "copy": {}
+    },
+    "table": {
+      "sha256": "f8d5de2ecdc3740f31f3f97d00a0047da5cff69636836d50f2be7ad81348ccdb",
+      "mapped": "31259825b82778c67ad22f4e2bcd2b11f69abf8d62433f3a801c374fbcb3ef09",
+      "asm": "b227b679cda99e552bc749b72057347f09285f8b0bd45f56d58d451afd2b2fe5",
+      "top": [
+        [
+          "setup",
+          495
+        ],
+        [
+          "route",
+          475
+        ],
+        [
+          "_ZN68_$LT$field..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17h062dd87b488abd2eE",
+          275
+        ],
+        [
+          "_ZN10tt_startup4port2hw2pc5fatal17hc8902bd537b47690E",
+          26
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17h1be63181775e94fdE",
+          24
+        ],
+        [
+          "_ZN10tt_startup4port24Machine$LT$P$C$_$C$_$GT$3run17h8d703c0bc8470f70E",
+          15
+        ],
+        [
+          "_ZN4core9panicking19assert_failed_inner17hcd7c34275ef3a608E",
+          11
+        ],
+        [
+          "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E",
+          11
+        ]
+      ],
+      "copy": {}
+    },
+    "hooks": {
+      "sha256": "94a1cb0d2d522baa7ce08611204d36ea72664a9611882c4d8e8d7c12f7dc379a",
+      "mapped": "f8cddc0c99d51fbab506e074b8793dee758ec10c392b24e41b592ede328083fa",
+      "asm": "3ddf8800b893eb6f34b18dcc972725baa35602c509120592edd2c8d1639f576d",
+      "top": [
+        [
+          "route",
+          527
+        ],
+        [
+          "setup",
+          500
+        ],
+        [
+          "_ZN68_$LT$field..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17h49a396c1e29b4430E",
+          275
+        ],
+        [
+          "_ZN10tt_startup4port2hw2pc5fatal17hc8902bd537b47690E",
+          26
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17hf253018021b13143E",
+          24
+        ],
+        [
+          "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E",
+          24
+        ],
+        [
+          "_ZN10tt_startup4port24Machine$LT$P$C$_$C$_$GT$3run17h03555f607ed791baE",
+          15
+        ],
+        [
+          "_ZN4core9panicking19assert_failed_inner17hcd7c34275ef3a608E",
+          11
+        ]
+      ],
+      "copy": {}
+    },
+    "compact": {
+      "sha256": "f5a422bad44dd26b178597886165b7e886df27600560fbc340064011466be559",
+      "mapped": "85a3f01c6f2124b9211dcd947dc8c84ab0ffeb12cbb43c3a9a7f0aab83ae749c",
+      "asm": "4b16c04cd5e2a5d30547bb59428a7f37d23a510ada084d5cd345209ff91aea34",
+      "top": [
+        [
+          "route",
+          500
+        ],
+        [
+          "setup",
+          473
+        ],
+        [
+          "_ZN68_$LT$field..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17hfeab68656146d576E",
+          275
+        ],
+        [
+          "_ZN10tt_startup4port2hw2pc5fatal17hc8902bd537b47690E",
+          26
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17h3bb1e96e845198e1E",
+          24
+        ],
+        [
+          "_ZN10tt_startup4port24Machine$LT$P$C$_$C$_$GT$3run17hdad923d9c35461a3E",
+          15
+        ],
+        [
+          "_ZN4core9panicking19assert_failed_inner17hcd7c34275ef3a608E",
+          11
+        ],
+        [
+          "_ZN4core9panicking18panic_bounds_check17h2bed3cc956440684E",
+          11
+        ]
+      ],
+      "copy": {}
+    },
+    "p2": {
+      "sha256": "2c3318930283357af7f7f0071ff795a97c9133b6b118ae860b36f75980ffec06",
+      "mapped": "7f32305511d6a901fae48c1da09d411443826118f27565a7dce2b7c984f64fa6",
+      "asm": "81665f87a884edf99f86cc8c6f95af4e7dffe4358e67b9db22898bf22a4cf4b0",
+      "top": [
+        [
+          "setup",
+          463
+        ],
+        [
+          "_ZN65_$LT$p2..Driver$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17h8f42c893b86f194bE",
+          285
+        ],
+        [
+          "route",
+          275
+        ],
+        [
+          "_ZN10tt_startup4port5write17hd1ca0be30d44ee6cE",
+          121
+        ],
+        [
+          "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E",
+          28
+        ],
+        [
+          "_ZN10tt_startup4port2hw2pc5fatal17ha5726dda645362a0E",
+          26
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17h071b098253d87066E",
+          24
+        ],
+        [
+          "_ZN10tt_startup4port24Machine$LT$P$C$_$C$_$GT$3run17ha87b270d48409eafE",
+          15
+        ]
+      ],
+      "copy": {}
+    },
+    "p7": {
+      "sha256": "13300d8491172db3f6783a6a2e2f098588c3fb2950e28f5ae22b9f058d5e5f1a",
+      "mapped": "3ea1d1d1381948d4e33ddbeaa136c576e1ad6e8b48782532e754360ec71cc5eb",
+      "asm": "f42b53f5d31b74eaf6271b57ca0e112abcf5b3ed75d32e1c1b059eefc71f5cc9",
+      "top": [
+        [
+          "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E",
+          2162
+        ],
+        [
+          "setup",
+          688
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E",
+          603
+        ],
+        [
+          "route",
+          586
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN4core3fmt5write17hc7800ad6659a9031E",
+          510
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17h38dd254dd2a86642E",
+          373
+        ],
+        [
+          "_ZN2p76worker17hae190c25d7666fe5E",
+          343
+        ]
+      ],
+      "copy": {}
+    },
+    "clock": {
+      "sha256": "5b863109c51c3b9e80d139bd69dc588f7faa475db2b1f1f385541a2d7cc69766",
+      "mapped": "3fd8bf81f3b1fbdad63e8dc65ddb21763325b6e4b5cb8498823da4dfcee5cd4a",
+      "asm": "63322d56a4499a03baf7f9cbb50ca66a786d30f2ea326ba0782245d31318a7a7",
+      "top": [
+        [
+          "setup",
+          446
+        ],
+        [
+          "route",
+          254
+        ],
+        [
+          "_ZN67_$LT$clock..Clock$u20$as$u20$tt_startup..Startup$LT$1_usize$GT$$GT$4main17hd8aa6c1b7ed66432E",
+          234
+        ],
+        [
+          "_ZN10tt_startup4port36_$LT$impl$u20$tt_startup..Device$GT$4call17h77edecf4b1f44912E",
+          56
+        ],
+        [
+          "_ZN4core6option13unwrap_failed17h1d1dfd16fc1ddaa1E",
+          28
+        ],
+        [
+          "_ZN10tt_startup4port2hw2pc5fatal17ha5726dda645362a0E",
+          26
+        ],
+        [
+          "_ZN4core9panicking13assert_failed17h50e25caab85e7f4eE",
+          19
+        ],
+        [
+          "_ZN10tt_startup4port24Machine$LT$P$C$_$C$_$GT$3run17hc6227732844e9cb1E",
+          15
+        ]
+      ],
+      "copy": {}
+    },
+    "threads": {
+      "sha256": "688e0c162c329e5535a68297a7a2a9545c48cb305840f42a0f744d09837b31e5",
+      "mapped": "2c19a92db73bf341a54a2c33c7116a286fb624e228061b8624f4eb96bf7b1511",
+      "asm": "8d9c6cce323c8996f79f72553e39bef0f26efd6684c92929db0358cd6820e295",
+      "top": [
+        [
+          "route",
+          1326
+        ],
+        [
+          "setup",
+          980
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E",
+          603
+        ],
+        [
+          "_ZN7threads7primary17hbddd03ecb6d6300aE",
+          540
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN4core3fmt5write17hc7800ad6659a9031E",
+          510
+        ],
+        [
+          "_ZN10tt_modules9scheduler38Multi$LT$_$C$_$C$_$C$R$C$Q$C$D$C$B$GT$6choose17hbdefa6b1a07d000aE",
+          384
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h14dd89aea509c7afE",
+          339
+        ]
+      ],
+      "copy": {}
+    },
+    "events": {
+      "sha256": "8c140e910ec9575337f82e1b06d47e33f68cba7c00d3682fd631a31d9a333f2e",
+      "mapped": "2e8825494a851850be2b5328db2792dd2ca6872c81303bd8b7b6db404ec7af5d",
+      "asm": "3b0d88d950c3089083b91675c36c275158078ed7a64f44707b2761a6f115ffb6",
+      "top": [
+        [
+          "route",
+          875
+        ],
+        [
+          "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h1afbe0eea6cf1134E",
+          603
+        ],
+        [
+          "_ZN4core3fmt9Formatter12pad_integral17h5b5e30d0de3f5891E",
+          524
+        ],
+        [
+          "_ZN4core3fmt5write17hc7800ad6659a9031E",
+          510
+        ],
+        [
+          "setup",
+          413
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17ha152c7e32f433533E",
+          339
+        ],
+        [
+          "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h1f01784977c7422aE",
+          305
+        ],
+        [
+          "_ZN6events5first17h9b551cd48438ed9cE",
+          280
+        ]
+      ],
+      "copy": {}
+    },
+    "before-monitor": {
+      "sha256": "752bb90ce716d909613b9eff96931edfc13d619bbd0ef7ae83bbd4069c0c40d2",
+      "mapped": "30bc965d18182d242fd6e94811ea3462b55d31233251474982414a6c15af8428",
+      "asm": "d6bfae8783023acf4b40f1c07144cb8c7696b0354e8c6d346848ab4132210d1f",
+      "top": [
+        [
+          "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E",
+          2162
+        ],
+        [
+          "route",
+          1269
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+          749
+        ],
+        [
+          "setup",
+          512
+        ],
+        [
+          "_ZN10tt_modules9execution27Events$LT$R$C$_$C$_$C$_$GT$4post17hbbe7bcc56d784253E",
+          223
+        ],
+        [
+          "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h57103f7b86ec9074E",
+          126
+        ],
+        [
+          "_ZN66_$LT$demo_monitor..App$u20$as$u20$irrigation_protocol..Monitor$GT$6notify17hef3e08d72be5ef93E",
+          117
+        ],
+        [
+          "_ZN10tt_startup4port2hw5frame17h530f5e8aef34d585E",
+          103
+        ]
+      ],
+      "copy": {
+        "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h57103f7b86ec9074E": 126
+      }
+    },
+    "before-actuator": {
+      "sha256": "0bff7220a6ffebd781aa7ea3710b58df5ee24073b97a2aad0485ab82abd54b26",
+      "mapped": "b171f1e58e46c824311357e72a573968c4df16754ecdda3f5c98ba6566a6490f",
+      "asm": "9229bccd2e2e7401b0de72a3af799499719b5e2373a74d01cdfdaf147e3f9e4f",
+      "top": [
+        [
+          "_ZN44_$LT$$RF$T$u20$as$u20$core..fmt..Display$GT$3fmt17hf49a053c1b8127c3E",
+          2162
+        ],
+        [
+          "route",
+          1451
+        ],
+        [
+          "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17h152e7befefcb6b4bE",
+          749
+        ],
+        [
+          "setup",
+          493
+        ],
+        [
+          "_ZN10tt_modules9execution27Events$LT$R$C$_$C$_$C$_$GT$4post17h40572512d57197cdE",
+          154
+        ],
+        [
+          "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h3f540141bc5aff32E",
+          138
+        ],
+        [
+          "_ZN10tt_startup4port2hw5frame17h530f5e8aef34d585E",
+          103
+        ],
+        [
+          "_ZN4core6result13unwrap_failed17hb5ee8a5df6623dc5E",
+          103
+        ]
+      ],
+      "copy": {
+        "_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$11copy_within17h3f540141bc5aff32E": 138
+      }
+    }
+  }
+}

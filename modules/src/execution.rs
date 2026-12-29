@@ -149,7 +149,11 @@ impl<R: Bindings, const D: usize, const W: usize, const P: bool> Events<R, D, W,
         } else {
             self.len
         };
-        self.pending.copy_within(pos..self.len, pos + 1);
+        // Shift towards the free slot first. Small inline queues avoid a
+        // general-purpose memmove and its range-error formatting paths.
+        for i in (pos..self.len).rev() {
+            self.pending[i + 1] = self.pending[i];
+        }
         self.pending[pos] = id;
         self.len += 1;
         Ok(None)
@@ -166,7 +170,9 @@ impl<R: Bindings, const D: usize, const W: usize, const P: bool> Events<R, D, W,
                 self.depth += 1;
                 return Err(Error::Missing);
             };
-            self.pending.copy_within(1..self.len, 0);
+            for i in 1..self.len {
+                self.pending[i - 1] = self.pending[i];
+            }
             self.len -= 1;
             self.active[self.depth] = id;
             self.depth += 1;
