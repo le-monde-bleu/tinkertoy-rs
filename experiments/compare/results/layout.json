@@ -1,0 +1,722 @@
+{
+  "original-monitor": {
+    "sha256": "7d4863f405267992a0825542b256bc38f1865ae6f38ab7015bfd14aa5bcb77bd",
+    "sections": [
+      [
+        ".text",
+        0,
+        2464,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".rodata",
+        2464,
+        789,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".init_array",
+        3256,
+        8,
+        "SHT_INIT_ARRAY"
+      ],
+      [
+        ".fini_array",
+        3264,
+        4,
+        "SHT_FINI_ARRAY"
+      ],
+      [
+        ".kernel.isr_table",
+        536870912,
+        96,
+        "SHT_NOBITS"
+      ],
+      [
+        ".data",
+        536871008,
+        4,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536871012,
+        116,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 3269,
+    "static": 216,
+    "budget": null
+  },
+  "cpp-monitor": {
+    "sha256": "c5de1806e2763f19e2331837c1ace180157b4379c747d426cb90e912b6f25dad",
+    "sections": [
+      [
+        ".text",
+        0,
+        2460,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".rodata",
+        2460,
+        789,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".init_array",
+        3252,
+        8,
+        "SHT_INIT_ARRAY"
+      ],
+      [
+        ".fini_array",
+        3260,
+        4,
+        "SHT_FINI_ARRAY"
+      ],
+      [
+        ".kernel.isr_table",
+        536870912,
+        96,
+        "SHT_NOBITS"
+      ],
+      [
+        ".data",
+        536871008,
+        4,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536871012,
+        128,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 3265,
+    "static": 228,
+    "budget": 2292
+  },
+  "p9-monitor": {
+    "sha256": "bd4ca84771fce61d5c3691cf368dd49a2fe60968ea756ba7d63d37529699a6af",
+    "sections": [
+      [
+        ".vectors",
+        0,
+        92,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".text",
+        92,
+        2098,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536870912,
+        80,
+        "SHT_NOBITS"
+      ],
+      [
+        ".stacks",
+        536870992,
+        1040,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 2190,
+    "static": 80,
+    "budget": 3168
+  },
+  "freertos-monitor": {
+    "sha256": "d06f8303b03078aab54a3dcb2df0b350543ab7e929699349ffacdaed7c9ffbf2",
+    "sections": [
+      [
+        ".vectors",
+        0,
+        92,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".text",
+        96,
+        3547,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".data",
+        536870912,
+        8,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536870920,
+        5264,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 3647,
+    "static": 664,
+    "budget": 6296
+  },
+  "zephyr-monitor": {
+    "sha256": "1771a676929f17e18e09e162a36a136ed7dbaea3e92ff959255045c69ff2f510",
+    "sections": [
+      [
+        "rom_start",
+        0,
+        236,
+        "SHT_PROGBITS"
+      ],
+      [
+        "text",
+        236,
+        5490,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".ARM.exidx",
+        5728,
+        8,
+        "SHT_ARM_EXIDX"
+      ],
+      [
+        "initlevel",
+        5736,
+        16,
+        "SHT_PROGBITS"
+      ],
+      [
+        "devices",
+        5752,
+        24,
+        "SHT_PROGBITS"
+      ],
+      [
+        "sw_isr_table",
+        5776,
+        344,
+        "SHT_PROGBITS"
+      ],
+      [
+        "device_handles",
+        6120,
+        4,
+        "SHT_PROGBITS"
+      ],
+      [
+        "rodata",
+        6124,
+        40,
+        "SHT_PROGBITS"
+      ],
+      [
+        "datas",
+        536870912,
+        8,
+        "SHT_PROGBITS"
+      ],
+      [
+        "device_states",
+        536870920,
+        4,
+        "SHT_PROGBITS"
+      ],
+      [
+        "bss",
+        536870928,
+        1054,
+        "SHT_NOBITS"
+      ],
+      [
+        "noinit",
+        536871984,
+        7424,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 6174,
+    "static": 1066,
+    "budget": 8490
+  },
+  "original-actuator": {
+    "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+    "sections": [
+      [
+        ".text",
+        0,
+        2260,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".rodata",
+        2260,
+        783,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".init_array",
+        3044,
+        8,
+        "SHT_INIT_ARRAY"
+      ],
+      [
+        ".fini_array",
+        3052,
+        4,
+        "SHT_FINI_ARRAY"
+      ],
+      [
+        ".kernel.isr_table",
+        536870912,
+        96,
+        "SHT_NOBITS"
+      ],
+      [
+        ".data",
+        536871008,
+        1,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536871012,
+        116,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 3056,
+    "static": 213,
+    "budget": null
+  },
+  "cpp-actuator": {
+    "sha256": "b6f60e183a36ee7bd57a3b93fb6899bb197c161a74b63ffda65b5c2df3f88cc6",
+    "sections": [
+      [
+        ".text",
+        0,
+        2260,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".rodata",
+        2260,
+        783,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".init_array",
+        3044,
+        8,
+        "SHT_INIT_ARRAY"
+      ],
+      [
+        ".fini_array",
+        3052,
+        4,
+        "SHT_FINI_ARRAY"
+      ],
+      [
+        ".kernel.isr_table",
+        536870912,
+        96,
+        "SHT_NOBITS"
+      ],
+      [
+        ".data",
+        536871008,
+        1,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536871012,
+        128,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 3056,
+    "static": 225,
+    "budget": 2289
+  },
+  "p9-actuator": {
+    "sha256": "1f309c804982c27f89033dd42710767f07926a7e24165bd331a12a3ca2c9265a",
+    "sections": [
+      [
+        ".vectors",
+        0,
+        92,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".text",
+        92,
+        2004,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536870912,
+        64,
+        "SHT_NOBITS"
+      ],
+      [
+        ".stacks",
+        536870976,
+        1040,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 2096,
+    "static": 64,
+    "budget": 3152
+  },
+  "freertos-actuator": {
+    "sha256": "88ea7efae0b4e89f2e6945b6ea5150a8324da27fc0565cdd8ea3deb2810beaec",
+    "sections": [
+      [
+        ".vectors",
+        0,
+        92,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".text",
+        96,
+        3549,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".data",
+        536870912,
+        12,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536870924,
+        5260,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 3653,
+    "static": 664,
+    "budget": 6296
+  },
+  "zephyr-actuator": {
+    "sha256": "0e904aba3726f296e3cf7689e8dfa02600518c30357afbbbeb8b46de2376d1a6",
+    "sections": [
+      [
+        "rom_start",
+        0,
+        236,
+        "SHT_PROGBITS"
+      ],
+      [
+        "text",
+        236,
+        5038,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".ARM.exidx",
+        5276,
+        8,
+        "SHT_ARM_EXIDX"
+      ],
+      [
+        "initlevel",
+        5284,
+        16,
+        "SHT_PROGBITS"
+      ],
+      [
+        "devices",
+        5300,
+        24,
+        "SHT_PROGBITS"
+      ],
+      [
+        "sw_isr_table",
+        5324,
+        344,
+        "SHT_PROGBITS"
+      ],
+      [
+        "device_handles",
+        5668,
+        4,
+        "SHT_PROGBITS"
+      ],
+      [
+        "rodata",
+        5672,
+        40,
+        "SHT_PROGBITS"
+      ],
+      [
+        "datas",
+        536870912,
+        12,
+        "SHT_PROGBITS"
+      ],
+      [
+        "device_states",
+        536870924,
+        4,
+        "SHT_PROGBITS"
+      ],
+      [
+        "bss",
+        536870928,
+        1050,
+        "SHT_NOBITS"
+      ],
+      [
+        "noinit",
+        536871984,
+        7424,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 5726,
+    "static": 1066,
+    "budget": 8490
+  },
+  "original-gateway": {
+    "sha256": "49d8f4577e848052f4244d861cb19300b7f7e76f6485193c1ca16feb003a31ea",
+    "sections": [
+      [
+        ".text",
+        0,
+        3728,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".rodata",
+        3728,
+        532,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".init_array",
+        4260,
+        8,
+        "SHT_INIT_ARRAY"
+      ],
+      [
+        ".fini_array",
+        4268,
+        4,
+        "SHT_FINI_ARRAY"
+      ],
+      [
+        ".kernel.isr_table",
+        536870912,
+        96,
+        "SHT_NOBITS"
+      ],
+      [
+        ".bss",
+        536871008,
+        172,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 4272,
+    "static": 268,
+    "budget": null
+  },
+  "cpp-gateway": {
+    "sha256": "9d22eb11778ed379767b29610c09cd60295feb83ce11c90af0f1f8898e02a53e",
+    "sections": [
+      [
+        ".text",
+        0,
+        3720,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".rodata",
+        3720,
+        532,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".init_array",
+        4252,
+        8,
+        "SHT_INIT_ARRAY"
+      ],
+      [
+        ".fini_array",
+        4260,
+        4,
+        "SHT_FINI_ARRAY"
+      ],
+      [
+        ".kernel.isr_table",
+        536870912,
+        96,
+        "SHT_NOBITS"
+      ],
+      [
+        ".bss",
+        536871008,
+        172,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 4264,
+    "static": 268,
+    "budget": 5452
+  },
+  "p9-gateway": {
+    "sha256": "c82bc45d4bed42eafa1ccaec57d35ad88cdd5c521e7972cc22e3a3b4bdba1958",
+    "sections": [
+      [
+        ".vectors",
+        0,
+        92,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".text",
+        92,
+        3804,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536870912,
+        232,
+        "SHT_NOBITS"
+      ],
+      [
+        ".stacks",
+        536871144,
+        4160,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 3896,
+    "static": 232,
+    "budget": 6440
+  },
+  "freertos-gateway": {
+    "sha256": "39ed8be293cc80189141c6d5e7ab007c121486543565aa64bbe7d6069888d8ff",
+    "sections": [
+      [
+        ".vectors",
+        0,
+        92,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".text",
+        96,
+        7088,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".data",
+        536870912,
+        8,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".bss",
+        536870920,
+        5352,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 7188,
+    "static": 752,
+    "budget": 6384
+  },
+  "zephyr-gateway": {
+    "sha256": "fe6a95d7059442af3de3b0b7a71d92ef4ac68ff53818b476ac70df158c59fe02",
+    "sections": [
+      [
+        "rom_start",
+        0,
+        236,
+        "SHT_PROGBITS"
+      ],
+      [
+        "text",
+        236,
+        8152,
+        "SHT_PROGBITS"
+      ],
+      [
+        ".ARM.exidx",
+        8388,
+        8,
+        "SHT_ARM_EXIDX"
+      ],
+      [
+        "initlevel",
+        8396,
+        16,
+        "SHT_PROGBITS"
+      ],
+      [
+        "devices",
+        8412,
+        24,
+        "SHT_PROGBITS"
+      ],
+      [
+        "sw_isr_table",
+        8436,
+        344,
+        "SHT_PROGBITS"
+      ],
+      [
+        "device_handles",
+        8780,
+        4,
+        "SHT_PROGBITS"
+      ],
+      [
+        "rodata",
+        8784,
+        468,
+        "SHT_PROGBITS"
+      ],
+      [
+        "datas",
+        536870912,
+        8,
+        "SHT_PROGBITS"
+      ],
+      [
+        "device_states",
+        536870920,
+        4,
+        "SHT_PROGBITS"
+      ],
+      [
+        "bss",
+        536870928,
+        1145,
+        "SHT_NOBITS"
+      ],
+      [
+        "noinit",
+        536872080,
+        7424,
+        "SHT_NOBITS"
+      ]
+    ],
+    "flash": 9264,
+    "static": 1157,
+    "budget": 8581
+  }
+}

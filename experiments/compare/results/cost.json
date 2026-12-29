@@ -1,0 +1,122 @@
+{
+  "monitor": {
+    "slices": {
+      "state": "45-50",
+      "mapper": "11-13 94-109",
+      "dispatch": "74-77 110-113",
+      "isr": "78-93",
+      "init": "65-72",
+      "startup": "51-64 73 114",
+      "event_port": "15-26",
+      "lib": "11-32"
+    },
+    "kernel": {
+      "state": 6,
+      "mapper": 19,
+      "dispatch": 8,
+      "isr": 16,
+      "init": 8,
+      "startup": 16,
+      "event_port": 12,
+      "lib": 20
+    },
+    "kernel_total": 105,
+    "cpp": {
+      "EventControlBlock.hpp": 19,
+      "EventController.hpp": 6,
+      "EventDispatcher.hpp": 126,
+      "EventHandlerSwitcher.hpp": 55,
+      "EventHandlerTrampolineContextBuilder.hpp": 26,
+      "EventScheduler.hpp": 26,
+      "Main.cpp": 80,
+      "Syscall.cpp": 30,
+      "Syscall.hpp": 16
+    },
+    "rust": {
+      "monitor.rs": 114,
+      "event_port": 26,
+      "lib": 24
+    },
+    "cpp_total": 384,
+    "rust_total": 164
+  },
+  "actuator": {
+    "slices": {
+      "state": "43-48",
+      "mapper": "11-13 95-113",
+      "dispatch": "87-90 93-94 114-115",
+      "isr": "49-63 91-92",
+      "init": "78-85",
+      "startup": "64-77 86 116",
+      "event_port": "15-26",
+      "lib": "11-32"
+    },
+    "kernel": {
+      "state": 6,
+      "mapper": 21,
+      "dispatch": 8,
+      "isr": 16,
+      "init": 8,
+      "startup": 16,
+      "event_port": 12,
+      "lib": 20
+    },
+    "kernel_total": 107,
+    "cpp": {
+      "EventControlBlock.hpp": 13,
+      "EventController.hpp": 6,
+      "EventDispatcher.hpp": 146,
+      "EventHandlerSwitcher.hpp": 55,
+      "EventHandlerTrampolineContextBuilder.hpp": 26,
+      "EventScheduler.hpp": 27,
+      "Main.cpp": 72,
+      "Syscall.cpp": 34,
+      "Syscall.hpp": 19
+    },
+    "rust": {
+      "actuator.rs": 114,
+      "event_port": 26,
+      "lib": 24
+    },
+    "cpp_total": 398,
+    "rust_total": 164
+  },
+  "gateway": {
+    "slices": {
+      "state": "46-48",
+      "mapper": "11-38",
+      "dispatch": "81-100 102-103 106-107",
+      "isr": "101 104-105",
+      "startup": "49-69 108",
+      "lib": "33-104"
+    },
+    "kernel": {
+      "state": 3,
+      "mapper": 27,
+      "dispatch": 24,
+      "isr": 3,
+      "startup": 22,
+      "lib": 64
+    },
+    "kernel_total": 143,
+    "cpp": {
+      "Main.cpp": 77,
+      "Syscall.cpp": 18,
+      "Syscall.hpp": 13,
+      "ThreadControlBlock.hpp": 51,
+      "ThreadController.hpp": 29,
+      "ThreadDispatcher.hpp": 98,
+      "ThreadExecutionFrameBuilder.hpp": 23,
+      "ThreadScheduler.hpp": 29,
+      "ThreadSwitcher.hpp": 56
+    },
+    "rust": {
+      "gateway.rs": 106,
+      "lib": 70
+    },
+    "cpp_total": 394,
+    "rust_total": 176
+  },
+  "unique_rust": 452,
+  "unique_cpp": 1176
+}

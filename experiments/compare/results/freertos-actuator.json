@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "source": "e89f372f45f3b7994fe4ab43ca5395e270fe52e26737541584ca9ba586865543",
+    "plugin": "6df22b832c16acef3c794588aa1a09deadbbf2d60077377dd1477efa2820e74f",
+    "system": "freertos",
+    "role": "actuator",
+    "save": 2860,
+    "stacks": {
+      "input": [
+        536871468,
+        1024
+      ],
+      "open": [
+        536872492,
+        1024
+      ],
+      "empty": [
+        536873516,
+        1024
+      ],
+      "close": [
+        536874540,
+        1024
+      ],
+      "idle": [
+        536870952,
+        512
+      ],
+      "irq": [
+        536878080,
+        1024
+      ]
+    },
+    "records": 2485,
+    "instructions": 2149232,
+    "sha256": "88ea7efae0b4e89f2e6945b6ea5150a8324da27fc0565cdd8ea3deb2810beaec"
+  },
+  "water": null,
+  "active": {
+    "kernel": 80,
+    "user": 632,
+    "total": 712,
+    "joint": 684,
+    "concurrent_user": 632,
+    "raw_psp_sum": 472,
+    "raw_peaks": {
+      "input": 124,
+      "open": 108,
+      "empty": 100,
+      "close": 100,
+      "idle": 40
+    },
+    "peaks": {
+      "input": 156,
+      "open": 140,
+      "empty": 132,
+      "close": 132,
+      "idle": 72
+    },
+    "first": 6460,
+    "exception_entries": {
+      "14": 116,
+      "22": 38,
+      "15": 137
+    },
+    "saves": 116,
+    "witness": {
+      "close": [
+        6656,
+        "0xb30",
+        14,
+        32
+      ],
+      "irq": [
+        22069,
+        "0x4a0",
+        15,
+        0
+      ],
+      "empty": [
+        6898,
+        "0xb30",
+        14,
+        32
+      ],
+      "open": [
+        1661214,
+        "0xb30",
+        14,
+        32
+      ],
+      "input": [
+        48240,
+        "0xb30",
+        14,
+        32
+      ],
+      "idle": [
+        47889,
+        "0xb30",
+        14,
+        32
+      ],
+      "joint": [
+        1661221,
+        "0x684",
+        14,
+        52,
+        {
+          "close": 132,
+          "empty": 132,
+          "open": 140,
+          "input": 156,
+          "idle": 72
+        }
+      ]
+    }
+  }
+}
