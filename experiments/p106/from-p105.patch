@@ -1,0 +1,199 @@
+diff --git a/composition/src/lib.rs b/composition/src/lib.rs
+--- a/composition/src/lib.rs
++++ b/composition/src/lib.rs
+@@ -5,0 +6 @@
++pub mod typed;
+diff --git a/composition/src/typed.rs b/composition/src/typed.rs
+new file mode 100644
+--- /dev/null
++++ b/composition/src/typed.rs
+@@ -0,0 +1,57 @@
++//! Bind checked operations to the existing service table.
++use crate::{dispatch::Routine, Client, Recipe};
++use tt_modules::services::{Decision, Request};
++
++pub use tt_modules::services::typed::{Invoke, Operation};
++
++/// Implemented by typed_routes from the same entries as the dispatch table.
++pub trait Provides<C, O: Operation> {}
++
++impl<
++        C: 'static,
++        O: Operation,
++        R: Recipe<Routine<C>> + Provides<C, O>,
++        F: FnMut(u8, u32) -> u32,
++    > Invoke<O> for Client<R, F, Routine<C>>
++{
++    fn request(&mut self, op: O) -> Option<O::Reply> {
++        const { assert!(R::TABLE.find(O::ID).is_some(), "missing typed service") }
++        let word = (self.0)(O::ID, op.encode());
++        O::Reply::try_from(u16::try_from(word).ok()?).ok()
++    }
++}
++
++/// Adapt one already selected operation. The dispatcher checks the number,
++/// this adapter checks the payload. The machine still validates the next slot.
++pub fn serve<C, O: Operation>(
++    state: &mut C,
++    caller: usize,
++    value: u32,
++    run: impl FnOnce(&mut C, usize, O) -> Option<(usize, O::Reply)>,
++) -> Decision {
++    let r = Request {
++        caller,
++        id: O::ID,
++        value,
++    };
++    match O::decode(value).and_then(|args| run(state, caller, args)) {
++        Some((next, value)) => r.resume(next, u32::from(value.into())),
++        None => r.deny(),
++    }
++}
++
++/// Bind each operation and handler once. Optional raw entries share ID checks
++/// and the same table, but never grant an Invoke capability.
++#[macro_export]
++macro_rules! typed_routes {
++    ($recipe:ty, $state:ty { $($op:ty => $run:path),+ $(,)? } $(, raw { $($id:expr => $raw:path),+ $(,)? })?) => {
++        $(impl $crate::typed::Provides<$state, $op> for $recipe {})+
++        impl $crate::Recipe<$crate::dispatch::Routine<$state>> for $recipe {
++            const TABLE: $crate::Table<$crate::dispatch::Routine<$state>> =
++              $crate::Table::new(&[$(
++                $crate::Binding::route(<$op as $crate::typed::Operation>::ID,
++                    |state,r| $crate::typed::serve::<$state,$op>(state,r.caller,r.value,$run)),
++              )+ $($($crate::Binding::route($id, $raw),)+)?]);
++        }
++    };
++}
+diff --git a/modules/src/services/task.rs b/modules/src/services/task.rs
+new file mode 100644
+--- /dev/null
++++ b/modules/src/services/task.rs
+@@ -0,0 +1,52 @@
++//! Build a ranked logical task service from a factory, initialization and
++//! scheduler admission. Machine frames and physical stacks are not involved.
++use crate::{
++    scheduler::assembly::{create_ranked, Create, Handle, Kill},
++    task::{Controller, CreateError, Error, Finalize, Init, Priority, Retirable, Status},
++};
++
++/// On failure, the owned record drops before publication. Handle<Create>
++/// must preserve the queue on Err. Return the scheduler choice separately
++/// from the new record index (neither is a machine resume address).
++pub fn create<T: Status + Priority, E, const N: usize>(
++    tasks: &mut Controller<T, N>,
++    scheduler: &mut impl Handle<Create>,
++    build: impl FnOnce(usize) -> Result<T, E>,
++    init: impl Init<T, E>,
++) -> Result<(usize, Option<usize>), CreateError<E>> {
++    let mut next = None;
++    let id = tasks.create(
++        |slot| init.init(build(slot)?),
++        |slot, task| {
++            let Ok(choice) = create_ranked(scheduler, slot, task) else {
++                return false;
++            };
++            next = choice;
++            true
++        },
++    )?;
++    Ok((id, next))
++}
++
++/// Kill must withdraw the task before finalization and reject a running task.
++/// Only for logical tasks with no other outstanding owners.
++pub fn remove<T: Retirable, const N: usize>(
++    tasks: &mut Controller<T, N>,
++    scheduler: &mut impl Handle<Kill>,
++    slot: usize,
++    finish: impl Finalize<T>,
++) -> Result<Option<usize>, Error> {
++    let mut next = None;
++    tasks.retire(
++        slot,
++        |id, _| {
++            let Ok(choice) = scheduler.send(Kill(id)) else {
++                return false;
++            };
++            next = choice;
++            true
++        },
++        finish,
++    )?;
++    Ok(next)
++}
+diff --git a/modules/src/services/typed.rs b/modules/src/services/typed.rs
+new file mode 100644
+--- /dev/null
++++ b/modules/src/services/typed.rs
+@@ -0,0 +1,15 @@
++//! Checked word ABI. Input types define the wire layout, not their Rust layout.
++//! A narrow successful reply cannot collide with Request::deny (u32::MAX).
++/// The provider owns validation. Encoders and decoders must agree on the
++/// word layout. Data crossing the trap is always treated as untrusted.
++pub trait Operation: Sized {
++    const ID: u8;
++    type Reply: Into<u16> + TryFrom<u16>;
++    fn encode(self) -> u32;
++    fn decode(word: u32) -> Option<Self>;
++}
++
++/// Applications need no knowledge of the system recipe or its transport.
++pub trait Invoke<O: Operation> {
++    fn request(&mut self, op: O) -> Option<O::Reply>;
++}
+diff --git a/modules/src/services.rs b/modules/src/services.rs
+--- a/modules/src/services.rs
++++ b/modules/src/services.rs
+@@ -3,0 +4,2 @@
++pub mod task;
++pub mod typed;
+diff --git a/modules/src/task/mod.rs b/modules/src/task/mod.rs
+--- a/modules/src/task/mod.rs
++++ b/modules/src/task/mod.rs
+@@ -4,0 +5 @@
++mod with;
+@@ -5,0 +7 @@
++pub use with::With;
+diff --git a/modules/src/task/with.rs b/modules/src/task/with.rs
+new file mode 100644
+--- /dev/null
++++ b/modules/src/task/with.rs
+@@ -0,0 +1,37 @@
++//! Add one owned property to a record without copying its capabilities.
++//! Nest With for more fields. The outer field is released first on rollback.
++use super::{Finalize, Identifier, MutableLevel, Priority, State, Status};
++
++pub struct With<P, X> {
++    pub extra: X,
++    pub base: P,
++}
++impl<P: Identifier, X> Identifier for With<P, X> {
++    fn id(&self) -> usize {
++        self.base.id()
++    }
++}
++impl<P: Priority, X> Priority for With<P, X> {
++    fn priority(&self) -> u8 {
++        self.base.priority()
++    }
++}
++impl<P: MutableLevel, X> MutableLevel for With<P, X> {
++    fn set_level(&mut self, p: u8) -> bool {
++        self.base.set_level(p)
++    }
++}
++impl<P: Status, X> Status for With<P, X> {
++    fn state(&self) -> State {
++        self.base.state()
++    }
++    fn set_state(&mut self, s: State) {
++        self.base.set_state(s)
++    }
++}
++impl<P, X, A: Finalize<X>, B: Finalize<P>> Finalize<With<P, X>> for (A, B) {
++    fn finish(self, value: With<P, X>) {
++        self.0.finish(value.extra);
++        self.1.finish(value.base);
++    }
++}

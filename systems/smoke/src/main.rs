@@ -5,8 +5,10 @@
 #[cfg(not(tt_open))]
 compile_error!("missing boot configuration");
 
-use tt_composition::{Binding, Client, Recipe, Table};
-use tt_modules::services::Service;
+use tt_modules::{
+    dispatcher::{Binding, Recipe, Service, Table},
+    syscall::Client,
+};
 use tt_startup::{write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 
 struct Rotate;

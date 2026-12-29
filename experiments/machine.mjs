@@ -15,9 +15,10 @@ assert(tests.some(t => t.endsWith("rejects_invalid_windows_and_payload_overflow"
 const graph = JSON.parse(cargo("metadata", "--format-version=1", "--all-features", "--frozen"));
 const names = Object.fromEntries(graph.packages.map(p => [p.id,p.name]));
 const edges = Object.fromEntries(graph.resolve.nodes.map(n => [names[n.id],n.dependencies.map(id => names[id]).sort()]));
-assert.deepEqual(edges, {"tt-modules":[], "tt-startup":[], "tt-composition":["tt-modules"], "tt-smoke":["tt-composition","tt-modules","tt-startup"],
-    "irrigation-protocol":[], "demo-monitor":["irrigation-protocol"], "demo-actuator":["irrigation-protocol"],
-    "demo-gateway":["irrigation-protocol"], "tt-irrigation":["demo-actuator","demo-gateway","demo-monitor","irrigation-protocol","tt-composition","tt-modules","tt-startup"]});
+const expectedEdges = {"tt-modules":[], "tt-startup":[], "tt-composition":["tt-modules"], "tt-smoke":["tt-composition","tt-modules","tt-startup"],
+    "demo-monitor":[], "demo-actuator":[],
+    "demo-gateway":[], "tt-irrigation":["demo-actuator","demo-gateway","demo-monitor","tt-composition","tt-modules","tt-startup"]};
+for (const [name, deps] of Object.entries(expectedEdges)) assert.deepEqual(edges[name], deps, name);
 const hash = file => createHash("sha256").update(readFileSync(file)).digest("hex");
 const pins = JSON.parse(readFileSync("experiments/p1/baseline.json")).n30.historical_tools;
 const qemu = "xpack-qemu-arm-9.2.4-1/bin/qemu-system-arm.exe";

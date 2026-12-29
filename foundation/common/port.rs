@@ -8,8 +8,7 @@ mod hw;
 #[path = "../ia32/mod.rs"]
 mod hw;
 
-/// The macro contributes only typed static storage and two assembly ABI shims.
-/// They are trusted glue even when invoked from an otherwise safe image.
+/// Force code generation for one concrete driver. No application-side ABI shim.
 #[macro_export]
 macro_rules! install {
     ($policy:ty) => {
@@ -17,46 +16,55 @@ macro_rules! install {
     };
     ($policy:ty,$count:expr) => {
         mod machine {
-            const N: usize = $count;
-            type Driver = $policy;
             use $crate::Config;
-            type Runtime = $crate::Machine<Driver, N, { <Driver as Config<N>>::DEPTH }>;
-            #[cfg_attr(target_arch = "arm", link_section = ".stacks")]
-            static mut STACKS: core::mem::MaybeUninit<$crate::Arena<{ Runtime::BYTES }>> =
-                core::mem::MaybeUninit::uninit();
-            static mut STATE: core::mem::MaybeUninit<Runtime> = core::mem::MaybeUninit::uninit();
-            #[cfg_attr(target_arch = "arm", export_name = "boot")]
-            #[cfg_attr(target_arch = "x86", export_name = "setup")]
-            unsafe extern "C" fn initialize() -> usize {
-                // SAFETY: reset only, interrupts masked or serialized by SVC.
-                unsafe {
-                    Runtime::initialize(
-                        core::ptr::addr_of_mut!(STATE),
-                        core::ptr::addr_of_mut!(STACKS),
-                    )
-                }
-            }
-            #[cfg_attr(target_arch = "arm", export_name = "handle")]
-            #[cfg_attr(target_arch = "x86", export_name = "route")]
-            unsafe extern "C" fn interrupt(sp: usize, vector: u32) -> usize {
-                // SAFETY: the port serializes handlers after initialize.
-                unsafe {
-                    Runtime::interrupt(
-                        core::ptr::addr_of_mut!(STATE),
-                        core::ptr::addr_of_mut!(STACKS),
-                        sp,
-                        vector,
-                    )
-                }
-            }
+            type Driver = $policy;
+            const N: usize = $count;
+            const D: usize = <Driver as Config<N>>::DEPTH;
+            #[used]
+            static INSTALL: fn() = $crate::bind::<Driver, N, D, { (N > 1) as usize }>;
         }
     };
 }
-#[cfg_attr(target_arch = "arm", repr(align(8)))]
-#[cfg_attr(target_arch = "x86", repr(align(16)))]
-#[doc(hidden)]
-pub struct Arena<const B: usize>([u8; B]);
 
+/// Monomorphization supplies sizes and function symbols to the assembler.
+/// The linker discards the unused function itself. No registration at runtime.
+#[doc(hidden)]
+#[inline(never)]
+pub fn bind<P: Startup<N>, const N: usize, const D: usize, const K: usize>() {
+    const {
+        assert!(D == P::DEPTH && K == (N > 1) as usize);
+    }
+    // The entry assembly passes the two base addresses in ABI argument order.
+    // SAFETY: directives only. Reserve exactly one aligned pair of objects.
+    // Explicit ELF sizes also allow checking layout independently after link.
+    unsafe {
+        core::arch::asm!(
+            ".ifdef tt_boot", ".error \"multiple installed drivers\"", ".endif",
+            ".global tt_boot, tt_trap, tt_state, tt_stacks",
+            ".set tt_boot, {boot}",
+            ".set tt_trap, {trap}",
+            ".pushsection .bss.tt_state,\"aw\",%nobits",
+            ".balign {align}",
+            ".set tt_state, .",
+            ".space {state}",
+            ".size tt_state, {state}",
+            ".popsection",
+            ".pushsection .stacks,\"aw\",%nobits",
+            ".balign {stack_align}",
+            ".set tt_stacks, .",
+            ".space {bytes}",
+            ".size tt_stacks, {bytes}",
+            ".popsection",
+            boot = sym Machine::<P,N,D,K>::initialize,
+            trap = sym Machine::<P,N,D,K>::interrupt,
+            align=const core::mem::align_of::<Machine<P,N,D,K>>(),
+            state=const core::mem::size_of::<Machine<P,N,D,K>>(),
+            stack_align = const if cfg!(target_arch="arm"){8}else{16},
+            bytes = const Machine::<P,N,D,K>::LAYOUT.bytes(),
+            options(nomem,nostack,preserves_flags)
+        )
+    }
+}
 impl Device {
     pub fn call(&mut self, id: u8, arg: u32) -> u32 {
         if id < 16 {
@@ -88,30 +96,24 @@ fn require(ok: bool) {
     }
 }
 
-#[doc(hidden)]
-pub struct Machine<P: Startup<N>, const N: usize, const D: usize> {
+struct Machine<P: Startup<N>, const N: usize, const D: usize, const K: usize> {
     parents: Parents<D>,
     policy: P::State,
-    frames: Frames<N>,
+    frames: [Frames<N>; K],
 }
-impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
+impl<P: Startup<N>, const N: usize, const D: usize, const K: usize> Machine<P, N, D, K> {
     const LAYOUT: Layout<N> = {
         assert!(N <= 1 || P::WORKER.is_some(), "missing worker entry");
         assert!(D == 0 || N == 1, "nested frames require one slot");
         Layout::new(P::STACKS)
     };
-    pub const BYTES: usize = Self::LAYOUT.bytes();
     extern "C" fn run() -> ! {
         hw::ready();
         P::main(Device(()))
     }
     /// # Safety
     /// Called once from reset with disjoint static storage, before enabling IRQs.
-    pub unsafe fn initialize<const B: usize>(
-        state: *mut MaybeUninit<Self>,
-        arena: *mut MaybeUninit<Arena<B>>,
-    ) -> usize {
-        const { assert!(B == Self::BYTES) };
+    unsafe extern "C" fn initialize(state: *mut MaybeUninit<Self>, arena: *mut u8) -> usize {
         #[cfg(tt_board_ia32)]
         unsafe {
             hw::configure(P::RX, P::TIMER)
@@ -134,7 +136,7 @@ impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
         let value = Self {
             policy: P::boot(),
             parents: Parents([0; D]),
-            frames: Frames { current: 0, saved },
+            frames: core::array::from_fn(|_| Frames { current: 0, saved }),
         };
         unsafe { state.write(MaybeUninit::new(value)) };
         hw::enable(P::RX, P::TIMER);
@@ -144,16 +146,26 @@ impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
     /// # Safety
     /// Same initialized storage as reset. Only serialized hardware entries,
     /// with a live frame on the interrupted task's stack, may call this.
-    pub unsafe fn interrupt<const B: usize>(
+    unsafe extern "C" fn interrupt(
         state: *mut MaybeUninit<Self>,
-        arena: *mut MaybeUninit<Arena<B>>,
+        arena: *mut u8,
         sp: usize,
         vector: u32,
     ) -> usize {
-        const { assert!(B == Self::BYTES) };
         let this = unsafe { (*state).assume_init_mut() };
         let base = arena as usize + GAP;
-        let current = this.frames.current;
+        // A single slot always resumes the live SP. Nested parents remain persistent.
+        let mut single;
+        let frames = if N == 1 {
+            single = Frames {
+                current: 0,
+                saved: [0; N],
+            };
+            &mut single
+        } else {
+            &mut this.frames[0]
+        };
+        let current = frames.current;
         let region = Self::LAYOUT.window(base, current);
         require(region.frame(sp));
         // SAFETY: validated frame of the interrupted task, only the numeric position is observed.
@@ -201,16 +213,16 @@ impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
                         && slot < N
                         && slot != current
                         && slot != next
-                        && this.frames.saved[slot] != 0,
+                        && frames.saved[slot] != 0,
                 );
-                this.frames.saved[slot] = 0;
+                frames.saved[slot] = 0;
                 (next, Some(0))
             }
             Action::Restart { slot, next, result } => {
-                require(this.frames.dormant(slot) && next < N && this.parents.empty());
+                require(frames.dormant(slot) && next < N && this.parents.empty());
                 let top = base + Self::LAYOUT.0[slot] - GAP;
                 // SAFETY: policy quiesced the previous instance before reuse.
-                this.frames.saved[slot] = unsafe {
+                frames.saved[slot] = unsafe {
                     hw::frame(
                         top,
                         P::WORKER.unwrap() as usize,
@@ -220,8 +232,7 @@ impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
                 (next, Some(result))
             }
         };
-        let restore = this
-            .frames
+        let restore = frames
             .select(sp, next, |id, p| {
                 Self::LAYOUT
                     .window::<{ hw::F }, { hw::ALIGN }>(base, id)
@@ -232,7 +243,7 @@ impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
             // SAFETY: only live callers receive a reply.
             unsafe { hw::finish(sp, request, v) }
         } else {
-            this.frames.saved[current] = 0;
+            frames.saved[current] = 0;
         }
         restore
     }

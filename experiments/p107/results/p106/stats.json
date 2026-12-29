@@ -1,0 +1,212 @@
+{
+  "core": {
+    "files": 24,
+    "lines": 2951,
+    "unsafe": 46,
+    "asm": 11,
+    "cfg": 15,
+    "macros": 6,
+    "traits": 35,
+    "functions": 279,
+    "branches": 140,
+    "loops": 17,
+    "short_circuit": 86
+  },
+  "binding": {
+    "files": 1,
+    "lines": 67,
+    "unsafe": 0,
+    "asm": 0,
+    "cfg": 0,
+    "macros": 0,
+    "traits": 0,
+    "functions": 8,
+    "branches": 1,
+    "loops": 0,
+    "short_circuit": 1
+  },
+  "sources": {
+    "composition/src/dispatch.rs": "887c848425d34cd6f33421fe9e6c6bf4ef096c16ba0337b0f51b557b86d6171f",
+    "composition/src/lib.rs": "c8fda0dc1a92a7376701213870ca3744534ed81a967e989df54ec9fc636d53f2",
+    "composition/src/typed.rs": "e4df93d4bdca034c328d49dafc0cfd96d88cb024b709e9057334d1a1960f5912",
+    "foundation/arm/mod.rs": "0e5c004715d796121b0c84568002736dfb95e3b40a325dc74b4997847279744d",
+    "foundation/arm/switch.s": "3bc1401724b3fdb28595110c8e202d82ee8a89f4d26b0963fc56fe0484860732",
+    "foundation/common/lib.rs": "270e6f4e797492f2583babdc2f186886d71b104b1664cdb9e13e244cc9edafb3",
+    "foundation/common/port.rs": "ac57e291f3385d5fc50dddc6eacfb4d664ce180cc374d909a7bb7defd113c622",
+    "foundation/ia32/boot.s": "b4cea84c2a5f746b9e2af75c41f4a1b7d6e45555f621d73e6a4f01d7bc602cc3",
+    "foundation/ia32/mod.rs": "5509aebd04e5025e3c6157881f3c94e71a4fd749f27cc61af14c999320bc1e2e",
+    "foundation/ia32/pc.rs": "d9b1c0b348b5b0c9dbffa0d3d3d718af695f377a1d29f1dbc293678e82a1c035",
+    "foundation/link.rs": "7580419c663eb9100c0022fd2cb8d332d87023e85c985bacd4934c85db02454c",
+    "modules/src/execution.rs": "866d5c2e8bb9d0903d4aff26d13b4ebdb895c3b4af47f90416942ff4390f15c1",
+    "modules/src/lib.rs": "232bd88753a91a5cd768d305034bd55c071e3f84715879a551bbe0ddf70fd8ad",
+    "modules/src/memory/heap.rs": "fe5843ec47381f68c4d21fde6a4fac9e09666d9220014b5ef310d130c1c802ad",
+    "modules/src/memory/mod.rs": "d0591940bfd0f69ccfe97f33abbccfb4220e262a5bda0f7cfe17061ac38d720e",
+    "modules/src/scheduler/assembly.rs": "bbcfdd6b7166237acdda1d48811fd1f01a6d724eea41534668606899887641a3",
+    "modules/src/scheduler/mod.rs": "18d8523759e0191e89195d60a83447e6c89ad7d70e1a0ef386ae1b188c8564ac",
+    "modules/src/services.rs": "262d6b5dd30c075189f9f989f8d46a53e7c62b008ab4553fe2508e99281c7ee0",
+    "modules/src/services/notification.rs": "a8b63316f7595639e100a3c1358c7cc2f6d4bc77d87a32d38456c56f44afc0ef",
+    "modules/src/services/task.rs": "b68f2daa5344268ac09d172a53c3bc4aa5410dc33c56e6ef5e506f03531cd20d",
+    "modules/src/services/typed.rs": "4e52035620d17f2927615d267d1be3fb9a15ccfbe5ec5d1037ac8c7a6f399b5b",
+    "modules/src/task/controller.rs": "f1db13650df640a86a43d6bf95f23b33c0d96d645319a426289d90550970aa82",
+    "modules/src/task/mod.rs": "2f7e710b15fa1fd069b176fc322dde52de008e501d109248d424bc95adbe4292",
+    "modules/src/task/with.rs": "f1fd36da925865af43585c5c565782cbffe6fc7d5d42206c4450851eb6c7b329",
+    "field/main.rs": "1340cc9b267ec820c1de3ce4bb0c4e22030f65207fb7f776cc8b4262d32711b6",
+    "field/typed.rs": "e87ffc9980663957e50201604a8edd969d386a534027a0e43fd5af882c0138ee"
+  },
+  "systems": {
+    "files": 11,
+    "lines": 948,
+    "unsafe": 0,
+    "asm": 0,
+    "cfg": 3,
+    "macros": 0,
+    "traits": 0,
+    "functions": 79,
+    "branches": 52,
+    "loops": 15,
+    "short_circuit": 20
+  },
+  "composition": {
+    "files": 3,
+    "lines": 175,
+    "unsafe": 0,
+    "asm": 0,
+    "cfg": 0,
+    "macros": 2,
+    "traits": 4,
+    "functions": 16,
+    "branches": 4,
+    "loops": 3,
+    "short_circuit": 1
+  },
+  "thumbv7m-none-eabi": {
+    "jobs": {
+      "elf": "59460914b3c852a2a82d0a966e891fdf8075fd4ad3e062dd41e667c0144dbf61",
+      "allocated": "145d71f24d06f666a021e1ceb303a172eaab3f4967db6b8f0eb858c03a15d9cb",
+      "code": 4012,
+      "bss": 152,
+      "memory": 5204,
+      "state": 148,
+      "stacks": 1040
+    },
+    "p7": {
+      "elf": "5c341b21d61b42f90d4baf56460746cab08f58fe3af60e72cb9dfffaf5e48c9b",
+      "allocated": "fa7c9e89152ba8e69e5f3bf74a8c1ed8c26020990dbf4cbd29c192ea380007ab",
+      "code": 6320,
+      "bss": 72,
+      "memory": 8472,
+      "state": 72,
+      "stacks": 2080
+    },
+    "clock": {
+      "elf": "ba62ede958aee36d57214f95740b8f033e0343676e37ae54c22e5e7c0b9627a5",
+      "allocated": "80a258bed20a20042e44d20edc0412cd03136ca4b481d46b7eb37590853d5df0",
+      "code": 1316,
+      "bss": 8,
+      "memory": 2364,
+      "state": 4,
+      "stacks": 1040
+    },
+    "p2": {
+      "elf": "5165547eacd0c3cfc9358b2bb661a820eef9ff0115c0193cdc922233bccd7a7e",
+      "allocated": "971fb62f039a867281044f4df007646064f393df6d25818c5ee913d2889d962c",
+      "code": 1721,
+      "bss": 8,
+      "memory": 2769,
+      "state": 8,
+      "stacks": 1040
+    },
+    "gateway": {
+      "elf": "1b3d9c2bfe6154754d0646207f55f78b6b7186fbaa60a78d3ef3ba5dc8c4c929",
+      "allocated": "856aca6243022ae879d21c17fb2aff7cf9fc40070b45dab146d39a20b0c306bf",
+      "code": 3884,
+      "bss": 232,
+      "memory": 8276,
+      "state": 228,
+      "stacks": 4160
+    },
+    "actuator": {
+      "elf": "f8d8facd242422e0b1ac073be622f84316cd10db497b6c045ee3087ddb261516",
+      "allocated": "1e0c4a67cbb650ec1bd3c3acf9d36ec5acb06b68c2bcc37328c0f62ce8900816",
+      "code": 2412,
+      "bss": 72,
+      "memory": 3524,
+      "state": 72,
+      "stacks": 1040
+    },
+    "monitor": {
+      "elf": "f42e994908a2aa24c624cbb66d1f3350551e2b486307f30fd8f0897b439f297b",
+      "allocated": "a34a4b18a0f0ce1871128667e6e733907a03e40fb997914402295e9fe6cd0b22",
+      "code": 2428,
+      "bss": 88,
+      "memory": 3556,
+      "state": 88,
+      "stacks": 1040
+    }
+  },
+  "i686-unknown-linux-gnu": {
+    "jobs": {
+      "elf": "0fe246b6e33599e6726395502acdf80237515b33f9d22e653a614e66e55de04c",
+      "allocated": "aa9b347c7800039bd9343b64283103c838601262dd3ac251370e8096a6831149",
+      "code": 5719,
+      "bss": 22788,
+      "memory": 28511,
+      "state": 148,
+      "stacks": 4096
+    },
+    "p7": {
+      "elf": "5e8a9d38fb50031d972cdf0937a5f7478894f154d26eac5af8a5167757322d74",
+      "allocated": "3c9c73defc217e535b7ff608af81fed129e02125b3b547ca880f9d2cad6b5904",
+      "code": 12143,
+      "bss": 26808,
+      "memory": 38963,
+      "state": 72,
+      "stacks": 8192
+    },
+    "clock": {
+      "elf": "5b863109c51c3b9e80d139bd69dc588f7faa475db2b1f1f385541a2d7cc69766",
+      "allocated": "3fd8bf81f3b1fbdad63e8dc65ddb21763325b6e4b5cb8498823da4dfcee5cd4a",
+      "code": 2219,
+      "bss": 22644,
+      "memory": 24875,
+      "state": 4,
+      "stacks": 4096
+    },
+    "p2": {
+      "elf": "6fba0cdb3112e27f2ead83a68a3d7adfa7e55a382afa20f9de867d8f19b5cac8",
+      "allocated": "c30d67d258e3816241e2349e2c4693ef03e2be36829e350a0aa5503ba87ee62e",
+      "code": 2583,
+      "bss": 22648,
+      "memory": 25235,
+      "state": 8,
+      "stacks": 4096
+    },
+    "gateway": {
+      "elf": "2d42979928d487cfe01460a592296826365bcc78fb0cf2241ed9da35f90900e0",
+      "allocated": "277d7af9da6f374e025b1abbf4f432f56ea3494773fb4ef1c3c6dee89bfdcbba",
+      "code": 5884,
+      "bss": 35156,
+      "memory": 41044,
+      "state": 228,
+      "stacks": 16384
+    },
+    "actuator": {
+      "elf": "5c7927ee4ef3643d2725ebc14a9f7734b8e8f7a84d24c7fec3b35390e50fed0c",
+      "allocated": "d7f8c82c71f3d4757e74c29fde80a73cedd2c7fbec9dae6d6e3a2ee9cc176b50",
+      "code": 4213,
+      "bss": 22712,
+      "memory": 26929,
+      "state": 72,
+      "stacks": 4096
+    },
+    "monitor": {
+      "elf": "5f4e4f086fe564d1c9c8e952125f2c513f5d2a1ca5e9b2ac2d4a8ead5c352fa9",
+      "allocated": "00da64c3495f1954c1e8ac95a54c72b12de7e2f9a0645990ea2453232500e0d7",
+      "code": 4242,
+      "bss": 22728,
+      "memory": 26974,
+      "state": 88,
+      "stacks": 4096
+    }
+  }
+}

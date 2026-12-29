@@ -155,12 +155,7 @@ def run(root, out, old, target):
         sp.run(args + ["--crate-name", name, str(root / src)], cwd=out, check=True)
         args += ["--extern", f"{name}=lib{name}.rlib"]
     if not old and target == ARM:
-        sp.run(
-            args + ["--crate-name", "irrigation_protocol", str(root / "apps/protocol/src/lib.rs")],
-            cwd=out,
-            check=True,
-        )
-        args += ["--extern", "irrigation_protocol=libirrigation_protocol.rlib"]
+        (out / "protocol.rs").write_bytes((root / "systems/irrigation/src/protocol.rs").read_bytes())
     report = {}
     for key, body, expected in cases(old):
         if target == PC and key not in (

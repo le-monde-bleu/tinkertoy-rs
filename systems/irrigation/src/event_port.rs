@@ -1,5 +1,5 @@
 use super::Op;
-use irrigation_protocol::message;
+use tt_irrigation::protocol::message;
 use tt_startup::{invoke, write, Action};
 pub struct Port;
 pub fn call(op: Op, arg: u32) -> u32 {

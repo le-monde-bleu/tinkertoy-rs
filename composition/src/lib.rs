@@ -1,14 +1,19 @@
-//! Static service bindings. Machine policy and boot stay in the system.
+//! Compile-time declarations for system recipes. Runtime mechanisms live in tt-modules.
 #![no_std]
 #![forbid(unsafe_code)]
 
-pub mod dispatch;
-
-use core::marker::PhantomData;
-use tt_modules::services::{Call, Service};
-
-/// Numbers below this boundary belong to the machine ABI.
-pub const FIRST_SERVICE: u8 = 16;
+// Re-export the original paths for existing recipes and hygienic macro expansion.
+pub use tt_modules::{
+    dispatcher as dispatch,
+    dispatcher::{Binding, Recipe, Scalar, Table, FIRST_SERVICE},
+    syscall::Client,
+};
+pub mod typed {
+    pub use tt_modules::{
+        services::typed::serve,
+        syscall::{Invoke, Operation, Provides},
+    };
+}
 
 /// Direct dispatch has no table. One declaration fixes the wire numbers
 /// and gives the receiver a closed key for exhaustive matching.
@@ -28,95 +33,18 @@ macro_rules! service_ids {
     };
 }
 
-pub type Scalar = fn(u32) -> u32;
-pub struct Binding<H = Scalar> {
-    id: u8,
-    handle: H,
-}
-
-impl Binding {
-    pub const fn new<S: Service>(id: u8) -> Self {
-        Self {
-            id,
-            handle: S::handle,
+/// Bind each operation and handler once. Optional raw entries share ID checks
+/// and the same table, but never grant an Invoke capability.
+#[macro_export]
+macro_rules! typed_routes {
+    ($recipe:ty, $state:ty { $($op:ty => $run:path),+ $(,)? } $(, raw { $($id:expr => $raw:path),+ $(,)? })?) => {
+        $(impl $crate::typed::Provides<$crate::dispatch::Routine<$state>, $op> for $recipe {})+
+        impl $crate::Recipe<$crate::dispatch::Routine<$state>> for $recipe {
+            const TABLE: $crate::Table<$crate::dispatch::Routine<$state>> =
+              $crate::Table::new(&[$(
+                $crate::Binding::route(<$op as $crate::typed::Operation>::ID,
+                    |state,r| $crate::typed::serve::<$state,$op>(state,r.caller,r.value,$run)),
+              )+ $($($crate::Binding::route($id, $raw),)+)?]);
         }
-    }
-}
-
-pub struct Table<H: 'static = Scalar>(&'static [Binding<H>]);
-
-impl<H: 'static> Table<H> {
-    /// N30's reserved-number and uniqueness rules, evaluated in Recipe::TABLE.
-    pub const fn new(entries: &'static [Binding<H>]) -> Self {
-        let mut i = 0;
-        while i < entries.len() {
-            assert!(entries[i].id >= FIRST_SERVICE, "reserved service");
-            let mut j = 0;
-            while j < i {
-                assert!(entries[j].id != entries[i].id, "duplicate service");
-                j += 1;
-            }
-            i += 1;
-        }
-        Self(entries)
-    }
-
-    const fn find(&self, id: u8) -> Option<&Binding<H>> {
-        let mut i = 0;
-        while i < self.0.len() {
-            if self.0[i].id == id {
-                return Some(&self.0[i]);
-            }
-            i += 1;
-        }
-        None
-    }
-}
-impl Table {
-    /// An incoming trap is dynamic, even when every application call is known.
-    pub fn dispatch(&self, id: u8, value: u32) -> Option<u32> {
-        self.find(id).map(|entry| (entry.handle)(value))
-    }
-}
-
-pub trait Recipe<H: 'static = Scalar> {
-    const TABLE: Table<H>;
-}
-
-/// Only the system supplies the transport. R carries no runtime state.
-pub struct Client<R, F, H = Scalar>(F, PhantomData<(R, H)>);
-
-impl<H: 'static, R: Recipe<H>, F: FnMut(u8, u32) -> u32> Client<R, F, H> {
-    pub fn new(send: F) -> Self {
-        // Force const validation even when the transport never sends a call.
-        const {
-            let _ = R::TABLE;
-        }
-        Self(send, PhantomData)
-    }
-}
-
-impl<H: 'static, R: Recipe<H>, F: FnMut(u8, u32) -> u32, const ID: u8> Call<ID>
-    for Client<R, F, H>
-{
-    fn call(&mut self, value: u32) -> u32 {
-        const { assert!(R::TABLE.find(ID).is_some(), "missing required service") };
-        (self.0)(ID, value)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use tt_modules::services::Loopback;
-
-    #[test]
-    fn rejects_unknown_numbers_without_reserving_a_result_value() {
-        const TABLE: Table =
-            Table::new(&[Binding::new::<Loopback>(16), Binding::new::<Loopback>(255)]);
-        assert_eq!(TABLE.dispatch(15, 1), None);
-        assert_eq!(TABLE.dispatch(17, 1), None);
-        assert_eq!(TABLE.dispatch(16, 0), Some(0));
-        assert_eq!(TABLE.dispatch(255, u32::MAX), Some(u32::MAX));
-    }
+    };
 }

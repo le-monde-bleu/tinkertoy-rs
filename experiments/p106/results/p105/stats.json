@@ -1,0 +1,164 @@
+{
+  "core": {
+    "files": 20,
+    "lines": 2814,
+    "unsafe": 46,
+    "asm": 11,
+    "cfg": 15,
+    "macros": 5,
+    "traits": 32,
+    "functions": 266,
+    "branches": 139,
+    "loops": 17,
+    "short_circuit": 86
+  },
+  "binding": {
+    "files": 1,
+    "lines": 92,
+    "unsafe": 0,
+    "asm": 0,
+    "cfg": 0,
+    "macros": 0,
+    "traits": 0,
+    "functions": 8,
+    "branches": 2,
+    "loops": 0,
+    "short_circuit": 1
+  },
+  "sources": {
+    "composition/src/dispatch.rs": "887c848425d34cd6f33421fe9e6c6bf4ef096c16ba0337b0f51b557b86d6171f",
+    "composition/src/lib.rs": "eccc818f69318315f56fe235e952e3066e34d1a01be489e211ac0f4d753355dd",
+    "foundation/arm/mod.rs": "0e5c004715d796121b0c84568002736dfb95e3b40a325dc74b4997847279744d",
+    "foundation/arm/switch.s": "3bc1401724b3fdb28595110c8e202d82ee8a89f4d26b0963fc56fe0484860732",
+    "foundation/common/lib.rs": "270e6f4e797492f2583babdc2f186886d71b104b1664cdb9e13e244cc9edafb3",
+    "foundation/common/port.rs": "ac57e291f3385d5fc50dddc6eacfb4d664ce180cc374d909a7bb7defd113c622",
+    "foundation/ia32/boot.s": "b4cea84c2a5f746b9e2af75c41f4a1b7d6e45555f621d73e6a4f01d7bc602cc3",
+    "foundation/ia32/mod.rs": "5509aebd04e5025e3c6157881f3c94e71a4fd749f27cc61af14c999320bc1e2e",
+    "foundation/ia32/pc.rs": "d9b1c0b348b5b0c9dbffa0d3d3d718af695f377a1d29f1dbc293678e82a1c035",
+    "foundation/link.rs": "7580419c663eb9100c0022fd2cb8d332d87023e85c985bacd4934c85db02454c",
+    "modules/src/execution.rs": "866d5c2e8bb9d0903d4aff26d13b4ebdb895c3b4af47f90416942ff4390f15c1",
+    "modules/src/lib.rs": "232bd88753a91a5cd768d305034bd55c071e3f84715879a551bbe0ddf70fd8ad",
+    "modules/src/memory/heap.rs": "fe5843ec47381f68c4d21fde6a4fac9e09666d9220014b5ef310d130c1c802ad",
+    "modules/src/memory/mod.rs": "d0591940bfd0f69ccfe97f33abbccfb4220e262a5bda0f7cfe17061ac38d720e",
+    "modules/src/scheduler/assembly.rs": "bbcfdd6b7166237acdda1d48811fd1f01a6d724eea41534668606899887641a3",
+    "modules/src/scheduler/mod.rs": "18d8523759e0191e89195d60a83447e6c89ad7d70e1a0ef386ae1b188c8564ac",
+    "modules/src/services.rs": "c01ae589000d0879d6c8f6171e530a588bcffa552ef68d83bfe651ff8056e90e",
+    "modules/src/services/notification.rs": "a8b63316f7595639e100a3c1358c7cc2f6d4bc77d87a32d38456c56f44afc0ef",
+    "modules/src/task/controller.rs": "f1db13650df640a86a43d6bf95f23b33c0d96d645319a426289d90550970aa82",
+    "modules/src/task/mod.rs": "cb46e9e4a386ea5f7a53cb8a9ec59f676e4989f7f3bcb75ec662a97872217123",
+    "field/main.rs": "1340cc9b267ec820c1de3ce4bb0c4e22030f65207fb7f776cc8b4262d32711b6",
+    "field/manual.rs": "b0d50aba39e7de5422aef7b1872d1f34b8053c78c4813d1aa27d5e68d44ff22b"
+  },
+  "thumbv7m-none-eabi": {
+    "jobs": {
+      "elf": "42753f2861de712235675ab16be779b5f4241675532459a206fa0d6de6a8b2c7",
+      "allocated": "f25d34981e9842788a38638f036bd6b807419c557e2b513fddfc4dac5de507a4",
+      "code": 3984,
+      "bss": 152,
+      "memory": 5176,
+      "state": 148,
+      "stacks": 1040
+    },
+    "p7": {
+      "elf": "5c341b21d61b42f90d4baf56460746cab08f58fe3af60e72cb9dfffaf5e48c9b",
+      "allocated": "fa7c9e89152ba8e69e5f3bf74a8c1ed8c26020990dbf4cbd29c192ea380007ab",
+      "code": 6320,
+      "bss": 72,
+      "memory": 8472,
+      "state": 72,
+      "stacks": 2080
+    },
+    "clock": {
+      "elf": "ba62ede958aee36d57214f95740b8f033e0343676e37ae54c22e5e7c0b9627a5",
+      "allocated": "80a258bed20a20042e44d20edc0412cd03136ca4b481d46b7eb37590853d5df0",
+      "code": 1316,
+      "bss": 8,
+      "memory": 2364,
+      "state": 4,
+      "stacks": 1040
+    },
+    "gateway": {
+      "elf": "1b3d9c2bfe6154754d0646207f55f78b6b7186fbaa60a78d3ef3ba5dc8c4c929",
+      "allocated": "856aca6243022ae879d21c17fb2aff7cf9fc40070b45dab146d39a20b0c306bf",
+      "code": 3884,
+      "bss": 232,
+      "memory": 8276,
+      "state": 228,
+      "stacks": 4160
+    },
+    "actuator": {
+      "elf": "f8d8facd242422e0b1ac073be622f84316cd10db497b6c045ee3087ddb261516",
+      "allocated": "1e0c4a67cbb650ec1bd3c3acf9d36ec5acb06b68c2bcc37328c0f62ce8900816",
+      "code": 2412,
+      "bss": 72,
+      "memory": 3524,
+      "state": 72,
+      "stacks": 1040
+    },
+    "monitor": {
+      "elf": "f42e994908a2aa24c624cbb66d1f3350551e2b486307f30fd8f0897b439f297b",
+      "allocated": "a34a4b18a0f0ce1871128667e6e733907a03e40fb997914402295e9fe6cd0b22",
+      "code": 2428,
+      "bss": 88,
+      "memory": 3556,
+      "state": 88,
+      "stacks": 1040
+    }
+  },
+  "i686-unknown-linux-gnu": {
+    "jobs": {
+      "elf": "ad24c35c033f28698e85d5ef2322e7af2d212c7d85b1f2377e16fc480c08e4f3",
+      "allocated": "20534137d57515996c412de7b13f7835fb3ba9b25c82757f48694691108985ad",
+      "code": 5655,
+      "bss": 22788,
+      "memory": 28447,
+      "state": 148,
+      "stacks": 4096
+    },
+    "p7": {
+      "elf": "d435eb58042053dde5c370fcb38961c0df0d45ccfdfc2c1e9a400ed61e0d5792",
+      "allocated": "b21b7ff2f27e5023aece5e19e4c0e16b7996cc875f7643a16e882ad677269b0d",
+      "code": 12143,
+      "bss": 26808,
+      "memory": 38963,
+      "state": 72,
+      "stacks": 8192
+    },
+    "clock": {
+      "elf": "5b863109c51c3b9e80d139bd69dc588f7faa475db2b1f1f385541a2d7cc69766",
+      "allocated": "3fd8bf81f3b1fbdad63e8dc65ddb21763325b6e4b5cb8498823da4dfcee5cd4a",
+      "code": 2219,
+      "bss": 22644,
+      "memory": 24875,
+      "state": 4,
+      "stacks": 4096
+    },
+    "gateway": {
+      "elf": "680b777ee6ccded26d8bc929d180b026714dd50b32a49d7a56cb684d026655d4",
+      "allocated": "35fb59fa4937ca84fb1ce434635d46f3d6d1d8ff0229b50cf269bec2d2112c53",
+      "code": 5884,
+      "bss": 35156,
+      "memory": 41044,
+      "state": 228,
+      "stacks": 16384
+    },
+    "actuator": {
+      "elf": "e70da1a2492c17f0ed7228fd9bd5a90ec83319486e157c9877d8677b16d52d4b",
+      "allocated": "9b2bfbc9424676e1d93ca22f9f55af0cf94836c48e11b914cf33e7b8cfaa1066",
+      "code": 4213,
+      "bss": 22712,
+      "memory": 26929,
+      "state": 72,
+      "stacks": 4096
+    },
+    "monitor": {
+      "elf": "743ebcb78c7dd5cf96d11a31d7c1fb44d0d24a4d7f575b50a1467c7a6136b103",
+      "allocated": "ae1216b090bf4f5843d84ff7469e579e6ff65faa80464f64f4a102dd8bc74be2",
+      "code": 4242,
+      "bss": 22728,
+      "memory": 26974,
+      "state": 88,
+      "stacks": 4096
+    }
+  }
+}

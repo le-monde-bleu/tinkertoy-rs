@@ -5,26 +5,13 @@ version = 3
 [[package]]
 name = "demo-actuator"
 version = "0.1.0"
-dependencies = [
- "irrigation-protocol",
-]
 
 [[package]]
 name = "demo-gateway"
 version = "0.1.0"
-dependencies = [
- "irrigation-protocol",
-]
 
 [[package]]
 name = "demo-monitor"
-version = "0.1.0"
-dependencies = [
- "irrigation-protocol",
-]
-
-[[package]]
-name = "irrigation-protocol"
 version = "0.1.0"
 
 [[package]]
@@ -41,7 +28,6 @@ dependencies = [
  "demo-actuator",
  "demo-gateway",
  "demo-monitor",
- "irrigation-protocol",
  "tt-composition",
  "tt-modules",
  "tt-startup",

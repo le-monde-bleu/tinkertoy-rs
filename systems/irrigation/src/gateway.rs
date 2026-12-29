@@ -1,13 +1,12 @@
 #![no_std]
 #![no_main]
 #![forbid(unsafe_code)]
-use irrigation_protocol::Gateway;
-use tt_composition::{
-    dispatch::{dispatch_with, Routine},
-    Binding, Client, Recipe, Table,
-};
 use tt_irrigation::{Readers, SLOTS};
-use tt_modules::services::{Call, Decision, Request};
+use tt_modules::services::invoke as process;
+use tt_modules::{
+    dispatcher::{dispatch_with, Binding, Decision, Recipe, Request, Routine, Table},
+    syscall::{Call, Client},
+};
 use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 const START: u8 = 16;
 const RECEIVE: u8 = 17;
@@ -74,10 +73,8 @@ extern "C" fn worker() -> ! {
     let mut port = Client::<Driver, _, Routine<Readers>>::new(invoke);
     loop {
         receive(&mut port, &mut input);
-        if let Some(n) =
-            demo_gateway::App::handle(&input, &mut output).filter(|n| *n <= output.len())
-        {
-            write(&output[..n])
+        if let Some(reply) = process(&input, &mut output, demo_gateway::handle) {
+            write(reply)
         }
     }
 }

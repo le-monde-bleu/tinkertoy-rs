@@ -30,7 +30,12 @@ flat_code:
     mov word ptr [tss+102],104
     mov ax,40
     ltr ax
-    call setup
+    sub esp,8
+    lea eax,[tt_stacks]
+    push eax
+    lea eax,[tt_state]
+    push eax
+    call tt_boot
     lidt [idtr]
     mov esp,eax
     popad
@@ -58,10 +63,13 @@ enter:
     cld
     mov eax,esp
     lea esp,[kernel_top]
-    sub esp,8
     push ecx
     push eax
-    call route
+    lea eax,[tt_stacks]
+    push eax
+    lea eax,[tt_state]
+    push eax
+    call tt_trap
     mov esp,eax
     popad
     iretd

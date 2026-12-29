@@ -194,7 +194,7 @@ pub struct Device(());
 #[allow(unsafe_code)]
 mod port;
 #[cfg(any(tt_board_arm, tt_board_ia32))]
-pub use port::{invoke, wait, write, Arena, Machine};
+pub use port::{bind, invoke, wait, write};
 
 #[cfg(test)]
 mod tests {

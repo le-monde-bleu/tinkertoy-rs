@@ -1,0 +1,123 @@
+{
+  "core": {
+    "files": 24,
+    "lines": 3016,
+    "unsafe": 46,
+    "asm": 11,
+    "cfg": 15,
+    "macros": 6,
+    "traits": 36,
+    "functions": 282,
+    "branches": 140,
+    "loops": 18,
+    "short_circuit": 88
+  },
+  "sources": {
+    "foundation/link.rs": "7580419c663eb9100c0022fd2cb8d332d87023e85c985bacd4934c85db02454c",
+    "foundation/arm/mod.rs": "0e5c004715d796121b0c84568002736dfb95e3b40a325dc74b4997847279744d",
+    "foundation/arm/switch.s": "3bc1401724b3fdb28595110c8e202d82ee8a89f4d26b0963fc56fe0484860732",
+    "foundation/common/lib.rs": "270e6f4e797492f2583babdc2f186886d71b104b1664cdb9e13e244cc9edafb3",
+    "foundation/common/port.rs": "ac57e291f3385d5fc50dddc6eacfb4d664ce180cc374d909a7bb7defd113c622",
+    "foundation/ia32/boot.s": "b4cea84c2a5f746b9e2af75c41f4a1b7d6e45555f621d73e6a4f01d7bc602cc3",
+    "foundation/ia32/mod.rs": "5509aebd04e5025e3c6157881f3c94e71a4fd749f27cc61af14c999320bc1e2e",
+    "foundation/ia32/pc.rs": "d9b1c0b348b5b0c9dbffa0d3d3d718af695f377a1d29f1dbc293678e82a1c035",
+    "modules/src/dispatcher.rs": "6c6c646af65befc0923373587c04458c87c29d531db79aa5c49d14e4ff1cb3fd",
+    "modules/src/execution.rs": "866d5c2e8bb9d0903d4aff26d13b4ebdb895c3b4af47f90416942ff4390f15c1",
+    "modules/src/lib.rs": "3090809acfe78d5f752e68d1551a76c23b2aadb88c55da72f30f20da3adc319f",
+    "modules/src/syscall.rs": "e71f3112950124464f514d49b57d39c4cfc5dcbdfc823d7ea4deccbb312c3c49",
+    "modules/src/memory/heap.rs": "fe5843ec47381f68c4d21fde6a4fac9e09666d9220014b5ef310d130c1c802ad",
+    "modules/src/memory/mod.rs": "d0591940bfd0f69ccfe97f33abbccfb4220e262a5bda0f7cfe17061ac38d720e",
+    "modules/src/scheduler/assembly.rs": "bbcfdd6b7166237acdda1d48811fd1f01a6d724eea41534668606899887641a3",
+    "modules/src/scheduler/mod.rs": "18d8523759e0191e89195d60a83447e6c89ad7d70e1a0ef386ae1b188c8564ac",
+    "modules/src/services/mod.rs": "a114a074a512670749bc797bca55429f0667717325aef881cecd1bba7419b3d5",
+    "modules/src/services/notification.rs": "ee20d598af245f92b01089c5d0c5292cefaa69d2b75cc9349b51c0e775d92cab",
+    "modules/src/services/task.rs": "0192a3442d356dbbb2831dfeaa3ad2d4af45fab12efb142276c6faf60b54be4c",
+    "modules/src/services/typed.rs": "2441c317507623d27f5331a640cd1d7aa3b765a7c0ad4b70b12000e69052d95d",
+    "modules/src/task/controller.rs": "f5753b60b626999416cccc231c8690d6164165bb45e1a31058846c82eb9dc253",
+    "modules/src/task/mod.rs": "8711d564a7e751405995c378c43fdd0df249bcb599365a8b69de05089dc9778a",
+    "modules/src/task/with.rs": "f1fd36da925865af43585c5c565782cbffe6fc7d5d42206c4450851eb6c7b329",
+    "composition/src/lib.rs": "13490bb79d25d64d709b661637f4c00cd8f76c007f1ebab0874dc42e9696b732"
+  },
+  "runs": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "sha256": "b45a187fdf2443e002f69881cb888da4a47c1d6fc4bd5b1f449ab8d41210ceef",
+      "output": "JOBS OK\n",
+      "code": 4012,
+      "bss": 152,
+      "memory": 5204,
+      "state": 148,
+      "stacks": 1040
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "sha256": "9f09375455900d9e021f456bfe61cbb9cf4b3ec18bdb5d09604275cc079dbddf",
+      "output": "JOBS OK\n",
+      "code": 5759,
+      "bss": 22788,
+      "memory": 28559,
+      "state": 148,
+      "stacks": 4096
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "p7",
+      "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+      "markers": [
+        "P7 WORKER",
+        "P7 MAIN ACK9",
+        "8services12notification13Pair",
+        "9scheduler38Multi",
+        "6worker17h"
+      ],
+      "sha256": "33f5262dfb0dbf94426cf4eca0654af2e139049a65c5923b912734d09aa851db",
+      "code": 6320,
+      "bss": 72,
+      "memory": 8472,
+      "state": 72,
+      "stacks": 2080
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "clock",
+      "output": "P7 CLOCK OK\n",
+      "markers": [],
+      "sha256": "ba62ede958aee36d57214f95740b8f033e0343676e37ae54c22e5e7c0b9627a5",
+      "code": 1316,
+      "bss": 8,
+      "memory": 2364,
+      "state": 4,
+      "stacks": 1040
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "p7",
+      "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+      "markers": [
+        "P7 WORKER",
+        "P7 MAIN ACK9",
+        "8services12notification13Pair",
+        "9scheduler38Multi",
+        "6worker17h"
+      ],
+      "sha256": "23ea82501091ab57df87614c8c6fe24c996b11e79c98f07c8b4eea624c67faf3",
+      "code": 12167,
+      "bss": 26808,
+      "memory": 38979,
+      "state": 72,
+      "stacks": 8192
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "clock",
+      "output": "P7 CLOCK OK\n",
+      "markers": [],
+      "sha256": "5b863109c51c3b9e80d139bd69dc588f7faa475db2b1f1f385541a2d7cc69766",
+      "code": 2219,
+      "bss": 22644,
+      "memory": 24875,
+      "state": 4,
+      "stacks": 4096
+    }
+  ]
+}

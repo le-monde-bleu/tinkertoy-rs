@@ -1,0 +1,448 @@
+{
+  "i686-unknown-linux-gnu": {
+    "edges": {
+      "bin:actuator": [
+        "demo-actuator",
+        "demo-gateway",
+        "demo-monitor",
+        "tt-composition",
+        "tt-irrigation",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "bin:clock": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "bin:events": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "bin:gateway": [
+        "demo-actuator",
+        "demo-gateway",
+        "demo-monitor",
+        "tt-composition",
+        "tt-irrigation",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "bin:monitor": [
+        "demo-actuator",
+        "demo-gateway",
+        "demo-monitor",
+        "tt-composition",
+        "tt-irrigation",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "bin:p2": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "bin:p7": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "bin:threads": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "demo-actuator": [],
+      "demo-gateway": [],
+      "demo-monitor": [],
+      "tt-composition": [
+        "tt-modules"
+      ],
+      "tt-irrigation": [
+        "demo-actuator",
+        "demo-gateway",
+        "demo-monitor",
+        "tt-composition",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "tt-modules": [],
+      "tt-smoke": [
+        "tt-composition",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "tt-startup": []
+    },
+    "expanded_hits": {
+      "bin:actuator": 6,
+      "bin:clock": 6,
+      "bin:events": 6,
+      "bin:gateway": 6,
+      "bin:monitor": 6,
+      "bin:p2": 6,
+      "bin:p7": 6,
+      "bin:threads": 6,
+      "demo-actuator": 0,
+      "demo-gateway": 0,
+      "demo-monitor": 0,
+      "tt-composition": 0,
+      "tt-irrigation": 0,
+      "tt-modules": 0,
+      "tt-smoke": 0,
+      "tt-startup": 39
+    },
+    "images": {
+      "actuator": {
+        "bss": 22712,
+        "bycrate": {
+          "bin:actuator": 29,
+          "demo-actuator": 8,
+          "tt-composition": 1,
+          "tt-irrigation": 9,
+          "tt-modules": 23,
+          "tt-startup": 64
+        },
+        "code": 4221,
+        "files": {
+          "apps/actuator/src/lib.rs": 8,
+          "composition/src/lib.rs": 1,
+          "foundation/common/lib.rs": 14,
+          "foundation/common/port.rs": 21,
+          "foundation/ia32/mod.rs": 18,
+          "foundation/ia32/pc.rs": 11,
+          "modules/src/execution.rs": 23,
+          "systems/irrigation/src/actuator.rs": 21,
+          "systems/irrigation/src/event_port.rs": 8,
+          "systems/irrigation/src/lib.rs": 6,
+          "systems/irrigation/src/protocol.rs": 3
+        },
+        "percent": 100.0,
+        "sha256": "1e0ef0a3bc686e453b4dd07d40f27d1090d3941205fc67e213504b98e101f0c6",
+        "stacks": 4096,
+        "state": 72,
+        "tcb": 134,
+        "total": 134,
+        "trusted": [
+          "bin:actuator",
+          "demo-actuator",
+          "demo-gateway",
+          "demo-monitor",
+          "tt-composition",
+          "tt-irrigation",
+          "tt-modules",
+          "tt-startup"
+        ]
+      },
+      "gateway": {
+        "bss": 35156,
+        "bycrate": {
+          "bin:gateway": 18,
+          "demo-gateway": 24,
+          "tt-irrigation": 14,
+          "tt-modules": 51,
+          "tt-startup": 63
+        },
+        "code": 5892,
+        "files": {
+          "apps/gateway/src/lib.rs": 24,
+          "foundation/common/lib.rs": 16,
+          "foundation/common/port.rs": 19,
+          "foundation/ia32/mod.rs": 17,
+          "foundation/ia32/pc.rs": 11,
+          "modules/src/dispatcher.rs": 7,
+          "modules/src/scheduler/assembly.rs": 4,
+          "modules/src/scheduler/mod.rs": 39,
+          "modules/src/task/mod.rs": 1,
+          "systems/irrigation/src/gateway.rs": 18,
+          "systems/irrigation/src/lib.rs": 14
+        },
+        "percent": 100.0,
+        "sha256": "ce9eb8c808ec40ec9f6daa62964880e86d9446edafaacb06f1c5db58219aa438",
+        "stacks": 16384,
+        "state": 228,
+        "tcb": 170,
+        "total": 170,
+        "trusted": [
+          "bin:gateway",
+          "demo-actuator",
+          "demo-gateway",
+          "demo-monitor",
+          "tt-composition",
+          "tt-irrigation",
+          "tt-modules",
+          "tt-startup"
+        ]
+      },
+      "monitor": {
+        "bss": 22728,
+        "bycrate": {
+          "bin:monitor": 35,
+          "demo-monitor": 5,
+          "tt-composition": 1,
+          "tt-irrigation": 9,
+          "tt-modules": 29,
+          "tt-startup": 60
+        },
+        "code": 4250,
+        "files": {
+          "apps/monitor/src/lib.rs": 5,
+          "composition/src/lib.rs": 1,
+          "foundation/common/lib.rs": 12,
+          "foundation/common/port.rs": 18,
+          "foundation/ia32/mod.rs": 19,
+          "foundation/ia32/pc.rs": 11,
+          "modules/src/execution.rs": 29,
+          "systems/irrigation/src/event_port.rs": 7,
+          "systems/irrigation/src/lib.rs": 6,
+          "systems/irrigation/src/monitor.rs": 28,
+          "systems/irrigation/src/protocol.rs": 3
+        },
+        "percent": 100.0,
+        "sha256": "8ecfb32b60578234d8827cd50c5140349dcdb6e19be89533551f6bb6d278d8ac",
+        "stacks": 4096,
+        "state": 88,
+        "tcb": 139,
+        "total": 139,
+        "trusted": [
+          "bin:monitor",
+          "demo-actuator",
+          "demo-gateway",
+          "demo-monitor",
+          "tt-composition",
+          "tt-irrigation",
+          "tt-modules",
+          "tt-startup"
+        ]
+      }
+    }
+  },
+  "rustc": "rustc 1.82.0 (f6e511eec 2024-10-15)\nbinary: rustc\ncommit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14\ncommit-date: 2024-10-15\nhost: x86_64-pc-windows-msvc\nrelease: 1.82.0\nLLVM version: 19.1.1\n",
+  "thumbv7m-none-eabi": {
+    "edges": {
+      "bin:actuator": [
+        "demo-actuator",
+        "demo-gateway",
+        "demo-monitor",
+        "tt-composition",
+        "tt-irrigation",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "bin:clock": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "bin:events": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "bin:gateway": [
+        "demo-actuator",
+        "demo-gateway",
+        "demo-monitor",
+        "tt-composition",
+        "tt-irrigation",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "bin:monitor": [
+        "demo-actuator",
+        "demo-gateway",
+        "demo-monitor",
+        "tt-composition",
+        "tt-irrigation",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "bin:p2": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "bin:p7": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "bin:threads": [
+        "tt-composition",
+        "tt-modules",
+        "tt-smoke",
+        "tt-startup"
+      ],
+      "demo-actuator": [],
+      "demo-gateway": [],
+      "demo-monitor": [],
+      "tt-composition": [
+        "tt-modules"
+      ],
+      "tt-irrigation": [
+        "demo-actuator",
+        "demo-gateway",
+        "demo-monitor",
+        "tt-composition",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "tt-modules": [],
+      "tt-smoke": [
+        "tt-composition",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "tt-startup": []
+    },
+    "expanded_hits": {
+      "bin:actuator": 7,
+      "bin:clock": 7,
+      "bin:events": 7,
+      "bin:gateway": 7,
+      "bin:monitor": 7,
+      "bin:p2": 7,
+      "bin:p7": 7,
+      "bin:threads": 7,
+      "demo-actuator": 0,
+      "demo-gateway": 0,
+      "demo-monitor": 0,
+      "tt-composition": 0,
+      "tt-irrigation": 0,
+      "tt-modules": 0,
+      "tt-smoke": 0,
+      "tt-startup": 31
+    },
+    "images": {
+      "actuator": {
+        "bss": 72,
+        "bycrate": {
+          "bin:actuator": 29,
+          "demo-actuator": 8,
+          "tt-composition": 1,
+          "tt-irrigation": 10,
+          "tt-modules": 23,
+          "tt-startup": 65
+        },
+        "code": 2412,
+        "files": {
+          "apps/actuator/src/lib.rs": 8,
+          "composition/src/lib.rs": 1,
+          "foundation/arm/mod.rs": 32,
+          "foundation/common/lib.rs": 13,
+          "foundation/common/port.rs": 20,
+          "modules/src/execution.rs": 23,
+          "systems/irrigation/src/actuator.rs": 21,
+          "systems/irrigation/src/event_port.rs": 8,
+          "systems/irrigation/src/lib.rs": 6,
+          "systems/irrigation/src/protocol.rs": 4
+        },
+        "percent": 100.0,
+        "sha256": "b2b7e5e2d746cc8f9b3233d7f66b534df9216fd4ade40a7a5360d70cec3321f0",
+        "stacks": 1040,
+        "state": 72,
+        "tcb": 136,
+        "total": 136,
+        "trusted": [
+          "bin:actuator",
+          "demo-actuator",
+          "demo-gateway",
+          "demo-monitor",
+          "tt-composition",
+          "tt-irrigation",
+          "tt-modules",
+          "tt-startup"
+        ]
+      },
+      "gateway": {
+        "bss": 232,
+        "bycrate": {
+          "bin:gateway": 17,
+          "demo-gateway": 24,
+          "tt-irrigation": 13,
+          "tt-modules": 50,
+          "tt-startup": 65
+        },
+        "code": 3884,
+        "files": {
+          "apps/gateway/src/lib.rs": 24,
+          "foundation/arm/mod.rs": 31,
+          "foundation/common/lib.rs": 16,
+          "foundation/common/port.rs": 18,
+          "modules/src/dispatcher.rs": 7,
+          "modules/src/scheduler/assembly.rs": 3,
+          "modules/src/scheduler/mod.rs": 39,
+          "modules/src/task/mod.rs": 1,
+          "systems/irrigation/src/gateway.rs": 17,
+          "systems/irrigation/src/lib.rs": 13
+        },
+        "percent": 100.0,
+        "sha256": "b8dad3152ca3ce967a8a5cd5c8432a8b58df3c710475f668659718407be04e31",
+        "stacks": 4160,
+        "state": 228,
+        "tcb": 169,
+        "total": 169,
+        "trusted": [
+          "bin:gateway",
+          "demo-actuator",
+          "demo-gateway",
+          "demo-monitor",
+          "tt-composition",
+          "tt-irrigation",
+          "tt-modules",
+          "tt-startup"
+        ]
+      },
+      "monitor": {
+        "bss": 88,
+        "bycrate": {
+          "bin:monitor": 35,
+          "demo-monitor": 5,
+          "tt-composition": 1,
+          "tt-irrigation": 10,
+          "tt-modules": 29,
+          "tt-startup": 62
+        },
+        "code": 2440,
+        "files": {
+          "apps/monitor/src/lib.rs": 5,
+          "composition/src/lib.rs": 1,
+          "foundation/arm/mod.rs": 33,
+          "foundation/common/lib.rs": 11,
+          "foundation/common/port.rs": 18,
+          "modules/src/execution.rs": 29,
+          "systems/irrigation/src/event_port.rs": 7,
+          "systems/irrigation/src/lib.rs": 6,
+          "systems/irrigation/src/monitor.rs": 28,
+          "systems/irrigation/src/protocol.rs": 4
+        },
+        "percent": 100.0,
+        "sha256": "196003352c45f47cba23c30b1ae9bb30f3bc5cf1d89e9bf60593f26cec86d6ad",
+        "stacks": 1040,
+        "state": 88,
+        "tcb": 142,
+        "total": 142,
+        "trusted": [
+          "bin:monitor",
+          "demo-actuator",
+          "demo-gateway",
+          "demo-monitor",
+          "tt-composition",
+          "tt-irrigation",
+          "tt-modules",
+          "tt-startup"
+        ]
+      }
+    }
+  }
+}

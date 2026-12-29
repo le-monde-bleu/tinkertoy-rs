@@ -2,9 +2,9 @@
 #![no_main]
 #![forbid(unsafe_code)]
 mod event_port;
-use demo_actuator::App;
+use demo_actuator::{Gate, ValvePort};
 use event_port::*;
-use irrigation_protocol::*;
+use tt_irrigation::protocol::*;
 use tt_irrigation::Input;
 use tt_modules::execution::{Events, Registry};
 use tt_startup::{Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
@@ -29,15 +29,15 @@ impl ValvePort for Port {
     }
 }
 extern "C" fn open() -> ! {
-    App::open(&mut Port);
+    demo_actuator::open(&mut Port);
     finish()
 }
 extern "C" fn close() -> ! {
-    App::close(&mut Port);
+    demo_actuator::close(&mut Port);
     finish()
 }
 extern "C" fn alert() -> ! {
-    App::alert(&mut Port);
+    demo_actuator::alert(&mut Port);
     finish()
 }
 struct Driver {

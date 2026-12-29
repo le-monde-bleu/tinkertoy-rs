@@ -2,9 +2,9 @@
 #![no_main]
 #![forbid(unsafe_code)]
 mod event_port;
-use demo_monitor::App;
+use demo_monitor::{SensorPort, Watch};
 use event_port::*;
-use irrigation_protocol::*;
+use tt_irrigation::protocol::*;
 use tt_irrigation::Input;
 use tt_modules::execution::{Events, Registry};
 use tt_startup::{Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
@@ -27,19 +27,19 @@ impl SensorPort for Port {
     }
 }
 extern "C" fn read() -> ! {
-    App::read(&mut Port, Watch::ForDry);
+    demo_monitor::read(&mut Port, Watch::ForDry);
     finish()
 }
 extern "C" fn other() -> ! {
-    App::read(&mut Port, Watch::ForWet);
+    demo_monitor::read(&mut Port, Watch::ForWet);
     finish()
 }
 extern "C" fn dry() -> ! {
-    App::notify(&mut Port, Watch::ForDry);
+    demo_monitor::notify(&mut Port, Watch::ForDry);
     finish()
 }
 extern "C" fn wet() -> ! {
-    App::notify(&mut Port, Watch::ForWet);
+    demo_monitor::notify(&mut Port, Watch::ForWet);
     finish()
 }
 struct Driver {

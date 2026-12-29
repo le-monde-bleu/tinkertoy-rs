@@ -9,7 +9,7 @@ verify = runpy.run_path(str(root / "experiments/p3/check.py"))["verify"]
 
 
 def probes(test, cargo):
-    source = (root / "composition/tests/dispatch.rs").read_text(encoding="utf8")
+    source = (root / "modules/tests/dispatcher.rs").read_text(encoding="utf8")
     test.write_text(source, encoding="utf8")
     cargo("test", "--test", "value")
     entry = "Binding::route(NOTIFY, C::wake)"

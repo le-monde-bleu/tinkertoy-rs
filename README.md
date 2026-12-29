@@ -1,12 +1,22 @@
 # Tinkertoy-RS
 
-## research/type-safe-composition · P9
+## research/type-safe-composition · P10.11
+
+P10.11 保留 `tt_startup::install!(crate::Driver)`。宏只做安全类型绑定，启动和异常 ABI、状态及栈存储均在底座中生成。见[展开检查、crate 级 TCB 和 LCS 对照](experiments/p1011/README.md)。
+
+P10.10 任务服务通过 `Lifecycle<T>` 接入控制器，调用客户端通过 `Catalog<H>` 获取编译期服务号集合。见[依赖检查、替换与双平台对照](experiments/p1010/README.md)。
+
+P10.9 三个应用均可单独复制和构建。新应用自行定义业务入口及所需端口，由系统配方连接具体实现。无需注册应用或修改[灌溉协议](systems/irrigation/src/protocol.rs)。见[仓库外验证](experiments/p109/README.md)。
 
 [工程方案](docs/type-safe-composition/P1-P20.md) · [开发追踪与复核](docs/type-safe-composition/TRACKING.md) · [安全不变量](docs/type-safe-composition/INVARIANTS.md)
 
+P10.7 将 [Dispatcher](modules/src/dispatcher.rs)、[系统调用客户端](modules/src/syscall.rs) 和[类型化例程适配器](modules/src/services/typed.rs) 归入 `tt-modules`。[组装库](composition/src/lib.rs) 负责声明宏和名称导出。可选用 [P7 手写配方](systems/smoke/src/p7.rs) 或 [P10.6 类型化配方](experiments/p106/typed.rs)。[十类 Module 核对和双端验证](experiments/p107/README.md)。
+
 P9 增加 [Monitor](apps/monitor/src/lib.rs)、[Actuator](apps/actuator/src/lib.rs)、[Gateway](apps/gateway/src/lib.rs) 和[灌溉系统配方](systems/irrigation/src)。[同功能核对与重放](experiments/p9/README.md)。
 
-根工作区包含可信机器底座 `tt-startup`、功能库 `tt-modules`、组装库 `tt-composition` 和单任务系统 `tt-smoke`。参见[独立下游模板](experiments/p3/downstream/Cargo.toml)、[服务绑定](experiments/p3/downstream/src/lib.rs)、[仓库外验证](experiments/p3/external.json)和[两端启动回执](experiments/p3/smoke.json)。
+当前工作区还包含三个应用和 `tt-irrigation`。应用目录下的 `system.toml` 只服务于历史工具，当前配方不读取。
+
+P3 的根工作区包含可信机器底座 `tt-startup`、功能库 `tt-modules`、组装库 `tt-composition` 和单任务系统 `tt-smoke`。参见[独立下游模板](experiments/p3/downstream/Cargo.toml)、[服务绑定](experiments/p3/downstream/src/lib.rs)、[仓库外验证](experiments/p3/external.json)和[两端启动回执](experiments/p3/smoke.json)。
 
 P4 新增[任务记录与控制器](modules/src/task/mod.rs)、[同一脚本下的三种记录](experiments/p4/records.rs)和[目标布局回执](experiments/p4/results.json)。启动系统仍沿用 P3。
 
@@ -14,7 +24,7 @@ P5 新增[调度器与就绪队列](modules/src/scheduler/mod.rs)、[类型化�
 
 P6 新增[有界分配器](modules/src/memory/mod.rs)、[切片内空闲链表](modules/src/memory/heap.rs)与[同一控制器下的分配器替换](modules/tests/allocator.rs)。
 
-P7 新增[分派器](composition/src/dispatch.rs)、[等待与唤醒例程](modules/src/services/notification.rs)、[双任务系统](systems/smoke/src/p7.rs)和[计时系统](systems/smoke/src/clock.rs)。
+P7 新增[分派器](modules/src/dispatcher.rs)、[等待与唤醒例程](modules/src/services/notification.rs)、[双任务系统](systems/smoke/src/p7.rs)和[计时系统](systems/smoke/src/clock.rs)。
 
 P8 新增[执行模型](modules/src/execution.rs)、[九任务线程配方](systems/smoke/src/threads.rs)和[嵌套事件配方](systems/smoke/src/events.rs)，共用同一采样转换函数。
 

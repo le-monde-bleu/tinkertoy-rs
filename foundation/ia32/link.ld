@@ -4,6 +4,6 @@ SECTIONS {
  .text : { KEEP(*(.multiboot)) *(.text .text.*) }
  .rodata : { *(.rodata .rodata.*) }
  .data : { *(.data .data.*) }
- .bss : { *(.bss .bss.*) }
+ .bss : { *(.stacks) *(.bss .bss.*) }
  /DISCARD/ : { *(.eh_frame*) *(.comment) }
 }

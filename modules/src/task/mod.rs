@@ -1,8 +1,10 @@
 //! Logical task records. No saved frame, machine address, scheduler or allocator.
-use crate::services::Call;
+use crate::syscall::Call;
 
 mod controller;
-pub use controller::{Controller, CreateError, Error, Retirable};
+mod with;
+pub use controller::{Controller, CreateError, Error, Lifecycle, Retirable};
+pub use with::With;
 
 pub struct Shared {
     pub handler: usize,

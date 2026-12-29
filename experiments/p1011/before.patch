@@ -1,0 +1,197 @@
+--- a/foundation/common/port.rs
++++ b/foundation/common/port.rs
+@@ -11 +11,2 @@
+-/// Force code generation for one concrete driver. No application-side ABI shim.
++/// The macro contributes only typed static storage and two assembly ABI shims.
++/// They are trusted glue even when invoked from an otherwise safe image.
+@@ -18,0 +20,2 @@
++            const N: usize = $count;
++            type Driver = $policy;
+@@ -20,5 +23,29 @@
+-            type Driver = $policy;
+-            const N: usize = $count;
+-            const D: usize = <Driver as Config<N>>::DEPTH;
+-            #[used]
+-            static INSTALL: fn() = $crate::bind::<Driver, N, D, { (N > 1) as usize }>;
++            type Runtime = $crate::Machine<Driver, N, { <Driver as Config<N>>::DEPTH }>;
++            #[cfg_attr(target_arch = "arm", link_section = ".stacks")]
++            static mut STACKS: core::mem::MaybeUninit<$crate::Arena<{ Runtime::BYTES }>> =
++                core::mem::MaybeUninit::uninit();
++            static mut STATE: core::mem::MaybeUninit<Runtime> = core::mem::MaybeUninit::uninit();
++            #[cfg_attr(target_arch = "arm", export_name = "boot")]
++            #[cfg_attr(target_arch = "x86", export_name = "setup")]
++            unsafe extern "C" fn initialize() -> usize {
++                // SAFETY: reset only, interrupts masked or serialized by SVC.
++                unsafe {
++                    Runtime::initialize(
++                        core::ptr::addr_of_mut!(STATE),
++                        core::ptr::addr_of_mut!(STACKS),
++                    )
++                }
++            }
++            #[cfg_attr(target_arch = "arm", export_name = "handle")]
++            #[cfg_attr(target_arch = "x86", export_name = "route")]
++            unsafe extern "C" fn interrupt(sp: usize, vector: u32) -> usize {
++                // SAFETY: the port serializes handlers after initialize.
++                unsafe {
++                    Runtime::interrupt(
++                        core::ptr::addr_of_mut!(STATE),
++                        core::ptr::addr_of_mut!(STACKS),
++                        sp,
++                        vector,
++                    )
++                }
++            }
+@@ -28,3 +55,2 @@
+-
+-/// Monomorphization supplies sizes and function symbols to the assembler.
+-/// The linker discards the unused function itself. No registration at runtime.
++#[cfg_attr(target_arch = "arm", repr(align(8)))]
++#[cfg_attr(target_arch = "x86", repr(align(16)))]
+@@ -32,36 +58,2 @@
+-#[inline(never)]
+-pub fn bind<P: Startup<N>, const N: usize, const D: usize, const K: usize>() {
+-    const {
+-        assert!(D == P::DEPTH && K == (N > 1) as usize);
+-    }
+-    // The entry assembly passes the two base addresses in ABI argument order.
+-    // SAFETY: directives only. Reserve exactly one aligned pair of objects.
+-    // Explicit ELF sizes also allow checking layout independently after link.
+-    unsafe {
+-        core::arch::asm!(
+-            ".ifdef tt_boot", ".error \"multiple installed drivers\"", ".endif",
+-            ".global tt_boot, tt_trap, tt_state, tt_stacks",
+-            ".set tt_boot, {boot}",
+-            ".set tt_trap, {trap}",
+-            ".pushsection .bss.tt_state,\"aw\",%nobits",
+-            ".balign {align}",
+-            ".set tt_state, .",
+-            ".space {state}",
+-            ".size tt_state, {state}",
+-            ".popsection",
+-            ".pushsection .stacks,\"aw\",%nobits",
+-            ".balign {stack_align}",
+-            ".set tt_stacks, .",
+-            ".space {bytes}",
+-            ".size tt_stacks, {bytes}",
+-            ".popsection",
+-            boot = sym Machine::<P,N,D,K>::initialize,
+-            trap = sym Machine::<P,N,D,K>::interrupt,
+-            align=const core::mem::align_of::<Machine<P,N,D,K>>(),
+-            state=const core::mem::size_of::<Machine<P,N,D,K>>(),
+-            stack_align = const if cfg!(target_arch="arm"){8}else{16},
+-            bytes = const Machine::<P,N,D,K>::LAYOUT.bytes(),
+-            options(nomem,nostack,preserves_flags)
+-        )
+-    }
+-}
++pub struct Arena<const B: usize>([u8; B]);
++
+@@ -99 +91,2 @@
+-struct Machine<P: Startup<N>, const N: usize, const D: usize, const K: usize> {
++#[doc(hidden)]
++pub struct Machine<P: Startup<N>, const N: usize, const D: usize> {
+@@ -102,3 +95,3 @@
+-    frames: [Frames<N>; K],
+-}
+-impl<P: Startup<N>, const N: usize, const D: usize, const K: usize> Machine<P, N, D, K> {
++    frames: Frames<N>,
++}
++impl<P: Startup<N>, const N: usize, const D: usize> Machine<P, N, D> {
+@@ -109,0 +103 @@
++    pub const BYTES: usize = Self::LAYOUT.bytes();
+@@ -116 +110,5 @@
+-    unsafe extern "C" fn initialize(state: *mut MaybeUninit<Self>, arena: *mut u8) -> usize {
++    pub unsafe fn initialize<const B: usize>(
++        state: *mut MaybeUninit<Self>,
++        arena: *mut MaybeUninit<Arena<B>>,
++    ) -> usize {
++        const { assert!(B == Self::BYTES) };
+@@ -139 +137 @@
+-            frames: core::array::from_fn(|_| Frames { current: 0, saved }),
++            frames: Frames { current: 0, saved },
+@@ -149 +147 @@
+-    unsafe extern "C" fn interrupt(
++    pub unsafe fn interrupt<const B: usize>(
+@@ -151 +149 @@
+-        arena: *mut u8,
++        arena: *mut MaybeUninit<Arena<B>>,
+@@ -154,0 +153 @@
++        const { assert!(B == Self::BYTES) };
+@@ -157,12 +156 @@
+-        // A single slot always resumes the live SP. Nested parents remain persistent.
+-        let mut single;
+-        let frames = if N == 1 {
+-            single = Frames {
+-                current: 0,
+-                saved: [0; N],
+-            };
+-            &mut single
+-        } else {
+-            &mut this.frames[0]
+-        };
+-        let current = frames.current;
++        let current = this.frames.current;
+@@ -216 +204 @@
+-                        && frames.saved[slot] != 0,
++                        && this.frames.saved[slot] != 0,
+@@ -218 +206 @@
+-                frames.saved[slot] = 0;
++                this.frames.saved[slot] = 0;
+@@ -222 +210 @@
+-                require(frames.dormant(slot) && next < N && this.parents.empty());
++                require(this.frames.dormant(slot) && next < N && this.parents.empty());
+@@ -225 +213 @@
+-                frames.saved[slot] = unsafe {
++                this.frames.saved[slot] = unsafe {
+@@ -235 +223,2 @@
+-        let restore = frames
++        let restore = this
++            .frames
+@@ -246 +235 @@
+-            frames.saved[current] = 0;
++            this.frames.saved[current] = 0;
+--- a/foundation/common/lib.rs
++++ b/foundation/common/lib.rs
+@@ -197 +197 @@
+-pub use port::{bind, invoke, wait, write};
++pub use port::{invoke, wait, write, Arena, Machine};
+--- a/foundation/arm/switch.s
++++ b/foundation/arm/switch.s
+@@ -39,3 +39 @@
+-    ldr r0, =tt_state
+-    ldr r1, =tt_stacks
+-    bl tt_boot
++    bl boot
+@@ -45,5 +43,2 @@
+-    mov r2, r0
+-    mrs r3, ipsr
+-    ldr r0, =tt_state
+-    ldr r1, =tt_stacks
+-    bl tt_trap
++    mrs r1, ipsr
++    bl handle
+--- a/foundation/ia32/boot.s
++++ b/foundation/ia32/boot.s
+@@ -33,6 +33 @@
+-    sub esp,8
+-    lea eax,[tt_stacks]
+-    push eax
+-    lea eax,[tt_state]
+-    push eax
+-    call tt_boot
++    call setup
+@@ -65,0 +61 @@
++    sub esp,8
+@@ -68,5 +64 @@
+-    lea eax,[tt_stacks]
+-    push eax
+-    lea eax,[tt_state]
+-    push eax
+-    call tt_trap
++    call route
+--- a/foundation/ia32/link.ld
++++ b/foundation/ia32/link.ld
+@@ -7 +7 @@
+- .bss : { *(.stacks) *(.bss .bss.*) }
++ .bss : { *(.bss .bss.*) }

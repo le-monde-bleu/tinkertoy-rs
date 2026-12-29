@@ -1,0 +1,82 @@
+--- a/modules/src/services.rs
++++ b/modules/src/services.rs
+@@ -1 +1 @@
+-//! Bounded synchronous services.
++//! Bounded, synchronous request processing, derived from N30's Gateway port.
+@@ -7,2 +7,7 @@
+-/// Only expose the prefix reported by the selected handler. Reject oversized replies.
+-pub fn invoke<'a, const IN: usize>(
++/// Write at most OUT bytes and return the number produced. None rejects the input.
++pub trait Process<const IN: usize, const OUT: usize> {
++    fn handle(input: &[u8; IN], output: &mut [u8; OUT]) -> Option<usize>;
++}
++
++/// Only expose the reported prefix, and reject an invalid length.
++pub fn invoke<'a, const IN: usize, const OUT: usize, A: Process<IN, OUT>>(
+@@ -10,2 +15 @@
+-    output: &'a mut [u8],
+-    run: impl FnOnce(&[u8; IN], &mut [u8]) -> Option<usize>,
++    output: &'a mut [u8; OUT],
+@@ -13 +17 @@
+-    let len = run(input, output)?;
++    let len = A::handle(input, output)?;
+--- a/systems/smoke/src/lib.rs
++++ b/systems/smoke/src/lib.rs
+@@ -5 +5,4 @@
+-use tt_modules::{services::invoke, syscall::Call};
++use tt_modules::{
++    services::{invoke, Process},
++    syscall::Call,
++};
+@@ -11,3 +14,5 @@
+-pub fn run(byte: u8) -> Option<u8> {
+-    invoke(&[byte], &mut [0], |input, out| {
+-        *out.first_mut()? = input[0];
++struct Echo;
++
++impl Process<1, 1> for Echo {
++    fn handle(input: &[u8; 1], output: &mut [u8; 1]) -> Option<usize> {
++        output.copy_from_slice(input);
+@@ -15,3 +20 @@
+-    })?
+-    .first()
+-    .copied()
++    }
+@@ -20,4 +23,20 @@
+-#[test]
+-fn different_providers_share_one_checked_boundary() {
+-    assert_eq!(run(42), Some(42));
+-    assert_eq!(invoke(&[42], &mut [0], |_, _| Some(2)), None);
++pub fn run(byte: u8) -> Option<u8> {
++    invoke::<1, 1, Echo>(&[byte], &mut [0])?.first().copied()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    struct Oversized;
++    impl Process<1, 1> for Oversized {
++        fn handle(_: &[u8; 1], _: &mut [u8; 1]) -> Option<usize> {
++            Some(2)
++        }
++    }
++
++    #[test]
++    fn different_providers_share_one_checked_boundary() {
++        assert_eq!(run(42), Some(42));
++        assert_eq!(invoke::<1, 1, Oversized>(&[42], &mut [0]), None);
++    }
+--- a/systems/irrigation/src/gateway.rs
++++ b/systems/irrigation/src/gateway.rs
+@@ -3,0 +4 @@
++use irrigation_protocol::Gateway;
+@@ -5 +5,0 @@
+-use tt_modules::services::invoke as process;
+@@ -76,2 +76,4 @@
+-        if let Some(reply) = process(&input, &mut output, demo_gateway::handle) {
+-            write(reply)
++        if let Some(n) =
++            demo_gateway::App::handle(&input, &mut output).filter(|n| *n <= output.len())
++        {
++            write(&output[..n])

@@ -1,0 +1,97 @@
+{
+  "core": {
+    "files": 24,
+    "lines": 3039,
+    "unsafe": 43,
+    "asm": 12,
+    "cfg": 15,
+    "macros": 6,
+    "traits": 36,
+    "functions": 281,
+    "branches": 140,
+    "loops": 18,
+    "short_circuit": 89
+  },
+  "runs": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "sha256": "09b343f90a02ef2a63f56b42885a6859fd1623e6271d888f19ae33ac29452828",
+      "output": "JOBS OK\n",
+      "code": 3980,
+      "bss": 152,
+      "memory": 5172,
+      "state": 148,
+      "stacks": 1040
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "sha256": "0694188df8f92a97c6bf6f6054d424773f7b65786cebc8dff6fd6c5a4acb44d9",
+      "output": "JOBS OK\n",
+      "code": 5775,
+      "bss": 22800,
+      "memory": 28587,
+      "state": 148,
+      "stacks": 4096
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "p7",
+      "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+      "markers": [
+        "P7 WORKER",
+        "P7 MAIN ACK9",
+        "8services12notification13Pair",
+        "9scheduler38Multi",
+        "6worker17h"
+      ],
+      "sha256": "5cd3f55f1cc7a662554bcbd08323293f0b2c51dd2bddf3385fe2124f34602d43",
+      "code": 6328,
+      "bss": 72,
+      "memory": 8480,
+      "state": 72,
+      "stacks": 2080
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "clock",
+      "output": "P7 CLOCK OK\n",
+      "markers": [],
+      "sha256": "60fe7c0b0bf08533ca7ebadd0d0f05727e0277b391a45a6afaf4114faee50a1c",
+      "code": 1188,
+      "bss": 16,
+      "memory": 2244,
+      "state": 12,
+      "stacks": 1040
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "p7",
+      "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+      "markers": [
+        "P7 WORKER",
+        "P7 MAIN ACK9",
+        "8services12notification13Pair",
+        "9scheduler38Multi",
+        "6worker17h"
+      ],
+      "sha256": "08e73f308899ee549c82585f0893139beb035f91c09507fed131c1f868d31148",
+      "code": 12183,
+      "bss": 26816,
+      "memory": 39003,
+      "state": 72,
+      "stacks": 8192
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "clock",
+      "output": "P7 CLOCK OK\n",
+      "markers": [],
+      "sha256": "ba545a2830e603e63100754afc696a3c421a7e80ca9445a0e4c0de58f3cf893e",
+      "code": 2443,
+      "bss": 22656,
+      "memory": 25111,
+      "state": 12,
+      "stacks": 4096
+    }
+  ]
+}

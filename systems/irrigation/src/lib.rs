@@ -1,7 +1,8 @@
 //! Bounded framing shared by the event and thread recipes.
 #![no_std]
 #![forbid(unsafe_code)]
-use irrigation_protocol::decode;
+pub mod protocol;
+use protocol::decode;
 use tt_modules::scheduler::{
     assembly::{Block, Create, Fifo, Handle, Wake},
     Multi, Ready, RoundRobin, State,

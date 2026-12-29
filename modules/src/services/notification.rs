@@ -1,9 +1,12 @@
 //! Two permanent tasks. Slot 0 waits, slot 1 acknowledges the matching tag.
 //! The acknowledgement is prepared on entry and observed only on resumption.
-use super::{Call, Decision, Request};
-use crate::scheduler::{
-    assembly::{Block, Handle, Schedule, Wake},
-    State,
+use crate::{
+    dispatcher::{Decision, Request},
+    scheduler::{
+        assembly::{Block, Handle, Schedule, Wake},
+        State,
+    },
+    syscall::Call,
 };
 
 pub const WAIT: u8 = 17;

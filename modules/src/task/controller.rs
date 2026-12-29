@@ -112,3 +112,42 @@ impl<T: Status, const N: usize> Controller<T, N> {
         Ok(())
     }
 }
+
+/// Publish only ready records after admission. Rejection must not publish;
+/// once admitted, commit cannot fail. Withdraw before finalizing a non-running
+/// record exactly once. A rejected withdrawal must retain the record.
+pub trait Lifecycle<T: Status> {
+    fn create<E>(
+        &mut self,
+        build: impl FnOnce(usize) -> Result<T, E>,
+        admit: impl FnOnce(usize, &T) -> bool,
+    ) -> Result<usize, CreateError<E>>;
+    fn retire(
+        &mut self,
+        slot: usize,
+        withdraw: impl FnOnce(usize, &T) -> bool,
+        finish: impl Finalize<T>,
+    ) -> Result<(), Error>
+    where
+        T: Retirable;
+}
+impl<T: Status, const N: usize> Lifecycle<T> for Controller<T, N> {
+    fn create<E>(
+        &mut self,
+        build: impl FnOnce(usize) -> Result<T, E>,
+        admit: impl FnOnce(usize, &T) -> bool,
+    ) -> Result<usize, CreateError<E>> {
+        self.create(build, admit)
+    }
+    fn retire(
+        &mut self,
+        slot: usize,
+        withdraw: impl FnOnce(usize, &T) -> bool,
+        finish: impl Finalize<T>,
+    ) -> Result<(), Error>
+    where
+        T: Retirable,
+    {
+        self.retire(slot, withdraw, finish)
+    }
+}

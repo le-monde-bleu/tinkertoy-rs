@@ -1,10 +1,9 @@
 #![forbid(unsafe_code)]
-use demo_gateway::App;
-use irrigation_protocol::*;
+use tt_irrigation::protocol::*;
 use tt_irrigation::{Input, Readers};
 
 #[test]
-fn split_commands_and_thresholds() {
+fn split_commands() {
     for cut in 1..8 {
         let mut input = Input::default();
         let bytes = message(MOISTURE, 65);
@@ -12,20 +11,6 @@ fn split_commands_and_thresholds() {
         let mut tail = bytes[cut..].iter().copied();
         assert_eq!(input.next(|| head.next()), None);
         assert_eq!(input.next(|| tail.next()), Some((MOISTURE, 65)));
-    }
-    assert_eq!(Watch::ForDry.sample(29), Some(DRY));
-    assert_eq!(Watch::ForDry.sample(30), None);
-    assert_eq!(Watch::ForWet.sample(50), None);
-    assert_eq!(Watch::ForWet.sample(51), Some(WET));
-    let mut gate = Gate::default();
-    for (open, changed) in [
-        (false, false),
-        (true, true),
-        (true, false),
-        (false, true),
-        (false, false),
-    ] {
-        assert_eq!(gate.set(open), changed);
     }
 }
 
@@ -63,17 +48,16 @@ fn gateway_formats_and_rejects() {
     for (method, name) in [(1, "GET"), (2, "POST"), (3, "PUT")] {
         frame[1] = method;
         let mut out = [0; 64];
-        let n = App::handle(&frame, &mut out).unwrap();
+        let n = demo_gateway::handle(&frame, &mut out).unwrap();
         let mut expected =
             format!("{name} /moisture HTTP/1.1\r\nHost: localhost:10086\r\n\r\n").into_bytes();
         expected.extend_from_slice(&frame[28..]);
         assert_eq!(&out[..n], expected);
     }
-    assert!(translate(&frame, &mut [0; 8]).is_none());
     for (offset, b) in [(0, 0), (1, 4), (4, 0x3f), (27, 0)] {
         let mut bad = frame;
         bad[offset] = b;
-        assert_eq!(App::handle(&bad, &mut [0; 64]), None);
+        assert_eq!(demo_gateway::handle(&bad, &mut [0; 64]), None);
     }
 }
 

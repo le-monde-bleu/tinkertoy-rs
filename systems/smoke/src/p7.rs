@@ -1,16 +1,14 @@
 #![no_std]
 #![no_main]
 #![forbid(unsafe_code)]
-use tt_composition::{
-    dispatch::{dispatch_with, Routine},
-    Binding, Client, Recipe, Table,
-};
 use tt_modules::{
+    dispatcher::{dispatch_with, Binding, Recipe, Request, Routine, Table},
     scheduler::{
         assembly::{Create, Handle},
         Multi,
     },
-    services::{notification::*, Request},
+    services::notification::*,
+    syscall::Client,
 };
 use tt_startup::{write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 

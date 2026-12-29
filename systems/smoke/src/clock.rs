@@ -2,11 +2,10 @@
 #![no_std]
 #![no_main]
 #![forbid(unsafe_code)]
-use tt_composition::{
-    dispatch::{dispatch_with, Mapper, Routine},
-    Binding, Client, Recipe, Table,
+use tt_modules::{
+    dispatcher::{dispatch_with, Binding, Decision, Mapper, Recipe, Request, Routine, Table},
+    syscall::{Call, Client},
 };
-use tt_modules::services::{Call, Decision, Request};
 use tt_startup::{write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 
 tt_composition::service_ids! { enum ReadTime { Now = 18 } }

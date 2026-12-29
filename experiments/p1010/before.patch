@@ -1,0 +1,140 @@
+--- a/composition/src/lib.rs
++++ b/composition/src/lib.rs
+@@ -41 +41 @@
+-        $(impl $crate::typed::Provides<$crate::dispatch::Routine<$state>, $op> for $recipe {})+
++        $(impl $crate::typed::Provides<$state, $op> for $recipe {})+
+--- a/modules/src/dispatcher.rs
++++ b/modules/src/dispatcher.rs
+@@ -4 +4 @@
+-pub use crate::syscall::FIRST_SERVICE;
++pub const FIRST_SERVICE: u8 = 16;
+@@ -87,14 +86,0 @@
+-// The checked table remains the single source of service IDs.
+-impl<H: 'static, R: Recipe<H>> crate::syscall::Catalog<H> for R {
+-    const IDS: [bool; 256] = {
+-        let entries = R::TABLE.0;
+-        let mut ids = [false; 256];
+-        let mut i = 0;
+-        while i < entries.len() {
+-            ids[entries[i].id as usize] = true;
+-            i += 1;
+-        }
+-        ids
+-    };
+-}
+-
+--- a/modules/src/services/task.rs
++++ b/modules/src/services/task.rs
+@@ -5 +5 @@
+-    task::{CreateError, Error, Finalize, Init, Lifecycle, Priority, Retirable, Status},
++    task::{Controller, CreateError, Error, Finalize, Init, Priority, Retirable, Status},
+@@ -11,2 +11,2 @@
+-pub fn create<T: Status + Priority, E>(
+-    tasks: &mut impl Lifecycle<T>,
++pub fn create<T: Status + Priority, E, const N: usize>(
++    tasks: &mut Controller<T, N>,
+@@ -33,2 +33,2 @@
+-pub fn remove<T: Retirable>(
+-    tasks: &mut impl Lifecycle<T>,
++pub fn remove<T: Retirable, const N: usize>(
++    tasks: &mut Controller<T, N>,
+--- a/modules/src/syscall.rs
++++ b/modules/src/syscall.rs
+@@ -2,7 +2 @@
+-pub const FIRST_SERVICE: u8 = 16;
+-
+-/// Compile-time service membership. H distinguishes wire signatures.
+-/// Implementations must derive membership from the selected routes.
+-pub trait Catalog<H> {
+-    const IDS: [bool; 256];
+-}
++use crate::dispatcher::{Recipe, Routine, Scalar};
+@@ -31 +25 @@
+-pub struct Client<R, F, H = fn(u32) -> u32>(F, PhantomData<(R, H)>);
++pub struct Client<R, F, H = Scalar>(F, PhantomData<(R, H)>);
+@@ -33 +27 @@
+-impl<H, R: Catalog<H>, F: FnMut(u8, u32) -> u32> Client<R, F, H> {
++impl<H: 'static, R: Recipe<H>, F: FnMut(u8, u32) -> u32> Client<R, F, H> {
+@@ -37 +31 @@
+-            let _ = R::IDS;
++            let _ = R::TABLE;
+@@ -43 +37,3 @@
+-impl<H, R: Catalog<H>, F: FnMut(u8, u32) -> u32, const ID: u8> Call<ID> for Client<R, F, H> {
++impl<H: 'static, R: Recipe<H>, F: FnMut(u8, u32) -> u32, const ID: u8> Call<ID>
++    for Client<R, F, H>
++{
+@@ -45,6 +41 @@
+-        const {
+-            assert!(
+-                ID >= FIRST_SERVICE && R::IDS[ID as usize],
+-                "missing required service"
+-            )
+-        };
++        const { assert!(R::TABLE.find(ID).is_some(), "missing required service") };
+@@ -56 +47 @@
+-pub trait Provides<H, O: Operation> {}
++pub trait Provides<C, O: Operation> {}
+@@ -58,2 +49,6 @@
+-impl<H, O: Operation, R: Catalog<H> + Provides<H, O>, F: FnMut(u8, u32) -> u32> Invoke<O>
+-    for Client<R, F, H>
++impl<
++        C: 'static,
++        O: Operation,
++        R: Recipe<Routine<C>> + Provides<C, O>,
++        F: FnMut(u8, u32) -> u32,
++    > Invoke<O> for Client<R, F, Routine<C>>
+@@ -62,6 +57 @@
+-        const {
+-            assert!(
+-                O::ID >= FIRST_SERVICE && R::IDS[O::ID as usize],
+-                "missing typed service"
+-            )
+-        }
++        const { assert!(R::TABLE.find(O::ID).is_some(), "missing typed service") }
+--- a/modules/src/task/controller.rs
++++ b/modules/src/task/controller.rs
+@@ -115,39 +114,0 @@
+-
+-/// Publish only ready records after admission. Rejection must not publish;
+-/// once admitted, commit cannot fail. Withdraw before finalizing a non-running
+-/// record exactly once. A rejected withdrawal must retain the record.
+-pub trait Lifecycle<T: Status> {
+-    fn create<E>(
+-        &mut self,
+-        build: impl FnOnce(usize) -> Result<T, E>,
+-        admit: impl FnOnce(usize, &T) -> bool,
+-    ) -> Result<usize, CreateError<E>>;
+-    fn retire(
+-        &mut self,
+-        slot: usize,
+-        withdraw: impl FnOnce(usize, &T) -> bool,
+-        finish: impl Finalize<T>,
+-    ) -> Result<(), Error>
+-    where
+-        T: Retirable;
+-}
+-impl<T: Status, const N: usize> Lifecycle<T> for Controller<T, N> {
+-    fn create<E>(
+-        &mut self,
+-        build: impl FnOnce(usize) -> Result<T, E>,
+-        admit: impl FnOnce(usize, &T) -> bool,
+-    ) -> Result<usize, CreateError<E>> {
+-        self.create(build, admit)
+-    }
+-    fn retire(
+-        &mut self,
+-        slot: usize,
+-        withdraw: impl FnOnce(usize, &T) -> bool,
+-        finish: impl Finalize<T>,
+-    ) -> Result<(), Error>
+-    where
+-        T: Retirable,
+-    {
+-        self.retire(slot, withdraw, finish)
+-    }
+-}
+--- a/modules/src/task/mod.rs
++++ b/modules/src/task/mod.rs
+@@ -6 +6 @@
+-pub use controller::{Controller, CreateError, Error, Lifecycle, Retirable};
++pub use controller::{Controller, CreateError, Error, Retirable};

@@ -11,7 +11,7 @@
 ### 工程入口与设计取舍
 
 1. **让 Cargo 从空的依赖图开始。** 根 [Cargo.toml](../../Cargo.toml) 改为虚拟工作区，去掉根 package 后旧 `src/lib.rs`、根 tests 和 examples 不再被 Cargo 自动发现。唯一依赖是 `tt-smoke → tt-modules`。旧源码保留作逐项迁移材料。依赖旧根包的历史应用请在 N30 独立检出构建。P2 再添加 foundation，不预建没有实现的 crate。
-2. **把 N30 Gateway 的长度约定移到调用边界。** N30 的 `Gateway::handle` 接收 32 和 64 字节的数组，调用方检查返回长度。新 [Process<IN, OUT>](../../modules/src/services.rs) 保留该接口形状，用常量参数表达容量，去掉角色名。`invoke` 仅返回输出借用中的有效前缀，调用者无需重复切片检查。它不能防止提供者写错内容。只接受同步处理，不在 P1 引入通道、生命周期框架或全局注册表。
+2. **把 N30 Gateway 的长度约定移到调用边界。** N30 的 `Gateway::handle` 接收 32 和 64 字节的数组，调用方检查返回长度。新 [Process<IN, OUT>](../../modules/src/services/mod.rs) 保留该接口形状，用常量参数表达容量，去掉角色名。`invoke` 仅返回输出借用中的有效前缀，调用者无需重复切片检查。它不能防止提供者写错内容。只接受同步处理，不在 P1 引入通道、生命周期框架或全局注册表。
 3. **用一个字节排除硬编码。** [smoke](../../systems/smoke/src/lib.rs) 选择 `Process<1,1>`。回显实现和故意报告长度 2 的实现共用同一调用点。这个例子验证静态接线和越界长度拒绝，不计入完整 Module 替换。
 4. **用两种独立检查验证隔离。** `cargo metadata` 能发现新增包和依赖边，但看不出 `include!` 或相对路径读取旧源码。将两份根文件、两份包清单和三个 Rust 源文件复制到临时目录，使用新的 target、禁用增量、离线冻结构建，检验这七个文件足够。核验脚本在实验目录，Cargo 不调用 Python。
 5. **避免抽象层堆叠。** [覆盖清单](coverage.csv) 顺序对应方案 §3.3 与 §7.4，列出最小接口、可换构件、需要公开的构建块、所有者、底座原语、正反例与裁剪对象。P4 先处理控制器固定的任务外形，P6 再处理具体分配器耦合。P2 和 P7 共用真实切换路径，禁止为三个跨层 Module 复制机器帧。
@@ -102,7 +102,7 @@ node experiments/p2/check.mjs ../tinkertoy-rs-open/target
 
 |位置|职责及变化范围|
 |---|---|
-|[modules/src/services.rs](../../modules/src/services.rs)|沿用 N30 `src/interfaces/ports.rs` 的窄端口方式。`Call<ID>` 表示应用需要的服务，`Service::handle` 表示提供者的单次标量操作。保留 P1 的同步缓冲接口，避免把设备对象传给应用|
+|[modules/src/services/mod.rs](../../modules/src/services/mod.rs)|沿用 N30 `src/interfaces/ports.rs` 的窄端口方式。`Call<ID>` 表示应用需要的服务，`Service::handle` 表示提供者的单次标量操作。保留 P1 的同步缓冲接口，避免把设备对象传给应用|
 |[固定客户端](../../experiments/p3/downstream/src/client.rs)|只接收 `impl Call<32>`，发出 `0x1234`，不知道由谁实现。它是模板内的一个源码模块，尚无独立 crate 隔离|
 |[下游配方](../../experiments/p3/downstream/src/lib.rs)|仿照 N30 `systems/common/assembly.rs` 和 `components/composition` 的静态绑定，将具体提供者写在 `Recipe::TABLE`。替换只修改这一项及新增的提供者实现。框架、应用客户端、底座均不变|
 |[下游启动](../../experiments/p3/downstream/src/main.rs)|唯一的 `install!` 注入 `Driver`。同一个 `Field` 类型用于构造请求端和接收端。P2 的 `Policy/Trap/Action`、保存和恢复代码不改。独立工程用自己的 Cargo.toml 和锁文件|
@@ -249,8 +249,8 @@ python -B experiments/p6/check.py
 ### 从调用端到返回现场
 
 1. **调用端**　[类型化等待与通知](../../modules/src/services/notification.rs)只要求相应编号的 Call。WAIT 为 17，NOTIFY 为 16，参数是一个 u8 标签。成功值分别为 0x7100 或 0x8200 与标签的按位或。u32::MAX 是本配方拒绝码，P3 的通用标量服务仍可返回这个数。启动系统分别经 Device::call 和 invoke 进入同一机器 ABI。
-2. **组装与映射**　[复用 P3 的静态表](../../composition/src/lib.rs)，将表项的函数类型参数化，保留默认标量签名。需要调度的系统改用 Routine<C>，表只存函数，状态由系统持有。常量表统一检查保留号和重复号，客户端实例化时检查缺项。直接匹配的实现须自行维护映射一致性。
-3. **分派**　[dispatch_with](../../composition/src/dispatch.rs)接收已解码的 Request。调用者来自 Context.current，不从参数猜测。一次映射选中一个例程或就地拒绝，前后动作各执行一次。钩子只观察值副本，不能借此改写恢复地址。无钩子时传单元类型。没有引入第二份就绪位图。
+2. **组装与映射**　[复用 P3 的静态表](../../modules/src/dispatcher.rs)，将表项的函数类型参数化，保留默认标量签名。需要调度的系统改用 Routine<C>，表只存函数，状态由系统持有。常量表统一检查保留号和重复号，客户端实例化时检查缺项。直接匹配的实现须自行维护映射一致性。
+3. **分派**　[dispatch_with](../../modules/src/dispatcher.rs)接收已解码的 Request。调用者来自 Context.current，不从参数猜测。一次映射选中一个例程或就地拒绝，前后动作各执行一次。钩子只观察值副本，不能借此改写恢复地址。无钩子时传单元类型。没有引入第二份就绪位图。
 4. **例程**　等待要求 Handle<Block>，唤醒要求 Handle<Wake>。P5 Multi 持有唯一调度状态，Pair 另存一个待确认标签。只允许 0 号等待、1 号通知。阻塞前先确认对端就绪，调度成功后才更新标签。错误标签不消耗等待项。等待例程立即返回调度决定，原任务在被唤醒后才读到应答。该方案适用于可在挂起前确定结果的通知，不能直接传回未来才到达的数据。
 5. **机器动作**　[双任务系统](../../systems/smoke/src/p7.rs)把决定转换为 Action::Run，核对入口和出口的当前槽。底座在选择目标后仍向原调用者的 sp 写回，再恢复所选槽。返回值与恢复目标分开传递，构件不持有可写帧。底座没有代码改动，未新增 unsafe 或堆分配。
 
@@ -266,7 +266,7 @@ python -B experiments/p6/check.py
 
 ### 验证与结果
 
-- [主机对照](../../composition/tests/dispatch.rs)固定调用脚本，分别换完整调用端和 WAIT 编解码。固定例程和调度器，换直接分派和表分派，再单换映射函数。十个请求逐项核对调用者、结果、下一槽、对端状态和钩子顺序。固定通用分派函数及编号，换整组例程后再单换接收例程，两轮有效等待、完成各两次，拒绝路径不多计。
+- [主机对照](../../modules/tests/dispatcher.rs)固定调用脚本，分别换完整调用端和 WAIT 编解码。固定例程和调度器，换直接分派和表分派，再单换映射函数。十个请求逐项核对调用者、结果、下一槽、对端状态和钩子顺序。固定通用分派函数及编号，换整组例程后再单换接收例程，两轮有效等待、完成各两次，拒绝路径不多计。
 - [外部工程](../../experiments/p7/external.json)复用 P3 临时工程，原标量提供者及两端构建通过。新增缺服务、保留号、重复号三项 E0080，以及缺 Wake 的 E0277。静态检查不能证明任意函数的行为符合其编号。
 - [两端回执](../../experiments/p7/results.json)记录 ARM QEMU 和 IA-32 v86 的 UART 和 ELF 哈希。两个目标均完成 0 → 1 → 0 → 1 → 0。先拒绝越权、超宽参数、未知号 255 和不匹配通知，再观察主任务 ACK3、工作任务 ACK3、主任务 ACK9。两种 ACK3 的原始值不同，可发现写错帧。最后一次工作任务的返回未恢复，未计入已观察应答。
 - [仅计时配方](../../systems/smoke/src/clock.rs)只绑定 18 号读时钟，关闭 RX。两端都拒绝 16 和 17，并观察到真实定时中断推进计数。对照镜像含两个输出标记及 Pair、Multi、worker 符号片段，计时镜像均缺失。此为路径裁剪抽查，共用串口诊断仍在。最终二进制全面裁剪留待 P9–P10。
@@ -345,7 +345,7 @@ python -B experiments/p8/audit.py
 
 ### 迁移与取舍
 
-- **保留业务入口，移动依赖边界。** N30 的 [Monitor](../../apps/monitor/src/lib.rs)、[Actuator](../../apps/actuator/src/lib.rs)、[Gateway](../../apps/gateway/src/lib.rs) 仅改变导入来源。抽取 N30 的 `src/system/app.rs` 和 `src/services/wire.rs` 中灌溉专用的端口、消息、阈值、阀门状态和有界协议转换，放入 [apps/protocol](../../apps/protocol/src/lib.rs)。保留固定缓冲格式化，省去可选通用格式化路径。框架不引入灌溉业务。三个二进制共用一个 Cargo 包，包依赖图可见三个应用，单个配方只调用选定的应用。不能用 Cargo 依赖图单独证明最终裁剪。
+- **保留业务入口，移动依赖边界。** N30 的 [Monitor](../../apps/monitor/src/lib.rs)、[Actuator](../../apps/actuator/src/lib.rs)、[Gateway](../../apps/gateway/src/lib.rs) 仅改变导入来源。抽取 N30 的 `src/system/app.rs` 和 `src/services/wire.rs` 中灌溉专用的端口、消息、阈值、阀门状态和有界协议转换，放入 当时的 [apps/protocol](https://github.com/le-monde-bleu/tinkertoy-rs/blob/eebf551c9f4f742e8132283ae5c9a2623d1b7445/apps/protocol/src/lib.rs)。保留固定缓冲格式化，省去可选通用格式化路径。框架不引入灌溉业务。三个二进制共用一个 Cargo 包，包依赖图可见三个应用，单个配方只调用选定的应用。不能用 Cargo 依赖图单独证明最终裁剪。
 - **事件模型复用 P8。** N30 `systems/common/events.rs` 的业务操作通过 [事件端口](../../systems/irrigation/src/event_port.rs)适配。Monitor 固定采样槽号，更换其处理器改变阈值方向，通知嵌套期间不再启动同一轮采样。Actuator 协作式完成，优先运行已排队后继。无后继时继续读取同一 IRQ 留下的命令，若产生新事件就用 Return(Some) 复用离开帧，避免为空闲入口反复压栈。
 - **接收状态与现场分离。** N30 Workers 同时记录栈位置和接收进度。[Readers](../../systems/irrigation/src/lib.rs)只留逻辑任务号、固定缓冲区与进度，使用 P5 Multi 和 Fifo，底座独占保存栈指针。队首决定唯一写入行，满帧先出等待队列再唤醒。无等待者时不取下一字节。若当前是空闲任务则立即让出，转换线程间采用协作调度。三个转换入口共用同一函数。
 - **分派按需要绑定。** 事件系统直接匹配，Gateway 复用 P7 的 Client、常量表和 dispatch_with。16、17 的成功操作可以继续排空接收数据，18 直接返回原始字，零值和全 1 都是合法负载。完成字节视图不会跨中断借出。三个镜像均无全局堆、新增 unsafe 或底座改动。
@@ -372,7 +372,7 @@ python -B experiments/p8/audit.py
 起点 `48a3d412`。原版 [Dispatcher](https://github.com/0xTinkertoy/Execution/blob/22df9e9ab55ab9e7d325504b614452e038280908/Sources/Execution/Common/Dispatcher.hpp#L91-L142) 把任务、标识、映射、切换和注入点作为模板参数。Gateway 的 ThreadDispatcher 和 Moisture 的 EventDispatcher 选择不同任务和切换器。这里复用“决策可组合”的思路，保持机器帧和实际切换由可信底座配套掌握。
 
 - **只存运行时需要的值。** [Config、Startup、Policy](../../foundation/common/lib.rs) 分别表达静态几何与 IRQ、启动接线、运行决策。Machine 只存 P::State、父帧和保存槽。Clock 选 Counter，其他配方可沿用 Self。删除 DIRECT、CUSTOM、Inbox、Console、System、pass 和默认不可达的第二分派入口。旧外部配方需迁移，八个现用配方均已更新。单槽系统可省略 worker，多槽系统需要正确提供该入口。
-- **在 ABI 边界转换一次。** [Mapper](../../composition/src/dispatch.rs) 默认仍取 u8，也可选实现 TryFrom<u8> 的键。时钟用 ReadTime，客户声明和实际路由共享 Clock::TABLE。Gateway 保留表，Monitor 和 Actuator 直接匹配。没有增加二次分派循环、堆或运行时注册表。线程自查从硬编码的 7 改到该系统的 25，ARM 删除 2、6、7 的免参数解码分支。
+- **在 ABI 边界转换一次。** [Mapper](../../modules/src/dispatcher.rs) 默认仍取 u8，也可选实现 TryFrom<u8> 的键。时钟用 ReadTime，客户声明和实际路由共享 Clock::TABLE。Gateway 保留表，Monitor 和 Actuator 直接匹配。没有增加二次分派循环、堆或运行时注册表。线程自查从硬编码的 7 改到该系统的 25，ARM 删除 2、6、7 的免参数解码分支。
 - **用相对位置验证栈。** 移除 Context.sp。九线程由任务声明独立推导各栈相对起点，与底座报告的窗口逐次对照，继续检查帧偏移、抢占恢复和栈哨兵。原先从首帧推算并保存绝对基址的 Option 随之删除。启动问候基址保留以兼容 P9。机器还负责槽和父帧约束，模型选择、优先级和服务语义留在系统层。
 - **优化过程。** 第一版运行时累加前序栈尺寸，九线程 ARM / IA-32 镜像较 P9 多 52 / 184 B。仅换布尔断言仍多 36 / 124 B。改用 const 起点表后降到 8688 / 11421 B，再迁移槽查询并清理 ARM 解码后为 8536 / 11409 B。中间值只作调试记录，正式对照见[实验记录](../../experiments/p95/README.md)。不把编译器布局变化归因于某条指令。
 - **结论。** 框架 Rust 净减 127 行，配方增加 46 行，两者共减 81 行。分支代理共减 27。31 项宿主、9 项定向 Miri、两端 18 条轨迹通过。保留单核固定槽、共享栈嵌套限单槽、标量服务 ABI 和固定动作集。P10 仍需完成仓库外替换与最终裁剪验收。
@@ -425,3 +425,58 @@ P10 已推送 c8ce7c15。保留 A，后续沿用 [本轮差量](../../experiment
 2. 借鉴原版 ThreadScheduler 的 idle 后备。四个机器帧照常建立，只把三个读者接入协作 FIFO。用空结果映射槽 0，去除为 idle 模拟的第二优先级。复用永久工作任务的 Vacant 表达是否已启动，避免复制一份生命周期状态。独立换成 Linked 单级就绪存储仍通过。字累积增加 24 B，直接映射只减 20 B 且重复路由，均放弃。
 3. 将帧和 FIFO 空值改在编译期构造。ARM 启动峰值依次 400 → 352 → 344 → 224 → 104 B。boot 的临时复制消失，可信机器底座源码和接口未动。运行内核 160 → 120 B，联合活动 1040 → 984 B。保留四槽和栈预留。服务异常仍有 103 次。
 4. ARM Flash 5976 → 3884 B，非栈静态 RAM 272 → 232 B，IA 文件量 8221 → 5884 B。核心和系统接线合计净增 4 行，函数、分支、循环、短路数量不变。两端各十次 Gateway 运行通过，宿主 34 项、Miri 角色 4 项、P9.6 两端构造约束均通过。未重测无关应用。运行内核峰值仍高于修正 C++ 的 84 B，后续不以联合峰值替代单项比较。
+
+## P10.6　构件可组合性
+
+对照 [P10.5 eebf551c](https://github.com/le-monde-bleu/tinkertoy-rs/commit/eebf551c9f4f742e8132283ae5c9a2623d1b7445)。[下游实验、资源表和复现步骤](../../experiments/p106/README.md) · [台账 J1–J5](INVARIANTS.md)。
+
+1. **从原版选择组合点。** [线程例程 261–391 行](https://github.com/0xTinkertoy/Execution/blob/22df9e9ab55ab9e7d325504b614452e038280908/Sources/Execution/SimpleThreadBased/KernelServiceRoutines.hpp#L261-L391) 把参数提取、初始化和接纳拆开。P10.5 已有静态表、逻辑控制器与调度事件。缺口在于每个系统都要手写参数和回复转换、成功发布条件以及属性转发。用两个可独立调用的[任务服务函数](../../modules/src/services/task.rs)复用已有代码。无需再引入通用建造者对象、参数游标或运行时服务容器。
+2. **把同一条声明用于调用端和提供端。** [操作类型](../../modules/src/syscall.rs)携带参数、服务号与关联回复。应用可以只接受 `impl Invoke<Admit>`。[组装宏](../../composition/src/lib.rs)为同一列表产生静态表与 `Provides<C, O>`。仅按编号检查会误接同号异型操作。仅按操作类型绑定，则同一配方为多种状态提供路由时会串用能力。两种错误均有拒编用例。业务状态由处理器显式借用。完整字服务保留原接口，避免拿 Gateway 的有效字值充当错误。
+3. **去掉重复工作。** 初版在表查找后又核对服务号，适配器接受函数指针。将已选定操作的调用者和参数字交给泛型 FnOnce 适配器，保留动态解码和分派前的保留号检查。探索配对的 ARM / IA-32 增量为 68 / 80 B，定稿降到 28 / 64 B。只保留定稿的完整证据，未将联合变化归因于某一条指令。
+4. **组合 TCB 而不复制状态。** [With](../../modules/src/task/with.rs) 在基础记录之外持有附加属性，按已有能力转发。嵌套结构本身给出终结顺序。按字段声明顺序丢弃时也先释放外层属性。创建前的失败由所拥有资源的 Drop 回滚，只有成功撤销才显式终结。返回的槽号与调度选择含义不同，例程分别交给业务和系统。使用真实有限内存池验证故障后的容量恢复。主机用非 Copy 嵌套属性，双端在一个永久机器任务内管理两个逻辑槽。
+5. **验证。** 宿主 39 项、定向 Miri 5 项、每个目标 1 正 13 负，均符合预期。两版各 6 个负载 × 2 平台，共 24 次配对运行，另采两条 ARM 栈轨迹。首轮重放器把服务负载归入需 UART 接收中断的一类。确认实际 12 次应用服务和 1 次写服务后，[重放器](../../tools/active_report.py)按 jobs 要求 SVC，驱动另查 13 次软件保存。旧负载规则不变。构建输入统一 LF，IA-32 根目录与 P10.5 等长，避免源码路径影响归因。
+6. **代价和边界。** 核心 2814 → 2951 行，分支 139 → 140，循环和短路不变。下游差异接线 92 → 67 行。任务服务 ARM Flash 3984 → 4012 B，IA-32 文件 5655 → 5719 B。机器状态均 148 B，ARM 运行内核、任务、联合活动分别为 128、128、256 B。五个未选功能的配方共十对分配节摘要相同。底座源码、依赖方向和栈配额未改。P11 仍需研究迟到操作和最后访问顺序，不能从这些测试推出任意第三方履约。
+
+## P10.7　Dispatcher 归库与职责审计
+
+[P10.7 逐项审计与复现](../../experiments/p107/README.md) · [安全不变量 J6–J8](INVARIANTS.md)
+
+1. **按运行职责检查十类 Module。** 配方作者选择映射、例程和通知策略，选定后查表、拦截保留号、校验调用、解码业务参数都属于可复用行为。除 Dispatcher 外，又找到系统调用客户端和已选例程适配器两个相同问题。把三者分别移入 [dispatcher.rs](../../modules/src/dispatcher.rs)、[syscall.rs](../../modules/src/syscall.rs)、[services/typed.rs](../../modules/src/services/typed.rs)。TCB 改为只引用调用能力。调度事件处理器、任务接纳与设备配方各有本地语义，未强行转移。底座没有变更。
+2. **接口随使用者，选择随配方。** Recipe 是静态表接口，Provides 描述按状态和操作区分的能力。把它们放在功能库，使 Client 在实例化时即可检查绑定，避免功能库反向引用组装库。表项字段保持私有，查找仅在库内可见。[组装库](../../composition/src/lib.rs)保留两个声明宏和旧路径的名称导出。旧名称和新名称指向同一类型，不引入转发实现。单独移动 dispatch_with 会把表和 Mapper 的实现拆到两个包，仍需回接类型和查询接口，故一并移动。
+3. **用物理缺包验证边界。** 原分派对照测试迁至 [modules/tests](../../modules/tests/dispatcher.rs)，直接键宏和混合配方仍在 composition 下验证。仓库外工程只复制 tt-modules、tt-startup 和 P7 入口，双端均完成主任务和工作任务通知。固定名义类型约束，复用原下游脚本验证兼容性。宿主 39 项、定向 Miri 8 项、每端 1 正 13 负、P3/P7 外部提供者及 8 个拒编检查通过。
+4. **控制基线漂移。** P10.6 未单独提交，先保存相对 eebf551c 的最小源码差量并校验原始摘要。发现 Windows Git 自动转换换行导致摘要失败，仅在应用差量时禁用该转换，不修改用户 Git 配置。比较相同目录中的两版加载节，IA-32 的行号常量和函数次序可能变化。首轮 6 组和最终含标量服务的 7 组分别留证。判据为行为、资源指标和正负裁剪证据，不要求所有地址相同。
+5. **结果。** 核心 2951 → 2964 行，其中组装库 175 → 41 行，系统接线 948 → 949 行。核心函数、trait、分支、循环、短路、unsafe 计数不变。7 组 × 2 平台的代码或加载量、加载内存、.bss、机器状态和栈预留均不变。ARM 类型化服务运行内核、任务、同时联合峰值仍为 128、128、256 B。两平台各用 5 种配置核对 6 条路径的选择性。未测 IA-32 运行栈，未扩展硬件权限或引入新的跨构件协议。
+
+## P10.8　服务目录和应用职责
+
+1. 将服务入口移入 [services/mod.rs](../../modules/src/services/mod.rs)，Rust 模块名与引用不变。P10.7 历史对照脚本在隔离工程恢复旧文件名和固定版本的应用源码，避免将前后版本混编。
+2. `Watch` 出现在 SensorPort 和 Monitor 的签名里，保留在协议库。原 `Watch::sample` 的调用者只判断是否触发，改为 [Monitor](../../apps/monitor/src/lib.rs) 私有布尔判断。消息编码仍由端口完成。[Actuator](../../apps/actuator/src/lib.rs) 拥有 Gate 的状态转换规则，系统 Driver 持有唯一实例。原协议库的 translate 与 Output 移到 [Gateway](../../apps/gateway/src/lib.rs)，外部统一通过 Gateway::handle 调用。旧业务符号不再从协议库导出。
+3. 阈值、阀门重复设置、输出过短的断言移到各应用，系统保留分片和端到端转换测试。[宿主 42 项](../../experiments/p108/host.txt)通过。执行 `cargo test --frozen --workspace --lib --tests`，使用 `P9_ONLY=arm,pc,p9,gateway,monitor,actuator` 运行 `node experiments/p9/check.mjs ../tinkertoy-rs-open/target`，输出保存到 [uart.json](../../experiments/p108/uart.json)。再执行 `python -B experiments/p108/check.py`。两平台六组业务字节和分片与 P10.7 一致。IA-32 Monitor、Actuator 的启动栈地址改变，已分别与新 ELF 核对。底座未改，本轮未复测完整历史矩阵。
+
+## P10.9　应用独立性、Constraints 与 N30 复用取舍
+
+P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入包含阀门和网关接口的协议库。以“只拷贝一个应用还能否使用”为验收条件，工作区由 9 包减到 8 包。
+
+- [Monitor](../../apps/monitor/src/lib.rs) 持有 Watch 和 SensorPort，[Actuator](../../apps/actuator/src/lib.rs) 定义 ValvePort 和 Gate。端口由需要能力的一方定义，系统用本地类型实现，应用不知道串口、调度器和启动方式。去掉三个只有一个实现的应用 trait 及 App 包装。换业务入口时直接改系统配方。
+- [灌溉帧](../../systems/irrigation/src/protocol.rs)仅由系统收发两端共享。[Gateway](../../apps/gateway/src/lib.rs) 自有的 32 B 请求格式与 8 B 灌溉帧分开。新增独立应用不必扩展这两种格式。`tt-irrigation` 仍是包含三份配方的系统包，构建该包可见三个应用依赖。
+- [同步服务](../../modules/src/services/mod.rs)的 `Process<IN, OUT>` 原来只有演示系统使用。改为 `invoke(input, output, run)`，通过 FnOnce 接收函数或闭包，输出长度从切片获取。演示系统和网关共用一次受检切片，成功直接交回借用前缀。旧调用者需改签名。没有新增分发表、注册流程或堆分配。
+- 保留分散的 Constraints。任务的 Compatible、调度事件的 Handle、调用的 Provides 约束不同使用点，服务号冲突由常量表检查。集中声明会重复描述相同关系。端口的业务行为和设备事件顺序仍需测试。
+- [审查和复现](../../experiments/p109/README.md)记录取舍。42 项主机测试、3 个仓库外应用、24+6 个约束用例、双平台启动与探针、6 组串口回放通过。按 P10.8 规则独立核验栈地址。核对 P10.7 重放输入的仓库源码哈希，没有重跑历史性能实验。本轮不涉及新的机器操作与异步所有权，未重复跑 Miri 或全量性能矩阵。
+
+## P10.10　任务服务与调用客户端的依赖边界
+
+- **先冻结再修改。** P10.9 是工作区快照，HEAD 仍为 P10.5。以 [24 文件摘要和同配方基线](../../experiments/p1010/before.json)及[反向补丁](../../experiments/p1010/before.patch)固定输入。也复核了 P10.7 旧重放路径的仓库源码摘要。
+- **只抽取两项行为。** [任务服务](../../modules/src/services/task.rs)不再知道 Controller 或容量 N。接纳和撤回都通过闭包把调度决策带回控制器，避免服务直接修改槽。保留原 Controller 的固有方法，由 trait 实现转发，代价是两段短签名。独立单槽实现验证接纳失败不发布、撤回失败保留、成功只终结一次。
+- **改变源码依赖方向。** [客户端](../../modules/src/syscall.rs)可单独编译。Dispatcher 依赖调用侧定义的 Catalog，使用 const 循环从原表生成 256 个布尔值，客户端只在常量上下文索引，不持有副本。H 区分签名，内置 H 仍含上下文类型。`typed_routes!` 同步生成 Provides，无第二份手填清单。手写 `Provides<C,O>` 需改成 `Provides<Routine<C>,O>`，显式指定任务服务泛型参数的调用者需去掉 N。
+- **代价。** [同口径结果](../../experiments/p1010/README.md)为 2962 → 3016 有效行，trait 34 → 36，函数计数 278 → 282。分支 140 不变，循环增加 1，短路增加 2，均在编译期检查路径。六个镜像的加载量、BSS、机器状态及栈预留均无增长。未测运行时延与活动栈，不据此宣称所有实现零成本。
+- **边界。** 未改动底座，未拆 crate。保留已有状态枚举、事件类型、协议类型和硬件配套关系。44 项主机测试、两平台约束回归、独立替换和裁剪检查见实验记录。类型系统不验证外部控制器的事务语义或自定义目录的诚实性。
+
+## P10.11　把启动宏展开的 unsafe 收回底座
+
+**动机。** P10.10 的上层已经使用 `forbid(unsafe_code)`，但外部宏展开仍引入两个 unsafe 函数、两个 unsafe 块及导出属性。按展开后的 crate 归类会把系统二进制和依赖一同计入 TCB。工作区尚未单独提交 P10.10，本次用[反向补丁](../../experiments/p1011/before.patch)恢复其底座，并核对 P10.10 的 24 个核心输入摘要。
+
+**设计。** [安装宏](../../foundation/common/port.rs)保留旧调用形式，`#[used]` 保证编译器生成所选绑定。安全函数 bind 仅发出汇编指令段声明，`sym` 连接具体化的私有初始化和异常处理函数，`const` 提供布局。汇编传入状态与栈的基址，上层没有原始地址或导出符号权限。避免按 Rust 私有符号名查找入口，也没有函数指针注册表。Rust 1.82 不支持最初尝试的关联常量引用静态存储，最终用 ELF 节分配避免引入额外共享可变对象和 Sync 承诺。
+
+**取舍。** 首版显式保留全部 Frames，使 Clock 的状态由 4 B 增至 12 B。修正后按 `N > 1` 在类型中选择零或一个持久 Frames 表，单槽使用当前已检查的 SP，嵌套仍保存 Parents。底座再次常量校验维度。IA-32 栈区放在 BSS 头部以消除新对齐孔洞。外部无法再命名隐藏的 Machine、Arena 或调用原来的两个 unsafe 方法。新方案依赖 LLVM 集成汇编器、符号保留和当前链接脚本。升级工具链须重新验证。
+
+**证据。** [对照报告](../../experiments/p1011/README.md)记录 44 项主机测试、5 项底座 Miri、30 项约束、6 项入口拒绝、18 组机器运行和两端下游替换、裁剪。核心 3016 → 3037 行。六个应用镜像仅按保守 crate 闭包估计的可信 Rust LCS 由 134–170 降至 57–71 行。Gateway 加载量增加 12/80 B。变化主要来自信任分类，不代表实际删除同等数量的不安全操作。未验证所有可能的安全调用序列。

@@ -36,12 +36,17 @@ switch:
     bne 2f
     ldr r0, =0x20002000
     msr msp, r0
-    bl boot
+    ldr r0, =tt_state
+    ldr r1, =tt_stacks
+    bl tt_boot
     b 3f
 2:  mrs r0, psp
     stmdb r0!, {r4-r11}
-    mrs r1, ipsr
-    bl handle
+    mov r2, r0
+    mrs r3, ipsr
+    ldr r0, =tt_state
+    ldr r1, =tt_stacks
+    bl tt_trap
 3:  ldmia r0!, {r4-r11}
     msr psp, r0
     ldr lr, =0xfffffffd

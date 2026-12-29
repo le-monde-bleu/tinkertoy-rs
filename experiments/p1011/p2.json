@@ -1,0 +1,65 @@
+{
+  "rustc": "rustc 1.82.0 (f6e511eec 2024-10-15)",
+  "node": "v26.13.1",
+  "edges": {
+    "demo-actuator": [],
+    "demo-gateway": [],
+    "demo-monitor": [],
+    "tt-composition": [
+      "tt-modules"
+    ],
+    "tt-irrigation": [
+      "demo-actuator",
+      "demo-gateway",
+      "demo-monitor",
+      "tt-composition",
+      "tt-modules",
+      "tt-startup"
+    ],
+    "tt-modules": [],
+    "tt-smoke": [
+      "tt-composition",
+      "tt-modules",
+      "tt-startup"
+    ],
+    "tt-startup": []
+  },
+  "tests": [
+    "different_providers_share_one_checked_boundary",
+    "dispatcher::tests::rejects_unknown_numbers_without_reserving_a_result_value",
+    "gate_reports_only_transitions",
+    "rejects_short_output",
+    "strict_thresholds",
+    "tests::checked_handoff",
+    "tests::geometry",
+    "tests::nesting",
+    "tests::rejects_invalid_windows_and_payload_overflow",
+    "tests::reuse"
+  ],
+  "results": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "mode": "probe",
+      "output": "P2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+      "sha256": "666b15f9f715b3b14d21bbc5fd9d36f48ad64121c477cbbd1d6fde95d1b423e4"
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "mode": "probe",
+      "output": "P2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+      "sha256": "072030e636225990fc8f73c26dfe60bbfa290d99f4576358322f66dac8742873"
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "mode": "boot",
+      "output": "P2 BOOT\nP2 RETURN OK\n",
+      "sha256": "6814ae1747ef754af3663d5af10ce93284bd6fe3ad4d1a126ed3d17f33e42ede"
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "mode": "boot",
+      "output": "P2 BOOT\nP2 RETURN OK\n",
+      "sha256": "d1402da832b658cd726ef38a5667a3471062bb8d0f582aa7aea4d8bc096681bc"
+    }
+  ]
+}
