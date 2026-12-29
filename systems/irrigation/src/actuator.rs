@@ -4,10 +4,11 @@
 mod event_port;
 use demo_actuator::{Gate, ValvePort};
 use event_port::*;
+use tt_composition::machine::{activation, Routes};
 use tt_irrigation::protocol::*;
 use tt_irrigation::Input;
 use tt_modules::execution::{Events, Registry};
-use tt_startup::{Action, Context, Policy, Trap};
+use tt_startup::{Action, Context};
 tt_composition::service_ids! {
     enum Op { Post = 17, Done = 18, Level = 19, Open = 22, Close = 23 }
 }
@@ -50,8 +51,8 @@ impl Driver {
         while let Some((k, x)) = self.input.next(read) {
             match k {
                 WATER => self.level = x,
-                DRY => return post(self.events.post(1)),
-                WET => return post(self.events.post(3)),
+                DRY => return activation(0, self.events.post(1)),
+                WET => return activation(0, self.events.post(3)),
                 _ => {}
             }
         }
@@ -66,18 +67,17 @@ impl Driver {
         }
     }
 }
-impl Policy for Driver {
-    fn handle(&mut self, c: Context, t: Trap, v: u32) -> Action {
+impl Routes for Driver {
+    type Key = Op;
+    fn receive(&mut self, c: Context) -> Action {
+        self.drain(c.read)
+    }
+    fn service(&mut self, c: Context, op: Op, v: u32) -> Action {
         use Op::*;
         let active = self.events.current();
-        let id = match t {
-            Trap::Receive => return self.drain(c.read),
-            Trap::Tick => return Action::Run(0, u32::MAX),
-            Trap::Service(id) => id,
-        };
-        match Op::try_from(id) {
-            Ok(Post) if active == 1 && v == 2 => post(self.events.post(2)),
-            Ok(Done) if active != 0 => {
+        match op {
+            Post if active == 1 && v == 2 => activation(0, self.events.post(2)),
+            Done if active != 0 => {
                 let mut sibling = self.events.complete().unwrap();
                 // A single IRQ may represent several frames. Reuse the departing frame.
                 if sibling.is_none() {
@@ -87,10 +87,10 @@ impl Policy for Driver {
                 }
                 Action::Return(sibling)
             }
-            Ok(Level) if active == 1 => Action::Run(0, self.level),
-            Ok(Open) if active == 1 => Action::Run(0, self.gate.set(true) as u32),
-            Ok(Close) if active == 3 => Action::Run(0, self.gate.set(false) as u32),
-            Ok(Post | Done | Level | Open | Close) | Err(()) => Action::Run(0, u32::MAX),
+            Level if active == 1 => Action::Run(0, self.level),
+            Open if active == 1 => Action::Run(0, self.gate.set(true) as u32),
+            Close if active == 3 => Action::Run(0, self.gate.set(false) as u32),
+            Post | Done | Level | Open | Close => Action::Run(0, u32::MAX),
         }
     }
 }

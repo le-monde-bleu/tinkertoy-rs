@@ -4,10 +4,11 @@
 mod event_port;
 use demo_monitor::{SensorPort, Watch};
 use event_port::*;
+use tt_composition::machine::{activation, Routes};
 use tt_irrigation::protocol::*;
 use tt_irrigation::Input;
 use tt_modules::execution::{Events, Registry};
-use tt_startup::{Action, Context, Policy, Trap};
+use tt_startup::{Action, Context};
 tt_composition::service_ids! {
     enum Op { Bind = 16, Post = 17, Done = 18, Level = 19 }
 }
@@ -52,41 +53,43 @@ impl Driver {
         }
     }
 }
-impl Policy for Driver {
-    fn handle(&mut self, c: Context, t: Trap, v: u32) -> Action {
-        use Op::*;
-        let active = self.events.current();
-        match t {
-            Trap::Receive => {
-                while let Some((k, x)) = self.input.next(c.read) {
-                    if k == MOISTURE {
-                        self.level = x
-                    }
-                }
+impl Routes for Driver {
+    type Key = Op;
+    fn receive(&mut self, c: Context) -> Action {
+        while let Some((k, x)) = self.input.next(c.read) {
+            if k == MOISTURE {
+                self.level = x
             }
-            Trap::Tick => {
-                self.ticks += 1;
-                if self.ticks == if cfg!(target_arch = "arm") { 5000 } else { 10 } {
-                    self.ticks = 0;
-                    if active == 0 {
-                        return post(self.events.post(1));
-                    }
-                }
-            }
-            Trap::Service(id) => match Op::try_from(id) {
-                Ok(Bind) if matches!((active, v), (2, 4) | (3, 1)) => self
-                    .events
-                    .bind(1, Some(if v == 1 { read } else { other }))
-                    .unwrap(),
-                Ok(Post) if active == 1 && matches!(v, 2 | 3) => {
-                    return post(self.events.post(v as usize))
-                }
-                Ok(Done) if active != 0 => return Action::Return(self.events.complete().unwrap()),
-                Ok(Level) if active == 1 => return Action::Run(0, self.level),
-                Ok(Bind | Post | Done | Level) | Err(()) => return Action::Run(0, u32::MAX),
-            },
         }
         Action::Run(0, 0)
+    }
+    fn tick(&mut self, _: Context) -> Action {
+        self.ticks += 1;
+        if self.ticks == if cfg!(target_arch = "arm") { 5000 } else { 10 } {
+            self.ticks = 0;
+            if self.events.current() == 0 {
+                return activation(0, self.events.post(1));
+            }
+        }
+        Action::Run(0, 0)
+    }
+    fn service(&mut self, _: Context, op: Op, v: u32) -> Action {
+        use Op::*;
+        let active = self.events.current();
+        match op {
+            Bind if matches!((active, v), (2, 4) | (3, 1)) => {
+                self.events
+                    .bind(1, Some(if v == 1 { read } else { other }))
+                    .unwrap();
+                Action::Run(0, 0)
+            }
+            Post if active == 1 && matches!(v, 2 | 3) => {
+                activation(0, self.events.post(v as usize))
+            }
+            Done if active != 0 => Action::Return(self.events.complete().unwrap()),
+            Level if active == 1 => Action::Run(0, self.level),
+            Bind | Post | Done | Level => Action::Run(0, u32::MAX),
+        }
     }
 }
 tt_startup::install!(crate::Driver);

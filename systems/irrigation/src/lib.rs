@@ -9,23 +9,10 @@ use tt_modules::scheduler::{
 };
 
 #[derive(Default)]
-pub struct Input {
-    buf: [u8; 8],
-    pos: usize,
-}
+pub struct Input(tt_modules::services::FrameReceiver<8>);
 impl Input {
-    pub fn next(&mut self, mut read: impl FnMut() -> Option<u8>) -> Option<(u16, u32)> {
-        while let Some(b) = read() {
-            self.buf[self.pos] = b;
-            self.pos += 1;
-            if self.pos == 8 {
-                self.pos = 0;
-                if let Some(m) = decode(self.buf) {
-                    return Some(m);
-                }
-            }
-        }
-        None
+    pub fn next(&mut self, read: impl FnMut() -> Option<u8>) -> Option<(u16, u32)> {
+        self.0.receive(read, |frame| decode(*frame))
     }
 }
 

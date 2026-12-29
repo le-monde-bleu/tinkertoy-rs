@@ -2,6 +2,9 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
+#[cfg(feature = "machine")]
+pub mod machine;
+
 // Re-export the original paths for existing recipes and hygienic macro expansion.
 pub use tt_modules::{
     dispatcher as dispatch,

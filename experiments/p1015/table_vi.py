@@ -117,19 +117,20 @@ def audit(folder, ranges, cpp):
 
 if not __debug__:
     raise SystemExit("enable assertions")
-result = {"categories": categories}
-for i, (role, name) in enumerate(
-    zip(["monitor", "actuator", "gateway"], ["Moisture", "Actuator", "Gateway"])
-):
-    entry = result[role] = dict(
-        paper=paper[i],
-        cpp=audit(ref / ("Kernel-" + name) / "Sources", cpp_ranges(i), True),
-        rust=audit(rust, rust_ranges(i), False),
+if __name__ == "__main__":
+    result = {"categories": categories}
+    for i, (role, name) in enumerate(
+        zip(["monitor", "actuator", "gateway"], ["Moisture", "Actuator", "Gateway"])
+    ):
+        entry = result[role] = dict(
+            paper=paper[i],
+            cpp=audit(ref / ("Kernel-" + name) / "Sources", cpp_ranges(i), True),
+            rust=audit(rust, rust_ranges(i), False),
+        )
+        for lang in ["cpp", "rust"]:
+            rows = entry[lang]["counts"]
+            print(role, lang, rows["substantive"], {k: sum(v) for k, v in rows.items()})
+        assert sum(entry["rust"]["counts"]["physical"]) == [107, 116, 134][i]
+    (base / "results/table-vi.json").write_text(
+        json.dumps(result, indent=2) + "\n", encoding="utf8", newline="\n"
     )
-    for lang in ["cpp", "rust"]:
-        rows = entry[lang]["counts"]
-        print(role, lang, rows["substantive"], {k: sum(v) for k, v in rows.items()})
-    assert sum(entry["rust"]["counts"]["physical"]) == [107, 116, 134][i]
-(base / "results/table-vi.json").write_text(
-    json.dumps(result, indent=2) + "\n", encoding="utf8", newline="\n"
-)

@@ -7,7 +7,7 @@ build = "../../foundation/link.rs"
 autobins = false
 
 [features]
-boot = ["dep:tt-startup"]
+boot = ["dep:tt-startup", "tt-composition/machine"]
 
 [dependencies]
 tt-composition = { path = "../../composition" }
