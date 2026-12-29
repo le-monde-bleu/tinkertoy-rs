@@ -1,0 +1,40 @@
+[package]
+name = "tt-irrigation"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+build = "../../foundation/link.rs"
+autobins = false
+
+[features]
+boot = ["dep:tt-startup"]
+
+[dependencies]
+tt-composition = { path = "../../composition" }
+tt-modules = { path = "../../modules" }
+tt-startup = { path = "../../foundation", optional = true }
+irrigation-protocol = { path = "../../apps/protocol" }
+demo-monitor = { path = "../../apps/monitor" }
+demo-actuator = { path = "../../apps/actuator" }
+demo-gateway = { path = "../../apps/gateway" }
+
+[[bin]]
+name = "monitor"
+path = "src/monitor.rs"
+test = false
+bench = false
+required-features = ["boot"]
+
+[[bin]]
+name = "actuator"
+path = "src/actuator.rs"
+test = false
+bench = false
+required-features = ["boot"]
+
+[[bin]]
+name = "gateway"
+path = "src/gateway.rs"
+test = false
+bench = false
+required-features = ["boot"]

@@ -1,6 +1,6 @@
 #![no_std]
 #![forbid(unsafe_code)]
-use tinkertoy_rs::app::{Monitor, SensorPort, Watch};
+use irrigation_protocol::{Monitor, SensorPort, Watch};
 pub struct App;
 impl Monitor for App {
     fn read(port: &mut impl SensorPort, watch: Watch) {

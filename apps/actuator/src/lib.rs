@@ -1,6 +1,6 @@
 #![no_std]
 #![forbid(unsafe_code)]
-use tinkertoy_rs::app::{Actuator, ValvePort};
+use irrigation_protocol::{Actuator, ValvePort};
 pub struct App;
 impl Actuator for App {
     fn open(p: &mut impl ValvePort) {

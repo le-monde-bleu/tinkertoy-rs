@@ -1,0 +1,88 @@
+{
+  "traces": {
+    "monitor": {
+      "images": 5,
+      "input_frames": 3,
+      "output_bytes": 40,
+      "normalized_sha256": "9f6fec9728d06e4d2ef7b1219740378b7301eb1e6239504c99389adcb8e93b41"
+    },
+    "actuator": {
+      "images": 5,
+      "input_frames": 21,
+      "output_bytes": 88,
+      "normalized_sha256": "5ffbb441c3b83b761c6ba7b11de9a2115f3c6f16b49d60826e5cb72ae9c07f16"
+    },
+    "gateway": {
+      "images": 5,
+      "input_frames": 9,
+      "output_bytes": 486,
+      "normalized_sha256": "e293957ac64db7a94260d9690bf9cf886c851fd603ae0cbbb8682a8176b728b8"
+    }
+  },
+  "elf_markers": {
+    "thumbv7m-none-eabi/monitor": {
+      "9execution27Events": true,
+      "9scheduler38Multi": false,
+      "6worker17h": false,
+      "HTTP/1.1": false
+    },
+    "i686-unknown-linux-gnu/monitor": {
+      "9execution27Events": true,
+      "9scheduler38Multi": false,
+      "6worker17h": false,
+      "HTTP/1.1": false
+    },
+    "thumbv7m-none-eabi/actuator": {
+      "9execution27Events": true,
+      "9scheduler38Multi": false,
+      "6worker17h": false,
+      "HTTP/1.1": false
+    },
+    "i686-unknown-linux-gnu/actuator": {
+      "9execution27Events": true,
+      "9scheduler38Multi": false,
+      "6worker17h": false,
+      "HTTP/1.1": false
+    },
+    "thumbv7m-none-eabi/gateway": {
+      "9execution27Events": false,
+      "9scheduler38Multi": true,
+      "6worker17h": true,
+      "HTTP/1.1": true
+    },
+    "i686-unknown-linux-gnu/gateway": {
+      "9execution27Events": false,
+      "9scheduler38Multi": true,
+      "6worker17h": true,
+      "HTTP/1.1": true
+    }
+  },
+  "historical_idle": {
+    "cpp-actuator-4": {
+      "original": true,
+      "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+      "cycles": 4,
+      "user": 720
+    },
+    "cpp-fixed-actuator-16": {
+      "original": false,
+      "sha256": "912d5aeaa9b6259a482903dcef7c8824efc0300862ba2ff45a0b39516bb15809",
+      "cycles": 16,
+      "user": 216
+    }
+  },
+  "historical_uart": {
+    "cpp-split": {
+      "empty-reentry": 3
+    },
+    "cpp-uart-split": {
+      "pass": 3
+    }
+  },
+  "patch_sha256_lf": {
+    "patch_uart": "5731f612177a2fbf4c48f5a1b41dce06ccd130181e6d8634f44eb6cb107650d7",
+    "patch_gateway": "203cd3dbc3fd41cd41a658496a24d7a1890f05a41bc2631a4515296906a21465",
+    "patch_idle": "705495cb8cabb0f51cac9c587e4768d6e31a73a0db5ac10ed4a73bf694c40f54",
+    "uart_rx.hpp": "21608d399a11d44a6bfebecfe898b38e33a2d5ae1f4bd406c8119fc26178b602"
+  }
+}
