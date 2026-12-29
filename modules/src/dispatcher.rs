@@ -120,6 +120,13 @@ impl<C, Id, F: Fn(Id) -> Option<Routine<C>>> Mapper<C, Id> for F {
     }
 }
 
+impl<C: 'static> Table<Routine<C>> {
+    /// Common case without hooks. Caller comes from the machine context.
+    pub fn dispatch_to(&self, state: &mut C, caller: usize, id: u8, value: u32) -> Decision {
+        dispatch_with(self, state, Request { caller, id, value }, &mut ())
+    }
+}
+
 /// Observe the proposed decision, never a mutable resume address.
 pub trait Injector {
     fn before(&mut self, _: Request) {}

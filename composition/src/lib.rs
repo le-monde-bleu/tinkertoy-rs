@@ -48,3 +48,15 @@ macro_rules! typed_routes {
         }
     };
 }
+
+/// Generate distinct event entries. Normal return runs the supplied diverging
+/// completion function. Registration, priorities and re-binding stay explicit.
+#[macro_export]
+macro_rules! handlers {
+    ($finish:path; $($name:ident => $body:expr;)+) => {$(
+        extern "C" fn $name() -> ! {
+            let (): () = $body;
+            $finish()
+        }
+    )+};
+}

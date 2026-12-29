@@ -4,7 +4,7 @@
 use tt_irrigation::{Readers, SLOTS};
 use tt_modules::services::invoke as process;
 use tt_modules::{
-    dispatcher::{dispatch_with, Binding, Decision, Recipe, Request, Routine, Table},
+    dispatcher::{Binding, Decision, Recipe, Request, Routine, Table},
     syscall::{Call, Client},
 };
 use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
@@ -84,16 +84,7 @@ impl Policy for Driver {
         assert!(id == self.tasks.current());
         match t {
             Trap::Service(number) => {
-                let d = dispatch_with(
-                    &Self::TABLE,
-                    &mut self.tasks,
-                    Request {
-                        caller: id,
-                        id: number,
-                        value: arg,
-                    },
-                    &mut (),
-                );
+                let d = Self::TABLE.dispatch_to(&mut self.tasks, id, number, arg);
                 if d.result != 0 || number == WORD {
                     return Action::Run(d.next, d.result);
                 }

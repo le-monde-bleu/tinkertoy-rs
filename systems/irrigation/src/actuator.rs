@@ -7,7 +7,7 @@ use event_port::*;
 use tt_irrigation::protocol::*;
 use tt_irrigation::Input;
 use tt_modules::execution::{Events, Registry};
-use tt_startup::{Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
+use tt_startup::{Action, Context, Policy, Trap};
 tt_composition::service_ids! {
     enum Op { Post = 17, Done = 18, Level = 19, Open = 22, Close = 23 }
 }
@@ -28,20 +28,17 @@ impl ValvePort for Port {
         emit(EMPTY)
     }
 }
-extern "C" fn open() -> ! {
-    demo_actuator::open(&mut Port);
-    finish()
+tt_composition::handlers! {
+    finish;
+    open => demo_actuator::open(&mut Port);
+    close => demo_actuator::close(&mut Port);
+    alert => demo_actuator::alert(&mut Port);
 }
-extern "C" fn close() -> ! {
-    demo_actuator::close(&mut Port);
-    finish()
-}
-extern "C" fn alert() -> ! {
-    demo_actuator::alert(&mut Port);
-    finish()
-}
+const HELLO: u16 = 1;
+const DEPTH: usize = 1;
+const TIMER: bool = false;
 struct Driver {
-    events: Events<Registry<4>, { Driver::DEPTH }, 3, false>,
+    events: Events<Registry<4>, DEPTH, 3, false>,
     input: Input,
     level: u32,
     gate: Gate,
@@ -60,22 +57,7 @@ impl Driver {
         }
         Action::Run(0, 0)
     }
-}
-impl Config<1> for Driver {
-    const RX: bool = true;
-    const TIMER: bool = false;
-    const DEPTH: usize = 1;
-    const STACKS: [usize; 1] = [DEFAULT];
-}
-impl Startup<1> for Driver {
-    type State = Self;
-    fn greet(base: u32, send: fn(&[u8])) {
-        send(&message(1, base))
-    }
-    fn main(_: Device) -> ! {
-        idle()
-    }
-    fn boot() -> Self {
+    fn new() -> Self {
         Self {
             events: Events::new(Registry([None, Some(open), Some(alert), Some(close)])),
             level: 1,
@@ -86,6 +68,7 @@ impl Startup<1> for Driver {
 }
 impl Policy for Driver {
     fn handle(&mut self, c: Context, t: Trap, v: u32) -> Action {
+        use Op::*;
         let active = self.events.current();
         let id = match t {
             Trap::Receive => return self.drain(c.read),
@@ -93,8 +76,8 @@ impl Policy for Driver {
             Trap::Service(id) => id,
         };
         match Op::try_from(id) {
-            Ok(Op::Post) if active == 1 && v == 2 => post(self.events.post(2)),
-            Ok(Op::Done) if active != 0 => {
+            Ok(Post) if active == 1 && v == 2 => post(self.events.post(2)),
+            Ok(Done) if active != 0 => {
                 let mut sibling = self.events.complete().unwrap();
                 // A single IRQ may represent several frames. Reuse the departing frame.
                 if sibling.is_none() {
@@ -104,12 +87,10 @@ impl Policy for Driver {
                 }
                 Action::Return(sibling)
             }
-            Ok(Op::Level) if active == 1 => Action::Run(0, self.level),
-            Ok(Op::Open) if active == 1 => Action::Run(0, self.gate.set(true) as u32),
-            Ok(Op::Close) if active == 3 => Action::Run(0, self.gate.set(false) as u32),
-            Ok(Op::Post | Op::Done | Op::Level | Op::Open | Op::Close) | Err(()) => {
-                Action::Run(0, u32::MAX)
-            }
+            Ok(Level) if active == 1 => Action::Run(0, self.level),
+            Ok(Open) if active == 1 => Action::Run(0, self.gate.set(true) as u32),
+            Ok(Close) if active == 3 => Action::Run(0, self.gate.set(false) as u32),
+            Ok(Post | Done | Level | Open | Close) | Err(()) => Action::Run(0, u32::MAX),
         }
     }
 }

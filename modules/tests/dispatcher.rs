@@ -255,3 +255,30 @@ fn typed_key_cannot_reinterpret_reserved_numbers() {
     }
     assert_eq!(count, 1);
 }
+
+#[test]
+fn plain_table_preserves_caller_payload_and_denials() {
+    const TABLE: Table<Routine<u32>> = Table::new(&[Binding::route(17, |hits, r| {
+        *hits += 1;
+        r.resume(r.caller + 1, r.value)
+    })]);
+    let mut hits = 0;
+    for id in 0..=255 {
+        for value in [0, u32::MAX] {
+            let r = Request {
+                caller: 3,
+                id,
+                value,
+            };
+            assert_eq!(
+                TABLE.dispatch_to(&mut hits, 3, id, value),
+                if id == 17 {
+                    r.resume(4, value)
+                } else {
+                    r.deny()
+                }
+            );
+        }
+    }
+    assert_eq!(hits, 2);
+}
