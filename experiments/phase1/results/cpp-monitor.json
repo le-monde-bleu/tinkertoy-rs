@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "source": "e89f372f45f3b7994fe4ab43ca5395e270fe52e26737541584ca9ba586865543",
+    "plugin": "cf15dbe0ebe22f636ce27aad713cb06f20dea6cc396555420ed04477acce9e8f",
+    "system": "cpp-uart-monitor.elf",
+    "role": "monitor",
+    "save": 1436,
+    "stacks": {
+      "0": [
+        536872184,
+        1024
+      ],
+      "irq": [
+        536871144,
+        1024
+      ]
+    },
+    "records": 184976,
+    "instructions": 896702,
+    "sha256": "c5de1806e2763f19e2331837c1ace180157b4379c747d426cb90e912b6f25dad"
+  },
+  "water": [
+    84,
+    320
+  ],
+  "active": {
+    "kernel": 84,
+    "user": 320,
+    "total": 404,
+    "joint": 404,
+    "concurrent_user": 320,
+    "raw_psp_sum": 288,
+    "raw_peaks": {
+      "0": 288
+    },
+    "peaks": {
+      "0": 320
+    },
+    "first": 786,
+    "exception_entries": {
+      "11": 64,
+      "22": 6,
+      "15": 15306
+    },
+    "saves": 15376,
+    "witness": {
+      "0": [
+        293827,
+        "0x5a0",
+        11,
+        32
+      ],
+      "irq": [
+        786,
+        "0x1d8",
+        0,
+        0
+      ],
+      "joint": [
+        293827,
+        "0x5a0",
+        11,
+        84,
+        {
+          "0": 320
+        }
+      ]
+    }
+  }
+}
