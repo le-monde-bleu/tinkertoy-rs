@@ -1,41 +1,13 @@
-[package]
-name = "tinkertoy-rs"
-version = "0.1.0"
+[workspace]
+resolver = "2"
+members = ["modules", "systems/smoke"]
+
+[workspace.package]
 edition = "2021"
-
-[features]
-default = ["public-api"]
-public-api = ["dep:tt-interfaces"]
-contracts = ["dep:tt-contracts"]
-transfer-probe = []
-fmt-http = []
-stack-exp = []
-print-probe = ["ram-vectors"]
-ram-vectors = []
-alloc = []
-clockless = []
-fifo-arm = ["clockless"]
-flat-arm = ["fifo-arm"]
-dynamic-arm = ["alloc"]
-retain-arm = ["dynamic-arm"]
-
-[dependencies]
-tt-interfaces = { path = "src/interfaces", optional = true }
-tt-contracts = { path = "src/contracts", optional = true }
-
-[lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(heap_buddy)', 'cfg(route_fixed)', 'cfg(route_replace)', 'cfg(route_test)', 'cfg(route_interaction)', 'cfg(app_monitor)', 'cfg(app_actuator)', 'cfg(app_gateway)', 'cfg(app_sampler)', 'cfg(app_thermal)', 'cfg(app_edge)'] }
+rust-version = "1.82"
 
 [profile.release]
-opt-level = 's'
+opt-level = "s"
 lto = true
 codegen-units = 1
-panic = 'abort'
-
-[[example]]
-name = "controller"
-path = "platforms/arm/controller.rs"
-
-[[example]]
-name = "monitor"
-path = "apps/reference/demo.rs"
+panic = "abort"

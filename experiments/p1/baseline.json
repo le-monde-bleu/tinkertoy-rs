@@ -1,0 +1,106 @@
+{
+  "n30": {
+    "archive_sha256": "aa3d991407c03c1a5dc57498a828bded0bf48060e7677df77a45c1b71c0e578b",
+    "base": "b8a2b0b80a55d3ec120711ef7a2f0a07739f6d92",
+    "build_inputs": {
+      "assembly/link.rs": "b7ebcb12d2f669f83fdb9e6f8eb05498a549ecacbc2273cd0b202e8f635d30c8",
+      "board.ld": "9b48b1d88273cc11c6152675599d8bc1e09e913b3200ac6ba9ab29f2f0def0c0",
+      "examples/n15/.cargo/config.toml": "e7f5f761f173795e2fb5ab9f3225c5e86863191b68a8da18f0114c2521a5c46c",
+      "examples/n15/gateway/Cargo.toml": "e4b26796197f7294dd288379c438cef7f6d178ec0a5dfc32d4dda7cf4117c8a8",
+      "platforms/ia32/link.ld": "0a152b9020164f9205ec9200314d82793df32b45dd7c3e447d7ecb07399994a2"
+    },
+    "historical_rebuild": {
+      "base": "8db54a309a64ec3ab369dae52263b545e5b34c43",
+      "clean": true,
+      "empty_target": true,
+      "offline": true,
+      "versions": [
+        "rustc 1.82.0 (f6e511eec 2024-10-15)\nbinary: rustc\ncommit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14\ncommit-date: 2024-10-15\nhost: x86_64-pc-windows-msvc\nrelease: 1.82.0\nLLVM version: 19.1.1",
+        "cargo 1.82.0 (8f40fc59f 2024-08-21)",
+        "rustc 1.86.0-nightly (854f22563 2025-01-31)",
+        "Python 3.12.7"
+      ]
+    },
+    "historical_tools": {
+      "target/ia32/package-lock.json": "fc7918313d2af6278558db6184d12913a52a4117e7ef7f50703f46729e26abd3",
+      "target/ia32/seabios.bin": "73e3f359102e3a9982c35fce98eb7cd08f18303ac7f1ba6ebfbe6cdc1c244d98",
+      "target/meter30/meter.dll": "e46b3eae6ebde7728849dbb0e3526d9811ad2cf331f48089c600e27c3c44870a",
+      "target/trace/sp.dll": "ede88dedba06093ff443da094de575103d6057bfe0bfe717ed834d8d26542b89",
+      "target/xpack-qemu-arm-9.2.4-1/bin/qemu-system-arm.exe": "38d59e1ce107df1ab45d41b18bc33477c53843611a3182a5e5b4bc11762c2770"
+    },
+    "inner_entries": 1339,
+    "metrics": {
+      "extended": {
+        "asm": 9,
+        "branches": 526,
+        "cfg": 103,
+        "files": 87,
+        "functions": 847,
+        "lines": 9262,
+        "loops": 47,
+        "macros": 21,
+        "short_circuit": 277,
+        "traits": 63,
+        "unsafe": 45
+      },
+      "foundation": {
+        "asm": 9,
+        "branches": 48,
+        "cfg": 11,
+        "files": 5,
+        "functions": 77,
+        "lines": 840,
+        "loops": 5,
+        "macros": 1,
+        "short_circuit": 31,
+        "traits": 3,
+        "unsafe": 45
+      },
+      "framework": {
+        "asm": 9,
+        "branches": 452,
+        "cfg": 75,
+        "files": 64,
+        "functions": 789,
+        "lines": 8370,
+        "loops": 38,
+        "macros": 21,
+        "short_circuit": 254,
+        "traits": 63,
+        "unsafe": 45
+      }
+    },
+    "outer_entries": 13
+  },
+  "p1": {
+    "cargo": "cargo 1.82.0 (8f40fc59f 2024-08-21)",
+    "graph": {
+      "tt-modules": [],
+      "tt-smoke": [
+        "tt-modules"
+      ]
+    },
+    "inputs": {
+      "Cargo.lock": "c757462032ca861e055838056609c1811da277018072ed25b107b98bc805b929",
+      "Cargo.toml": "8567ebccd28cf53eeb9b8aa6ea3162501c6a40a87c826849d9ae146f860494fd",
+      "modules/Cargo.toml": "7eabbda8589a22e1cfc8ef8b6b3cfea7522289e5aa6ba3c92a15ff8380d8a40d",
+      "modules/src/lib.rs": "7e70b647eed6cd4f501196e6f642ff307c0580d63ccfbc77225a2cfe29cf47f2",
+      "modules/src/services.rs": "63f466bacd0596671898db09ff2fb90369e2f93bf3c9f7e450513470b9aa7ee2",
+      "systems/smoke/Cargo.toml": "118578b8f950fd04a0dab33568f829db8412f1dd49a3ff36ae5486e0af7b0329",
+      "systems/smoke/src/lib.rs": "4682decbe8a3f55010a8e76e4ffeeaaaab18e4bf7efeaffd2cbc40c26927ec91"
+    },
+    "library_targets": [
+      "thumbv7m-none-eabi",
+      "i686-unknown-linux-gnu"
+    ],
+    "rustc": [
+      "rustc 1.82.0 (f6e511eec 2024-10-15)",
+      "binary: rustc",
+      "commit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14",
+      "commit-date: 2024-10-15",
+      "host: x86_64-pc-windows-msvc",
+      "release: 1.82.0",
+      "LLVM version: 19.1.1"
+    ]
+  }
+}

@@ -1,5 +1,11 @@
 # Tinkertoy-RS
 
+## research/type-safe-composition · P1
+
+[工程方案](docs/type-safe-composition/P1-P20.md) · [开发追踪与复核](docs/type-safe-composition/TRACKING.md) · [安全不变量](docs/type-safe-composition/INVARIANTS.md)
+
+根工作区当前只包含 `tt-modules` 与 `tt-smoke`。运行 `cargo build --workspace --frozen --release` 构建无标准库的接口与系统空壳。P2 再接入机器启动。下文为历史资料，复现旧工程请在独立工作树检出 [N30](https://github.com/le-monde-bleu/tinkertoy-rs/tree/b8a2b0b80a55d3ec120711ef7a2f0a07739f6d92) 后执行。
+
 ## research/open-assembly · N30 跨 Module 资源保护
 
 [选型、构建和排错](docs/open-assembly/RESOURCE-GUIDE.md) · [验收报告](docs/open-assembly/N30.md) · [复核与重建](tools/n30/README.md) · [安全不变量](docs/open-assembly/INVARIANTS.md)
