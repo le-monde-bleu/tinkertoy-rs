@@ -1,8 +1,12 @@
-//! Compile-only system shell for P1. No machine entry until P2.
+//! Application side. Only the system binary knows about the machine.
 #![no_std]
 #![forbid(unsafe_code)]
 
-use tt_modules::services::{invoke, Process};
+use tt_modules::services::{invoke, Call, Process};
+
+pub fn check(port: &mut impl Call<16>, value: u32) -> u32 {
+    port.call(value)
+}
 
 struct Echo;
 

@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "field-node"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+publish = false
+build = "../../../foundation/link.rs"
+
+[dependencies]
+tt-composition = { path = "../../../composition" }
+tt-modules = { path = "../../../modules" }
+tt-startup = { path = "../../../foundation", optional = true }
+
+[features]
+boot = ["dep:tt-startup"]
+
+[[bin]]
+name = "field"
+path = "src/main.rs"
+test = false
+bench = false
+required-features = ["boot"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

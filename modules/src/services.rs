@@ -13,3 +13,22 @@ pub fn invoke<'a, const IN: usize, const OUT: usize, A: Process<IN, OUT>>(
     let len = A::handle(input, output)?;
     output.get(..len)
 }
+
+/// An application asks for just the operations it uses.
+pub trait Call<const ID: u8> {
+    fn call(&mut self, value: u32) -> u32;
+}
+
+/// Synchronous scalar provider for the current machine ABI.
+pub trait Service {
+    fn handle(value: u32) -> u32;
+}
+
+/// Minimal loopback provider for bringing up a service port.
+pub struct Loopback;
+
+impl Service for Loopback {
+    fn handle(value: u32) -> u32 {
+        value
+    }
+}

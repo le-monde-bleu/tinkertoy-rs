@@ -93,3 +93,43 @@ node experiments/p2/check.mjs ../tinkertoy-rs-open/target
 - 格式检查通过。主机六例通过，涵盖 P1 应用、帧窗口、非法几何与溢出、嵌套、槽复用、切换拒绝的原子性。
 - ARM LM3S811EVB 的 UART1 与 IA-32 COM1 都收到 `P2 BOOT`、`P2 RETURN OK`。两端 probe 还收到 `P2 REG OK`。回执在每次重新链接前记录该镜像的 SHA-256。后一次构建会覆盖同名 ELF。路径和调试信息差异可能改变摘要。
 - 未做跨任务机器切换、IRQ 抢占、物理板、Miri、性能或裁剪结论。P7 核对跨任务返回，P8 再覆盖事件嵌套和抢占。P3 先用独立下游项目验证能力约束和静态绑定。
+
+## P3　能力接口与原生组装骨架
+
+**结果**　从 [P2 · 20455b9a](https://github.com/le-monde-bleu/tinkertoy-rs/commit/20455b9a746be5b2b8a37062e03f66a896268a4a) 引入独立的 [tt-composition](../../composition/src/lib.rs)。它只依赖 `tt-modules`。系统包选择功能、组装和底座，`tt-startup` 仍然零依赖。编译目标是稳定 Rust 1.82，组装和构建只用 Rust、Cargo 及 P2 链接配置。
+
+### 谁声明、谁绑定、谁执行
+
+|位置|职责及变化范围|
+|---|---|
+|[modules/src/services.rs](../../modules/src/services.rs)|沿用 N30 `src/interfaces/ports.rs` 的窄端口方式。`Call<ID>` 表示应用需要的服务，`Service::handle` 表示提供者的单次标量操作。保留 P1 的同步缓冲接口，避免把设备对象传给应用|
+|[固定客户端](../../experiments/p3/downstream/src/client.rs)|只接收 `impl Call<32>`，发出 `0x1234`，不知道由谁实现。它是模板内的一个源码模块，尚无独立 crate 隔离|
+|[下游配方](../../experiments/p3/downstream/src/lib.rs)|仿照 N30 `systems/common/assembly.rs` 和 `components/composition` 的静态绑定，将具体提供者写在 `Recipe::TABLE`。替换只修改这一项及新增的提供者实现。框架、应用客户端、底座均不变|
+|[下游启动](../../experiments/p3/downstream/src/main.rs)|唯一的 `install!` 注入 `Driver`。同一个 `Field` 类型用于构造请求端和接收端。P2 的 `Policy/Trap/Action`、保存和恢复代码不改。独立工程用自己的 Cargo.toml 和锁文件|
+|[工作区 smoke](../../systems/smoke/src/main.rs)|将 P2 的 16 号旋转操作移到 `Rotate`，用静态表替代直接匹配服务号。保留一次未经应用端口的 17 号原始请求，用于验证运行时拒绝|
+
+### 重要设计点与取舍
+
+1. **一份表承担两种检查。** 沿用 N30 `components/dispatch/src/lib.rs` 的 0–15 保留区及编号唯一性规则。`Binding::new::<S>` 要求提供者实现 `Service`。`Recipe::TABLE` 在常量求值时验证保留号与重复项。调用端在 `Call<ID>::call` 的内联 const 中检查同表是否包含 ID。消除额外的手写服务需求列表。只对实际实例化的路径成立，未使用的声明可能不触发求值，因此用完整构建核验负例。
+2. **用类型携带配方，用借用传入调用路径。** `Client<R,F>` 以 `PhantomData<R>` 标识配方，不复制表或持有全局注册表。主机测试注入本地调用闭包，机器入口注入借用 `Device` 的闭包。应用只看见窄端口。此处只证明该配方有对应编号，任意调用方自行实现 `Call`、选择错误传输闭包或直接调用机器接口的风险仍需单独治理。
+3. **静态绑定和动态请求分开。** 表使用只读切片和函数指针，构建期成对检查只在常量求值时运行。真实异常号来自运行时，查表为线性搜索，可能有间接调用。无堆、无字符串查找，暂不引入过程宏、通用图求解器或额外启动封装。不能由此声称零代码开销。P7 再比较静态表与直接分派。
+4. **区分未命中与合法返回值。** `dispatch` 返回 `Option<u32>`，主机测试区分 `None` 和 `Some(u32::MAX)`。P2 的机器出口继续将未知请求映射到 `u32::MAX`，线上两者仍不可区分。P7 需明确服务错误约定。当前骨架仅承载无状态单参数服务，不承诺完整 Dispatcher、任务生命周期或权限隔离。
+
+### 验证记录
+
+- [仓库外验证](../../experiments/p3/check.py) 在仓库外复制模板，只重定位清单路径并携带目标配置。用空 target、冻结锁文件及禁用增量的构建测试。客户端文件在替换前后校验同一摘要。单独的测试断言按提供者的既定语义变化，未修改客户端。内置 `Loopback` 返回 4660，下游 `Calibration` 返回 4667，证明调用到不同实现。
+- [外部回执](../../experiments/p3/external.json) 记录四个单因素编译拒绝。缺 `Service` 为 E0277。重复 32、占用 7、需求 32 却只绑定 33 分别命中三个不同的 E0080 诊断。验证器同时比对退出状态、错误码与具体线索。错误依赖路径、缺工具链不会误计为通过。
+- 外部下游本地提供者版分别链接为 ARM 与 IA-32 ELF，核对 ELF 标识和目标架构。记录的文件字节数包含 ELF 布局，不能当 Flash。外部镜像按计划只做交叉构建。工作区 smoke 的实际陷阱处理路径发生改变，因此复用 [P2 驱动](../../experiments/p2/check.mjs) 更新依赖图后检查两端普通版和寄存器探针，共四次启动、七个主机测试通过。[P3 smoke 回执](../../experiments/p3/smoke.json) 与 P2 记录分开。
+- Windows 默认临时路径下 Cargo 深层指纹目录清理两次报 WinError 145。改用主目录下的短临时路径，限定清理本次创建的临时目录，对短暂占用有限重试，完整流程通过。无底座源码、异步借用或回收路径改动，未做 Miri、业务矩阵和资源对比。
+
+### 如何使用和复核
+
+[独立工程模板](../../experiments/p3/downstream/Cargo.toml) 可直接以 Cargo 构建。移到仓库外时把清单的三个 path 和 build 路径改为实际框架路径，并把根 `.cargo/config.toml` 放到下游工程的 `.cargo/`。在下游目录运行 Cargo。下例从框架根目录运行，最后两条只是实验驱动。
+
+```powershell
+cargo build --frozen --release --manifest-path experiments/p3/downstream/Cargo.toml --target thumbv7m-none-eabi --features boot --bin field
+python -B experiments/p3/check.py
+node experiments/p2/check.mjs ../tinkertoy-rs-open/target
+```
+
+下一阶段 P4 聚焦任务记录与控制器，沿用 P3 的固定客户端方法，单独证明替换完整任务记录和替换属性组件的区别。

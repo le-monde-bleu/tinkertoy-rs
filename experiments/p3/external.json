@@ -1,0 +1,35 @@
+{
+  "client_sha256": "f61900add7c8efb8f1efda777f5f95dd80ba345415351b991a6200940aaedccc",
+  "providers": {
+    "loopback": 4660,
+    "local": 4667
+  },
+  "rejections": {
+    "provider": {
+      "code": "E0277",
+      "diagnostic": "(): Service"
+    },
+    "duplicate": {
+      "code": "E0080",
+      "diagnostic": "duplicate service"
+    },
+    "reserved": {
+      "code": "E0080",
+      "diagnostic": "reserved service"
+    },
+    "unbound": {
+      "code": "E0080",
+      "diagnostic": "missing required service"
+    }
+  },
+  "images": {
+    "thumbv7m-none-eabi": {
+      "elf_bytes": 133788,
+      "entry": 93
+    },
+    "i686-unknown-linux-gnu": {
+      "elf_bytes": 9392,
+      "entry": 1048588
+    }
+  }
+}

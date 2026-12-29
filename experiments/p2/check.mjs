@@ -15,7 +15,7 @@ assert(tests.some(t => t.endsWith("rejects_invalid_windows_and_payload_overflow"
 const graph = JSON.parse(cargo("metadata", "--format-version=1", "--all-features", "--frozen"));
 const names = Object.fromEntries(graph.packages.map(p => [p.id,p.name]));
 const edges = Object.fromEntries(graph.resolve.nodes.map(n => [names[n.id],n.dependencies.map(id => names[id]).sort()]));
-assert.deepEqual(edges, {"tt-modules":[], "tt-startup":[], "tt-smoke":["tt-modules","tt-startup"]});
+assert.deepEqual(edges, {"tt-modules":[], "tt-startup":[], "tt-composition":["tt-modules"], "tt-smoke":["tt-composition","tt-modules","tt-startup"]});
 const hash = file => createHash("sha256").update(readFileSync(file)).digest("hex");
 const pins = JSON.parse(readFileSync("experiments/p1/baseline.json")).n30.historical_tools;
 const qemu = "xpack-qemu-arm-9.2.4-1/bin/qemu-system-arm.exe";

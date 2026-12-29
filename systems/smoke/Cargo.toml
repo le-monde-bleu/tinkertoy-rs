@@ -18,5 +18,6 @@ boot = ["dep:tt-startup"]
 probe = ["boot", "tt-startup/register-probe"]
 
 [dependencies]
+tt-composition = { path = "../../composition" }
 tt-startup = { path = "../../foundation", optional = true }
 tt-modules = { path = "../../modules" }
