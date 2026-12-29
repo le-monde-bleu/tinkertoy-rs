@@ -174,3 +174,30 @@ cargo test --frozen --workspace --lib --tests
 cargo +nightly-2025-02-01 miri test --frozen -p tt-modules --test task
 python -B experiments/p4/check.py
 ```
+
+## P5　调度器、事件与就绪队列
+
+基于 P4 `5785ed69`。复用 N30 `b8a2b0b8` 的 `src/scheduling/scheduler.rs`、`scheduler/assembly.rs` 与 `components/scan`。保留固定容量路径，未迁入堆队列、批量事件、延迟策略工厂和历史入口。生产代码仍为 no_std、Safe Rust，无新增依赖。未改底座、启动配方和机器帧。
+
+### 哪些部分可以分别替换
+
+1. **完整调度器**　[下游客户端](../../experiments/p5/client.rs)只要求 Schedule 与 Handle<Create>。先创建槽 0 级别 0，再创建槽 1 级别 3。[Multi](../../modules/src/scheduler/mod.rs) 搭配 Higher 和[独立 Scan](../../experiments/p5/scan.rs) 都选 1，槽 0 就绪。Scan 直接查两个槽的状态和级别，无队列与预算，仅验证共同能力。
+2. **事件处理器**　保持 Multi，创建事件改接 Keep 后选 0，槽 1 就绪。[Assembler](../../modules/src/scheduler/assembly.rs)用关联类型选处理器，PhantomData 携带配方类型，省去运行时注册表。高级别可抢占和协作式保留当前任务都是逻辑决策。明确的事件策略可以覆盖默认抢占选择。
+3. **就绪存储**　Linked 每个级别只保留首尾，每个任务仅占一条后继链接，存储随 N + L 增长。调度器实际占用的 ID 不超过 N，轮转先取出当前任务再入队，合法调用无需另设队满分支。链式删除最坏扫描同级队列，取最高级扫描级别。Flat 用定长有序数组复核相同轨迹，主机参考模型单独使用 VecDeque。
+4. **规则与构建块**　协作模式先保持槽 0，终结后默认顺序为 3、1、4、2。仅在级别 1 按 ID 排序，两种存储都得到 3、1、2、4。Feedback 让级别 3 只运行一拍，耗尽降到 2 并排到原有任务之后，重装三拍。显式优先级变更与自动降级分别检验。
+5. **任务能力**　create_ranked 从 P4 记录借用 Priority，固定级别 FIFO 仍可直接传常量。控制器满时构造前返回，越级创建失败不占槽，撤回先 Kill 再终结。两个模块复用同一个 State 枚举，各自持有状态。本轮只验证合作式接纳和撤回，未实现任意事件下的跨表原子同步。
+
+### 验证与测量
+
+[主机脚本](../../modules/tests/scheduler.rs)按 N30 `tools/acceptance/run.py` 的事件顺序，分别以 2、4 个任务跑 28、56 步，逐步核对候选和其余就绪成员。复用历史输入，本轮没有重跑 C++。多级对照覆盖创建、唤醒、阻塞、终止、让出、强制结束、修改优先级、修改自身优先级、时钟、时间片耗尽，以及越界、重复创建和非法状态。工作区 14 项、调度器定向 Miri 3 项通过。
+
+[仓库外验证](../../experiments/p5/check.py)在临时目录运行客户端，两个仅绑定 Create 的配方和 Scan 均不能发送 Tick，缺少 Priority 的任务不能按级创建。前四项为 E0277。两槽调度器装入单槽 Fifo 时，Fits 不成立使 assemble 不可调用，实际为 E0599，已按具体原因校正检查器。补上 Tick 后验证扣减。P4 和 P5 共享[目标对象读取函数](../../experiments/target_table.py)，重跑 P4 与原回执一致。
+
+[目标布局](../../experiments/p5/results.json)在 ARM thumbv7m 和 IA-32 i686 上相同。独立 Scan 为 4 B，两槽四级 Multi 为 104 B，加 OnHigher 路由仍为 104 B。两者能力不同，不能直接当作等功能节省。固定四槽单级 FIFO 和空优先级存储，仅把预算从 u16 换成单元类型，72 B 降至 60 B，差额包含对齐。以上均为对象大小。P8 核验机器抢占，P9–P10 检查最终镜像未选路径，本轮未重复启动实验。
+
+```powershell
+cargo test --frozen --workspace --lib --tests
+cargo +nightly-2025-02-01 miri test --frozen -p tt-modules --test scheduler
+cargo clippy --frozen -p tt-modules --tests
+python -B experiments/p5/check.py
+```

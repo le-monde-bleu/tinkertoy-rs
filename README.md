@@ -1,12 +1,14 @@
 # Tinkertoy-RS
 
-## research/type-safe-composition · P4
+## research/type-safe-composition · P5
 
 [工程方案](docs/type-safe-composition/P1-P20.md) · [开发追踪与复核](docs/type-safe-composition/TRACKING.md) · [安全不变量](docs/type-safe-composition/INVARIANTS.md)
 
 根工作区包含可信机器底座 `tt-startup`、功能库 `tt-modules`、组装库 `tt-composition` 和单任务系统 `tt-smoke`。参见[独立下游模板](experiments/p3/downstream/Cargo.toml)、[服务绑定](experiments/p3/downstream/src/lib.rs)、[仓库外验证](experiments/p3/external.json)和[两端启动回执](experiments/p3/smoke.json)。
 
 P4 新增[任务记录与控制器](modules/src/task/mod.rs)、[同一脚本下的三种记录](experiments/p4/records.rs)和[目标布局回执](experiments/p4/results.json)。启动系统仍沿用 P3。
+
+P5 新增[调度器与就绪队列](modules/src/scheduler/mod.rs)、[类型化事件路由](modules/src/scheduler/assembly.rs)和[下游替换示例](experiments/p5/client.rs)。
 
 下文为历史资料，复现旧工程请在独立工作树检出 [N30](https://github.com/le-monde-bleu/tinkertoy-rs/tree/b8a2b0b80a55d3ec120711ef7a2f0a07739f6d92) 后执行。
 

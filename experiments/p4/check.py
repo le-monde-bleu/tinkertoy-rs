@@ -4,23 +4,15 @@ from pathlib import Path
 import shutil
 import struct
 import subprocess as sp
+import sys
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from target_table import table_bytes
 
 
 def layout(obj):
-    data = obj.read_bytes()
-    if data[:6] != b"\x7fELF\x01\x01":
-        raise ValueError("expected little-endian ELF32")
-    off, = struct.unpack_from("<I", data, 32)
-    stride, count, names = struct.unpack_from("<HHH", data, 46)
-    headers = [struct.unpack_from("<10I", data, off + i * stride) for i in range(count)]
-
-    def section(h):
-        return data[h[4]:h[4] + h[5]]
-
-    strings = section(headers[names])
-    table, = [section(h) for h in headers if h[1] == 1 and
-              b"P4_LAYOUT" in strings[h[0]:].split(b"\0", 1)[0]]
+    table = table_bytes(obj, b"P4_LAYOUT")
     keys = ("minimal", "priority", "reply", "attributes", "packed", "local")
     return dict(zip(keys, struct.iter_unpack("<5I", table), strict=True))
 
