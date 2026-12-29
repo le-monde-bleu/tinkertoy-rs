@@ -109,8 +109,17 @@ pub trait Startup<const N: usize>: Config<N> {
     const WORKER: Option<Handler> = None;
 }
 
+#[cfg(any(tt_board_arm, tt_board_ia32, test))]
+#[allow(unsafe_code)]
+mod reply;
+
+/// The reply borrow cannot outlive its source policy.
+pub type ReplySource<S> = fn(&S, usize) -> Option<&[u8]>;
+
 /// A policy proposes checked operations, never machine frames.
 pub trait Policy {
+    /// Lend a complete reply only to its current owner, for one synchronous copy.
+    const REPLY: Option<ReplySource<Self>> = None;
     fn handle(&mut self, ctx: Context, trap: Trap, arg: u32) -> Action;
 }
 
@@ -194,7 +203,7 @@ pub struct Device(());
 #[allow(unsafe_code)]
 mod port;
 #[cfg(any(tt_board_arm, tt_board_ia32))]
-pub use port::{bind, invoke, wait, write};
+pub use port::{bind, invoke, read_exact, wait, write};
 
 #[cfg(test)]
 mod tests {

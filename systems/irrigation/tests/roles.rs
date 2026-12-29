@@ -29,15 +29,12 @@ fn readers_are_fifo_and_do_not_consume_unowned_bytes() {
         assert_eq!(bytes.next(), Some(96));
         for id in 1..=3 {
             assert_eq!(r.current(), id);
-            assert_eq!(r.word(id % 3 + 1, 0), None);
-            assert_eq!(r.word(id, 8), None);
-            for i in 0..8 {
-                let first = ((id - 1) * 32 + i * 4) as u8;
-                assert_eq!(
-                    r.word(id, i as u32).unwrap().to_le_bytes(),
-                    [first, first + 1, first + 2, first + 3]
-                );
-            }
+            assert_eq!(r.frame(id % 3 + 1), None);
+            let first = (id - 1) * 32;
+            assert_eq!(
+                r.frame(id),
+                Some(&core::array::from_fn(|i| (first + i) as u8))
+            );
             r.block();
         }
     }
@@ -73,8 +70,8 @@ fn gateway_admits_once_and_keeps_partial_frames_private() {
         let mut head = core::iter::repeat(0xff).take(cut);
         r.drain(|| head.next());
         assert_eq!(r.current(), 2);
-        assert_eq!(r.word(1, 0), None);
-        assert_eq!(r.word(2, 0), None);
+        assert_eq!(r.frame(1), None);
+        assert_eq!(r.frame(2), None);
         let mut tail = core::iter::repeat(0xff).take(32 - cut);
         r.drain(|| tail.next());
         assert_eq!(r.current(), 2);
@@ -82,10 +79,9 @@ fn gateway_admits_once_and_keeps_partial_frames_private() {
         assert_eq!(r.current(), 3);
         r.block();
         assert_eq!(r.current(), 1);
-        for i in 0..8 {
-            assert_eq!(r.word(1, i), Some(u32::MAX));
-        }
-        assert_eq!(r.word(1, u32::MAX), None);
+        assert_eq!(r.frame(1), Some(&[0xff; 32]));
+        assert_eq!(r.frame(0), None);
+        assert_eq!(r.frame(usize::MAX), None);
         r.block();
         r.start();
         assert_eq!(r.current(), 0);
@@ -94,7 +90,7 @@ fn gateway_admits_once_and_keeps_partial_frames_private() {
         r.drain(|| next.next());
         for (id, byte) in [(2, 0), (3, 1), (1, 2)] {
             assert_eq!(r.current(), id);
-            assert_eq!(r.word(id, 7), Some(u32::from_le_bytes([byte; 4])));
+            assert_eq!(r.frame(id), Some(&[byte; 32]));
             r.block();
         }
     }

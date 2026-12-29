@@ -79,14 +79,11 @@ impl Readers {
         self.filled[id - 1] = 0;
         self.wait.push(0, id, |_, _, _| false);
     }
-    pub fn word(&self, id: usize, index: u32) -> Option<u32> {
-        if id == 0 || id != self.current() || index >= 8 || self.filled[id - 1] != 32 {
+    pub fn frame(&self, id: usize) -> Option<&[u8; 32]> {
+        if id == 0 || id != self.current() || self.filled[id - 1] != 32 {
             return None;
         }
-        let start = index as usize * 4;
-        Some(u32::from_le_bytes(
-            self.data[id - 1][start..start + 4].try_into().unwrap(),
-        ))
+        Some(&self.data[id - 1])
     }
     pub fn drain(&mut self, mut read: impl FnMut() -> Option<u8>) {
         while let Some((_, id)) = self.wait.top() {

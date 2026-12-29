@@ -41,6 +41,8 @@ pub(super) unsafe fn decode(
     vector: u32,
     rx: bool,
     timer: bool,
+    policy: &impl super::Policy,
+    current: usize,
 ) -> Option<(Trap, u32)> {
     // SAFETY: the port checked this PSP against the current task window.
     let f = unsafe { &mut *(sp as *mut Frame) };
@@ -62,7 +64,12 @@ pub(super) unsafe fn decode(
     }
     let [arg, len] = unsafe { (words as *const [u32; 2]).read() };
     if code == 4 {
-        if w.payload(sp, arg as usize, len as usize) {
+        // SAFETY: checked frame and cursor, tagged buffers originate in read_exact.
+        if let Some(result) =
+            unsafe { super::copy_reply(w, sp, arg as *mut u8, len as usize, policy, current) }
+        {
+            f.args[0] = result;
+        } else if w.payload(sp, arg as usize, len as usize) {
             // SAFETY: send lends its initialized byte until return from SVC.
             send(UART, unsafe {
                 core::slice::from_raw_parts(arg as *const u8, len as usize)

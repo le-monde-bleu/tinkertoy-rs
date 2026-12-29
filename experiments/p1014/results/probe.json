@@ -1,0 +1,68 @@
+{
+  "absent": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "mode": "probe",
+      "output": "P2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+      "sha256": "2f137a657a99473586041222f3304bb9605e1d0da412f5e143e384363f1f9ac1"
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "mode": "probe",
+      "output": "P2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+      "sha256": "180b510d02ace15bec63b05be870a895f5074ddb5842b6d6e127c5fd0065a953"
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "mode": "boot",
+      "output": "P2 BOOT\nP2 RETURN OK\n",
+      "sha256": "49f3498df9ed116ab69cd492d0375b0f72a89b7f589972758accba7c089b037e"
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "mode": "boot",
+      "output": "P2 BOOT\nP2 RETURN OK\n",
+      "sha256": "9e8428f9b43337ccc4e6bebbf804c827b8b27d7f10716e9cb80e7d779d14937c"
+    }
+  ],
+  "custom": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "mode": "probe",
+      "output": "P2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+      "sha256": "3a64087376f77a5bb0be9c3dbf404ecd473b9f94febf2a4053c9efe147b9682b"
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "mode": "probe",
+      "output": "P2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+      "sha256": "c3e7ec830fa581529574ce3e709195034e6556c3d677012d03127387174b6717"
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "mode": "boot",
+      "output": "P2 BOOT\nP2 RETURN OK\n",
+      "sha256": "0dfc15fe8f4f9ed278a616ec9839e158c662b0eeb47f0c8ce9edc0506be6884a"
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "mode": "boot",
+      "output": "P2 BOOT\nP2 RETURN OK\n",
+      "sha256": "afc5c32d67d38545ffdeff1a71e5690d72aa9fe38adef2b5016920e93567f0c6"
+    }
+  ],
+  "thumbv7m-none-eabi": {
+    "gateway": true,
+    "monitor": false,
+    "actuator": false,
+    "0": "E0080",
+    "33": "E0080"
+  },
+  "i686-unknown-linux-gnu": {
+    "gateway": true,
+    "monitor": false,
+    "actuator": false,
+    "0": "E0080",
+    "33": "E0080"
+  }
+}

@@ -10,7 +10,6 @@ use tt_modules::{
 use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 const START: u8 = 16;
 const RECEIVE: u8 = 17;
-const WORD: u8 = 18;
 
 fn start(tasks: &mut Readers, r: Request) -> Decision {
     if r.caller != 0 || r.value != 0 {
@@ -26,22 +25,9 @@ fn block(tasks: &mut Readers, r: Request) -> Decision {
     tasks.block();
     r.resume(tasks.current(), 0)
 }
-fn word(tasks: &mut Readers, r: Request) -> Decision {
-    r.resume(r.caller, tasks.word(r.caller, r.value).unwrap_or(u32::MAX))
-}
 impl Recipe<Routine<Readers>> for Driver {
-    const TABLE: Table<Routine<Readers>> = Table::new(&[
-        Binding::route(START, start),
-        Binding::route(RECEIVE, block),
-        Binding::route(WORD, word),
-    ]);
-}
-fn receive(port: &mut (impl Call<RECEIVE> + Call<WORD>), input: &mut [u8; 32]) {
-    assert!(Call::<RECEIVE>::call(port, 0) == 0);
-    for (i, w) in input.chunks_exact_mut(4).enumerate() {
-        // All 32-bit payloads are legal, including 0xffff_ffff.
-        w.copy_from_slice(&Call::<WORD>::call(port, i as u32).to_le_bytes());
-    }
+    const TABLE: Table<Routine<Readers>> =
+        Table::new(&[Binding::route(START, start), Binding::route(RECEIVE, block)]);
 }
 struct Driver {
     tasks: Readers,
@@ -68,17 +54,19 @@ impl Startup<SLOTS> for Driver {
     const WORKER: Option<tt_startup::Handler> = Some(worker);
 }
 extern "C" fn worker() -> ! {
-    let mut input = [0; 32];
     let mut output = [0; 64];
     let mut port = Client::<Driver, _, Routine<Readers>>::new(invoke);
     loop {
-        receive(&mut port, &mut input);
+        assert!(Call::<RECEIVE>::call(&mut port, 0) == 0);
+        let input = tt_startup::read_exact::<32>().unwrap();
         if let Some(reply) = process(&input, &mut output, demo_gateway::handle) {
             write(reply)
         }
     }
 }
 impl Policy for Driver {
+    const REPLY: Option<tt_startup::ReplySource<Self>> =
+        Some(|driver, current| Some(driver.tasks.frame(current)?));
     fn handle(&mut self, c: Context, t: Trap, arg: u32) -> Action {
         let id = c.current;
         assert!(id == self.tasks.current());
@@ -94,7 +82,7 @@ impl Policy for Driver {
                     },
                     &mut (),
                 );
-                if d.result != 0 || number == WORD {
+                if d.result != 0 {
                     return Action::Run(d.next, d.result);
                 }
             }

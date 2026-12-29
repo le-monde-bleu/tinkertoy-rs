@@ -65,6 +65,8 @@ pub(super) unsafe fn decode(
     vector: u32,
     rx: bool,
     timer: bool,
+    policy: &impl super::Policy,
+    current: usize,
 ) -> Option<(Trap, u32)> {
     match vector {
         32 if timer => return Some((Trap::Tick, 0)),
@@ -83,7 +85,17 @@ pub(super) unsafe fn decode(
     let [a, b, _] = unsafe { (ptr as *const [usize; 3]).read() };
     match f.eax {
         4 => {
-            require(w.payload(sp, a, b));
+            // SAFETY: checked frame and arguments, tagged buffers originate in read_exact.
+            if let Some(result) =
+                unsafe { super::copy_reply(w, sp, a as *mut u8, b, policy, current) }
+            {
+                f.eax = result;
+                return None;
+            }
+            if !w.payload(sp, a, b) {
+                f.eax = u32::MAX;
+                return None;
+            }
             // SAFETY: send lends its initialized byte until return from int 255.
             pc::write(unsafe { core::slice::from_raw_parts(a as *const u8, b) });
             f.eax = b as u32;

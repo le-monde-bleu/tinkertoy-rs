@@ -1,0 +1,14 @@
+Preparing a sysroot for Miri (target: x86_64-pc-windows-msvc)... done
+   Compiling tt-startup v0.1.0 (<build>\foundation)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.84s
+     Running unittests common\lib.rs (target\miri\x86_64-pc-windows-msvc\debug\deps\tt_startup-f489839e9d3f7b49.exe)
+
+running 6 tests
+test reply::tests::only_exact_current_replies_change_the_buffer ... ok
+test tests::checked_handoff ... ok
+test tests::geometry ... ok
+test tests::nesting ... ok
+test tests::rejects_invalid_windows_and_payload_overflow ... ok
+test tests::reuse ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s

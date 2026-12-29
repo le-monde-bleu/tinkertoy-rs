@@ -44,6 +44,9 @@ def run(w, dest, mode):
                 "    #[inline(always)]\n    fn drain(", "    fn drain("
             )
         )
+    measure(w, dest, mode)
+
+def measure(w, dest, mode):
     all_apps = mode != "fixed"
 
     def sources(dirs):
@@ -136,7 +139,7 @@ def run(w, dest, mode):
                 == r["active"]
             )
             print(k, r["water"], r["active"]["joint"])
-            if dest and all_apps:
+            if dest and all_apps and dest != out:
                 for suffix in (".json", ".gz"):
                     shutil.copy(p.with_suffix(suffix), dest)
             v["active"] = r["active"]

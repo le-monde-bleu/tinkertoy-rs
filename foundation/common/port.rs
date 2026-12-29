@@ -78,6 +78,15 @@ pub fn invoke(id: u8, value: u32) -> u32 {
     require(id >= 16);
     hw::service(id as u32, [value as usize, 0, 0])
 }
+use super::reply::{copy_reply, READ};
+/// Take a snapshot on the caller's stack. No caller-supplied destination
+/// crosses the public API and no pointer survives the synchronous trap.
+pub fn read_exact<const N: usize>() -> Option<[u8; N]> {
+    const { assert!(N > 0 && N <= 32) };
+    let mut local = [0; N];
+    let n = hw::service(4, [local.as_mut_ptr() as usize, READ | N, 0]);
+    (n == N as u32).then_some(local)
+}
 /// Arrays of 1..=32 bytes use an exact stack buffer. Slices and larger
 /// arrays use bounded chunks. Empty inputs issue no service call.
 pub fn write(bytes: &(impl Output + ?Sized)) {
@@ -192,8 +201,9 @@ impl<P: Startup<N>, const N: usize, const D: usize, const K: usize> Machine<P, N
         let current = frames.current;
         let region = Self::LAYOUT.window(base, current);
         require(region.frame(sp));
-        // SAFETY: validated frame of the interrupted task, only the numeric position is observed.
-        let Some((request, arg)) = (unsafe { hw::decode(region, sp, vector, P::RX, P::TIMER) })
+        // SAFETY: validated frame of the interrupted task, no address reaches policy.
+        let Some((request, arg)) =
+            (unsafe { hw::decode(region, sp, vector, P::RX, P::TIMER, &this.policy, current) })
         else {
             return sp;
         };

@@ -33,6 +33,11 @@ images = dict(
     cpp=w / "results/2026-12-18-acceptance/accept-apps/cpp-uart-gateway.elf",
     rust=w / "target/thumbv7m-none-eabi/release/gateway",
 )
+if sys.argv[2:3] == ["--pair"]:
+    images = dict(before=P(sys.argv[3]).resolve(), after=images["rust"])
+    if sha(images["before"]) == sha(images["after"]):
+        raise ValueError("identical comparison binaries")
+    del sys.argv[2:4]
 sp.run(
     [
         "rustc",
@@ -123,7 +128,7 @@ for kind in sys.argv[2:] or ["guest", "rtt"]:
     if kind == "guest":
         result.update(plugin=sha(w / "uart.dll"), source=sha(here / "uart.rs"))
     for block in range(10):
-        for label in ["cpp", "rust"] if block % 2 == 0 else ["rust", "cpp"]:
+        for label in list(images)[::1 if block % 2 == 0 else -1]:
             x = trial(kind, label, block, 100)
             result["blocks"].append(dict(system=label, index=block, raw=x))
             print(kind, block, label, flush=True)
