@@ -133,3 +133,44 @@ node experiments/p2/check.mjs ../tinkertoy-rs-open/target
 ```
 
 下一阶段 P4 聚焦任务记录与控制器，沿用 P3 的固定客户端方法，单独证明替换完整任务记录和替换属性组件的区别。
+
+## P4　任务控制块、属性与生命周期
+
+基于 P3 `92e85f9f`。本轮改动只进入 `tt-modules`，无新增依赖、堆分配或 unsafe。机器底座和启动配方保持不变。
+
+### 从 N30 迁入的部分与替换边界
+
+- [任务记录](../../modules/src/task/mod.rs)沿用 N30 的 `src/tasks/task.rs` 与 `src/tasks/attributes.rs`。保留 `Task<S, Properties, IO>`、按值初始化链和终结顺序。Shared 保存处理器编号，Dedicated 和 Recyclable 保存槽号，后者可携带分配凭证。三者均不包含可写机器帧。
+- [控制器](../../modules/src/task/controller.rs)把 N30 固定的 `Dynamic<T>` 换成由调用方构造的完整 T。控制器持有 `[Option<T>; N]`，查询只返回共享引用。创建只要求 Status，调整级别才要求 MutableLevel，显式终结才要求 Retirable。无须为最小静态任务伪造状态或回收能力。
+- [独立下游](../../experiments/p4/records.rs)固定控制器和 exercise，先填两个槽，再清空并复用首槽。只将 Attributes 换为 Packed 是 Component 替换。Local 自行存放身份、级别与状态，不嵌套 Task，验证的是任务记录整体替换。Local 不含分配凭证，不能用其大小宣称同功能节省。
+- `Level` 只存优先级，Attributes 可用单元类型省略 ID 和时间片。Packed 按 4/2/2 位放置 ID、级别和状态。先验证原始 usize 再窄化，避免大 ID 截断后冒充小 ID。16 是该编码的身份容量，控制器容量由 N 决定。
+- `Reply` 借用 P3 的 `Call<ID>` 端口，只存一个未读结果，所有 u32 值均可返回。拒绝第二次请求发生在调用端口之前。真实系统调用寄存器和分派留给 P7。
+
+### 时序与取舍
+
+先找空位，按值运行 `Chain(SetLevel, SetState)`，检查 Ready 和接纳回调，最后写槽。后一步失败时，先取得的资源由守卫析构归还。测试中非法级别跳过后续步骤，未就绪和拒收也各归还一次，满表不调用构造函数。正常路径记录到 12345，依次为接纳、撤回、I/O、属性、栈标识。三次失败加一次显式终结共释放四次，重复终结不再释放。
+
+允许 Ready → Running、Running → Ready 或 Blocked、Blocked → Ready。进入 Running 时线性扫描，避免另存一份当前任务索引，代价为 O(N)。仅在单控制器且记录遵守属性语义时成立。撤回失败保留记录，成功先取走记录再调用终结器。回调负责外部副作用，旧槽号仍可能命中新实例。后续 P5 复核队列接纳，P14 复核最后现场访问。
+
+### 实测与复核
+
+[回执](../../experiments/p4/results.json)来自 rustc 1.82.0 的 thumbv7m-none-eabi 与 i686-unknown-linux-gnu 目标对象。两端一致，单位 B，对齐均为 4。前三行用静态数组，无 Status，不进入控制器。
+
+|记录|单条|静态四条|四槽控制器|
+|---|---:|---:|---:|
+|Dedicated|4|16|—|
+|加 Level|8|32|—|
+|再加 Reply|16|64|—|
+|Recyclable u16 配 Attributes|16|64|64|
+|同上改 Packed|12|48|64|
+|Local|8|32|32|
+
+Packed 用满 256 个字节编码，Option 不能借用该字段的空闲编码。实测两种可回收记录的 Option 都是 16 B，整表收益为 0 B。没有为此引入额外位图或手工管理未初始化存储。本轮记录额外预留的真实栈空间为 0 B，运行所需栈容量尚未测量。目标布局不等于最终镜像节省。
+
+工作区 11 项通过，其中[任务测试](../../modules/tests/task.rs)四项也通过 Miri。独立下游主机执行三种记录，缺少优先级、永久记录要求可回收、共享栈搭配 Reply 分别因预期约束触发 E0277。测量脚本仅用于复核，临时目录独立编译并从 ELF 读取布局。未改机器路径，本轮不重复 QEMU 启动。
+
+```powershell
+cargo test --frozen --workspace --lib --tests
+cargo +nightly-2025-02-01 miri test --frozen -p tt-modules --test task
+python -B experiments/p4/check.py
+```
