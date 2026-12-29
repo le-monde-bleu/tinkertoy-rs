@@ -4,10 +4,7 @@ use core::{
     arch::{asm, global_asm},
     ptr::{read_volatile, write_volatile},
 };
-global_asm!(
-    include_str!("../platforms/arm/board/switch.s"),
-    options(raw)
-);
+global_asm!(include_str!("switch.s"), options(raw));
 #[repr(C)]
 struct Frame {
     saved: [u32; 8],
@@ -146,7 +143,19 @@ pub(crate) fn service(id: u32, words: [usize; 3]) -> u32 {
     // AAPCS32 integer va_list: r1 points to the cursor, not the first argument.
     let cursor = words.as_ptr();
     let ret: u32;
-    unsafe { asm!("svc 0",inout("r0") id=>ret,in("r1") &cursor,clobber_abi("C")) }
+    // SAFETY: same SVC ABI. Read back the actual saved r4 before continuing.
+    #[cfg(feature = "register-probe")]
+    {
+        let mut marker = 0x51ab_724du32;
+        unsafe {
+            asm!("svc 0", inout("r0") id=>ret, in("r1") &cursor, inout("r4") marker, clobber_abi("C"))
+        }
+        require(marker == 0x51ab_724d);
+    }
+    #[cfg(not(feature = "register-probe"))]
+    unsafe {
+        asm!("svc 0",inout("r0") id=>ret,in("r1") &cursor,clobber_abi("C"))
+    }
     ret
 }
 pub(super) fn halt() -> ! {

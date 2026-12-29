@@ -1,10 +1,12 @@
 # Tinkertoy-RS
 
-## research/type-safe-composition · P1
+## research/type-safe-composition · P2
 
 [工程方案](docs/type-safe-composition/P1-P20.md) · [开发追踪与复核](docs/type-safe-composition/TRACKING.md) · [安全不变量](docs/type-safe-composition/INVARIANTS.md)
 
-根工作区当前只包含 `tt-modules` 与 `tt-smoke`。运行 `cargo build --workspace --frozen --release` 构建无标准库的接口与系统空壳。P2 再接入机器启动。下文为历史资料，复现旧工程请在独立工作树检出 [N30](https://github.com/le-monde-bleu/tinkertoy-rs/tree/b8a2b0b80a55d3ec120711ef7a2f0a07739f6d92) 后执行。
+根工作区包含可信机器底座 `tt-startup`、功能库 `tt-modules` 和单任务系统 `tt-smoke`。已验证 ARM QEMU 和 IA-32 v86 启动与陷阱往返。参见 [P2 验证入口](experiments/p2/check.mjs) 和 [实验记录](experiments/p2/results.json)。
+
+下文为历史资料，复现旧工程请在独立工作树检出 [N30](https://github.com/le-monde-bleu/tinkertoy-rs/tree/b8a2b0b80a55d3ec120711ef7a2f0a07739f6d92) 后执行。
 
 ## research/open-assembly · N30 跨 Module 资源保护
 

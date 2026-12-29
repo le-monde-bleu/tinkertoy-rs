@@ -4,6 +4,19 @@ version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
 publish = false
+build = "../../foundation/link.rs"
+
+[[bin]]
+name = "p2"
+path = "src/main.rs"
+test = false
+bench = false
+required-features = ["boot"]
+
+[features]
+boot = ["dep:tt-startup"]
+probe = ["boot", "tt-startup/register-probe"]
 
 [dependencies]
+tt-startup = { path = "../../foundation", optional = true }
 tt-modules = { path = "../../modules" }

@@ -51,3 +51,45 @@ python -B experiments/p1/verify.py
 ```
 
 [核验器](../../experiments/p1/verify.py) 复读固定归档和 P1 记录，构建目录自动释放。复核绑定 P1 的输入和宿主环境，后续阶段修改工作区后应从 P1 提交独立复核。无底座、上下文切换或异步资源实现变化，按方案不启动 Miri、整机回归、资源测量与历史组合矩阵。下一步 P2 接入可信机器底座并核验两端启动和陷阱往返。
+
+## P2　轻量机器底座与两端启动
+
+**结果**　基于 [P1 · 727a3749](https://github.com/le-monde-bleu/tinkertoy-rs/commit/727a37494fc4df7d32d99072f34d17570c01f41e) 接入一个永久任务。ARM QEMU 与 IA-32 v86 均从各自的启动汇编进入同一个 Safe Rust 入口，完成陷阱、原调用者返回、未知请求拒绝和随后的成功调用。见[验证程序](../../experiments/p2/check.mjs)、[六个主机用例与四个镜像回执](../../experiments/p2/results.json)。
+
+### 从 N30 移入的实现
+
+|原位置|当前入口|设计选择|
+|---|---|---|
+|`assembly/src/lib.rs`、`assembly/port.rs`|[公共状态](../../foundation/common/lib.rs)、[机器入口](../../foundation/common/port.rs)|沿用包名 `tt-startup` 和 `install!`，保留一份状态和一条机器入口。删除包内独立 workspace 声明，让根工作区管理版本。旧 `assembly/entry.rs` 是历史配方，不参与构建|
+|`assembly/arm.rs`、`platforms/arm/board/switch.s`、`board.ld`|[ARM 后端](../../foundation/arm/mod.rs)|Cortex-M3，硬件异常帧加手工保存的 r4–r11，内核 MSP 与任务 PSP 分开。链接器保留 2 KiB MSP 空间|
+|`assembly/ia32.rs`、`platforms/ia32/{boot.s,pc.rs,link.ld}`|[IA-32 后端](../../foundation/ia32/mod.rs)|Multiboot、GDT、IDT、异常向量及端口配置，`pushad/popad` 和 `iretd` 恢复。两端汇编、链接脚本及 pc.rs 按 LF 归一化后与 N30 相同|
+|`assembly/link.rs`、`examples/n15/.cargo/config.toml`|[链接配置](../../foundation/link.rs)、[目标参数](../../.cargo/config.toml)|保留目标和参数检查。系统只选择 boot 或 probe，链接脚本由目标确定。两个后端在编译时互斥|
+|新系统配方|[smoke 任务](../../systems/smoke/src/main.rs)|复用 P1 同步回显结果作为调用参数的一部分。关闭 TIMER、RX 和工作任务。用最小回调检查服务语义，不引入具体调度器或业务服务表|
+
+### 关键设计与工程巧思
+
+- **把反向控制流变成显式参数。** 系统把 `Driver` 和任务数 1 传入 `install!`。底座经 `Policy<1>` 回调，只接受 `Action::Run` 的任务序号和结果。依赖图是 `tt-smoke → tt-startup + tt-modules`，底座与功能库各自零 Cargo 依赖。上层源码不含 unsafe，底座宏生成的静态存储与 ABI 桥仍计入可信范围。链接脚本与汇编同样需要审计。
+- **一个布局同时决定预留和合法性。** `Layout` 从静态大小计算前缀和，同一来源生成 `Arena` 长度、初始栈顶和每次异常的 `Window`。本例 ARM 为 1024 B 任务栈加 16 B 前缀，IA-32 为 4096 B 任务栈。两端对齐与真实帧大小分别由后端定义。这是配置值，不能当作活动栈实测值。
+- **先核验目标再提交。** `Machine::interrupt` 先验证被中断的栈指针，解码后才调用策略。`Frames::select` 对不同槽先验证已保存的目标，成功后才修改当前槽和保存位置。同槽复用入口已验证的当前指针。主机测试检查错误目标不会部分提交。两端本轮只验证同槽往返。
+- **让错误的返回值难以蒙混通过。** 16 号请求把输入循环左移 8 位。使用两个不对称输入，在中间穿插未知的 17 号请求，预期依次为 `0x24564213`、`u32::MAX`、`0xadbeefde`。若代码直接返回输入、复用上一次结果或无法从拒绝路径恢复，串口无法到达成功标记。服务号仅属于 smoke 配方。
+- **把寄存器观测放在陷阱指令旁。** `probe` 启用底座 `register-probe` 特性，给 ARM r4 或 IA-32 EDI 写入 `0x51ab724d`，使用 `inout` 取回真实值，逐次核对。额外运行普通 boot 镜像，避免仅测试插桩路径。这只抽查一个被保存寄存器及返回寄存器，不证明所有寄存器或异步抢占正确。
+
+### 问题与修复
+
+1. 迁入根工作区后两端都报告 `missing linker script`。`file!()` 含工作区相对路径，而构建脚本在包目录运行。改用 `include_str!` 在编译时定位对应文件，按目标把原文写入本次 Cargo 的 `OUT_DIR/machine.ld`。不依赖用户工作目录，不生成 Rust 代码。
+2. Windows 下 QEMU 无法直接打开含中文目录的绝对 ELF 路径。让子进程在镜像目录启动，只传文件名。v86 安装包版本实际带 `+g3d290f2`，验证器核对完整版本，同时按 P1 记录检查包锁、BIOS 与 QEMU 摘要。
+3. 公共 `Window` 的零对齐参数可导致取模异常，零长帧也可被误认为有效。现要求帧非空且对齐为二的幂。主机新增非法对齐、空帧、窗口过小、窗口末端和参数末端溢出测试。实际后端参数均为合法常量。
+
+### 最小复现与证据边界
+
+在根目录用 Rust 1.82.0 和 P1 的两个已安装目标运行。前两条只构建正常镜像。最后一条执行完整 P2 检查，内部已包含构建步骤，可单独执行。Node 仅为验证驱动及 v86 宿主。参数为提供 QEMU、SeaBIOS 和 v86 的目录，可换成本机同布局工具链。脚本不读取旧源码或旧 ELF。
+
+```powershell
+cargo build --frozen --release -p tt-smoke --bin p2 --features boot --target thumbv7m-none-eabi
+cargo build --frozen --release -p tt-smoke --bin p2 --features boot --target i686-unknown-linux-gnu
+node experiments/p2/check.mjs ../tinkertoy-rs-open/target
+```
+
+- 格式检查通过。主机六例通过，涵盖 P1 应用、帧窗口、非法几何与溢出、嵌套、槽复用、切换拒绝的原子性。
+- ARM LM3S811EVB 的 UART1 与 IA-32 COM1 都收到 `P2 BOOT`、`P2 RETURN OK`。两端 probe 还收到 `P2 REG OK`。回执在每次重新链接前记录该镜像的 SHA-256。后一次构建会覆盖同名 ELF。路径和调试信息差异可能改变摘要。
+- 未做跨任务机器切换、IRQ 抢占、物理板、Miri、性能或裁剪结论。P7 核对跨任务返回，P8 再覆盖事件嵌套和抢占。P3 先用独立下游项目验证能力约束和静态绑定。

@@ -3,7 +3,6 @@
 #![no_std]
 #![deny(unsafe_code)]
 #![deny(unsafe_op_in_unsafe_fn)]
-#![allow(unexpected_cfgs)]
 #[derive(Debug, PartialEq, Eq)]
 pub enum Event {
     Byte(u8),
@@ -37,7 +36,9 @@ impl<const F: usize, const A: usize> Window<F, A> {
         Self { base, len }
     }
     pub fn frame(self, sp: usize) -> bool {
-        sp % A == 0
+        F != 0
+            && A.is_power_of_two()
+            && sp % A == 0
             && self.base <= usize::MAX - self.len
             && self.len >= F
             && sp.wrapping_sub(self.base) <= self.len - F
@@ -247,7 +248,6 @@ pub struct Device {
 }
 
 #[cfg(any(tt_board_arm, tt_board_ia32))]
-#[path = "../port.rs"]
 #[allow(unsafe_code)]
 mod port;
 #[cfg(any(tt_board_arm, tt_board_ia32))]
@@ -264,6 +264,16 @@ mod tests {
         assert!(p.empty());
     }
     use super::*;
+    #[test]
+    fn rejects_invalid_windows_and_payload_overflow() {
+        assert!(!Window::<64, 0>::new(0, 512).frame(0));
+        assert!(!Window::<64, 3>::new(0, 512).frame(0));
+        assert!(!Window::<0, 8>::new(0, 512).frame(0));
+        assert!(!Window::<64, 8>::new(0, 63).frame(0));
+        assert!(!Window::<64, 8>::new(usize::MAX - 7, 512).frame(usize::MAX - 7));
+        assert!(!Window::<64, 8>::new(0, 512).payload(0, usize::MAX, 2));
+    }
+
     #[test]
     fn geometry() {
         assert_eq!(core::mem::size_of::<Inbox<0, 0>>(), 0);

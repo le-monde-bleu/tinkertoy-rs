@@ -2,10 +2,10 @@
 use super::*;
 use core::mem::MaybeUninit;
 #[cfg(tt_board_arm)]
-#[path = "arm.rs"]
+#[path = "../arm/mod.rs"]
 mod hw;
 #[cfg(tt_board_ia32)]
-#[path = "ia32.rs"]
+#[path = "../ia32/mod.rs"]
 mod hw;
 
 /// The macro contributes only typed static storage and two assembly ABI shims.

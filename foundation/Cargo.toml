@@ -1,0 +1,15 @@
+[package]
+name = "tt-startup"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+path = "common/lib.rs"
+
+[features]
+register-probe = []
+
+[lints.rust]
+unexpected_cfgs = { level = "deny", check-cfg = ["cfg(tt_board_arm)", "cfg(tt_board_ia32)"] }

@@ -2,9 +2,9 @@ id,module,phase,n30_source,interface,component,public_block,owner,foundation,pos
 01,Constraints,P3,src/tasks/attributes.rs,where + Handle<E>,能力组合,Priority 读取,调用方,ABI 必需条件,换属性表示,缺必需事件,无运行时注册表,必要常量检查,待验
 02,Scheduler,P5,src/scheduling/scheduler/assembly.rs,Schedule + Handle<E>,策略和事件路由,Order 比较函数,调度器,Trap 与动作校验,Multi 换 Scan,缺 Tick,未选队列和时间片预算,就绪成员校验,N30 示例仅宿主
 03,Memory Allocator,P6,src/storage/memory.rs,allocate/free 与关联块类型,账本和对齐器,Aligner::size,分配器,物理内存区授予,同一控制器换独立分配器,释放异域块,未选账本和堆池,区间与归属检查,待验
-04,Context Switcher,P2/P7,assembly/port.rs,Policy + Action,配套进入与恢复,无公开寄存器操作,机器底座,两端切换汇编,同轨迹切换平台,非法目标槽,未用嵌套状态,真实现场与恢复校验,待验
-05,Execution State,P2/P7,assembly/src/lib.rs,Context 受限视图,配套帧布局和访问,参数只读视图,机器底座,Window 与 Frames,两端参数返回等义,参数越界,另一目标帧和测试模型,当前目标帧,待验
-06,System Call,P7,assembly/port.rs,类型化服务函数,调用端和配套 ABI,受限参数转换,服务接口与机器底座,陷阱与写回,同协议换调用端,占用保留号,未选调用路径,其他服务共用陷阱,待验
+04,Context Switcher,P2/P7,assembly/port.rs,Policy + Action,配套进入与恢复,无公开寄存器操作,机器底座,两端切换汇编,同轨迹切换平台,非法目标槽,未用嵌套状态,真实现场与恢复校验,P2 同槽恢复与主机非法目标通过；P7 跨任务待验
+05,Execution State,P2/P7,assembly/src/lib.rs,Context 受限视图,配套帧布局和访问,参数只读视图,机器底座,Window 与 Frames,两端参数返回等义,参数越界,另一目标帧和测试模型,当前目标帧,P2 窗口与寄存器抽查通过；P7 配套验证待验
+06,System Call,P2/P7,assembly/port.rs,类型化服务函数,调用端和配套 ABI,受限参数转换,服务接口与机器底座,陷阱与写回,同协议换调用端,占用保留号,未选调用路径,其他服务共用陷阱,P2 陷阱往返与未知号拒绝通过；P7 服务绑定待验
 07,Dispatcher,P7,components/dispatch/src/lib.rs,请求到动作,映射器和钩子,Injector,分派器,Trap 解码,直接匹配换静态表,重复号或未知号,未选表与钩子,必要拒绝路径,待验
 08,Kernel Service Routines,P7/P8,src/tasks/controller.rs,参数与最小能力到结果,接收和唤醒服务,按需阻塞操作,服务提供者,设备原语,固定清单替换整组例程,缺唤醒能力,未用接收缓冲与硬件使能,发送与诊断,待验
 09,Execution Models,P8,src/system/runtime.rs,按能力绑定运行入口,线程与事件注册表,处理函数,执行模型,嵌套返回,同一非阻塞业务换模型,共享栈要求同步阻塞,独立工作栈或事件表,当前模型返回规则,待验

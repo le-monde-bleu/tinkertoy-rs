@@ -1,10 +1,9 @@
 //! IA-32 interrupt gates and checked stack-local service arguments.
 use super::{require, Trap, Window};
 use core::arch::{asm, global_asm};
-#[path = "../platforms/ia32/pc.rs"]
 mod pc;
 pub(super) use pc::{configure, fatal};
-global_asm!(include_str!("../platforms/ia32/boot.s"), options(raw));
+global_asm!(include_str!("boot.s"), options(raw));
 #[repr(C)]
 #[derive(Default)]
 struct Frame {
@@ -33,7 +32,17 @@ pub(super) fn read_byte() -> Option<u8> {
     (pc::input(0x3fd) & 1 != 0).then(|| pc::input(0x3f8))
 }
 pub(super) fn service(mut id: u32, words: [usize; 3]) -> u32 {
-    unsafe { asm!("int 255",inout("eax")id,in("edx")words.as_ptr()) }
+    // SAFETY: same interrupt ABI. EDI must survive pushad/popad.
+    #[cfg(feature = "register-probe")]
+    {
+        let mut marker = 0x51ab_724du32;
+        unsafe { asm!("int 255", inout("eax") id, in("edx") words.as_ptr(), inout("edi") marker) }
+        require(marker == 0x51ab_724d);
+    }
+    #[cfg(not(feature = "register-probe"))]
+    unsafe {
+        asm!("int 255",inout("eax")id,in("edx")words.as_ptr())
+    }
     id
 }
 pub(super) unsafe fn frame(top: usize, entry: usize, w: Region) -> usize {
