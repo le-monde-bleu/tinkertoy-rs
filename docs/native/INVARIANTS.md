@@ -98,7 +98,7 @@
 
 ## N6　受审配方的保护选择与验证复用
 
-[规则](../../host/contract-check/src/policy.rs) · [配对证据](../../host/contract-check/evidence.tsv) · [判定表](../../results/native/n6/decisions.csv) · [拒绝记录](../../results/native/n6/negative.csv) · [验证说明](N6.md)
+[规则](../../host/contract-check/src/policy.rs) · [配对证据](../../experiments/host/contract-check/evidence.tsv) · [判定表](../../results/native/n6/decisions.csv) · [拒绝记录](../../results/native/n6/negative.csv) · [验证说明](N6.md)
 
 | 责任 | 强制点与证据 | 限定与失效 |
 |---|---|---|

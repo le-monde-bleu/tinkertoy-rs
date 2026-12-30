@@ -51,7 +51,7 @@
 ### 两个独立工程对照
 
 - [embedded-io-async 的 Read](https://github.com/rust-embedded/embedded-hal/blob/064381624f73abfa9090d1ee3d224e6f53f9690f/embedded-io-async/src/lib.rs#L49-L70)鼓励未完成操作取消后无读副作用，但允许直接 DMA 等实现例外。read_exact 明确可能已消费部分字节。[接口讨论 #719](https://github.com/rust-embedded/embedded-hal/issues/719)直接讨论是否应区分两种 trait。它证明契约差异存在，没有证明数据丢失必然发生。流位置不变、内存可复用、通知不迟到是三个不同的承诺。
-- 本地 [Zephyr 版本表](../../tools/rtos_sources.py)对应的 [异步 UART 规范](https://github.com/zephyrproject-rtos/zephyr/blob/6ed0a3557f9bc6fc20c9381394579c4390a8c3bf/include/drivers/uart.h#L69-L81)在停用后允许先上报数据，再逐缓冲区释放，最后报告禁用。[nRF UARTE 实现](https://github.com/zephyrproject-rtos/zephyr/blob/6ed0a3557f9bc6fc20c9381394579c4390a8c3bf/drivers/serial/uart_nrfx_uarte.c#L1226-L1244)有当前与下一缓冲分别归还的分支。这条路径直接反驳“请求已取消等于所有缓冲已可复用”的简化。该历史版本与当前 Zephyr 不混用。
+- 本地 [Zephyr 版本表](../../experiments/tools/rtos_sources.py)对应的 [异步 UART 规范](https://github.com/zephyrproject-rtos/zephyr/blob/6ed0a3557f9bc6fc20c9381394579c4390a8c3bf/include/drivers/uart.h#L69-L81)在停用后允许先上报数据，再逐缓冲区释放，最后报告禁用。[nRF UARTE 实现](https://github.com/zephyrproject-rtos/zephyr/blob/6ed0a3557f9bc6fc20c9381394579c4390a8c3bf/drivers/serial/uart_nrfx_uarte.c#L1226-L1244)有当前与下一缓冲分别归还的分支。这条路径直接反驳“请求已取消等于所有缓冲已可复用”的简化。该历史版本与当前 Zephyr 不混用。
 
 ### Hubris、R3、RTIC
 

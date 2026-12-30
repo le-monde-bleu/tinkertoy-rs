@@ -48,7 +48,7 @@ def more(w):
             streams.append(row)
     r.write(w / "out/p9.json", dict(results=streams))
     report = (
-        P("tools/active_report.py")
+        P("experiments/tools/active_report.py")
         .read_text()
         .replace('lifecycle = meta.get("role") == "lifecycle"', "lifecycle = False")
         .replace(
@@ -60,7 +60,7 @@ def more(w):
     src = (
         P("experiments/p10/trace.py")
         .read_text()
-        .replace('["tools", str(deps.parent', '[str(root),"tools", str(deps.parent')
+        .replace('["experiments/tools", str(deps.parent', '[str(root),"experiments/tools", str(deps.parent')
         .replace(
             'take(16 if role == "monitor" else 8)',
             'take(len(rx) if not row["tx"] else (16 if role=="monitor" else 8))',

@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory(dir=P.home(), prefix="p10-cpp-") as temp:
     )
     for flags in [[], ["--uart", "--resume-idle"]]:
         subprocess.run(
-            [sys.executable, "-B", root / "tools/cpp.py", *flags],
+            [sys.executable, "-B", root / "experiments/tools/cpp.py", *flags],
             cwd=w,
             env=env,
             check=True,

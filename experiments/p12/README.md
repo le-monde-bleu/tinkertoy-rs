@@ -22,7 +22,7 @@
 
 同轮批量少 8993 条指令（18.3%），每帧省去 8 次逐字调用，增加首次绑定、凭证和原子操作。ARM Flash +336 B，IA-32 +288 B，两端 BSS +48 B，三个槽新增状态字及写入进度等元数据。ARM 联合峰值 +32 B。常量 EMPTY 让不可复制写权也能原地静态初始化，避免引入运行时数组构造循环。指令数限本组 QEMU 跟踪窗口，不折算周期或墙钟性能。
 
-按 tools/n21/scope.py 的 metrics 计 Rust 与 .s，截去 cfg(test) 尾部。foundation、modules/src、composition/src 合计 3143 → 3260 行，函数 293 → 303，分支 149 → 153。灌溉接线 417 → 495 行。底座 993 行，unsafe 计数 43，均未变。独立批量 LCS 审计中仅 tt-startup 命中，ARM 70/199，IA-32 69/200。审计用独立 IR 构建，IA-32 为 6360 B，表中采用实际运行镜像 6372 B，不混用两个产物。
+按 experiments/tools/n21/scope.py 的 metrics 计 Rust 与 .s，截去 cfg(test) 尾部。foundation、modules/src、composition/src 合计 3143 → 3260 行，函数 293 → 303，分支 149 → 153。灌溉接线 417 → 495 行。底座 993 行，unsafe 计数 43，均未变。独立批量 LCS 审计中仅 tt-startup 命中，ARM 70/199，IA-32 69/200。审计用独立 IR 构建，IA-32 为 6360 B，表中采用实际运行镜像 6372 B，不混用两个产物。
 
 ## 复验
 

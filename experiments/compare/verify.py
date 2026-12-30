@@ -3,7 +3,7 @@
 import json, sys, statistics as st, gzip, hashlib
 from pathlib import Path as P
 
-sys.path.insert(0, "tools")
+sys.path.insert(0, "experiments/tools")
 import active_report as ar
 
 if not __debug__:
@@ -78,7 +78,7 @@ for label in labels:
         k = key(label, role)
         row = get(k)
         m = row["meta"]
-        assert m["source"] == sha("tools/trace_sp.rs")
+        assert m["source"] == sha("experiments/tools/trace_sp.rs")
         assert loop["elf"][role] == m["sha256"] == images[k]["sha256"]
         assert (
             ar.replay(m, gzip.decompress((out / (k + ".gz")).read_bytes()))

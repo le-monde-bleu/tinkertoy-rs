@@ -3,7 +3,7 @@
 import gzip, hashlib, json, re, sys, subprocess
 from pathlib import Path as P
 
-sys.path.insert(0, "tools")
+sys.path.insert(0, "experiments/tools")
 from active_report import replay
 
 if not __debug__:

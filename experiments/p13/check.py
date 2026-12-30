@@ -99,7 +99,7 @@ def machine(w):
 def paired(w):
     import hashlib
 
-    sys.path.insert(0, "tools/n21")
+    sys.path.insert(0, "experiments/tools/n21")
     from scope import metrics
 
     rows = {}

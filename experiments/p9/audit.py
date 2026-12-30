@@ -60,8 +60,8 @@ assert digest(Path("results/2026-12-18/cpp-actuator.elf").read_bytes()) == stack
 uart = load("results/2026-12-18-uart/summary.json")
 report["historical_uart"] = {key: dict(Counter(row["result"] for row in uart
     if row["name"].rsplit("-",1)[0] == key)) for key in ["cpp-split","cpp-uart-split"]}
-source = Path("tools/cpp.py").read_text(encoding="utf8")
+source = Path("experiments/tools/cpp.py").read_text(encoding="utf8")
 report["patch_sha256_lf"] = {n.name: digest(ast.get_source_segment(source,n).encode())
     for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name.startswith("patch_")}
-report["patch_sha256_lf"]["uart_rx.hpp"] = digest(Path("tools/uart_rx.hpp").read_text(encoding="utf8").encode())
+report["patch_sha256_lf"]["uart_rx.hpp"] = digest(Path("experiments/tools/uart_rx.hpp").read_text(encoding="utf8").encode())
 print(json.dumps(report,indent=2))

@@ -4,11 +4,11 @@
 
 ## 口径与复现
 
-对照 [Tinkertoy 论文](https://doi.org/10.1109/TCAD.2022.3198907) 图 8、13 和表 IV–IX。[冻结输入](results/inputs.json)与[六个 C++ 重建哈希](results/cpp-build.json)。C++ 原样用于静态比较，运行版用 [UART 与 Actuator 空闲现场修正](../../tools/cpp.py)，原作者目录保持原样。`p9` 是测试脚本对当前 Rust 镜像的历史标签，`p9.json` 的 pinned 字段指向历史参照，实测 ELF 按 SHA-256 对齐 [P10.13](../p1013/results/unified.json)。
+对照 [Tinkertoy 论文](https://doi.org/10.1109/TCAD.2022.3198907) 图 8、13 和表 IV–IX。[冻结输入](results/inputs.json)与[六个 C++ 重建哈希](results/cpp-build.json)。C++ 原样用于静态比较，运行版用 [UART 与 Actuator 空闲现场修正](../tools/cpp.py)，原作者目录保持原样。`p9` 是测试脚本对当前 Rust 镜像的历史标签，`p9.json` 的 pinned 字段指向历史参照，实测 ELF 按 SHA-256 对齐 [P10.13](../p1013/results/unified.json)。
 
 论文使用 50 MHz LM3S811、ARM Fast Models、GCC 10.2.1。本地统一使用 Windows x64、xPack QEMU 9.2.4、LM3S6965EVB、Cortex-M3、UART1 回环，GCC 11.3.1 和 rustc 1.82.0。Zephyr 2.7.6 的 qemu_cortex_m3 默认预留超过 8 KiB SRAM，故四者一同改用 64 KiB SRAM 板型，保留各自链接布局。P10.13 和 C++ 仍按 8 KiB 布局。不能由此声称当前 Zephyr 配置能装入论文板型。
 
-FreeRTOS V10.4.3 用事件组，Zephyr 禁用用户态并用二值信号量。两者在 [历史移植](../../rtos/tasks.rs) 上通过 [Port](ports.rs) 调用与 P10.13 相同的三个应用和协议。输入线程加三个处理线程，Monitor 每次睡眠 100 ms，原版和 Rust 事件内核按各自节拍触发。比较顺序、输入和可观察输出，不比较采样周期。C++ 的应用代码、RTOS 线程入口和编译选项仍有差异。RTOS 的 Rust 适配层使用 opt-level=s，系统 C 代码沿用 [原配置](../../tools/rtos_build.py)。[依赖和配置哈希](results/ports.json)。
+FreeRTOS V10.4.3 用事件组，Zephyr 禁用用户态并用二值信号量。两者在 [历史移植](../rtos/tasks.rs) 上通过 [Port](ports.rs) 调用与 P10.13 相同的三个应用和协议。输入线程加三个处理线程，Monitor 每次睡眠 100 ms，原版和 Rust 事件内核按各自节拍触发。比较顺序、输入和可观察输出，不比较采样周期。C++ 的应用代码、RTOS 线程入口和编译选项仍有差异。RTOS 的 Rust 适配层使用 opt-level=s，系统 C 代码沿用 [原配置](../tools/rtos_build.py)。[依赖和配置哈希](results/ports.json)。
 
 在仓库根目录执行。沿用 [第一阶段工具链](../phase1/README.md)，另需同级 tinkertoy-rs/target/rtos 中的三个固定源码包及 python 工具目录。脚本只在独立目录生成移植副本、构建缓存与探针。实验脚本按冻结工具源码适配，修改历史驱动需重审。以下脚本需开启 Python 断言。
 
@@ -68,7 +68,7 @@ Rust 小位图节省的字节被对象对齐抵消。论文图 8 以 2^(L−3) �
 |Actuator|2277/119 · 4845/888 · 8568/920|3056/213|3056/225|2096/64|3653/664|5726/1066|
 |Gateway|3900/268 · 5976/792 · 10948/1032|4272/268|4264/268|3896/232|7188/752|9264/1157|
 
-[分片输入](results/p9.json)每套 Monitor 3 帧、Actuator 21 帧、Gateway 9 帧。任务开始后逐指令记录 SP 变化，按 [重放规则](../../tools/active_report.py) 保留挂起任务深度。识别 STMDB 软件保存的 32 B，Zephyr 存入线程控制块，避免重复计栈。RTOS 计 idle，Zephyr 启动 main 仅计预留。各格为内核峰值 + 各任务独立峰值之和 = 总和，括号内依次为同一时刻联合峰值、含栈 RAM 预算，均为 B。
+[分片输入](results/p9.json)每套 Monitor 3 帧、Actuator 21 帧、Gateway 9 帧。任务开始后逐指令记录 SP 变化，按 [重放规则](../tools/active_report.py) 保留挂起任务深度。识别 STMDB 软件保存的 32 B，Zephyr 存入线程控制块，避免重复计栈。RTOS 计 idle，Zephyr 启动 main 仅计预留。各格为内核峰值 + 各任务独立峰值之和 = 总和，括号内依次为同一时刻联合峰值、含栈 RAM 预算，均为 B。
 
 |节点|论文表 VIII 三系统总和|C++ 运行|Rust|FreeRTOS|Zephyr|
 |---|---|---|---|---|---|

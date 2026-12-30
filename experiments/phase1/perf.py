@@ -3,7 +3,7 @@
 import socket, time, statistics as st
 from run import P, sha, sys, sp, read, write, deps, here, env
 
-sys.path[:0] = ["tools", str(deps.parent / ".emu")]
+sys.path[:0] = ["experiments/tools", str(deps.parent / ".emu")]
 from board import receive, request, response
 from measure import connect_qmp
 

@@ -3,7 +3,7 @@
 import sys, json, gzip, hashlib
 from pathlib import Path as P
 
-sys.path[:0] = ["experiments/p1015", "tools", "tools/n21"]
+sys.path[:0] = ["experiments/p1015", "experiments/tools", "experiments/tools/n21"]
 from table_vi import audit, categories, rust
 from active_report import replay
 from scope import metrics
@@ -93,7 +93,7 @@ for k, v in now.items():
         assert trace["meta"]["sha256"] == v["sha256"]
         assert (
             trace["meta"]["source"]
-            == hashlib.sha256(P("tools/trace_sp.rs").read_bytes()).hexdigest()
+            == hashlib.sha256(P("experiments/tools/trace_sp.rs").read_bytes()).hexdigest()
         )
         assert (
             replay(trace["meta"], gzip.decompress(p.with_suffix(".gz").read_bytes()))

@@ -17,7 +17,7 @@ if len(sys.argv) == 2:
             "--quiet",
             r.pin,
             "--",
-            "tools",
+            "experiments/tools",
             "experiments/phase1",
             "experiments/compare",
             "experiments/p10",

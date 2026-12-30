@@ -26,15 +26,16 @@ if "base" in sys.argv:
             "--quiet",
             r.pin,
             "--",
-            "tools",
-            "rtos",
+            "experiments/tools",
+            "experiments/rtos",
             "experiments/phase1",
             "experiments/p10",
         ],
         check=True,
     )
     r.prepare(w)
-    shutil.copytree("rtos", w / "rtos")
+    # The frozen driver expects rtos/ relative to its temporary build root.
+    shutil.copytree("experiments/rtos", w / "rtos")
     call("experiments/p10/cpp.py", w, cwd=P.cwd())
     rows = json.loads(
         sp.check_output(["node", "experiments/p9/check.mjs", r.deps], cwd=w, env=env)
@@ -46,12 +47,12 @@ if "ports" in sys.argv:
     d.mkdir(parents=True, exist_ok=True)
     for name in ["freertos", "zephyr", "cmsis"]:
         shutil.copyfile(cache / (name + ".tgz"), d / (name + ".tgz"))
-    call(P("tools/rtos_sources.py").resolve())
+    call(P("experiments/tools/rtos_sources.py").resolve())
 
     def source(p):
         return P(p).read_text(encoding="utf8")
 
-    driver = source("tools/rtos_build.py")
+    driver = source("experiments/tools/rtos_build.py")
     driver = (
         driver[: driver.index("gcc =")]
         + "gcc = Path("
@@ -68,7 +69,7 @@ if "ports" in sys.argv:
         '(root / "python").absolute()', "Path(" + repr(str(cache / "python")) + ")"
     )
     (w / "build.py").write_text(driver, encoding="utf8")
-    tasks = source("rtos/tasks.rs").replace(
+    tasks = source("experiments/rtos/tasks.rs").replace(
         "use tinkertoy_rs::wire::*;", source("experiments/compare/ports.rs")
     )
     tasks = (

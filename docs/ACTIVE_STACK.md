@@ -25,9 +25,9 @@ python tools/active_report.py --out target/trace/new-report
 
 ## 记录格式和计算
 
-[Rust 插件](../tools/trace_sp.rs)在每条客户机指令执行前读取 SP、MSP、PSP、xPSR 的 IPSR 位，仅在四元组变化或软件保存指令前后写记录。小端 `<Q6I` 依次为指令序号、前一条 PC、当前 PC、SP、MSP、PSP、IPSR，文件末尾另有 u64 总指令数。成功轨迹压缩前将序号转换为相邻差值，复算时累加还原。超时文件保留绝对序号。每个成功样本附寄存器快照和栈区元数据。轨迹支持重建栈深变化，未记录所有无变化指令的 PC。
+[Rust 插件](../experiments/tools/trace_sp.rs)在每条客户机指令执行前读取 SP、MSP、PSP、xPSR 的 IPSR 位，仅在四元组变化或软件保存指令前后写记录。小端 `<Q6I` 依次为指令序号、前一条 PC、当前 PC、SP、MSP、PSP、IPSR，文件末尾另有 u64 总指令数。成功轨迹压缩前将序号转换为相邻差值，复算时累加还原。超时文件保留绝对序号。每个成功样本附寄存器快照和栈区元数据。轨迹支持重建栈深变化，未记录所有无变化指令的 PC。
 
-[回放器](../tools/active_report.py)从首次进入已识别的应用或空闲 PSP 栈的线程模式开始计数。剔除启动和 Zephyr 建线程用的 main 栈。按物理栈归类，Kernel 为 MSP 栈顶减 MSP，包括常驻深度。User 为各独立 PSP 栈深度峰值之和，包含空闲栈，名字不表示权限级别。共享栈只算一次。异常自动入栈已体现在指针中。
+[回放器](../experiments/tools/active_report.py)从首次进入已识别的应用或空闲 PSP 栈的线程模式开始计数。剔除启动和 Zephyr 建线程用的 main 栈。按物理栈归类，Kernel 为 MSP 栈顶减 MSP，包括常驻深度。User 为各独立 PSP 栈深度峰值之和，包含空闲栈，名字不表示权限级别。共享栈只算一次。异常自动入栈已体现在指针中。
 
 C++、Rust 和 FreeRTOS 在切换路径以 R0 为 PSP 副本执行 `stmdb r0!, {r4-r11}`，写入的 32 B 不会同步改变 PSP。采集器定位该指令，回放在执行后计入这段空间，直到 PSP 变化或返回线程模式。Zephyr 在控制块保存这组寄存器。移植到其他切换代码时须重新核对指令语义。raw_psp_sum 提供仅看 PSP 的对照。
 

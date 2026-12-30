@@ -27,7 +27,7 @@ def code(p):
 
 
 src = (
-    P("tools/active_report.py")
+    P("experiments/tools/active_report.py")
     .read_text()
     .replace('lifecycle = meta.get("role") == "lifecycle"', "lifecycle = False")
     .replace(

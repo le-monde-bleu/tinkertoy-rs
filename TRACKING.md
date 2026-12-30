@@ -257,7 +257,7 @@ Monitor 全程指令中位数增加 1.85%。保留 R2、R7 负结果、动态策
 
 ### 代码取舍
 
-- [C++ 构建脚本](tools/cpp.py)的 --uart 选项为三个应用分别创建副本，保留 target/ref、原版 cpp 和第七轮 cpp-fixed。[新接收函数](tools/uart_rx.hpp)在中断间保留消息和填充位置，不等未来字节。一次最多提交一帧，空中断立即返回。Gateway 有等待线程时保持 RX 中断有效，无接收者时屏蔽，重新入队时恢复。三者均取消接收末尾无条件写 ICR。
+- [C++ 构建脚本](experiments/tools/cpp.py)的 --uart 选项为三个应用分别创建副本，保留 target/ref、原版 cpp 和第七轮 cpp-fixed。[新接收函数](experiments/tools/uart_rx.hpp)在中断间保留消息和填充位置，不等未来字节。一次最多提交一帧，空中断立即返回。Gateway 有等待线程时保持 RX 中断有效，无接收者时屏蔽，重新入队时恢复。三者均取消接收末尾无条件写 ICR。
 - [Rust 板级代码](examples/board/mod.rs)将启动地址通告移到状态安装和 UART 配置完成后，包括栈实验 Gateway。保留原有分片处理和 8 字节协议。修复不依赖延长超时、补发无效帧或重试。协议仍没有任意丢字节后的自动重同步机制。
 
 ### 对照实验
@@ -301,7 +301,7 @@ python tools/uart_trials.py --live target/uart/regression.json
 2. 唤醒时 Cortex-M3 自动压入 32 B，EventHandlerSwitcher 另存 R4–R11 共 32 B。新事件的入口保存这个 oldStack。处理结束后 SyscallEventHandlerReturn 已将共享栈指针恢复到该位置。
 3. 队列为空时调度器选回空闲任务。CooperativeEventHandlerTrampolineContextInjector 只判断 next != prev，因此又在已保存的空闲上下文下面创建入口。异常返回消耗的是新入口，旧空闲上下文的 64 B 和外层 8 B 留在栈中。重复发生在回到空闲任务时，不能按所有 UART 中断或系统调用次数计数。
 
-[修复构建](tools/cpp.py)只在独立的 Actuator 源码副本替换注入器。启动仍构建一次空闲入口，后续返回事件 0 直接恢复已有上下文，其他事件仍按原条件构建。未改动调度策略、消息、打印或栈大小。
+[修复构建](experiments/tools/cpp.py)只在独立的 Actuator 源码副本替换注入器。启动仍构建一次空闲入口，后续返回事件 0 直接恢复已有上下文，其他事件仍按原条件构建。未改动调度策略、消息、打印或栈大小。
 
 - 对照组连续 4 轮干湿切换，8 次从 WFI 进入 UART 异常时，硬件入栈后 PSP 深度依次为 40、112、184、256、328、400、472、544，用户栈峰值 720。未继续把原版推到 1024 B 边界。
 - 修复版连续 16 轮收到 16 次关阀确认，32 次对应深度均为 40，用户栈峰值 216。首次正式长测在 UART 接收处超时（IPSR 22，PC 0x5e4），重启后完成。长测允许在尚未收到任何响应字节时补发无效帧，两个成功长测均未使用。调试期间另有一次试跑超时。栈修复未解决串口时序问题。
@@ -380,7 +380,7 @@ python tools/stack_trials.py --out target/new-seven
 
 ## 2026-12-18 · 第五轮 FreeRTOS 与 Zephyr 动态栈水位
 
-第四轮代码和实验记录已推送至 [f414fe2](https://github.com/le-monde-bleu/tinkertoy-rs/commit/f414fe2)。本轮沿用该版本的六个 RTOS 镜像，逐一核对[第四轮 SHA-256](results/2026-12-18-ports/summary.json)，没有重编或在应用内添加测量函数。QEMU 的 GDB 接口负责暂停、填充和启动阶段采样，QMP 负责实验结束时读取完整 SRAM。见[复测手册](docs/PORTS.md)、[采集脚本](tools/rtos_water.py)与[离线核验](tools/water_report.py)。
+第四轮代码和实验记录已推送至 [f414fe2](https://github.com/le-monde-bleu/tinkertoy-rs/commit/f414fe2)。本轮沿用该版本的六个 RTOS 镜像，逐一核对[第四轮 SHA-256](results/2026-12-18-ports/summary.json)，没有重编或在应用内添加测量函数。QEMU 的 GDB 接口负责暂停、填充和启动阶段采样，QMP 负责实验结束时读取完整 SRAM。见[复测手册](docs/PORTS.md)、[采集脚本](experiments/tools/rtos_water.py)与[离线核验](tools/water_report.py)。
 
 ### 六个镜像的结果
 
@@ -417,7 +417,7 @@ python tools/stack_trials.py --out target/new-seven
 | 论文第 VI、IX 节及 Architecture/x86。上轮仅有切换程序 | [事件应用](ia32/app_events.rs)复用 Sensor 与 Valve。Monitor 由 PIT 驱动阈值检测，在父帧下建立抢占帧。Actuator 协作处理开关阀、缺水与确认。COM1 使用 IRQ4 | 三个独立的 v86 实例运行。50、30 保持原状态，51、29 触发转换。验证重复关阀、缺水、补水和 ACK |
 | Gateway 原有三个翻译线程只在 ARM 运行 | [IA-32 Gateway](ia32/app_gateway.rs)使用 Workers 和四条独立任务栈。int 255 保存 EAX、EDX 及返回帧。整帧收齐后写回 32，按等待顺序恢复 | 错帧后恢复，分四段发送、三帧连续发送及含零字节和高位字节的负载均通过。协议沿用控制器支持的短选项子集 |
 | 论文图 12 的创建与回收 | [IA-32 生命周期](ia32/app_lifecycle.rs)使用与 ARM 相同的 Controller。先尝试非法入口，再启动高优先级子线程 | 六轮创建、抢占、阻塞、唤醒、退出，验证局部数据保留及槽号复用。使用固定栈长和事先允许的入口 |
-| 论文第 11 页 XI.D.1 的第三方移植方法 | [FreeRTOS](rtos/free.c)采用 Event Group，[Zephyr](rtos/zephyr.c)采用二值信号量并关闭用户空间。相同的 [Rust 任务](rtos/tasks.rs)调用原有 wire 模块。各自构建 Monitor、Actuator、Gateway | 两套 RTOS 都以真实内核在 QEMU 上运行。版本、板型、输入线程、优先级、缓冲和时钟均为重建时的选择，未取得作者应用工程 |
+| 论文第 11 页 XI.D.1 的第三方移植方法 | [FreeRTOS](experiments/rtos/free.c)采用 Event Group，[Zephyr](experiments/rtos/zephyr.c)采用二值信号量并关闭用户空间。相同的 [Rust 任务](experiments/rtos/tasks.rs)调用原有 wire 模块。各自构建 Monitor、Actuator、Gateway | 两套 RTOS 都以真实内核在 QEMU 上运行。版本、板型、输入线程、优先级、缓冲和时钟均为重建时的选择，未取得作者应用工程 |
 | EmulationController 联动 | [控制器](examples/controller.rs)按板型核验栈地址范围。[串口桥](ia32/bridge.mjs)把 v86 对接到原控制器 | 三种新增平台均通过自动联动。协议回归另使用相同输入与预期输出，测试不依赖串口日志中的自报成功标志 |
 
 ### 空间与时延
@@ -565,7 +565,7 @@ IA-32 三应用在同特权级运行，Ring 3 仍由独立镜像验证。未覆�
 ## 3. 复现过程与决策
 
 1. **保留旧原型。** 旧示例用 40 单阈值、显式恢复点、BKPT 退出，无法验证异步异常返回。保留为快速回归。新目标按原版低于 30 和高于 50 的条件切换读数处理函数，30 与 50 均不触发切换。
-2. **建立 C++ 基线。** Windows 上用 [cpp.py](tools/cpp.py) 直接执行原工程的分文件编译、启动对象排序和链接脚本。保留 Cortex-M3、C++20、-Os、节回收和动态分配。功能版定义 KERNEL_SIMPLE_PANIC，保留计时器和打印调用路径。另编译带 RUN_STACK_EXP 的求值版。后者禁用 Monitor 定时器，未用来跑浇水链路。原版编译有 CMSIS volatile、汇编写 APSR 和未覆盖方法返回等警告，未改上游代码。
+2. **建立 C++ 基线。** Windows 上用 [cpp.py](experiments/tools/cpp.py) 直接执行原工程的分文件编译、启动对象排序和链接脚本。保留 Cortex-M3、C++20、-Os、节回收和动态分配。功能版定义 KERNEL_SIMPLE_PANIC，保留计时器和打印调用路径。另编译带 RUN_STACK_EXP 的求值版。后者禁用 Monitor 定时器，未用来跑浇水链路。原版编译有 CMSIS volatile、汇编写 APSR 和未覆盖方法返回等警告，未改上游代码。
 3. **校正串口协议。** 第一次把启动时的共享栈地址误当成干告警。现先验证 0x4657、设备类型及栈地址，再检查干、湿、关阀确认和缺水消息。控制器使用自定义 C++ 位域布局，版本位在低两位。网关输入用原控制器的 localhost、10086、/moisture 和 4 字节负载。
 4. **区分两类超时。** 一次 Rust 快照显示读数已经是 65，计时只走了 2,460/5,000。Monitor 功能测试改用虚拟时钟推进。另一次原版[超时日志](results/2026-12-17/earlier-timeout.log)对应异常号 22、程序计数器 0x1f6、r3 为 0。反汇编落在 PL011 轮询接收寄存器的循环。该快照只证明采样时处于等待，不能单靠它断定额外中断的来源。为防止无限等待，测试控制器只在首字节超时后允许最多三次无效魔数填充并记录。**[归档运行](results/2026-12-17/board.log)没有触发填充。** Gateway 从不走恢复逻辑。早期快照被后续运行覆盖，保留了失败日志与此次手工记录。
 5. **校正性能对照。** 初版 Rust UART 未启用 FIFO，往返中位数曾为 9.259 ms。改为两版都使用 FIFO 后重新测量。主机不同批次负载变化明显，不能把轮次差直接归因于 FIFO。Rust 单独保留 fmt-http 编译开关，控制格式化实现，其他解析、调度及响应校验相同。
@@ -601,7 +601,7 @@ IA-32 三应用在同特权级运行，Ring 3 仍由独立镜像验证。未覆�
 | Rust 默认 | 1000 | 5.198 | 13.170 | 6.280 | 6.485 | 0.902 |
 | Rust fmt-http | 1000 | 5.384 | 37.890 | 6.536 | 6.748 | 1.326 |
 
-[测试代码](tools/board.py) 排除一次预热，串行发送 32 字节请求，计时至收到并校验全部响应。计时含 Windows 调度、Python、回环 TCP、QEMU 和串口模型。三组顺序执行，CSV 中相同行号是各组内部序号，没有配对含义。论文表 IX 记录原版中位数 0.67 ms，环境不同。一次顺序运行不足以主张性能等价或优势。
+[测试代码](experiments/tools/board.py) 排除一次预热，串行发送 32 字节请求，计时至收到并校验全部响应。计时含 Windows 调度、Python、回环 TCP、QEMU 和串口模型。三组顺序执行，CSV 中相同行号是各组内部序号，没有配对含义。论文表 IX 记录原版中位数 0.67 ms，环境不同。一次顺序运行不足以主张性能等价或优势。
 
 ### 伙伴分配器与构件测试
 

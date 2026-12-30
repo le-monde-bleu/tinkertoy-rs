@@ -6,7 +6,7 @@
 
 ## 比较对象和口径
 
-- 对照 [TCAD 论文](https://doi.org/10.1109/TCAD.2022.3198907) 图 8、表 VI–IX（作者版 PDF 第 11 页）及[固定版本源码](../../docs/type-safe-composition/P1-P20.md)。作者 C++ 的原样构建只做静态比较。动态实验使用独立副本中的 [UART 和 Actuator 空闲现场修正](../../tools/cpp.py)。[六份 C++ 重建](results/cpp-build.json)均与历史 ELF 摘要相符，运行时由测试驱动读取等哈希的归档镜像。未将运行修正归于作者。
+- 对照 [TCAD 论文](https://doi.org/10.1109/TCAD.2022.3198907) 图 8、表 VI–IX（作者版 PDF 第 11 页）及[固定版本源码](../../docs/type-safe-composition/P1-P20.md)。作者 C++ 的原样构建只做静态比较。动态实验使用独立副本中的 [UART 和 Actuator 空闲现场修正](../tools/cpp.py)。[六份 C++ 重建](results/cpp-build.json)均与历史 ELF 摘要相符，运行时由测试驱动读取等哈希的归档镜像。未将运行修正归于作者。
 - Rust 1.82.0、Cargo frozen、关闭增量，git archive 导出至空目录。[输入摘要](results/inputs.json)绑定版本。`p9` 是测试脚本的 Rust 标签，`pinned` 为历史 N30 参照。ARM 三个 ELF 与 P10.16 一致。共用已安装工具链、模拟器和固定源码依赖，没有复用 Rust 构建目录。
 - ARM Cortex-M3 用 QEMU 9.2.4、LM3S811EVB；[三节点闭环](../compare/loop.py)另用 LM3S6965EVB。C++ 用 ARM GCC 11.3.1。论文的 GCC 10.2.1、50 MHz Fast Models 和最终链接输入没有复现。IA-32 用 v86 核对 Rust，不把作者通用 x86 移植视作有可比较的 IA-32 浇水系统。FreeRTOS、Zephyr 见[历史补测](../compare/README.md)，未混入此次重测。
 

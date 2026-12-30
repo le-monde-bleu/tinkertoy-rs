@@ -25,8 +25,8 @@
 |版本|证据与使用方式|
 |---|---|
 |作者原样|[原始 Actuator ELF](../../results/2026-12-18/cpp-actuator.elf) 与[历史栈记录](../../results/2026-12-18-stack/summary.json)中的 cpp-actuator-4 哈希一致。原始分片实验 cpp-split 三次均出现 empty-reentry。本轮不把未修正版本计入 15 次通过数|
-|UART 修正|[patch_uart、patch_gateway](../../tools/cpp.py)及[分片读取代码](../../tools/uart_rx.hpp)。事件端保留半帧，不主动清除下一帧的 RX；网关在无读取者时屏蔽 RX，入队时重新使能。[历史分片记录](../../results/2026-12-18-uart/summary.json)中 cpp-uart-split 三次通过。本轮 Monitor、Gateway 使用该变体|
-|Actuator 空闲恢复修正|[patch_idle](../../tools/cpp.py)跳过为空闲任务重建 trampoline。原样 4 轮、仅修正空闲恢复 16 轮在历史记录中的 user 分别为 720、216 B，轮数不同，仅用作根因背景。本轮 Actuator 使用 UART 与空闲恢复均修正的 cpp-uart-idle 变体|
+|UART 修正|[patch_uart、patch_gateway](../tools/cpp.py)及[分片读取代码](../tools/uart_rx.hpp)。事件端保留半帧，不主动清除下一帧的 RX；网关在无读取者时屏蔽 RX，入队时重新使能。[历史分片记录](../../results/2026-12-18-uart/summary.json)中 cpp-uart-split 三次通过。本轮 Monitor、Gateway 使用该变体|
+|Actuator 空闲恢复修正|[patch_idle](../tools/cpp.py)跳过为空闲任务重建 trampoline。原样 4 轮、仅修正空闲恢复 16 轮在历史记录中的 user 分别为 720、216 B，轮数不同，仅用作根因背景。本轮 Actuator 使用 UART 与空闲恢复均修正的 cpp-uart-idle 变体|
 
 三份 C++ 镜像取自[验收归档](../../results/2026-12-18-acceptance/accept-apps/)，沿用历史名称和构建记录。未修改作者源码，未重新编译 C++。审计单独记录各补丁函数和头文件的 LF 归一化摘要。P9 复核行为，不把历史测量当作当前开销。
 
@@ -43,4 +43,4 @@ if ($LASTEXITCODE) { throw "P9 trace failed" }
 python -B experiments/p9/audit.py target/p9-run.json
 ```
 
-ARM 使用回环 TCP 串口。早期 Windows 标准输入注入时 Gateway 在不同帧位置超时，改用与 [board.py](../../tools/board.py) 一致的连接后通过，未确定标准输入失效的底层原因。默认时钟下 N30 Monitor 在第二次湿度更新后一次超过 16 s。最终三种 ARM Monitor 统一使用 `-icount shift=8,sleep=off`，保留原分频和采样周期，按虚拟时钟验证。其他 ARM 配方不改变计时。无超时重发或补齐。不据此推断真实延迟、任意输入速率下无丢帧或物理设备可靠性。
+ARM 使用回环 TCP 串口。早期 Windows 标准输入注入时 Gateway 在不同帧位置超时，改用与 [board.py](../tools/board.py) 一致的连接后通过，未确定标准输入失效的底层原因。默认时钟下 N30 Monitor 在第二次湿度更新后一次超过 16 s。最终三种 ARM Monitor 统一使用 `-icount shift=8,sleep=off`，保留原分频和采样周期，按虚拟时钟验证。其他 ARM 配方不改变计时。无超时重发或补齐。不据此推断真实延迟、任意输入速率下无丢帧或物理设备可靠性。

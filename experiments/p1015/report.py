@@ -3,7 +3,7 @@
 import sys, gzip, subprocess as sp, json
 from pathlib import Path as P
 
-sys.path[:0] = ["tools", "tools/n21"]
+sys.path[:0] = ["experiments/tools", "experiments/tools/n21"]
 from active_report import replay
 from scope import metrics
 

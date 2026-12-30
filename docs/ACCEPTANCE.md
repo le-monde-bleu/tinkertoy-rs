@@ -68,7 +68,7 @@ Flash 按已分配的闪存节加初始化 data 计。静态 RAM 统计 RAM 节�
 
 用 git archive 导出第十二轮到新的空目录，未复用旧 target 中的项目对象、ELF、Cargo 缓存或 CMake 构建目录。使用同一 Windows 主机和已装工具链，复用固定 Git 源码缓存、xPack 工具、Python 包、v86 及 BIOS、带哈希的 RTOS 源码压缩包。重新导出上游固定提交、解压并校验第三方源码。历史对照 rust-before 和 rust-split 按原脚本使用冻结的 ELF，当前版本均从源码构建。发现问题后将本轮工具修正放入该副本复测。[日志摘录](../results/2026-12-18-acceptance/validation.txt)保留版本、测试及失败信息。运行过程中的编译警告和机器路径已省略。
 
-- **中文路径**　PYTHONUTF8=1 时 Windows GCC 输出的本地编码 CRT 路径被误按 UTF-8 解码，第一次编译中止。[cpp.py](../tools/cpp.py)改用 Windows 本地编码读取该命令，其他平台保持默认。修正后原版、评估版、演示版与修正副本均能构建。
+- **中文路径**　PYTHONUTF8=1 时 Windows GCC 输出的本地编码 CRT 路径被误按 UTF-8 解码，第一次编译中止。[cpp.py](../experiments/tools/cpp.py)改用 Windows 本地编码读取该命令，其他平台保持默认。修正后原版、评估版、演示版与修正副本均能构建。
 - **未修改的 C++**　标准流程一次、复用镜像两次，均在浇水时超时，分别等待关阀消息、确认、关阀消息。Gateway 各次均完成 1000 个请求。保留原入口，不自动改用修正副本。[新增选项](../tools/reproduce.py) --corrected 明确启用已有 UART 和空闲任务修正，在独立目录输出，C++ 等待时禁用无效帧填充。修正流程两次通过。[标准流程摘要](../results/2026-12-18-acceptance/corrected-summary.json)沿用旧 Flash 节口径，不含 RAM 中 data 的初值。应用资源对照统一看第 3 节。
 - **UART 专项**　[80 次串口实验](../results/2026-12-18-acceptance/final-eight/summary.json)含启动即发送 8 次、分片、土壤湿度、突发和浇水各 3 次，每版 20 次。未修改 C++ 通过 10 次，7 次空 FIFO 重入、3 次数据滞留。冻结的旧 Rust 通过 12 次，8 次启动清空输入。仅修 UART 的 C++ 和当前 Rust 各 20 次通过。未改作者仓库。
 - **栈专项**　[独立复测](../results/2026-12-18-acceptance/final-seven/summary.json)保留原版、只修空闲任务的 C++、中间构建与当前 Rust。仅修空闲任务的 C++ 仍有 4 次超时，按原脚本重试后获得有效跟踪。初始化 RTOS 水位采集时 Zephyr Gateway 尚未生成，废弃该批次，所有镜像完成后另起目录完整采集。

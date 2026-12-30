@@ -39,6 +39,7 @@ def sha(p):
 
 def prepare(w):
     w.mkdir()
+    # Paths inside the pinned Git archive retain the original tools/ layout.
     paths = ".cargo Cargo.toml Cargo.lock foundation modules composition systems/smoke systems/irrigation apps/monitor apps/actuator apps/gateway experiments/machine.mjs experiments/p1/baseline.json experiments/p9/check.mjs experiments/p10 experiments/p3/downstream experiments/p5/scan.rs tools/trace_sp.rs tools/measure.py tools/active_report.py tools/board.py tools/cpp.py results/2026-12-18-acceptance/accept-apps".split()
     paths += [
         "results/2026-12-18/cpp-" + role + ".elf"
@@ -108,7 +109,7 @@ if __name__ == "__main__":
             "experiments/p10",
             "experiments/p1011",
             "experiments/p1",
-            "tools",
+            "experiments/tools",
         ],
         check=True,
     )

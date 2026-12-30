@@ -7,7 +7,7 @@ from pathlib import Path as P
 sys.path.insert(0, "experiments/phase1")
 import run as r
 
-sys.path[:0] = ["tools", str(r.deps.parent / ".emu")]
+sys.path[:0] = ["experiments/tools", str(r.deps.parent / ".emu")]
 from board import message, request, response, receive
 from measure import connect_qmp
 

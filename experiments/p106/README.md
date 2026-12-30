@@ -46,7 +46,7 @@ ARM 可用任务栈 1024 B，STACKS 含边界开销。IA-32 未采集动态栈�
 
 ## 规模和复杂度
 
-沿用 P10 的 foundation、modules、composition 范围，去除独立测试和内联测试段，按 [scope.metrics](../../tools/n21/scope.py) 计有效行和语法项。语法计数不能替代路径分析或编译后的指令数。
+沿用 P10 的 foundation、modules、composition 范围，去除独立测试和内联测试段，按 [scope.metrics](../tools/n21/scope.py) 计有效行和语法项。语法计数不能替代路径分析或编译后的指令数。
 
 |指标|P10.5|P10.6|
 |---|---:|---:|

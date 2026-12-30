@@ -168,7 +168,7 @@ for k, x in new.items():
         print(k, pairs[k]["file"], x["file"], x["memory"])
 import gzip, sys
 
-sys.path.insert(0, "tools")
+sys.path.insert(0, "experiments/tools")
 from active_report import replay
 
 for case, marker in [("capacity", "Fits<4, 1>"), ("wake", "Route<Wake>")]:

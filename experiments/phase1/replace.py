@@ -2,7 +2,7 @@
 
 from run import *
 
-sys.path[:0] = ["tools", str(deps.parent / ".emu")]
+sys.path[:0] = ["experiments/tools", str(deps.parent / ".emu")]
 from elftools.elf.elffile import ELFFile
 
 w = P(sys.argv[1]).resolve()
@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory(prefix="phase1-swap-", dir=P.home()) as tmp:
             [
                 sys.executable,
                 "-B",
-                P("tools/cpp.py").resolve(),
+                P("experiments/tools/cpp.py").resolve(),
                 "--uart",
                 "--resume-idle",
             ],

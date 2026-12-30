@@ -3,7 +3,7 @@
 import sys, shutil, subprocess as sp, json, gzip, tempfile
 from pathlib import Path as P
 
-sys.path[:0] = ["experiments/phase1", "tools", "tools/n21", "../tinkertoy-rs-open/.emu"]
+sys.path[:0] = ["experiments/phase1", "experiments/tools", "experiments/tools/n21", "../tinkertoy-rs-open/.emu"]
 from run import prepare, env, deps, read, write, sha
 from scope import metrics
 from elftools.elf.elffile import ELFFile

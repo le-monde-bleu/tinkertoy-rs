@@ -3,7 +3,7 @@
 import hashlib, json, os, shutil, subprocess as sp, sys, tempfile
 from pathlib import Path as P
 
-sys.path[:0] = ["../tinkertoy-rs-open/.emu", "tools/n21"]
+sys.path[:0] = ["../tinkertoy-rs-open/.emu", "experiments/tools/n21"]
 from elftools.elf.elffile import ELFFile
 from scope import metrics
 

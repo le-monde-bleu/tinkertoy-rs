@@ -3,7 +3,7 @@
 import statistics as st
 from run import P, read, sha, sys, gzip, json, here, pin
 
-sys.path.insert(0, "tools")
+sys.path.insert(0, "experiments/tools")
 import active_report as ar
 
 if not __debug__:

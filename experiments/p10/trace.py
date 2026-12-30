@@ -6,7 +6,7 @@ from pathlib import Path as P
 root = P(sys.argv[1]).resolve()
 out = root / "out"
 deps = P("../tinkertoy-rs-open/target").resolve()
-sys.path[:0] = ["tools", str(deps.parent / ".emu")]
+sys.path[:0] = ["experiments/tools", str(deps.parent / ".emu")]
 import measure as m, active_report as ar
 from board import receive
 
@@ -25,7 +25,7 @@ sp.run(
         "cdylib",
         "-Cpanic=abort",
         "-O",
-        "tools/trace_sp.rs",
+        "experiments/tools/trace_sp.rs",
         "-o",
         dll,
     ],
@@ -135,7 +135,7 @@ def run(row):
                     proc.kill()
     raw = (work / "changes.bin").read_bytes()
     meta = dict(
-        source=sha(P("tools/trace_sp.rs")),
+        source=sha(P("experiments/tools/trace_sp.rs")),
         plugin=sha(dll),
         system=v,
         role=role,

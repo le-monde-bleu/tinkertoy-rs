@@ -42,6 +42,6 @@
 |[regress](results/regress.json)|两端旧九线程抢占退出流程和批量 Gateway 九帧输入、回执通过。分别覆盖默认空回执和单步发布兼容路径|
 |[audit](results/lcs.json)|复用 P10.11 展开与 IR 归属方法，增加 recycle。仅 tt-startup 命中。既有 Monitor、Actuator、批量 Gateway 在两端均未出现 checked.rs 和 workers.rs 对应的链接源行|
 
-按 tools/n21/scope.py 的 metrics 对 .rs、.s 截去测试尾部。底座 993 → 1018 行，新增 25 行安全接口与回执调用，unsafe 计数 43、汇编计数 12 不变。modules/src 与 composition/src 合计 2267 → 2514 行，函数 240 → 261，分支 112 → 126。硬件端口、汇编和链接脚本未改。对比 [P13 同口径审计](../p13/results/lcs.json)，既有六个应用镜像的装载大小、BSS、状态大小、可信 LCS 和总 LCS 均不变。新配方审计构建的 ARM Flash 为 5678 B、可信 LCS 90/199，IA-32 PT_LOAD 文件字节为 9039 B、可信 LCS 88/200。新配方包含验收断言，不能用整个镜像大小代替机制增量。
+按 experiments/tools/n21/scope.py 的 metrics 对 .rs、.s 截去测试尾部。底座 993 → 1018 行，新增 25 行安全接口与回执调用，unsafe 计数 43、汇编计数 12 不变。modules/src 与 composition/src 合计 2267 → 2514 行，函数 240 → 261，分支 112 → 126。硬件端口、汇编和链接脚本未改。对比 [P13 同口径审计](../p13/results/lcs.json)，既有六个应用镜像的装载大小、BSS、状态大小、可信 LCS 和总 LCS 均不变。新配方审计构建的 ARM Flash 为 5678 B、可信 LCS 90/199，IA-32 PT_LOAD 文件字节为 9039 B、可信 LCS 88/200。新配方包含验收断言，不能用整个镜像大小代替机制增量。
 
 结论限于选中配方。实验支持将身份、提交权和最后访问检查迁移到这两个场景。尚未证明相对集中式或手写局部协议的复验成本优势，也不能从未选中时的裁剪结果推导启用后的时间成本。

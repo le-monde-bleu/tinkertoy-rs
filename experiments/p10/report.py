@@ -3,7 +3,7 @@
 import gzip, hashlib, json, re, sys, subprocess
 from pathlib import Path as P
 
-sys.path[:0] = ["tools", "tools/n21", "../tinkertoy-rs-open/.emu"]
+sys.path[:0] = ["experiments/tools", "experiments/tools/n21", "../tinkertoy-rs-open/.emu"]
 import scope, active_report as ar
 from elftools.elf.elffile import ELFFile
 
