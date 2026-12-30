@@ -56,14 +56,14 @@ impl Driver {
 impl Routes for Driver {
     type Key = Op;
     fn receive(&mut self, c: Context) -> Action {
-        while let Some((k, x)) = self.input.next(c.read) {
+        while let Some((k, x)) = self.input.next(&mut *c.read) {
             if k == MOISTURE {
                 self.level = x
             }
         }
         Action::Run(0, 0)
     }
-    fn tick(&mut self, _: Context) -> Action {
+    fn tick(&mut self, _: usize) -> Action {
         self.ticks += 1;
         if self.ticks == if cfg!(target_arch = "arm") { 5000 } else { 10 } {
             self.ticks = 0;

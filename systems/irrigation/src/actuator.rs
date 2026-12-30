@@ -47,8 +47,8 @@ struct Driver {
 impl Driver {
     // Keep the receive loop in the trap frame, including the Done fast path.
     #[inline(always)]
-    fn drain(&mut self, read: fn() -> Option<u8>) -> Action {
-        while let Some((k, x)) = self.input.next(read) {
+    fn drain(&mut self, read: &mut dyn FnMut() -> Option<u8>) -> Action {
+        while let Some((k, x)) = self.input.next(&mut *read) {
             match k {
                 WATER => self.level = x,
                 DRY => return activation(0, self.events.post(1)),

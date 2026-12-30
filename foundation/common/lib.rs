@@ -38,14 +38,14 @@ pub enum Trap {
     Service(u8),
 }
 
-/// Numeric observations only. Neither this snapshot nor a caller-supplied
-/// address can be passed back as a restore target.
-pub struct Context {
+/// A policy borrows the receive operation only for this trap.
+/// Numeric observations cannot be passed back as a restore target.
+pub struct Context<'a> {
     pub current: usize,
     /// Relative to the arena, never a stack pointer.
     pub window_start: usize,
     pub offset: usize,
-    pub read: fn() -> Option<u8>,
+    pub read: &'a mut dyn FnMut() -> Option<u8>,
 }
 pub type Handler = extern "C" fn() -> !;
 pub enum Action {
@@ -103,7 +103,7 @@ pub trait Config<const N: usize> {
 pub trait Startup<const N: usize>: Config<N> {
     type State: Policy;
     fn boot() -> Self::State;
-    fn greet(_base: u32, _write: fn(&[u8])) {}
+    fn greet(_base: u32, _write: &mut impl FnMut(&[u8])) {}
     fn main(io: Device) -> !;
     /// A worker entry is required even if secondary slots start dormant.
     const WORKER: Option<Handler> = None;

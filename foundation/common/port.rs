@@ -164,7 +164,7 @@ impl<P: Startup<N>, const N: usize, const D: usize, const K: usize> Machine<P, N
         };
         unsafe { state.write(MaybeUninit::new(value)) };
         hw::enable(P::RX, P::TIMER);
-        P::greet(base as u32, hw::write);
+        P::greet(base as u32, &mut hw::write);
         first
     }
     /// # Safety
@@ -202,7 +202,7 @@ impl<P: Startup<N>, const N: usize, const D: usize, const K: usize> Machine<P, N
             current,
             window_start: region.base - base,
             offset: sp - region.base,
-            read: if P::RX { hw::read_byte } else { || None },
+            read: &mut || if P::RX { hw::read_byte() } else { None },
         };
         let action = this.policy.handle(ctx, request, arg);
         let mut enter = |parent: usize, entry: Handler| {

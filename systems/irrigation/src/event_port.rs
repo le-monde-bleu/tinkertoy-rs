@@ -24,7 +24,7 @@ impl Startup<1> for Driver {
     fn boot() -> Self::State {
         tt_composition::machine::Routed(Self::new())
     }
-    fn greet(base: u32, send: fn(&[u8])) {
+    fn greet(base: u32, send: &mut impl FnMut(&[u8])) {
         send(&message(super::HELLO, base))
     }
     fn main(_: Device) -> ! {

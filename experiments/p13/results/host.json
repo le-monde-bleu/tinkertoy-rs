@@ -1,0 +1,31 @@
+{
+  "P12 copy RX": "pass",
+  "P13 copy RX": "E0308",
+  "RX two loans": "E0499",
+  "RX escape": "lifetime may not live long enough",
+  "RX sequential": "pass",
+  "device forgery": "E0423",
+  "device copy": "E0382",
+  "TX old greet": "E0049",
+  "TX borrow": "pass",
+  "TX escape": "lifetime may not live long enough",
+  "no_dependencies": [
+    "demo-actuator",
+    "demo-gateway",
+    "demo-monitor",
+    "tt-modules",
+    "tt-startup"
+  ],
+  "demo-monitor reexport": "E0432",
+  "demo-gateway reexport": "E0432",
+  "demo-actuator reexport": "E0432",
+  "tt-modules reexport": "E0432",
+  "routes": [
+    "running 3 tests",
+    "test queued_immediate_and_failed_activation ... ok",
+    "test subscriptions_and_exclusive_read ... ok",
+    "test traps_are_disjoint_and_reserved_ids_never_reach_the_decoder ... ok",
+    "",
+    "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  ]
+}

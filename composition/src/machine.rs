@@ -9,8 +9,9 @@ pub trait Routes {
     fn receive(&mut self, ctx: Context) -> Action {
         Action::Run(ctx.current, u32::MAX)
     }
-    fn tick(&mut self, ctx: Context) -> Action {
-        Action::Run(ctx.current, u32::MAX)
+    /// A tick subscriber gets the interrupted slot, never a UART reader.
+    fn tick(&mut self, current: usize) -> Action {
+        Action::Run(current, u32::MAX)
     }
 }
 
@@ -20,7 +21,7 @@ impl<T: Routes> Policy for Routed<T> {
     #[inline(always)]
     fn handle(&mut self, ctx: Context, trap: Trap, value: u32) -> Action {
         match trap {
-            Trap::Tick => self.0.tick(ctx),
+            Trap::Tick => self.0.tick(ctx.current),
             Trap::Receive => self.0.receive(ctx),
             Trap::Service(id) => {
                 if id >= FIRST_SERVICE {
