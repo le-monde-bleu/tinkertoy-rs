@@ -26,6 +26,13 @@ struct Slot<D, const N: usize> {
 }
 /// Keep the owner private. Only it may bind a receiver or grant a writer.
 pub struct Pool<D, const S: usize, const N: usize>([Slot<D, N>; S]);
+/// A scoped read lease. References to the atomic cells never leave this module.
+pub struct FrameView<'v, const N: usize>(&'v [AtomicU8; N]);
+impl<const N: usize> FrameView<'_, N> {
+    pub fn get(&self, index: usize) -> Option<u8> {
+        self.0.get(index).map(|b| b.load(Relaxed))
+    }
+}
 pub struct Receiver<'a, D, const N: usize>(&'a Slot<D, N>);
 #[derive(Debug, PartialEq, Eq)]
 pub enum Error {
@@ -131,13 +138,22 @@ impl<'a, D, const N: usize> Receiver<'a, D, N> {
         Ok(Ticket(self.0, state - FREE))
     }
     pub fn take(&mut self, t: Ticket<'_, D, N>) -> Option<[u8; N]> {
+        self.with_frame(t, |view| core::array::from_fn(|i| view.0[i].load(Relaxed)))
+    }
+    /// The return value cannot borrow the view. Keep READY throughout the call.
+    /// If the callback unwinds, the slot remains occupied and can be retried.
+    pub fn with_frame<R>(
+        &mut self,
+        t: Ticket<'_, D, N>,
+        read: impl for<'v> FnOnce(FrameView<'v, N>) -> R,
+    ) -> Option<R> {
         // Slot address also distinguishes two live pools with the same domain.
         if !ptr::eq(self.0, t.0) || self.0.state.load(Acquire) != t.1 + READY {
             return None;
         }
-        let bytes = core::array::from_fn(|i| self.0.data[i].load(Relaxed));
+        let result = read(FrameView(&self.0.data));
         self.0.state.store(t.1 + STEP + FREE, Release);
-        Some(bytes)
+        Some(result)
     }
 }
 impl<'a, D, const N: usize> Writer<'a, D, N> {

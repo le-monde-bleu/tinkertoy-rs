@@ -33,7 +33,7 @@ cargo build --release --frozen --manifest-path systems/gateway/Cargo.toml --feat
 cargo build --release --frozen -p tt-gateway --features boot,batch --target i686-unknown-linux-gnu
 ```
 
-构建前安装相应 Rust 目标。去掉 `batch` 可构建逐字传输版。其他应用使用 `-p tt-<应用名> --features boot`。[P22 独立工程验收](experiments/p22/README.md) · [四系统对照评估](experiments/p22-eval/README.md) · [离线交互图表](experiments/p22-eval/results/index.html) · [当前追踪](docs/type-safe-composition/TRACKING.md) · [安全不变量](docs/type-safe-composition/INVARIANTS.md)
+构建前安装相应 Rust 目标。Gateway 用 `boot,batch` 在回调期间只读借用已发布的帧，解析结束归还槽位。改用 `boot,batch-copy` 可先复制并归还槽位，再独立处理。只用 `boot` 为逐字传输，无需缓冲池。[交付方式对照](experiments/p22-delivery/README.md)。其他应用使用 `-p tt-<应用名> --features boot`。[P22 独立工程验收](experiments/p22/README.md) · [四系统对照评估](experiments/p22-eval/README.md) · [离线交互图表](experiments/p22-eval/results/index.html) · [当前追踪](docs/type-safe-composition/TRACKING.md) · [安全不变量](docs/type-safe-composition/INVARIANTS.md)
 
 ## 实验与历史版本
 

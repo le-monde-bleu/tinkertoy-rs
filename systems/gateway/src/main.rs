@@ -11,6 +11,7 @@ use tt_modules::services::pool::{Pool, Writer};
 type Readers = tt_gateway::ReaderSet<Option<Writer<'static, Driver, 32>>>;
 #[cfg(feature = "batch")]
 static POOL: Pool<Driver, { SLOTS - 1 }, 32> = Pool::new();
+#[cfg(any(not(feature = "batch"), feature = "batch-copy"))]
 use tt_modules::services::invoke as process;
 use tt_modules::{
     dispatcher::{Binding, Decision, Recipe, Request, Routine, Table},
@@ -111,14 +112,27 @@ extern "C" fn worker() -> ! {
         .unwrap();
     loop {
         #[cfg(feature = "batch")]
-        let input = {
-            let ticket = rx.request().unwrap();
-            assert_eq!(Call::<RECEIVE>::call(&mut port, ticket.sequence()), 0);
-            rx.take(ticket).unwrap()
+        let ticket = {
+            let t = rx.request().unwrap();
+            assert_eq!(Call::<RECEIVE>::call(&mut port, t.sequence()), 0);
+            t
         };
-        #[cfg(not(feature = "batch"))]
-        receive(&mut port, &mut input);
-        if let Some(reply) = process(&input, &mut output, demo_gateway::handle) {
+        #[cfg(all(feature = "batch", not(feature = "batch-copy")))]
+        let reply = rx
+            .with_frame(ticket, |frame| {
+                demo_gateway::handle_from(|i| frame.get(i), &mut output)
+            })
+            .unwrap()
+            .and_then(|len| output.get(..len));
+        #[cfg(any(not(feature = "batch"), feature = "batch-copy"))]
+        let reply = {
+            #[cfg(feature = "batch")]
+            let input = rx.take(ticket).unwrap();
+            #[cfg(not(feature = "batch"))]
+            receive(&mut port, &mut input);
+            process(&input, &mut output, demo_gateway::handle)
+        };
+        if let Some(reply) = reply {
             write(reply)
         }
     }

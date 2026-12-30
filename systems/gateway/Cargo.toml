@@ -7,6 +7,9 @@ build = "../../foundation/link.rs"
 
 [features]
 batch = []
+# Batch borrows the published slot by default. Opt into an owned frame
+# to release the slot before parsing.
+batch-copy = ["batch"]
 boot = ["dep:tt-startup"]
 
 [dependencies]
