@@ -16,11 +16,13 @@ fn split_commands() {
 
 #[test]
 fn readers_are_fifo_and_do_not_consume_unowned_bytes() {
+    #[path = "../src/gateway/pool.rs"]
+    mod pool;
     let mut r = Readers::default();
     r.start();
     for id in 1..=3 {
         assert_eq!(r.current(), id);
-        r.block();
+        r.block(pool::reserve(r.current()).unwrap());
     }
     for _ in 0..4 {
         assert_eq!(r.current(), 0);
@@ -29,16 +31,10 @@ fn readers_are_fifo_and_do_not_consume_unowned_bytes() {
         assert_eq!(bytes.next(), Some(96));
         for id in 1..=3 {
             assert_eq!(r.current(), id);
-            assert_eq!(r.word(id % 3 + 1, 0), None);
-            assert_eq!(r.word(id, 8), None);
-            for i in 0..8 {
-                let first = ((id - 1) * 32 + i * 4) as u8;
-                assert_eq!(
-                    r.word(id, i as u32).unwrap().to_le_bytes(),
-                    [first, first + 1, first + 2, first + 3]
-                );
-            }
-            r.block();
+            let frame = pool::take(r.current() as u32).unwrap();
+            assert_eq!(frame.0, core::array::from_fn(|i| ((id - 1) * 32 + i) as u8));
+            assert!(pool::take(id as u32).is_none());
+            r.block(pool::reserve(r.current()).unwrap());
         }
     }
 }
@@ -63,30 +59,30 @@ fn gateway_formats_and_rejects() {
 
 #[test]
 fn gateway_admits_once_and_keeps_partial_frames_private() {
+    #[path = "../src/gateway/pool.rs"]
+    mod pool;
     for cut in 0..32 {
         let mut r = Readers::default();
         assert_eq!(r.current(), 0);
         r.drain(|| panic!("no owner before START"));
         r.start();
-        r.block();
+        r.block(pool::reserve(r.current()).unwrap());
         // Reader 2 stays active while the first reader is waiting.
         let mut head = core::iter::repeat(0xff).take(cut);
         r.drain(|| head.next());
         assert_eq!(r.current(), 2);
-        assert_eq!(r.word(1, 0), None);
-        assert_eq!(r.word(2, 0), None);
+        assert!(pool::take(1).is_none());
+        assert!(pool::take(2).is_none());
         let mut tail = core::iter::repeat(0xff).take(32 - cut);
         r.drain(|| tail.next());
         assert_eq!(r.current(), 2);
-        r.block();
+        r.block(pool::reserve(r.current()).unwrap());
         assert_eq!(r.current(), 3);
-        r.block();
+        r.block(pool::reserve(r.current()).unwrap());
         assert_eq!(r.current(), 1);
-        for i in 0..8 {
-            assert_eq!(r.word(1, i), Some(u32::MAX));
-        }
-        assert_eq!(r.word(1, u32::MAX), None);
-        r.block();
+        assert_eq!(pool::take(1).unwrap().0, [255; 32]);
+        assert!(pool::take(1).is_none());
+        r.block(pool::reserve(r.current()).unwrap());
         r.start();
         assert_eq!(r.current(), 0);
         // Every reader waits again. The old frame must not leak to the next one.
@@ -94,8 +90,13 @@ fn gateway_admits_once_and_keeps_partial_frames_private() {
         r.drain(|| next.next());
         for (id, byte) in [(2, 0), (3, 1), (1, 2)] {
             assert_eq!(r.current(), id);
-            assert_eq!(r.word(id, 7), Some(u32::from_le_bytes([byte; 4])));
-            r.block();
+            assert_eq!(pool::take(id as u32).unwrap().0, [byte; 32]);
+            r.block(pool::reserve(r.current()).unwrap());
+        }
+        // Return all slots before starting the next independent fixture.
+        r.drain(|| Some(0));
+        for id in 1..=3 {
+            assert_eq!(pool::take(id).unwrap().0, [0; 32]);
         }
     }
 }
