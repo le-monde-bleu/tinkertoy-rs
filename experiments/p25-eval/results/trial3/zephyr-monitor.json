@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "source": "e89f372f45f3b7994fe4ab43ca5395e270fe52e26737541584ca9ba586865543",
+    "plugin": "11fef1a776b8427b818e43ba06a47847c090353746744b17fb96a0869df7f47f",
+    "system": "zephyr",
+    "role": "monitor",
+    "save": 4294967295,
+    "stacks": {
+      "input": [
+        536871984,
+        1024
+      ],
+      "reader": [
+        536873008,
+        1024
+      ],
+      "dry": [
+        536874032,
+        1024
+      ],
+      "wet": [
+        536875056,
+        1024
+      ],
+      "idle": [
+        536877104,
+        256
+      ],
+      "main": [
+        536876080,
+        1024
+      ],
+      "irq": [
+        536877360,
+        2048
+      ]
+    },
+    "records": 9228,
+    "instructions": 115062,
+    "sha256": "88866a7b1fd005813e4f5c6d9d2fbc61d2f2a7c57e5ae08d0c3ca3ad1341dbce"
+  },
+  "water": null,
+  "active": {
+    "kernel": 80,
+    "user": 480,
+    "total": 560,
+    "joint": 432,
+    "concurrent_user": 392,
+    "raw_psp_sum": 480,
+    "raw_peaks": {
+      "input": 120,
+      "reader": 104,
+      "dry": 104,
+      "wet": 104,
+      "idle": 48
+    },
+    "peaks": {
+      "input": 120,
+      "reader": 104,
+      "dry": 104,
+      "wet": 104,
+      "idle": 48
+    },
+    "first": 6174,
+    "exception_entries": {
+      "14": 263,
+      "15": 123,
+      "22": 6
+    },
+    "saves": 0,
+    "witness": {
+      "wet": [
+        6233,
+        "0xca2",
+        0,
+        0
+      ],
+      "dry": [
+        6402,
+        "0xca2",
+        0,
+        0
+      ],
+      "reader": [
+        6835,
+        "0x5ce",
+        0,
+        0
+      ],
+      "input": [
+        7128,
+        "0xca2",
+        0,
+        0
+      ],
+      "idle": [
+        7251,
+        "0x600",
+        15,
+        0
+      ],
+      "joint": [
+        7504,
+        "0x5ce",
+        15,
+        72,
+        {
+          "wet": 72,
+          "dry": 72,
+          "reader": 80,
+          "input": 88,
+          "idle": 48
+        }
+      ],
+      "irq": [
+        8138,
+        "0x1362",
+        22,
+        0
+      ]
+    }
+  }
+}

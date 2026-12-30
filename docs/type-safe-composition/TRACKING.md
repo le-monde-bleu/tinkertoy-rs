@@ -683,3 +683,12 @@ P24 2bb2135c 为基线。[审查与复现](../../experiments/p25/README.md) 覆�
 - [资源对照](../../experiments/p25/results/resources.csv) Edge 的 ARM / IA-32 从 12836 / 18106 B 到验收版 8898 / 13042 B，再到正式版 8170 / 11906 B。两端各 10 个正式配置、5 个验收配置和 7 个替换及混合配置通过。数据、状态区、预留栈、池大小不变。未测动态栈或速度。
 - 应用开始输出实际值。Pipeline、Lifecycle 的 run 和 Sampler 的 retry 返回数值，Edge 更新日志标签。旧实验请在对应提交复现。保留共享的无堆十进制输出。框架 4402 行不变，八应用与系统合计 1289 → 1371 行，控制流关键字 87 → 94。
 - [替代输入](../../experiments/p25/results/controls.txt) 14 项，主机 77、独立应用 8、Miri 13 项通过。
+
+## P25 正式版四系统重测
+
+[综合报告](../../experiments/p25-eval/README.md) · [离线图表](../../experiments/p25-eval/results/index.html)。冻结 586007ed，仅使用 boot 与 boot,batch。新建干净目录，从归档构建 P25、原样和修正 C++、FreeRTOS V10.4.3 和 Zephyr 2.7.6，统一 QEMU LM3S6965EVB 与串口负载。原样 C++ 仅作静态对照。各组 62 条闭环记录一致。复用现有驱动与重放算法，在归档中用 SHA-256 绑定本轮镜像，参数 p9、rust 只表示驱动内部的 P25 配置。
+
+- [组装](../../experiments/p25-eval/results/assembly.json) 核对 P24 逐行清单和 P25 源文件一致后重计。公开 C++ 三节点独立定制 414 行，P25 逐字 179、批量 180、全部路径 192。RTOS 共用 136 行任务适配，各另有 52、27 行 C 接线，协议和构建配置分列。两者不属于同一组装工作量。
+- [内存](../../experiments/p25-eval/results/memory.csv) Monitor / Actuator 的 Flash 分别 2178 / 2052 B。批量 Gateway Flash 4612 B，联合活动栈中位 936 B，含预留栈预算 6488 B。运行 C++ 对应为 4264、1012、5452 B。活动栈优势未转化成更小的静态预算。
+- [性能](../../experiments/p25-eval/results/gateway.csv) 10 次独立启动、每次预热 10 条后测量 100 条。批量中位 2546 条，逐字 3680、运行 C++ 3131、FreeRTOS 2235、Zephyr 2146。批量少做逐字取回，代价落在收帧阶段。RTT 中位差不足以证明硬件提速。另测[事件路径](../../experiments/p25-eval/results/event-windows.csv)，Monitor 的定时与空闲差异不允许直接排名。
+- 完成 16 个布局核对、39 份 SP 重放、5 组三板闭环、10000 个 Gateway 样本和 640 个事件窗口复核。实验没有改变生产代码。

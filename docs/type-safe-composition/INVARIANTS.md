@@ -174,3 +174,11 @@ P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和
 |停写前不能复用、拒收能重试、成功才能确认|Sampler 按请求号停写和确认，Edge 取消后归还写权再复用，实际背压和重试保留，退出核对空闲状态|早停、错误客户、迟到、重复 ACK 等负向操作由验收开关控制。[验收镜像](../../experiments/p25/results/acceptance.json) 与 [Full、Split 替换](../../experiments/p25/results/swaps.json)|
 |告警与动作绑定，栈最后访问后才可回收|键非零、回执相符、风扇键单调、机器提交和真实回收均保持。Pipeline 提交仍受原契约控制|重复 TAKE、旧成员、提早及重复回收、固定值等探针分离。[优化构建替代输入](../../experiments/p25/results/controls.txt) 验证两版错误回执均被拒绝|
 |底座、单向依赖、按需裁剪|foundation、modules、composition 未修改。新增输出使用局部定长数组，未引入 unsafe 或堆|[展开和可达行](../../experiments/p25/results/boundary.json) 20 个正式配置，敏感命中只见 tt-startup。[Miri](../../experiments/p25/results/miri.txt) 仅覆盖指定主机路径。未扩大原安全主张|
+
+## P25 正式版跨系统对照的证据边界
+
+|核验对象|本轮证据|结论范围|
+|---|---|---|
+|正式镜像与安全边界|[构建清单](../../experiments/p25-eval/results/sources.json) 及[复核脚本](../../experiments/p25-eval/audit.py)对照冻结的四份 ARM 正式 ELF。未打开 acceptance，沿用 P25 可信底座及裁剪记录|没有改生产源码、权限接口和依赖。已归档的展开与 Miri 结果只作同提交证据，未新跑。RTOS 的 C 代码和直接 MMIO 适配不属于 P25 底座|
+|缓冲与交付|[分片](../../experiments/p25-eval/results/p9.json)、[逐字](../../experiments/p25-eval/results/word.json) 对照有效载荷。Gateway 每个窗口核对 32 读和 54 写，三板闭环对齐有效事件|正常负载没有观察到响应错配。外部响应一致不能证明内部租约唯一或任意替换正确。错误凭证、取消、重复交付等仍由 P25 验收探针和既有契约测试覆盖|
+|栈与资源|[布局](../../experiments/p25-eval/results/layout.json) 和[重放摘要](../../experiments/p25-eval/results/summary.json) 按镜像绑定三次跟踪，区分独立峰值和、联合峰值与预留量|活动深度受输入、任务挂起和中断时点影响。没有把观测值当上界，也未缩减栈。性能差不能单独归于安全检查，不能据此推导四系统安全等级|

@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "source": "e89f372f45f3b7994fe4ab43ca5395e270fe52e26737541584ca9ba586865543",
+    "plugin": "99ad9cc620a94b7312812aa6b732a03ebff41dfa4cb77ca6dad25f250e48d78f",
+    "system": "freertos",
+    "role": "monitor",
+    "save": 2924,
+    "stacks": {
+      "input": [
+        536871464,
+        1024
+      ],
+      "reader": [
+        536872488,
+        1024
+      ],
+      "dry": [
+        536873512,
+        1024
+      ],
+      "wet": [
+        536874536,
+        1024
+      ],
+      "idle": [
+        536870948,
+        512
+      ],
+      "irq": [
+        536878080,
+        1024
+      ]
+    },
+    "records": 2543,
+    "instructions": 6406015,
+    "sha256": "d06f8303b03078aab54a3dcb2df0b350543ab7e929699349ffacdaed7c9ffbf2"
+  },
+  "water": null,
+  "active": {
+    "kernel": 80,
+    "user": 612,
+    "total": 692,
+    "joint": 664,
+    "concurrent_user": 612,
+    "raw_psp_sum": 452,
+    "raw_peaks": {
+      "input": 96,
+      "reader": 112,
+      "dry": 104,
+      "wet": 104,
+      "idle": 36
+    },
+    "peaks": {
+      "input": 128,
+      "reader": 144,
+      "dry": 136,
+      "wet": 136,
+      "idle": 68
+    },
+    "first": 6459,
+    "exception_entries": {
+      "14": 30,
+      "15": 409,
+      "22": 6
+    },
+    "saves": 30,
+    "witness": {
+      "wet": [
+        6652,
+        "0xb70",
+        14,
+        32
+      ],
+      "irq": [
+        22068,
+        "0x4b0",
+        15,
+        0
+      ],
+      "dry": [
+        6891,
+        "0xb70",
+        14,
+        32
+      ],
+      "reader": [
+        1569308,
+        "0xb70",
+        14,
+        32
+      ],
+      "input": [
+        7371,
+        "0xb70",
+        14,
+        32
+      ],
+      "idle": [
+        1569053,
+        "0xb70",
+        14,
+        32
+      ],
+      "joint": [
+        1569315,
+        "0x6c4",
+        14,
+        52,
+        {
+          "wet": 136,
+          "dry": 136,
+          "reader": 144,
+          "input": 128,
+          "idle": 68
+        }
+      ]
+    }
+  }
+}

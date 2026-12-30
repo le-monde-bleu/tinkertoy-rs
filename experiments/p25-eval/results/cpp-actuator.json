@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "source": "e89f372f45f3b7994fe4ab43ca5395e270fe52e26737541584ca9ba586865543",
+    "plugin": "60df1789c982d556cd06b307d43978df999ee97784de389225824a28e517a1b2",
+    "system": "cpp-uart-idle-actuator.elf",
+    "role": "actuator",
+    "save": 1126,
+    "stacks": {
+      "0": [
+        536872184,
+        1024
+      ],
+      "irq": [
+        536871144,
+        1024
+      ]
+    },
+    "records": 3598,
+    "instructions": 23148,
+    "sha256": "b6f60e183a36ee7bd57a3b93fb6899bb197c161a74b63ffda65b5c2df3f88cc6"
+  },
+  "water": [
+    84,
+    216
+  ],
+  "active": {
+    "kernel": 84,
+    "user": 216,
+    "total": 300,
+    "joint": 300,
+    "concurrent_user": 216,
+    "raw_psp_sum": 184,
+    "raw_peaks": {
+      "0": 184
+    },
+    "peaks": {
+      "0": 216
+    },
+    "first": 605,
+    "exception_entries": {
+      "22": 41,
+      "11": 166
+    },
+    "saves": 207,
+    "witness": {
+      "irq": [
+        605,
+        "0x1a8",
+        0,
+        0
+      ],
+      "joint": [
+        2036,
+        "0x46a",
+        11,
+        84,
+        {
+          "0": 216
+        }
+      ],
+      "0": [
+        2036,
+        "0x46a",
+        11,
+        32
+      ]
+    }
+  }
+}

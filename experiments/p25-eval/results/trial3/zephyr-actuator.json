@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "source": "e89f372f45f3b7994fe4ab43ca5395e270fe52e26737541584ca9ba586865543",
+    "plugin": "11fef1a776b8427b818e43ba06a47847c090353746744b17fb96a0869df7f47f",
+    "system": "zephyr",
+    "role": "actuator",
+    "save": 4294967295,
+    "stacks": {
+      "input": [
+        536871984,
+        1024
+      ],
+      "open": [
+        536873008,
+        1024
+      ],
+      "empty": [
+        536874032,
+        1024
+      ],
+      "close": [
+        536875056,
+        1024
+      ],
+      "idle": [
+        536877104,
+        256
+      ],
+      "main": [
+        536876080,
+        1024
+      ],
+      "irq": [
+        536877360,
+        2048
+      ]
+    },
+    "records": 45386,
+    "instructions": 545780,
+    "sha256": "51062102892fdd4fc1d1b5605225e5c44c1a5c3e3f431744090bcf0984bb0472"
+  },
+  "water": null,
+  "active": {
+    "kernel": 72,
+    "user": 480,
+    "total": 552,
+    "joint": 424,
+    "concurrent_user": 384,
+    "raw_psp_sum": 480,
+    "raw_peaks": {
+      "input": 120,
+      "open": 104,
+      "empty": 104,
+      "close": 104,
+      "idle": 48
+    },
+    "peaks": {
+      "input": 120,
+      "open": 104,
+      "empty": 104,
+      "close": 104,
+      "idle": 48
+    },
+    "first": 6178,
+    "exception_entries": {
+      "14": 115,
+      "22": 38,
+      "15": 2402
+    },
+    "saves": 0,
+    "witness": {
+      "close": [
+        6240,
+        "0xc16",
+        0,
+        0
+      ],
+      "empty": [
+        6412,
+        "0xc16",
+        0,
+        0
+      ],
+      "open": [
+        6584,
+        "0xc16",
+        0,
+        0
+      ],
+      "input": [
+        6995,
+        "0xc16",
+        0,
+        0
+      ],
+      "irq": [
+        7250,
+        "0x5ce",
+        15,
+        0
+      ],
+      "idle": [
+        7118,
+        "0x600",
+        15,
+        0
+      ],
+      "joint": [
+        7250,
+        "0x5ce",
+        15,
+        72,
+        {
+          "close": 72,
+          "empty": 72,
+          "open": 72,
+          "input": 88,
+          "idle": 48
+        }
+      ]
+    }
+  }
+}

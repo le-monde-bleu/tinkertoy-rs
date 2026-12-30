@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "source": "e89f372f45f3b7994fe4ab43ca5395e270fe52e26737541584ca9ba586865543",
+    "plugin": "60df1789c982d556cd06b307d43978df999ee97784de389225824a28e517a1b2",
+    "system": "zephyr",
+    "role": "gateway",
+    "save": 4294967295,
+    "stacks": {
+      "input": [
+        536872080,
+        1024
+      ],
+      "translator1": [
+        536873104,
+        1024
+      ],
+      "translator2": [
+        536874128,
+        1024
+      ],
+      "translator3": [
+        536875152,
+        1024
+      ],
+      "idle": [
+        536877200,
+        256
+      ],
+      "main": [
+        536876176,
+        1024
+      ],
+      "irq": [
+        536877456,
+        2048
+      ]
+    },
+    "records": 38748,
+    "instructions": 481729,
+    "sha256": "9f76ae92a1068fae147c566dc81235c403ac5ae0a81b591511d34e1acddeb013"
+  },
+  "water": null,
+  "active": {
+    "kernel": 80,
+    "user": 1016,
+    "total": 1096,
+    "joint": 968,
+    "concurrent_user": 920,
+    "raw_psp_sum": 1016,
+    "raw_peaks": {
+      "input": 248,
+      "translator1": 240,
+      "translator2": 240,
+      "translator3": 240,
+      "idle": 48
+    },
+    "peaks": {
+      "input": 248,
+      "translator1": 240,
+      "translator2": 240,
+      "translator3": 240,
+      "idle": 48
+    },
+    "first": 6542,
+    "exception_entries": {
+      "14": 54,
+      "15": 2086,
+      "22": 17
+    },
+    "saves": 0,
+    "witness": {
+      "translator3": [
+        6594,
+        "0xc0e",
+        0,
+        0
+      ],
+      "translator2": [
+        6756,
+        "0xc0e",
+        0,
+        0
+      ],
+      "translator1": [
+        6918,
+        "0xc0e",
+        0,
+        0
+      ],
+      "input": [
+        7137,
+        "0xc0e",
+        0,
+        0
+      ],
+      "idle": [
+        7260,
+        "0x5f8",
+        15,
+        0
+      ],
+      "joint": [
+        352950,
+        "0x1410",
+        22,
+        80,
+        {
+          "translator3": 208,
+          "translator2": 208,
+          "translator1": 208,
+          "input": 216,
+          "idle": 48
+        }
+      ],
+      "irq": [
+        352950,
+        "0x1410",
+        22,
+        0
+      ]
+    }
+  }
+}
