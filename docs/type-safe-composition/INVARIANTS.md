@@ -165,3 +165,12 @@ P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和
 |Gateway 输入不能越过借阅期，拒绝或超长不发送|处理回调只返回可选长度，输出经 get 检查。申请、发布和释放由系统接线，应用不能持有输入租约|[独立测试](../../experiments/p24/apps.rs)、[接收与视图 Miri](../../experiments/p24/results/miri.txt)。长度合法仍要求处理器正确填充输出|
 |停写前不复用，拒收后可重试，成功只确认一次|Sampler 应用决定何时重试，系统侧执行 claim、commit、ack。Edge 按原序列检查迟到、停写、通知和最终 Free。Lifecycle 只把迭代交给应用，栈回收仍由控制器执行|[运行记录](../../experiments/p24/results/after.json)、[替换](../../experiments/p24/results/swaps.json)。不保证应用一定重试|
 |阶段提交与告警策略独立|Pipeline::act 仍由 try_commit 核验身份及提交结果。Thermal 检查回执匹配，系统检查不能重复取回。Edge 拒绝缺少回执的高温控制与重复控制|[主机](../../experiments/p24/results/host.json) 和两端 Mixed、Thermal、Edge。阈值及业务语义由应用保证，非资源契约自动推导|
+
+## P25 正式路径和验收探针
+
+|必须始终成立|正式版执行|仅验收版增加及证据|
+|---|---|---|
+|资源操作不得由调试选项控制|运行用 assert!、有条件拒绝及原有错误处理。保留 release、publish、claim、commit、ACK、回收及服务调用。没有切换为 debug_assert!|[宏位置审查](../../experiments/p25/results/sites.csv) 和[两种发布配置](../../experiments/p25/README.md)。显式源码检查不覆盖所有隐式 panic|
+|停写前不能复用、拒收能重试、成功才能确认|Sampler 按请求号停写和确认，Edge 取消后归还写权再复用，实际背压和重试保留，退出核对空闲状态|早停、错误客户、迟到、重复 ACK 等负向操作由验收开关控制。[验收镜像](../../experiments/p25/results/acceptance.json) 与 [Full、Split 替换](../../experiments/p25/results/swaps.json)|
+|告警与动作绑定，栈最后访问后才可回收|键非零、回执相符、风扇键单调、机器提交和真实回收均保持。Pipeline 提交仍受原契约控制|重复 TAKE、旧成员、提早及重复回收、固定值等探针分离。[优化构建替代输入](../../experiments/p25/results/controls.txt) 验证两版错误回执均被拒绝|
+|底座、单向依赖、按需裁剪|foundation、modules、composition 未修改。新增输出使用局部定长数组，未引入 unsafe 或堆|[展开和可达行](../../experiments/p25/results/boundary.json) 20 个正式配置，敏感命中只见 tt-startup。[Miri](../../experiments/p25/results/miri.txt) 仅覆盖指定主机路径。未扩大原安全主张|

@@ -1,0 +1,228 @@
+[
+  {
+    "target": "thumbv7m-none-eabi",
+    "journal": true,
+    "output": "MIX TAG RETRY\nMIX LOG 2 ACK\nMIX HOT 80 COOL 22\n",
+    "sha256": "3f9313d26dc83953782b73a6ba5829f2ff7e84d7125f847645ecad7e0a8ce531",
+    "role": "mixed"
+  },
+  {
+    "target": "thumbv7m-none-eabi",
+    "journal": false,
+    "output": "MIX TAG RETRY\nMIX HOT 80 COOL 22\n",
+    "sha256": "d681430a1f9a224cc4cbc46ab72dd205ddd6dad911a3e462b8f8432ddb181de8",
+    "role": "mixed"
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "journal": true,
+    "output": "MIX TAG RETRY\nMIX LOG 2 ACK\nMIX HOT 80 COOL 22\n",
+    "sha256": "8c1dbfa29d7fd8779b6af9b522315c42c1c8381aaf04878e3fbb998105eb64d4",
+    "role": "mixed"
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "journal": false,
+    "output": "MIX TAG RETRY\nMIX HOT 80 COOL 22\n",
+    "sha256": "7e49b5132ecec862e3a594a03c3714422dd1f0e04b06ad76306b40a2850078db",
+    "role": "mixed"
+  },
+  {
+    "target": "thumbv7m-none-eabi",
+    "sha256": "3ed3c02ab6cf5c93d3fbe16a1af0c74a7697a304819260afe65ba09f4a7a2b6b",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "role": "sampler",
+    "load": "543d0751d6da9868d36af148ac63217997118e226734baa3033ff72a6a70c6ab",
+    "file": 6038,
+    "memory": 9182,
+    "sections": {
+      ".vectors": 92,
+      ".text": 5946,
+      ".data": 0,
+      ".bss": 40,
+      ".stacks": 3104
+    },
+    "state": 20,
+    "stacks": 3104,
+    "pool": {
+      "_ZN7sampler4PIPE17he0c8373440cf0474E": 20
+    },
+    "flash": 6038
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "f8c8b90c35751f0ba3998a45be5c68ab389b73e44c3d5a3ce11b695c8b69632c",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "role": "sampler",
+    "load": "683e76971a8b71b30498c97e62a117680524e594af5e2d0e61074c802136a664",
+    "file": 8911,
+    "memory": 39795,
+    "sections": {
+      ".text": 6434,
+      ".rodata": 2417,
+      ".data": 60,
+      ".bss": 30872
+    },
+    "state": 20,
+    "stacks": 12288,
+    "pool": {
+      "_ZN7sampler4PIPE17h774c085dd033c324E": 20
+    }
+  },
+  {
+    "role": "pipeline",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "fb0174de9702a77f779271786e5cca3b91afac7fcbb4fbbebb20ea3b302801df",
+    "output": "PIPE FIFO 42\n",
+    "load": "5b9d5ed9a37db07bbb95ab17b02d6b177f4ca4f626395e8578f49b6ec3ab4f5d",
+    "file": 2213,
+    "memory": 4309,
+    "sections": {
+      ".vectors": 92,
+      ".text": 2121,
+      ".data": 0,
+      ".bss": 16,
+      ".stacks": 2080
+    },
+    "state": 16,
+    "stacks": 2080,
+    "pool": {},
+    "flash": 2213
+  },
+  {
+    "role": "lifecycle",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "226631a64998bbfa52aaf0cac3c314bdcdcd225ee9167ad931f2db94549418a0",
+    "output": "LIFE 6 RECLAIMED\n",
+    "load": "d7113772e0302b1d803e61a4edc7e4f84530e9ebbdb99838deb9db662b3260e3",
+    "file": 5990,
+    "memory": 8174,
+    "sections": {
+      ".vectors": 92,
+      ".text": 5898,
+      ".data": 0,
+      ".bss": 104,
+      ".stacks": 2080
+    },
+    "state": 100,
+    "stacks": 2080,
+    "pool": {},
+    "flash": 5990
+  },
+  {
+    "role": "thermal",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "121836587bbf257f9c121f4fa8bb368ff473b28802aba7223cfab6c729a284c2",
+    "output": "THERMAL 79 NORMAL\nTHERMAL PREEMPT 2\nTHERMAL 80 RESUMED\nCONTROL RETURNED\n",
+    "load": "050610bcba347dd947079e79de2d4360b098e83f6b0509d9423b01955c3181a4",
+    "file": 2942,
+    "memory": 5070,
+    "sections": {
+      ".vectors": 92,
+      ".text": 2850,
+      ".data": 0,
+      ".bss": 64,
+      ".stacks": 2064
+    },
+    "state": 64,
+    "stacks": 2064,
+    "pool": {},
+    "flash": 2942
+  },
+  {
+    "role": "edge",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "e42a1ccf158d99696519d0a59041e3f6d0f838c85a45f343bbfa2f5b7226397f",
+    "output": "EDGE STOP RETRY\nEDGE 1 OFF\nTHERMAL PREEMPT 2\nEDGE 2 ON\nEDGE 3 OFF\nEDGE FREE\nCONTROL RETURNED\n",
+    "load": "fc786d089962223b6ff889454f7f8b5977922cdd07a638612c56e7aa28278079",
+    "file": 8198,
+    "memory": 10334,
+    "sections": {
+      ".vectors": 92,
+      ".text": 8106,
+      ".data": 0,
+      ".bss": 72,
+      ".stacks": 2064
+    },
+    "state": 52,
+    "stacks": 2064,
+    "pool": {
+      "_ZN4edge4PIPE17h0bb54322b1caf789E": 20
+    },
+    "flash": 8198
+  },
+  {
+    "role": "pipeline",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "a9d38fff7aed6fc3138efd6a1605f328f1975b57a1929f4eaf26b7b46f2b8d4c",
+    "output": "PIPE FIFO 42\n",
+    "load": "ce7ccff1389fa30400f27f8d3d689603dac79ce70ff564c9ddad7f3aceacce7c",
+    "file": 3349,
+    "memory": 30105,
+    "sections": {
+      ".text": 2560,
+      ".rodata": 729,
+      ".data": 60,
+      ".bss": 26752
+    },
+    "state": 16,
+    "stacks": 8192,
+    "pool": {}
+  },
+  {
+    "role": "lifecycle",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "42387ce61f358fa19088a21f555c7815a27448fed80c64c275293d1bc1da74fb",
+    "output": "LIFE 6 RECLAIMED\n",
+    "load": "60adaa39ea3c9017f10c00890adaf4616178787df52f04fd691da88ea470de8e",
+    "file": 10774,
+    "memory": 37618,
+    "sections": {
+      ".text": 8633,
+      ".rodata": 2081,
+      ".data": 60,
+      ".bss": 26840
+    },
+    "state": 100,
+    "stacks": 8192,
+    "pool": {}
+  },
+  {
+    "role": "thermal",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "d663f9c3ca120f53917544e89bedab0487c33300517ad15d8065a92af59cdd7d",
+    "output": "THERMAL 79 NORMAL\nTHERMAL PREEMPT 2\nTHERMAL 80 RESUMED\nCONTROL RETURNED\n",
+    "load": "5d43cd419dea93f06737e4328ab8f98ac81f4f8b42ff67974ea40fe85c561245",
+    "file": 4489,
+    "memory": 25149,
+    "sections": {
+      ".text": 3340,
+      ".rodata": 1089,
+      ".data": 60,
+      ".bss": 20656
+    },
+    "state": 64,
+    "stacks": 2048,
+    "pool": {}
+  },
+  {
+    "role": "edge",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "5606c4bcbef1091dc9861d795f939d354536f7f7c63e0c29195fb34bad1b7fe4",
+    "output": "EDGE STOP RETRY\nEDGE 1 OFF\nTHERMAL PREEMPT 2\nEDGE 2 ON\nEDGE 3 OFF\nEDGE FREE\nCONTROL RETURNED\n",
+    "load": "ef0d30c2dd198e0058c89fdd682c64166f0eb72642f494bf203eab1f1605b9b6",
+    "file": 11906,
+    "memory": 32574,
+    "sections": {
+      ".text": 8665,
+      ".rodata": 3181,
+      ".data": 60,
+      ".bss": 20664
+    },
+    "state": 52,
+    "stacks": 2048,
+    "pool": {
+      "_ZN4edge4PIPE17h8998d4e7adc5b1edE": 20
+    }
+  }
+]

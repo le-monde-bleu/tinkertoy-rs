@@ -28,7 +28,7 @@ impl Startup<1> for Driver {
         }
     }
     fn main(_: Device) -> ! {
-        assert_eq!(invoke(POST, 0), 0);
+        assert!(invoke(POST, 0) == 0);
         write(b"CONTROL RETURNED\n");
         loop {
             tt_startup::wait()
@@ -66,7 +66,8 @@ impl Policy for Driver {
 pub fn raise(key: u32) -> u32 {
     invoke(POST, key);
     let receipt = invoke(TAKE, key);
-    assert_eq!(invoke(TAKE, key), 0);
+    #[cfg(feature = "acceptance")]
+    assert!(invoke(TAKE, key) == 0);
     receipt
 }
 pub fn finish() -> ! {
@@ -74,7 +75,7 @@ pub fn finish() -> ! {
     unreachable!()
 }
 pub(super) extern "C" fn urgent() -> ! {
-    assert_ne!(invoke(CONFIRM, 0), 0);
+    assert!(invoke(CONFIRM, 0) != 0);
     write(b"THERMAL PREEMPT 2\n");
     finish()
 }

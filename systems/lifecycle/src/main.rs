@@ -1,6 +1,8 @@
 #![no_std]
 #![no_main]
 #![forbid(unsafe_code)]
+#[path = "../../shared/decimal.rs"]
+mod decimal;
 use tt_composition::machine::workers::Workers;
 use tt_modules::scheduler::{
     assembly::Fifo,
@@ -35,6 +37,7 @@ impl Policy for Driver {
             (0, Trap::Service(16)) => w.reserve(1, arg).unwrap(),
             (0, Trap::Service(17)) => {
                 let k = w.publish(1).unwrap();
+                #[cfg(feature = "acceptance")]
                 if let Some(old) = self.key {
                     assert!(w.choose(|_| Some(old)).is_err())
                 }
@@ -46,13 +49,15 @@ impl Policy for Driver {
             (1, Trap::Service(19)) => {
                 let k = self.key.unwrap();
                 let a = w.retire(k, 1).unwrap();
+                #[cfg(feature = "acceptance")]
                 assert!(w.reclaim(k).is_none());
                 self.value = arg;
                 a
             }
             (0, Trap::Service(20)) => {
                 let k = self.key.unwrap();
-                assert_eq!(w.reclaim(k), Some(self.value));
+                assert!(w.reclaim(k) == Some(self.value));
+                #[cfg(feature = "acceptance")]
                 assert!(w.reclaim(k).is_none());
                 Action::Run(0, self.value)
             }
@@ -76,12 +81,14 @@ impl Startup<2> for Driver {
         }
     }
     fn main(_: Device) -> ! {
-        iot_lifecycle::run(|i| {
-            assert_eq!(invoke(16, i), 0);
-            assert_eq!(invoke(17, 0), 0);
+        let count = iot_lifecycle::run(|i| {
+            assert!(invoke(16, i) == 0);
+            assert!(invoke(17, 0) == 0);
             invoke(20, 0)
         });
-        write(b"LIFE 6 RECLAIMED\n");
+        write(b"LIFE ");
+        decimal::write(count);
+        write(b" RECLAIMED\n");
         loop {
             tt_startup::wait()
         }

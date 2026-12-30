@@ -6,6 +6,7 @@ publish = false
 build = "../../foundation/link.rs"
 
 [features]
+acceptance = ["iot-pipeline/acceptance"]
 boot = ["dep:tt-startup"]
 
 [dependencies]

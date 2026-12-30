@@ -30,12 +30,16 @@ impl App {
         &mut self,
         mut deliver: impl FnMut(&mut Self) -> bool,
         mut log: impl FnMut(&[u8]),
-    ) {
+    ) -> u16 {
         assert!(!deliver(self));
-        assert!(self.take() == Some(0));
+        let _first = self.take().unwrap();
+        #[cfg(feature = "acceptance")]
+        assert!(_first == 0);
         log(b"P15 FULL RETRY\n");
         assert!(deliver(self));
-        assert!(self.take() == Some(3300));
-        assert!(self.take().is_none());
+        let mv = self.take().unwrap();
+        #[cfg(feature = "acceptance")]
+        assert!(mv == 3300 && self.take().is_none());
+        mv
     }
 }

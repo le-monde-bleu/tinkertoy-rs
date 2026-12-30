@@ -1,6 +1,8 @@
 #![no_std]
 #![no_main]
 #![forbid(unsafe_code)]
+#[path = "../../shared/decimal.rs"]
+mod decimal;
 use tt_stages::Pipeline;
 type Jobs = transfer::Fifo;
 use tt_startup::{invoke, write, Config, Device, Startup, DEFAULT};
@@ -25,11 +27,11 @@ impl Startup<2> for Driver {
     }
     fn main(_: Device) -> ! {
         let mut pipe = Pipeline::new(Jobs::default(), iot_pipeline::stage);
-        iot_pipeline::run(
+        let sum = iot_pipeline::run(
             &mut pipe,
             |pipe| {
                 let k = pipe.request().unwrap();
-                assert_eq!(invoke(16, 0), 0);
+                assert!(invoke(16, 0) == 0);
                 assert!(pipe.response(k, invoke(18, 0) as u8));
             },
             |pipe| {
@@ -37,7 +39,9 @@ impl Startup<2> for Driver {
                 Some(pipe.act(k, Some).unwrap())
             },
         );
-        write(b"PIPE FIFO 42\n");
+        write(b"PIPE FIFO ");
+        decimal::write(sum);
+        write(b"\n");
         loop {
             tt_startup::wait()
         }

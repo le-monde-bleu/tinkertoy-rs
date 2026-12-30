@@ -6,6 +6,7 @@ publish = false
 build = "../../foundation/link.rs"
 
 [features]
+acceptance = ["demo-edge/acceptance"]
 boot = ["dep:tt-startup"]
 
 [dependencies]

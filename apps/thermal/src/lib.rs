@@ -25,14 +25,20 @@ pub fn report(key: u32, v: u8, raise: impl FnOnce(u32) -> u32) -> (bool, Option<
     if !overheated(sample(40, v.into()).unwrap()) {
         return (false, None);
     }
-    assert_ne!(key, 0);
+    assert!(key != 0);
     let receipt = raise(key);
     assert!(receipt == key);
     (true, Some(receipt))
 }
 pub fn run(mut raise: impl FnMut(u32) -> u32, mut log: impl FnMut(&[u8])) {
-    assert!(report(1, 79, &mut raise) == (false, None));
-    log(b"THERMAL 79 NORMAL\n");
-    assert!(report(2, 80, raise) == (true, Some(2)));
-    log(b"THERMAL 80 RESUMED\n");
+    if report(1, 79, &mut raise).0 {
+        log(b"THERMAL 79 RESUMED\n");
+    } else {
+        log(b"THERMAL 79 NORMAL\n");
+    }
+    if report(2, 80, raise).0 {
+        log(b"THERMAL 80 RESUMED\n");
+    } else {
+        log(b"THERMAL 80 NORMAL\n");
+    }
 }

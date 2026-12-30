@@ -2,10 +2,9 @@
 #![no_std]
 #![no_main]
 #![forbid(unsafe_code)]
-use tt_modules::services::{
-    full::{Auto, Bound, Direct},
-    pool::Error,
-};
+#[path = "../../shared/decimal.rs"]
+mod decimal;
+use tt_modules::services::full::{Auto, Bound, Direct};
 use tt_startup::{invoke, write, Config, Device, Startup, DEFAULT};
 
 type Port = Direct;
@@ -27,15 +26,16 @@ impl Config<2> for Driver {
     const STACKS: [usize; 2] = [2 * DEFAULT, DEFAULT];
 }
 fn pause() {
-    assert_eq!(invoke(PAUSE, u32::MAX), 0)
+    assert!(invoke(PAUSE, u32::MAX) == 0)
 }
 extern "C" fn sensor() -> ! {
-    assert_eq!(invoke(RUN, 0), u32::MAX);
+    #[cfg(feature = "acceptance")]
+    assert!(invoke(RUN, 0) == u32::MAX);
     let first = invoke(TAG, 0);
     let mut a = PIPE.lend(0, first).unwrap();
     assert!(a.push(0x55));
     pause(); // writer still live when the owner times out
-    assert_eq!(invoke(STOP_TAG, 0), first);
+    assert!(invoke(STOP_TAG, 0) == first);
     a.abort(); // return a partial frame without publishing it
     pause();
 
@@ -43,8 +43,8 @@ extern "C" fn sensor() -> ! {
     let mut b = PIPE.lend(0, second).unwrap();
     demo_sampler::sample(4095, |byte| assert!(b.push(byte)));
     let done = b.finish().ok().unwrap();
-    assert_eq!(invoke(PAUSE, second), 0); // completion includes the writer's response tag
-    assert_eq!(invoke(STOP_TAG, 0), second);
+    assert!(invoke(PAUSE, second) == 0); // completion includes the writer's response tag
+    assert!(invoke(STOP_TAG, 0) == second);
     Port::release(done);
     loop {
         pause()
@@ -59,23 +59,32 @@ impl Startup<2> for Driver {
     fn main(_: Device) -> ! {
         let mut owner = PIPE.owner().unwrap();
         let a = owner.issue(0, CLIENT).unwrap();
-        assert_eq!(invoke(TAG, 0), u32::MAX);
-        assert_eq!(invoke(RUN, a.sequence()), 0);
+        #[cfg(feature = "acceptance")]
+        assert!(invoke(TAG, 0) == u32::MAX);
+        assert!(invoke(RUN, a.sequence()) == 0);
         assert!(owner.cancel(a, CLIENT));
-        assert_eq!(owner.issue(0, CLIENT).err(), Some(Error::Busy));
+        #[cfg(feature = "acceptance")]
+        assert!(owner.issue(0, CLIENT).err() == Some(tt_modules::services::pool::Error::Busy));
+        #[cfg(feature = "acceptance")]
         assert!(!owner.confirm_stopped(a));
-        assert_eq!(invoke(REQUEST_STOP, a.sequence()), 0);
+        assert!(invoke(REQUEST_STOP, a.sequence()) == 0);
         assert!(owner.confirm_stopped(a));
         write(b"P15 TIMEOUT STOP\n");
 
         let b = owner.issue(0, CLIENT).unwrap();
-        assert_eq!(invoke(RUN, b.sequence()), 0);
+        assert!(invoke(RUN, b.sequence()) == 0);
+        #[cfg(feature = "acceptance")]
         assert!(!owner.complete(a, a.sequence()) && !owner.complete(b, a.sequence()));
+        #[cfg(feature = "acceptance")]
         assert!(owner.notice().is_none() && PIPE.lend(0, b.sequence()).is_none());
-        assert!(owner.complete(b, invoke(REPLY, 0)) && !owner.cancel(b, CLIENT));
-        assert_eq!(invoke(REQUEST_STOP, a.sequence()), u32::MAX);
+        assert!(owner.complete(b, invoke(REPLY, 0)));
+        #[cfg(feature = "acceptance")]
+        assert!(!owner.cancel(b, CLIENT));
+        #[cfg(feature = "acceptance")]
+        assert!(invoke(REQUEST_STOP, a.sequence()) == u32::MAX);
+        #[cfg(feature = "acceptance")]
         assert!(!owner.confirm_stopped(b));
-        assert_eq!(invoke(REQUEST_STOP, b.sequence()), 0);
+        assert!(invoke(REQUEST_STOP, b.sequence()) == 0);
         assert!(owner.confirm_stopped(b));
 
         // A second real sample occupies the sole notice and then the consumer.
@@ -89,20 +98,28 @@ impl Startup<2> for Driver {
         let d = owner.claim(c, CLIENT).unwrap();
         assert!(owner.commit(d, |v| app.accept(v)).ok() == Some(true));
         assert!(owner.ack(c, CLIENT));
-        assert!(owner.notify(b) && !owner.notify(b));
-        app.retry(
+        assert!(owner.notify(b));
+        #[cfg(feature = "acceptance")]
+        assert!(!owner.notify(b));
+        let mv = app.retry(
             |app| {
                 let d = owner.claim(b, CLIENT).unwrap();
                 let ok = owner.commit(d, |v| app.accept(v)).ok().unwrap();
                 if ok {
-                    assert!(owner.ack_pending(b) && owner.claim(b, CLIENT).is_none());
-                    assert!(owner.ack(b, CLIENT) && !owner.ack(b, CLIENT));
+                    assert!(owner.ack_pending(b));
+                    #[cfg(feature = "acceptance")]
+                    assert!(owner.claim(b, CLIENT).is_none());
+                    assert!(owner.ack(b, CLIENT));
+                    #[cfg(feature = "acceptance")]
+                    assert!(!owner.ack(b, CLIENT));
                 }
                 ok
             },
             |msg| write(msg),
         );
-        write(b"P15 B 3300 ONCE\n");
+        write(b"P15 B ");
+        decimal::write(mv.into());
+        write(b" ONCE\n");
         loop {
             tt_startup::wait()
         }

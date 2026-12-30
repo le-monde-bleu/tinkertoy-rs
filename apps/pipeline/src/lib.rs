@@ -14,15 +14,18 @@ pub fn run<T>(
     pipe: &mut T,
     mut acquire: impl FnMut(&mut T),
     mut take: impl FnMut(&mut T) -> Option<u8>,
-) {
+) -> u32 {
     for _ in SAMPLES {
         acquire(pipe)
     }
     let mut sum = 0;
-    for expected in SAMPLES {
+    for _expected in SAMPLES {
         let v = take(pipe).unwrap();
-        assert_eq!(v, expected);
-        sum += v;
+        #[cfg(feature = "acceptance")]
+        assert!(v == _expected);
+        sum += u32::from(v);
     }
+    #[cfg(feature = "acceptance")]
     assert!(take(pipe).is_none() && sum == 42);
+    sum
 }

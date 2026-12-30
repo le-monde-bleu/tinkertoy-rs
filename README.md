@@ -1,6 +1,8 @@
 # Tinkertoy-RS
 
-## research/type-safe-composition · P1–P24
+## research/type-safe-composition · P1–P25
+
+[P25 断言审查与 Edge 镜像归因](experiments/p25/README.md) 说明默认 `boot` 和 `boot,acceptance` 的差异、接口变化及两平台验证结果。
 
 [P24 八个应用的职责划分与两平台验证](experiments/p24/README.md) 记录应用独立编译、系统接线和组装成本。应用入口位于 apps/，机器启动与接线位于 systems/。
 

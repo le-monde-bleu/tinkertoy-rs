@@ -1,0 +1,1545 @@
+version,file,line,class,macro,opening
+P24,apps/actuator/src/lib.rs,46,test,assert_eq,"assert_eq!(gate.set(open), changed);"
+P24,apps/edge/src/lib.rs,37,workload,assert,assert!(id == key);
+P24,apps/edge/src/lib.rs,38,workload,assert,assert!(v == expected);
+P24,apps/edge/src/lib.rs,41,workload,assert,"assert!(!fan.apply(id, true, None))"
+P24,apps/edge/src/lib.rs,43,workload,assert,"assert!(fan.apply(id, high, receipt) && fan.on() == high);"
+P24,apps/edge/src/lib.rs,44,workload,assert,"assert!(!fan.apply(id, high, receipt));"
+P24,apps/edge/src/lib.rs,47,workload,assert,"assert!(!control(initial_mv, 2, 1));"
+P24,apps/edge/src/lib.rs,50,workload,assert,assert!(cooling);
+P24,apps/edge/src/lib.rs,53,workload,assert,"assert!(!control(next(Some(feedback)), 2, 3));"
+P24,apps/gateway/src/lib.rs,101,test,assert,"assert!(handle(&frame, &mut [0; 8]).is_none());"
+P24,apps/lifecycle/src/lib.rs,10,workload,assert_eq,"assert_eq!(cycle(i), i);"
+P24,apps/monitor/src/lib.rs,40,test,assert,"assert!(triggered(Watch::ForDry, 29));"
+P24,apps/monitor/src/lib.rs,41,test,assert,"assert!(!triggered(Watch::ForDry, 30));"
+P24,apps/monitor/src/lib.rs,42,test,assert,"assert!(!triggered(Watch::ForWet, 50));"
+P24,apps/monitor/src/lib.rs,43,test,assert,"assert!(triggered(Watch::ForWet, 51));"
+P24,apps/pipeline/src/lib.rs,24,workload,assert_eq,"assert_eq!(v, expected);"
+P24,apps/pipeline/src/lib.rs,27,workload,assert,assert!(take(pipe).is_none() && sum == 42);
+P24,apps/sampler/src/lib.rs,34,workload,assert,assert!(!deliver(self));
+P24,apps/sampler/src/lib.rs,35,workload,assert,assert!(self.take() == Some(0));
+P24,apps/sampler/src/lib.rs,37,workload,assert,assert!(deliver(self));
+P24,apps/sampler/src/lib.rs,38,workload,assert,assert!(self.take() == Some(3300));
+P24,apps/sampler/src/lib.rs,39,workload,assert,assert!(self.take().is_none());
+P24,apps/thermal/src/lib.rs,15,test,assert_eq,"assert_eq!(sample(40, 0), Some(0));"
+P24,apps/thermal/src/lib.rs,16,test,assert_eq,"assert_eq!(sample(40, 125), Some(125));"
+P24,apps/thermal/src/lib.rs,17,test,assert_eq,"assert_eq!(sample(40, 126), None);"
+P24,apps/thermal/src/lib.rs,18,test,assert_eq,"assert_eq!(sample(41, 80), None);"
+P24,apps/thermal/src/lib.rs,19,test,assert,assert!(!overheated(79));
+P24,apps/thermal/src/lib.rs,20,test,assert,assert!(overheated(80));
+P24,apps/thermal/src/lib.rs,28,workload,assert_ne,"assert_ne!(key, 0);"
+P24,apps/thermal/src/lib.rs,30,workload,assert,assert!(receipt == key);
+P24,apps/thermal/src/lib.rs,34,workload,assert,"assert!(report(1, 79, &mut raise) == (false, None));"
+P24,apps/thermal/src/lib.rs,36,workload,assert,"assert!(report(2, 80, raise) == (true, Some(2)));"
+P24,composition/src/lib.rs,28,assembly,assert,"const _: () = { $(::core::assert!($name::$op as u8 >= $crate::FIRST_SERVICE, ""reserved service"");)+ };"
+P24,composition/src/machine/workers.rs,136,test,assert_eq,"assert_eq!(guard.offset(), 0);"
+P24,composition/src/machine/workers.rs,137,test,assert,"assert!(w.reserve(1, guard).is_ok());"
+P24,composition/src/machine/workers.rs,138,test,assert,"assert!(w.publish(1).is_err() && !w.observe(1, false));"
+P24,composition/src/machine/workers.rs,139,test,assert,"assert!(w.observe(1, true));"
+P24,composition/src/machine/workers.rs,141,test,assert,assert!(w.publish(1).is_err());
+P24,composition/src/machine/workers.rs,143,test,assert,assert!(!w.live(previous) && w.reclaim(previous).is_none());
+P24,composition/src/machine/workers.rs,144,test,assert,"assert!(w.retire(previous, 1).is_err());"
+P24,composition/src/machine/workers.rs,145,test,assert,assert!(w.choose(|_| Some(previous)).is_err());
+P24,composition/src/machine/workers.rs,147,test,assert,"assert!(w.retire(m, 2).is_err() && w.live(m));"
+P24,composition/src/machine/workers.rs,149,test,assert,assert!(saved.replace(m).is_none());
+P24,composition/src/machine/workers.rs,150,test,assert,"assert!(matches!(w.retire(m, 1), Ok(Action::Retire(0))));"
+P24,composition/src/machine/workers.rs,151,test,assert,"assert!(!w.live(m) && w.retire(m, 1).is_err());"
+P24,composition/src/machine/workers.rs,152,test,assert,"assert!(!w.observe(1, true));"
+P24,composition/src/machine/workers.rs,153,test,assert,assert!(w.reclaim(m).is_none() && book.allocate(64).is_none());
+P24,composition/src/machine/workers.rs,155,test,assert,assert!(saved.take() == Some(m));
+P24,composition/src/machine/workers.rs,156,test,assert,"assert!(w.observe(1, false) && !w.observe(1, false));"
+P24,composition/src/machine/workers.rs,157,test,assert,assert!(book.free(w.reclaim(m).unwrap()).is_ok());
+P24,composition/src/machine/workers.rs,158,test,assert,assert!(w.reclaim(m).is_none());
+P24,composition/src/machine/workers.rs,170,test,assert,"assert!(w.reserve(i, book.allocate(64).unwrap()).is_ok() && w.observe(i, true));"
+P24,composition/src/machine/workers.rs,173,test,assert_eq,"assert_eq!(w.publish(2).err(), Some(Reject::Full));"
+P24,composition/src/machine/workers.rs,174,test,assert,"assert!(w.retire(first, 0).is_ok());"
+P24,composition/src/machine/workers.rs,176,test,assert,assert!(w.live(second) && w.reclaim(first).is_none());
+P24,composition/src/machine/workers.rs,178,test,assert,assert!(book.allocate(64).is_none());
+P24,composition/tests/dispatch.rs,8,test,assert_eq,"assert_eq!(key, matches!(n, 16 | 23 | 255).then_some(n));"
+P24,composition/tests/machine.rs,10,test,assert,assert!(id >= 16);
+P24,composition/tests/machine.rs,40,test,panic,panic!()
+P24,composition/tests/machine.rs,42,test,assert_eq,"assert_eq!(result, if id == 31 { 0 } else { u32::MAX });"
+P24,composition/tests/machine.rs,44,test,assert,assert!(matches!(
+P24,composition/tests/machine.rs,48,test,assert,assert!(matches!(
+P24,composition/tests/machine.rs,52,test,assert_eq,"assert_eq!(state.0 .0, 1);"
+P24,composition/tests/machine.rs,58,test,panic,panic!()
+P24,composition/tests/machine.rs,60,test,assert,"assert!(matches!(activation(7, Ok(None)), Action::Run(7, 0)));"
+P24,composition/tests/machine.rs,61,test,assert,"assert!(matches!(activation(7, Ok(Some(handler))), Action::Enter(_)));"
+P24,composition/tests/machine.rs,62,test,assert,assert!(matches!(
+P24,composition/tests/machine.rs,93,test,assert_eq,"assert_eq!(owner.0 .0, [2; 2]);"
+P24,composition/tests/machine.rs,95,test,assert,assert!(
+P24,composition/tests/receiving.rs,49,test,assert,"assert!(matches!(action, Action::Run(9, 0)));"
+P24,composition/tests/receiving.rs,50,test,assert_eq,"assert_eq!(reads, 1)"
+P24,composition/tests/receiving.rs,52,test,assert,"assert!(matches!(action,Action::Run(3,x) if x==result));"
+P24,composition/tests/receiving.rs,53,test,assert_eq,"assert_eq!(reads, 0)"
+P24,composition/tests/receiving.rs,70,test,assert_eq,"assert_eq!(q.start_service(req(1, 0)), req(1, 0).deny());"
+P24,composition/tests/receiving.rs,75,test,assert_eq,"assert_eq!(q.grant_service(bad, &pool), bad.deny());"
+P24,composition/tests/receiving.rs,76,test,assert_eq,"assert_eq!(q.current(), 1);"
+P24,composition/tests/receiving.rs,78,test,assert_eq,"assert_eq!(q.grant_service(req(1, seq), &pool).next, 2);"
+P24,composition/tests/receiving.rs,81,test,assert,assert!(rx.take(t).is_none());
+P24,composition/tests/receiving.rs,83,test,assert_eq,"assert_eq!(rx.take(t), Some([4, 5, 6]));"
+P24,composition/tests/receiving.rs,84,test,assert,assert!(rx.take(t).is_none());
+P24,composition/tests/receiving.rs,87,test,panic,panic!()
+P24,composition/tests/receiving.rs,93,test,assert,"assert!(e.periodic::<2>(&mut t, 1).unwrap().is_none());"
+P24,composition/tests/receiving.rs,94,test,assert,"assert!(e.periodic::<2>(&mut t, 1).unwrap().is_some());"
+P24,composition/tests/receiving.rs,96,test,assert,"assert!(e.periodic::<2>(&mut t, 1).unwrap().is_none());"
+P24,composition/tests/receiving.rs,98,test,assert_eq,"assert_eq!(t, 0);"
+P24,composition/tests/receiving.rs,99,test,assert,assert!(e.post(2).unwrap().is_none());
+P24,composition/tests/receiving.rs,100,test,assert,assert!(matches!(
+P24,composition/tests/receiving.rs,101,test,panic,"finish_event(e.complete(), || panic!()),"
+P24,composition/tests/receiving.rs,104,test,assert_eq,"assert_eq!(e.current(), 2);"
+P24,composition/tests/receiving.rs,105,test,assert,assert!(matches!(
+P24,composition/tests/receiving.rs,109,test,assert,assert!(matches!(
+P24,composition/tests/receiving.rs,110,test,panic,"finish_event(e.complete(), || panic!()),"
+P24,composition/tests/typed.rs,44,test,assert_eq,"assert_eq!(Call::<34>::call(&mut port, u32::MAX), u32::MAX);"
+P24,composition/tests/typed.rs,45,test,assert_eq,"assert_eq!(Call::<34>::call(&mut port, 0xff00_eeff), 0xff00_eeff);"
+P24,composition/tests/typed.rs,46,test,assert_eq,"assert_eq!(app(&mut port), Some(8));"
+P24,composition/tests/typed.rs,47,test,assert_eq,"assert_eq!(calls, 1);"
+P24,composition/tests/typed.rs,74,test,assert_eq,"assert_eq!(d.next, 3);"
+P24,composition/tests/typed.rs,77,test,assert_eq,assert_eq!(
+P24,composition/tests/typed.rs,85,test,assert_eq,assert_eq!(
+P24,composition/tests/typed.rs,91,test,assert_eq,"assert_eq!(calls, 2);"
+P24,composition/tests/typed.rs,103,test,assert_eq,assert_eq!(
+P24,composition/tests/typed.rs,108,test,assert_eq,"assert_eq!(serve(&mut calls, r.caller, r.value, read), r.deny());"
+P24,composition/tests/typed.rs,111,test,assert_eq,"assert_eq!(calls, 0);"
+P24,composition/tests/typed.rs,113,test,assert_eq,assert_eq!(
+P24,composition/tests/typed.rs,134,test,panic,"_ => panic!(),"
+P24,composition/tests/typed.rs,136,test,assert_eq,"assert_eq!(app(&mut port), Some(8));"
+P24,composition/tests/typed.rs,137,test,assert_eq,"assert_eq!(Call::<32>::call(&mut port, 9), 9);"
+P24,foundation/arm/mod.rs,116,machine,unreachable,"_ => unreachable!(),"
+P24,foundation/common/lib.rs,145,machine,assert,assert!(N > 0);
+P24,foundation/common/lib.rs,151,machine,assert,assert!(
+P24,foundation/common/lib.rs,157,machine,panic,"None => panic!(""stack layout overflow""),"
+P24,foundation/common/lib.rs,221,test,assert,assert!(p.empty() && !p.push(0) && p.push(64) && p.push(32));
+P24,foundation/common/lib.rs,222,test,assert,assert!(!p.push(16));
+P24,foundation/common/lib.rs,223,test,assert_eq,"assert_eq!([p.pop(), p.pop(), p.pop()], [Some(32), Some(64), None]);"
+P24,foundation/common/lib.rs,224,test,assert,assert!(p.empty());
+P24,foundation/common/lib.rs,229,test,assert,"assert!(!Window::<64, 0>::new(0, 512).frame(0));"
+P24,foundation/common/lib.rs,230,test,assert,"assert!(!Window::<64, 3>::new(0, 512).frame(0));"
+P24,foundation/common/lib.rs,231,test,assert,"assert!(!Window::<0, 8>::new(0, 512).frame(0));"
+P24,foundation/common/lib.rs,232,test,assert,"assert!(!Window::<64, 8>::new(0, 63).frame(0));"
+P24,foundation/common/lib.rs,233,test,assert,"assert!(!Window::<64, 8>::new(usize::MAX - 7, 512).frame(usize::MAX - 7));"
+P24,foundation/common/lib.rs,234,test,assert,"assert!(!Window::<64, 8>::new(0, 512).payload(0, usize::MAX, 2));"
+P24,foundation/common/lib.rs,240,test,assert_eq,"assert_eq!(l.bytes(), 2304 + 3 * GAP);"
+P24,foundation/common/lib.rs,243,test,assert,assert!(w.frame(low) && w.frame(low + 960));
+P24,foundation/common/lib.rs,244,test,assert,assert!(!w.frame(low - 8) && !w.frame(low + 968) && !w.frame(low + 1));
+P24,foundation/common/lib.rs,245,test,assert,"assert!(!w.payload(low, low + 56, 8) && w.payload(low, low + 64, 960));"
+P24,foundation/common/lib.rs,253,test,assert,assert!(f.dormant(1) && !f.dormant(0) && !f.dormant(2));
+P24,foundation/common/lib.rs,254,test,assert_eq,"assert_eq!(f.select(64, 1, |_, _| true), None);"
+P24,foundation/common/lib.rs,256,test,assert,assert!(!f.dormant(1));
+P24,foundation/common/lib.rs,257,test,assert_eq,"assert_eq!(f.select(96, 1, |_, _| true), Some(128));"
+P24,foundation/common/lib.rs,258,test,assert,assert!(!f.dormant(1));
+P24,foundation/common/lib.rs,266,test,assert_eq,"assert_eq!(f.select(120, usize::MAX, |_, _| panic!()), None);"
+P24,foundation/common/lib.rs,266,test,panic,"assert_eq!(f.select(120, usize::MAX, |_, _| panic!()), None);"
+P24,foundation/common/lib.rs,267,test,assert_eq,"assert_eq!(f.select(120, 1, |_, _| false), None);"
+P24,foundation/common/lib.rs,268,test,assert_eq,"assert_eq!((f.current, f.saved), (0, [100, 200, 300]));"
+P24,foundation/common/lib.rs,269,test,assert_eq,"assert_eq!(f.select(120, 2, |i, p| i == 2 && p == 300), Some(300));"
+P24,foundation/common/lib.rs,270,test,assert_eq,"assert_eq!(f.select(320, 0, |i, p| i == 0 && p == 120), Some(120));"
+P24,foundation/common/lib.rs,271,test,assert_eq,"assert_eq!((f.current, f.saved), (0, [120, 200, 320]));"
+P24,foundation/common/port.rs,35,machine,assert,assert!(D == P::DEPTH && K == (N > 1) as usize);
+P24,foundation/common/port.rs,130,machine,assert,"assert!(N <= 1 || P::WORKER.is_some(), ""missing worker entry"");"
+P24,foundation/common/port.rs,131,machine,assert,"assert!(D == 0 || N == 1, ""nested frames require one slot"");"
+P24,foundation/link.rs,14,build,panic,"_ => panic!(""unsupported startup target""),"
+P24,foundation/link.rs,16,build,assert_eq,assert_eq!(
+P24,modules/src/dispatcher.rs,54,assembly,assert,"assert!(entries[i].id >= FIRST_SERVICE, ""reserved service"");"
+P24,modules/src/dispatcher.rs,57,assembly,assert,"assert!(entries[j].id != entries[i].id, ""duplicate service"");"
+P24,modules/src/dispatcher.rs,164,test,assert_eq,"assert_eq!(TABLE.dispatch(15, 1), None);"
+P24,modules/src/dispatcher.rs,165,test,assert_eq,"assert_eq!(TABLE.dispatch(17, 1), None);"
+P24,modules/src/dispatcher.rs,166,test,assert_eq,"assert_eq!(TABLE.dispatch(16, 0), Some(0));"
+P24,modules/src/dispatcher.rs,167,test,assert_eq,"assert_eq!(TABLE.dispatch(255, u32::MAX), Some(u32::MAX));"
+P24,modules/src/execution.rs,17,module,assert,"assert!(N > 0 && tasks[0].ready, ""missing boot task"");"
+P24,modules/src/execution.rs,21,module,assert,"assert!((tasks[i].priority as usize) < L, ""invalid initial priority"");"
+P24,modules/src/execution.rs,105,module,assert,const { assert!(D > 0) }
+P24,modules/src/execution.rs,121,module,assert,assert!(PERIOD > 0);
+P24,modules/src/memory/mod.rs,14,module,assert,"const { assert!(A > 0, ""zero alignment"") }"
+P24,modules/src/memory/mod.rs,85,module,assert,"assert!(self.release(), ""book rejected its live interval"");"
+P24,modules/src/memory/mod.rs,174,module,assert,"assert!(count.div_ceil(32) <= W, ""pool bitmap too small"");"
+P24,modules/src/memory/mod.rs,230,module,assert,assert!(S != 0);
+P24,modules/src/memory/mod.rs,232,module,assert,"assert!(S.checked_mul(count).is_some(), ""pool capacity overflow"");"
+P24,modules/src/memory/mod.rs,277,module,assert,assert!(unit.is_power_of_two() && leaves.is_power_of_two() && leaves.div_ceil(4) <= B);
+P24,modules/src/memory/mod.rs,283,module,panic,"None => panic!(""buddy capacity overflow""),"
+P24,modules/src/scheduler/checked.rs,49,module,assert,assert!(C > 0 && C <= N);
+P24,modules/src/scheduler/checked.rs,149,test,assert_eq,"assert_eq!(q.admit(1).err(), Some(Reject::Exhausted));"
+P24,modules/src/scheduler/checked.rs,150,test,assert,assert!(q.members() == [last]);
+P24,modules/src/scheduler/mod.rs,211,module,assert,assert!(queues.top().is_none());
+P24,modules/src/scheduler/mod.rs,213,module,assert,assert!(L > 0 && N > 0);
+P24,modules/src/scheduler/mod.rs,215,module,assert,assert!(slice.read() != Some(0));
+P24,modules/src/services/full.rs,301,module,assert,const { assert!(S > 0) }
+P24,modules/src/services/full.rs,333,module,assert,assert!(e.endpoint.begin(r).is_ok());
+P24,modules/src/services/mod.rs,42,module,assert,"const { assert!(N > 0, ""empty frame"") }"
+P24,modules/src/services/notification.rs,68,module,panic,"Ok(None) => panic!(""blocking lost the ready peer""),"
+P24,modules/src/services/notification.rs,88,module,panic,"Ok(None) => panic!(""wake lost both tasks""),"
+P24,modules/src/services/pool.rs,84,module,assert,"const { assert!(N > 0 && S > 0, ""empty pool"") }"
+P24,modules/src/services/pool.rs,195,test,assert,assert!(w.push(9));
+P24,modules/src/services/pool.rs,198,test,assert,"assert!(matches!(t.progress(), Progress::Sealed));"
+P24,modules/src/services/pool.rs,199,test,assert,"assert!(r.take(t).is_none() && p.grant(0, t.sequence()).is_none());"
+P24,modules/src/services/pool.rs,201,test,assert_eq,"assert_eq!(r.take(t), Some([9]));"
+P24,modules/src/services/pool.rs,202,test,assert_eq,"assert_eq!(r.request().err(), Some(Error::Exhausted));"
+P24,modules/src/services/pool.rs,203,test,assert,"assert!(p.grant(0, u32::MAX - 3).is_none());"
+P24,modules/src/services/requests.rs,26,module,assert,assert!(self.as_mut().unwrap().push(b))
+P24,modules/src/services/requests.rs,29,module,assert,assert!(self.take().unwrap().publish().is_ok())
+P24,modules/src/services/requests.rs,47,module,assert,assert!(R > 0 && L == R + 1 && N > 0 && N <= u8::MAX as usize);
+P24,modules/src/services/requests.rs,49,module,assert,assert!(wait.top().is_none());
+P24,modules/src/services/requests.rs,102,module,assert,assert!(id != 0);
+P24,modules/src/services/requests.rs,153,module,assert,assert!(N % 4 == 0);
+P24,modules/src/syscall.rs,46,assembly,assert,assert!(
+P24,modules/src/syscall.rs,63,assembly,assert,assert!(
+P24,modules/tests/allocator.rs,14,test,assert,assert!(self.0.replace(false));
+P24,modules/tests/allocator.rs,48,test,assert_eq,"assert_eq!(c.create(build, |_, _| false), Err(CreateError::Rejected));"
+P24,modules/tests/allocator.rs,50,test,assert_eq,"assert_eq!(c.create(build, |_, _| true), Ok(i));"
+P24,modules/tests/allocator.rs,52,test,assert_eq,"assert_eq!(c.create(build, |_, _| true), Err(CreateError::Init(())));"
+P24,modules/tests/allocator.rs,53,test,assert,assert!(c.get(2).is_none());
+P24,modules/tests/allocator.rs,54,test,assert,"assert!(c.retire(0, |_, _| false, |_| panic!()).is_err());"
+P24,modules/tests/allocator.rs,54,test,panic,"assert!(c.retire(0, |_, _| false, |_| panic!()).is_err());"
+P24,modules/tests/allocator.rs,55,test,assert,assert!(a.allocate(32).is_none());
+P24,modules/tests/allocator.rs,57,test,assert_eq,"assert_eq!(c.create(build, |_, _| true), Ok(0));"
+P24,modules/tests/allocator.rs,61,test,assert,assert!(a.free(x).is_ok() && a.free(y).is_ok());
+P24,modules/tests/dispatcher.rs,72,test,assert_eq,"assert_eq!(dispatch(&mut c, r, &mut audit), d);"
+P24,modules/tests/dispatcher.rs,73,test,assert_eq,"assert_eq!(c.scheduler().current(), Some(next));"
+P24,modules/tests/dispatcher.rs,74,test,assert_eq,assert_eq!(
+P24,modules/tests/dispatcher.rs,84,test,assert_eq,"assert_eq!(audit.0, expected);"
+P24,modules/tests/dispatcher.rs,97,test,assert_eq,"assert_eq!(dispatch_with(&map, &mut c, r, &mut ()), r.resume(1, 0x7102));"
+P24,modules/tests/dispatcher.rs,144,test,assert_eq,"assert_eq!(port.0, [(17, 7), (16, 7)]);"
+P24,modules/tests/dispatcher.rs,145,test,assert_eq,"assert_eq!(calls, port.0.repeat(2));"
+P24,modules/tests/dispatcher.rs,147,test,assert_eq,"assert_eq!(wait(&mut reject, 7), Err(u32::MAX));"
+P24,modules/tests/dispatcher.rs,220,test,assert_eq,assert_eq!(
+P24,modules/tests/dispatcher.rs,225,test,assert_eq,"assert_eq!(c.tasks.state(k), reference.scheduler().state(k));"
+P24,modules/tests/dispatcher.rs,228,test,assert_eq,"assert_eq!((c.received, c.completed, c.tag), (2, 2, None));"
+P24,modules/tests/dispatcher.rs,238,test,assert,assert!(n >= 16);
+P24,modules/tests/dispatcher.rs,254,test,assert_eq,"assert_eq!(d, if id == 200 { r.resume(3, 42) } else { r.deny() });"
+P24,modules/tests/dispatcher.rs,256,test,assert_eq,"assert_eq!(count, 1);"
+P24,modules/tests/dispatcher.rs,273,test,assert_eq,assert_eq!(
+P24,modules/tests/dispatcher.rs,283,test,assert_eq,"assert_eq!(hits, 2);"
+P24,modules/tests/execution.rs,42,test,assert,"assert!(matches!(e.complete(), Err(Error::Idle)));"
+P24,modules/tests/execution.rs,43,test,assert,"assert!(matches!(e.post(0), Err(Error::Invalid)));"
+P24,modules/tests/execution.rs,44,test,assert,"assert!(matches!(e.post(1), Err(Error::Missing)));"
+P24,modules/tests/execution.rs,48,test,assert,assert!(e.post(1).unwrap().is_some());
+P24,modules/tests/execution.rs,49,test,assert,assert!(e.post(2).unwrap().is_some());
+P24,modules/tests/execution.rs,50,test,assert,"assert!(matches!(e.post(3), Err(Error::Depth)));"
+P24,modules/tests/execution.rs,51,test,assert_eq,"assert_eq!(e.current(), 2);"
+P24,modules/tests/execution.rs,53,test,assert,assert!(e.post(1).unwrap().is_none());
+P24,modules/tests/execution.rs,54,test,assert,assert!(e.post(2).unwrap().is_none());
+P24,modules/tests/execution.rs,55,test,assert,"assert!(matches!(e.post(2), Err(Error::Full)));"
+P24,modules/tests/execution.rs,56,test,assert_eq,"assert_eq!(e.bind(1, None), Err(Error::Busy));"
+P24,modules/tests/execution.rs,57,test,assert,assert!(e.complete().unwrap().is_some());
+P24,modules/tests/execution.rs,58,test,assert_eq,"assert_eq!(e.current(), 2);"
+P24,modules/tests/execution.rs,59,test,assert,assert!(e.complete().unwrap().is_none());
+P24,modules/tests/execution.rs,60,test,assert_eq,"assert_eq!(e.current(), 1);"
+P24,modules/tests/execution.rs,61,test,assert,assert!(e.complete().unwrap().is_some());
+P24,modules/tests/execution.rs,62,test,assert_eq,"assert_eq!(e.current(), 1);"
+P24,modules/tests/execution.rs,63,test,assert,assert!(e.complete().unwrap().is_none());
+P24,modules/tests/execution.rs,64,test,assert_eq,"assert_eq!(e.current(), 0);"
+P24,modules/tests/execution.rs,66,test,assert,"assert!(matches!(e.post(1), Err(Error::Missing)));"
+P24,modules/tests/execution.rs,81,test,assert,assert!(e.post(1).unwrap().is_some());
+P24,modules/tests/execution.rs,83,test,assert,assert!(e.post(i).unwrap().is_none());
+P24,modules/tests/execution.rs,85,test,assert_eq,"assert_eq!(e.bind(2, None), Err(Error::Busy));"
+P24,modules/tests/execution.rs,87,test,assert,assert!(e.complete().unwrap().is_some());
+P24,modules/tests/execution.rs,88,test,assert_eq,"assert_eq!(e.current(), i);"
+P24,modules/tests/execution.rs,90,test,assert,assert!(e.complete().unwrap().is_none());
+P24,modules/tests/execution.rs,103,test,assert_eq,"assert_eq!(stacks::<_, 12, 2>(&tasks)[11], 640);"
+P24,modules/tests/execution.rs,105,test,assert_eq,"assert_eq!(s.state(11), Some(State::Vacant));"
+P24,modules/tests/execution.rs,106,test,assert_eq,"assert_eq!(s.send(Create(11, 1)), Ok(Some(11)));"
+P24,modules/tests/execution.rs,107,test,assert,"assert!(matches!(start(&tasks, s), Err(ScheduleError::WrongState)));"
+P24,modules/tests/execution.rs,109,test,assert,assert!(matches!(
+P24,modules/tests/execution.rs,114,test,assert,assert!(matches!(
+P24,modules/tests/frames.rs,11,test,assert_eq,"assert_eq!(rx.receive(|| first.next(), decode), None);"
+P24,modules/tests/frames.rs,12,test,assert_eq,"assert_eq!(rx.receive(|| bytes.next(), decode), Some([3, 4, 5]));"
+P24,modules/tests/frames.rs,13,test,assert_eq,"assert_eq!(bytes.next(), Some(6));"
+P24,modules/tests/frames.rs,22,test,assert_eq,"assert_eq!(a.receive(|| bytes.next(), |f| Some(*f)), None);"
+P24,modules/tests/frames.rs,23,test,assert_eq,"assert_eq!(b.receive(|| Some(42), |f| Some(f[0])), Some(42));"
+P24,modules/tests/frames.rs,24,test,assert_eq,"assert_eq!(a.receive(|| Some(9), |f| Some(*f)), Some([7, 9]));"
+P24,modules/tests/full.rs,9,test,assert,"assert!(Full::<1, 2>::attach(&ch).is_none());"
+P24,modules/tests/full.rs,13,test,assert,"assert!(!f.cancel(foreign, 1) && !f.cancel(a, 2));"
+P24,modules/tests/full.rs,14,test,assert,"assert!(ch.lend(1, 0).is_none());"
+P24,modules/tests/full.rs,16,test,assert,assert!(w.push(0x88));
+P24,modules/tests/full.rs,18,test,assert,"assert!(f.cancel(a, 1) && !f.confirm_stopped(a));"
+P24,modules/tests/full.rs,19,test,assert,assert!(w.push(0x99));
+P24,modules/tests/full.rs,20,test,assert_eq,"assert_eq!(f.issue(0, 1), Err(Error::Busy));"
+P24,modules/tests/full.rs,22,test,assert_eq,"assert_eq!(f.issue(0, 1), Err(Error::Busy));"
+P24,modules/tests/full.rs,23,test,assert,assert!(f.confirm_stopped(a));
+P24,modules/tests/full.rs,25,test,assert,"assert!(ch.lend(0, a.sequence()).is_none());"
+P24,modules/tests/full.rs,26,test,assert,"assert!(ch.lend(0, b.sequence()).is_some());"
+P24,modules/tests/full.rs,27,test,assert,"assert!(f.cancel(b, 1) && !f.confirm_stopped(b));"
+P24,modules/tests/full.rs,28,test,assert_eq,"assert_eq!(f.issue(0, 1), Err(Error::Busy));"
+P24,modules/tests/full.rs,39,test,assert,assert!(w.push(42) && w.push(255));
+P24,modules/tests/full.rs,44,test,assert,"assert!(accepted || f.complete(r, r.sequence()));"
+P24,modules/tests/full.rs,46,test,assert,"assert!(!f.cancel(r, 7) && f.confirm_stopped(r) && f.notify(r));"
+P24,modules/tests/full.rs,47,test,assert,"assert!(f.claim(r, 8).is_none());"
+P24,modules/tests/full.rs,49,test,assert,"assert!(f.claim(r, 7).is_none());"
+P24,modules/tests/full.rs,52,test,panic,"let d = g.commit(d, |_| panic!()).err().unwrap();"
+P24,modules/tests/full.rs,53,test,assert,"assert!(f.commit(d, |v| v == &[42, 255]).ok() == Some(true));"
+P24,modules/tests/full.rs,54,test,assert,"assert!(f.ack_pending(r) && !f.ack(r, 8) && f.ack_pending(r));"
+P24,modules/tests/full.rs,55,test,assert,"assert!(f.claim(r, 7).is_none() && f.ack(r, 7) && !f.ack(r, 7));"
+P24,modules/tests/full.rs,56,test,assert_eq,"assert_eq!(f.issue(0, 7), Err(Error::Exhausted));"
+P24,modules/tests/full.rs,62,test,assert,assert!(e.begin(1).is_ok() && e.begin(2) == Err(2));
+P24,modules/tests/full.rs,63,test,assert,assert!(e.resolve(&1) && e.begin(2).is_ok() && !e.resolve(&1) && e.resolve(&2));
+P24,modules/tests/full.rs,68,test,assert,assert!(w.push(255));
+P24,modules/tests/full.rs,70,test,assert,"assert!(f.cancel(a, 1) && !f.complete(a, a.sequence()));"
+P24,modules/tests/full.rs,71,test,assert,assert!(!f.confirm_stopped(a));
+P24,modules/tests/full.rs,73,test,assert,assert!(f.confirm_stopped(a) && f.notice().is_none());
+P24,modules/tests/full.rs,75,test,assert,"assert!(!f.complete(a, a.sequence()) && !f.confirm_stopped(a));"
+P24,modules/tests/full.rs,77,test,assert,assert!(w.push(7));
+P24,modules/tests/full.rs,79,test,assert,"assert!(!f.complete(b, a.sequence()) && f.complete(b, b.sequence()));"
+P24,modules/tests/full.rs,80,test,assert,assert!(!f.confirm_stopped(b));
+P24,modules/tests/full.rs,82,test,assert,assert!(f.confirm_stopped(b) && f.notify(b));
+P24,modules/tests/full.rs,84,test,assert,assert!(
+P24,modules/tests/full.rs,86,test,assert_eq,"assert_eq!(v, &[7]);"
+P24,modules/tests/full.rs,93,test,assert,"assert!(f.commit(d, |v| v == &[7]).ok() == Some(true));"
+P24,modules/tests/full.rs,94,test,assert,"assert!(f.ack(b, 1));"
+P24,modules/tests/full_model.rs,119,test,assert_eq,"assert_eq!(a.history & (1 << a.generation), 0);"
+P24,modules/tests/full_model.rs,152,test,assert_eq,"assert_eq!(k.sequence(), 4 * u32::from(generation - 1));"
+P24,modules/tests/full_model.rs,154,test,assert,assert!(
+P24,modules/tests/full_model.rs,164,test,assert_eq,assert_eq!(
+P24,modules/tests/full_model.rs,178,test,assert,assert!(w.push(payload));
+P24,modules/tests/full_model.rs,179,test,assert,assert!(loans[i].replace(w).is_none());
+P24,modules/tests/full_model.rs,199,test,assert,assert!(permits[i].replace(d).is_none());
+P24,modules/tests/full_model.rs,206,test,assert_eq,"assert_eq!(bytes, &[payload]);"
+P24,modules/tests/full_model.rs,213,test,assert,assert!(called && result.ok() == Some(success));
+P24,modules/tests/full_model.rs,217,test,unreachable,"Issue => unreachable!(),"
+P24,modules/tests/full_model.rs,222,test,assert_eq,"assert_eq!(actual, accept, ""{path:?}"");"
+P24,modules/tests/full_model.rs,223,test,assert_eq,"assert_eq!(f.notice(), model.notice.and_then(|n| keys[n]));"
+P24,modules/tests/full_model.rs,226,test,assert_eq,"assert_eq!(f.phase(j), Some(a.view(model.notice == Some(j))));"
+P24,modules/tests/full_model.rs,227,test,assert_eq,"assert_eq!(loans[j].is_some(), a.producer == WriterState::Active);"
+P24,modules/tests/full_model.rs,228,test,assert_eq,"assert_eq!(sealed[j].is_some(), a.producer == WriterState::Frozen);"
+P24,modules/tests/full_model.rs,229,test,assert_eq,"assert_eq!(permits[j].is_some(), a.held);"
+P24,modules/tests/full_model.rs,230,test,assert_eq,"assert_eq!(count[j] as u32, a.history.count_ones());"
+P24,modules/tests/full_model.rs,232,test,assert_eq,"assert_eq!(f.ack_pending(k), a.committed)"
+P24,modules/tests/full_model.rs,236,test,assert_eq,"assert_eq!(model, expected)"
+P24,modules/tests/full_model.rs,256,test,assert_eq,"assert_eq!(n, m)"
+P24,modules/tests/full_model.rs,267,test,assert,assert!(seen.iter().any(|m| m
+P24,modules/tests/job_service.rs,32,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,37,test,panic,"Chain(SetLevel(9), |_| panic!())"
+P24,modules/tests/job_service.rs,41,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,45,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,49,test,assert,assert!(tasks.get(0).is_none() && run.current().is_none());
+P24,modules/tests/job_service.rs,50,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,54,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,55,test,panic,"remove(&mut tasks, &mut run, 0, |_| panic!()),"
+P24,modules/tests/job_service.rs,59,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,64,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,68,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,69,test,panic,"create(&mut tasks, &mut run, |_| panic!(), ready(1)),"
+P24,modules/tests/job_service.rs,72,test,assert,assert!(pool.allocate(8).is_none());
+P24,modules/tests/job_service.rs,73,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,74,test,panic,"remove(&mut tasks, &mut run, 0, |_| panic!()),"
+P24,modules/tests/job_service.rs,97,test,assert_eq,"assert_eq!(next, Some(0));"
+P24,modules/tests/job_service.rs,98,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,99,test,panic,"remove(&mut tasks, &mut run, 1, |_| panic!()),"
+P24,modules/tests/job_service.rs,102,test,assert_eq,"assert_eq!(*log.borrow(), [""io"", ""outer"", ""inner"", ""base"", ""stack""]);"
+P24,modules/tests/job_service.rs,103,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,114,test,assert_eq,"assert_eq!((id, level), (0, 1));"
+P24,modules/tests/job_service.rs,120,test,assert_eq,"assert_eq!(id, 0);"
+P24,modules/tests/job_service.rs,125,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,141,test,assert_eq,"assert_eq!(remove(&mut c, &mut Stub, 0, drop), Ok(None));"
+P24,modules/tests/job_service.rs,210,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,214,test,assert,assert!(c.0.is_none());
+P24,modules/tests/job_service.rs,215,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,219,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,220,test,panic,"remove(&mut c, &mut Peer(false), 0, |_| panic!()),"
+P24,modules/tests/job_service.rs,223,test,assert,assert!(c.0.is_some());
+P24,modules/tests/job_service.rs,225,test,assert_eq,assert_eq!(
+P24,modules/tests/job_service.rs,226,test,panic,"remove(&mut c, &mut Peer(true), 0, |_| panic!()),"
+P24,modules/tests/job_service.rs,229,test,assert_eq,"assert_eq!(done, 1);"
+P24,modules/tests/memory.rs,15,test,assert,assert!(occupied[span.clone()].iter().all(|x| *x));
+P24,modules/tests/memory.rs,16,test,assert,assert!(alloc.free(b).is_ok());
+P24,modules/tests/memory.rs,36,test,assert_eq,"assert_eq!(result.is_some(), first.is_some(), ""{kind} step {step}"");"
+P24,modules/tests/memory.rs,39,test,assert_eq,"assert_eq!(i % stride, 0);"
+P24,modules/tests/memory.rs,41,test,assert_eq,"assert_eq!(Some(i), first);"
+P24,modules/tests/memory.rs,43,test,assert_eq,"assert_eq!(b.size(), len);"
+P24,modules/tests/memory.rs,44,test,assert,assert!(!occupied[i..i + len].contains(&true));
+P24,modules/tests/memory.rs,51,test,assert,assert!(alloc.allocate(8).is_none());
+P24,modules/tests/memory.rs,54,test,assert_eq,"assert_eq!(alloc.allocate(256).unwrap().offset(), 0);"
+P24,modules/tests/memory.rs,71,test,assert_eq,"assert_eq!((x.offset(), y.offset()), (0, 128));"
+P24,modules/tests/memory.rs,72,test,assert,assert!(a.allocate(64).is_none());
+P24,modules/tests/memory.rs,75,test,assert_eq,"assert_eq!(z.offset(), 0);"
+P24,modules/tests/memory.rs,78,test,assert_eq,"assert_eq!(a.allocate(256).unwrap().size(), 256);"
+P24,modules/tests/memory.rs,84,test,assert,assert!(fixed.allocate(64).is_none());
+P24,modules/tests/memory.rs,86,test,assert_eq,"assert_eq!(fixed.allocate(64).unwrap().size(), 128);"
+P24,modules/tests/memory.rs,97,test,assert_eq,"assert_eq!(sizes::<Exact>(), [17, 17]);"
+P24,modules/tests/memory.rs,98,test,assert_eq,"assert_eq!(sizes::<Constant<8>>(), [24, 24]);"
+P24,modules/tests/memory.rs,99,test,assert_eq,"assert_eq!(sizes::<PowerOfTwo>(), [32, 32]);"
+P24,modules/tests/memory.rs,100,test,assert_eq,"assert_eq!(Constant::<8>::size(0), None);"
+P24,modules/tests/memory.rs,101,test,assert_eq,"assert_eq!(PowerOfTwo::size(0), None);"
+P24,modules/tests/memory.rs,102,test,assert_eq,"assert_eq!(Constant::<8>::size(usize::MAX), None);"
+P24,modules/tests/memory.rs,103,test,assert_eq,"assert_eq!(PowerOfTwo::size(usize::MAX), None);"
+P24,modules/tests/memory.rs,105,test,assert,assert!(a.allocate(0).is_none() && a.allocate(7).is_none());
+P24,modules/tests/memory.rs,107,test,assert,assert!(a.allocate(8).is_none());
+P24,modules/tests/memory.rs,109,test,assert_eq,"assert_eq!(a.allocate(8).unwrap().offset(), 256);"
+P24,modules/tests/memory.rs,118,test,assert_eq,"assert_eq!(x.offset(), y.offset());"
+P24,modules/tests/memory.rs,120,test,assert,assert!(a.allocate(32).is_none() && b.allocate(32).is_none());
+P24,modules/tests/memory.rs,121,test,assert,assert!(a.free(x).is_ok() && b.free(y).is_ok());
+P24,modules/tests/memory.rs,122,test,assert,assert!(a.allocate(32).is_some() && b.allocate(32).is_some());
+P24,modules/tests/memory.rs,134,test,assert_eq,"assert_eq!(x.offset(), 16);"
+P24,modules/tests/memory.rs,136,test,assert,assert!(foreign.bytes(&y).is_none());
+P24,modules/tests/memory.rs,138,test,assert,assert!(h.allocate(usize::MAX).is_none());
+P24,modules/tests/memory.rs,141,test,assert_eq,"assert_eq!(h.bytes(&y).unwrap(), &[0x5a; 64]);"
+P24,modules/tests/memory.rs,144,test,assert,assert!(h.allocate(1).is_none());
+P24,modules/tests/memory.rs,145,test,assert_eq,"assert_eq!(h.bytes(&full).unwrap().len(), 240);"
+P24,modules/tests/memory.rs,168,test,assert,assert!(a.allocate(8).is_none());
+P24,modules/tests/memory.rs,169,test,assert,assert!(a.free(x).is_ok());
+P24,modules/tests/memory.rs,170,test,assert,assert!(a.allocate(8).is_some());
+P24,modules/tests/memory.rs,178,test,assert_eq,"assert_eq!(p.take(8).unwrap().start, i * 8);"
+P24,modules/tests/memory.rs,180,test,assert,assert!(p.take(8).is_none());
+P24,modules/tests/memory.rs,181,test,assert,"assert!(Fast::<8, 0>::new(0).take(8).is_none());"
+P24,modules/tests/protection.rs,15,test,assert,assert!(w.push(4));
+P24,modules/tests/protection.rs,17,test,assert,assert!(w.push(5));
+P24,modules/tests/protection.rs,19,test,assert,"assert!(rx.take(t).is_none() && p.grant(0, t.sequence()).is_none());"
+P24,modules/tests/protection.rs,21,test,assert_eq,"assert_eq!(rx.take(t), Some([4, 5]));"
+P24,modules/tests/protection.rs,25,test,assert,assert!(w.push(6) && w.push(7));
+P24,modules/tests/protection.rs,28,test,assert,assert!(rx.take(t).is_none());
+P24,modules/tests/protection.rs,29,test,assert_eq,"assert_eq!(rx.request().err(), Some(Error::Busy));"
+P24,modules/tests/protection.rs,72,test,assert_eq,"assert_eq!(q.admit(0).err(), Some(Reject::Invalid));"
+P24,modules/tests/protection.rs,73,test,assert_eq,"assert_eq!(q.admit(2).err(), Some(Reject::Full));"
+P24,modules/tests/protection.rs,74,test,assert_eq,"assert_eq!(q.admit(3).err(), Some(Reject::Invalid));"
+P24,modules/tests/protection.rs,75,test,assert,assert!(q.choose(|_| Some(foreign)).is_err());
+P24,modules/tests/protection.rs,76,test,assert,"assert!(q.members() == [a, b]);"
+P24,modules/tests/protection.rs,77,test,assert,assert!(q.choose(|s| s.first().copied()).unwrap() == a);
+P24,modules/tests/protection.rs,78,test,assert,assert!(q.choose(|s| s.last().copied()).unwrap() == b);
+P24,modules/tests/protection.rs,80,test,assert,"assert!(q.members() == [b, a]);"
+P24,modules/tests/protection.rs,83,test,assert,assert!(q.choose(|_| Some(a)).is_err() && q.withdraw(a).is_err() && q.rotate(a).is_err());
+P24,modules/tests/protection.rs,84,test,assert,"assert!(q.members() == [b, fresh] && a != fresh);"
+P24,modules/tests/protection.rs,95,test,assert_eq,"assert_eq!(sticky.admit(0).err(), Some(Reject::Storage));"
+P24,modules/tests/protection.rs,96,test,assert,assert!(sticky.members().is_empty());
+P24,modules/tests/protection.rs,99,test,assert_eq,"assert_eq!(lost.admit(1).err(), Some(Reject::Storage));"
+P24,modules/tests/protection.rs,100,test,assert,assert!(lost.members() == [a]);
+P24,modules/tests/protection.rs,103,test,assert_eq,"assert_eq!(q.withdraw(b), Err(Reject::Storage));"
+P24,modules/tests/protection.rs,104,test,assert,"assert!(q.members() == [a, b]);"
+P24,modules/tests/protection.rs,106,test,assert,assert!(q.members() == [b]);
+P24,modules/tests/protection.rs,109,test,assert_eq,"assert_eq!(q.rotate(a), Err(Reject::Storage));"
+P24,modules/tests/protection.rs,110,test,assert,"assert!(q.members() == [a, b]);"
+P24,modules/tests/scheduler.rs,30,test,assert,"assert!(self.len < N && !self.members().iter().any(|&(_, k)| k == id));"
+P24,modules/tests/scheduler.rs,55,test,assert_eq,"assert_eq!(actual, q.front().copied());"
+P24,modules/tests/scheduler.rs,57,test,assert_eq,"assert_eq!(s.remaining(i), None);"
+P24,modules/tests/scheduler.rs,58,test,assert_eq,assert_eq!(
+P24,modules/tests/scheduler.rs,83,test,assert_eq,"assert_eq!(steps, 14 * N);"
+P24,modules/tests/scheduler.rs,93,test,assert_eq,"assert_eq!(s.send(Block), Err(Idle));"
+P24,modules/tests/scheduler.rs,94,test,assert_eq,"assert_eq!(s.send(Create(0, 1)), Ok(Some(0)));"
+P24,modules/tests/scheduler.rs,95,test,assert_eq,"assert_eq!(s.send(Create(1, 2)), Ok(Some(1)));"
+P24,modules/tests/scheduler.rs,96,test,assert_eq,"assert_eq!(s.send(Create(2, 2)), Ok(Some(1)));"
+P24,modules/tests/scheduler.rs,97,test,assert_eq,"assert_eq!(s.send(Create(3, 0)), Ok(Some(1)));"
+P24,modules/tests/scheduler.rs,98,test,assert_eq,"assert_eq!(s.send(Create(4, 0)), Err(InvalidTask));"
+P24,modules/tests/scheduler.rs,99,test,assert_eq,"assert_eq!(s.send(Create(2, 2)), Err(WrongState));"
+P24,modules/tests/scheduler.rs,100,test,assert_eq,"assert_eq!(s.send(Wake(0)), Err(WrongState));"
+P24,modules/tests/scheduler.rs,101,test,assert_eq,"assert_eq!(s.send(Kill(1)), Err(WrongState));"
+P24,modules/tests/scheduler.rs,102,test,assert_eq,"assert_eq!(s.send(Priority(2, 4)), Err(InvalidLevel));"
+P24,modules/tests/scheduler.rs,103,test,assert_eq,"assert_eq!(s.level(2), Some(2));"
+P24,modules/tests/scheduler.rs,104,test,assert_eq,"assert_eq!(s.send(Tick), Ok(Some(1)));"
+P24,modules/tests/scheduler.rs,105,test,assert_eq,"assert_eq!(s.remaining(1), Some(1));"
+P24,modules/tests/scheduler.rs,106,test,assert_eq,"assert_eq!(s.send(Tick), Ok(Some(2)));"
+P24,modules/tests/scheduler.rs,107,test,assert_eq,"assert_eq!(s.remaining(1), Some(2));"
+P24,modules/tests/scheduler.rs,108,test,assert_eq,"assert_eq!(s.send(QuantumExpired), Ok(Some(1)));"
+P24,modules/tests/scheduler.rs,109,test,assert_eq,"assert_eq!(s.send(Block), Ok(Some(2)));"
+P24,modules/tests/scheduler.rs,110,test,assert_eq,"assert_eq!(s.send(Priority(1, 3)), Ok(Some(2)));"
+P24,modules/tests/scheduler.rs,111,test,assert_eq,"assert_eq!(s.send(Wake(1)), Ok(Some(1)));"
+P24,modules/tests/scheduler.rs,112,test,assert_eq,"assert_eq!(s.send(SelfPriority(0)), Ok(Some(2)));"
+P24,modules/tests/scheduler.rs,113,test,assert_eq,"assert_eq!(s.send(Priority(0, 3)), Ok(Some(0)));"
+P24,modules/tests/scheduler.rs,114,test,assert_eq,"assert_eq!(s.send(Yield), Ok(Some(0)));"
+P24,modules/tests/scheduler.rs,115,test,assert_eq,"assert_eq!(s.send(Kill(3)), Ok(Some(0)));"
+P24,modules/tests/scheduler.rs,117,test,assert_eq,"assert_eq!(s.send(Terminate), Ok(next));"
+P24,modules/tests/scheduler.rs,120,test,assert_eq,"assert_eq!(s.state(i), Some(State::Vacant));"
+P24,modules/tests/scheduler.rs,133,test,assert_eq,"assert_eq!(s.send(Create(id, l)), Ok(Some(0)));"
+P24,modules/tests/scheduler.rs,141,test,assert_eq,"assert_eq!(order(RoundRobin, Linked::default()), [3, 1, 4, 2]);"
+P24,modules/tests/scheduler.rs,142,test,assert_eq,"assert_eq!(order(LowestId, Linked::default()), [3, 1, 2, 4]);"
+P24,modules/tests/scheduler.rs,143,test,assert_eq,"assert_eq!(order(LowestId, Flat::new()), [3, 1, 2, 4]);"
+P24,modules/tests/scheduler.rs,162,test,assert,assert!(c
+P24,modules/tests/scheduler.rs,165,test,assert,assert!(c.get(0).is_none());
+P24,modules/tests/scheduler.rs,166,test,assert_eq,"assert_eq!(s.current(), None);"
+P24,modules/tests/scheduler.rs,175,test,assert_eq,"assert_eq!(s.current(), Some(0));"
+P24,modules/tests/scheduler.rs,176,test,assert,"assert!(c.create::<()>(|_| panic!(), |_, _| panic!()).is_err());"
+P24,modules/tests/scheduler.rs,176,test,panic,"assert!(c.create::<()>(|_| panic!(), |_, _| panic!()).is_err());"
+P24,modules/tests/scheduler.rs,176,test,panic,"assert!(c.create::<()>(|_| panic!(), |_, _| panic!()).is_err());"
+P24,modules/tests/scheduler.rs,179,test,assert_eq,assert_eq!(
+P24,modules/tests/selection.rs,12,test,assert,"assert!(size_of::<Bound<Direct, Auto, 2, 2>>() < size_of::<Bound<Direct, All, 2, 2>>());"
+P24,modules/tests/selection.rs,23,test,assert,assert!(w.push(42));
+P24,modules/tests/selection.rs,26,test,assert,"assert!(owner.cancel(r, 7));"
+P24,modules/tests/selection.rs,28,test,assert,"assert!(owner.complete(r, r.sequence()));"
+P24,modules/tests/selection.rs,30,test,assert,"assert!(!owner.complete(r, r.sequence()));"
+P24,modules/tests/selection.rs,31,test,assert,assert!(!owner.confirm_stopped(r) && !owner.notify(r));
+P24,modules/tests/selection.rs,32,test,assert,"assert!(owner.issue(0, 7).is_err() && c.lend(0, r.sequence()).is_none());"
+P24,modules/tests/selection.rs,34,test,assert,assert!(owner.confirm_stopped(r) && !owner.confirm_stopped(r));
+P24,modules/tests/selection.rs,35,test,assert_eq,"assert_eq!(owner.notify(r), !cancel);"
+P24,modules/tests/task.rs,12,test,assert_eq,"assert_eq!((p.id(), p.priority(), p.state()), (id, level, state));"
+P24,modules/tests/task.rs,13,test,assert,assert!(!p.set_level(4));
+P24,modules/tests/task.rs,14,test,assert_eq,"assert_eq!((p.id(), p.priority(), p.state()), (id, level, state));"
+P24,modules/tests/task.rs,15,test,assert,assert!(p.set_level(3 - level));
+P24,modules/tests/task.rs,17,test,assert_eq,"assert_eq!((p.id(), p.priority(), p.state()), (id, 3 - level, Ready));"
+P24,modules/tests/task.rs,21,test,assert,"assert!(Packed::new(16, 0, Ready).is_none());"
+P24,modules/tests/task.rs,22,test,assert,"assert!(Packed::new(usize::MAX, 0, Ready).is_none());"
+P24,modules/tests/task.rs,23,test,assert,"assert!(Packed::new(0, 4, Ready).is_none());"
+P24,modules/tests/task.rs,57,test,panic,"|_, _| panic!(),"
+P24,modules/tests/task.rs,59,test,assert_eq,"assert_eq!(bad, Err(CreateError::Init(4)));"
+P24,modules/tests/task.rs,60,test,assert_eq,"assert_eq!(trace.get(), 0);"
+P24,modules/tests/task.rs,61,test,assert_eq,"assert_eq!(releases.get(), 1);"
+P24,modules/tests/task.rs,62,test,assert,assert!(c.get(0).is_none());
+P24,modules/tests/task.rs,63,test,assert_eq,assert_eq!(
+P24,modules/tests/task.rs,64,test,panic,"c.create(|i| Ok::<_, u8>(build(i)), |_, _| panic!()),"
+P24,modules/tests/task.rs,68,test,assert_eq,"assert_eq!(c.create(valid, |_, _| false), Err(CreateError::Rejected));"
+P24,modules/tests/task.rs,69,test,assert_eq,"assert_eq!(releases.get(), 3);"
+P24,modules/tests/task.rs,70,test,assert,assert!(c.get(0).is_none());
+P24,modules/tests/task.rs,77,test,assert_eq,assert_eq!(
+P24,modules/tests/task.rs,78,test,panic,"c.create::<u8>(|_| panic!(), |_, _| panic!()),"
+P24,modules/tests/task.rs,78,test,panic,"c.create::<u8>(|_| panic!(), |_, _| panic!()),"
+P24,modules/tests/task.rs,81,test,assert_eq,"assert_eq!(c.set_priority(id, 4), Err(Error::InvalidLevel));"
+P24,modules/tests/task.rs,82,test,assert_eq,"assert_eq!(c.get(id).unwrap().priority(), 3);"
+P24,modules/tests/task.rs,83,test,assert_eq,"assert_eq!(c.retire(id, |_, _| false, |_| panic!()), Err(Error::Busy));"
+P24,modules/tests/task.rs,83,test,panic,"assert_eq!(c.retire(id, |_, _| false, |_| panic!()), Err(Error::Busy));"
+P24,modules/tests/task.rs,84,test,assert_eq,"assert_eq!(releases.get(), 3);"
+P24,modules/tests/task.rs,97,test,assert_eq,"assert_eq!(s.slot, id);"
+P24,modules/tests/task.rs,104,test,assert_eq,"assert_eq!((trace.get(), releases.get()), (12345, 4));"
+P24,modules/tests/task.rs,105,test,assert_eq,assert_eq!(
+P24,modules/tests/task.rs,106,test,panic,"c.retire(id, |_, _| panic!(), |_| panic!()),"
+P24,modules/tests/task.rs,106,test,panic,"c.retire(id, |_, _| panic!(), |_| panic!()),"
+P24,modules/tests/task.rs,109,test,assert_eq,"assert_eq!(releases.get(), 4);"
+P24,modules/tests/task.rs,116,test,assert_eq,assert_eq!(
+P24,modules/tests/task.rs,132,test,assert_eq,"assert_eq!(c.transition(1, Running), Err(Error::Busy));"
+P24,modules/tests/task.rs,133,test,assert_eq,"assert_eq!(c.transition(1, Blocked), Err(Error::InvalidState));"
+P24,modules/tests/task.rs,134,test,assert_eq,"assert_eq!(c.transition(0, Vacant), Err(Error::InvalidState));"
+P24,modules/tests/task.rs,135,test,assert_eq,"assert_eq!(c.transition(usize::MAX, Ready), Err(Error::Missing));"
+P24,modules/tests/task.rs,136,test,assert_eq,"assert_eq!(c.retire(0, |_, _| panic!(), |_| panic!()), Err(Error::Busy));"
+P24,modules/tests/task.rs,136,test,panic,"assert_eq!(c.retire(0, |_, _| panic!(), |_| panic!()), Err(Error::Busy));"
+P24,modules/tests/task.rs,136,test,panic,"assert_eq!(c.retire(0, |_, _| panic!(), |_| panic!()), Err(Error::Busy));"
+P24,modules/tests/task.rs,138,test,assert_eq,"assert_eq!(c.transition(0, Running), Err(Error::InvalidState));"
+P24,modules/tests/task.rs,141,test,assert_eq,"assert_eq!(c.get(1).unwrap().state(), Running);"
+P24,modules/tests/task.rs,142,test,assert_eq,"assert_eq!(c.get(0).unwrap().state(), Ready);"
+P24,modules/tests/task.rs,148,test,assert_eq,"assert_eq!(minimal.stack().handler, 9);"
+P24,modules/tests/task.rs,150,test,assert_eq,"assert_eq!(ranked.priority(), 3);"
+P24,modules/tests/task.rs,161,test,assert_eq,"assert_eq!(caller.call(&mut port, 0), Err(Error::Busy));"
+P24,modules/tests/task.rs,162,test,assert_eq,"assert_eq!(port.0, 1);"
+P24,modules/tests/task.rs,163,test,assert_eq,"assert_eq!(caller.take_reply(), Some(u32::MAX));"
+P24,modules/tests/task.rs,164,test,assert_eq,"assert_eq!(caller.take_reply(), None);"
+P24,modules/tests/task.rs,166,test,assert_eq,"assert_eq!(caller.take_reply(), Some(7));"
+P24,systems/edge/src/main.rs,24,workload,assert,assert!(partial.push(55));
+P24,systems/edge/src/main.rs,25,workload,assert,"assert!(owner.cancel(old, 0) && !owner.confirm_stopped(old) && owner.issue(0, 0).is_err());"
+P24,systems/edge/src/main.rs,27,workload,assert,assert!(owner.confirm_stopped(old));
+P24,systems/edge/src/main.rs,29,workload,assert_eq,"assert_eq!((hot.slot(), hot.client(), hot.sequence()), (0, 0, 4));"
+P24,systems/edge/src/main.rs,32,workload,assert,"demo_sampler::sample(raw, |b| assert!(w.push(b)));"
+P24,systems/edge/src/main.rs,36,workload,assert,"assert!(!owner.complete(old, old.sequence()) && !owner.complete(hot, old.sequence()));"
+P24,systems/edge/src/main.rs,37,workload,assert,"assert!(owner.complete(hot, hot.sequence()) && owner.confirm_stopped(hot));"
+P24,systems/edge/src/main.rs,40,workload,assert,"assert!(owner.complete(cold, cold.sequence()) && owner.confirm_stopped(cold));"
+P24,systems/edge/src/main.rs,41,workload,assert,assert!(owner.notify(cold) && !owner.notify(hot));
+P24,systems/edge/src/main.rs,43,workload,assert_eq,"assert_eq!(owner.commit(d, |b| app.accept(b)).ok(), Some(true));"
+P24,systems/edge/src/main.rs,44,workload,assert,"assert!(owner.ack(cold, 1) && owner.notify(hot) && owner.claim(hot, 1).is_none());"
+P24,systems/edge/src/main.rs,46,workload,assert_eq,"assert_eq!(owner.commit(d, |b| app.accept(b)).ok(), Some(false));"
+P24,systems/edge/src/main.rs,53,workload,assert_eq,"assert_eq!(next.sequence(), 8);"
+P24,systems/edge/src/main.rs,55,workload,assert,assert!(
+P24,systems/edge/src/main.rs,65,workload,assert_eq,"assert_eq!(owner.commit(d, |b| app.accept(b)).ok(), Some(true));"
+P24,systems/edge/src/main.rs,66,workload,assert,"assert!(owner.ack(request, 0) && !owner.ack(request, 0));"
+P24,systems/edge/src/main.rs,71,workload,assert,"assert!(pipe.response(tag, reading));"
+P24,systems/edge/src/main.rs,78,workload,assert,assert!(owner.notice().is_none() && app.take().is_none());
+P24,systems/edge/src/main.rs,79,workload,assert,assert!((0..2).all(|i| owner.phase(i) == Some(Phase::Free)));
+P24,systems/gateway/src/main.rs,56,workload,assert,"assert!(Call::<START>::call(&mut port, 0) == 0);"
+P24,systems/gateway/src/main.rs,65,workload,assert,"assert!(Call::<RECEIVE>::call(port, 0) == 0);"
+P24,systems/gateway/src/main.rs,84,workload,assert_eq,"assert_eq!(Call::<RECEIVE>::call(&mut port, t.sequence()), 0);"
+P24,systems/gateway/src/main.rs,108,workload,assert,assert!(c.current == self.tasks.current());
+P24,systems/gateway/tests/batch.rs,13,test,assert,assert!(p.attach(2).is_none() && p.attach(0).is_none());
+P24,systems/gateway/tests/batch.rs,14,test,assert,"assert!(p.grant(0, 0).is_none());"
+P24,systems/gateway/tests/batch.rs,18,test,assert,"assert!(p.grant(2, 0).is_none() && p.grant(0, 1).is_none());"
+P24,systems/gateway/tests/batch.rs,21,test,assert,assert!(w.push(byte) && !w.push(4));
+P24,systems/gateway/tests/batch.rs,22,test,assert,assert!(w.publish().is_ok());
+P24,systems/gateway/tests/batch.rs,24,test,assert_eq,"assert_eq!(a.request().err(), Some(Error::Busy));"
+P24,systems/gateway/tests/batch.rs,25,test,assert,assert!(b.take(t).is_none() && c.take(t).is_none());
+P24,systems/gateway/tests/batch.rs,26,test,assert_eq,"assert_eq!(a.take(t), Some([1]));"
+P24,systems/gateway/tests/batch.rs,27,test,assert_eq,"assert_eq!(b.take(u), Some([2]));"
+P24,systems/gateway/tests/batch.rs,28,test,assert_eq,"assert_eq!(c.take(v), Some([3]));"
+P24,systems/gateway/tests/batch.rs,29,test,assert,assert!(a.take(t).is_none());
+P24,systems/gateway/tests/batch.rs,31,test,assert,"assert!(p.grant(0, t.sequence()).is_none());"
+P24,systems/gateway/tests/batch.rs,33,test,assert,assert!(w.push(9) && w.publish().is_ok());
+P24,systems/gateway/tests/batch.rs,34,test,assert,assert!(a.take(t).is_none());
+P24,systems/gateway/tests/batch.rs,35,test,assert_eq,"assert_eq!(a.take(next), Some([9]));"
+P24,systems/gateway/tests/batch.rs,37,test,assert,"assert!(p.grant(1, lost.sequence()).is_some());"
+P24,systems/gateway/tests/batch.rs,38,test,assert,"assert!(p.grant(1, lost.sequence()).is_none());"
+P24,systems/gateway/tests/batch.rs,39,test,assert,assert!(b.take(lost).is_none());
+P24,systems/gateway/tests/batch.rs,40,test,assert_eq,"assert_eq!(b.request().err(), Some(Error::Busy));"
+P24,systems/gateway/tests/batch.rs,49,test,assert,assert!(w.push(1));
+P24,systems/gateway/tests/batch.rs,51,test,assert,assert!(rx.take(t).is_none());
+P24,systems/gateway/tests/batch.rs,55,test,assert,assert!(w.push(b));
+P24,systems/gateway/tests/batch.rs,57,test,assert,assert!(w.publish().is_ok());
+P24,systems/gateway/tests/batch.rs,59,test,assert,"assert!(p.grant(0, 0).is_none());"
+P24,systems/gateway/tests/batch.rs,62,test,assert_eq,"assert_eq!(early.or_else(|| rx.take(t)), Some([1, 2, 3, 4]));"
+P24,systems/gateway/tests/batch.rs,63,test,assert,assert!(rx.take(t).is_none());
+P24,systems/gateway/tests/batch.rs,74,test,assert_eq,"assert_eq!(r.current(), i + 1);"
+P24,systems/gateway/tests/batch.rs,83,test,assert_eq,"assert_eq!(r.current(), 0);"
+P24,systems/gateway/tests/batch.rs,85,test,assert,assert!(rx.take(*t).is_none());
+P24,systems/gateway/tests/batch.rs,88,test,assert_eq,"assert_eq!(bytes.next(), Some(42));"
+P24,systems/gateway/tests/batch.rs,90,test,assert_eq,"assert_eq!(r.current(), i + 1);"
+P24,systems/gateway/tests/batch.rs,91,test,assert_eq,"assert_eq!(rx.take(*t), Some([[255, 11, 23][i]; 32]));"
+P24,systems/gateway/tests/batch.rs,110,test,assert_eq,"assert_eq!(self.0, Some(7));"
+P24,systems/gateway/tests/batch.rs,119,test,assert_eq,"assert_eq!(r.current(), 0);"
+P24,systems/gateway/tests/batch.rs,123,test,assert_eq,"assert_eq!(r.current(), 1);"
+P24,systems/gateway/tests/roles.rs,9,test,assert_eq,"assert_eq!(r.current(), id);"
+P24,systems/gateway/tests/roles.rs,13,test,assert_eq,"assert_eq!(r.current(), 0);"
+P24,systems/gateway/tests/roles.rs,16,test,assert_eq,"assert_eq!(bytes.next(), Some(96));"
+P24,systems/gateway/tests/roles.rs,18,test,assert_eq,"assert_eq!(r.current(), id);"
+P24,systems/gateway/tests/roles.rs,19,test,assert_eq,"assert_eq!(r.word(id % 3 + 1, 0), None);"
+P24,systems/gateway/tests/roles.rs,20,test,assert_eq,"assert_eq!(r.word(id, 8), None);"
+P24,systems/gateway/tests/roles.rs,23,test,assert_eq,assert_eq!(
+P24,systems/gateway/tests/roles.rs,42,test,assert_eq,"assert_eq!(&out[..n], expected);"
+P24,systems/gateway/tests/roles.rs,47,test,assert_eq,"assert_eq!(demo_gateway::handle(&bad, &mut [0; 64]), None);"
+P24,systems/gateway/tests/roles.rs,55,test,assert_eq,"assert_eq!(r.current(), 0);"
+P24,systems/gateway/tests/roles.rs,56,test,panic,"r.drain(|| panic!(""no owner before START""));"
+P24,systems/gateway/tests/roles.rs,62,test,assert_eq,"assert_eq!(r.current(), 2);"
+P24,systems/gateway/tests/roles.rs,63,test,assert_eq,"assert_eq!(r.word(1, 0), None);"
+P24,systems/gateway/tests/roles.rs,64,test,assert_eq,"assert_eq!(r.word(2, 0), None);"
+P24,systems/gateway/tests/roles.rs,67,test,assert_eq,"assert_eq!(r.current(), 2);"
+P24,systems/gateway/tests/roles.rs,69,test,assert_eq,"assert_eq!(r.current(), 3);"
+P24,systems/gateway/tests/roles.rs,71,test,assert_eq,"assert_eq!(r.current(), 1);"
+P24,systems/gateway/tests/roles.rs,73,test,assert_eq,"assert_eq!(r.word(1, i), Some(u32::MAX));"
+P24,systems/gateway/tests/roles.rs,75,test,assert_eq,"assert_eq!(r.word(1, u32::MAX), None);"
+P24,systems/gateway/tests/roles.rs,78,test,assert_eq,"assert_eq!(r.current(), 0);"
+P24,systems/gateway/tests/roles.rs,83,test,assert_eq,"assert_eq!(r.current(), id);"
+P24,systems/gateway/tests/roles.rs,84,test,assert_eq,"assert_eq!(r.word(id, 7), Some(u32::from_le_bytes([byte; 4])));"
+P24,systems/gateway/tests/roles.rs,105,test,panic,"panic!(""no frame was delivered"")"
+P24,systems/gateway/tests/roles.rs,117,test,assert_eq,"assert_eq!(r.current(), 2);"
+P24,systems/gateway/tests/roles.rs,118,test,panic,"r.drain(|| panic!(""idle, running or out of range""));"
+P24,systems/gateway/tests/roles.rs,119,test,assert_eq,"assert_eq!(r.word(2, 0), None);"
+P24,systems/gateway/tests/view.rs,17,test,assert,assert!(w.push(0xff));
+P24,systems/gateway/tests/view.rs,18,test,assert,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,18,test,panic,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,19,test,assert,assert!(w.push(0));
+P24,systems/gateway/tests/view.rs,21,test,assert,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,21,test,panic,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,25,test,assert,assert!(w.push(7) && w.push(8) && w.publish().is_ok());
+P24,systems/gateway/tests/view.rs,27,test,assert,"assert!(b.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,27,test,panic,"assert!(b.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,28,test,assert,"assert!(c.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,28,test,panic,"assert!(c.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,29,test,assert_eq,"assert_eq!(b.take(u), Some([7, 8]));"
+P24,systems/gateway/tests/view.rs,30,test,assert_eq,"assert_eq!(c.take(v), Some([7, 8]));"
+P24,systems/gateway/tests/view.rs,31,test,assert_eq,assert_eq!(
+P24,systems/gateway/tests/view.rs,33,test,assert_eq,"assert_eq!(view.get(2), None);"
+P24,systems/gateway/tests/view.rs,34,test,assert_eq,"assert_eq!(view.get(usize::MAX), None);"
+P24,systems/gateway/tests/view.rs,35,test,assert,"assert!(p.grant(0, t.sequence()).is_none());"
+P24,systems/gateway/tests/view.rs,36,test,assert,"assert!(p.grant(0, t.sequence() + 4).is_none());"
+P24,systems/gateway/tests/view.rs,41,test,assert,assert!(a.take(t).is_none());
+P24,systems/gateway/tests/view.rs,44,test,assert,assert!(w.push(9) && w.push(4) && w.publish().is_ok());
+P24,systems/gateway/tests/view.rs,45,test,assert,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,45,test,panic,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,46,test,assert_eq,"assert_eq!(a.with_frame(next, |view| view.get(0)), Some(Some(9)));"
+P24,systems/gateway/tests/view.rs,47,test,assert,"assert!(a.with_frame(next, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,47,test,panic,"assert!(a.with_frame(next, |_| panic!()).is_none());"
+P24,systems/gateway/tests/view.rs,61,test,assert,assert!(writer.push(b));
+P24,systems/gateway/tests/view.rs,63,test,assert,assert!(writer.publish().is_ok())
+P24,systems/gateway/tests/view.rs,78,test,assert_eq,assert_eq!(
+P24,systems/gateway/tests/view.rs,83,test,assert_eq,"assert_eq!(len, None)"
+P24,systems/gateway/tests/view.rs,86,test,assert,assert!(r.take(t).is_none());
+P24,systems/lifecycle/src/main.rs,30,workload,assert,assert!(self.workers.committed(p))
+P24,systems/lifecycle/src/main.rs,39,workload,assert,assert!(w.choose(|_| Some(old)).is_err())
+P24,systems/lifecycle/src/main.rs,49,workload,assert,assert!(w.reclaim(k).is_none());
+P24,systems/lifecycle/src/main.rs,55,workload,assert_eq,"assert_eq!(w.reclaim(k), Some(self.value));"
+P24,systems/lifecycle/src/main.rs,56,workload,assert,assert!(w.reclaim(k).is_none());
+P24,systems/lifecycle/src/main.rs,66,workload,unreachable,unreachable!()
+P24,systems/lifecycle/src/main.rs,80,workload,assert_eq,"assert_eq!(invoke(16, i), 0);"
+P24,systems/lifecycle/src/main.rs,81,workload,assert_eq,"assert_eq!(invoke(17, 0), 0);"
+P24,systems/mixed/src/journal.rs,61,fixture,assert_eq,"assert_eq!(invoke(DONE, tag), 0);"
+P24,systems/mixed/src/journal.rs,66,fixture,assert,assert!(loan.push(v));
+P24,systems/mixed/src/journal.rs,68,fixture,assert_eq,"assert_eq!(invoke(SEALED, tag), tag);"
+P24,systems/mixed/src/journal.rs,77,fixture,assert_eq,"assert_eq!((v >= 80, v), (hot, value));"
+P24,systems/mixed/src/journal.rs,78,fixture,assert,"assert!(p.act(key, Some).is_none());"
+P24,systems/mixed/src/journal.rs,80,fixture,assert_eq,"assert_eq!(invoke(VALUE, v.into()), 0);"
+P24,systems/mixed/src/journal.rs,82,fixture,assert_eq,"assert_eq!(invoke(BEGIN, tag), 0);"
+P24,systems/mixed/src/journal.rs,83,fixture,assert,"assert!(owner.complete(r, invoke(TAG, 0)));"
+P24,systems/mixed/src/journal.rs,84,fixture,assert,assert!(!owner.confirm_stopped(r));
+P24,systems/mixed/src/journal.rs,87,fixture,assert,"assert!(p.act(key, |_| owner.issue(0, 0).ok()).is_none());"
+P24,systems/mixed/src/journal.rs,89,fixture,assert_eq,"assert_eq!(invoke(STOP, tag), tag);"
+P24,systems/mixed/src/journal.rs,90,fixture,assert,assert!(owner.confirm_stopped(r) && owner.notify(r));
+P24,systems/mixed/src/journal.rs,92,fixture,assert_eq,"assert_eq!(owner.commit(d, |bytes| bytes == &[v]).ok(), Some(true));"
+P24,systems/mixed/src/journal.rs,93,fixture,assert,"assert!(owner.ack(r, 0));"
+P24,systems/mixed/src/main.rs,63,fixture,assert,assert!(p.request().is_none() && p.cancel(old));
+P24,systems/mixed/src/main.rs,65,fixture,assert,"assert!(!p.response(old, sample(old)) && !p.response(a, 126) && p.response(a, sample(a)));"
+P24,systems/mixed/src/main.rs,68,fixture,assert,"assert!(!p.response(b, v));"
+P24,systems/mixed/src/main.rs,70,fixture,assert,"assert!(p.response(b, v) && p.prepare().is_none());"
+P24,systems/mixed/src/main.rs,76,fixture,assert_eq,"assert_eq!(p.act(first, |v| Some((v >= 80, v))), Some((true, 80)));"
+P24,systems/mixed/src/main.rs,78,fixture,assert_eq,"assert_eq!(p.act(second, |v| Some((v >= 80, v))), Some((false, 22)));"
+P24,systems/pipeline/src/main.rs,18,workload,unreachable,unreachable!()
+P24,systems/pipeline/src/main.rs,32,workload,assert_eq,"assert_eq!(invoke(16, 0), 0);"
+P24,systems/pipeline/src/main.rs,33,workload,assert,"assert!(pipe.response(k, invoke(18, 0) as u8));"
+P24,systems/sampler/src/main.rs,30,workload,assert_eq,"assert_eq!(invoke(PAUSE, u32::MAX), 0)"
+P24,systems/sampler/src/main.rs,33,workload,assert_eq,"assert_eq!(invoke(RUN, 0), u32::MAX);"
+P24,systems/sampler/src/main.rs,36,workload,assert,assert!(a.push(0x55));
+P24,systems/sampler/src/main.rs,38,workload,assert_eq,"assert_eq!(invoke(STOP_TAG, 0), first);"
+P24,systems/sampler/src/main.rs,44,workload,assert,"demo_sampler::sample(4095, |byte| assert!(b.push(byte)));"
+P24,systems/sampler/src/main.rs,46,workload,assert_eq,"assert_eq!(invoke(PAUSE, second), 0);"
+P24,systems/sampler/src/main.rs,47,workload,assert_eq,"assert_eq!(invoke(STOP_TAG, 0), second);"
+P24,systems/sampler/src/main.rs,62,workload,assert_eq,"assert_eq!(invoke(TAG, 0), u32::MAX);"
+P24,systems/sampler/src/main.rs,63,workload,assert_eq,"assert_eq!(invoke(RUN, a.sequence()), 0);"
+P24,systems/sampler/src/main.rs,64,workload,assert,"assert!(owner.cancel(a, CLIENT));"
+P24,systems/sampler/src/main.rs,65,workload,assert_eq,"assert_eq!(owner.issue(0, CLIENT).err(), Some(Error::Busy));"
+P24,systems/sampler/src/main.rs,66,workload,assert,assert!(!owner.confirm_stopped(a));
+P24,systems/sampler/src/main.rs,67,workload,assert_eq,"assert_eq!(invoke(REQUEST_STOP, a.sequence()), 0);"
+P24,systems/sampler/src/main.rs,68,workload,assert,assert!(owner.confirm_stopped(a));
+P24,systems/sampler/src/main.rs,72,workload,assert_eq,"assert_eq!(invoke(RUN, b.sequence()), 0);"
+P24,systems/sampler/src/main.rs,73,workload,assert,"assert!(!owner.complete(a, a.sequence()) && !owner.complete(b, a.sequence()));"
+P24,systems/sampler/src/main.rs,74,workload,assert,"assert!(owner.notice().is_none() && PIPE.lend(0, b.sequence()).is_none());"
+P24,systems/sampler/src/main.rs,75,workload,assert,"assert!(owner.complete(b, invoke(REPLY, 0)) && !owner.cancel(b, CLIENT));"
+P24,systems/sampler/src/main.rs,76,workload,assert_eq,"assert_eq!(invoke(REQUEST_STOP, a.sequence()), u32::MAX);"
+P24,systems/sampler/src/main.rs,77,workload,assert,assert!(!owner.confirm_stopped(b));
+P24,systems/sampler/src/main.rs,78,workload,assert_eq,"assert_eq!(invoke(REQUEST_STOP, b.sequence()), 0);"
+P24,systems/sampler/src/main.rs,79,workload,assert,assert!(owner.confirm_stopped(b));
+P24,systems/sampler/src/main.rs,84,workload,assert,"demo_sampler::sample(0, |v| assert!(w.push(v)));"
+P24,systems/sampler/src/main.rs,86,workload,assert,"assert!(owner.complete(c, c.sequence()) && owner.confirm_stopped(c));"
+P24,systems/sampler/src/main.rs,87,workload,assert,assert!(owner.notify(c) && !owner.notify(b));
+P24,systems/sampler/src/main.rs,90,workload,assert,"assert!(owner.commit(d, |v| app.accept(v)).ok() == Some(true));"
+P24,systems/sampler/src/main.rs,91,workload,assert,"assert!(owner.ack(c, CLIENT));"
+P24,systems/sampler/src/main.rs,92,workload,assert,assert!(owner.notify(b) && !owner.notify(b));
+P24,systems/sampler/src/main.rs,98,workload,assert,"assert!(owner.ack_pending(b) && owner.claim(b, CLIENT).is_none());"
+P24,systems/sampler/src/main.rs,99,workload,assert,"assert!(owner.ack(b, CLIENT) && !owner.ack(b, CLIENT));"
+P24,systems/shared/alarm.rs,31,workload,assert_eq,"assert_eq!(invoke(POST, 0), 0);"
+P24,systems/shared/alarm.rs,69,workload,assert_eq,"assert_eq!(invoke(TAKE, key), 0);"
+P24,systems/shared/alarm.rs,74,workload,unreachable,unreachable!()
+P24,systems/shared/alarm.rs,77,workload,assert_ne,"assert_ne!(invoke(CONFIRM, 0), 0);"
+P24,systems/shared/event_port.rs,13,workload,unreachable,unreachable!()
+P24,systems/shared/stages/tests/local.rs,31,test,assert,assert!(p.request().is_none() && p.cancel(old));
+P24,systems/shared/stages/tests/local.rs,33,test,assert,"assert!(!p.response(old, 5) && !p.response(a, 126));"
+P24,systems/shared/stages/tests/local.rs,34,test,assert,"assert!(p.response(a, 78) && !p.cancel(a));"
+P24,systems/shared/stages/tests/local.rs,36,test,assert,"assert!(!p.response(b, 123));"
+P24,systems/shared/stages/tests/local.rs,38,test,assert,"assert!(p.response(b, 123) && p.prepare().is_none());"
+P24,systems/shared/stages/tests/local.rs,39,test,assert,"assert!(p.act(key + 1, |_| -> Option<()> { panic!() }).is_none());"
+P24,systems/shared/stages/tests/local.rs,39,test,panic,"assert!(p.act(key + 1, |_| -> Option<()> { panic!() }).is_none());"
+P24,systems/shared/stages/tests/local.rs,40,test,assert,"assert!(p.act(key, |_| None::<()>).is_none());"
+P24,systems/shared/stages/tests/local.rs,41,test,assert_eq,"assert_eq!(p.act(key, |v| Some((v >= 80, v))), Some((true, 80)));"
+P24,systems/shared/stages/tests/local.rs,42,test,assert,"assert!(p.act(key, Some).is_none());"
+P24,systems/shared/stages/tests/local.rs,44,test,assert_eq,"assert_eq!(p.act(next, |v| Some((v >= 80, v))), Some((true, 125)));"
+P24,systems/shared/stages/tests/local.rs,55,test,assert_eq,"assert_eq!(c.begin(42), Err(42));"
+P24,systems/shared/stages/tests/local.rs,56,test,assert_eq,"assert_eq!(c.try_commit(a, |_| None::<u8>), None);"
+P24,systems/shared/stages/tests/local.rs,57,test,assert_eq,"assert_eq!(c.try_commit(a, |v| Some(*v)), Some(41));"
+P24,systems/shared/stages/tests/local.rs,59,test,assert,"assert!(c.try_commit(a, |_| Some(())).is_none());"
+P24,systems/shared/stages/tests/local.rs,60,test,assert_eq,"assert_eq!(c.try_commit(b, |v| Some(*v)), Some(42));"
+P24,systems/shared/stages/tests/local.rs,71,test,assert,"assert!(p.response(a, 78));"
+P24,systems/shared/stages/tests/local.rs,74,test,assert,assert!(v >= 80);
+P24,systems/shared/stages/tests/local.rs,76,test,assert,assert!(w.push(v));
+P24,systems/shared/stages/tests/local.rs,78,test,assert,"assert!(owner.complete(r, r.sequence()) && !owner.confirm_stopped(r));"
+P24,systems/shared/stages/tests/local.rs,80,test,assert,assert!(owner.confirm_stopped(r) && owner.notify(r));
+P24,systems/shared/stages/tests/local.rs,82,test,assert_eq,"assert_eq!(owner.commit(d, |frame| frame == &[80]).ok(), Some(true));"
+P24,systems/shared/stages/tests/local.rs,83,test,assert,"assert!(owner.ack(r, 0) && !owner.ack(r, 0));"
+P24,systems/shared/wire/tests/frame.rs,11,test,assert_eq,"assert_eq!(input.next(|| head.next()), None);"
+P24,systems/shared/wire/tests/frame.rs,12,test,assert_eq,"assert_eq!(input.next(|| tail.next()), Some((MOISTURE, 65)));"
+P24,systems/smoke/src/clock.rs,36,fixture,assert_eq,"assert_eq!(io.call(id, 0), u32::MAX);"
+P24,systems/smoke/src/clock.rs,69,fixture,unreachable,"_ => unreachable!(),"
+P24,systems/smoke/src/events.rs,11,fixture,unreachable,unreachable!()
+P24,systems/smoke/src/events.rs,16,fixture,assert_eq,"assert_eq!(tt_smoke::sample(core::hint::black_box(4095)), 3300);"
+P24,systems/smoke/src/events.rs,18,fixture,assert_eq,"assert_eq!(invoke(Op::Post as u8, 2), 0);"
+P24,systems/smoke/src/events.rs,19,fixture,assert_eq,"assert_eq!(core::hint::black_box(&guard), &[0x3c; 48]);"
+P24,systems/smoke/src/events.rs,26,fixture,assert_eq,"assert_eq!(invoke(Op::Post as u8, 1), 0);"
+P24,systems/smoke/src/events.rs,27,fixture,assert_eq,"assert_eq!(invoke(Op::Replace as u8, 1), 0);"
+P24,systems/smoke/src/events.rs,28,fixture,assert_eq,"assert_eq!(invoke(22, 0), u32::MAX);"
+P24,systems/smoke/src/events.rs,48,fixture,assert_eq,"assert_eq!(io.call(Op::Done as u8, 0), u32::MAX);"
+P24,systems/smoke/src/events.rs,49,fixture,assert_eq,"assert_eq!(io.call(Op::Post as u8, 1), 0);"
+P24,systems/smoke/src/lib.rs,22,test,assert_eq,"assert_eq!(run(42), Some(42));"
+P24,systems/smoke/src/lib.rs,23,test,assert_eq,"assert_eq!(invoke(&[42], &mut [0], |_, _| Some(2)), None);"
+P24,systems/smoke/src/main.rs,41,fixture,assert_eq,"assert_eq!(tt_smoke::check(&mut port, 0x1324_5600 | input), 0x2456_4213);"
+P24,systems/smoke/src/main.rs,43,fixture,assert_eq,"assert_eq!(io.call(17, 0), u32::MAX);"
+P24,systems/smoke/src/main.rs,45,fixture,assert_eq,"assert_eq!(tt_smoke::check(&mut port, 0xdead_beef), 0xadbe_efde);"
+P24,systems/smoke/src/main.rs,56,fixture,assert_eq,"assert_eq!(c.current, 0);"
+P24,systems/smoke/src/main.rs,57,fixture,assert,assert!(c.offset < DEFAULT);
+P24,systems/smoke/src/p7.rs,36,fixture,assert_eq,"assert_eq!(s.send(Create(id, 0)), Ok(Some(0)));"
+P24,systems/smoke/src/p7.rs,42,fixture,assert_eq,"assert_eq!(io.call(15, 0), u32::MAX);"
+P24,systems/smoke/src/p7.rs,43,fixture,assert_eq,"assert_eq!(io.call(NOTIFY, 3), u32::MAX);"
+P24,systems/smoke/src/p7.rs,44,fixture,assert_eq,"assert_eq!(io.call(WAIT, 256), u32::MAX);"
+P24,systems/smoke/src/p7.rs,58,fixture,assert_eq,"assert_eq!(tt_startup::invoke(255, 0), u32::MAX);"
+P24,systems/smoke/src/p7.rs,59,fixture,assert_eq,"assert_eq!(tt_startup::invoke(NOTIFY, 9), u32::MAX);"
+P24,systems/smoke/src/p7.rs,65,fixture,unreachable,unreachable!()
+P24,systems/smoke/src/p7.rs,69,fixture,unreachable,let Trap::Service(id) = t else { unreachable!() };
+P24,systems/smoke/src/p7.rs,70,fixture,assert_eq,"assert_eq!(self.0.scheduler().current(), Some(c.current));"
+P24,systems/smoke/src/p7.rs,81,fixture,assert_eq,"assert_eq!(self.0.scheduler().current(), Some(d.next));"
+P24,systems/smoke/src/recycle.rs,44,fixture,assert_eq,"assert_eq!(invoke(16, 0), 0);"
+P24,systems/smoke/src/recycle.rs,45,fixture,assert_eq,"assert_eq!(invoke(17, 0), generation);"
+P24,systems/smoke/src/recycle.rs,47,fixture,assert_eq,"assert_eq!(invoke(19, 0), 0);"
+P24,systems/smoke/src/recycle.rs,49,fixture,assert_eq,"assert_eq!(invoke(20, 0), generation);"
+P24,systems/smoke/src/recycle.rs,67,fixture,unreachable,"_ => unreachable!(),"
+P24,systems/smoke/src/recycle.rs,69,fixture,unreachable,unreachable!()
+P24,systems/smoke/src/recycle.rs,73,fixture,assert,assert!(self.workers.committed(proof))
+P24,systems/smoke/src/recycle.rs,76,fixture,unreachable,let Trap::Service(id) = t else { unreachable!() };
+P24,systems/smoke/src/recycle.rs,82,fixture,assert,assert!(w.publish(1).is_err());
+P24,systems/smoke/src/recycle.rs,89,fixture,assert,assert!(w.choose(|_| Some(old)).is_err() && w.reclaim(old).is_none());
+P24,systems/smoke/src/recycle.rs,95,fixture,assert,assert!(w.live(self.key.unwrap()));
+P24,systems/smoke/src/recycle.rs,96,fixture,assert_eq,"assert_eq!(*self.window.get_or_insert(c.window_start), c.window_start);"
+P24,systems/smoke/src/recycle.rs,103,fixture,assert,"assert!(!w.live(m) && w.reclaim(m).is_none() && w.reserve(1, 0).is_err());"
+P24,systems/smoke/src/recycle.rs,109,fixture,assert,assert!(w.reclaim(m).is_none());
+P24,systems/smoke/src/recycle.rs,113,fixture,unreachable,"_ => unreachable!(),"
+P24,systems/smoke/src/threads.rs,19,fixture,assert_eq,"assert_eq!(invoke(Op::Block as u8, 0), self.0 as u32)"
+P24,systems/smoke/src/threads.rs,24,fixture,unreachable,unreachable!()
+P24,systems/smoke/src/threads.rs,31,fixture,assert_eq,"assert_eq!(invoke(Op::ArmTick as u8, 0), 0);"
+P24,systems/smoke/src/threads.rs,36,fixture,assert_eq,"assert_eq!(core::hint::black_box(&guard), &[0xab; 48]);"
+P24,systems/smoke/src/threads.rs,38,fixture,assert_eq,"assert_eq!(invoke(Op::Wake as u8, 1), 1);"
+P24,systems/smoke/src/threads.rs,41,fixture,assert_eq,"assert_eq!(invoke(Op::Status as u8, 0), N as u32);"
+P24,systems/smoke/src/threads.rs,42,fixture,assert_eq,"assert_eq!(core::hint::black_box(&guard), &[0xab; 48]);"
+P24,systems/smoke/src/threads.rs,51,fixture,assert_eq,"assert_eq!(tt_smoke::sample(core::hint::black_box(4095)), 3300);"
+P24,systems/smoke/src/threads.rs,54,fixture,assert_eq,"assert_eq!(core::hint::black_box(&guard), &[0x5a; 48]);"
+P24,systems/smoke/src/threads.rs,59,fixture,assert_eq,"assert_eq!(invoke(Op::Status as u8, 0), p.0 as u32);"
+P24,systems/smoke/src/threads.rs,62,fixture,unreachable,unreachable!()
+P24,systems/smoke/src/threads.rs,121,fixture,assert_eq,"assert_eq!(self.scheduler.current(), Some(id));"
+P24,systems/smoke/src/threads.rs,132,fixture,assert,assert!(c.window_start == STARTS[id]);
+P24,systems/smoke/src/threads.rs,133,fixture,assert,assert!(c.offset < TASKS[id].stack);
+P24,systems/smoke/src/threads.rs,138,fixture,assert_eq,"assert_eq!(self.scheduler.send(Tick), Ok(Some(1)));"
+P25,apps/actuator/src/lib.rs,46,test,assert_eq,"assert_eq!(gate.set(open), changed);"
+P25,apps/edge/src/lib.rs,38,acceptance,assert,assert!(id == _key && v == _expected);
+P25,apps/edge/src/lib.rs,42,acceptance,assert,"assert!(!fan.apply(id, true, None))"
+P25,apps/edge/src/lib.rs,44,workload,assert,"assert!(fan.apply(id, high, receipt) && fan.on() == high);"
+P25,apps/edge/src/lib.rs,46,acceptance,assert,"assert!(!fan.apply(id, high, receipt));"
+P25,apps/gateway/src/lib.rs,101,test,assert,"assert!(handle(&frame, &mut [0; 8]).is_none());"
+P25,apps/lifecycle/src/lib.rs,13,acceptance,assert,assert!(last == i);
+P25,apps/monitor/src/lib.rs,40,test,assert,"assert!(triggered(Watch::ForDry, 29));"
+P25,apps/monitor/src/lib.rs,41,test,assert,"assert!(!triggered(Watch::ForDry, 30));"
+P25,apps/monitor/src/lib.rs,42,test,assert,"assert!(!triggered(Watch::ForWet, 50));"
+P25,apps/monitor/src/lib.rs,43,test,assert,"assert!(triggered(Watch::ForWet, 51));"
+P25,apps/pipeline/src/lib.rs,25,acceptance,assert,assert!(v == _expected);
+P25,apps/pipeline/src/lib.rs,29,acceptance,assert,assert!(take(pipe).is_none() && sum == 42);
+P25,apps/sampler/src/lib.rs,34,workload,assert,assert!(!deliver(self));
+P25,apps/sampler/src/lib.rs,37,acceptance,assert,assert!(_first == 0);
+P25,apps/sampler/src/lib.rs,39,workload,assert,assert!(deliver(self));
+P25,apps/sampler/src/lib.rs,42,acceptance,assert,assert!(mv == 3300 && self.take().is_none());
+P25,apps/thermal/src/lib.rs,15,test,assert_eq,"assert_eq!(sample(40, 0), Some(0));"
+P25,apps/thermal/src/lib.rs,16,test,assert_eq,"assert_eq!(sample(40, 125), Some(125));"
+P25,apps/thermal/src/lib.rs,17,test,assert_eq,"assert_eq!(sample(40, 126), None);"
+P25,apps/thermal/src/lib.rs,18,test,assert_eq,"assert_eq!(sample(41, 80), None);"
+P25,apps/thermal/src/lib.rs,19,test,assert,assert!(!overheated(79));
+P25,apps/thermal/src/lib.rs,20,test,assert,assert!(overheated(80));
+P25,apps/thermal/src/lib.rs,28,workload,assert,assert!(key != 0);
+P25,apps/thermal/src/lib.rs,30,workload,assert,assert!(receipt == key);
+P25,composition/src/lib.rs,28,assembly,assert,"const _: () = { $(::core::assert!($name::$op as u8 >= $crate::FIRST_SERVICE, ""reserved service"");)+ };"
+P25,composition/src/machine/workers.rs,136,test,assert_eq,"assert_eq!(guard.offset(), 0);"
+P25,composition/src/machine/workers.rs,137,test,assert,"assert!(w.reserve(1, guard).is_ok());"
+P25,composition/src/machine/workers.rs,138,test,assert,"assert!(w.publish(1).is_err() && !w.observe(1, false));"
+P25,composition/src/machine/workers.rs,139,test,assert,"assert!(w.observe(1, true));"
+P25,composition/src/machine/workers.rs,141,test,assert,assert!(w.publish(1).is_err());
+P25,composition/src/machine/workers.rs,143,test,assert,assert!(!w.live(previous) && w.reclaim(previous).is_none());
+P25,composition/src/machine/workers.rs,144,test,assert,"assert!(w.retire(previous, 1).is_err());"
+P25,composition/src/machine/workers.rs,145,test,assert,assert!(w.choose(|_| Some(previous)).is_err());
+P25,composition/src/machine/workers.rs,147,test,assert,"assert!(w.retire(m, 2).is_err() && w.live(m));"
+P25,composition/src/machine/workers.rs,149,test,assert,assert!(saved.replace(m).is_none());
+P25,composition/src/machine/workers.rs,150,test,assert,"assert!(matches!(w.retire(m, 1), Ok(Action::Retire(0))));"
+P25,composition/src/machine/workers.rs,151,test,assert,"assert!(!w.live(m) && w.retire(m, 1).is_err());"
+P25,composition/src/machine/workers.rs,152,test,assert,"assert!(!w.observe(1, true));"
+P25,composition/src/machine/workers.rs,153,test,assert,assert!(w.reclaim(m).is_none() && book.allocate(64).is_none());
+P25,composition/src/machine/workers.rs,155,test,assert,assert!(saved.take() == Some(m));
+P25,composition/src/machine/workers.rs,156,test,assert,"assert!(w.observe(1, false) && !w.observe(1, false));"
+P25,composition/src/machine/workers.rs,157,test,assert,assert!(book.free(w.reclaim(m).unwrap()).is_ok());
+P25,composition/src/machine/workers.rs,158,test,assert,assert!(w.reclaim(m).is_none());
+P25,composition/src/machine/workers.rs,170,test,assert,"assert!(w.reserve(i, book.allocate(64).unwrap()).is_ok() && w.observe(i, true));"
+P25,composition/src/machine/workers.rs,173,test,assert_eq,"assert_eq!(w.publish(2).err(), Some(Reject::Full));"
+P25,composition/src/machine/workers.rs,174,test,assert,"assert!(w.retire(first, 0).is_ok());"
+P25,composition/src/machine/workers.rs,176,test,assert,assert!(w.live(second) && w.reclaim(first).is_none());
+P25,composition/src/machine/workers.rs,178,test,assert,assert!(book.allocate(64).is_none());
+P25,composition/tests/dispatch.rs,8,test,assert_eq,"assert_eq!(key, matches!(n, 16 | 23 | 255).then_some(n));"
+P25,composition/tests/machine.rs,10,test,assert,assert!(id >= 16);
+P25,composition/tests/machine.rs,40,test,panic,panic!()
+P25,composition/tests/machine.rs,42,test,assert_eq,"assert_eq!(result, if id == 31 { 0 } else { u32::MAX });"
+P25,composition/tests/machine.rs,44,test,assert,assert!(matches!(
+P25,composition/tests/machine.rs,48,test,assert,assert!(matches!(
+P25,composition/tests/machine.rs,52,test,assert_eq,"assert_eq!(state.0 .0, 1);"
+P25,composition/tests/machine.rs,58,test,panic,panic!()
+P25,composition/tests/machine.rs,60,test,assert,"assert!(matches!(activation(7, Ok(None)), Action::Run(7, 0)));"
+P25,composition/tests/machine.rs,61,test,assert,"assert!(matches!(activation(7, Ok(Some(handler))), Action::Enter(_)));"
+P25,composition/tests/machine.rs,62,test,assert,assert!(matches!(
+P25,composition/tests/machine.rs,93,test,assert_eq,"assert_eq!(owner.0 .0, [2; 2]);"
+P25,composition/tests/machine.rs,95,test,assert,assert!(
+P25,composition/tests/receiving.rs,49,test,assert,"assert!(matches!(action, Action::Run(9, 0)));"
+P25,composition/tests/receiving.rs,50,test,assert_eq,"assert_eq!(reads, 1)"
+P25,composition/tests/receiving.rs,52,test,assert,"assert!(matches!(action,Action::Run(3,x) if x==result));"
+P25,composition/tests/receiving.rs,53,test,assert_eq,"assert_eq!(reads, 0)"
+P25,composition/tests/receiving.rs,70,test,assert_eq,"assert_eq!(q.start_service(req(1, 0)), req(1, 0).deny());"
+P25,composition/tests/receiving.rs,75,test,assert_eq,"assert_eq!(q.grant_service(bad, &pool), bad.deny());"
+P25,composition/tests/receiving.rs,76,test,assert_eq,"assert_eq!(q.current(), 1);"
+P25,composition/tests/receiving.rs,78,test,assert_eq,"assert_eq!(q.grant_service(req(1, seq), &pool).next, 2);"
+P25,composition/tests/receiving.rs,81,test,assert,assert!(rx.take(t).is_none());
+P25,composition/tests/receiving.rs,83,test,assert_eq,"assert_eq!(rx.take(t), Some([4, 5, 6]));"
+P25,composition/tests/receiving.rs,84,test,assert,assert!(rx.take(t).is_none());
+P25,composition/tests/receiving.rs,87,test,panic,panic!()
+P25,composition/tests/receiving.rs,93,test,assert,"assert!(e.periodic::<2>(&mut t, 1).unwrap().is_none());"
+P25,composition/tests/receiving.rs,94,test,assert,"assert!(e.periodic::<2>(&mut t, 1).unwrap().is_some());"
+P25,composition/tests/receiving.rs,96,test,assert,"assert!(e.periodic::<2>(&mut t, 1).unwrap().is_none());"
+P25,composition/tests/receiving.rs,98,test,assert_eq,"assert_eq!(t, 0);"
+P25,composition/tests/receiving.rs,99,test,assert,assert!(e.post(2).unwrap().is_none());
+P25,composition/tests/receiving.rs,100,test,assert,assert!(matches!(
+P25,composition/tests/receiving.rs,101,test,panic,"finish_event(e.complete(), || panic!()),"
+P25,composition/tests/receiving.rs,104,test,assert_eq,"assert_eq!(e.current(), 2);"
+P25,composition/tests/receiving.rs,105,test,assert,assert!(matches!(
+P25,composition/tests/receiving.rs,109,test,assert,assert!(matches!(
+P25,composition/tests/receiving.rs,110,test,panic,"finish_event(e.complete(), || panic!()),"
+P25,composition/tests/typed.rs,44,test,assert_eq,"assert_eq!(Call::<34>::call(&mut port, u32::MAX), u32::MAX);"
+P25,composition/tests/typed.rs,45,test,assert_eq,"assert_eq!(Call::<34>::call(&mut port, 0xff00_eeff), 0xff00_eeff);"
+P25,composition/tests/typed.rs,46,test,assert_eq,"assert_eq!(app(&mut port), Some(8));"
+P25,composition/tests/typed.rs,47,test,assert_eq,"assert_eq!(calls, 1);"
+P25,composition/tests/typed.rs,74,test,assert_eq,"assert_eq!(d.next, 3);"
+P25,composition/tests/typed.rs,77,test,assert_eq,assert_eq!(
+P25,composition/tests/typed.rs,85,test,assert_eq,assert_eq!(
+P25,composition/tests/typed.rs,91,test,assert_eq,"assert_eq!(calls, 2);"
+P25,composition/tests/typed.rs,103,test,assert_eq,assert_eq!(
+P25,composition/tests/typed.rs,108,test,assert_eq,"assert_eq!(serve(&mut calls, r.caller, r.value, read), r.deny());"
+P25,composition/tests/typed.rs,111,test,assert_eq,"assert_eq!(calls, 0);"
+P25,composition/tests/typed.rs,113,test,assert_eq,assert_eq!(
+P25,composition/tests/typed.rs,134,test,panic,"_ => panic!(),"
+P25,composition/tests/typed.rs,136,test,assert_eq,"assert_eq!(app(&mut port), Some(8));"
+P25,composition/tests/typed.rs,137,test,assert_eq,"assert_eq!(Call::<32>::call(&mut port, 9), 9);"
+P25,foundation/arm/mod.rs,116,machine,unreachable,"_ => unreachable!(),"
+P25,foundation/common/lib.rs,145,machine,assert,assert!(N > 0);
+P25,foundation/common/lib.rs,151,machine,assert,assert!(
+P25,foundation/common/lib.rs,157,machine,panic,"None => panic!(""stack layout overflow""),"
+P25,foundation/common/lib.rs,221,test,assert,assert!(p.empty() && !p.push(0) && p.push(64) && p.push(32));
+P25,foundation/common/lib.rs,222,test,assert,assert!(!p.push(16));
+P25,foundation/common/lib.rs,223,test,assert_eq,"assert_eq!([p.pop(), p.pop(), p.pop()], [Some(32), Some(64), None]);"
+P25,foundation/common/lib.rs,224,test,assert,assert!(p.empty());
+P25,foundation/common/lib.rs,229,test,assert,"assert!(!Window::<64, 0>::new(0, 512).frame(0));"
+P25,foundation/common/lib.rs,230,test,assert,"assert!(!Window::<64, 3>::new(0, 512).frame(0));"
+P25,foundation/common/lib.rs,231,test,assert,"assert!(!Window::<0, 8>::new(0, 512).frame(0));"
+P25,foundation/common/lib.rs,232,test,assert,"assert!(!Window::<64, 8>::new(0, 63).frame(0));"
+P25,foundation/common/lib.rs,233,test,assert,"assert!(!Window::<64, 8>::new(usize::MAX - 7, 512).frame(usize::MAX - 7));"
+P25,foundation/common/lib.rs,234,test,assert,"assert!(!Window::<64, 8>::new(0, 512).payload(0, usize::MAX, 2));"
+P25,foundation/common/lib.rs,240,test,assert_eq,"assert_eq!(l.bytes(), 2304 + 3 * GAP);"
+P25,foundation/common/lib.rs,243,test,assert,assert!(w.frame(low) && w.frame(low + 960));
+P25,foundation/common/lib.rs,244,test,assert,assert!(!w.frame(low - 8) && !w.frame(low + 968) && !w.frame(low + 1));
+P25,foundation/common/lib.rs,245,test,assert,"assert!(!w.payload(low, low + 56, 8) && w.payload(low, low + 64, 960));"
+P25,foundation/common/lib.rs,253,test,assert,assert!(f.dormant(1) && !f.dormant(0) && !f.dormant(2));
+P25,foundation/common/lib.rs,254,test,assert_eq,"assert_eq!(f.select(64, 1, |_, _| true), None);"
+P25,foundation/common/lib.rs,256,test,assert,assert!(!f.dormant(1));
+P25,foundation/common/lib.rs,257,test,assert_eq,"assert_eq!(f.select(96, 1, |_, _| true), Some(128));"
+P25,foundation/common/lib.rs,258,test,assert,assert!(!f.dormant(1));
+P25,foundation/common/lib.rs,266,test,assert_eq,"assert_eq!(f.select(120, usize::MAX, |_, _| panic!()), None);"
+P25,foundation/common/lib.rs,266,test,panic,"assert_eq!(f.select(120, usize::MAX, |_, _| panic!()), None);"
+P25,foundation/common/lib.rs,267,test,assert_eq,"assert_eq!(f.select(120, 1, |_, _| false), None);"
+P25,foundation/common/lib.rs,268,test,assert_eq,"assert_eq!((f.current, f.saved), (0, [100, 200, 300]));"
+P25,foundation/common/lib.rs,269,test,assert_eq,"assert_eq!(f.select(120, 2, |i, p| i == 2 && p == 300), Some(300));"
+P25,foundation/common/lib.rs,270,test,assert_eq,"assert_eq!(f.select(320, 0, |i, p| i == 0 && p == 120), Some(120));"
+P25,foundation/common/lib.rs,271,test,assert_eq,"assert_eq!((f.current, f.saved), (0, [120, 200, 320]));"
+P25,foundation/common/port.rs,35,machine,assert,assert!(D == P::DEPTH && K == (N > 1) as usize);
+P25,foundation/common/port.rs,130,machine,assert,"assert!(N <= 1 || P::WORKER.is_some(), ""missing worker entry"");"
+P25,foundation/common/port.rs,131,machine,assert,"assert!(D == 0 || N == 1, ""nested frames require one slot"");"
+P25,foundation/link.rs,14,build,panic,"_ => panic!(""unsupported startup target""),"
+P25,foundation/link.rs,16,build,assert_eq,assert_eq!(
+P25,modules/src/dispatcher.rs,54,assembly,assert,"assert!(entries[i].id >= FIRST_SERVICE, ""reserved service"");"
+P25,modules/src/dispatcher.rs,57,assembly,assert,"assert!(entries[j].id != entries[i].id, ""duplicate service"");"
+P25,modules/src/dispatcher.rs,164,test,assert_eq,"assert_eq!(TABLE.dispatch(15, 1), None);"
+P25,modules/src/dispatcher.rs,165,test,assert_eq,"assert_eq!(TABLE.dispatch(17, 1), None);"
+P25,modules/src/dispatcher.rs,166,test,assert_eq,"assert_eq!(TABLE.dispatch(16, 0), Some(0));"
+P25,modules/src/dispatcher.rs,167,test,assert_eq,"assert_eq!(TABLE.dispatch(255, u32::MAX), Some(u32::MAX));"
+P25,modules/src/execution.rs,17,module,assert,"assert!(N > 0 && tasks[0].ready, ""missing boot task"");"
+P25,modules/src/execution.rs,21,module,assert,"assert!((tasks[i].priority as usize) < L, ""invalid initial priority"");"
+P25,modules/src/execution.rs,105,module,assert,const { assert!(D > 0) }
+P25,modules/src/execution.rs,121,module,assert,assert!(PERIOD > 0);
+P25,modules/src/memory/mod.rs,14,module,assert,"const { assert!(A > 0, ""zero alignment"") }"
+P25,modules/src/memory/mod.rs,85,module,assert,"assert!(self.release(), ""book rejected its live interval"");"
+P25,modules/src/memory/mod.rs,174,module,assert,"assert!(count.div_ceil(32) <= W, ""pool bitmap too small"");"
+P25,modules/src/memory/mod.rs,230,module,assert,assert!(S != 0);
+P25,modules/src/memory/mod.rs,232,module,assert,"assert!(S.checked_mul(count).is_some(), ""pool capacity overflow"");"
+P25,modules/src/memory/mod.rs,277,module,assert,assert!(unit.is_power_of_two() && leaves.is_power_of_two() && leaves.div_ceil(4) <= B);
+P25,modules/src/memory/mod.rs,283,module,panic,"None => panic!(""buddy capacity overflow""),"
+P25,modules/src/scheduler/checked.rs,49,module,assert,assert!(C > 0 && C <= N);
+P25,modules/src/scheduler/checked.rs,149,test,assert_eq,"assert_eq!(q.admit(1).err(), Some(Reject::Exhausted));"
+P25,modules/src/scheduler/checked.rs,150,test,assert,assert!(q.members() == [last]);
+P25,modules/src/scheduler/mod.rs,211,module,assert,assert!(queues.top().is_none());
+P25,modules/src/scheduler/mod.rs,213,module,assert,assert!(L > 0 && N > 0);
+P25,modules/src/scheduler/mod.rs,215,module,assert,assert!(slice.read() != Some(0));
+P25,modules/src/services/full.rs,301,module,assert,const { assert!(S > 0) }
+P25,modules/src/services/full.rs,333,module,assert,assert!(e.endpoint.begin(r).is_ok());
+P25,modules/src/services/mod.rs,42,module,assert,"const { assert!(N > 0, ""empty frame"") }"
+P25,modules/src/services/notification.rs,68,module,panic,"Ok(None) => panic!(""blocking lost the ready peer""),"
+P25,modules/src/services/notification.rs,88,module,panic,"Ok(None) => panic!(""wake lost both tasks""),"
+P25,modules/src/services/pool.rs,84,module,assert,"const { assert!(N > 0 && S > 0, ""empty pool"") }"
+P25,modules/src/services/pool.rs,195,test,assert,assert!(w.push(9));
+P25,modules/src/services/pool.rs,198,test,assert,"assert!(matches!(t.progress(), Progress::Sealed));"
+P25,modules/src/services/pool.rs,199,test,assert,"assert!(r.take(t).is_none() && p.grant(0, t.sequence()).is_none());"
+P25,modules/src/services/pool.rs,201,test,assert_eq,"assert_eq!(r.take(t), Some([9]));"
+P25,modules/src/services/pool.rs,202,test,assert_eq,"assert_eq!(r.request().err(), Some(Error::Exhausted));"
+P25,modules/src/services/pool.rs,203,test,assert,"assert!(p.grant(0, u32::MAX - 3).is_none());"
+P25,modules/src/services/requests.rs,26,module,assert,assert!(self.as_mut().unwrap().push(b))
+P25,modules/src/services/requests.rs,29,module,assert,assert!(self.take().unwrap().publish().is_ok())
+P25,modules/src/services/requests.rs,47,module,assert,assert!(R > 0 && L == R + 1 && N > 0 && N <= u8::MAX as usize);
+P25,modules/src/services/requests.rs,49,module,assert,assert!(wait.top().is_none());
+P25,modules/src/services/requests.rs,102,module,assert,assert!(id != 0);
+P25,modules/src/services/requests.rs,153,module,assert,assert!(N % 4 == 0);
+P25,modules/src/syscall.rs,46,assembly,assert,assert!(
+P25,modules/src/syscall.rs,63,assembly,assert,assert!(
+P25,modules/tests/allocator.rs,14,test,assert,assert!(self.0.replace(false));
+P25,modules/tests/allocator.rs,48,test,assert_eq,"assert_eq!(c.create(build, |_, _| false), Err(CreateError::Rejected));"
+P25,modules/tests/allocator.rs,50,test,assert_eq,"assert_eq!(c.create(build, |_, _| true), Ok(i));"
+P25,modules/tests/allocator.rs,52,test,assert_eq,"assert_eq!(c.create(build, |_, _| true), Err(CreateError::Init(())));"
+P25,modules/tests/allocator.rs,53,test,assert,assert!(c.get(2).is_none());
+P25,modules/tests/allocator.rs,54,test,assert,"assert!(c.retire(0, |_, _| false, |_| panic!()).is_err());"
+P25,modules/tests/allocator.rs,54,test,panic,"assert!(c.retire(0, |_, _| false, |_| panic!()).is_err());"
+P25,modules/tests/allocator.rs,55,test,assert,assert!(a.allocate(32).is_none());
+P25,modules/tests/allocator.rs,57,test,assert_eq,"assert_eq!(c.create(build, |_, _| true), Ok(0));"
+P25,modules/tests/allocator.rs,61,test,assert,assert!(a.free(x).is_ok() && a.free(y).is_ok());
+P25,modules/tests/dispatcher.rs,72,test,assert_eq,"assert_eq!(dispatch(&mut c, r, &mut audit), d);"
+P25,modules/tests/dispatcher.rs,73,test,assert_eq,"assert_eq!(c.scheduler().current(), Some(next));"
+P25,modules/tests/dispatcher.rs,74,test,assert_eq,assert_eq!(
+P25,modules/tests/dispatcher.rs,84,test,assert_eq,"assert_eq!(audit.0, expected);"
+P25,modules/tests/dispatcher.rs,97,test,assert_eq,"assert_eq!(dispatch_with(&map, &mut c, r, &mut ()), r.resume(1, 0x7102));"
+P25,modules/tests/dispatcher.rs,144,test,assert_eq,"assert_eq!(port.0, [(17, 7), (16, 7)]);"
+P25,modules/tests/dispatcher.rs,145,test,assert_eq,"assert_eq!(calls, port.0.repeat(2));"
+P25,modules/tests/dispatcher.rs,147,test,assert_eq,"assert_eq!(wait(&mut reject, 7), Err(u32::MAX));"
+P25,modules/tests/dispatcher.rs,220,test,assert_eq,assert_eq!(
+P25,modules/tests/dispatcher.rs,225,test,assert_eq,"assert_eq!(c.tasks.state(k), reference.scheduler().state(k));"
+P25,modules/tests/dispatcher.rs,228,test,assert_eq,"assert_eq!((c.received, c.completed, c.tag), (2, 2, None));"
+P25,modules/tests/dispatcher.rs,238,test,assert,assert!(n >= 16);
+P25,modules/tests/dispatcher.rs,254,test,assert_eq,"assert_eq!(d, if id == 200 { r.resume(3, 42) } else { r.deny() });"
+P25,modules/tests/dispatcher.rs,256,test,assert_eq,"assert_eq!(count, 1);"
+P25,modules/tests/dispatcher.rs,273,test,assert_eq,assert_eq!(
+P25,modules/tests/dispatcher.rs,283,test,assert_eq,"assert_eq!(hits, 2);"
+P25,modules/tests/execution.rs,42,test,assert,"assert!(matches!(e.complete(), Err(Error::Idle)));"
+P25,modules/tests/execution.rs,43,test,assert,"assert!(matches!(e.post(0), Err(Error::Invalid)));"
+P25,modules/tests/execution.rs,44,test,assert,"assert!(matches!(e.post(1), Err(Error::Missing)));"
+P25,modules/tests/execution.rs,48,test,assert,assert!(e.post(1).unwrap().is_some());
+P25,modules/tests/execution.rs,49,test,assert,assert!(e.post(2).unwrap().is_some());
+P25,modules/tests/execution.rs,50,test,assert,"assert!(matches!(e.post(3), Err(Error::Depth)));"
+P25,modules/tests/execution.rs,51,test,assert_eq,"assert_eq!(e.current(), 2);"
+P25,modules/tests/execution.rs,53,test,assert,assert!(e.post(1).unwrap().is_none());
+P25,modules/tests/execution.rs,54,test,assert,assert!(e.post(2).unwrap().is_none());
+P25,modules/tests/execution.rs,55,test,assert,"assert!(matches!(e.post(2), Err(Error::Full)));"
+P25,modules/tests/execution.rs,56,test,assert_eq,"assert_eq!(e.bind(1, None), Err(Error::Busy));"
+P25,modules/tests/execution.rs,57,test,assert,assert!(e.complete().unwrap().is_some());
+P25,modules/tests/execution.rs,58,test,assert_eq,"assert_eq!(e.current(), 2);"
+P25,modules/tests/execution.rs,59,test,assert,assert!(e.complete().unwrap().is_none());
+P25,modules/tests/execution.rs,60,test,assert_eq,"assert_eq!(e.current(), 1);"
+P25,modules/tests/execution.rs,61,test,assert,assert!(e.complete().unwrap().is_some());
+P25,modules/tests/execution.rs,62,test,assert_eq,"assert_eq!(e.current(), 1);"
+P25,modules/tests/execution.rs,63,test,assert,assert!(e.complete().unwrap().is_none());
+P25,modules/tests/execution.rs,64,test,assert_eq,"assert_eq!(e.current(), 0);"
+P25,modules/tests/execution.rs,66,test,assert,"assert!(matches!(e.post(1), Err(Error::Missing)));"
+P25,modules/tests/execution.rs,81,test,assert,assert!(e.post(1).unwrap().is_some());
+P25,modules/tests/execution.rs,83,test,assert,assert!(e.post(i).unwrap().is_none());
+P25,modules/tests/execution.rs,85,test,assert_eq,"assert_eq!(e.bind(2, None), Err(Error::Busy));"
+P25,modules/tests/execution.rs,87,test,assert,assert!(e.complete().unwrap().is_some());
+P25,modules/tests/execution.rs,88,test,assert_eq,"assert_eq!(e.current(), i);"
+P25,modules/tests/execution.rs,90,test,assert,assert!(e.complete().unwrap().is_none());
+P25,modules/tests/execution.rs,103,test,assert_eq,"assert_eq!(stacks::<_, 12, 2>(&tasks)[11], 640);"
+P25,modules/tests/execution.rs,105,test,assert_eq,"assert_eq!(s.state(11), Some(State::Vacant));"
+P25,modules/tests/execution.rs,106,test,assert_eq,"assert_eq!(s.send(Create(11, 1)), Ok(Some(11)));"
+P25,modules/tests/execution.rs,107,test,assert,"assert!(matches!(start(&tasks, s), Err(ScheduleError::WrongState)));"
+P25,modules/tests/execution.rs,109,test,assert,assert!(matches!(
+P25,modules/tests/execution.rs,114,test,assert,assert!(matches!(
+P25,modules/tests/frames.rs,11,test,assert_eq,"assert_eq!(rx.receive(|| first.next(), decode), None);"
+P25,modules/tests/frames.rs,12,test,assert_eq,"assert_eq!(rx.receive(|| bytes.next(), decode), Some([3, 4, 5]));"
+P25,modules/tests/frames.rs,13,test,assert_eq,"assert_eq!(bytes.next(), Some(6));"
+P25,modules/tests/frames.rs,22,test,assert_eq,"assert_eq!(a.receive(|| bytes.next(), |f| Some(*f)), None);"
+P25,modules/tests/frames.rs,23,test,assert_eq,"assert_eq!(b.receive(|| Some(42), |f| Some(f[0])), Some(42));"
+P25,modules/tests/frames.rs,24,test,assert_eq,"assert_eq!(a.receive(|| Some(9), |f| Some(*f)), Some([7, 9]));"
+P25,modules/tests/full.rs,9,test,assert,"assert!(Full::<1, 2>::attach(&ch).is_none());"
+P25,modules/tests/full.rs,13,test,assert,"assert!(!f.cancel(foreign, 1) && !f.cancel(a, 2));"
+P25,modules/tests/full.rs,14,test,assert,"assert!(ch.lend(1, 0).is_none());"
+P25,modules/tests/full.rs,16,test,assert,assert!(w.push(0x88));
+P25,modules/tests/full.rs,18,test,assert,"assert!(f.cancel(a, 1) && !f.confirm_stopped(a));"
+P25,modules/tests/full.rs,19,test,assert,assert!(w.push(0x99));
+P25,modules/tests/full.rs,20,test,assert_eq,"assert_eq!(f.issue(0, 1), Err(Error::Busy));"
+P25,modules/tests/full.rs,22,test,assert_eq,"assert_eq!(f.issue(0, 1), Err(Error::Busy));"
+P25,modules/tests/full.rs,23,test,assert,assert!(f.confirm_stopped(a));
+P25,modules/tests/full.rs,25,test,assert,"assert!(ch.lend(0, a.sequence()).is_none());"
+P25,modules/tests/full.rs,26,test,assert,"assert!(ch.lend(0, b.sequence()).is_some());"
+P25,modules/tests/full.rs,27,test,assert,"assert!(f.cancel(b, 1) && !f.confirm_stopped(b));"
+P25,modules/tests/full.rs,28,test,assert_eq,"assert_eq!(f.issue(0, 1), Err(Error::Busy));"
+P25,modules/tests/full.rs,39,test,assert,assert!(w.push(42) && w.push(255));
+P25,modules/tests/full.rs,44,test,assert,"assert!(accepted || f.complete(r, r.sequence()));"
+P25,modules/tests/full.rs,46,test,assert,"assert!(!f.cancel(r, 7) && f.confirm_stopped(r) && f.notify(r));"
+P25,modules/tests/full.rs,47,test,assert,"assert!(f.claim(r, 8).is_none());"
+P25,modules/tests/full.rs,49,test,assert,"assert!(f.claim(r, 7).is_none());"
+P25,modules/tests/full.rs,52,test,panic,"let d = g.commit(d, |_| panic!()).err().unwrap();"
+P25,modules/tests/full.rs,53,test,assert,"assert!(f.commit(d, |v| v == &[42, 255]).ok() == Some(true));"
+P25,modules/tests/full.rs,54,test,assert,"assert!(f.ack_pending(r) && !f.ack(r, 8) && f.ack_pending(r));"
+P25,modules/tests/full.rs,55,test,assert,"assert!(f.claim(r, 7).is_none() && f.ack(r, 7) && !f.ack(r, 7));"
+P25,modules/tests/full.rs,56,test,assert_eq,"assert_eq!(f.issue(0, 7), Err(Error::Exhausted));"
+P25,modules/tests/full.rs,62,test,assert,assert!(e.begin(1).is_ok() && e.begin(2) == Err(2));
+P25,modules/tests/full.rs,63,test,assert,assert!(e.resolve(&1) && e.begin(2).is_ok() && !e.resolve(&1) && e.resolve(&2));
+P25,modules/tests/full.rs,68,test,assert,assert!(w.push(255));
+P25,modules/tests/full.rs,70,test,assert,"assert!(f.cancel(a, 1) && !f.complete(a, a.sequence()));"
+P25,modules/tests/full.rs,71,test,assert,assert!(!f.confirm_stopped(a));
+P25,modules/tests/full.rs,73,test,assert,assert!(f.confirm_stopped(a) && f.notice().is_none());
+P25,modules/tests/full.rs,75,test,assert,"assert!(!f.complete(a, a.sequence()) && !f.confirm_stopped(a));"
+P25,modules/tests/full.rs,77,test,assert,assert!(w.push(7));
+P25,modules/tests/full.rs,79,test,assert,"assert!(!f.complete(b, a.sequence()) && f.complete(b, b.sequence()));"
+P25,modules/tests/full.rs,80,test,assert,assert!(!f.confirm_stopped(b));
+P25,modules/tests/full.rs,82,test,assert,assert!(f.confirm_stopped(b) && f.notify(b));
+P25,modules/tests/full.rs,84,test,assert,assert!(
+P25,modules/tests/full.rs,86,test,assert_eq,"assert_eq!(v, &[7]);"
+P25,modules/tests/full.rs,93,test,assert,"assert!(f.commit(d, |v| v == &[7]).ok() == Some(true));"
+P25,modules/tests/full.rs,94,test,assert,"assert!(f.ack(b, 1));"
+P25,modules/tests/full_model.rs,119,test,assert_eq,"assert_eq!(a.history & (1 << a.generation), 0);"
+P25,modules/tests/full_model.rs,152,test,assert_eq,"assert_eq!(k.sequence(), 4 * u32::from(generation - 1));"
+P25,modules/tests/full_model.rs,154,test,assert,assert!(
+P25,modules/tests/full_model.rs,164,test,assert_eq,assert_eq!(
+P25,modules/tests/full_model.rs,178,test,assert,assert!(w.push(payload));
+P25,modules/tests/full_model.rs,179,test,assert,assert!(loans[i].replace(w).is_none());
+P25,modules/tests/full_model.rs,199,test,assert,assert!(permits[i].replace(d).is_none());
+P25,modules/tests/full_model.rs,206,test,assert_eq,"assert_eq!(bytes, &[payload]);"
+P25,modules/tests/full_model.rs,213,test,assert,assert!(called && result.ok() == Some(success));
+P25,modules/tests/full_model.rs,217,test,unreachable,"Issue => unreachable!(),"
+P25,modules/tests/full_model.rs,222,test,assert_eq,"assert_eq!(actual, accept, ""{path:?}"");"
+P25,modules/tests/full_model.rs,223,test,assert_eq,"assert_eq!(f.notice(), model.notice.and_then(|n| keys[n]));"
+P25,modules/tests/full_model.rs,226,test,assert_eq,"assert_eq!(f.phase(j), Some(a.view(model.notice == Some(j))));"
+P25,modules/tests/full_model.rs,227,test,assert_eq,"assert_eq!(loans[j].is_some(), a.producer == WriterState::Active);"
+P25,modules/tests/full_model.rs,228,test,assert_eq,"assert_eq!(sealed[j].is_some(), a.producer == WriterState::Frozen);"
+P25,modules/tests/full_model.rs,229,test,assert_eq,"assert_eq!(permits[j].is_some(), a.held);"
+P25,modules/tests/full_model.rs,230,test,assert_eq,"assert_eq!(count[j] as u32, a.history.count_ones());"
+P25,modules/tests/full_model.rs,232,test,assert_eq,"assert_eq!(f.ack_pending(k), a.committed)"
+P25,modules/tests/full_model.rs,236,test,assert_eq,"assert_eq!(model, expected)"
+P25,modules/tests/full_model.rs,256,test,assert_eq,"assert_eq!(n, m)"
+P25,modules/tests/full_model.rs,267,test,assert,assert!(seen.iter().any(|m| m
+P25,modules/tests/job_service.rs,32,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,37,test,panic,"Chain(SetLevel(9), |_| panic!())"
+P25,modules/tests/job_service.rs,41,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,45,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,49,test,assert,assert!(tasks.get(0).is_none() && run.current().is_none());
+P25,modules/tests/job_service.rs,50,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,54,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,55,test,panic,"remove(&mut tasks, &mut run, 0, |_| panic!()),"
+P25,modules/tests/job_service.rs,59,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,64,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,68,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,69,test,panic,"create(&mut tasks, &mut run, |_| panic!(), ready(1)),"
+P25,modules/tests/job_service.rs,72,test,assert,assert!(pool.allocate(8).is_none());
+P25,modules/tests/job_service.rs,73,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,74,test,panic,"remove(&mut tasks, &mut run, 0, |_| panic!()),"
+P25,modules/tests/job_service.rs,97,test,assert_eq,"assert_eq!(next, Some(0));"
+P25,modules/tests/job_service.rs,98,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,99,test,panic,"remove(&mut tasks, &mut run, 1, |_| panic!()),"
+P25,modules/tests/job_service.rs,102,test,assert_eq,"assert_eq!(*log.borrow(), [""io"", ""outer"", ""inner"", ""base"", ""stack""]);"
+P25,modules/tests/job_service.rs,103,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,114,test,assert_eq,"assert_eq!((id, level), (0, 1));"
+P25,modules/tests/job_service.rs,120,test,assert_eq,"assert_eq!(id, 0);"
+P25,modules/tests/job_service.rs,125,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,141,test,assert_eq,"assert_eq!(remove(&mut c, &mut Stub, 0, drop), Ok(None));"
+P25,modules/tests/job_service.rs,210,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,214,test,assert,assert!(c.0.is_none());
+P25,modules/tests/job_service.rs,215,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,219,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,220,test,panic,"remove(&mut c, &mut Peer(false), 0, |_| panic!()),"
+P25,modules/tests/job_service.rs,223,test,assert,assert!(c.0.is_some());
+P25,modules/tests/job_service.rs,225,test,assert_eq,assert_eq!(
+P25,modules/tests/job_service.rs,226,test,panic,"remove(&mut c, &mut Peer(true), 0, |_| panic!()),"
+P25,modules/tests/job_service.rs,229,test,assert_eq,"assert_eq!(done, 1);"
+P25,modules/tests/memory.rs,15,test,assert,assert!(occupied[span.clone()].iter().all(|x| *x));
+P25,modules/tests/memory.rs,16,test,assert,assert!(alloc.free(b).is_ok());
+P25,modules/tests/memory.rs,36,test,assert_eq,"assert_eq!(result.is_some(), first.is_some(), ""{kind} step {step}"");"
+P25,modules/tests/memory.rs,39,test,assert_eq,"assert_eq!(i % stride, 0);"
+P25,modules/tests/memory.rs,41,test,assert_eq,"assert_eq!(Some(i), first);"
+P25,modules/tests/memory.rs,43,test,assert_eq,"assert_eq!(b.size(), len);"
+P25,modules/tests/memory.rs,44,test,assert,assert!(!occupied[i..i + len].contains(&true));
+P25,modules/tests/memory.rs,51,test,assert,assert!(alloc.allocate(8).is_none());
+P25,modules/tests/memory.rs,54,test,assert_eq,"assert_eq!(alloc.allocate(256).unwrap().offset(), 0);"
+P25,modules/tests/memory.rs,71,test,assert_eq,"assert_eq!((x.offset(), y.offset()), (0, 128));"
+P25,modules/tests/memory.rs,72,test,assert,assert!(a.allocate(64).is_none());
+P25,modules/tests/memory.rs,75,test,assert_eq,"assert_eq!(z.offset(), 0);"
+P25,modules/tests/memory.rs,78,test,assert_eq,"assert_eq!(a.allocate(256).unwrap().size(), 256);"
+P25,modules/tests/memory.rs,84,test,assert,assert!(fixed.allocate(64).is_none());
+P25,modules/tests/memory.rs,86,test,assert_eq,"assert_eq!(fixed.allocate(64).unwrap().size(), 128);"
+P25,modules/tests/memory.rs,97,test,assert_eq,"assert_eq!(sizes::<Exact>(), [17, 17]);"
+P25,modules/tests/memory.rs,98,test,assert_eq,"assert_eq!(sizes::<Constant<8>>(), [24, 24]);"
+P25,modules/tests/memory.rs,99,test,assert_eq,"assert_eq!(sizes::<PowerOfTwo>(), [32, 32]);"
+P25,modules/tests/memory.rs,100,test,assert_eq,"assert_eq!(Constant::<8>::size(0), None);"
+P25,modules/tests/memory.rs,101,test,assert_eq,"assert_eq!(PowerOfTwo::size(0), None);"
+P25,modules/tests/memory.rs,102,test,assert_eq,"assert_eq!(Constant::<8>::size(usize::MAX), None);"
+P25,modules/tests/memory.rs,103,test,assert_eq,"assert_eq!(PowerOfTwo::size(usize::MAX), None);"
+P25,modules/tests/memory.rs,105,test,assert,assert!(a.allocate(0).is_none() && a.allocate(7).is_none());
+P25,modules/tests/memory.rs,107,test,assert,assert!(a.allocate(8).is_none());
+P25,modules/tests/memory.rs,109,test,assert_eq,"assert_eq!(a.allocate(8).unwrap().offset(), 256);"
+P25,modules/tests/memory.rs,118,test,assert_eq,"assert_eq!(x.offset(), y.offset());"
+P25,modules/tests/memory.rs,120,test,assert,assert!(a.allocate(32).is_none() && b.allocate(32).is_none());
+P25,modules/tests/memory.rs,121,test,assert,assert!(a.free(x).is_ok() && b.free(y).is_ok());
+P25,modules/tests/memory.rs,122,test,assert,assert!(a.allocate(32).is_some() && b.allocate(32).is_some());
+P25,modules/tests/memory.rs,134,test,assert_eq,"assert_eq!(x.offset(), 16);"
+P25,modules/tests/memory.rs,136,test,assert,assert!(foreign.bytes(&y).is_none());
+P25,modules/tests/memory.rs,138,test,assert,assert!(h.allocate(usize::MAX).is_none());
+P25,modules/tests/memory.rs,141,test,assert_eq,"assert_eq!(h.bytes(&y).unwrap(), &[0x5a; 64]);"
+P25,modules/tests/memory.rs,144,test,assert,assert!(h.allocate(1).is_none());
+P25,modules/tests/memory.rs,145,test,assert_eq,"assert_eq!(h.bytes(&full).unwrap().len(), 240);"
+P25,modules/tests/memory.rs,168,test,assert,assert!(a.allocate(8).is_none());
+P25,modules/tests/memory.rs,169,test,assert,assert!(a.free(x).is_ok());
+P25,modules/tests/memory.rs,170,test,assert,assert!(a.allocate(8).is_some());
+P25,modules/tests/memory.rs,178,test,assert_eq,"assert_eq!(p.take(8).unwrap().start, i * 8);"
+P25,modules/tests/memory.rs,180,test,assert,assert!(p.take(8).is_none());
+P25,modules/tests/memory.rs,181,test,assert,"assert!(Fast::<8, 0>::new(0).take(8).is_none());"
+P25,modules/tests/protection.rs,15,test,assert,assert!(w.push(4));
+P25,modules/tests/protection.rs,17,test,assert,assert!(w.push(5));
+P25,modules/tests/protection.rs,19,test,assert,"assert!(rx.take(t).is_none() && p.grant(0, t.sequence()).is_none());"
+P25,modules/tests/protection.rs,21,test,assert_eq,"assert_eq!(rx.take(t), Some([4, 5]));"
+P25,modules/tests/protection.rs,25,test,assert,assert!(w.push(6) && w.push(7));
+P25,modules/tests/protection.rs,28,test,assert,assert!(rx.take(t).is_none());
+P25,modules/tests/protection.rs,29,test,assert_eq,"assert_eq!(rx.request().err(), Some(Error::Busy));"
+P25,modules/tests/protection.rs,72,test,assert_eq,"assert_eq!(q.admit(0).err(), Some(Reject::Invalid));"
+P25,modules/tests/protection.rs,73,test,assert_eq,"assert_eq!(q.admit(2).err(), Some(Reject::Full));"
+P25,modules/tests/protection.rs,74,test,assert_eq,"assert_eq!(q.admit(3).err(), Some(Reject::Invalid));"
+P25,modules/tests/protection.rs,75,test,assert,assert!(q.choose(|_| Some(foreign)).is_err());
+P25,modules/tests/protection.rs,76,test,assert,"assert!(q.members() == [a, b]);"
+P25,modules/tests/protection.rs,77,test,assert,assert!(q.choose(|s| s.first().copied()).unwrap() == a);
+P25,modules/tests/protection.rs,78,test,assert,assert!(q.choose(|s| s.last().copied()).unwrap() == b);
+P25,modules/tests/protection.rs,80,test,assert,"assert!(q.members() == [b, a]);"
+P25,modules/tests/protection.rs,83,test,assert,assert!(q.choose(|_| Some(a)).is_err() && q.withdraw(a).is_err() && q.rotate(a).is_err());
+P25,modules/tests/protection.rs,84,test,assert,"assert!(q.members() == [b, fresh] && a != fresh);"
+P25,modules/tests/protection.rs,95,test,assert_eq,"assert_eq!(sticky.admit(0).err(), Some(Reject::Storage));"
+P25,modules/tests/protection.rs,96,test,assert,assert!(sticky.members().is_empty());
+P25,modules/tests/protection.rs,99,test,assert_eq,"assert_eq!(lost.admit(1).err(), Some(Reject::Storage));"
+P25,modules/tests/protection.rs,100,test,assert,assert!(lost.members() == [a]);
+P25,modules/tests/protection.rs,103,test,assert_eq,"assert_eq!(q.withdraw(b), Err(Reject::Storage));"
+P25,modules/tests/protection.rs,104,test,assert,"assert!(q.members() == [a, b]);"
+P25,modules/tests/protection.rs,106,test,assert,assert!(q.members() == [b]);
+P25,modules/tests/protection.rs,109,test,assert_eq,"assert_eq!(q.rotate(a), Err(Reject::Storage));"
+P25,modules/tests/protection.rs,110,test,assert,"assert!(q.members() == [a, b]);"
+P25,modules/tests/scheduler.rs,30,test,assert,"assert!(self.len < N && !self.members().iter().any(|&(_, k)| k == id));"
+P25,modules/tests/scheduler.rs,55,test,assert_eq,"assert_eq!(actual, q.front().copied());"
+P25,modules/tests/scheduler.rs,57,test,assert_eq,"assert_eq!(s.remaining(i), None);"
+P25,modules/tests/scheduler.rs,58,test,assert_eq,assert_eq!(
+P25,modules/tests/scheduler.rs,83,test,assert_eq,"assert_eq!(steps, 14 * N);"
+P25,modules/tests/scheduler.rs,93,test,assert_eq,"assert_eq!(s.send(Block), Err(Idle));"
+P25,modules/tests/scheduler.rs,94,test,assert_eq,"assert_eq!(s.send(Create(0, 1)), Ok(Some(0)));"
+P25,modules/tests/scheduler.rs,95,test,assert_eq,"assert_eq!(s.send(Create(1, 2)), Ok(Some(1)));"
+P25,modules/tests/scheduler.rs,96,test,assert_eq,"assert_eq!(s.send(Create(2, 2)), Ok(Some(1)));"
+P25,modules/tests/scheduler.rs,97,test,assert_eq,"assert_eq!(s.send(Create(3, 0)), Ok(Some(1)));"
+P25,modules/tests/scheduler.rs,98,test,assert_eq,"assert_eq!(s.send(Create(4, 0)), Err(InvalidTask));"
+P25,modules/tests/scheduler.rs,99,test,assert_eq,"assert_eq!(s.send(Create(2, 2)), Err(WrongState));"
+P25,modules/tests/scheduler.rs,100,test,assert_eq,"assert_eq!(s.send(Wake(0)), Err(WrongState));"
+P25,modules/tests/scheduler.rs,101,test,assert_eq,"assert_eq!(s.send(Kill(1)), Err(WrongState));"
+P25,modules/tests/scheduler.rs,102,test,assert_eq,"assert_eq!(s.send(Priority(2, 4)), Err(InvalidLevel));"
+P25,modules/tests/scheduler.rs,103,test,assert_eq,"assert_eq!(s.level(2), Some(2));"
+P25,modules/tests/scheduler.rs,104,test,assert_eq,"assert_eq!(s.send(Tick), Ok(Some(1)));"
+P25,modules/tests/scheduler.rs,105,test,assert_eq,"assert_eq!(s.remaining(1), Some(1));"
+P25,modules/tests/scheduler.rs,106,test,assert_eq,"assert_eq!(s.send(Tick), Ok(Some(2)));"
+P25,modules/tests/scheduler.rs,107,test,assert_eq,"assert_eq!(s.remaining(1), Some(2));"
+P25,modules/tests/scheduler.rs,108,test,assert_eq,"assert_eq!(s.send(QuantumExpired), Ok(Some(1)));"
+P25,modules/tests/scheduler.rs,109,test,assert_eq,"assert_eq!(s.send(Block), Ok(Some(2)));"
+P25,modules/tests/scheduler.rs,110,test,assert_eq,"assert_eq!(s.send(Priority(1, 3)), Ok(Some(2)));"
+P25,modules/tests/scheduler.rs,111,test,assert_eq,"assert_eq!(s.send(Wake(1)), Ok(Some(1)));"
+P25,modules/tests/scheduler.rs,112,test,assert_eq,"assert_eq!(s.send(SelfPriority(0)), Ok(Some(2)));"
+P25,modules/tests/scheduler.rs,113,test,assert_eq,"assert_eq!(s.send(Priority(0, 3)), Ok(Some(0)));"
+P25,modules/tests/scheduler.rs,114,test,assert_eq,"assert_eq!(s.send(Yield), Ok(Some(0)));"
+P25,modules/tests/scheduler.rs,115,test,assert_eq,"assert_eq!(s.send(Kill(3)), Ok(Some(0)));"
+P25,modules/tests/scheduler.rs,117,test,assert_eq,"assert_eq!(s.send(Terminate), Ok(next));"
+P25,modules/tests/scheduler.rs,120,test,assert_eq,"assert_eq!(s.state(i), Some(State::Vacant));"
+P25,modules/tests/scheduler.rs,133,test,assert_eq,"assert_eq!(s.send(Create(id, l)), Ok(Some(0)));"
+P25,modules/tests/scheduler.rs,141,test,assert_eq,"assert_eq!(order(RoundRobin, Linked::default()), [3, 1, 4, 2]);"
+P25,modules/tests/scheduler.rs,142,test,assert_eq,"assert_eq!(order(LowestId, Linked::default()), [3, 1, 2, 4]);"
+P25,modules/tests/scheduler.rs,143,test,assert_eq,"assert_eq!(order(LowestId, Flat::new()), [3, 1, 2, 4]);"
+P25,modules/tests/scheduler.rs,162,test,assert,assert!(c
+P25,modules/tests/scheduler.rs,165,test,assert,assert!(c.get(0).is_none());
+P25,modules/tests/scheduler.rs,166,test,assert_eq,"assert_eq!(s.current(), None);"
+P25,modules/tests/scheduler.rs,175,test,assert_eq,"assert_eq!(s.current(), Some(0));"
+P25,modules/tests/scheduler.rs,176,test,assert,"assert!(c.create::<()>(|_| panic!(), |_, _| panic!()).is_err());"
+P25,modules/tests/scheduler.rs,176,test,panic,"assert!(c.create::<()>(|_| panic!(), |_, _| panic!()).is_err());"
+P25,modules/tests/scheduler.rs,176,test,panic,"assert!(c.create::<()>(|_| panic!(), |_, _| panic!()).is_err());"
+P25,modules/tests/scheduler.rs,179,test,assert_eq,assert_eq!(
+P25,modules/tests/selection.rs,12,test,assert,"assert!(size_of::<Bound<Direct, Auto, 2, 2>>() < size_of::<Bound<Direct, All, 2, 2>>());"
+P25,modules/tests/selection.rs,23,test,assert,assert!(w.push(42));
+P25,modules/tests/selection.rs,26,test,assert,"assert!(owner.cancel(r, 7));"
+P25,modules/tests/selection.rs,28,test,assert,"assert!(owner.complete(r, r.sequence()));"
+P25,modules/tests/selection.rs,30,test,assert,"assert!(!owner.complete(r, r.sequence()));"
+P25,modules/tests/selection.rs,31,test,assert,assert!(!owner.confirm_stopped(r) && !owner.notify(r));
+P25,modules/tests/selection.rs,32,test,assert,"assert!(owner.issue(0, 7).is_err() && c.lend(0, r.sequence()).is_none());"
+P25,modules/tests/selection.rs,34,test,assert,assert!(owner.confirm_stopped(r) && !owner.confirm_stopped(r));
+P25,modules/tests/selection.rs,35,test,assert_eq,"assert_eq!(owner.notify(r), !cancel);"
+P25,modules/tests/task.rs,12,test,assert_eq,"assert_eq!((p.id(), p.priority(), p.state()), (id, level, state));"
+P25,modules/tests/task.rs,13,test,assert,assert!(!p.set_level(4));
+P25,modules/tests/task.rs,14,test,assert_eq,"assert_eq!((p.id(), p.priority(), p.state()), (id, level, state));"
+P25,modules/tests/task.rs,15,test,assert,assert!(p.set_level(3 - level));
+P25,modules/tests/task.rs,17,test,assert_eq,"assert_eq!((p.id(), p.priority(), p.state()), (id, 3 - level, Ready));"
+P25,modules/tests/task.rs,21,test,assert,"assert!(Packed::new(16, 0, Ready).is_none());"
+P25,modules/tests/task.rs,22,test,assert,"assert!(Packed::new(usize::MAX, 0, Ready).is_none());"
+P25,modules/tests/task.rs,23,test,assert,"assert!(Packed::new(0, 4, Ready).is_none());"
+P25,modules/tests/task.rs,57,test,panic,"|_, _| panic!(),"
+P25,modules/tests/task.rs,59,test,assert_eq,"assert_eq!(bad, Err(CreateError::Init(4)));"
+P25,modules/tests/task.rs,60,test,assert_eq,"assert_eq!(trace.get(), 0);"
+P25,modules/tests/task.rs,61,test,assert_eq,"assert_eq!(releases.get(), 1);"
+P25,modules/tests/task.rs,62,test,assert,assert!(c.get(0).is_none());
+P25,modules/tests/task.rs,63,test,assert_eq,assert_eq!(
+P25,modules/tests/task.rs,64,test,panic,"c.create(|i| Ok::<_, u8>(build(i)), |_, _| panic!()),"
+P25,modules/tests/task.rs,68,test,assert_eq,"assert_eq!(c.create(valid, |_, _| false), Err(CreateError::Rejected));"
+P25,modules/tests/task.rs,69,test,assert_eq,"assert_eq!(releases.get(), 3);"
+P25,modules/tests/task.rs,70,test,assert,assert!(c.get(0).is_none());
+P25,modules/tests/task.rs,77,test,assert_eq,assert_eq!(
+P25,modules/tests/task.rs,78,test,panic,"c.create::<u8>(|_| panic!(), |_, _| panic!()),"
+P25,modules/tests/task.rs,78,test,panic,"c.create::<u8>(|_| panic!(), |_, _| panic!()),"
+P25,modules/tests/task.rs,81,test,assert_eq,"assert_eq!(c.set_priority(id, 4), Err(Error::InvalidLevel));"
+P25,modules/tests/task.rs,82,test,assert_eq,"assert_eq!(c.get(id).unwrap().priority(), 3);"
+P25,modules/tests/task.rs,83,test,assert_eq,"assert_eq!(c.retire(id, |_, _| false, |_| panic!()), Err(Error::Busy));"
+P25,modules/tests/task.rs,83,test,panic,"assert_eq!(c.retire(id, |_, _| false, |_| panic!()), Err(Error::Busy));"
+P25,modules/tests/task.rs,84,test,assert_eq,"assert_eq!(releases.get(), 3);"
+P25,modules/tests/task.rs,97,test,assert_eq,"assert_eq!(s.slot, id);"
+P25,modules/tests/task.rs,104,test,assert_eq,"assert_eq!((trace.get(), releases.get()), (12345, 4));"
+P25,modules/tests/task.rs,105,test,assert_eq,assert_eq!(
+P25,modules/tests/task.rs,106,test,panic,"c.retire(id, |_, _| panic!(), |_| panic!()),"
+P25,modules/tests/task.rs,106,test,panic,"c.retire(id, |_, _| panic!(), |_| panic!()),"
+P25,modules/tests/task.rs,109,test,assert_eq,"assert_eq!(releases.get(), 4);"
+P25,modules/tests/task.rs,116,test,assert_eq,assert_eq!(
+P25,modules/tests/task.rs,132,test,assert_eq,"assert_eq!(c.transition(1, Running), Err(Error::Busy));"
+P25,modules/tests/task.rs,133,test,assert_eq,"assert_eq!(c.transition(1, Blocked), Err(Error::InvalidState));"
+P25,modules/tests/task.rs,134,test,assert_eq,"assert_eq!(c.transition(0, Vacant), Err(Error::InvalidState));"
+P25,modules/tests/task.rs,135,test,assert_eq,"assert_eq!(c.transition(usize::MAX, Ready), Err(Error::Missing));"
+P25,modules/tests/task.rs,136,test,assert_eq,"assert_eq!(c.retire(0, |_, _| panic!(), |_| panic!()), Err(Error::Busy));"
+P25,modules/tests/task.rs,136,test,panic,"assert_eq!(c.retire(0, |_, _| panic!(), |_| panic!()), Err(Error::Busy));"
+P25,modules/tests/task.rs,136,test,panic,"assert_eq!(c.retire(0, |_, _| panic!(), |_| panic!()), Err(Error::Busy));"
+P25,modules/tests/task.rs,138,test,assert_eq,"assert_eq!(c.transition(0, Running), Err(Error::InvalidState));"
+P25,modules/tests/task.rs,141,test,assert_eq,"assert_eq!(c.get(1).unwrap().state(), Running);"
+P25,modules/tests/task.rs,142,test,assert_eq,"assert_eq!(c.get(0).unwrap().state(), Ready);"
+P25,modules/tests/task.rs,148,test,assert_eq,"assert_eq!(minimal.stack().handler, 9);"
+P25,modules/tests/task.rs,150,test,assert_eq,"assert_eq!(ranked.priority(), 3);"
+P25,modules/tests/task.rs,161,test,assert_eq,"assert_eq!(caller.call(&mut port, 0), Err(Error::Busy));"
+P25,modules/tests/task.rs,162,test,assert_eq,"assert_eq!(port.0, 1);"
+P25,modules/tests/task.rs,163,test,assert_eq,"assert_eq!(caller.take_reply(), Some(u32::MAX));"
+P25,modules/tests/task.rs,164,test,assert_eq,"assert_eq!(caller.take_reply(), None);"
+P25,modules/tests/task.rs,166,test,assert_eq,"assert_eq!(caller.take_reply(), Some(7));"
+P25,systems/edge/src/main.rs,24,workload,assert,assert!(partial.push(55));
+P25,systems/edge/src/main.rs,25,workload,assert,"assert!(owner.cancel(old, 0));"
+P25,systems/edge/src/main.rs,27,acceptance,assert,"assert!(!owner.confirm_stopped(old) && owner.issue(0, 0).is_err());"
+P25,systems/edge/src/main.rs,29,workload,assert,assert!(owner.confirm_stopped(old));
+P25,systems/edge/src/main.rs,32,acceptance,assert,"assert!((hot.slot(), hot.client(), hot.sequence()) == (0, 0, 4));"
+P25,systems/edge/src/main.rs,35,workload,assert,"demo_sampler::sample(raw, |b| assert!(w.push(b)));"
+P25,systems/edge/src/main.rs,40,acceptance,assert,"assert!(!owner.complete(old, old.sequence()) && !owner.complete(hot, old.sequence()));"
+P25,systems/edge/src/main.rs,41,workload,assert,"assert!(owner.complete(hot, hot.sequence()) && owner.confirm_stopped(hot));"
+P25,systems/edge/src/main.rs,44,workload,assert,"assert!(owner.complete(cold, cold.sequence()) && owner.confirm_stopped(cold));"
+P25,systems/edge/src/main.rs,45,workload,assert,assert!(owner.notify(cold) && !owner.notify(hot));
+P25,systems/edge/src/main.rs,47,workload,assert,"assert!(owner.commit(d, |b| app.accept(b)).ok() == Some(true));"
+P25,systems/edge/src/main.rs,48,workload,assert,"assert!(owner.ack(cold, 1) && owner.notify(hot));"
+P25,systems/edge/src/main.rs,50,acceptance,assert,"assert!(owner.claim(hot, 1).is_none());"
+P25,systems/edge/src/main.rs,52,workload,assert,"assert!(owner.commit(d, |b| app.accept(b)).ok() == Some(false));"
+P25,systems/edge/src/main.rs,60,acceptance,assert,assert!(next.sequence() == 8);
+P25,systems/edge/src/main.rs,62,workload,assert,assert!(
+P25,systems/edge/src/main.rs,72,workload,assert,"assert!(owner.commit(d, |b| app.accept(b)).ok() == Some(true));"
+P25,systems/edge/src/main.rs,73,workload,assert,"assert!(owner.ack(request, 0));"
+P25,systems/edge/src/main.rs,75,acceptance,assert,"assert!(!owner.ack(request, 0));"
+P25,systems/edge/src/main.rs,80,workload,assert,"assert!(pipe.response(tag, reading));"
+P25,systems/edge/src/main.rs,87,workload,assert,assert!(owner.notice().is_none() && app.take().is_none());
+P25,systems/edge/src/main.rs,88,workload,assert,assert!((0..2).all(|i| owner.phase(i) == Some(Phase::Free)));
+P25,systems/gateway/src/main.rs,56,workload,assert,"assert!(Call::<START>::call(&mut port, 0) == 0);"
+P25,systems/gateway/src/main.rs,65,workload,assert,"assert!(Call::<RECEIVE>::call(port, 0) == 0);"
+P25,systems/gateway/src/main.rs,84,workload,assert_eq,"assert_eq!(Call::<RECEIVE>::call(&mut port, t.sequence()), 0);"
+P25,systems/gateway/src/main.rs,108,workload,assert,assert!(c.current == self.tasks.current());
+P25,systems/gateway/tests/batch.rs,13,test,assert,assert!(p.attach(2).is_none() && p.attach(0).is_none());
+P25,systems/gateway/tests/batch.rs,14,test,assert,"assert!(p.grant(0, 0).is_none());"
+P25,systems/gateway/tests/batch.rs,18,test,assert,"assert!(p.grant(2, 0).is_none() && p.grant(0, 1).is_none());"
+P25,systems/gateway/tests/batch.rs,21,test,assert,assert!(w.push(byte) && !w.push(4));
+P25,systems/gateway/tests/batch.rs,22,test,assert,assert!(w.publish().is_ok());
+P25,systems/gateway/tests/batch.rs,24,test,assert_eq,"assert_eq!(a.request().err(), Some(Error::Busy));"
+P25,systems/gateway/tests/batch.rs,25,test,assert,assert!(b.take(t).is_none() && c.take(t).is_none());
+P25,systems/gateway/tests/batch.rs,26,test,assert_eq,"assert_eq!(a.take(t), Some([1]));"
+P25,systems/gateway/tests/batch.rs,27,test,assert_eq,"assert_eq!(b.take(u), Some([2]));"
+P25,systems/gateway/tests/batch.rs,28,test,assert_eq,"assert_eq!(c.take(v), Some([3]));"
+P25,systems/gateway/tests/batch.rs,29,test,assert,assert!(a.take(t).is_none());
+P25,systems/gateway/tests/batch.rs,31,test,assert,"assert!(p.grant(0, t.sequence()).is_none());"
+P25,systems/gateway/tests/batch.rs,33,test,assert,assert!(w.push(9) && w.publish().is_ok());
+P25,systems/gateway/tests/batch.rs,34,test,assert,assert!(a.take(t).is_none());
+P25,systems/gateway/tests/batch.rs,35,test,assert_eq,"assert_eq!(a.take(next), Some([9]));"
+P25,systems/gateway/tests/batch.rs,37,test,assert,"assert!(p.grant(1, lost.sequence()).is_some());"
+P25,systems/gateway/tests/batch.rs,38,test,assert,"assert!(p.grant(1, lost.sequence()).is_none());"
+P25,systems/gateway/tests/batch.rs,39,test,assert,assert!(b.take(lost).is_none());
+P25,systems/gateway/tests/batch.rs,40,test,assert_eq,"assert_eq!(b.request().err(), Some(Error::Busy));"
+P25,systems/gateway/tests/batch.rs,49,test,assert,assert!(w.push(1));
+P25,systems/gateway/tests/batch.rs,51,test,assert,assert!(rx.take(t).is_none());
+P25,systems/gateway/tests/batch.rs,55,test,assert,assert!(w.push(b));
+P25,systems/gateway/tests/batch.rs,57,test,assert,assert!(w.publish().is_ok());
+P25,systems/gateway/tests/batch.rs,59,test,assert,"assert!(p.grant(0, 0).is_none());"
+P25,systems/gateway/tests/batch.rs,62,test,assert_eq,"assert_eq!(early.or_else(|| rx.take(t)), Some([1, 2, 3, 4]));"
+P25,systems/gateway/tests/batch.rs,63,test,assert,assert!(rx.take(t).is_none());
+P25,systems/gateway/tests/batch.rs,74,test,assert_eq,"assert_eq!(r.current(), i + 1);"
+P25,systems/gateway/tests/batch.rs,83,test,assert_eq,"assert_eq!(r.current(), 0);"
+P25,systems/gateway/tests/batch.rs,85,test,assert,assert!(rx.take(*t).is_none());
+P25,systems/gateway/tests/batch.rs,88,test,assert_eq,"assert_eq!(bytes.next(), Some(42));"
+P25,systems/gateway/tests/batch.rs,90,test,assert_eq,"assert_eq!(r.current(), i + 1);"
+P25,systems/gateway/tests/batch.rs,91,test,assert_eq,"assert_eq!(rx.take(*t), Some([[255, 11, 23][i]; 32]));"
+P25,systems/gateway/tests/batch.rs,110,test,assert_eq,"assert_eq!(self.0, Some(7));"
+P25,systems/gateway/tests/batch.rs,119,test,assert_eq,"assert_eq!(r.current(), 0);"
+P25,systems/gateway/tests/batch.rs,123,test,assert_eq,"assert_eq!(r.current(), 1);"
+P25,systems/gateway/tests/roles.rs,9,test,assert_eq,"assert_eq!(r.current(), id);"
+P25,systems/gateway/tests/roles.rs,13,test,assert_eq,"assert_eq!(r.current(), 0);"
+P25,systems/gateway/tests/roles.rs,16,test,assert_eq,"assert_eq!(bytes.next(), Some(96));"
+P25,systems/gateway/tests/roles.rs,18,test,assert_eq,"assert_eq!(r.current(), id);"
+P25,systems/gateway/tests/roles.rs,19,test,assert_eq,"assert_eq!(r.word(id % 3 + 1, 0), None);"
+P25,systems/gateway/tests/roles.rs,20,test,assert_eq,"assert_eq!(r.word(id, 8), None);"
+P25,systems/gateway/tests/roles.rs,23,test,assert_eq,assert_eq!(
+P25,systems/gateway/tests/roles.rs,42,test,assert_eq,"assert_eq!(&out[..n], expected);"
+P25,systems/gateway/tests/roles.rs,47,test,assert_eq,"assert_eq!(demo_gateway::handle(&bad, &mut [0; 64]), None);"
+P25,systems/gateway/tests/roles.rs,55,test,assert_eq,"assert_eq!(r.current(), 0);"
+P25,systems/gateway/tests/roles.rs,56,test,panic,"r.drain(|| panic!(""no owner before START""));"
+P25,systems/gateway/tests/roles.rs,62,test,assert_eq,"assert_eq!(r.current(), 2);"
+P25,systems/gateway/tests/roles.rs,63,test,assert_eq,"assert_eq!(r.word(1, 0), None);"
+P25,systems/gateway/tests/roles.rs,64,test,assert_eq,"assert_eq!(r.word(2, 0), None);"
+P25,systems/gateway/tests/roles.rs,67,test,assert_eq,"assert_eq!(r.current(), 2);"
+P25,systems/gateway/tests/roles.rs,69,test,assert_eq,"assert_eq!(r.current(), 3);"
+P25,systems/gateway/tests/roles.rs,71,test,assert_eq,"assert_eq!(r.current(), 1);"
+P25,systems/gateway/tests/roles.rs,73,test,assert_eq,"assert_eq!(r.word(1, i), Some(u32::MAX));"
+P25,systems/gateway/tests/roles.rs,75,test,assert_eq,"assert_eq!(r.word(1, u32::MAX), None);"
+P25,systems/gateway/tests/roles.rs,78,test,assert_eq,"assert_eq!(r.current(), 0);"
+P25,systems/gateway/tests/roles.rs,83,test,assert_eq,"assert_eq!(r.current(), id);"
+P25,systems/gateway/tests/roles.rs,84,test,assert_eq,"assert_eq!(r.word(id, 7), Some(u32::from_le_bytes([byte; 4])));"
+P25,systems/gateway/tests/roles.rs,105,test,panic,"panic!(""no frame was delivered"")"
+P25,systems/gateway/tests/roles.rs,117,test,assert_eq,"assert_eq!(r.current(), 2);"
+P25,systems/gateway/tests/roles.rs,118,test,panic,"r.drain(|| panic!(""idle, running or out of range""));"
+P25,systems/gateway/tests/roles.rs,119,test,assert_eq,"assert_eq!(r.word(2, 0), None);"
+P25,systems/gateway/tests/view.rs,17,test,assert,assert!(w.push(0xff));
+P25,systems/gateway/tests/view.rs,18,test,assert,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,18,test,panic,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,19,test,assert,assert!(w.push(0));
+P25,systems/gateway/tests/view.rs,21,test,assert,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,21,test,panic,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,25,test,assert,assert!(w.push(7) && w.push(8) && w.publish().is_ok());
+P25,systems/gateway/tests/view.rs,27,test,assert,"assert!(b.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,27,test,panic,"assert!(b.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,28,test,assert,"assert!(c.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,28,test,panic,"assert!(c.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,29,test,assert_eq,"assert_eq!(b.take(u), Some([7, 8]));"
+P25,systems/gateway/tests/view.rs,30,test,assert_eq,"assert_eq!(c.take(v), Some([7, 8]));"
+P25,systems/gateway/tests/view.rs,31,test,assert_eq,assert_eq!(
+P25,systems/gateway/tests/view.rs,33,test,assert_eq,"assert_eq!(view.get(2), None);"
+P25,systems/gateway/tests/view.rs,34,test,assert_eq,"assert_eq!(view.get(usize::MAX), None);"
+P25,systems/gateway/tests/view.rs,35,test,assert,"assert!(p.grant(0, t.sequence()).is_none());"
+P25,systems/gateway/tests/view.rs,36,test,assert,"assert!(p.grant(0, t.sequence() + 4).is_none());"
+P25,systems/gateway/tests/view.rs,41,test,assert,assert!(a.take(t).is_none());
+P25,systems/gateway/tests/view.rs,44,test,assert,assert!(w.push(9) && w.push(4) && w.publish().is_ok());
+P25,systems/gateway/tests/view.rs,45,test,assert,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,45,test,panic,"assert!(a.with_frame(t, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,46,test,assert_eq,"assert_eq!(a.with_frame(next, |view| view.get(0)), Some(Some(9)));"
+P25,systems/gateway/tests/view.rs,47,test,assert,"assert!(a.with_frame(next, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,47,test,panic,"assert!(a.with_frame(next, |_| panic!()).is_none());"
+P25,systems/gateway/tests/view.rs,61,test,assert,assert!(writer.push(b));
+P25,systems/gateway/tests/view.rs,63,test,assert,assert!(writer.publish().is_ok())
+P25,systems/gateway/tests/view.rs,78,test,assert_eq,assert_eq!(
+P25,systems/gateway/tests/view.rs,83,test,assert_eq,"assert_eq!(len, None)"
+P25,systems/gateway/tests/view.rs,86,test,assert,assert!(r.take(t).is_none());
+P25,systems/lifecycle/src/main.rs,32,workload,assert,assert!(self.workers.committed(p))
+P25,systems/lifecycle/src/main.rs,42,acceptance,assert,assert!(w.choose(|_| Some(old)).is_err())
+P25,systems/lifecycle/src/main.rs,53,acceptance,assert,assert!(w.reclaim(k).is_none());
+P25,systems/lifecycle/src/main.rs,59,workload,assert,assert!(w.reclaim(k) == Some(self.value));
+P25,systems/lifecycle/src/main.rs,61,acceptance,assert,assert!(w.reclaim(k).is_none());
+P25,systems/lifecycle/src/main.rs,71,workload,unreachable,unreachable!()
+P25,systems/lifecycle/src/main.rs,85,workload,assert,"assert!(invoke(16, i) == 0);"
+P25,systems/lifecycle/src/main.rs,86,workload,assert,"assert!(invoke(17, 0) == 0);"
+P25,systems/mixed/src/journal.rs,61,fixture,assert_eq,"assert_eq!(invoke(DONE, tag), 0);"
+P25,systems/mixed/src/journal.rs,66,fixture,assert,assert!(loan.push(v));
+P25,systems/mixed/src/journal.rs,68,fixture,assert_eq,"assert_eq!(invoke(SEALED, tag), tag);"
+P25,systems/mixed/src/journal.rs,77,fixture,assert_eq,"assert_eq!((v >= 80, v), (hot, value));"
+P25,systems/mixed/src/journal.rs,78,fixture,assert,"assert!(p.act(key, Some).is_none());"
+P25,systems/mixed/src/journal.rs,80,fixture,assert_eq,"assert_eq!(invoke(VALUE, v.into()), 0);"
+P25,systems/mixed/src/journal.rs,82,fixture,assert_eq,"assert_eq!(invoke(BEGIN, tag), 0);"
+P25,systems/mixed/src/journal.rs,83,fixture,assert,"assert!(owner.complete(r, invoke(TAG, 0)));"
+P25,systems/mixed/src/journal.rs,84,fixture,assert,assert!(!owner.confirm_stopped(r));
+P25,systems/mixed/src/journal.rs,87,fixture,assert,"assert!(p.act(key, |_| owner.issue(0, 0).ok()).is_none());"
+P25,systems/mixed/src/journal.rs,89,fixture,assert_eq,"assert_eq!(invoke(STOP, tag), tag);"
+P25,systems/mixed/src/journal.rs,90,fixture,assert,assert!(owner.confirm_stopped(r) && owner.notify(r));
+P25,systems/mixed/src/journal.rs,92,fixture,assert_eq,"assert_eq!(owner.commit(d, |bytes| bytes == &[v]).ok(), Some(true));"
+P25,systems/mixed/src/journal.rs,93,fixture,assert,"assert!(owner.ack(r, 0));"
+P25,systems/mixed/src/main.rs,63,fixture,assert,assert!(p.request().is_none() && p.cancel(old));
+P25,systems/mixed/src/main.rs,65,fixture,assert,"assert!(!p.response(old, sample(old)) && !p.response(a, 126) && p.response(a, sample(a)));"
+P25,systems/mixed/src/main.rs,68,fixture,assert,"assert!(!p.response(b, v));"
+P25,systems/mixed/src/main.rs,70,fixture,assert,"assert!(p.response(b, v) && p.prepare().is_none());"
+P25,systems/mixed/src/main.rs,76,fixture,assert_eq,"assert_eq!(p.act(first, |v| Some((v >= 80, v))), Some((true, 80)));"
+P25,systems/mixed/src/main.rs,78,fixture,assert_eq,"assert_eq!(p.act(second, |v| Some((v >= 80, v))), Some((false, 22)));"
+P25,systems/pipeline/src/main.rs,20,workload,unreachable,unreachable!()
+P25,systems/pipeline/src/main.rs,34,workload,assert,"assert!(invoke(16, 0) == 0);"
+P25,systems/pipeline/src/main.rs,35,workload,assert,"assert!(pipe.response(k, invoke(18, 0) as u8));"
+P25,systems/sampler/src/main.rs,29,workload,assert,"assert!(invoke(PAUSE, u32::MAX) == 0)"
+P25,systems/sampler/src/main.rs,33,acceptance,assert,"assert!(invoke(RUN, 0) == u32::MAX);"
+P25,systems/sampler/src/main.rs,36,workload,assert,assert!(a.push(0x55));
+P25,systems/sampler/src/main.rs,38,workload,assert,"assert!(invoke(STOP_TAG, 0) == first);"
+P25,systems/sampler/src/main.rs,44,workload,assert,"demo_sampler::sample(4095, |byte| assert!(b.push(byte)));"
+P25,systems/sampler/src/main.rs,46,workload,assert,"assert!(invoke(PAUSE, second) == 0);"
+P25,systems/sampler/src/main.rs,47,workload,assert,"assert!(invoke(STOP_TAG, 0) == second);"
+P25,systems/sampler/src/main.rs,63,acceptance,assert,"assert!(invoke(TAG, 0) == u32::MAX);"
+P25,systems/sampler/src/main.rs,64,workload,assert,"assert!(invoke(RUN, a.sequence()) == 0);"
+P25,systems/sampler/src/main.rs,65,workload,assert,"assert!(owner.cancel(a, CLIENT));"
+P25,systems/sampler/src/main.rs,67,acceptance,assert,"assert!(owner.issue(0, CLIENT).err() == Some(tt_modules::services::pool::Error::Busy));"
+P25,systems/sampler/src/main.rs,69,acceptance,assert,assert!(!owner.confirm_stopped(a));
+P25,systems/sampler/src/main.rs,70,workload,assert,"assert!(invoke(REQUEST_STOP, a.sequence()) == 0);"
+P25,systems/sampler/src/main.rs,71,workload,assert,assert!(owner.confirm_stopped(a));
+P25,systems/sampler/src/main.rs,75,workload,assert,"assert!(invoke(RUN, b.sequence()) == 0);"
+P25,systems/sampler/src/main.rs,77,acceptance,assert,"assert!(!owner.complete(a, a.sequence()) && !owner.complete(b, a.sequence()));"
+P25,systems/sampler/src/main.rs,79,acceptance,assert,"assert!(owner.notice().is_none() && PIPE.lend(0, b.sequence()).is_none());"
+P25,systems/sampler/src/main.rs,80,workload,assert,"assert!(owner.complete(b, invoke(REPLY, 0)));"
+P25,systems/sampler/src/main.rs,82,acceptance,assert,"assert!(!owner.cancel(b, CLIENT));"
+P25,systems/sampler/src/main.rs,84,acceptance,assert,"assert!(invoke(REQUEST_STOP, a.sequence()) == u32::MAX);"
+P25,systems/sampler/src/main.rs,86,acceptance,assert,assert!(!owner.confirm_stopped(b));
+P25,systems/sampler/src/main.rs,87,workload,assert,"assert!(invoke(REQUEST_STOP, b.sequence()) == 0);"
+P25,systems/sampler/src/main.rs,88,workload,assert,assert!(owner.confirm_stopped(b));
+P25,systems/sampler/src/main.rs,93,workload,assert,"demo_sampler::sample(0, |v| assert!(w.push(v)));"
+P25,systems/sampler/src/main.rs,95,workload,assert,"assert!(owner.complete(c, c.sequence()) && owner.confirm_stopped(c));"
+P25,systems/sampler/src/main.rs,96,workload,assert,assert!(owner.notify(c) && !owner.notify(b));
+P25,systems/sampler/src/main.rs,99,workload,assert,"assert!(owner.commit(d, |v| app.accept(v)).ok() == Some(true));"
+P25,systems/sampler/src/main.rs,100,workload,assert,"assert!(owner.ack(c, CLIENT));"
+P25,systems/sampler/src/main.rs,101,workload,assert,assert!(owner.notify(b));
+P25,systems/sampler/src/main.rs,103,acceptance,assert,assert!(!owner.notify(b));
+P25,systems/sampler/src/main.rs,109,workload,assert,assert!(owner.ack_pending(b));
+P25,systems/sampler/src/main.rs,111,acceptance,assert,"assert!(owner.claim(b, CLIENT).is_none());"
+P25,systems/sampler/src/main.rs,112,workload,assert,"assert!(owner.ack(b, CLIENT));"
+P25,systems/sampler/src/main.rs,114,acceptance,assert,"assert!(!owner.ack(b, CLIENT));"
+P25,systems/shared/alarm.rs,31,workload,assert,"assert!(invoke(POST, 0) == 0);"
+P25,systems/shared/alarm.rs,70,acceptance,assert,"assert!(invoke(TAKE, key) == 0);"
+P25,systems/shared/alarm.rs,75,workload,unreachable,unreachable!()
+P25,systems/shared/alarm.rs,78,workload,assert,"assert!(invoke(CONFIRM, 0) != 0);"
+P25,systems/shared/event_port.rs,13,workload,unreachable,unreachable!()
+P25,systems/shared/stages/tests/local.rs,31,test,assert,assert!(p.request().is_none() && p.cancel(old));
+P25,systems/shared/stages/tests/local.rs,33,test,assert,"assert!(!p.response(old, 5) && !p.response(a, 126));"
+P25,systems/shared/stages/tests/local.rs,34,test,assert,"assert!(p.response(a, 78) && !p.cancel(a));"
+P25,systems/shared/stages/tests/local.rs,36,test,assert,"assert!(!p.response(b, 123));"
+P25,systems/shared/stages/tests/local.rs,38,test,assert,"assert!(p.response(b, 123) && p.prepare().is_none());"
+P25,systems/shared/stages/tests/local.rs,39,test,assert,"assert!(p.act(key + 1, |_| -> Option<()> { panic!() }).is_none());"
+P25,systems/shared/stages/tests/local.rs,39,test,panic,"assert!(p.act(key + 1, |_| -> Option<()> { panic!() }).is_none());"
+P25,systems/shared/stages/tests/local.rs,40,test,assert,"assert!(p.act(key, |_| None::<()>).is_none());"
+P25,systems/shared/stages/tests/local.rs,41,test,assert_eq,"assert_eq!(p.act(key, |v| Some((v >= 80, v))), Some((true, 80)));"
+P25,systems/shared/stages/tests/local.rs,42,test,assert,"assert!(p.act(key, Some).is_none());"
+P25,systems/shared/stages/tests/local.rs,44,test,assert_eq,"assert_eq!(p.act(next, |v| Some((v >= 80, v))), Some((true, 125)));"
+P25,systems/shared/stages/tests/local.rs,55,test,assert_eq,"assert_eq!(c.begin(42), Err(42));"
+P25,systems/shared/stages/tests/local.rs,56,test,assert_eq,"assert_eq!(c.try_commit(a, |_| None::<u8>), None);"
+P25,systems/shared/stages/tests/local.rs,57,test,assert_eq,"assert_eq!(c.try_commit(a, |v| Some(*v)), Some(41));"
+P25,systems/shared/stages/tests/local.rs,59,test,assert,"assert!(c.try_commit(a, |_| Some(())).is_none());"
+P25,systems/shared/stages/tests/local.rs,60,test,assert_eq,"assert_eq!(c.try_commit(b, |v| Some(*v)), Some(42));"
+P25,systems/shared/stages/tests/local.rs,71,test,assert,"assert!(p.response(a, 78));"
+P25,systems/shared/stages/tests/local.rs,74,test,assert,assert!(v >= 80);
+P25,systems/shared/stages/tests/local.rs,76,test,assert,assert!(w.push(v));
+P25,systems/shared/stages/tests/local.rs,78,test,assert,"assert!(owner.complete(r, r.sequence()) && !owner.confirm_stopped(r));"
+P25,systems/shared/stages/tests/local.rs,80,test,assert,assert!(owner.confirm_stopped(r) && owner.notify(r));
+P25,systems/shared/stages/tests/local.rs,82,test,assert_eq,"assert_eq!(owner.commit(d, |frame| frame == &[80]).ok(), Some(true));"
+P25,systems/shared/stages/tests/local.rs,83,test,assert,"assert!(owner.ack(r, 0) && !owner.ack(r, 0));"
+P25,systems/shared/wire/tests/frame.rs,11,test,assert_eq,"assert_eq!(input.next(|| head.next()), None);"
+P25,systems/shared/wire/tests/frame.rs,12,test,assert_eq,"assert_eq!(input.next(|| tail.next()), Some((MOISTURE, 65)));"
+P25,systems/smoke/src/clock.rs,36,fixture,assert_eq,"assert_eq!(io.call(id, 0), u32::MAX);"
+P25,systems/smoke/src/clock.rs,69,fixture,unreachable,"_ => unreachable!(),"
+P25,systems/smoke/src/events.rs,11,fixture,unreachable,unreachable!()
+P25,systems/smoke/src/events.rs,16,fixture,assert_eq,"assert_eq!(tt_smoke::sample(core::hint::black_box(4095)), 3300);"
+P25,systems/smoke/src/events.rs,18,fixture,assert_eq,"assert_eq!(invoke(Op::Post as u8, 2), 0);"
+P25,systems/smoke/src/events.rs,19,fixture,assert_eq,"assert_eq!(core::hint::black_box(&guard), &[0x3c; 48]);"
+P25,systems/smoke/src/events.rs,26,fixture,assert_eq,"assert_eq!(invoke(Op::Post as u8, 1), 0);"
+P25,systems/smoke/src/events.rs,27,fixture,assert_eq,"assert_eq!(invoke(Op::Replace as u8, 1), 0);"
+P25,systems/smoke/src/events.rs,28,fixture,assert_eq,"assert_eq!(invoke(22, 0), u32::MAX);"
+P25,systems/smoke/src/events.rs,48,fixture,assert_eq,"assert_eq!(io.call(Op::Done as u8, 0), u32::MAX);"
+P25,systems/smoke/src/events.rs,49,fixture,assert_eq,"assert_eq!(io.call(Op::Post as u8, 1), 0);"
+P25,systems/smoke/src/lib.rs,22,test,assert_eq,"assert_eq!(run(42), Some(42));"
+P25,systems/smoke/src/lib.rs,23,test,assert_eq,"assert_eq!(invoke(&[42], &mut [0], |_, _| Some(2)), None);"
+P25,systems/smoke/src/main.rs,41,fixture,assert_eq,"assert_eq!(tt_smoke::check(&mut port, 0x1324_5600 | input), 0x2456_4213);"
+P25,systems/smoke/src/main.rs,43,fixture,assert_eq,"assert_eq!(io.call(17, 0), u32::MAX);"
+P25,systems/smoke/src/main.rs,45,fixture,assert_eq,"assert_eq!(tt_smoke::check(&mut port, 0xdead_beef), 0xadbe_efde);"
+P25,systems/smoke/src/main.rs,56,fixture,assert_eq,"assert_eq!(c.current, 0);"
+P25,systems/smoke/src/main.rs,57,fixture,assert,assert!(c.offset < DEFAULT);
+P25,systems/smoke/src/p7.rs,36,fixture,assert_eq,"assert_eq!(s.send(Create(id, 0)), Ok(Some(0)));"
+P25,systems/smoke/src/p7.rs,42,fixture,assert_eq,"assert_eq!(io.call(15, 0), u32::MAX);"
+P25,systems/smoke/src/p7.rs,43,fixture,assert_eq,"assert_eq!(io.call(NOTIFY, 3), u32::MAX);"
+P25,systems/smoke/src/p7.rs,44,fixture,assert_eq,"assert_eq!(io.call(WAIT, 256), u32::MAX);"
+P25,systems/smoke/src/p7.rs,58,fixture,assert_eq,"assert_eq!(tt_startup::invoke(255, 0), u32::MAX);"
+P25,systems/smoke/src/p7.rs,59,fixture,assert_eq,"assert_eq!(tt_startup::invoke(NOTIFY, 9), u32::MAX);"
+P25,systems/smoke/src/p7.rs,65,fixture,unreachable,unreachable!()
+P25,systems/smoke/src/p7.rs,69,fixture,unreachable,let Trap::Service(id) = t else { unreachable!() };
+P25,systems/smoke/src/p7.rs,70,fixture,assert_eq,"assert_eq!(self.0.scheduler().current(), Some(c.current));"
+P25,systems/smoke/src/p7.rs,81,fixture,assert_eq,"assert_eq!(self.0.scheduler().current(), Some(d.next));"
+P25,systems/smoke/src/recycle.rs,44,fixture,assert_eq,"assert_eq!(invoke(16, 0), 0);"
+P25,systems/smoke/src/recycle.rs,45,fixture,assert_eq,"assert_eq!(invoke(17, 0), generation);"
+P25,systems/smoke/src/recycle.rs,47,fixture,assert_eq,"assert_eq!(invoke(19, 0), 0);"
+P25,systems/smoke/src/recycle.rs,49,fixture,assert_eq,"assert_eq!(invoke(20, 0), generation);"
+P25,systems/smoke/src/recycle.rs,67,fixture,unreachable,"_ => unreachable!(),"
+P25,systems/smoke/src/recycle.rs,69,fixture,unreachable,unreachable!()
+P25,systems/smoke/src/recycle.rs,73,fixture,assert,assert!(self.workers.committed(proof))
+P25,systems/smoke/src/recycle.rs,76,fixture,unreachable,let Trap::Service(id) = t else { unreachable!() };
+P25,systems/smoke/src/recycle.rs,82,fixture,assert,assert!(w.publish(1).is_err());
+P25,systems/smoke/src/recycle.rs,89,fixture,assert,assert!(w.choose(|_| Some(old)).is_err() && w.reclaim(old).is_none());
+P25,systems/smoke/src/recycle.rs,95,fixture,assert,assert!(w.live(self.key.unwrap()));
+P25,systems/smoke/src/recycle.rs,96,fixture,assert_eq,"assert_eq!(*self.window.get_or_insert(c.window_start), c.window_start);"
+P25,systems/smoke/src/recycle.rs,103,fixture,assert,"assert!(!w.live(m) && w.reclaim(m).is_none() && w.reserve(1, 0).is_err());"
+P25,systems/smoke/src/recycle.rs,109,fixture,assert,assert!(w.reclaim(m).is_none());
+P25,systems/smoke/src/recycle.rs,113,fixture,unreachable,"_ => unreachable!(),"
+P25,systems/smoke/src/threads.rs,19,fixture,assert_eq,"assert_eq!(invoke(Op::Block as u8, 0), self.0 as u32)"
+P25,systems/smoke/src/threads.rs,24,fixture,unreachable,unreachable!()
+P25,systems/smoke/src/threads.rs,31,fixture,assert_eq,"assert_eq!(invoke(Op::ArmTick as u8, 0), 0);"
+P25,systems/smoke/src/threads.rs,36,fixture,assert_eq,"assert_eq!(core::hint::black_box(&guard), &[0xab; 48]);"
+P25,systems/smoke/src/threads.rs,38,fixture,assert_eq,"assert_eq!(invoke(Op::Wake as u8, 1), 1);"
+P25,systems/smoke/src/threads.rs,41,fixture,assert_eq,"assert_eq!(invoke(Op::Status as u8, 0), N as u32);"
+P25,systems/smoke/src/threads.rs,42,fixture,assert_eq,"assert_eq!(core::hint::black_box(&guard), &[0xab; 48]);"
+P25,systems/smoke/src/threads.rs,51,fixture,assert_eq,"assert_eq!(tt_smoke::sample(core::hint::black_box(4095)), 3300);"
+P25,systems/smoke/src/threads.rs,54,fixture,assert_eq,"assert_eq!(core::hint::black_box(&guard), &[0x5a; 48]);"
+P25,systems/smoke/src/threads.rs,59,fixture,assert_eq,"assert_eq!(invoke(Op::Status as u8, 0), p.0 as u32);"
+P25,systems/smoke/src/threads.rs,62,fixture,unreachable,unreachable!()
+P25,systems/smoke/src/threads.rs,121,fixture,assert_eq,"assert_eq!(self.scheduler.current(), Some(id));"
+P25,systems/smoke/src/threads.rs,132,fixture,assert,assert!(c.window_start == STARTS[id]);
+P25,systems/smoke/src/threads.rs,133,fixture,assert,assert!(c.offset < TASKS[id].stack);
+P25,systems/smoke/src/threads.rs,138,fixture,assert_eq,"assert_eq!(self.scheduler.send(Tick), Ok(Some(1)));"
