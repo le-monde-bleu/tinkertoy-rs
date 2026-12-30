@@ -109,5 +109,8 @@
 |P17/S1 局部所有权已验|Inline Stage 借用不能随结果逃逸。Closed Session 仅允许按本实例当前编号提交，拒收保留值，禁止覆盖和重复提交|[编译负例](../../experiments/p17/results/compile.json)、[重试与替换](../../systems/mixed/tests/local.rs)|假定本地值、无后台设备写入、拒收无副作用。会话编号非跨实例凭证|
 |P17/S2 串行采集已验|未决请求拒绝重叠，取消后旧响应不能入队，队满不清除当前标签。校准和日志各自维护状态|[宿主与 Full 回归](../../experiments/p17/results/host.txt)、[Miri](../../experiments/p17/results/miri.txt)|限单连接、不回绕编号和遵守失败不变约定的 FIFO。取消采集不代表日志停写|
 |P17/S3 日志归还已验|日志预留失败不提交控制。写者封存后管理者读取实际代次，归还前不复用。两次交付分别确认|[两端回执及裁剪](../../experiments/p17/results/machine.json)、[交接顺序](../../experiments/p17/README.md)|CPU 写者及内存日志。确认不等于持久化，未覆盖真实 DMA 或任意调度。替换归还入口重新核对 P16/S1–S2|
+|P18/S1 槽与请求身份|Lane 私有绑定同一物理槽的唯一接收端和归还记录，不能复制。管理者按槽、域和代次核对活动请求|[编译约束](../../experiments/p18/results/compile.json)、[banks、domains、cancellation](../../experiments/p18/client/checks.rs)。反接槽映射与放宽代次均被检出|授权顺序由可信组装者保证。换库重验 placement，换完整服务同时重验签发和验证。已绑定的槽不自动回收|
+|P18/S2 生产与归还|写入、封存、归还分别执行，普通完成不能释放活写者。丢失写权凭证保持隔离|[生产与储存替换](../../experiments/p18/results/runs.json)、[模型](../../experiments/p18/results/model.txt)、[Miri](../../experiments/p18/results/miri.txt)|默认模型不替外部服务背书。下游限固定单字节 CPU 写者，受信接线调用 seal/release。更换写者或发布路径重验 bytes、publication|
+|P18/S3 通知与提交|Full 持有占用位和阶段，队首匹配后才允许领取。拒收保留通知与值，提交后只确认一次|[依赖图](../../experiments/p18/ledger.json)、[两端回执](../../experiments/p18/results/boards.json)。漏写拒收与背压的关系会漏选失败用例|假设队首稳定、拒收无副作用。换通知、消费或集中服务重验 notice、acceptance、delivery。未知关系全量复核，测试结果不授予 Auto 资格|
 
 P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和声明逐项复核。尚未迁入的路径保持待验。

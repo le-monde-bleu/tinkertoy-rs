@@ -1,0 +1,110 @@
+{
+  "bindings": {
+    "producer": [
+      "single",
+      "stream",
+      [
+        "bytes"
+      ]
+    ],
+    "storage": [
+      "packed",
+      "banks",
+      [
+        "placement"
+      ]
+    ],
+    "queue": [
+      "direct",
+      "mailbox",
+      [
+        "notice"
+      ]
+    ],
+    "consumer": [
+      "plain",
+      "decode",
+      [
+        "acceptance"
+      ]
+    ],
+    "service": [
+      "owner",
+      "central",
+      [
+        "authority",
+        "publication",
+        "delivery"
+      ]
+    ]
+  },
+  "facts": {
+    "bytes": [
+      "S1.payload",
+      "S2.writer"
+    ],
+    "placement": [
+      "S1.slot",
+      "S1.payload",
+      "S2.writer"
+    ],
+    "notice": [
+      "S3.notice"
+    ],
+    "acceptance": [
+      "S3.commit"
+    ],
+    "authority": [
+      "S1.key"
+    ],
+    "publication": [
+      "S2.writer"
+    ],
+    "delivery": [
+      "S3.notice",
+      "S3.retry"
+    ]
+  },
+  "obligations": {
+    "S1.payload": [
+      "encoding",
+      "exactly_once",
+      "trace"
+    ],
+    "S1.slot": [
+      "banks",
+      "domains",
+      "publication"
+    ],
+    "S1.key": [
+      "domains",
+      "cancellation",
+      "trace"
+    ],
+    "S2.writer": [
+      "cancellation",
+      "publication",
+      "domains",
+      "pressure",
+      "exactly_once",
+      "trace"
+    ],
+    "S3.notice": [
+      "mailbox",
+      "pressure",
+      "exactly_once",
+      "trace"
+    ],
+    "S3.commit": [
+      "sink",
+      "pressure",
+      "exactly_once",
+      "trace"
+    ],
+    "S3.retry": [
+      "pressure",
+      "exactly_once",
+      "trace"
+    ]
+  }
+}

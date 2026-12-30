@@ -1,0 +1,30 @@
+[
+  [
+    "pass",
+    "fn f(p:&Channel<1,1>){let _=Full::<1,1>::from_lanes([p.bind().unwrap()]);}"
+  ],
+  [
+    "E0382",
+    "fn f(x:Lane<1>){let _=Full::<2,1>::from_lanes([x,x]);}"
+  ],
+  [
+    "E0451",
+    "fn f(x:Lane<1>){let _=Lane{..x};}"
+  ],
+  [
+    "E0382",
+    "fn f(x:Loan<1>){x.abort();x.abort();}"
+  ],
+  [
+    "E0599",
+    "fn f(x:Loan<1>){x.give();}"
+  ],
+  [
+    "E0423",
+    "fn f(x:Request){let _=Delivery(x);}"
+  ],
+  [
+    "E0277",
+    "fn f(){let _=Full::<1,1,2,Separate,u32>::attach(&Channel::new());}"
+  ]
+]

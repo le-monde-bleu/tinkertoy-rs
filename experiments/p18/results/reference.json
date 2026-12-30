@@ -1,0 +1,56 @@
+{
+  "tests": [
+    "banks",
+    "cancellation",
+    "domains",
+    "encoding",
+    "exactly_once",
+    "mailbox",
+    "pressure",
+    "publication",
+    "sink",
+    "trace"
+  ],
+  "dependency_build_ms": 1170.037,
+  "toolchain": "rustc 1.82.0 (f6e511eec 2024-10-15)\nbinary: rustc\ncommit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14\ncommit-date: 2024-10-15\nhost: x86_64-pc-windows-msvc\nrelease: 1.82.0\nLLVM version: 19.1.1\n",
+  "unknown_full": 3,
+  "mutations": {
+    "producer": [
+      "w.byte(byte)",
+      "w.byte(byte ^ 1)"
+    ],
+    "storage": [
+      "self.0.get(i)?",
+      "self.0.get(1-i)?"
+    ],
+    "queue": [
+      "let index = r.slot();",
+      "if r.slot()==1{return None} let index=r.slot();"
+    ],
+    "consumer": [
+      "ready && s.accept(value, true)",
+      "s.accept(value,true)"
+    ],
+    "service": [
+      "t.sequence() == k.2",
+      "t.sequence() >= k.2"
+    ]
+  },
+  "hashes": {
+    "ledger.json": "6680182dfb925502252454e99cb93b36ce61a412ee984b28db8240ad6d660a20",
+    "manual.json": "0518ae009c9128faba0ad21bbdfd573793f59c5f09015ac97661347b491e3b3b",
+    "banks.rs": "1fde6512bd477d98bb1b6c19420eff52fc95ce910975964c277ef5417f57a74a",
+    "binding.rs": "3c0dd3151c4bf845d091dce9d235549211c4bd585d9808e67311d5604ce89898",
+    "central.rs": "a9a2311d24d4669b80a1f2f356e52332272a553bebfd48faee5498f48f944eac",
+    "checks.rs": "da530b3f7c84d5e97d3337ac2f2e54f2438fa0c66588c78251a3e524029197dd",
+    "decode.rs": "af7bb94f1e09f463af12a6525663f6c8e6f9449ea1b60d5c2f75280760b90997",
+    "direct.rs": "9a3805acaaa31a1795bdc9727567cc408049540a1c6ac7f398e70c115a11af19",
+    "lib.rs": "29b21eb07f516df809784ca16dde9b142ed09c292f52ab955c04e44e902f3b0a",
+    "mailbox.rs": "a1c01678530dff45f40a67f786bf2421aa21424fc845712fcb34dfeedcafc8ec",
+    "owner.rs": "e5ea34ab8b4faedd84a2991bab41fdb67626300d9c6e842dc3493d53a2037d3f",
+    "packed.rs": "de0b647dc2219fe80fdad1be3d1b731dbac49e6b68bb26fd20282d8c92e2897d",
+    "plain.rs": "0a83436f9427f4531f569a94aba9a3959d35296d9877ef2c544a176355a77b49",
+    "single.rs": "11bbd18e704d78c61a4f0645b87fc471bdb0e7b55b3b03c616030969e84424d6",
+    "stream.rs": "02bc57e016b79e1e25426d74a43bfed0f0ebab0e95a190753084e5d8bec93695"
+  }
+}

@@ -231,7 +231,37 @@ pub enum Phase {
     Committed,
 }
 use Phase::*;
-struct Entry<'a, const N: usize> {
+/// A permanently paired receiver and return record. A lane cannot be cloned
+/// or rebound. The system must route grants to the same physical bank.
+pub struct Lane<'a, const N: usize, F: private::Record = Separate> {
+    rx: Receiver<'a, Cpu, N>,
+    signal: &'a F,
+}
+impl<const N: usize, F: private::Record> Channel<1, N, F> {
+    pub fn bind(&self) -> Option<Lane<'_, N, F>> {
+        Some(Lane {
+            rx: self.pool.attach(0)?,
+            signal: &self.signal[0],
+        })
+    }
+}
+
+/// Replace the occupied entry of a capacity-one queue. The owner keeps
+/// the occupancy bit, so even a faulty provider cannot reopen a held slot.
+pub trait Notices<'a>: Sized {
+    fn front(&self) -> Request<'a>;
+    fn offer(r: Request<'a>) -> Option<Self>;
+}
+impl<'a> Notices<'a> for Request<'a> {
+    fn front(&self) -> Request<'a> {
+        *self
+    }
+    fn offer(r: Request<'a>) -> Option<Self> {
+        Some(r)
+    }
+}
+struct Entry<'a, const N: usize, F> {
+    signal: &'a F,
     rx: Receiver<'a, Cpu, N>,
     endpoint: Endpoint<Request<'a>>,
     active: Option<(Request<'a>, Ticket<'a, Cpu, N>)>,
@@ -249,37 +279,44 @@ pub struct Full<
     const N: usize,
     const LIMIT: u32 = { u32::MAX },
     F: private::Record = Separate,
+    Q: Notices<'a> = Request<'a>,
 > {
-    channel: &'a Channel<S, N, F>,
-    slots: [Entry<'a, N>; S],
-    notice: Option<Request<'a>>,
+    slots: [Entry<'a, N, F>; S],
+    notice: Option<Q>,
 }
-impl<'a, const S: usize, const N: usize, const LIMIT: u32, F: private::Record>
-    Full<'a, S, N, LIMIT, F>
+impl<'a, const S: usize, const N: usize, const LIMIT: u32, F: private::Record, Q: Notices<'a>>
+    Full<'a, S, N, LIMIT, F, Q>
 {
     pub fn attach(channel: &'a Channel<S, N, F>) -> Option<Self> {
         // The private pool can only be attached here. Slot zero elects the sole owner.
         let mut first = Some(channel.pool.attach(0)?);
-        let slots = core::array::from_fn(|i| Entry {
+        Some(Self::from_lanes(core::array::from_fn(|i| Lane {
             rx: first
                 .take()
                 .unwrap_or_else(|| channel.pool.attach(i).unwrap()),
+            signal: &channel.signal[i],
+        })))
+    }
+    pub fn from_lanes(lanes: [Lane<'a, N, F>; S]) -> Self {
+        const { assert!(S > 0) }
+        let slots = lanes.map(|Lane { rx, signal }| Entry {
+            rx,
+            signal,
             endpoint: Endpoint::new(),
             active: None,
             phase: Free,
             value: [0; N],
         });
-        Some(Self {
-            channel,
+        Self {
             slots,
             notice: None,
-        })
+        }
     }
     pub fn phase(&self, slot: usize) -> Option<Phase> {
         Some(self.slots.get(slot)?.phase)
     }
     pub fn notice(&self) -> Option<Request<'a>> {
-        self.notice
+        self.notice.as_ref().map(Notices::front)
     }
     pub fn issue(&mut self, slot: usize, client: u8) -> Result<Request<'a>, Error> {
         let e = self.slots.get_mut(slot).ok_or(Error::Busy)?;
@@ -298,7 +335,7 @@ impl<'a, const S: usize, const N: usize, const LIMIT: u32, F: private::Record>
         e.phase = Writing;
         Ok(r)
     }
-    fn entry(&mut self, r: Request<'a>) -> Option<&mut Entry<'a, N>> {
+    fn entry(&mut self, r: Request<'a>) -> Option<&mut Entry<'a, N, F>> {
         let e = self.slots.get_mut(r.slot)?;
         (e.active?.0 == r).then_some(e)
     }
@@ -319,7 +356,7 @@ impl<'a, const S: usize, const N: usize, const LIMIT: u32, F: private::Record>
         if active != r {
             return None;
         }
-        Some(match self.channel.signal[r.slot].separate() {
+        Some(match self.slots[r.slot].signal.separate() {
             Some(cell) => cell.load(Acquire),
             None => match t.progress() {
                 Progress::Open => OPEN,
@@ -364,7 +401,7 @@ impl<'a, const S: usize, const N: usize, const LIMIT: u32, F: private::Record>
             ABORTED if e.phase == Cancelled => {}
             _ => return false,
         }
-        self.channel.signal[r.slot].set(OPEN);
+        e.signal.set(OPEN);
         if e.phase == Cancelled {
             e.active = None;
             e.phase = Free
@@ -374,19 +411,21 @@ impl<'a, const S: usize, const N: usize, const LIMIT: u32, F: private::Record>
         true
     }
     pub fn notify(&mut self, r: Request<'a>) -> bool {
-        if self.notice.is_some() {
+        if self.notice.is_some() || !self.entry(r).is_some_and(|e| e.phase == Pending) {
             return false;
         }
-        let Some(e) = self.entry(r) else { return false };
-        if e.phase != Pending {
+        let Some(next) = Q::offer(r) else {
+            return false;
+        };
+        if next.front() != r {
             return false;
         }
-        e.phase = Notified;
-        self.notice = Some(r);
+        self.notice = Some(next);
+        self.slots[r.slot].phase = Notified;
         true
     }
     pub fn claim(&mut self, r: Request<'a>, caller: u8) -> Option<Delivery<'a>> {
-        if caller != r.client || self.notice != Some(r) {
+        if caller != r.client || self.notice() != Some(r) {
             return None;
         }
         let e = self.entry(r)?;
@@ -403,7 +442,7 @@ impl<'a, const S: usize, const N: usize, const LIMIT: u32, F: private::Record>
         d: Delivery<'a>,
         accept: impl FnOnce(&[u8; N]) -> bool,
     ) -> Result<bool, Delivery<'a>> {
-        if self.notice != Some(d.0) {
+        if self.notice() != Some(d.0) {
             return Err(d);
         }
         let Some(e) = self.entry(d.0) else {

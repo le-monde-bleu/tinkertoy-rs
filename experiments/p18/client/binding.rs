@@ -1,0 +1,10 @@
+#[path = "plain.rs"]
+pub mod consumer;
+#[path = "single.rs"]
+pub mod producer;
+#[path = "direct.rs"]
+pub mod queue;
+#[path = "owner.rs"]
+pub mod service;
+#[path = "packed.rs"]
+pub mod storage;

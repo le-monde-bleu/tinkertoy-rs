@@ -1,0 +1,406 @@
+[
+  {
+    "binding": "producer",
+    "fault": false,
+    "build_ms": 947.562,
+    "full_ms": 229.774,
+    "failed": [],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "cancellation",
+      "domains",
+      "encoding",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "manual": [
+      "cancellation",
+      "domains",
+      "encoding",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "extra": [],
+    "omitted": [],
+    "facts": [
+      "bytes"
+    ],
+    "invariants": [
+      "S1.payload",
+      "S2.writer"
+    ],
+    "lib_ms": 602.629,
+    "changed": [
+      "binding.rs",
+      "stream.rs"
+    ],
+    "added_loc": 5
+  },
+  {
+    "binding": "producer",
+    "fault": true,
+    "build_ms": 936.16,
+    "full_ms": 227.391,
+    "failed": [
+      "encoding",
+      "exactly_once",
+      "trace"
+    ],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "cancellation",
+      "domains",
+      "encoding",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "manual": [
+      "cancellation",
+      "domains",
+      "encoding",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "extra": [],
+    "omitted": [],
+    "facts": [
+      "bytes"
+    ],
+    "invariants": [
+      "S1.payload",
+      "S2.writer"
+    ]
+  },
+  {
+    "binding": "storage",
+    "fault": false,
+    "build_ms": 876.951,
+    "full_ms": 246.088,
+    "failed": [],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "banks",
+      "cancellation",
+      "domains",
+      "encoding",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "manual": [
+      "banks",
+      "cancellation",
+      "domains",
+      "encoding",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "extra": [],
+    "omitted": [],
+    "facts": [
+      "placement"
+    ],
+    "invariants": [
+      "S1.payload",
+      "S1.slot",
+      "S2.writer"
+    ],
+    "lib_ms": 557.449,
+    "changed": [
+      "binding.rs",
+      "banks.rs"
+    ],
+    "added_loc": 13,
+    "selected_ms": 64.793
+  },
+  {
+    "binding": "storage",
+    "fault": true,
+    "build_ms": 1012.282,
+    "full_ms": 220.901,
+    "failed": [
+      "banks",
+      "cancellation",
+      "domains",
+      "encoding",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "banks",
+      "cancellation",
+      "domains",
+      "encoding",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "manual": [
+      "banks",
+      "cancellation",
+      "domains",
+      "encoding",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "extra": [],
+    "omitted": [],
+    "facts": [
+      "placement"
+    ],
+    "invariants": [
+      "S1.payload",
+      "S1.slot",
+      "S2.writer"
+    ]
+  },
+  {
+    "binding": "queue",
+    "fault": false,
+    "build_ms": 904.473,
+    "full_ms": 232.597,
+    "failed": [],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "exactly_once",
+      "mailbox",
+      "pressure",
+      "trace"
+    ],
+    "manual": [
+      "exactly_once",
+      "mailbox",
+      "pressure",
+      "trace"
+    ],
+    "extra": [],
+    "omitted": [],
+    "facts": [
+      "notice"
+    ],
+    "invariants": [
+      "S3.notice"
+    ],
+    "lib_ms": 594.394,
+    "changed": [
+      "binding.rs",
+      "mailbox.rs"
+    ],
+    "added_loc": 16
+  },
+  {
+    "binding": "queue",
+    "fault": true,
+    "build_ms": 979.868,
+    "full_ms": 230.662,
+    "failed": [
+      "mailbox",
+      "pressure",
+      "trace"
+    ],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "exactly_once",
+      "mailbox",
+      "pressure",
+      "trace"
+    ],
+    "manual": [
+      "exactly_once",
+      "mailbox",
+      "pressure",
+      "trace"
+    ],
+    "extra": [],
+    "omitted": [],
+    "facts": [
+      "notice"
+    ],
+    "invariants": [
+      "S3.notice"
+    ]
+  },
+  {
+    "binding": "consumer",
+    "fault": false,
+    "build_ms": 906.361,
+    "full_ms": 245.481,
+    "failed": [],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "exactly_once",
+      "pressure",
+      "sink",
+      "trace"
+    ],
+    "manual": [
+      "exactly_once",
+      "pressure",
+      "sink",
+      "trace"
+    ],
+    "extra": [],
+    "omitted": [],
+    "facts": [
+      "acceptance"
+    ],
+    "invariants": [
+      "S3.commit"
+    ],
+    "lib_ms": 630.819,
+    "changed": [
+      "binding.rs",
+      "decode.rs"
+    ],
+    "added_loc": 4,
+    "selected_ms": 51.742
+  },
+  {
+    "binding": "consumer",
+    "fault": true,
+    "build_ms": 950.426,
+    "full_ms": 228.845,
+    "failed": [
+      "pressure",
+      "sink",
+      "trace"
+    ],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "exactly_once",
+      "pressure",
+      "sink",
+      "trace"
+    ],
+    "manual": [
+      "exactly_once",
+      "pressure",
+      "sink",
+      "trace"
+    ],
+    "extra": [],
+    "omitted": [],
+    "facts": [
+      "acceptance"
+    ],
+    "invariants": [
+      "S3.commit"
+    ]
+  },
+  {
+    "binding": "service",
+    "fault": false,
+    "build_ms": 976.812,
+    "full_ms": 232.228,
+    "failed": [],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "cancellation",
+      "domains",
+      "exactly_once",
+      "mailbox",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "manual": [
+      "cancellation",
+      "domains",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "extra": [
+      "mailbox"
+    ],
+    "omitted": [],
+    "facts": [
+      "authority",
+      "delivery",
+      "publication"
+    ],
+    "invariants": [
+      "S1.key",
+      "S2.writer",
+      "S3.notice",
+      "S3.retry"
+    ],
+    "lib_ms": 538.336,
+    "changed": [
+      "binding.rs",
+      "central.rs"
+    ],
+    "added_loc": 154,
+    "selected_ms": 48.202
+  },
+  {
+    "binding": "service",
+    "fault": true,
+    "build_ms": 1000.519,
+    "full_ms": 228.921,
+    "failed": [
+      "cancellation"
+    ],
+    "missed": [],
+    "manual_missed": [],
+    "dependency": [
+      "cancellation",
+      "domains",
+      "exactly_once",
+      "mailbox",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "manual": [
+      "cancellation",
+      "domains",
+      "exactly_once",
+      "pressure",
+      "publication",
+      "trace"
+    ],
+    "extra": [
+      "mailbox"
+    ],
+    "omitted": [],
+    "facts": [
+      "authority",
+      "delivery",
+      "publication"
+    ],
+    "invariants": [
+      "S1.key",
+      "S2.writer",
+      "S3.notice",
+      "S3.retry"
+    ]
+  }
+]
