@@ -1,0 +1,546 @@
+{
+  "images": {
+    "original-monitor": {
+      "sha256": "7d4863f405267992a0825542b256bc38f1865ae6f38ab7015bfd14aa5bcb77bd",
+      "flash": 3269,
+      "static": 216,
+      "sections": {
+        ".text": [
+          0,
+          2464,
+          "SHT_PROGBITS"
+        ],
+        ".rodata": [
+          2464,
+          789,
+          "SHT_PROGBITS"
+        ],
+        ".init_array": [
+          3256,
+          8,
+          "SHT_INIT_ARRAY"
+        ],
+        ".fini_array": [
+          3264,
+          4,
+          "SHT_FINI_ARRAY"
+        ],
+        ".kernel.isr_table": [
+          536870912,
+          96,
+          "SHT_NOBITS"
+        ],
+        ".data": [
+          536871008,
+          4,
+          "SHT_PROGBITS"
+        ],
+        ".bss": [
+          536871012,
+          116,
+          "SHT_NOBITS"
+        ]
+      }
+    },
+    "original-actuator": {
+      "sha256": "46adf6ab446b92e5169fbe0c7fee11e7de0fe4ec3380b635d099609b87199b72",
+      "flash": 3056,
+      "static": 213,
+      "sections": {
+        ".text": [
+          0,
+          2260,
+          "SHT_PROGBITS"
+        ],
+        ".rodata": [
+          2260,
+          783,
+          "SHT_PROGBITS"
+        ],
+        ".init_array": [
+          3044,
+          8,
+          "SHT_INIT_ARRAY"
+        ],
+        ".fini_array": [
+          3052,
+          4,
+          "SHT_FINI_ARRAY"
+        ],
+        ".kernel.isr_table": [
+          536870912,
+          96,
+          "SHT_NOBITS"
+        ],
+        ".data": [
+          536871008,
+          1,
+          "SHT_PROGBITS"
+        ],
+        ".bss": [
+          536871012,
+          116,
+          "SHT_NOBITS"
+        ]
+      }
+    },
+    "original-gateway": {
+      "sha256": "49d8f4577e848052f4244d861cb19300b7f7e76f6485193c1ca16feb003a31ea",
+      "flash": 4272,
+      "static": 268,
+      "sections": {
+        ".text": [
+          0,
+          3728,
+          "SHT_PROGBITS"
+        ],
+        ".rodata": [
+          3728,
+          532,
+          "SHT_PROGBITS"
+        ],
+        ".init_array": [
+          4260,
+          8,
+          "SHT_INIT_ARRAY"
+        ],
+        ".fini_array": [
+          4268,
+          4,
+          "SHT_FINI_ARRAY"
+        ],
+        ".kernel.isr_table": [
+          536870912,
+          96,
+          "SHT_NOBITS"
+        ],
+        ".bss": [
+          536871008,
+          172,
+          "SHT_NOBITS"
+        ]
+      }
+    },
+    "p9-gateway": {
+      "sha256": "7c2177e31d7792bb1f51992495d5d1c9999f9274b7b76ef28ce6a8715c862b3f",
+      "flash": 3896,
+      "static": 232,
+      "sections": {
+        ".vectors": [
+          0,
+          92,
+          "SHT_PROGBITS"
+        ],
+        ".text": [
+          92,
+          3804,
+          "SHT_PROGBITS"
+        ],
+        ".data": [
+          536870912,
+          0,
+          "SHT_PROGBITS"
+        ],
+        ".bss": [
+          536870912,
+          232,
+          "SHT_NOBITS"
+        ],
+        ".stacks": [
+          536871144,
+          4160,
+          "SHT_NOBITS"
+        ]
+      }
+    },
+    "cpp-gateway": {
+      "sha256": "9d22eb11778ed379767b29610c09cd60295feb83ce11c90af0f1f8898e02a53e",
+      "flash": 4264,
+      "static": 268,
+      "sections": {
+        ".text": [
+          0,
+          3720,
+          "SHT_PROGBITS"
+        ],
+        ".rodata": [
+          3720,
+          532,
+          "SHT_PROGBITS"
+        ],
+        ".init_array": [
+          4252,
+          8,
+          "SHT_INIT_ARRAY"
+        ],
+        ".fini_array": [
+          4260,
+          4,
+          "SHT_FINI_ARRAY"
+        ],
+        ".kernel.isr_table": [
+          536870912,
+          96,
+          "SHT_NOBITS"
+        ],
+        ".bss": [
+          536871008,
+          172,
+          "SHT_NOBITS"
+        ]
+      }
+    },
+    "p9-actuator": {
+      "sha256": "4729855bdfb2fafcb6c05baab33df073097bb344f70184a3dfb44dfe7634187b",
+      "flash": 2074,
+      "static": 64,
+      "sections": {
+        ".vectors": [
+          0,
+          92,
+          "SHT_PROGBITS"
+        ],
+        ".text": [
+          92,
+          1982,
+          "SHT_PROGBITS"
+        ],
+        ".data": [
+          536870912,
+          0,
+          "SHT_PROGBITS"
+        ],
+        ".bss": [
+          536870912,
+          64,
+          "SHT_NOBITS"
+        ],
+        ".stacks": [
+          536870976,
+          1040,
+          "SHT_NOBITS"
+        ]
+      }
+    },
+    "cpp-actuator": {
+      "sha256": "b6f60e183a36ee7bd57a3b93fb6899bb197c161a74b63ffda65b5c2df3f88cc6",
+      "flash": 3056,
+      "static": 225,
+      "sections": {
+        ".text": [
+          0,
+          2260,
+          "SHT_PROGBITS"
+        ],
+        ".rodata": [
+          2260,
+          783,
+          "SHT_PROGBITS"
+        ],
+        ".init_array": [
+          3044,
+          8,
+          "SHT_INIT_ARRAY"
+        ],
+        ".fini_array": [
+          3052,
+          4,
+          "SHT_FINI_ARRAY"
+        ],
+        ".kernel.isr_table": [
+          536870912,
+          96,
+          "SHT_NOBITS"
+        ],
+        ".data": [
+          536871008,
+          1,
+          "SHT_PROGBITS"
+        ],
+        ".bss": [
+          536871012,
+          128,
+          "SHT_NOBITS"
+        ]
+      }
+    },
+    "p9-monitor": {
+      "sha256": "146fcd7119f588d1774e3c0f153695f269250177c299bcfe15f49a69b033dd49",
+      "flash": 2194,
+      "static": 80,
+      "sections": {
+        ".vectors": [
+          0,
+          92,
+          "SHT_PROGBITS"
+        ],
+        ".text": [
+          92,
+          2102,
+          "SHT_PROGBITS"
+        ],
+        ".data": [
+          536870912,
+          0,
+          "SHT_PROGBITS"
+        ],
+        ".bss": [
+          536870912,
+          80,
+          "SHT_NOBITS"
+        ],
+        ".stacks": [
+          536870992,
+          1040,
+          "SHT_NOBITS"
+        ]
+      }
+    },
+    "cpp-monitor": {
+      "sha256": "c5de1806e2763f19e2331837c1ace180157b4379c747d426cb90e912b6f25dad",
+      "flash": 3265,
+      "static": 228,
+      "sections": {
+        ".text": [
+          0,
+          2460,
+          "SHT_PROGBITS"
+        ],
+        ".rodata": [
+          2460,
+          789,
+          "SHT_PROGBITS"
+        ],
+        ".init_array": [
+          3252,
+          8,
+          "SHT_INIT_ARRAY"
+        ],
+        ".fini_array": [
+          3260,
+          4,
+          "SHT_FINI_ARRAY"
+        ],
+        ".kernel.isr_table": [
+          536870912,
+          96,
+          "SHT_NOBITS"
+        ],
+        ".data": [
+          536871008,
+          4,
+          "SHT_PROGBITS"
+        ],
+        ".bss": [
+          536871012,
+          128,
+          "SHT_NOBITS"
+        ]
+      }
+    }
+  },
+  "counts": {
+    "cpp": {
+      "files": 92,
+      "code": 10791,
+      "inputs": {
+        "Architecture/ARM/Context.hpp": "9666c16173a9ade83bc3513af99f6e8ae08054ad03a630baec24a371e70ca18b",
+        "Architecture/ARM/KernelPanic.cpp": "4448e1c24d1ead1e9f088324656103893f562d8c4ae5dcd84c072982c2f7335d",
+        "Architecture/ARM/Syscall.cpp": "4c8686ef34948c40738ba8c5ee71f2de31f7889d75a38f125874440e3a059c0f",
+        "Architecture/ARM/Syscall.hpp": "9e6ac72527548e61f903cd4e55f425d7499f06790f1f7bf9fa7dd01cce23247d",
+        "Architecture/ARM/v7-M/InterruptVectorTable.cpp": "30935874e3835586b5d9b38a01a1406a7db057b2059ace8064f509ed4c68b58e",
+        "Architecture/ARM/v7-M/InterruptVectorTable.hpp": "87ac63cc2e4daf3fdde573362864bc9d02f15b2c4dcdf25ca9e8b033ecc9e9c1",
+        "Architecture/x86/Context.hpp": "c68c6307c3a3394c8c01933b7593a9a2154d3800d55e421f2a381d652385452d",
+        "Architecture/x86/GateDescriptor.c": "054ab9e0fa0b2b0a5c6bf2fd72016bece297dedab8d099b44dd2b1b3362019c2",
+        "Architecture/x86/GateDescriptor.h": "07e1ba3a1f1572b9df50a6ffc77b72aa5e4d92ab53849c8f5093b620cbdfe4df",
+        "Architecture/x86/GlobalDescriptorTable.c": "64a0ad91d259e34d120c44634020042e5bceedc12c4545fcc71fefe096f3007d",
+        "Architecture/x86/GlobalDescriptorTable.h": "de8d5d8b8482be5e5dba320c59ea26c550488b42a984f8312ca0b66f1887b446",
+        "Architecture/x86/IOPort.h": "f3076a8fe4f7f30b1feb493a88c11ec73cc5ea075f259baf35c8512a5c783db5",
+        "Architecture/x86/InterruptDescriptorTable.c": "c6e20b3fecafcdd8735067a25b42c62079180617aa4a3d1ef0afc65fbf90d015",
+        "Architecture/x86/InterruptDescriptorTable.h": "2ee01724e26045be127f72128513cd9a968464262f971e8db987c77170bdbe34",
+        "Architecture/x86/SegmentDescriptor.c": "bb1d4c22871e1a8c68b26311a38e6d8cf4630e6fa65f482f943995551de72001",
+        "Architecture/x86/SegmentDescriptor.h": "b2b2d637b565cfbfb4bc406c74d8206bdfa5ea5a68922ffffcdd0ab5e2b6b7cb",
+        "Architecture/x86/Syscall.cpp": "207aa2da749b3522af2413281cdb4b5b23aeea534e310d317b55532741de9363",
+        "Architecture/x86/Syscall.hpp": "42a6e2306c3a2701dacc806492956882015470b9e1e6dad31502905be669c5cc",
+        "Architecture/x86/i386.c": "1c789a75a5b75f3cdcf451487ede35ae7f309370f73761e10ec2b37fca1c66f7",
+        "Architecture/x86/i386.h": "225deaedc61586cc33a7fea9da645681035c769683fb35f182719163d7022ba6",
+        "Execution/Sources/Execution/Common/ContextSwitcher.hpp": "4513cea66f219687151f91662ab307886ff9539bf99eea9c522d09ce697b5d65",
+        "Execution/Sources/Execution/Common/Dispatcher.hpp": "bd2a0c8330fbc1f192375a7638cad76258808b17ecae8e0b0d79dbfd07d18d7a",
+        "Execution/Sources/Execution/Common/ExecutionContext.hpp": "7079717d45cfd3a4b7e59591b2da7299bd7c1c36816b281d5f841fc05f712f4c",
+        "Execution/Sources/Execution/Common/KernelServiceRoutines.hpp": "4a3b15b0c450f739354df64f5f04fb99370655ba5d472721f663baa313523b92",
+        "Execution/Sources/Execution/Common/TaskConstraints.hpp": "a3e67c9e85dea42b479cf371a4b2df1b65e1e124e014c317fc7f354f03f5ce9e",
+        "Execution/Sources/Execution/Common/TaskControlBlockComponents.hpp": "14a27a5142ae7018df01ada0d8053227494ef603d2022ffa9823f5ab9d4e892a",
+        "Execution/Sources/Execution/Execution.cpp": "62deea8519b9f91f954f4afd6d3160413db826d9b422ddd4468150636ea858e3",
+        "Execution/Sources/Execution/Execution.hpp": "33ca063ba793d8601429c91d86a8bc04f73db354be5680eeed83c79b45f362c0",
+        "Execution/Sources/Execution/SimpleEventDriven/EventHandlerTrampoline.hpp": "8dabf4685ef026779fe98bec88db06a98fdd7f588db47075083c8c6ad3ab7a2d",
+        "Execution/Sources/Execution/SimpleEventDriven/KernelServiceRoutines.hpp": "b8aaa75a384efc503f58e8c32c78100c7c1d8a21b9e805f12d6dc689d6f9d44b",
+        "Execution/Sources/Execution/SimpleEventDriven/Syscall.hpp": "94a210051d72221bbcd0d859b28e62bce3cc3e2d78ccab22ffceb516082b6218",
+        "Execution/Sources/Execution/SimpleThreadBased/KernelServiceRoutines.hpp": "55f21ae52e04dae45dca449540f117b29561a72dcd8558e924fb1de2bbe9fccb",
+        "Execution/Sources/Execution/SimpleThreadBased/Syscall.hpp": "10daaf79d0fb12c32ad571a8fee2757c2683e77818f9d2831bfcdf400daf1028",
+        "MemoryAllocator/Sources/MemoryAllocator/BinaryBuddyAllocator.hpp": "a94a924a1db27556b9035a25648cf5ec7cefe974322e8d4902c2b55e709348e7",
+        "MemoryAllocator/Sources/MemoryAllocator/FastFixedSizeResourceAllocator.hpp": "ecb3c297a743ed0c0cf2326d6c5f5da3f9e116c416c30b560ef438620b735b7a",
+        "MemoryAllocator/Sources/MemoryAllocator/FixedSizeResourceAllocator.hpp": "751cbe49dc47a386471ce18ad37dac4a35cb5125b5f72fae395165e0328bc463",
+        "MemoryAllocator/Sources/MemoryAllocator/FreeListAllocator.hpp": "f918a5db2d9b80125f2faa0442d8f56366f8f171eef7b9494524f9ab2ce39f74",
+        "MemoryAllocator/Sources/MemoryAllocator/MemoryAligners.hpp": "ff802883fd36825f455110abeff7859f284ea8f361edc41587bcd0cc101fa070",
+        "MemoryAllocator/Sources/MemoryAllocator/MemoryAllocator.cpp": "5513db09d6c99675bf070f5fbee8492865eb6c518df54345a79a84abfd1d714c",
+        "MemoryAllocator/Sources/MemoryAllocator/MemoryAllocator.hpp": "1a3ea7fac54adee3d70bc3cd4701cddfbf26cb3fb79e2239ddd457ff110aeb95",
+        "Runtime/ARM/crti.c": "9b49bcc9a9d5616a661927914fc491da76d7cd8709de49fb30b393248ba9f85b",
+        "Runtime/ARM/crtn.c": "bad3b696b6e4db95ea05f7d89ae0fbb99d49207c2bde739fe5e691db531608cd",
+        "Runtime/x86/crti.s": "3141cd384c68e6325026c7ea1697544350c351d40f3391299c5c4452ca2b0195",
+        "Runtime/x86/crtn.s": "78538d118eeefcf9504c522777cac52276b3e3b93627b9a1a8356950c4d15d3e",
+        "Scheduler/Sources/Scheduler/Constraint/Prioritizable.hpp": "c931d6ecc4ee2d169949dda172bb1c017d82e66e599636a353d32af9d5e1267b",
+        "Scheduler/Sources/Scheduler/Constraint/Quantizable.hpp": "03aa2cf08143ee8dc44ebde52c78a757ae7416985b3c27120a5e1b516fc7ce1b",
+        "Scheduler/Sources/Scheduler/Constraint/QuantumSpecifier.hpp": "42bf342199fbcd7cee073ff0a5e63556aa990c76f466b24422d0fc8633e9c759",
+        "Scheduler/Sources/Scheduler/Constraint/Schedulable.hpp": "a53afa1ebeccc52d6fb28fcf272b844fa268a659632e1babdb20f36f9a4bef08",
+        "Scheduler/Sources/Scheduler/EventHandler/TaskBlockedHandler.hpp": "38fe712517e273eb7e9bd0ddc420e0fa6e346cc06ad843c0b2cd5e4c2f8566a7",
+        "Scheduler/Sources/Scheduler/EventHandler/TaskCreationHandler.hpp": "564418597a9af4ba52d2c040b898f957bfc7c5a2b2184b643a5db03d4cd9cc3a",
+        "Scheduler/Sources/Scheduler/EventHandler/TaskKilledHandler.hpp": "dc7c1e3ef0d0b6c9227f898e3f1645110b26c6509761ec5093b62a570f948340",
+        "Scheduler/Sources/Scheduler/EventHandler/TaskPriorityChangedHandler.hpp": "a0e585fd0505323bb45c911adfe229ccefffb2954d4b364acf1389b391e15db2",
+        "Scheduler/Sources/Scheduler/EventHandler/TaskQuantumUsedUpHandler.hpp": "eb509475658360805057c62c963e83827fc837a43e0fa35b99d3a39714b8099f",
+        "Scheduler/Sources/Scheduler/EventHandler/TaskSelfPriorityChangedHandler.hpp": "a21c6bc293dd39b43bdb1cdb0acce8c7944ccab50b6e60ffe28e132e07c933b8",
+        "Scheduler/Sources/Scheduler/EventHandler/TaskTerminationHandler.hpp": "d40cc9876afb127f715412d541415e31ac9b1e9fdcaa4a4bfe3ca281e1938b66",
+        "Scheduler/Sources/Scheduler/EventHandler/TaskUnblockedHandler.hpp": "6fc930559bfcc0bd666a3a18fd9e7c197b6e44aaacbd4cf8d7030817bb043e64",
+        "Scheduler/Sources/Scheduler/EventHandler/TaskYieldingHandler.hpp": "90deaf9fcf58851e720ef3f92869fa5744911d671013af7830ae61edfb270a90",
+        "Scheduler/Sources/Scheduler/EventHandler/TimerInterruptHandler.hpp": "4c94c764d5f1d61ec2deb2da3e00c51f194067869bcfe83995a8910b67eaeccb",
+        "Scheduler/Sources/Scheduler/Misc/Traits.hpp": "164625243c31aa0b0dae474cdd80a55ffb1c08bbcda3c0a06ceefa228b696c83",
+        "Scheduler/Sources/Scheduler/Misc/Utils.hpp": "cae70448269863cdd5bd49756587d134302a9dccf9b441e808e9a7c690256efd",
+        "Scheduler/Sources/Scheduler/Policy/FIFO.hpp": "8f5ed64ec91be517e1c9bb48de8d9f5438ad17da9f190c9ea00b74a0d3f7805e",
+        "Scheduler/Sources/Scheduler/Policy/Policy.hpp": "9f61f666cf805f2a4946d64efe7de95d07776651ffa9982a7a119c078c9b1b57",
+        "Scheduler/Sources/Scheduler/Policy/PolicyExtension.hpp": "3d47f427bdbe0906cb5e251be6f2848305b4b00d61d4e6c93e1e7da1b570500e",
+        "Scheduler/Sources/Scheduler/Policy/PolicyMaker.hpp": "c4536fa0f74e9f0dca564ff66f96a47bcf06a737909520eb4872c374e04f623d",
+        "Scheduler/Sources/Scheduler/Policy/PrioritizedMultiQueue.hpp": "c6faf8bcf469ac4b31a9be14267cbf755d3ec4e70146df1c44016fce0fc50f03",
+        "Scheduler/Sources/Scheduler/Policy/PrioritizedSingleQueue.hpp": "c74d51677aeaa96cb50f5166e8b05ca4fc2a5f7593fcccaf416c16398b64b1fa",
+        "Scheduler/Sources/Scheduler/Scheduler.cpp": "7f5de7ae7e765e9365dba579cf8f655606dd3953c925fa79ca30f449df718419",
+        "Scheduler/Sources/Scheduler/Scheduler.hpp": "e488bc98df33023ac459a1e22900cea49589d3c3cb7f5b16c1f43c64d450e1fe",
+        "TinkerLibrary/TinkerLibrary/BitMasks.hpp": "2d0f6f8bf50298fa49fc35712a6dcbda9f8acc72067a0c555c7430eacaee5c3e",
+        "TinkerLibrary/TinkerLibrary/BitOptions.hpp": "b75afa7921e6239f508fa995311f749a8d191f1babb8663b5a316c83fe72d7ed",
+        "TinkerLibrary/TinkerLibrary/ByteSwapper.hpp": "71c4bc09f0ba1de81a6fd251e173f1a7ce1a587293488705bb61e290d6c7e3bc",
+        "TinkerLibrary/TinkerLibrary/BytesPrinter.hpp": "5729da37f3dbf47a6f27e043bbbbb84790edab7eb79eba80abcf06dce56fc7a8",
+        "TinkerLibrary/TinkerLibrary/C++Support.cpp": "d650555241c0fdac2eed510f3918c0649cd7d9e6af1bc492d56a56c59827c155",
+        "TinkerLibrary/TinkerLibrary/ClosedRange.hpp": "bf4dd5826be54dbbff1b5f2fb04ca15b3e48664d0ca4b136fb4438d12ee1fb5d",
+        "TinkerLibrary/TinkerLibrary/Comparable.hpp": "967460b9bec0b1b870ca75f55682a47e222d884a73da64acd100f96f8f6c3fe6",
+        "TinkerLibrary/TinkerLibrary/Debug.hpp": "db03a01222c730660d014e4f24d18f19a88e14c9fb124c16a5b6f2a75657492f",
+        "TinkerLibrary/TinkerLibrary/Decrementable.hpp": "d6dd07d3776acc3ee9d957a9f3b8f66671caf0fb82b889d49b8840b106d2569b",
+        "TinkerLibrary/TinkerLibrary/Equatable.hpp": "86234c3e68f48d53dd5f5f57136d73c838ffa7131e19d4dfde2b92f25fc266f6",
+        "TinkerLibrary/TinkerLibrary/Experiments.hpp": "abff9fe5f48c61c3938b994f75010b255720c2aa48bc99f46274b1139a49eb47",
+        "TinkerLibrary/TinkerLibrary/Hashable.hpp": "6c80945042f31f208c6c0ba86bedd2bec91a0cbc8a2d05f6e71d629bf50e5cd9",
+        "TinkerLibrary/TinkerLibrary/Incrementable.hpp": "f90757e4626b56ca9e8ab3193238f6f930277175660f9fe4e7da11b825112aa1",
+        "TinkerLibrary/TinkerLibrary/LinkedList.hpp": "ec53fb6e2e76af2b7ae28eb4360367ff3b652e4576c645485156fc255989dcad",
+        "TinkerLibrary/TinkerLibrary/Listable.hpp": "f59e8e090b207d83183248621a792ce69462e197be4e447201edac558cc469d7",
+        "TinkerLibrary/TinkerLibrary/Memory.c": "11ecf54160c00eb7e0f838c9bfbfe60d3ebe2475cb4b621499038a06c3e979d8",
+        "TinkerLibrary/TinkerLibrary/Memory.h": "50b99e6396209ff724c4713a0b1b97661b9aed9a85b16ffbbe83b48aeb4d2986",
+        "TinkerLibrary/TinkerLibrary/Print.c": "d973bfb35a276e4e21e73ac0cbe8735fb252b1f5aa62324bad6a4a30198f9f58",
+        "TinkerLibrary/TinkerLibrary/Print.h": "9555c8fee555503a05528269968de4de642073a065332b51b3ff7ac5c0dc8556",
+        "TinkerLibrary/TinkerLibrary/SignificantBit.hpp": "004693227d2921530e6a2c0e1d69c1fbe125e755d63242bdce3fc5d9b0ae2fa5",
+        "TinkerLibrary/TinkerLibrary/StaticBitVector.hpp": "f18c546fcfa903fcf793557560c8d47ac6a8098dc2cd8825135a72c6f6efb708",
+        "TinkerLibrary/TinkerLibrary/TestSuite.hpp": "e2730c429138c059c3988f08e1fb5aaa163d5d758c0a89167770c2e4ac031dd2",
+        "TinkerLibrary/TinkerLibrary/Types.hpp": "30a9f49e4d49a84b2a77ce8806f86ded617880f31af3f2c462c42dc7addf9f41",
+        "TinkerLibrary/TinkerLibrary/doctest.h": "041dced3b82ed2d6c920977fcba16e8b9e49daaa200c81ba0ccec529a4f1fd5d"
+      }
+    },
+    "cpp_nodes": {
+      "files": 46,
+      "code": 2301,
+      "inputs": {
+        "Kernel-Actuator/Sources/Bootloader.cpp": "12bfd0993dd031f10a0cbe0db6edb1dce2384c80a6a3d876b48ca95d866edf1c",
+        "Kernel-Actuator/Sources/EventControlBlock.hpp": "4b55ecec22c0ed0718c616890563c164a84546765885838dfbeb2ade4eea2331",
+        "Kernel-Actuator/Sources/EventController.hpp": "4013e7e296b90a54ec8d359a59bb8b0660f649aa9a95fee7b2ca856d48a527be",
+        "Kernel-Actuator/Sources/EventDispatcher.hpp": "abd73a1043f2c4129b23955c3b62668c9db3f268b411124b93ae3c02bc4b331e",
+        "Kernel-Actuator/Sources/EventHandlerSwitcher.hpp": "3a247db32522f703b119d1dd298a1b9a62ecacd2a463eaba8f7c7d097636d92e",
+        "Kernel-Actuator/Sources/EventHandlerTrampolineContextBuilder.hpp": "e499115542291ee7d5b85192eb6d398eb237b6e73ca27305b722d2e79abd40a8",
+        "Kernel-Actuator/Sources/EventScheduler.hpp": "15bd2019c84f638258a4ad46d3a306884b2f783bb70970abb7ecab1d1e01a5e8",
+        "Kernel-Actuator/Sources/Main.cpp": "57a8b19ff413e13e5f8f7d617a79e3b9d3334b1b9a739cfbf1e4d817b3f3f02d",
+        "Kernel-Actuator/Sources/Message.hpp": "71dd50ba9e7dab70bcc2d4e3de5f6880344df4f7cece5a5e609f4f68700754da",
+        "Kernel-Actuator/Sources/Syscall.cpp": "9a30f5b1d6a4d2efba88742476a9158bb55479efb6bfb36de4e478256bed5d23",
+        "Kernel-Actuator/Sources/Syscall.hpp": "1a631ef3e0d1b091c04647f92f12c52115204ffc8da981ea45a8a4933b2861fa",
+        "Kernel-Actuator/Sources/UART/Console.cpp": "c2cfd73cf9ca9842920c06461ec8bf6be16a7259c9525a7664b3304d64e986ac",
+        "Kernel-Actuator/Sources/UART/PL011.hpp": "ce67495f930dea502258866f8e9cd675d474beb6ca7555f140ee3833ceddd920",
+        "Kernel-Actuator/Sources/User.cpp": "3a552c5e201a766ebde09475a9b6926199331b103c6ccbf55530b2b1e006465f",
+        "Kernel-Actuator/Sources/User.hpp": "71b97e3f7a9e8571902d538ad52b80fc0e24b859d89d6116905261ae4589b1a0",
+        "Kernel-Gateway/Sources/Bootloader.cpp": "12bfd0993dd031f10a0cbe0db6edb1dce2384c80a6a3d876b48ca95d866edf1c",
+        "Kernel-Gateway/Sources/CoAP.hpp": "c2d3fb3dfbd138c91a1c780a4ab57f42bb22510180f36c22b90eba4c1d53190a",
+        "Kernel-Gateway/Sources/Main.cpp": "3c12045e6781f0644cc69a352b0aa4f3e5250adbfd4b1541983a940f91a503b3",
+        "Kernel-Gateway/Sources/Message.hpp": "3d860663548f7e2d691d1d21d7064d72e7a52ef8f211e74802b8b7a618efd166",
+        "Kernel-Gateway/Sources/Syscall.cpp": "44acfe65907fbd36674bc1fa7cedd9bdc1b1465eb0c84d96973500b6654c35aa",
+        "Kernel-Gateway/Sources/Syscall.hpp": "d6395630fd2d4abc8171851d13b4bfe3f795d68c2f3cfb81b78d53feb9dfd434",
+        "Kernel-Gateway/Sources/ThreadControlBlock.hpp": "75c84ae7735a0e71839caadf6e371f0cd0c7bb609fd4ef640cdeff7e7b037a4a",
+        "Kernel-Gateway/Sources/ThreadController.hpp": "ded9233829dcfc7475f59dec93e027fff709ebe50ecd8d6742d4c6dddf1b935e",
+        "Kernel-Gateway/Sources/ThreadDispatcher.hpp": "1e95162568906595027dd55c5c679c5e6e69e248f741daa045854678ff8f25d9",
+        "Kernel-Gateway/Sources/ThreadExecutionFrameBuilder.hpp": "2c3fc5f3b7674ddd78d17c5c65c6423b24779cd55595867d855bea75aee1a019",
+        "Kernel-Gateway/Sources/ThreadScheduler.hpp": "95d0e3c5ffa282c34aa3213a82adab103fca1bf30dd079cc1f8323f83359615a",
+        "Kernel-Gateway/Sources/ThreadSwitcher.hpp": "b61a3c288f66da9b3ede00f21425814ee35d2a91a81cc64fd10e28c0364e3cc3",
+        "Kernel-Gateway/Sources/UART/Console.cpp": "c2cfd73cf9ca9842920c06461ec8bf6be16a7259c9525a7664b3304d64e986ac",
+        "Kernel-Gateway/Sources/UART/PL011.hpp": "ce67495f930dea502258866f8e9cd675d474beb6ca7555f140ee3833ceddd920",
+        "Kernel-Gateway/Sources/User.cpp": "d9067d29b7d6952e0aa4ee5667f8e6356c5992f10058d5c5e89caa74bb300e50",
+        "Kernel-Gateway/Sources/User.hpp": "31154cbf9fbd51aaf634fb6193c8cdee854886749d351bb5c5fbdd8e2f428c8b",
+        "Kernel-Moisture/Sources/Bootloader.cpp": "12bfd0993dd031f10a0cbe0db6edb1dce2384c80a6a3d876b48ca95d866edf1c",
+        "Kernel-Moisture/Sources/EventControlBlock.hpp": "6d1d301ef537d55d22870f650f93dc658ed7e4975830cdfa2f5b4f8803db5a75",
+        "Kernel-Moisture/Sources/EventController.hpp": "4013e7e296b90a54ec8d359a59bb8b0660f649aa9a95fee7b2ca856d48a527be",
+        "Kernel-Moisture/Sources/EventDispatcher.hpp": "fdee7846410d9758bf2afb022973ceaa9bb56bb6cabee0fc502a0f1d87e841ee",
+        "Kernel-Moisture/Sources/EventHandlerSwitcher.hpp": "ecea6ad010941a6c15f25afb4173561a5bc190f761a30ede069a8123686fcc61",
+        "Kernel-Moisture/Sources/EventHandlerTrampolineContextBuilder.hpp": "89d1fcb191522aeed3a5fd926345f4b81657b77bd59fe12d0e4e0019fe666f93",
+        "Kernel-Moisture/Sources/EventScheduler.hpp": "fea20075dbe83cea655a57a782fa7fa1b9b9f31aa32776caaee9b6fbb54ce7b4",
+        "Kernel-Moisture/Sources/Main.cpp": "d02d677118c3de1c3172ab61f4b887bf880a10c3efff40c65c80a3446a87cf4f",
+        "Kernel-Moisture/Sources/Message.hpp": "71dd50ba9e7dab70bcc2d4e3de5f6880344df4f7cece5a5e609f4f68700754da",
+        "Kernel-Moisture/Sources/Syscall.cpp": "75f8b0d8b881622ce7ad015f58095806d069569f80a290306c16880625b7b134",
+        "Kernel-Moisture/Sources/Syscall.hpp": "31ccdb224f0b140e18a5e57a14f1e1d56386b5e4aa123dbdeedea4e2dd792b06",
+        "Kernel-Moisture/Sources/UART/Console.cpp": "c2cfd73cf9ca9842920c06461ec8bf6be16a7259c9525a7664b3304d64e986ac",
+        "Kernel-Moisture/Sources/UART/PL011.hpp": "ce67495f930dea502258866f8e9cd675d474beb6ca7555f140ee3833ceddd920",
+        "Kernel-Moisture/Sources/User.cpp": "05170e1580390c78b82374510aa35be233bdbb25575f4612865e2ea7eb7147b6",
+        "Kernel-Moisture/Sources/User.hpp": "49b4bcec6f1ff9a9450ae5f650ff939a7c6cf2123fb22580d449579c457bdff8"
+      }
+    },
+    "core": {
+      "files": 25,
+      "code": 3143,
+      "inputs": {
+        "composition/src/lib.rs": "3d5d2d1d916cbb9548bed11656c31816a687ec3f5ffa07bbb4f496810d6b7087",
+        "composition/src/machine.rs": "4e207bc6dcad36d6930e974ebd7f9e7108f7de04d7b136eae0c4ee7a4f970f91",
+        "foundation/arm/mod.rs": "0e5c004715d796121b0c84568002736dfb95e3b40a325dc74b4997847279744d",
+        "foundation/arm/switch.s": "b1fec7cc7d913f1fa95c3ec8a9f0bc363b6e3bbcfb94b3a4eff9aadf631b18c0",
+        "foundation/common/lib.rs": "fc239048b9a76ee69c496bf0380b7628b61ae8751984fd0501862c5d2dd4744a",
+        "foundation/common/port.rs": "98c87159b12e9d5459453ffc4581eef79000a2feb8aaf7a7317e4ed1c502ef1a",
+        "foundation/ia32/boot.s": "2d03de0d0cb4e9cf4ac15111bb92d926de52a7e200ed2019c41eea2154df2f25",
+        "foundation/ia32/mod.rs": "5509aebd04e5025e3c6157881f3c94e71a4fd749f27cc61af14c999320bc1e2e",
+        "foundation/ia32/pc.rs": "d9b1c0b348b5b0c9dbffa0d3d3d718af695f377a1d29f1dbc293678e82a1c035",
+        "foundation/link.rs": "7580419c663eb9100c0022fd2cb8d332d87023e85c985bacd4934c85db02454c",
+        "modules/src/dispatcher.rs": "f16e21353092b65282904c65d052470c04ca979d83f5cdcbccd26a3edd328634",
+        "modules/src/execution.rs": "866d5c2e8bb9d0903d4aff26d13b4ebdb895c3b4af47f90416942ff4390f15c1",
+        "modules/src/lib.rs": "3090809acfe78d5f752e68d1551a76c23b2aadb88c55da72f30f20da3adc319f",
+        "modules/src/memory/heap.rs": "fe5843ec47381f68c4d21fde6a4fac9e09666d9220014b5ef310d130c1c802ad",
+        "modules/src/memory/mod.rs": "d0591940bfd0f69ccfe97f33abbccfb4220e262a5bda0f7cfe17061ac38d720e",
+        "modules/src/scheduler/assembly.rs": "bbcfdd6b7166237acdda1d48811fd1f01a6d724eea41534668606899887641a3",
+        "modules/src/scheduler/mod.rs": "18d8523759e0191e89195d60a83447e6c89ad7d70e1a0ef386ae1b188c8564ac",
+        "modules/src/services/mod.rs": "8ccc6c3a8b937df2dee98acd35f581df225a2f7d310c56e7ccdf50f987b3862f",
+        "modules/src/services/notification.rs": "ee20d598af245f92b01089c5d0c5292cefaa69d2b75cc9349b51c0e775d92cab",
+        "modules/src/services/task.rs": "0192a3442d356dbbb2831dfeaa3ad2d4af45fab12efb142276c6faf60b54be4c",
+        "modules/src/services/typed.rs": "2441c317507623d27f5331a640cd1d7aa3b765a7c0ad4b70b12000e69052d95d",
+        "modules/src/syscall.rs": "e71f3112950124464f514d49b57d39c4cfc5dcbdfc823d7ea4deccbb312c3c49",
+        "modules/src/task/controller.rs": "f5753b60b626999416cccc231c8690d6164165bb45e1a31058846c82eb9dc253",
+        "modules/src/task/mod.rs": "8711d564a7e751405995c378c43fdd0df249bcb599365a8b69de05089dc9778a",
+        "modules/src/task/with.rs": "f1fd36da925865af43585c5c565782cbffe6fc7d5d42206c4450851eb6c7b329"
+      }
+    },
+    "wiring": {
+      "files": 6,
+      "code": 417,
+      "inputs": {
+        "systems/irrigation/src/actuator.rs": "85ba99234370a2ce48c8bfd78ce86f240519e50c6b7fab4467fc4a963056e0d8",
+        "systems/irrigation/src/event_port.rs": "65b4b6034213df4d757857d9a1080b3c0ca4f742d7a5320d393248f27e72eb73",
+        "systems/irrigation/src/gateway.rs": "453e57c502d3dc6b3fa4ecc0d55d794e23adde54f8acd2fc5a78fe4e5757018e",
+        "systems/irrigation/src/lib.rs": "644afc0f98ccaa79484bf9c43bce91257b29ca05b93079f7981e7474888cffed",
+        "systems/irrigation/src/monitor.rs": "2defccff69ddcd7347c9966100bae342edd653268e8d0c731735fc03ce9e9612",
+        "systems/irrigation/src/protocol.rs": "0b4ec36efa7bad7496cd3bebe3b531971f0520e1461b6601ad7a01dd49b4086c"
+      }
+    },
+    "apps": {
+      "files": 3,
+      "code": 136,
+      "inputs": {
+        "apps/actuator/src/lib.rs": "775f9ec89be89ecda1bdbbfd6c5c9524d3a0d079b432ea7318dd13ccd96085cf",
+        "apps/gateway/src/lib.rs": "8ab89c3e54da889bf0bd4817ca56749246ef91921eba511d2e678c5de64605f3",
+        "apps/monitor/src/lib.rs": "cc5f6f283ed86b8d21bdea89a77dc9c20389a9a6d166d548fea59feaef63bda6"
+      }
+    }
+  }
+}

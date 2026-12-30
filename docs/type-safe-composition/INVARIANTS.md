@@ -87,6 +87,8 @@
 |J27 P10.15 已查|表分派简写沿用原保留号与未知号拒绝，caller 由 Gateway 从 Context 读取，合法载荷可含全一值。空钩子仅用于未选注入器的路径|[全部服务号与两类载荷](../../modules/tests/dispatcher.rs)、[主机记录](../../experiments/p1015/results/host.txt)、两端 Linked 替换与裁剪标记|接口自身不认证 caller。改用自定义映射器、钩子、调度策略或传输方式时重查来源及阻塞唤醒顺序|
 |J28 P10.16 已查|Routed 将 Tick、Receive 与服务分开。保留号不进入解码，解码失败返回当前任务和错误值。调用者来自机器 Context，排队成功只恢复当前任务|[分派测试](../../composition/tests/machine.rs)、[交叉替换和裁剪](../../experiments/p1016/README.md)|不自动认证服务权限。更换 Key、Policy、事件投递或机器 ABI 后重查调用者、返回值及进入处理器的时机|
 |J29 P10.16 已查|FrameReceiver 要求 N 非零，暂缺时保留半帧，整帧同步借用，拒绝后从下一帧继续，成功后不预读|[接收测试](../../modules/tests/frames.rs)、[零长编译负例与两端记录](../../experiments/p1016/README.md)|依赖输入保持定长对齐。无丢字节重同步、持续坏帧处理时限、DMA 或异步取消保证。更换输入源或帧边界需重验|
+|J30 P10.16 冻结复验|两目标默认组装不引入底座，显式 machine 路径单向依赖底座。所测上层展开无 unsafe 等命中，6 个 Rust 应用镜像未发现所查分配符号|[依赖及裁剪](../../experiments/final/results/probe.json)、[符号](../../experiments/final/results/symbols.json)、[LCS](../../experiments/final/results/lcs-after.json)、[入口拒编](../../experiments/final/results/entry.txt)|限所测特性和工具链，单凭符号不能证明任意配方零分配。底座接口、汇编、链接或宏变动需重查|
+|J31 P10.16 冻结复验|指定分片与事件序列下完成接收、唤醒及返回，替换就绪队列不改变所测 FIFO 回执。六份 ARM SP 轨迹分别绑定 ELF，分开核算独立峰值、联合峰值与预算|[轨迹及回执回放](../../experiments/final/verify.py)、[队列替换](../../experiments/final/results/swap.json)、[Miri](../../experiments/final/results/miri.txt)|未证明任意输入的栈上界、无饥饿或异步缓冲安全。更换入口、任务数、栈、协议或编译选项需重测。S1–S3 状态不变|
 |S1 P12/P13 待验|资源所有者唯一签发，身份、域、槽及代次匹配|凭证不可复制、构造私有。动态核验旧代次、跨域及重复签发，不能复用则拒绝|单次签发及重复、异域负例。修改设备、入口、重导出或身份表示失效|
 |S2 P14/P15 待验|控制器和底座确认最后现场访问，设备和缓冲池确认最后写入|退出或取消不足以证明可回收。没有静止或停写确认则保持占用|正常归还、迟到写、旧栈恢复及重复释放。更换控制器、分配器、后端或设备协议失效|
 |S3 P14–P18 待验|就绪队列与服务所有者保护已接纳任务和未交付值|唯一成员与一次提交，失败保留原值或回滚。更换提供者缺证明时恢复 Full 或拒绝|正常提交、队满、重复通知和错误候选。改变队列、路由、控制器或存储失效|

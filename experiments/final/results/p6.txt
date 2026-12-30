@@ -1,0 +1,32 @@
+{
+  "rustc": "rustc 1.82.0 (f6e511eec 2024-10-15)",
+  "bytes": [
+    "Fixed<32>",
+    "Fast<32>",
+    "FreeList<2>",
+    "Buddy<1>",
+    "Allocator<Fixed<32>,Exact>",
+    "Block<'static,Fixed<32>>"
+  ],
+  "negative": {
+    "forged": "E0451",
+    "twice": "E0382",
+    "owner": "E0505"
+  },
+  "thumbv7m-none-eabi": [
+    8,
+    8,
+    24,
+    12,
+    12,
+    12
+  ],
+  "i686-unknown-linux-gnu": [
+    8,
+    8,
+    24,
+    12,
+    12,
+    12
+  ]
+}
