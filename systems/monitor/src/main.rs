@@ -5,7 +5,7 @@
 mod event_port;
 use demo_monitor::{SensorPort, Watch};
 use event_port::*;
-use tt_composition::machine::{activation, Routes};
+use tt_composition::machine::{activation, finish_event, Routes};
 use tt_modules::execution::{Events, Registry as Handlers};
 use tt_startup::{Action, Context};
 use tt_wire::*;
@@ -65,14 +65,8 @@ impl Routes for Driver {
         Action::Run(0, 0)
     }
     fn tick(&mut self, _: usize) -> Action {
-        self.ticks += 1;
-        if self.ticks == if cfg!(target_arch = "arm") { 5000 } else { 10 } {
-            self.ticks = 0;
-            if self.events.current() == 0 {
-                return activation(0, self.events.post(1));
-            }
-        }
-        Action::Run(0, 0)
+        const PERIOD: u16 = if cfg!(target_arch = "arm") { 5000 } else { 10 };
+        activation(0, self.events.periodic::<PERIOD>(&mut self.ticks, 1))
     }
     fn service(&mut self, _: Context, op: Op, v: u32) -> Action {
         use Op::*;
@@ -87,7 +81,7 @@ impl Routes for Driver {
             Post if active == 1 && matches!(v, 2 | 3) => {
                 activation(0, self.events.post(v as usize))
             }
-            Done if active != 0 => Action::Return(self.events.complete().unwrap()),
+            Done if active != 0 => finish_event(self.events.complete(), || None),
             Level if active == 1 => Action::Run(0, self.level),
             Bind | Post | Done | Level => Action::Run(0, u32::MAX),
         }

@@ -1,9 +1,9 @@
 #![forbid(unsafe_code)]
-use tt_gateway::Readers;
+use tt_gateway::readers;
 
 #[test]
 fn readers_are_fifo_and_do_not_consume_unowned_bytes() {
-    let mut r = Readers::default();
+    let mut r = readers::<[u8; 32]>();
     r.start();
     for id in 1..=3 {
         assert_eq!(r.current(), id);
@@ -51,7 +51,7 @@ fn gateway_formats_and_rejects() {
 #[test]
 fn gateway_admits_once_and_keeps_partial_frames_private() {
     for cut in 0..32 {
-        let mut r = Readers::default();
+        let mut r = readers::<[u8; 32]>();
         assert_eq!(r.current(), 0);
         r.drain(|| panic!("no owner before START"));
         r.start();

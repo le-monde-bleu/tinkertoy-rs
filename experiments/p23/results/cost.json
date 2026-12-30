@@ -1,0 +1,192 @@
+{
+  "base": "2c21c037f215369eeb0142276b185beb8dc5597b",
+  "edit_columns": [
+    "shared",
+    "retained",
+    "added",
+    "removed"
+  ],
+  "before": {
+    "inputs": {
+      "systems/shared/event_port.rs": "135f8ef9910b2672adfeba692314f597bd35a33e3fb6f8c73394df3812738cf8",
+      "systems/shared/wire/src/lib.rs": "e4ba2d1abde756b585812136f9acac9b2d49e8f7f7230e81b440a96fe0337858",
+      "systems/monitor/src/main.rs": "86e71cefad742e342bcc12cddb9265332487cbee21d0ba86edfd485dc75d5500",
+      "systems/actuator/src/main.rs": "f92622e3f58a63f34bb236608daaaaf065b46419abb2702df1ab6c2180cca2c4",
+      "apps/actuator/src/lib.rs": "775f9ec89be89ecda1bdbbfd6c5c9524d3a0d079b432ea7318dd13ccd96085cf",
+      "systems/gateway/src/main.rs": "6219c1de293cf8c72f6f269488081d79f27fefdf72254a1b7dc9cfa7e3ea6629",
+      "systems/gateway/src/lib.rs": "1558c8ac1703f3417251d1f60bc3c74d217e7ced8f55c681663e02424c35047f",
+      "systems/gateway/src/controller.rs": "9848ebe4a674ac37a62f81ff2f9ff4031f2ebd892c86d15ff3aef25fb92f2415"
+    },
+    "independent": {
+      "monitor": 65,
+      "actuator": 70,
+      "gateway": 160,
+      "batch": 124,
+      "word": 129
+    },
+    "edits": {
+      "monitor->actuator": [
+        19,
+        16,
+        35,
+        30
+      ],
+      "monitor->batch": [
+        0,
+        2,
+        122,
+        63
+      ],
+      "monitor->word": [
+        0,
+        2,
+        127,
+        63
+      ],
+      "monitor->gateway": [
+        0,
+        2,
+        158,
+        63
+      ],
+      "word->batch": [
+        0,
+        106,
+        18,
+        23
+      ],
+      "word->gateway": [
+        0,
+        129,
+        31,
+        0
+      ]
+    },
+    "entry": {
+      "loc": 691,
+      "body": 539,
+      "decisions": 46,
+      "aliases": 20,
+      "functions": 44
+    },
+    "systems": {
+      "loc": 1107,
+      "body": 839,
+      "decisions": 77,
+      "aliases": 29,
+      "functions": 89
+    },
+    "framework": {
+      "loc": 4193,
+      "body": 3165,
+      "decisions": 232,
+      "aliases": 28,
+      "functions": 393
+    },
+    "combined": {
+      "loc": 5300,
+      "body": 4004,
+      "decisions": 309,
+      "aliases": 57,
+      "functions": 482
+    },
+    "foundation": {
+      "loc": 1052,
+      "body": 867,
+      "decisions": 48,
+      "aliases": 5,
+      "functions": 70
+    }
+  },
+  "after": {
+    "inputs": {
+      "systems/shared/event_port.rs": "135f8ef9910b2672adfeba692314f597bd35a33e3fb6f8c73394df3812738cf8",
+      "systems/shared/wire/src/lib.rs": "e4ba2d1abde756b585812136f9acac9b2d49e8f7f7230e81b440a96fe0337858",
+      "systems/monitor/src/main.rs": "e6840a4c3dc2fce07b6c1852fca8f6e669c5103f526e623193e174e7b128b94d",
+      "systems/actuator/src/main.rs": "08e43916f11c636cf6187ee59629f72db5e70e2fa8d45bb7d72aa80de8b59b2d",
+      "apps/actuator/src/lib.rs": "775f9ec89be89ecda1bdbbfd6c5c9524d3a0d079b432ea7318dd13ccd96085cf",
+      "systems/gateway/src/main.rs": "c341db13f19cd90a9dbc1327f759376e23bb19fa00608b097cd2df04303f1d3c",
+      "systems/gateway/src/lib.rs": "6007a2435689c0935289bfa0dbc2b382bdcd9403085eca95db7c8b6d4dcec1c8"
+    },
+    "independent": {
+      "monitor": 61,
+      "actuator": 66,
+      "gateway": 65,
+      "batch": 53,
+      "word": 52
+    },
+    "edits": {
+      "monitor->actuator": [
+        19,
+        16,
+        31,
+        26
+      ],
+      "monitor->batch": [
+        0,
+        2,
+        51,
+        59
+      ],
+      "monitor->word": [
+        0,
+        2,
+        50,
+        59
+      ],
+      "monitor->gateway": [
+        0,
+        2,
+        63,
+        59
+      ],
+      "word->batch": [
+        0,
+        48,
+        5,
+        4
+      ],
+      "word->gateway": [
+        0,
+        52,
+        13,
+        0
+      ]
+    },
+    "entry": {
+      "loc": 645,
+      "body": 507,
+      "decisions": 37,
+      "aliases": 20,
+      "functions": 39
+    },
+    "systems": {
+      "loc": 955,
+      "body": 733,
+      "decisions": 61,
+      "aliases": 30,
+      "functions": 70
+    },
+    "framework": {
+      "loc": 4402,
+      "body": 3316,
+      "decisions": 248,
+      "aliases": 28,
+      "functions": 416
+    },
+    "combined": {
+      "loc": 5357,
+      "body": 4049,
+      "decisions": 309,
+      "aliases": 58,
+      "functions": 486
+    },
+    "foundation": {
+      "loc": 1052,
+      "body": 867,
+      "decisions": 48,
+      "aliases": 5,
+      "functions": 70
+    }
+  }
+}

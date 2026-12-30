@@ -14,7 +14,7 @@ static POOL: Pool<Driver, { SLOTS - 1 }, 32> = Pool::new();
 #[cfg(any(not(feature = "batch"), feature = "batch-copy"))]
 use tt_modules::services::invoke as process;
 use tt_modules::{
-    dispatcher::{Binding, Decision, Recipe, Request, Routine, Table},
+    dispatcher::{Binding, Recipe, Routine, Table},
     syscall::{Call, Client},
 };
 use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
@@ -27,12 +27,15 @@ const WORD: u8 = 18;
 
 impl Recipe<Routine<Readers>> for Driver {
     const TABLE: Table<Routine<Readers>> = Table::new(&[
-        Binding::route(START, start),
-        Binding::route(RECEIVE, block),
-        #[cfg(not(feature = "batch"))]
-        Binding::route(WORD, word),
+        Binding::route(START, Readers::start_service),
         #[cfg(feature = "batch")]
-        Binding::route(BIND, caller_slot),
+        Binding::route(RECEIVE, |tasks, r| tasks.grant_service(r, &POOL)),
+        #[cfg(not(feature = "batch"))]
+        Binding::route(RECEIVE, Readers::block_service),
+        #[cfg(not(feature = "batch"))]
+        Binding::route(WORD, Readers::word_service),
+        #[cfg(feature = "batch")]
+        Binding::route(BIND, Readers::slot_service),
     ]);
 }
 struct Driver {
@@ -47,7 +50,7 @@ impl Startup<SLOTS> for Driver {
     type State = Self;
     fn boot() -> Self {
         Self {
-            tasks: Readers::default(),
+            tasks: tt_gateway::readers(),
         }
     }
     fn main(_: Device) -> ! {
@@ -58,40 +61,6 @@ impl Startup<SLOTS> for Driver {
         }
     }
     const WORKER: Option<tt_startup::Handler> = Some(worker);
-}
-fn start(tasks: &mut Readers, r: Request) -> Decision {
-    if r.caller != 0 || r.value != 0 {
-        return r.deny();
-    }
-    tasks.start();
-    r.resume(tasks.current(), 0)
-}
-#[cfg(feature = "batch")]
-fn caller_slot(_: &mut Readers, r: Request) -> Decision {
-    if r.value != 0 || r.caller == 0 {
-        return r.deny();
-    }
-    r.resume(r.caller, (r.caller - 1) as u32)
-}
-#[cfg(feature = "batch")]
-fn block(tasks: &mut Readers, r: Request) -> Decision {
-    let Some(w) = r.caller.checked_sub(1).and_then(|i| POOL.grant(i, r.value)) else {
-        return r.deny();
-    };
-    tasks.wait_for(Some(w));
-    r.resume(tasks.current(), 0)
-}
-#[cfg(not(feature = "batch"))]
-fn block(tasks: &mut Readers, r: Request) -> Decision {
-    if r.caller == 0 || r.value != 0 {
-        return r.deny();
-    }
-    tasks.block();
-    r.resume(tasks.current(), 0)
-}
-#[cfg(not(feature = "batch"))]
-fn word(tasks: &mut Readers, r: Request) -> Decision {
-    r.resume(r.caller, tasks.word(r.caller, r.value).unwrap_or(u32::MAX))
 }
 #[cfg(not(feature = "batch"))]
 fn receive(port: &mut (impl Call<RECEIVE> + Call<WORD>), input: &mut [u8; 32]) {
@@ -139,20 +108,16 @@ extern "C" fn worker() -> ! {
 }
 impl Policy for Driver {
     fn handle(&mut self, c: Context, t: Trap, arg: u32) -> Action {
-        let id = c.current;
-        assert!(id == self.tasks.current());
-        match t {
-            Trap::Service(number) => {
-                let d = Self::TABLE.dispatch_to(&mut self.tasks, id, number, arg);
-                if d.result != 0 || number != START && number != RECEIVE {
-                    return Action::Run(d.next, d.result);
-                }
-            }
-            Trap::Receive => {}
-            _ => return Action::Run(id, u32::MAX),
-        }
-        self.tasks.drain(c.read);
-        Action::Run(self.tasks.current(), 0)
+        assert!(c.current == self.tasks.current());
+        tt_composition::machine::dispatch_rx(
+            &mut self.tasks,
+            &Self::TABLE,
+            c,
+            t,
+            arg,
+            |id| matches!(id, START | RECEIVE),
+            Readers::pump,
+        )
     }
 }
 tt_startup::install!(crate::Driver);

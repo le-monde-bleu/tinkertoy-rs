@@ -10,9 +10,10 @@ batch = []
 # Batch borrows the published slot by default. Opt into an owned frame
 # to release the slot before parsing.
 batch-copy = ["batch"]
-boot = ["dep:tt-startup"]
+boot = ["dep:tt-startup", "tt-composition/machine"]
 
 [dependencies]
+tt-composition = { path = "../../composition", optional = true }
 tt-modules = { path = "../../modules" }
 tt-startup = { path = "../../foundation", optional = true }
 demo-gateway = { path = "../../apps/gateway" }

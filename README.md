@@ -1,6 +1,8 @@
 # Tinkertoy-RS
 
-## research/type-safe-composition · P1–P22
+## research/type-safe-composition · P1–P23
+
+[P23 通用请求、分派与事件服务](experiments/p23/README.md) 提供三节点的构造成本、两平台资源和替换记录。[请求控制器](modules/src/services/requests.rs) 通过 [Gateway 配方](systems/gateway/src/lib.rs) 选择，原来的 `Readers::default()` 改用 `tt_gateway::readers()`。
 
 单核、`no_std`、静态资源的 Rust 内核构件组装框架。根目录的 [Cargo 工作区](Cargo.toml) 定义 23 个包。产品构建使用 Rust 类型、构件接线和 Cargo 特性，无需 Python 或旧 SDK。
 
@@ -46,12 +48,12 @@ cargo build --release --frozen -p tt-gateway --features boot,batch --target i686
 |[experiments/rtos](experiments/rtos)|FreeRTOS、Zephyr 对照移植输入，由 [compare/build.py](experiments/compare/build.py) 复制到临时构建目录并适配|
 |[experiments/host/contract-check](experiments/host/contract-check)|历史契约证据表与审查记录，不含旧检查器|
 
-从仓库根目录执行以下命令可离线复核冻结数据。P22 审计会重新生成其 summary.json。完整构建和模拟器运行所需依赖见各阶段说明。
+从仓库根目录执行以下命令可离线复核冻结数据。P22 的 audit.py 依赖当时的源码布局，请在 c6d4740e 上运行。完整构建和模拟器运行所需依赖见各阶段说明。
 
 ```sh
 python -B experiments/compare/verify.py
 python -B experiments/final/verify.py
-python -B experiments/p22/audit.py
+python -B experiments/p23/verify.py
 ```
 
 IA-32 辅助脚本优先读取本地 `target/ia32` 的 v86 和 BIOS，未安装 v86 时使用同级工作树的 `../tinkertoy-rs-open/target/ia32`。传入 ELF 路径可直接运行指定镜像。共享工具链与历史测试输出不属于 Cargo 编译缓存。旧版报告和原始数据仍在 `docs/`、`results/`，根目录 TRACKING.md 为历史记录。

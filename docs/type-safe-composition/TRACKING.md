@@ -634,7 +634,7 @@ P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入�
 ## P22　八个独立系统组装工程
 
 - [工程与实验报告](../../experiments/p22/README.md) 以 P21 整理后的 85fa0f2d 为基线。将三个组装包拆为八个同名系统目录，各自拥有 Cargo 清单和 src/main.rs。保留 Rust 原生组装和 install!，未增加运行时注册或另一套启动入口。框架、应用、底座及链接脚本无变更。
-- [Gateway 入口](../../systems/gateway/src/main.rs) 先列出接收、服务表和启动配置。[调度配方](../../systems/gateway/src/lib.rs) 与 [接收控制器](../../systems/gateway/src/controller.rs) 分离，使宿主测试直接构造与实机相同的类型。Gateway 依赖从三个应用库减至一个，也无需引入 tt-composition。
+- [Gateway 入口](../../systems/gateway/src/main.rs) 先列出接收、服务表和启动配置。[调度配方](../../systems/gateway/src/lib.rs) 与 [接收控制器](https://github.com/le-monde-bleu/tinkertoy-rs/blob/2c21c037f215369eeb0142276b185beb8dc5597b/systems/gateway/src/controller.rs) 分离，使宿主测试直接构造与实机相同的类型。Gateway 依赖从三个应用库减至一个，也无需引入 tt-composition。
 - Wire、Stages 是无启动入口的共享库。需要引用上层配方的 event_port 与 alarm 用显式路径引入，避免为两个小适配器再设计公共抽象。Edge 复用三份应用业务库，系统之间没有启动或 Cargo 依赖。[八次独立构建](../../experiments/p22/results/isolated.json) 在最小工作区逐个验证。
 - [统计](../../experiments/p22/results/summary.json) 中入口 675 → 677 行，系统侧去重 1092 → 1093 行，控制关键词 77 不变，清单 113 → 187 行。拆包改善选择和依赖边界，代价是清单维护量增加。
 - 直接与归档比较时未改动的 Sampler 在 IA-32 也出现差异，因此改为同绝对路径移开旧构建后配对重建。ARM 逐字 Gateway 的 .text +4 B，八个常用配方含批量 Gateway 均持平。IA-32 文件量 −8 至 +12 B，差异在 .rodata。两端 .bss、栈预留和池容量不变。
@@ -656,3 +656,13 @@ P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入�
 逐字版共用新解析器，Flash +174 B，联合峰值和静态 RAM 不变。全窗指令中位数减少 91 条，但接收段中位数从 624 变为 516，转换段从 2579 增至 2593。各段独立取中位数，不能相加推断全窗。接收包含等待，无法据此认定逐字解析变快。保留一个解析器避免维护两套协议语义。
 
 52 项宿主测试、6 项 Miri、1 正 5 负编译用例、两平台三种配置回执和可信边界检查通过。离线核对镜像、18 份栈记录和分轮样本。见[复现方法与结果](../../experiments/p22-delivery/README.md)。
+
+## P23 · 通用异步请求、Dispatcher 适配和事件服务
+
+[对照报告、逐行清单和复现](../../experiments/p23/README.md)。以 2c21c037 为基线，保留 Gateway 的借用、复制和逐字交付。只重测受影响的三个系统。项目内分工如下。
+
+- [Requests](../../modules/src/services/requests.rs) 从 Gateway 提取，槽位、读者、帧长为常量泛型。L 和 R 分别传入并静态断言 L=R+1，避免不稳定的泛型常量表达式，也避免给空闲槽保留一帧。用 u8 记录实际到达字节数。逐字整除约束只在读取整字时生效，三字节池模式仍可用。只对调度事件和队列能力设限。
+- [Gateway](../../systems/gateway/src/lib.rs) 使用工厂函数选择两种队列与调度器。原本依附于本地 Controller 的 Default 在抽取后受孤儿规则限制，因此保留类型别名并改为 readers()。无需为 Default 增加包装类型。服务表选择具体服务号、池实例和允许补读的成功调用。boot 增加可选 composition 依赖。旧依赖检查遗漏 machine 到 tt-startup 的可选边，且中文路径经系统编码送给 rustc 后失败，已校正并复验七个模块及三个拒绝案例。
+- [机器适配](../../composition/src/machine.rs) 复用既有 Table 和 Events。分派时不能仅凭返回 0 触发读串口，逐字数据也可能为零。事件完成后用 Option::or_else 延迟补读，避免抢在排队事件前消耗下一帧。Monitor 和 Actuator 分别选择不补读与补读。设备协议、路由号、授权和阈值仍由系统决定。
+- [成本](../../experiments/p23/results/cost.json) 与上轮差分基线对齐。三节点批量投影 259 → 180 行，全路径 295 → 192 行。Monitor 派生 Actuator 新增 35 → 31 行，派生批量 Gateway 新增 122 → 51 行。八个系统非空非注释源行减少 152，框架增加 209，合计多 57，控制关键词总数仍为 309。没有测量工时。
+- 两平台 10 组对照，10 个替换镜像，3 个构造拒绝，77 项宿主和 13 项定向 Miri 通过。ARM 的 Monitor / Actuator 节省 16 / 22 B Flash，Gateway 多 12–16 B。IA-32 文件字节均减少。数据节、BSS、任务栈预留和池大小不变。没有修改应用和可信底座。

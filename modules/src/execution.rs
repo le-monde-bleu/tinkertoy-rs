@@ -111,6 +111,24 @@ impl<R: Bindings, const D: usize, const W: usize, const P: bool> Events<R, D, W,
             len: 0,
         }
     }
+    /// Deliver once per period, skipping missed activations while busy.
+    pub fn periodic<const PERIOD: u16>(
+        &mut self,
+        ticks: &mut u16,
+        id: usize,
+    ) -> Result<Option<Handler>, Error> {
+        const {
+            assert!(PERIOD > 0);
+        }
+        *ticks = ticks.wrapping_add(1);
+        if *ticks == PERIOD {
+            *ticks = 0;
+            if self.current() == 0 {
+                return self.post(id);
+            }
+        }
+        Ok(None)
+    }
     pub fn current(&self) -> usize {
         self.active[..self.depth].last().copied().unwrap_or(0)
     }

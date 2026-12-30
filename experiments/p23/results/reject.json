@@ -1,0 +1,17 @@
+{
+  "Fits<4, 1>": [
+    "error[E0599]: the function or associated item `new` exists for struct `Requests<_, Assembler<Multi<4, 1, false, RoundRobin, Fifo<4>, (), ()>, Routes>, Fifo<2>, 4, 3, 32>`, but its trait bounds were not satisfied",
+    "| ------------------------------- doesn't satisfy `Fifo<2>: Fits<4, 1>`",
+    "`Fifo<2>: Fits<4, 1>`"
+  ],
+  "Route<Wake>": [
+    "error[E0599]: the function or associated item `new` exists for struct `Requests<_, Assembler<Multi<4, 1, false, RoundRobin, Fifo<4>, (), ()>, Routes>, Fifo<4>, 4, 3, 32>`, but its trait bounds were not satisfied",
+    "| ----------------------------------------------------------------------------- doesn't satisfy `_: Route<Wake>`"
+  ],
+  "R > 0": [
+    "error[E0080]: evaluation of `tt_modules::services::requests::Requests::<[u8; 32], tt_modules::scheduler::assembly::Assembler<tt_modules::scheduler::Multi<1, 1, false, tt_modules::scheduler::RoundRobin, tt_modules::scheduler::assembly::Fifo<1>, (), ()>, tt_gateway::Routes>, tt_modules::scheduler::assembly::Fifo<1>, 1, 0, 32>::new::{constant#0}` failed",
+    "47 |             assert!(R > 0 && L == R + 1 && N > 0 && N <= u8::MAX as usize);",
+    "|             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the evaluated program panicked at 'assertion failed: R > 0 && L == R + 1 && N > 0 && N <= u8::MAX as usize', <workspace>\\modules\\src\\services\\requests.rs:47:13",
+    "47 | |             assert!(R > 0 && L == R + 1 && N > 0 && N <= u8::MAX as usize);"
+  ]
+}

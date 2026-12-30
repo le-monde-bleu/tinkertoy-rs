@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-use tt_gateway::{ReaderSet, READERS};
+use tt_gateway::{readers, READERS};
 use tt_modules::services::pool::{Error, Pool, Writer};
 enum Domain {}
 
@@ -68,7 +68,7 @@ fn concurrent_publish() {
 fn fragments_fifo_backpressure() {
     for cut in 0..32 {
         let p = Pool::<Domain, READERS, 32>::new();
-        let mut r = ReaderSet::<Option<Writer<'_, Domain, 32>>>::default();
+        let mut r = readers::<Option<Writer<'_, Domain, 32>>>();
         r.start();
         let mut clients: [_; READERS] = core::array::from_fn(|i| {
             assert_eq!(r.current(), i + 1);
@@ -110,7 +110,7 @@ fn replacement_does_not_control_wakeup() {
             assert_eq!(self.0, Some(7));
         }
     }
-    let mut r = ReaderSet::<FirstOnly>::default();
+    let mut r = readers::<FirstOnly>();
     r.start();
     for _ in 0..READERS {
         r.wait_for(FirstOnly(None));

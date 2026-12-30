@@ -5,6 +5,7 @@ pub mod local;
 
 pub mod notification;
 pub mod pool;
+pub mod requests;
 pub mod task;
 pub mod typed;
 

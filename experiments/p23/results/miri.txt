@@ -1,0 +1,29 @@
+running 3 tests
+test no_receive_side_effect_for_word_unknown_denied_or_tick ... ok
+test periodic_skips_busy_and_completion_prefers_pending ... ok
+test two_readers_three_bytes_and_stale_ticket ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+running 4 tests
+test concurrent_publish ... ok
+test fragments_fifo_backpressure ... ok
+test identity_and_loss ... ok
+test replacement_does_not_control_wakeup ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.86s
+
+
+running 4 tests
+test gateway_admits_once_and_keeps_partial_frames_private ... ok
+test gateway_formats_and_rejects ... ok
+test invalid_wait_head_never_consumes_uart ... ok
+test readers_are_fifo_and_do_not_consume_unowned_bytes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.94s
+
+
+running 2 tests
+test bad_frames_do_not_stall_next_request ... ok
+test view_checks_owner_generation_and_publication ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s

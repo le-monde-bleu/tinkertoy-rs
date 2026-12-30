@@ -25,9 +25,14 @@ for p in graph["packages"]:
     if p["name"] in ("tt-startup", "tt-modules", "tt-composition") or p[
         "name"
     ].startswith("demo-"):
-        assert sorted(d["name"] for d in p["dependencies"] if not d["kind"]) == (
-            ["tt-modules"] if p["name"] == "tt-composition" else []
-        ), p["name"]
+        normal = {d["name"]: d["optional"] for d in p["dependencies"] if not d["kind"]}
+        expected = {}
+        if p["name"] == "tt-composition":
+            expected["tt-modules"] = False
+            if "machine" in p["features"]:
+                assert p["features"]["machine"] == ["dep:tt-startup"]
+                expected["tt-startup"] = True
+        assert normal == expected, (p["name"], normal)
 
 
 def closure(name, path=()):
@@ -46,7 +51,7 @@ def probe(body, failure=None):
     r = sp.run(
         ["rustc", "--edition=2021", "--crate-type=rlib", "--crate-name=check", "-"],
         input="#![no_std]\n#![forbid(unsafe_code)]\n" + body,
-        text=True,
+        encoding='utf8',
         capture_output=True,
         cwd=tmp,
     )

@@ -17,7 +17,7 @@ const names = Object.fromEntries(graph.packages.map(p => [p.id,p.name]));
 const edges = Object.fromEntries(graph.resolve.nodes.map(n => [names[n.id],n.dependencies.map(id => names[id]).sort()]));
 const expectedEdges = {"tt-modules":[], "tt-startup":[], "tt-composition":["tt-modules","tt-startup"], "tt-smoke":["tt-composition","tt-modules","tt-startup"],
     "demo-monitor":[], "demo-actuator":[],
-    "demo-gateway":[], "tt-gateway":["demo-gateway","tt-modules","tt-startup"],
+    "demo-gateway":[], "tt-gateway":["demo-gateway","tt-composition","tt-modules","tt-startup"],
     "tt-monitor":["demo-monitor","tt-composition","tt-modules","tt-startup","tt-wire"],
     "tt-actuator":["demo-actuator","tt-composition","tt-modules","tt-startup","tt-wire"]};
 for (const [name, deps] of Object.entries(expectedEdges)) assert.deepEqual(edges[name], deps, name);

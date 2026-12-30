@@ -5,7 +5,8 @@
 mod event_port;
 use demo_actuator::{Gate, ValvePort};
 use event_port::*;
-use tt_composition::machine::{activation, Routes};
+use tt_composition::machine::{activation, finish_event, Routes};
+use tt_modules::execution::{Error, Handler};
 use tt_modules::execution::{Events, Registry as Handlers};
 use tt_startup::{Action, Context};
 use tt_wire::*;
@@ -48,16 +49,16 @@ struct Driver {
 impl Driver {
     // Keep the receive loop in the trap frame, including the Done fast path.
     #[inline(always)]
-    fn drain(&mut self, read: &mut dyn FnMut() -> Option<u8>) -> Action {
+    fn drain(&mut self, read: &mut dyn FnMut() -> Option<u8>) -> Result<Option<Handler>, Error> {
         while let Some((k, x)) = self.input.next(&mut *read) {
             match k {
                 WATER => self.level = x,
-                DRY => return activation(0, self.events.post(1)),
-                WET => return activation(0, self.events.post(3)),
+                DRY => return self.events.post(1),
+                WET => return self.events.post(3),
                 _ => {}
             }
         }
-        Action::Run(0, 0)
+        Ok(None)
     }
     fn new() -> Self {
         Self {
@@ -71,7 +72,7 @@ impl Driver {
 impl Routes for Driver {
     type Key = Op;
     fn receive(&mut self, c: Context) -> Action {
-        self.drain(c.read)
+        activation(0, self.drain(c.read))
     }
     fn service(&mut self, c: Context, op: Op, v: u32) -> Action {
         use Op::*;
@@ -79,14 +80,7 @@ impl Routes for Driver {
         match op {
             Post if active == 1 && v == 2 => activation(0, self.events.post(2)),
             Done if active != 0 => {
-                let mut sibling = self.events.complete().unwrap();
-                // A single IRQ may represent several frames. Reuse the departing frame.
-                if sibling.is_none() {
-                    if let Action::Enter(next) = self.drain(c.read) {
-                        sibling = Some(next)
-                    }
-                }
-                Action::Return(sibling)
+                finish_event(self.events.complete(), || self.drain(c.read).ok().flatten())
             }
             Level if active == 1 => Action::Run(0, self.level),
             Open if active == 1 => Action::Run(0, self.gate.set(true) as u32),
