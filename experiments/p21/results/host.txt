@@ -1,0 +1,48 @@
+running 4 tests
+test identity_and_loss ... ok
+test replacement_does_not_control_wakeup ... ok
+test concurrent_publish ... ok
+test fragments_fifo_backpressure ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test gateway_formats_and_rejects ... ok
+test invalid_wait_head_never_consumes_uart ... ok
+test readers_are_fifo_and_do_not_consume_unowned_bytes ... ok
+test split_commands ... ok
+test gateway_admits_once_and_keeps_partial_frames_private ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test cooperative_fifo_preserves_pending ... ok
+test boot_and_deferred_admission ... ok
+test registry_replacement_and_bounds ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test cancel_partial_foreign_and_lost_loan ... ok
+test endpoint_only_and_delayed_completion ... ok
+test concurrent_return_and_replay ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test admission_and_withdrawal ... ok
+test historical_fifo ... ok
+test storage_preserves_order_and_comparator_only_changes_one_level ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test bindings ... ok
+test delayed_return ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

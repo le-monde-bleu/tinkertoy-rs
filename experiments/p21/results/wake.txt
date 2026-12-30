@@ -1,0 +1,7 @@
+warning: unused import: `Wake`
+4 |     assembly::{Assembler, Block, Create, Fifo, Keep, Standard, Wake},
+error[E0599]: the function or associated item `new` exists for struct `Controller<B, Assembler<Multi<4, 1, false, RoundRobin, Fifo<4>, (), ()>, Routes>, Fifo<4>>`, but its trait bounds were not satisfied
+   | ----------------------------------------------------------------------------- doesn't satisfy `_: Route<Wake>`
+   | -------------------------- doesn't satisfy `_: Handle<Wake>`
+           `Routes: Route<tt_modules::scheduler::assembly::Wake>`
+           which is required by `Assembler<Multi<4, 1, false, RoundRobin, Fifo<4>, (), ()>, Routes>: Handle<tt_modules::scheduler::assembly::Wake>`

@@ -7,7 +7,7 @@ use event_port::*;
 use tt_composition::machine::{activation, Routes};
 use tt_irrigation::protocol::*;
 use tt_irrigation::Input;
-use tt_modules::execution::{Events, Registry};
+use tt_modules::execution::{Events, Registry as Handlers};
 use tt_startup::{Action, Context};
 tt_composition::service_ids! {
     enum Op { Bind = 16, Post = 17, Done = 18, Level = 19 }
@@ -37,8 +37,9 @@ tt_composition::handlers! {
 const HELLO: u16 = 0;
 const DEPTH: usize = 3;
 const TIMER: bool = true;
+type Dispatch = Events<Handlers<4>, DEPTH, 3, true>;
 struct Driver {
-    events: Events<Registry<4>, DEPTH, 3, true>,
+    events: Dispatch,
     input: Input,
     level: u32,
     ticks: u16,
@@ -46,7 +47,7 @@ struct Driver {
 impl Driver {
     fn new() -> Self {
         Self {
-            events: Events::new(Registry([None, Some(read), Some(dry), Some(wet)])),
+            events: Dispatch::new(Handlers([None, Some(read), Some(dry), Some(wet)])),
             level: 0,
             ticks: 0,
             input: Input::default(),

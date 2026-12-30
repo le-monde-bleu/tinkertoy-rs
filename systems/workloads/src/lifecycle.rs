@@ -10,8 +10,12 @@ use tt_startup::{
     invoke, write, Action, Config, Context, Device, FrameCommit, Policy, Startup, Trap, DEFAULT,
 };
 static DOMAIN: Domain = Domain::new();
+type ReadyQueue = Fifo<2>;
+fn select<'a>(ready: &[Member<'a>]) -> Option<Member<'a>> {
+    ready.first().copied()
+}
 struct Driver {
-    workers: Workers<'static, u32, Fifo<2>, 2, 1>,
+    workers: Workers<'static, u32, ReadyQueue, 2, 1>,
     key: Option<Member<'static>>,
     value: u32,
 }
@@ -35,7 +39,7 @@ impl Policy for Driver {
                     assert!(w.choose(|_| Some(old)).is_err())
                 }
                 self.key = Some(k);
-                let chosen = w.choose(|v| v.first().copied()).unwrap();
+                let chosen = w.choose(select).unwrap();
                 Action::Run(chosen.slot(), 0)
             }
             (1, Trap::Service(18)) => Action::Run(1, self.value),

@@ -2,12 +2,12 @@
 #![no_main]
 #![forbid(unsafe_code)]
 #[cfg(not(feature = "batch"))]
-use tt_irrigation::Readers;
+use tt_irrigation::threads::Readers;
 use tt_irrigation::SLOTS;
 #[cfg(feature = "batch")]
 use tt_modules::services::pool::{Pool, Writer};
 #[cfg(feature = "batch")]
-type Readers = tt_irrigation::ReaderSet<Option<Writer<'static, Driver, 32>>>;
+type Readers = tt_irrigation::threads::ReaderSet<Option<Writer<'static, Driver, 32>>>;
 #[cfg(feature = "batch")]
 static POOL: Pool<Driver, { SLOTS - 1 }, 32> = Pool::new();
 use tt_modules::services::invoke as process;

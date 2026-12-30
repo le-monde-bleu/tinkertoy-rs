@@ -3,9 +3,11 @@
 #![forbid(unsafe_code)]
 pub mod protocol;
 use protocol::decode;
+pub mod threads;
+pub use threads::{ReaderSet, Readers};
 use tt_modules::scheduler::{
-    assembly::{Block, Create, Fifo, Handle, Wake},
-    Multi, Ready, RoundRobin, State,
+    assembly::{Block, Create, Handle, Schedule, Wake},
+    Fits, State,
 };
 
 #[derive(Default)]
@@ -22,10 +24,6 @@ pub const SLOTS: usize = {
     assert!(READERS > 0, "gateway needs a reader");
     READERS + 1
 };
-
-// Only workers enter the cooperative FIFO. Slot zero remains a real machine
-// frame but needs neither a queue entry nor an idle priority level.
-type Run = Multi<SLOTS, 1, false, RoundRobin, Fifo<SLOTS>, (), ()>;
 
 /// The controller counts bytes. The sink cannot advance the wake boundary.
 pub trait Sink<const N: usize> {
@@ -49,25 +47,28 @@ impl<D, const N: usize> Sink<N> for Option<tt_modules::services::pool::Writer<'_
         assert!(self.take().unwrap().publish().is_ok())
     }
 }
-pub type Readers = ReaderSet<[u8; 32]>;
-pub struct ReaderSet<B> {
-    run: Run,
-    wait: Fifo<SLOTS>,
+/// Only the scheduler handles runnable slots. The receive FIFO must be empty
+/// at boot and remove exactly its head, preserving reader arrival order.
+pub struct Controller<B, S, Q> {
+    run: S,
+    wait: Q,
     data: [B; READERS],
     filled: [u8; READERS],
 }
-impl<B: Sink<32>> Default for ReaderSet<B> {
-    fn default() -> Self {
-        let run = Run::with_storage((), RoundRobin, Default::default());
+impl<B: Sink<32>, S, Q: Fits<SLOTS, 1>> Controller<B, S, Q>
+where
+    S: Schedule<SLOTS, 1, false> + Handle<Create> + Handle<Block> + Handle<Wake>,
+{
+    pub fn new(run: S, wait: Q) -> Self {
+        assert!(wait.top().is_none());
         Self {
             run,
-            wait: Fifo::default(),
+            wait,
             data: [const { B::EMPTY }; READERS],
             filled: [0; READERS],
         }
     }
-}
-impl<B: Sink<32>> ReaderSet<B> {
+
     pub fn current(&self) -> usize {
         self.run.current().unwrap_or(0)
     }
@@ -95,20 +96,27 @@ impl<B: Sink<32>> ReaderSet<B> {
     }
     pub fn drain(&mut self, mut read: impl FnMut() -> Option<u8>) {
         while let Some((_, id)) = self.wait.top() {
-            let Some(b) = read() else { break };
-            let n = &mut self.filled[id - 1];
-            self.data[id - 1].write(usize::from(*n), b);
-            *n += 1;
-            if *n == 32 {
-                self.data[id - 1].publish();
-                self.wait.remove(0, id);
-                debug_assert_eq!(self.run.state(id), Some(State::Blocked));
-                self.run.send(Wake(id)).unwrap();
+            // An invalid/stale queue head must not consume a UART byte.
+            if !(1..SLOTS).contains(&id) || self.run.state(id) != Some(State::Blocked) {
+                return;
             }
+            let n = &mut self.filled[id - 1];
+            let sink = &mut self.data[id - 1];
+            while *n < 32 {
+                let Some(b) = read() else { return };
+                sink.write(usize::from(*n), b);
+                *n += 1;
+            }
+            sink.publish();
+            self.wait.remove(0, id);
+            self.run.send(Wake(id)).unwrap();
         }
     }
 }
-impl Readers {
+impl<S, Q: Fits<SLOTS, 1>> Controller<[u8; 32], S, Q>
+where
+    S: Schedule<SLOTS, 1, false> + Handle<Create> + Handle<Block> + Handle<Wake>,
+{
     pub fn block(&mut self) {
         self.enqueue(None)
     }

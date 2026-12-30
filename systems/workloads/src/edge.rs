@@ -2,13 +2,22 @@
 #![no_main]
 #![forbid(unsafe_code)]
 mod alarm;
+use tt_modules::execution::Registry as Handlers;
+type Dispatch = alarm::Nested<Handlers<3>, 1>;
+fn events() -> Dispatch {
+    Dispatch::new(Handlers([None, Some(control), Some(alarm::urgent)]))
+}
 use tt_modules::services::full::{Auto, Bound, Direct, Phase};
 use tt_startup::write;
-static PIPE: Bound<Direct, Auto, 2, 2> = Bound::<Direct, Auto, 2, 2>::new();
+type Port = Direct;
+type Mode = Auto;
+type Pipe = Bound<Port, Mode, 2, 2>;
+static PIPE: Pipe = Pipe::new();
+type Jobs = Option<u8>;
 extern "C" fn control() -> ! {
     let mut owner = PIPE.owner().unwrap();
     let mut app = demo_sampler::App::default();
-    let mut pipe = tt_mixed::Pipeline::new(None, tt_mixed::calibrate);
+    let mut pipe = tt_mixed::Pipeline::new(Jobs::default(), tt_mixed::calibrate);
     let mut fan = demo_edge::Fan::default();
     let old = owner.issue(0, 0).unwrap();
     let mut partial = PIPE.lend(0, old.sequence()).unwrap();
@@ -21,7 +30,7 @@ extern "C" fn control() -> ! {
     let post = |i, k, raw| {
         let mut w = PIPE.lend(i, k).unwrap();
         demo_sampler::sample(raw, |b| assert!(w.push(b)));
-        Direct::release(w.finish().ok().unwrap());
+        Port::release(w.finish().ok().unwrap());
     };
     post(0, hot.sequence(), 4095);
     assert!(!owner.complete(old, old.sequence()) && !owner.complete(hot, old.sequence()));

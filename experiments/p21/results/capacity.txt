@@ -1,0 +1,4 @@
+error[E0599]: the function or associated item `new` exists for struct `Controller<B, Assembler<Multi<4, 1, false, RoundRobin, Fifo<4>, (), ()>, Routes>, Fifo<2>>`, but its trait bounds were not satisfied
+    | ------------------------------- doesn't satisfy `Fifo<2>: Fits<4, 1>`
+note: trait bound `Fifo<2>: Fits<4, 1>` was not satisfied
+58  | impl<B: Sink<32>, S, Q: Fits<SLOTS, 1>> Controller<B, S, Q>

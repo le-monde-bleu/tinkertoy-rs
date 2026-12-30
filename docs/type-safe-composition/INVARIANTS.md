@@ -118,5 +118,8 @@
 |P20/S1 身份与权限|底座限域借出设备操作，Lane 持有接收者与归还记录，实例表校验就绪成员。错域、旧代次、伪造或复用凭证拒绝|[权限正负例](../../experiments/p20/results/rights.json)、[宿主](../../experiments/p20/results/host.txt)、[Miri](../../experiments/p20/results/miri.txt)|仅覆盖受检入口。改变签发、槽域、设备接线或候选来源须重验。持有资源不代表动作必然完成|
 |P20/S2 最后访问|取消不释放槽，独立停写保留归还凭据。撤销成员后仍须等最后一次保存与失效回执才能回收栈。无证据保留资源|[机器路径](../../experiments/p20/results/machine.json)、[五方案](../../experiments/p20/results/paired.json)、[闭环与六次回收](../../experiments/p20/results/boards.json)|依赖底座同步回执、单核 CPU 写者与真实停写。更换 ABI、DMA、分离发布与归还须重验，不能沿用槽内裁剪|
 |P20/S3 提交与失败恢复|Full 保持通知与待交付值直至接收成功。仅成功一次，队列满与拒收可重试。关日志不改变控制输出|[关日志](../../experiments/p20/results/off.json)、[故障复验](../../experiments/p20/results/replacement.json)、[结论与局限](../../experiments/p20/README.md)|消费失败无部分外部副作用，通知实现遵守队首语义。删边可漏测 pressure，未知依赖须全量复验，复验结果不授权省略检查|
+|P21/S1 独立调度与等待队列|Gateway 用 Schedule 和三种 Handle 限制调度器，Fits 声明等待容量。错误队首在读 UART 前被拒，读者域、代次及领取仍受原池限制|[控制器](../../systems/irrigation/src/lib.rs)、[负例](../../experiments/p21/results/wake.txt)、[定向 Miri](../../experiments/p21/results/miri.txt)|Fits 不证明 FIFO 或排他性。必须准确报告成员状态、按到达顺序删除指定项。错误队首可能持续阻塞。更换策略或队列要重验分片、唤醒和次序|
+|P21/S2 最后访问与配套选择|Lifecycle 候选仍经 Workers 核验，回收必须有底座提交回执。Sampler 与 Edge 的 Port 和 Mode 决定归还记录，Split 不能省略独立归还|[独立替换回执](../../experiments/p21/results/swaps.json)、[默认产物](../../experiments/p21/results/after.json)|替换交接策略须保持请求身份、取消停写顺序与回执语义。仅测受支持 CPU 路径，不外推 DMA 或任意策略|
+|P21/S3 发布和提交|满 32 B 才发布、出队、唤醒。分片暂空保留进度。Pipeline 仍依赖拒绝无副作用，告警必须同步嵌套并匹配本轮键|[宿主](../../experiments/p21/results/host.txt)、[两端报告](../../experiments/p21/README.md)|注册表需保持 ID 与重绑语义。不可将同步告警直接换为延迟执行。新队列、接收者或业务提交端需重新验证背压和一次提交|
 
 P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和声明逐项复核。尚未迁入的路径保持待验。

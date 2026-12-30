@@ -1,12 +1,14 @@
 //! Event 2 preempts controller 1. Only the nested handler can confirm its key.
-use tt_modules::execution::{Events, Registry};
+use tt_modules::execution::Events;
+// A synchronous alarm requires two frames and immediate nested entry.
+pub type Nested<R, const W: usize> = Events<R, 2, W, true>;
 use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap};
 const POST: u8 = 16;
 const DONE: u8 = 17;
 const CONFIRM: u8 = 18;
 const TAKE: u8 = 19;
 pub struct Driver {
-    events: Events<Registry<3>, 2, 1, true>,
+    events: super::Dispatch,
     key: Option<u32>,
     handled: bool,
 }
@@ -20,7 +22,7 @@ impl Startup<1> for Driver {
     type State = Self;
     fn boot() -> Self {
         Self {
-            events: Events::new(Registry([None, Some(super::control), Some(urgent)])),
+            events: super::events(),
             key: None,
             handled: false,
         }
@@ -76,7 +78,7 @@ pub fn finish() -> ! {
     invoke(DONE, 0);
     unreachable!()
 }
-extern "C" fn urgent() -> ! {
+pub(super) extern "C" fn urgent() -> ! {
     assert_ne!(invoke(CONFIRM, 0), 0);
     write(b"THERMAL PREEMPT 2\n");
     finish()

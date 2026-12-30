@@ -6,7 +6,7 @@ use tt_modules::services::{
     full::{Auto, Bound, Direct},
     pool::Error,
 };
-use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
+use tt_startup::{invoke, write, Config, Device, Startup, DEFAULT};
 
 type Port = Direct;
 type Mode = Auto;
@@ -19,52 +19,12 @@ const CLIENT: u8 = 0;
 const REQUEST_STOP: u8 = 19;
 const REPLY: u8 = 20;
 const STOP_TAG: u8 = 21;
-enum Driver {
-    Idle,
-    Active(u32),
-    Responded(u32),
-    Stopping(u32),
-}
+mod session;
+struct Driver;
 impl Config<2> for Driver {
     const RX: bool = false;
     const TIMER: bool = false;
     const STACKS: [usize; 2] = [2 * DEFAULT, DEFAULT];
-}
-impl Policy for Driver {
-    fn handle(&mut self, c: Context, t: Trap, arg: u32) -> Action {
-        match (c.current, t) {
-            (0, Trap::Service(RUN)) if matches!(self, Self::Idle) => {
-                *self = Self::Active(arg);
-                Action::Run(1, 0)
-            }
-            (0, Trap::Service(REQUEST_STOP)) if matches!(self,Self::Active(tag)|Self::Responded(tag) if *tag==arg) =>
-            {
-                *self = Self::Stopping(arg);
-                Action::Run(1, 0)
-            }
-            (0, Trap::Service(REPLY)) => match *self {
-                Self::Responded(tag) => Action::Run(0, tag),
-                _ => Action::Run(0, u32::MAX),
-            },
-            (1, Trap::Service(TAG)) => match *self {
-                Self::Active(tag) => Action::Run(c.current, tag),
-                _ => Action::Run(c.current, u32::MAX),
-            },
-            (1, Trap::Service(STOP_TAG)) => match *self {
-                Self::Stopping(tag) => Action::Run(1, tag),
-                _ => Action::Run(1, u32::MAX),
-            },
-            (1, Trap::Service(PAUSE)) => {
-                if matches!(self, Self::Stopping(_)) {
-                    *self = Self::Idle
-                } else if matches!(self,Self::Active(tag) if *tag==arg) {
-                    *self = Self::Responded(arg)
-                }
-                Action::Run(0, 0)
-            }
-            _ => Action::Run(c.current, u32::MAX),
-        }
-    }
 }
 fn pause() {
     assert_eq!(invoke(PAUSE, u32::MAX), 0)
@@ -92,9 +52,9 @@ extern "C" fn sensor() -> ! {
 }
 impl Startup<2> for Driver {
     const WORKER: Option<tt_startup::Handler> = Some(sensor);
-    type State = Self;
-    fn boot() -> Self {
-        Self::Idle
+    type State = session::Session;
+    fn boot() -> Self::State {
+        Self::State::default()
     }
     fn main(_: Device) -> ! {
         let mut owner = PIPE.owner().unwrap();

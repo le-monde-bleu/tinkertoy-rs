@@ -616,3 +616,10 @@ P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入�
 - ARM QEMU 和 IA-32 v86 各 9 条底座与混合回执、8 个主配方加逐字 Gateway、10 次仓库外配置运行。原先只检查关日志产物，本轮补充两端实际启动。权限 8 正 41 负，另按原有套件核对属性、调度、内存、服务、启动和执行模型。底座及 composition 与 P14 一致。
 - [两端重建](../../experiments/p20/results/boards.json) 中 ARM 八个主配方与 P19 ELF 分别相同。IA-32 的绝对路径改变了加载内容，不能用文件哈希直接判断回归。配平目录长度后复现八个配方的分节和占用，[五方案](../../experiments/p20/results/paired.json) 计数也相同。第一阶段 4000、P19 6000 条历史性能样本分别复算，未重复计时。
 - [替换复核](../../experiments/p20/results/replacement.json) 仍为 50 → 30 项，人工表 29。主张限于所选关系的权限、最后访问和提交约束，依赖不全会漏选。集中式占用更小，局部手写计数最低。Auto 与 Manual 同载荷，较 Full 省 16 B ARM Flash，未证明时间收益。阶段验收结束，保留这些负结果和可信假设。
+
+## P21　系统组装层显式选择与独立替换
+
+- 接续冻结 P20 `f1be1470`。[设计、结果和复验方法](../../experiments/p21/README.md)。参考 C++ ThreadScheduler.hpp 和两个 EventScheduler.hpp，将选择放在配方入口或其专属文件。[Gateway 的 threads.rs](../../systems/irrigation/src/threads.rs) 复用 Schedule、Handle、Fits 和零状态事件路由，显式区分就绪队列、接收等待队列。旧 ReaderSet、Readers 名称保留，Controller::new 可注入独立实例。
+- Monitor、Actuator 各选注册表和事件类型。Thermal、Edge 单独构造告警注册表，共用确认协议。Pipeline、Sampler 通过 Startup::State 分离交接策略，Lifecycle 选择队列与候选函数。保留受检成员、最后访问回执、不可复制交付以及同步告警所需的调用顺序。没有为零堆应用配置额外分配器。
+- 第一轮复制时间戳可能让 Cargo 误用缓存，弃用该对照。在同一路径移开旧 target 后重建。两端默认和逐字共 18 次，10 种替换各跑两端，另有 2 个编译拒绝、20 项宿主、9 项定向 Miri。[重放结果](../../experiments/p21/results/summary.json) 中入口 721 → 675 行，计入配方依赖并去重 1033 → 1092 行，控制关键词 76 → 77。收益是选择边界更清晰，未降低完整维护量。
+- 接收时先查队首再按片读，避免逐字节反复查队首，异常时不消费输入。批量 Gateway ARM Flash +240 B、IA-32 文件 +114 B，联合活动栈仍 1032 B。其余七个主配方两端文件量不变，默认 .bss 和栈预留不变。替换数组就绪队列节省静态空间但文件明显增大，留作实验。未重测执行性能。

@@ -1,0 +1,17 @@
+running 4 tests
+test concurrent_publish ... ok
+test fragments_fifo_backpressure ... ok
+test identity_and_loss ... ok
+test replacement_does_not_control_wakeup ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.81s
+
+
+running 5 tests
+test gateway_admits_once_and_keeps_partial_frames_private ... ok
+test gateway_formats_and_rejects ... ok
+test invalid_wait_head_never_consumes_uart ... ok
+test readers_are_fifo_and_do_not_consume_unowned_bytes ... ok
+test split_commands ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.02s

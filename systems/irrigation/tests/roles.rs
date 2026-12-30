@@ -99,3 +99,36 @@ fn gateway_admits_once_and_keeps_partial_frames_private() {
         }
     }
 }
+
+#[test]
+fn invalid_wait_head_never_consumes_uart() {
+    use tt_irrigation::{Controller, SLOTS};
+    use tt_modules::scheduler::{assembly::Fifo, Fits, Multi, Ready, RoundRobin};
+
+    struct WrongHead(Option<usize>, usize);
+    impl Fits<SLOTS, 1> for WrongHead {}
+    impl Ready for WrongHead {
+        fn top(&self) -> Option<(usize, usize)> {
+            self.0.map(|id| (0, id))
+        }
+        fn push(&mut self, _: usize, _: usize, _: fn(usize, usize, usize) -> bool) {
+            self.0 = Some(self.1);
+        }
+        fn remove(&mut self, _: usize, _: usize) {
+            panic!("no frame was delivered")
+        }
+    }
+    for bad in [0, 2, SLOTS] {
+        let run = Multi::<SLOTS, 1, false, _, Fifo<SLOTS>, (), ()>::with_storage(
+            (),
+            RoundRobin,
+            Fifo::default(),
+        );
+        let mut r = Controller::<[u8; 32], _, _>::new(run, WrongHead(None, bad));
+        r.start();
+        r.block();
+        assert_eq!(r.current(), 2);
+        r.drain(|| panic!("idle, running or out of range"));
+        assert_eq!(r.word(2, 0), None);
+    }
+}

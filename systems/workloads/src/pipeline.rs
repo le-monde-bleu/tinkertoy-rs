@@ -1,41 +1,15 @@
 #![no_std]
 #![no_main]
 #![forbid(unsafe_code)]
-use tt_mixed::{Jobs, Pipeline};
-use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
-struct Fifo([Option<u8>; 2]);
-impl Jobs for Fifo {
-    fn push(&mut self, v: u8) -> bool {
-        let Some(slot) = self.0.iter_mut().find(|v| v.is_none()) else {
-            return false;
-        };
-        *slot = Some(v);
-        true
-    }
-    fn pop(&mut self) -> Option<u8> {
-        let first = self.0[0].take();
-        self.0[0] = self.0[1].take();
-        first
-    }
-}
-struct Driver(u8);
+use tt_mixed::Pipeline;
+type Jobs = transfer::Fifo;
+use tt_startup::{invoke, write, Config, Device, Startup, DEFAULT};
+mod transfer;
+struct Driver;
 impl Config<2> for Driver {
     const STACKS: [usize; 2] = [DEFAULT; 2];
     const RX: bool = false;
     const TIMER: bool = false;
-}
-impl Policy for Driver {
-    fn handle(&mut self, c: Context, t: Trap, arg: u32) -> Action {
-        match (c.current, t) {
-            (0, Trap::Service(16)) => Action::Run(1, 0),
-            (1, Trap::Service(17)) if arg <= 125 => {
-                self.0 = arg as u8;
-                Action::Run(0, 0)
-            }
-            (0, Trap::Service(18)) => Action::Run(0, self.0.into()),
-            _ => Action::Run(c.current, u32::MAX),
-        }
-    }
 }
 extern "C" fn source() -> ! {
     for v in iot_pipeline::SAMPLES {
@@ -44,13 +18,13 @@ extern "C" fn source() -> ! {
     unreachable!()
 }
 impl Startup<2> for Driver {
-    type State = Self;
+    type State = transfer::Transfer;
     const WORKER: Option<tt_startup::Handler> = Some(source);
-    fn boot() -> Self {
-        Self(0)
+    fn boot() -> Self::State {
+        Self::State::default()
     }
     fn main(_: Device) -> ! {
-        let mut pipe = Pipeline::new(Fifo([None; 2]), iot_pipeline::stage);
+        let mut pipe = Pipeline::new(Jobs::default(), iot_pipeline::stage);
         for _ in 0..2 {
             let k = pipe.request().unwrap();
             assert_eq!(invoke(16, 0), 0);
