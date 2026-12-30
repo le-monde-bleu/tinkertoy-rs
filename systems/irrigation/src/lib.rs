@@ -17,7 +17,7 @@ impl Input {
 }
 
 // One permanently idle slot precedes the readers on every target.
-const READERS: usize = 3;
+pub const READERS: usize = 3;
 pub const SLOTS: usize = {
     assert!(READERS > 0, "gateway needs a reader");
     READERS + 1
@@ -27,26 +27,47 @@ pub const SLOTS: usize = {
 // frame but needs neither a queue entry nor an idle priority level.
 type Run = Multi<SLOTS, 1, false, RoundRobin, Fifo<SLOTS>, (), ()>;
 
-/// Each permanent reader owns one private frame. Only complete words cross the ABI.
-pub struct Readers {
+/// The controller counts bytes. The sink cannot advance the wake boundary.
+pub trait Sink<const N: usize> {
+    const EMPTY: Self;
+    fn write(&mut self, offset: usize, b: u8);
+    fn publish(&mut self);
+}
+impl Sink<32> for [u8; 32] {
+    const EMPTY: Self = [0; 32];
+    fn write(&mut self, i: usize, b: u8) {
+        self[i] = b
+    }
+    fn publish(&mut self) {}
+}
+impl<D, const N: usize> Sink<N> for Option<tt_modules::services::pool::Writer<'_, D, N>> {
+    const EMPTY: Self = None;
+    fn write(&mut self, _: usize, b: u8) {
+        assert!(self.as_mut().unwrap().push(b))
+    }
+    fn publish(&mut self) {
+        assert!(self.take().unwrap().publish().is_ok())
+    }
+}
+pub type Readers = ReaderSet<[u8; 32]>;
+pub struct ReaderSet<B> {
     run: Run,
     wait: Fifo<SLOTS>,
-    data: [[u8; 32]; READERS],
+    data: [B; READERS],
     filled: [u8; READERS],
 }
-impl Default for Readers {
+impl<B: Sink<32>> Default for ReaderSet<B> {
     fn default() -> Self {
         let run = Run::with_storage((), RoundRobin, Default::default());
         Self {
             run,
             wait: Fifo::default(),
-            // Fold the nested array before codegen, avoiding a temporary on MSP.
-            data: const { [[0; 32]; READERS] },
+            data: [const { B::EMPTY }; READERS],
             filled: [0; READERS],
         }
     }
 }
-impl Readers {
+impl<B: Sink<32>> ReaderSet<B> {
     pub fn current(&self) -> usize {
         self.run.current().unwrap_or(0)
     }
@@ -59,12 +80,37 @@ impl Readers {
             }
         }
     }
-    pub fn block(&mut self) {
+    pub fn wait_for(&mut self, sink: B) {
+        self.enqueue(Some(sink))
+    }
+    fn enqueue(&mut self, sink: Option<B>) {
         let id = self.current();
         assert!(id != 0);
         self.run.send(Block).unwrap();
+        if let Some(sink) = sink {
+            self.data[id - 1] = sink;
+        }
         self.filled[id - 1] = 0;
         self.wait.push(0, id, |_, _, _| false);
+    }
+    pub fn drain(&mut self, mut read: impl FnMut() -> Option<u8>) {
+        while let Some((_, id)) = self.wait.top() {
+            let Some(b) = read() else { break };
+            let n = &mut self.filled[id - 1];
+            self.data[id - 1].write(usize::from(*n), b);
+            *n += 1;
+            if *n == 32 {
+                self.data[id - 1].publish();
+                self.wait.remove(0, id);
+                debug_assert_eq!(self.run.state(id), Some(State::Blocked));
+                self.run.send(Wake(id)).unwrap();
+            }
+        }
+    }
+}
+impl Readers {
+    pub fn block(&mut self) {
+        self.enqueue(None)
     }
     pub fn word(&self, id: usize, index: u32) -> Option<u32> {
         if id == 0 || id != self.current() || index >= 8 || self.filled[id - 1] != 32 {
@@ -74,18 +120,5 @@ impl Readers {
         Some(u32::from_le_bytes(
             self.data[id - 1][start..start + 4].try_into().unwrap(),
         ))
-    }
-    pub fn drain(&mut self, mut read: impl FnMut() -> Option<u8>) {
-        while let Some((_, id)) = self.wait.top() {
-            let Some(b) = read() else { break };
-            let n = &mut self.filled[id - 1];
-            self.data[id - 1][usize::from(*n)] = b;
-            *n += 1;
-            if *n == 32 {
-                self.wait.remove(0, id);
-                debug_assert_eq!(self.run.state(id), Some(State::Blocked));
-                self.run.send(Wake(id)).unwrap();
-            }
-        }
     }
 }

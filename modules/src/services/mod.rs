@@ -1,6 +1,7 @@
 //! Bounded synchronous services.
 
 pub mod notification;
+pub mod pool;
 pub mod task;
 pub mod typed;
 

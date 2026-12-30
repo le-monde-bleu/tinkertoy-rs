@@ -1,0 +1,38 @@
+[
+  [
+    "pass",
+    "let a=t; let x=w; assert!(x.publish().is_ok()); assert_eq!(r.take(a),Some([1])); let u=s.request().unwrap(); s.take(u);"
+  ],
+  [
+    "E0382",
+    "w.publish(); w.publish();"
+  ],
+  [
+    "E0277",
+    "fn copy<T:Copy>(_:T){} copy(w);"
+  ],
+  [
+    "E0599",
+    "w.clone();"
+  ],
+  [
+    "E0451",
+    "let _=Writer{ticket:t,used:0};"
+  ],
+  [
+    "E0423",
+    "let _=Ticket(t.0,0);"
+  ],
+  [
+    "E0308",
+    "s.take(t);"
+  ],
+  [
+    "E0382",
+    "let x=r; r.take(t);"
+  ],
+  [
+    "E0277",
+    "fn copy<T:Copy>(_:T){} copy(r);"
+  ]
+]
