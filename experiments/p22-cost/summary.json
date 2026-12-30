@@ -1,0 +1,253 @@
+{
+  "p22": "c6d4740ee700c551a6892dd57eb9578173db7bfc",
+  "sha256": {
+    "cpp-monitor": {
+      "EventScheduler.hpp": "fea20075dbe83cea655a57a782fa7fa1b9b9f31aa32776caaee9b6fbb54ce7b4",
+      "EventControlBlock.hpp": "6d1d301ef537d55d22870f650f93dc658ed7e4975830cdfa2f5b4f8803db5a75",
+      "EventController.hpp": "4013e7e296b90a54ec8d359a59bb8b0660f649aa9a95fee7b2ca856d48a527be",
+      "EventDispatcher.hpp": "fdee7846410d9758bf2afb022973ceaa9bb56bb6cabee0fc502a0f1d87e841ee",
+      "Main.cpp": "d02d677118c3de1c3172ab61f4b887bf880a10c3efff40c65c80a3446a87cf4f",
+      "Syscall.hpp": "31ccdb224f0b140e18a5e57a14f1e1d56386b5e4aa123dbdeedea4e2dd792b06",
+      "User.hpp": "49b4bcec6f1ff9a9450ae5f650ff939a7c6cf2123fb22580d449579c457bdff8"
+    },
+    "p22-monitor": {
+      "systems/shared/event_port.rs": "135f8ef9910b2672adfeba692314f597bd35a33e3fb6f8c73394df3812738cf8",
+      "systems/shared/wire/src/lib.rs": "e4ba2d1abde756b585812136f9acac9b2d49e8f7f7230e81b440a96fe0337858",
+      "systems/monitor/src/main.rs": "86e71cefad742e342bcc12cddb9265332487cbee21d0ba86edfd485dc75d5500"
+    },
+    "cpp-actuator": {
+      "EventScheduler.hpp": "15bd2019c84f638258a4ad46d3a306884b2f783bb70970abb7ecab1d1e01a5e8",
+      "EventControlBlock.hpp": "4b55ecec22c0ed0718c616890563c164a84546765885838dfbeb2ade4eea2331",
+      "EventController.hpp": "4013e7e296b90a54ec8d359a59bb8b0660f649aa9a95fee7b2ca856d48a527be",
+      "EventDispatcher.hpp": "abd73a1043f2c4129b23955c3b62668c9db3f268b411124b93ae3c02bc4b331e",
+      "Main.cpp": "57a8b19ff413e13e5f8f7d617a79e3b9d3334b1b9a739cfbf1e4d817b3f3f02d",
+      "Syscall.hpp": "1a631ef3e0d1b091c04647f92f12c52115204ffc8da981ea45a8a4933b2861fa",
+      "User.hpp": "71b97e3f7a9e8571902d538ad52b80fc0e24b859d89d6116905261ae4589b1a0"
+    },
+    "p22-actuator": {
+      "systems/shared/event_port.rs": "135f8ef9910b2672adfeba692314f597bd35a33e3fb6f8c73394df3812738cf8",
+      "systems/shared/wire/src/lib.rs": "e4ba2d1abde756b585812136f9acac9b2d49e8f7f7230e81b440a96fe0337858",
+      "systems/actuator/src/main.rs": "f92622e3f58a63f34bb236608daaaaf065b46419abb2702df1ab6c2180cca2c4",
+      "apps/actuator/src/lib.rs": "775f9ec89be89ecda1bdbbfd6c5c9524d3a0d079b432ea7318dd13ccd96085cf"
+    },
+    "cpp-gateway": {
+      "ThreadScheduler.hpp": "95d0e3c5ffa282c34aa3213a82adab103fca1bf30dd079cc1f8323f83359615a",
+      "ThreadControlBlock.hpp": "75c84ae7735a0e71839caadf6e371f0cd0c7bb609fd4ef640cdeff7e7b037a4a",
+      "ThreadController.hpp": "ded9233829dcfc7475f59dec93e027fff709ebe50ecd8d6742d4c6dddf1b935e",
+      "ThreadDispatcher.hpp": "1e95162568906595027dd55c5c679c5e6e69e248f741daa045854678ff8f25d9",
+      "Main.cpp": "3c12045e6781f0644cc69a352b0aa4f3e5250adbfd4b1541983a940f91a503b3",
+      "Syscall.hpp": "d6395630fd2d4abc8171851d13b4bfe3f795d68c2f3cfb81b78d53feb9dfd434"
+    },
+    "p22-gateway": {
+      "systems/gateway/src/main.rs": "acf195092c9cf19bc7fcbb1090c8362c5cf9db636a4ba089206b8a449fdc650c",
+      "systems/gateway/src/lib.rs": "1558c8ac1703f3417251d1f60bc3c74d217e7ced8f55c681663e02424c35047f",
+      "systems/gateway/src/controller.rs": "9848ebe4a674ac37a62f81ff2f9ff4031f2ebd892c86d15ff3aef25fb92f2415"
+    }
+  },
+  "categories": [
+    "Scheduler",
+    "TCB",
+    "Controller",
+    "Mapper",
+    "Dispatcher",
+    "ISR",
+    "Init Tasks",
+    "Startup"
+  ],
+  "paper": [
+    [
+      8,
+      1,
+      1,
+      21,
+      2,
+      12,
+      7,
+      13
+    ],
+    [
+      8,
+      1,
+      1,
+      23,
+      2,
+      36,
+      7,
+      12
+    ],
+    [
+      8,
+      29,
+      14,
+      17,
+      1,
+      29,
+      13,
+      11
+    ]
+  ],
+  "counts": {
+    "cpp-monitor": [
+      13,
+      9,
+      6,
+      49,
+      2,
+      15,
+      15,
+      26
+    ],
+    "p22-monitor": [
+      1,
+      0,
+      3,
+      15,
+      3,
+      20,
+      6,
+      17
+    ],
+    "cpp-actuator": [
+      14,
+      7,
+      6,
+      60,
+      2,
+      18,
+      15,
+      22
+    ],
+    "p22-actuator": [
+      1,
+      0,
+      3,
+      22,
+      3,
+      18,
+      6,
+      17
+    ],
+    "cpp-gateway": [
+      15,
+      28,
+      16,
+      30,
+      1,
+      14,
+      11,
+      20
+    ],
+    "p22-gateway": [
+      8,
+      24,
+      31,
+      51,
+      11,
+      15,
+      9,
+      11
+    ],
+    "batch": [
+      8,
+      16,
+      31,
+      23,
+      11,
+      15,
+      9,
+      11
+    ],
+    "word": [
+      8,
+      14,
+      29,
+      32,
+      11,
+      15,
+      9,
+      11
+    ]
+  },
+  "sensitivity": {
+    "cpp-monitor": {
+      "physical_slice": 194,
+      "without_board_helpers": 123
+    },
+    "p22-monitor": {
+      "physical_slice": 86,
+      "without_board_helpers": 65
+    },
+    "cpp-actuator": {
+      "physical_slice": 209,
+      "without_board_helpers": 135
+    },
+    "p22-actuator": {
+      "physical_slice": 91,
+      "without_board_helpers": 70
+    },
+    "cpp-gateway": {
+      "physical_slice": 207,
+      "without_board_helpers": 126
+    },
+    "p22-gateway": {
+      "physical_slice": 201,
+      "without_board_helpers": 160
+    }
+  },
+  "edit_columns": [
+    "shared",
+    "retained",
+    "added",
+    "removed"
+  ],
+  "edits": {
+    "cpp-monitor->cpp-actuator": [
+      0,
+      96,
+      48,
+      39
+    ],
+    "p22-monitor->p22-actuator": [
+      19,
+      16,
+      35,
+      30
+    ],
+    "cpp-monitor->cpp-gateway": [
+      0,
+      20,
+      115,
+      115
+    ],
+    "p22-monitor->batch": [
+      0,
+      2,
+      122,
+      63
+    ],
+    "p22-monitor->word": [
+      0,
+      2,
+      127,
+      63
+    ],
+    "p22-monitor->p22-gateway": [
+      0,
+      2,
+      158,
+      63
+    ],
+    "word->batch": [
+      0,
+      106,
+      18,
+      23
+    ],
+    "word->p22-gateway": [
+      0,
+      129,
+      31,
+      0
+    ]
+  }
+}
