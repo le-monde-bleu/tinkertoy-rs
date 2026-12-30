@@ -4,7 +4,7 @@ use super::pool::{Complete, Error, Pool, Receiver, Ticket, Writer};
 use core::{
     ptr,
     sync::atomic::{
-        AtomicU8,
+        AtomicU32, AtomicU8,
         Ordering::{Acquire, Release},
     },
 };
@@ -43,38 +43,132 @@ const SEALED: u8 = 1;
 const RETURNED: u8 = 2;
 const ABORTED: u8 = 3;
 
-pub struct Channel<const S: usize, const N: usize> {
-    pool: Pool<Cpu, S, N>,
-    signal: [AtomicU8; S],
+// Only the two storage representations below can carry return evidence.
+mod private {
+    use super::*;
+    pub trait Mapping<P> {
+        type Storage: Record;
+    }
+    pub trait Record {
+        const EMPTY: Self;
+        fn separate(&self) -> Option<&AtomicU8>;
+        fn set(&self, phase: u8) {
+            if let Some(cell) = self.separate() {
+                cell.store(phase, Release)
+            }
+        }
+    }
 }
-pub struct Loan<'a, const N: usize>(Writer<'a, Cpu, N>, &'a AtomicU8);
-pub struct Sealed<'a, const N: usize>(Complete<'a, Cpu, N>, &'a AtomicU8);
+pub struct Separate(AtomicU8);
+pub struct InSlot;
+impl private::Record for Separate {
+    const EMPTY: Self = Self(AtomicU8::new(OPEN));
+    fn separate(&self) -> Option<&AtomicU8> {
+        Some(&self.0)
+    }
+}
+impl private::Record for InSlot {
+    const EMPTY: Self = Self;
+    fn separate(&self) -> Option<&AtomicU8> {
+        None
+    }
+}
 
-impl<const S: usize, const N: usize> Channel<S, N> {
+/// The producer returns ownership at publication.
+pub enum Direct {}
+impl Direct {
+    pub fn release<const N: usize, F: private::Record>(frame: Sealed<'_, N, F>) {
+        frame.give()
+    }
+}
+/// The producer may acknowledge return separately, even after publication.
+pub enum Split {}
+impl Split {
+    pub fn release<const N: usize>(frame: Sealed<'_, N, Separate>) {
+        frame.defer().confirm()
+    }
+}
+pub enum Auto {}
+/// Full protection, including an independent return record.
+pub enum All {}
+pub struct Manual<F>(core::marker::PhantomData<F>);
+pub trait Select<P>: private::Mapping<P> {
+    type Flag: private::Record;
+}
+impl<P, M: private::Mapping<P>> Select<P> for M {
+    type Flag = M::Storage;
+}
+impl private::Mapping<Direct> for Auto {
+    type Storage = InSlot;
+}
+impl private::Mapping<Split> for Auto {
+    type Storage = Separate;
+}
+impl<P> private::Mapping<P> for All {
+    type Storage = Separate;
+}
+impl<P> private::Mapping<P> for Manual<Separate> {
+    type Storage = Separate;
+}
+impl private::Mapping<Direct> for Manual<InSlot> {
+    type Storage = InSlot;
+}
+pub type Bound<P, M, const S: usize, const N: usize> = Channel<S, N, <M as Select<P>>::Flag>;
+
+/// In a split binding, publication alone does not acknowledge return.
+/// Losing this receipt quarantines the slot.
+pub struct Deferred<'a>(&'a Separate);
+impl Deferred<'_> {
+    pub fn confirm(self) {
+        private::Record::set(self.0, RETURNED)
+    }
+}
+impl<'a, const N: usize> Sealed<'a, N, Separate> {
+    pub fn defer(self) -> Deferred<'a> {
+        self.0.publish();
+        Deferred(self.1)
+    }
+}
+
+pub struct Channel<const S: usize, const N: usize, F: private::Record = Separate> {
+    pool: Pool<Cpu, S, N>,
+    signal: [F; S],
+}
+pub struct Loan<'a, const N: usize, F: private::Record = Separate>(Writer<'a, Cpu, N>, &'a F);
+pub struct Sealed<'a, const N: usize, F: private::Record = Separate>(Complete<'a, Cpu, N>, &'a F);
+
+impl<const S: usize, const N: usize, F: private::Record> Channel<S, N, F> {
     pub const fn new() -> Self {
         Self {
             pool: Pool::new(),
-            signal: [const { AtomicU8::new(OPEN) }; S],
+            signal: [const { F::EMPTY }; S],
         }
     }
+    pub fn owner(&self) -> Option<Full<'_, S, N, { u32::MAX }, F>> {
+        Full::attach(self)
+    }
     /// Only pass the resulting non-copyable loan to a replaceable producer.
-    pub fn lend(&self, slot: usize, sequence: u32) -> Option<Loan<'_, N>> {
+    pub fn lend(&self, slot: usize, sequence: u32) -> Option<Loan<'_, N, F>> {
         Some(Loan(self.pool.grant(slot, sequence)?, &self.signal[slot]))
     }
 }
-impl<const S: usize, const N: usize> Default for Channel<S, N> {
+impl<const S: usize, const N: usize, F: private::Record> Default for Channel<S, N, F> {
     fn default() -> Self {
         Self::new()
     }
 }
-impl<'a, const N: usize> Loan<'a, N> {
+impl<'a, const N: usize, F: private::Record> Loan<'a, N, F> {
     pub fn push(&mut self, b: u8) -> bool {
         self.0.push(b)
     }
-    pub fn finish(self) -> Result<Sealed<'a, N>, Self> {
+    pub fn finish(self) -> Result<Sealed<'a, N, F>, Self> {
         match self.0.finish() {
             Ok(done) => {
-                self.1.store(SEALED, Release);
+                if self.1.separate().is_none() {
+                    done.mark_sealed()
+                } else {
+                    self.1.set(SEALED)
+                }
                 Ok(Sealed(done, self.1))
             }
             Err(w) => Err(Self(w, self.1)),
@@ -83,26 +177,26 @@ impl<'a, const N: usize> Loan<'a, N> {
     /// Consume the only CPU writer without inventing a successful short frame.
     pub fn abort(self) {
         self.0.discard();
-        self.1.store(ABORTED, Release);
+        self.1.set(ABORTED);
     }
 }
-impl<const N: usize> Sealed<'_, N> {
+impl<const N: usize, F: private::Record> Sealed<'_, N, F> {
     pub fn give(self) {
         self.0.publish();
-        self.1.store(RETURNED, Release);
+        self.1.set(RETURNED);
     }
 }
 
 #[derive(Clone, Copy, Debug)]
 pub struct Request<'a> {
-    signal: &'a AtomicU8,
+    identity: &'a AtomicU32,
     slot: usize,
     client: u8,
     sequence: u32,
 }
 impl PartialEq for Request<'_> {
     fn eq(&self, b: &Self) -> bool {
-        ptr::eq(self.signal, b.signal)
+        ptr::eq(self.identity, b.identity)
             && self.slot == b.slot
             && self.sequence == b.sequence
             && self.client == b.client
@@ -145,13 +239,21 @@ pub struct Delivery<'a>(Request<'a>);
 
 /// A single notification remains reserved until commit, including retries.
 /// LIMIT bounds generations per slot for verification and deployment.
-pub struct Full<'a, const S: usize, const N: usize, const LIMIT: u32 = { u32::MAX }> {
-    channel: &'a Channel<S, N>,
+pub struct Full<
+    'a,
+    const S: usize,
+    const N: usize,
+    const LIMIT: u32 = { u32::MAX },
+    F: private::Record = Separate,
+> {
+    channel: &'a Channel<S, N, F>,
     slots: [Entry<'a, N>; S],
     notice: Option<Request<'a>>,
 }
-impl<'a, const S: usize, const N: usize, const LIMIT: u32> Full<'a, S, N, LIMIT> {
-    pub fn attach(channel: &'a Channel<S, N>) -> Option<Self> {
+impl<'a, const S: usize, const N: usize, const LIMIT: u32, F: private::Record>
+    Full<'a, S, N, LIMIT, F>
+{
+    pub fn attach(channel: &'a Channel<S, N, F>) -> Option<Self> {
         // The private pool can only be attached here. Slot zero elects the sole owner.
         let mut first = Some(channel.pool.attach(0)?);
         let slots = core::array::from_fn(|i| Entry {
@@ -182,7 +284,7 @@ impl<'a, const S: usize, const N: usize, const LIMIT: u32> Full<'a, S, N, LIMIT>
         }
         let t = e.rx.request_bounded(LIMIT)?;
         let r = Request {
-            signal: &self.channel.signal[slot],
+            identity: t.identity(),
             slot,
             client,
             sequence: t.sequence(),
@@ -207,12 +309,31 @@ impl<'a, const S: usize, const N: usize, const LIMIT: u32> Full<'a, S, N, LIMIT>
         e.phase = Cancelled;
         true
     }
+    fn progress(&self, r: Request<'a>) -> Option<u8> {
+        use super::pool::Progress;
+        let (active, t) = self.slots.get(r.slot)?.active?;
+        if active != r {
+            return None;
+        }
+        Some(match self.channel.signal[r.slot].separate() {
+            Some(cell) => cell.load(Acquire),
+            None => match t.progress() {
+                Progress::Open => OPEN,
+                Progress::Sealed => SEALED,
+                Progress::Published => RETURNED,
+                Progress::Discarded => ABORTED,
+            },
+        })
+    }
     pub fn complete(&mut self, r: Request<'a>, response: u32) -> bool {
         if response != r.sequence {
             return false;
         }
-        let Some(e) = self.entry(r) else { return false };
-        if !matches!(r.signal.load(Acquire), SEALED | RETURNED) || !e.endpoint.resolve(&r) {
+        if !matches!(self.progress(r), Some(SEALED | RETURNED)) {
+            return false;
+        }
+        let e = &mut self.slots[r.slot];
+        if !e.endpoint.resolve(&r) {
             return false;
         }
         e.phase = Filled;
@@ -220,11 +341,14 @@ impl<'a, const S: usize, const N: usize, const LIMIT: u32> Full<'a, S, N, LIMIT>
     }
     /// Poll the trusted return path, never a caller-supplied 'stopped' flag.
     pub fn confirm_stopped(&mut self, r: Request<'a>) -> bool {
-        let Some(e) = self.entry(r) else { return false };
+        let Some(progress) = self.progress(r) else {
+            return false;
+        };
+        let e = &mut self.slots[r.slot];
         if !matches!(e.phase, Cancelled | Filled) {
             return false;
         }
-        match r.signal.load(Acquire) {
+        match progress {
             RETURNED => {
                 let Some(value) = e.rx.take(e.active.unwrap().1) else {
                     return false;
@@ -236,7 +360,7 @@ impl<'a, const S: usize, const N: usize, const LIMIT: u32> Full<'a, S, N, LIMIT>
             ABORTED if e.phase == Cancelled => {}
             _ => return false,
         }
-        r.signal.store(OPEN, Release);
+        self.channel.signal[r.slot].set(OPEN);
         if e.phase == Cancelled {
             e.active = None;
             e.phase = Free

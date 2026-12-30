@@ -8,6 +8,12 @@ use core::{
     },
 };
 
+pub(super) enum Progress {
+    Open,
+    Sealed,
+    Published,
+    Discarded,
+}
 const FREE: u32 = 1;
 const REQUEST: u32 = 2;
 const WRITING: u32 = 3;
@@ -33,7 +39,18 @@ impl<D, const N: usize> Clone for Ticket<'_, D, N> {
         *self
     }
 }
-impl<D, const N: usize> Ticket<'_, D, N> {
+impl<'a, D, const N: usize> Ticket<'a, D, N> {
+    pub(super) fn identity(self) -> &'a AtomicU32 {
+        &self.0.state
+    }
+    pub(super) fn progress(self) -> Progress {
+        match self.0.state.load(Acquire) {
+            u32::MAX => Progress::Sealed,
+            x if x == self.1 + READY => Progress::Published,
+            x if x == self.1 + STEP + FREE => Progress::Discarded,
+            _ => Progress::Open,
+        }
+    }
     pub fn sequence(self) -> u32 {
         self.1
     }
@@ -41,6 +58,11 @@ impl<D, const N: usize> Ticket<'_, D, N> {
 /// Full but still private. Dropping this receipt leaves the slot isolated.
 pub struct Complete<'a, D, const N: usize>(Ticket<'a, D, N>);
 impl<D, const N: usize> Complete<'_, D, N> {
+    // Only while the owner pins this generation. The largest admitted
+    // sequence is MAX-7, and even its successor FREE is only MAX-2.
+    pub(super) fn mark_sealed(&self) {
+        self.0.identity().store(u32::MAX, Release)
+    }
     pub fn publish(self) {
         self.0 .0.state.store(self.0 .1 + READY, Release);
     }
@@ -151,7 +173,16 @@ mod tests {
     fn no_wrap() {
         let p = Pool::<(), 1, 1>::new();
         let mut r = p.attach(0).unwrap();
-        p.0[0].state.store(u32::MAX - 2, Relaxed);
+        p.0[0].state.store(u32::MAX - 6, Relaxed);
+        let t = r.request().unwrap();
+        let mut w = p.grant(0, t.sequence()).unwrap();
+        assert!(w.push(9));
+        let done = w.finish().ok().unwrap();
+        done.mark_sealed();
+        assert!(matches!(t.progress(), Progress::Sealed));
+        assert!(r.take(t).is_none() && p.grant(0, t.sequence()).is_none());
+        done.publish();
+        assert_eq!(r.take(t), Some([9]));
         assert_eq!(r.request().err(), Some(Error::Exhausted));
         assert!(p.grant(0, u32::MAX - 3).is_none());
     }

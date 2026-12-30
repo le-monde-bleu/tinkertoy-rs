@@ -1,0 +1,170 @@
+[
+  {
+    "target": "thumbv7m-none-eabi",
+    "sha256": "7712ceaca86687474dd61933c1da010025d9b55fcf8a048a7c6e2b01e98cf315",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "mode": "Full",
+    "port": "Direct",
+    "pipe": 20,
+    "address": 536870932,
+    "stacks": 3104,
+    "state": 20,
+    "sections": {
+      ".vectors": 92,
+      ".text": 9476,
+      ".data": 0,
+      ".bss": 40,
+      ".stacks": 3104
+    },
+    "file": 9568,
+    "memory": 12712,
+    "load": "4eed0e8ce79c7dbfcd154a3d82c5e661122a5be571e8349a5ecd57e1bc9be9fa",
+    "flash": 9568
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "32129c3b6376be7e4933c2bd673a4b683b74de7258f76b3c55a56ecbe340b1e4",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "mode": "Full",
+    "port": "Direct",
+    "pipe": 20,
+    "address": 1092868,
+    "stacks": 12288,
+    "state": 20,
+    "sections": {
+      ".text": 10614,
+      ".rodata": 2745,
+      ".data": 60,
+      ".bss": 30872
+    },
+    "file": 13419,
+    "memory": 44303,
+    "load": "97467ff8f76d7b5837e4d079eb0d937c3b8dbc5174808ee84d866f8cb80f0c03"
+  },
+  {
+    "target": "thumbv7m-none-eabi",
+    "sha256": "cea4e21fcd2bc7a84d4c35502d9c5a656f3a24ef744d7f6102968be6119af9ae",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "mode": "Auto",
+    "port": "Direct",
+    "pipe": 16,
+    "address": 536870932,
+    "stacks": 3104,
+    "state": 20,
+    "sections": {
+      ".vectors": 92,
+      ".text": 9436,
+      ".data": 0,
+      ".bss": 40,
+      ".stacks": 3104
+    },
+    "file": 9528,
+    "memory": 12672,
+    "load": "e2d7007231329c8676f95c273cdf60adb0ebd4f674ba16ec6c73315936db12b6",
+    "flash": 9528
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "c4d4a3affcc643a27a4be0779982824026970567f8995fbfa64be08d939ab07c",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "mode": "Auto",
+    "port": "Direct",
+    "pipe": 16,
+    "address": 1092836,
+    "stacks": 12288,
+    "state": 20,
+    "sections": {
+      ".text": 10582,
+      ".rodata": 2745,
+      ".data": 60,
+      ".bss": 30868
+    },
+    "file": 13387,
+    "memory": 44267,
+    "load": "a3849c1e3449242e4af8902e9308be10225d9d23b1bb651e279ec124b7be8cc2"
+  },
+  {
+    "target": "thumbv7m-none-eabi",
+    "sha256": "dc381307613ef16cb95fc1f0863969af96129f54d286b5c9eee2c75e2876d8c7",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "mode": "Manual",
+    "port": "Direct",
+    "pipe": 16,
+    "address": 536870932,
+    "stacks": 3104,
+    "state": 20,
+    "sections": {
+      ".vectors": 92,
+      ".text": 9436,
+      ".data": 0,
+      ".bss": 40,
+      ".stacks": 3104
+    },
+    "file": 9528,
+    "memory": 12672,
+    "load": "e2d7007231329c8676f95c273cdf60adb0ebd4f674ba16ec6c73315936db12b6",
+    "flash": 9528
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "472cef08d1aee04408c994190c2b047a42470cbfea1727356f79bdf9e4a7ce08",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "mode": "Manual",
+    "port": "Direct",
+    "pipe": 16,
+    "address": 1092836,
+    "stacks": 12288,
+    "state": 20,
+    "sections": {
+      ".text": 10582,
+      ".rodata": 2745,
+      ".data": 60,
+      ".bss": 30868
+    },
+    "file": 13387,
+    "memory": 44267,
+    "load": "a3849c1e3449242e4af8902e9308be10225d9d23b1bb651e279ec124b7be8cc2"
+  },
+  {
+    "target": "thumbv7m-none-eabi",
+    "sha256": "95c8421f484a85efab05536f4d18837979b0ef8fe3114bc6e87e95b8dfa5242c",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "mode": "Fallback",
+    "port": "Split",
+    "pipe": 20,
+    "address": 536870932,
+    "stacks": 3104,
+    "state": 20,
+    "sections": {
+      ".vectors": 92,
+      ".text": 9476,
+      ".data": 0,
+      ".bss": 40,
+      ".stacks": 3104
+    },
+    "file": 9568,
+    "memory": 12712,
+    "load": "4eed0e8ce79c7dbfcd154a3d82c5e661122a5be571e8349a5ecd57e1bc9be9fa",
+    "flash": 9568
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "03a9cbfb154677c56b876fbca6a616192a3de33956dbafbd8afe719219d75d52",
+    "output": "P15 TIMEOUT STOP\nP15 FULL RETRY\nP15 B 3300 ONCE\n",
+    "mode": "Fallback",
+    "port": "Split",
+    "pipe": 20,
+    "address": 1092868,
+    "stacks": 12288,
+    "state": 20,
+    "sections": {
+      ".text": 10614,
+      ".rodata": 2745,
+      ".data": 60,
+      ".bss": 30872
+    },
+    "file": 13419,
+    "memory": 44303,
+    "load": "97467ff8f76d7b5837e4d079eb0d937c3b8dbc5174808ee84d866f8cb80f0c03"
+  }
+]

@@ -1,14 +1,17 @@
-//! Full baseline. Only the wiring has access to the physical channel.
+//! Direct CPU return. Only the wiring has access to the physical channel.
 #![no_std]
 #![no_main]
 #![forbid(unsafe_code)]
 use tt_modules::services::{
-    full::{Channel, Full},
+    full::{Auto, Bound, Direct},
     pool::Error,
 };
 use tt_startup::{invoke, write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 
-static PIPE: Channel<2, 2> = Channel::new();
+type Port = Direct;
+type Mode = Auto;
+type Pipe = Bound<Port, Mode, 2, 2>;
+static PIPE: Pipe = Pipe::new();
 const RUN: u8 = 16;
 const TAG: u8 = 17;
 const PAUSE: u8 = 18;
@@ -82,7 +85,7 @@ extern "C" fn sensor() -> ! {
     let done = b.finish().ok().unwrap();
     assert_eq!(invoke(PAUSE, second), 0); // completion includes the writer's response tag
     assert_eq!(invoke(STOP_TAG, 0), second);
-    done.give();
+    Port::release(done);
     loop {
         pause()
     }
@@ -94,7 +97,7 @@ impl Startup<2> for Driver {
         Self::Idle
     }
     fn main(_: Device) -> ! {
-        let mut owner = Full::<2, 2>::attach(&PIPE).unwrap();
+        let mut owner = PIPE.owner().unwrap();
         let mut app = demo_sampler::App::default();
         let a = owner.issue(0, CLIENT).unwrap();
         assert_eq!(invoke(TAG, 0), u32::MAX);
@@ -120,7 +123,7 @@ impl Startup<2> for Driver {
         let c = owner.issue(1, CLIENT).unwrap();
         let mut w = PIPE.lend(1, c.sequence()).unwrap();
         demo_sampler::sample(0, |v| assert!(w.push(v)));
-        w.finish().ok().unwrap().give();
+        Port::release(w.finish().ok().unwrap());
         assert!(owner.complete(c, c.sequence()) && owner.confirm_stopped(c));
         assert!(owner.notify(c) && !owner.notify(b));
         let d = owner.claim(c, CLIENT).unwrap();

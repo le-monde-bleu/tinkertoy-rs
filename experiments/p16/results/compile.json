@@ -1,0 +1,30 @@
+[
+  [
+    "pass",
+    "fn ok(){let _=Bound::<Direct,Manual<InSlot>,1,1>::new();}"
+  ],
+  [
+    "E0277",
+    "fn bad(){let _=Bound::<Split,Manual<InSlot>,1,1>::new();}"
+  ],
+  [
+    "E0599",
+    "fn bad(x:Sealed<'_,1,InSlot>){x.defer();}"
+  ],
+  [
+    "E0308",
+    "fn bad(x:Sealed<'_,1,InSlot>){Split::release(x);}"
+  ],
+  [
+    "E0382",
+    "fn bad(x:Deferred){x.confirm();x.confirm();}"
+  ],
+  [
+    "E0277",
+    "struct Claim; impl Select<Split> for Claim{type Flag=InSlot;}"
+  ],
+  [
+    "E0277",
+    "struct Port;fn bad(){let _=Bound::<Port,Auto,1,1>::new();}"
+  ]
+]

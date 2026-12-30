@@ -103,5 +103,8 @@
 |P15/S1 Full 身份与写权已验|来源通道、槽、客户端、代次匹配。Endpoint 唯一决出完成或取消。Loan、Sealed、Delivery 不可复制|[下游编译](../../experiments/p15/results/compile.json)、[错误域和凭证遗失](../../modules/tests/full.rs)。短帧保留写权，跨域交付归还原凭证，耗尽拒绝|依赖唯一 Full、授权方保管通道、调用者与响应标签可信接线。独立 Endpoint 要求连接键不重用。改变键、签发或调用入口后复验|
 |P15/S2 CPU 停写已验|取消、封存和请求停写均不能解锁。唯一写者给出完整值或中止，管理者 Acquire 观察归还才可收尾。缺证保持占用|[两端回执](../../experiments/p15/results/machine.json)、[并发 Miri](../../experiments/p15/results/miri.txt)、[原子顺序](../../experiments/p15/README.md)。复用后拒绝旧完成和旧停写命令|限独立 CPU 写者，不能外推出设备 DMA 静止。更换写者、归还通道、原子顺序或硬件协议须重验|
 |P15/S3 Full 交付已验|队满保留原值。唯一领取凭证，消费失败恢复 Notified，成功只提交一次。确认丢失只重发确认，确认后方可再签发|[P11 贯穿用例](../../experiments/p15/results/replay.txt)、[单槽与双槽枚举](../../experiments/p15/results/model.txt)核对占用和提交历史。遗失领取权时隔离|限单项通知及失败无不可逆副作用的消费者。更换通知、消费、确认语义或优化检查后重验。P16–P18 的裁剪与替换保证仍待验|
+|P16/S1 选择已验|Direct 可合并记录。Split 需要独立回执，未知关系不能自动获得 InSlot。手选同样受约束|[类型等式与延迟回执](../../modules/tests/selection.rs)、[编译拒绝](../../experiments/p16/results/compile.json)、[两端产物](../../experiments/p16/results/machine.json)|新增可重放发布、外部写者或返回入口须重新审查，不继承 Direct 证据|
+|P16/S2 归还已验|槽字地址、槽、客户与代次绑定。MAX 只表示封存，未交回不能收尾。取消仍需等待归还。Split 单有 READY 不足以放行|[池上界与宿主](../../experiments/p16/results/host.txt)、[定向 Miri](../../experiments/p16/results/miri.txt)、[模型](../../experiments/p16/results/model.txt)|要求独占管理者、单写者和非回绕代次。改变步长、上界、Acquire/Release 或复用时机须重验。无 DMA 保证|
+|P16/S3 交付和成员保护保留|保留背压、一次提交、旧请求拒绝。就绪 order 仍是唯一实例账本，未提供关闭入口|[重放](../../experiments/p16/results/replay.txt)、[队列替换与回滚](../../experiments/p16/results/host.txt)|P15 消费假设不变。队列若改为共享实例表需另证等价|
 
 P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和声明逐项复核。尚未迁入的路径保持待验。

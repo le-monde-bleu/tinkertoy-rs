@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "source": "e89f372f45f3b7994fe4ab43ca5395e270fe52e26737541584ca9ba586865543",
+    "plugin": "beb9445a73c83540554a6d58d3489919df23f2290a5a2f0a4371ef7c6f754e13",
+    "system": "p9",
+    "role": "sampler",
+    "save": 182,
+    "stacks": {
+      "0": [
+        536870968,
+        2048
+      ],
+      "1": [
+        536873032,
+        1024
+      ],
+      "irq": [
+        536877056,
+        2048
+      ]
+    },
+    "records": 376,
+    "instructions": 11458,
+    "sha256": "cea4e21fcd2bc7a84d4c35502d9c5a656f3a24ef744d7f6102968be6119af9ae"
+  },
+  "water": [
+    48,
+    440,
+    176
+  ],
+  "active": {
+    "kernel": 48,
+    "user": 616,
+    "total": 664,
+    "joint": 664,
+    "concurrent_user": 616,
+    "raw_psp_sum": 560,
+    "raw_peaks": {
+      "0": 416,
+      "1": 144
+    },
+    "peaks": {
+      "0": 440,
+      "1": 176
+    },
+    "first": 6386,
+    "exception_entries": {
+      "11": 19
+    },
+    "saves": 19,
+    "witness": {
+      "0": [
+        6843,
+        "0xba",
+        11,
+        32
+      ],
+      "irq": [
+        6861,
+        "0x4bc",
+        11,
+        0
+      ],
+      "1": [
+        7377,
+        "0xba",
+        11,
+        32
+      ],
+      "joint": [
+        7395,
+        "0x4bc",
+        11,
+        48,
+        {
+          "0": 440,
+          "1": 176
+        }
+      ]
+    }
+  }
+}

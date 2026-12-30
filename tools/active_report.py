@@ -108,7 +108,7 @@ def replay(meta, raw):
     )
     check(
         (saves > 0) == (meta["system"] != "zephyr")
-        and counts.get("11" if lifecycle or meta.get("role") in ("pipeline", "jobs") else "22", 0) > 0,
+        and counts.get("11" if lifecycle or meta.get("role") in ("pipeline", "jobs", "sampler") else "22", 0) > 0,
         "missing IRQ or software saves",
     )
     user = sum(peaks.values())
