@@ -140,3 +140,11 @@ P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和
 |可信底座与上层隔离|[宏展开与链接行](../../experiments/p22-eval/results/boundary.json) 覆盖 ARM 与 IA-32 各九个配置。宏展开敏感项只命中 tt-startup。两种 Gateway 底座命中行在 ARM 同为 70，在 IA-32 同为 69|链接行是 LLVM 调试位置统计。未证明全部底座 API 健全。对照 RTOS 适配的 FFI 与 MMIO 不进入 P22 镜像|
 |缓冲池写权、交付与拒绝|[主机 72 项](../../experiments/p22-eval/results/host.txt)、[Miri 71 项](../../experiments/p22-eval/results/miri.txt)。bounded_full 在主机核对 78429 条边，零不匹配。Gateway 批量与逐字响应通过同一校验|有界模型与有限负载，不能用通过率推断其他系统的安全性或任意设备停写|
 |镜像与测量一致性|[离线核验](../../experiments/p22-eval/audit.py) 对照 P22 固定镜像、运行闭环、栈重放、物理布局和性能记录，分开记录独立和与联合峰值|活动深度仅表示观测范围，不据此缩减栈或主张越界前强制保护|
+
+## P22 独立实验 · Gateway 只读 FrameView
+
+沿用 P22 槽位身份、代次和发布检查。只有 READY 且票据匹配才交付，FrameView 私有构造，只按值读字节。for<'v> 使返回值独立于本次借用，回调结束前保持 READY，结束后才发布下一代 FREE。无效帧正常返回也释放，回调不返回可能阻塞复用。仅限既有 CPU 写入模型。
+
+五个编译反例与 Miri 覆盖借用边界和部分执行交错。foundation 无修改，ARM / IA-32 可信可达行 70 / 69，宏展开敏感行 29 / 37，上层 0。镜像无已检查的堆分配符号。
+
+[实验记录与复核方法](../../experiments/p22-view/README.md)

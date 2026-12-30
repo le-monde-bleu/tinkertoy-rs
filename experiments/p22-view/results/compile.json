@@ -1,0 +1,26 @@
+[
+  [
+    "pass",
+    "let value=r.with_frame(t,|v|v.get(0)); let next=r.request();"
+  ],
+  [
+    "lifetime may not live long enough",
+    "let escaped=r.with_frame(t,|v|v);"
+  ],
+  [
+    "E0501",
+    "r.with_frame(t,|_|r.request());"
+  ],
+  [
+    "E0616",
+    "r.with_frame(t,|v|v.0[0].store(9,core::sync::atomic::Ordering::Relaxed));"
+  ],
+  [
+    "E0423",
+    "let fake=FrameView(&[core::sync::atomic::AtomicU8::new(1)]);"
+  ],
+  [
+    "E0599",
+    "r.with_frame(t,|v|v.push(1));"
+  ]
+]
