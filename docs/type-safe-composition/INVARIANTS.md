@@ -112,5 +112,8 @@
 |P18/S1 槽与请求身份|Lane 私有绑定同一物理槽的唯一接收端和归还记录，不能复制。管理者按槽、域和代次核对活动请求|[编译约束](../../experiments/p18/results/compile.json)、[banks、domains、cancellation](../../experiments/p18/client/checks.rs)。反接槽映射与放宽代次均被检出|授权顺序由可信组装者保证。换库重验 placement，换完整服务同时重验签发和验证。已绑定的槽不自动回收|
 |P18/S2 生产与归还|写入、封存、归还分别执行，普通完成不能释放活写者。丢失写权凭证保持隔离|[生产与储存替换](../../experiments/p18/results/runs.json)、[模型](../../experiments/p18/results/model.txt)、[Miri](../../experiments/p18/results/miri.txt)|默认模型不替外部服务背书。下游限固定单字节 CPU 写者，受信接线调用 seal/release。更换写者或发布路径重验 bytes、publication|
 |P18/S3 通知与提交|Full 持有占用位和阶段，队首匹配后才允许领取。拒收保留通知与值，提交后只确认一次|[依赖图](../../experiments/p18/ledger.json)、[两端回执](../../experiments/p18/results/boards.json)。漏写拒收与背压的关系会漏选失败用例|假设队首稳定、拒收无副作用。换通知、消费或集中服务重验 notice、acceptance、delivery。未知关系全量复核，测试结果不授予 Auto 资格|
+|P19/S1 资源归属与恢复|部分写者退出前拒绝复用，旧代次不能完成新请求。满队列和拒收允许重试，确认一次，闭环结束两槽 Free|[Edge 两端回执](../../experiments/p19/results/work.json)、[Sampler 五方案](../../experiments/p19/results/sampler.json)、[对照模型](../../experiments/p19/README.md)|CPU 写者、2 槽、单通知。Edge 注入固定顺序，独立写任务另测。更换停写证据、传输或通知实现须重验身份、发布与交付|
+|P19/S2 告警与控制顺序|高温必须取得对应序号的告警回执，嵌套返回后恢复原事件。重复或无授权控制拒绝|[告警分派](../../systems/workloads/src/alarm.rs)、[控制](../../apps/edge/src/lib.rs)、[双端输出](../../experiments/p19/results/work.json)|确定性反馈和同步嵌套事件。异步抢占或真实设备接入须重验事件顺序、访问结束与输出副作用|
+|P19/S3 可信边界与预算|产品底座未改，新增上层禁止 unsafe。静态池与栈有界，检查两端镜像分配符号。Lifecycle 只在提交后回收一次|[镜像检查](../../experiments/p19/common.py)、[水位](../../experiments/p19/results/water.json)、[生命周期](../../systems/workloads/src/lifecycle.rs)|水位仅为已测 ARM 路径。固定读者批量提交不能代替可取消协议。加载内容相同仅支持本次测量复用，不能授权新组合省略检查|
 
 P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和声明逐项复核。尚未迁入的路径保持待验。

@@ -1,0 +1,158 @@
+[
+  {
+    "role": "pipeline",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "556596b9bdc3e361853de05e7029673eae257c4f90ccbc69c69dd1269a93c330",
+    "output": "PIPE FIFO 42\n",
+    "load": "462b9f1248beac2e8355d6a3bb311c4c84bb1e90744439c92b35c3b3cd8491ab",
+    "file": 3469,
+    "memory": 5565,
+    "sections": {
+      ".vectors": 92,
+      ".text": 3377,
+      ".data": 0,
+      ".bss": 16,
+      ".stacks": 2080
+    },
+    "state": 16,
+    "stacks": 2080,
+    "pool": {},
+    "flash": 3469
+  },
+  {
+    "role": "lifecycle",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "16c9f0ff1c8877d8dcdb56208702af8358f87328c174a73ab4ea98a0d94ecc6c",
+    "output": "LIFE 6 RECLAIMED\n",
+    "load": "758f83de16f65c92bc898b83da1b0efa246e4056f3114b2b675f9e55bdd7443c",
+    "file": 6276,
+    "memory": 8484,
+    "sections": {
+      ".vectors": 92,
+      ".text": 6184,
+      ".data": 0,
+      ".bss": 128,
+      ".stacks": 2080
+    },
+    "state": 120,
+    "stacks": 2080,
+    "pool": {},
+    "flash": 6276
+  },
+  {
+    "role": "thermal",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "8f33d6278a704e520cf9423f712f5b685815b8820608dd7a3e0e95ec3cbc1e3c",
+    "output": "THERMAL 79 NORMAL\nTHERMAL PREEMPT 2\nTHERMAL 80 RESUMED\nCONTROL RETURNED\n",
+    "load": "3644e276b422276af24ab58959ab38fad2ce607ca6f74de764e548d473e69a85",
+    "file": 3845,
+    "memory": 5965,
+    "sections": {
+      ".vectors": 92,
+      ".text": 3753,
+      ".data": 0,
+      ".bss": 56,
+      ".stacks": 2064
+    },
+    "state": 52,
+    "stacks": 2064,
+    "pool": {},
+    "flash": 3845
+  },
+  {
+    "role": "edge",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "ba37c599e3d3e919c103028a89aa08f2e1ff9ee4a4c80f7345c57a515d0ee0d0",
+    "output": "EDGE A0 STOP B4 RETRY\nEDGE 1 OFF\nTHERMAL PREEMPT 2\nEDGE 2 ON\nEDGE 3 OFF FREE 2 ISOLATED 0\nCONTROL RETURNED\n",
+    "load": "3ef9b545c6e1d4682575e02d299a4fbd3127b4d8478e96262e097ae917952ccc",
+    "file": 12328,
+    "memory": 14464,
+    "sections": {
+      ".vectors": 92,
+      ".text": 12236,
+      ".data": 0,
+      ".bss": 72,
+      ".stacks": 2064
+    },
+    "state": 52,
+    "stacks": 2064,
+    "pool": {
+      "_ZN4edge4PIPE17he8a820fd047546b1E": 16
+    },
+    "flash": 12328
+  },
+  {
+    "role": "pipeline",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "b82dcc83ee8daa78fa66bafed4e7b7a6828c32ceb87b8075de536a1a4e4680bb",
+    "output": "PIPE FIFO 42\n",
+    "load": "bb6479017602beb7bdcdfd57176506bf9faf82f4aaf1edbe237910c149697b1e",
+    "file": 5229,
+    "memory": 31993,
+    "sections": {
+      ".text": 4148,
+      ".rodata": 1021,
+      ".data": 60,
+      ".bss": 26752
+    },
+    "state": 16,
+    "stacks": 8192,
+    "pool": {}
+  },
+  {
+    "role": "lifecycle",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "bd04307b8fa689fbef1f4320607e9f008e29258d933239328e9d95e871bc48a8",
+    "output": "LIFE 6 RECLAIMED\n",
+    "load": "954ac4bcd95da526a224f3907d6eeae40b1efbe09f21e7c481cb1c10a9b6fb60",
+    "file": 9643,
+    "memory": 36515,
+    "sections": {
+      ".text": 7742,
+      ".rodata": 1841,
+      ".data": 60,
+      ".bss": 26860
+    },
+    "state": 120,
+    "stacks": 8192,
+    "pool": {}
+  },
+  {
+    "role": "thermal",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "67bfbc076bfa4e91b1c7ff2e4f6452b22683c917a360da0c12f8047a252cc031",
+    "output": "THERMAL 79 NORMAL\nTHERMAL PREEMPT 2\nTHERMAL 80 RESUMED\nCONTROL RETURNED\n",
+    "load": "678269f32b23b27af89bbac32e167e460080ded30e3c7aa288b5d2aa033cb63d",
+    "file": 5501,
+    "memory": 26157,
+    "sections": {
+      ".text": 4304,
+      ".rodata": 1137,
+      ".data": 60,
+      ".bss": 20644
+    },
+    "state": 52,
+    "stacks": 2048,
+    "pool": {}
+  },
+  {
+    "role": "edge",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "bc2d52d6dfa6a0faef5dd8f2f64d1b5e12a9a4d7d8fd716685d9f055f55a6578",
+    "output": "EDGE A0 STOP B4 RETRY\nEDGE 1 OFF\nTHERMAL PREEMPT 2\nEDGE 2 ON\nEDGE 3 OFF FREE 2 ISOLATED 0\nCONTROL RETURNED\n",
+    "load": "46cdbd6ef225e1d646fa22dba8ceef9bb73f2d6e1abae069da709062590f57a6",
+    "file": 17630,
+    "memory": 38302,
+    "sections": {
+      ".text": 13957,
+      ".rodata": 3613,
+      ".data": 60,
+      ".bss": 20660
+    },
+    "state": 52,
+    "stacks": 2048,
+    "pool": {
+      "_ZN4edge4PIPE17hd8c68fa6341feebfE": 16
+    }
+  }
+]

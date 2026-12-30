@@ -1,0 +1,195 @@
+{
+  "gateway": {
+    "word": {
+      "first_to_last": {
+        "median": 4081.0,
+        "p95": 4485,
+        "group_range": [
+          4079.0,
+          4083.5
+        ]
+      },
+      "last_to_last": {
+        "median": 3143.0,
+        "p95": 3249,
+        "group_range": [
+          3143.0,
+          3143.0
+        ]
+      },
+      "receive": {
+        "median": 939.0,
+        "p95": 1341,
+        "group_range": [
+          937.0,
+          939.0
+        ]
+      },
+      "translate": {
+        "median": 2545.0,
+        "p95": 2651,
+        "group_range": [
+          2545.0,
+          2545.0
+        ]
+      },
+      "send": {
+        "median": 597.0,
+        "p95": 597,
+        "group_range": [
+          597.0,
+          597.0
+        ]
+      },
+      "rtt_ms": {
+        "median": 3.7925,
+        "p95": 4.5662,
+        "group_range": [
+          3.7365500000000003,
+          3.90355
+        ]
+      },
+      "svc": 103
+    },
+    "pool": {
+      "first_to_last": {
+        "median": 2848.0,
+        "p95": 3399,
+        "group_range": [
+          2846.0,
+          2853.0
+        ]
+      },
+      "last_to_last": {
+        "median": 1900.0,
+        "p95": 2016,
+        "group_range": [
+          1900.0,
+          1900.0
+        ]
+      },
+      "receive": {
+        "median": 949.0,
+        "p95": 1498,
+        "group_range": [
+          947.0,
+          949.0
+        ]
+      },
+      "translate": {
+        "median": 1299.0,
+        "p95": 1415,
+        "group_range": [
+          1299.0,
+          1299.0
+        ]
+      },
+      "send": {
+        "median": 600.0,
+        "p95": 600,
+        "group_range": [
+          600.0,
+          600.0
+        ]
+      },
+      "rtt_ms": {
+        "median": 3.7836499999999997,
+        "p95": 4.6631,
+        "group_range": [
+          3.7329499999999998,
+          4.1358999999999995
+        ]
+      },
+      "svc": 31
+    },
+    "safe": {
+      "first_to_last": {
+        "median": 3020.0,
+        "p95": 3435,
+        "group_range": [
+          3018.0,
+          3025.0
+        ]
+      },
+      "last_to_last": {
+        "median": 1894.0,
+        "p95": 2002,
+        "group_range": [
+          1894.0,
+          1894.0
+        ]
+      },
+      "receive": {
+        "median": 1127.0,
+        "p95": 1537,
+        "group_range": [
+          1125.0,
+          1127.0
+        ]
+      },
+      "translate": {
+        "median": 1293.0,
+        "p95": 1401,
+        "group_range": [
+          1293.0,
+          1293.0
+        ]
+      },
+      "send": {
+        "median": 600.0,
+        "p95": 600,
+        "group_range": [
+          600.0,
+          600.0
+        ]
+      },
+      "rtt_ms": {
+        "median": 3.80865,
+        "p95": 4.9056,
+        "group_range": [
+          3.591,
+          3.976
+        ]
+      },
+      "svc": 34
+    }
+  },
+  "sampler": {
+    "Full": {
+      "arm": 4432,
+      "ia32": 3056,
+      "main": 2128,
+      "service": 996
+    },
+    "Auto": {
+      "arm": 4439,
+      "ia32": 3080,
+      "main": 2128,
+      "service": 986
+    },
+    "central": {
+      "arm": 4429,
+      "ia32": 3193,
+      "main": 1890,
+      "service": 598
+    },
+    "local": {
+      "arm": 3877,
+      "ia32": 2612,
+      "main": 2110,
+      "service": 646
+    }
+  },
+  "nonblank": {
+    "systems/workloads/src": 329,
+    "systems/sampler/src": 143,
+    "systems/irrigation/src": 495,
+    "systems/mixed/src": 239,
+    "modules/src/services/full.rs": 441,
+    "modules/src/services/pool.rs": 154,
+    "experiments/p19/central.rs": 144,
+    "experiments/p19/compare.rs": 90,
+    "experiments/p19/local.rs": 168
+  },
+  "toolchain": "rustc 1.82.0 (f6e511eec 2024-10-15)\nbinary: rustc\ncommit-hash: f6e511eec7342f59a25f7c0534f1dbea00d01b14\ncommit-date: 2024-10-15\nhost: x86_64-pc-windows-msvc\nrelease: 1.82.0\nLLVM version: 19.1.1\n"
+}

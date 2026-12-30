@@ -1,11 +1,24 @@
 #![no_std]
 #![forbid(unsafe_code)]
-use tt_interfaces::Pool;
-
-/// The consumer sees one committed measurement, never a device loan.
-pub fn stage(pool: &mut impl Pool, sample: u8) -> Option<(usize, bool)> {
-    if sample > 125 {
-        return None;
+/// A 0..3300 mV linear probe. Calibration is a separate stage.
+pub fn degrees(mv: u16) -> Option<u8> {
+    (mv <= 3300).then(|| (u32::from(mv) * 125 / 3300) as u8)
+}
+#[derive(Default)]
+pub struct Fan {
+    on: bool,
+    last: u32,
+}
+impl Fan {
+    pub fn apply(&mut self, key: u32, hot: bool, alarm: Option<u32>) -> bool {
+        if self.last.checked_add(1) != Some(key) || alarm != hot.then_some(key) {
+            return false;
+        }
+        self.last = key;
+        self.on = hot;
+        true
     }
-    Some((pool.put(sample)?, sample >= 80))
+    pub fn on(&self) -> bool {
+        self.on
+    }
 }

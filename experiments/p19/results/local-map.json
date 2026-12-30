@@ -1,0 +1,354 @@
+{
+  "0xf4": [
+    56,
+    "_ZN10tt_startup15Layout$LT$_$GT$6window17h5cdbc306b83e1e58E",
+    [
+      "push {r7, lr}",
+      "mov r7, sp",
+      "movw r3, #0x1cb0",
+      "movt r3, #0",
+      "cbz r1, #0x112",
+      "subs r2, r1, #1",
+      "cmp r1, #2",
+      "bhi #0x120",
+      "cmp r1, #1"
+    ]
+  ],
+  "0x12c": [
+    108,
+    "tt_boot",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "str fp, [sp, #-0x4]!",
+      "mov r4, r0",
+      "mov r6, r1",
+      "add.w r0, r1, #0x810",
+      "add.w r2, r1, #0x10"
+    ]
+  ],
+  "0x1b66": [
+    86,
+    "_ZN10tt_startup4port2hw5frame17h9d9aaccf2e54d1d6E",
+    [
+      "push {r4, r5, r7, lr}",
+      "add r7, sp, #8",
+      "cmp r0, #0x3f",
+      "bls #0x1bb8",
+      "mov r4, r1",
+      "movs r1, #0",
+      "adds r5, r3, r2",
+      "adc r1, r1, #0",
+      "lsls r5, r0, #0x1d",
+      "it eq"
+    ]
+  ],
+  "0x9c2": [
+    370,
+    "_ZN7sampler6sensor17h702052e0a6f7c9d3E",
+    [
+      "push {r7, lr}",
+      "mov r7, sp",
+      "sub sp, #0x38",
+      "movs r4, #0",
+      "add r5, sp, #0x1c",
+      "str r4, [sp, #0x24]",
+      "add r1, sp, #0x34",
+      "strd r4, r4, [sp, #0x1c]",
+      "movs r0, #0x10",
+      "str r5, [sp, #0x34]"
+    ]
+  ],
+  "0xb34": [
+    2110,
+    "_ZN70_$LT$sampler..Driver$u20$as$u20$tt_startup..Startup$LT$2_usize$GT$$GT$4main17he53b5f904440a3dbE",
+    [
+      "push {r7, lr}",
+      "mov r7, sp",
+      "sub sp, #0x100",
+      "movw r6, #0x14",
+      "movs r2, #1",
+      "movt r6, #0x2000",
+      "add.w r0, r6, #0x10"
+    ]
+  ],
+  "0x1a0": [
+    462,
+    "tt_trap",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "push.w {r8, sb, sl, fp}",
+      "sub sp, #4",
+      "ldr r4, [r0, #0x10]",
+      "add.w fp, r1, #0x10",
+      "mov sb, r0",
+      "mov r6, r3",
+      "mov r0, fp"
+    ]
+  ],
+  "0x36e": [
+    426,
+    "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h418501c9c9903154E",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "push.w {r8, sb, fp}",
+      "sub sp, #0x88",
+      "mov ip, r1",
+      "add r1, sp, #8",
+      "ldr.w r5, [ip, #0x1c]",
+      "add.w sb, r1, #0x7c"
+    ]
+  ],
+  "0x1474": [
+    450,
+    "_ZN4core3fmt9Formatter12pad_integral17h6ce82868e256743eE",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "push.w {r8, sb, sl, fp}",
+      "sub sp, #0x14",
+      "mov r4, r1",
+      "ldr r1, [r0, #0x1c]",
+      "ldr.w r8, [r7, #8]",
+      "mov fp, r2"
+    ]
+  ],
+  "0x518": [
+    56,
+    "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h4b529e5dac52fda7E",
+    [
+      "ldr r0, [r0]",
+      "ldrh r2, [r0]",
+      "cbz r2, #0x53e",
+      "push {r7, lr}",
+      "mov r7, sp",
+      "sub sp, #8",
+      "add r3, sp, #4",
+      "movw r2, #0x36f",
+      "adds r0, #2",
+      "str r0, [sp, #4]"
+    ]
+  ],
+  "0x1a8c": [
+    218,
+    "_ZN4core3fmt9Formatter25debug_tuple_field1_finish17hc44543b70c386710E",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "push.w {r8, sb, sl, fp}",
+      "sub sp, #0x34",
+      "ldrd r5, r6, [r0, #0x14]",
+      "mov sb, r1",
+      "ldr r4, [r6, #0xc]",
+      "movw r1, #0x1c9c"
+    ]
+  ],
+  "0x550": [
+    356,
+    "_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17hd2124ce7270b3404E",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "str r8, [sp, #-0x4]!",
+      "sub sp, #0x88",
+      "ldr r2, [r1, #0x1c]",
+      "ldr r0, [r0]",
+      "lsls r3, r2, #0x1b",
+      "bmi #0x574",
+      "lsls r2, r2, #0x1a",
+      "bmi #0x5ee"
+    ]
+  ],
+  "0x137a": [
+    242,
+    "_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$u32$GT$3fmt17heca5980f709f55fbE",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "push.w {r8, sb, sl, fp}",
+      "sub sp, #0x34",
+      "ldr r4, [r0]",
+      "movw sb, #0x211b",
+      "sub.w r3, r7, #0x43"
+    ]
+  ],
+  "0x706": [
+    92,
+    "_ZN7sampler7compare7Waiting7resolve17hc8eafbc47565e5c9E",
+    [
+      "push {r7, lr}",
+      "mov r7, sp",
+      "ldr r3, [r1]",
+      "mov ip, r0",
+      "ldr.w lr, [r0]",
+      "cbz r3, #0x730",
+      "cmp.w lr, #0",
+      "beq #0x730",
+      "cmp lr, r3"
+    ]
+  ],
+  "0x762": [
+    114,
+    "_ZN7sampler7compare21Full$LT$_$C$_$C$_$GT$8complete17h9d002981db27e9bdE",
+    [
+      "push {r4, r6, r7, lr}",
+      "add r7, sp, #8",
+      "ldr r4, [r1, #4]",
+      "cmp r4, #1",
+      "bhi #0x7c6",
+      "ldr r3, [r1, #8]",
+      "cmp r3, r2",
+      "bne #0x7c6",
+      "add.w r3, r4, r4, lsl #1"
+    ]
+  ],
+  "0x7d4": [
+    168,
+    "_ZN7sampler7compare21Full$LT$_$C$_$C$_$GT$15confirm_stopped17hd0a645d30958c20fE",
+    [
+      "ldr r3, [r1, #4]",
+      "cmp r3, #1",
+      "itt hi",
+      "movhi r0, #0",
+      "bxhi lr",
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "str fp, [sp, #-0x4]!",
+      "add.w r4, r3, r3, lsl #1"
+    ]
+  ],
+  "0x87c": [
+    124,
+    "_ZN7sampler7compare21Full$LT$_$C$_$C$_$GT$6notify17hd5310f2c5595ed4dE",
+    [
+      "mov r3, r0",
+      "ldr r2, [r3, #0x54]!",
+      "cbz r2, #0x888",
+      "movs r2, #0",
+      "b #0x8f4",
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "str fp, [sp, #-0x4]!",
+      "ldr r4, [r1, #4]"
+    ]
+  ],
+  "0x8f8": [
+    92,
+    "_ZN7sampler7compare21Full$LT$_$C$_$C$_$GT$11ack_pending17h9c1bfbb604b485c6E",
+    [
+      "ldr r3, [r1, #4]",
+      "cmp r3, #1",
+      "itt hi",
+      "movhi r0, #0",
+      "bxhi lr",
+      "push {r7, lr}",
+      "mov r7, sp",
+      "add.w ip, r0, r3, lsl #4",
+      "ldr.w lr, [r1]"
+    ]
+  ],
+  "0x954": [
+    56,
+    "_ZN7sampler7compare21Full$LT$_$C$_$C$_$GT$3ack17ha2f11dbea2a5a479E",
+    [
+      "push {r4, r5, r7, lr}",
+      "add r7, sp, #8",
+      "mov r4, r0",
+      "ldrb r0, [r1, #0xc]",
+      "cbnz r0, #0x988",
+      "mov r0, r4",
+      "mov r5, r1",
+      "bl #0x8f8",
+      "cbz r0, #0x988",
+      "ldr r0, [r5, #4]"
+    ]
+  ],
+  "0x98c": [
+    54,
+    "_ZN7sampler5pause17h363c221c4720d333E",
+    [
+      "push {r4, r6, r7, lr}",
+      "add r7, sp, #8",
+      "sub sp, #0x20",
+      "mov.w r0, #-1",
+      "movs r4, #0",
+      "str r0, [sp, #4]",
+      "add r0, sp, #4",
+      "str r0, [sp, #0x1c]",
+      "add r1, sp, #0x1c"
+    ]
+  ],
+  "0x1636": [
+    70,
+    "_ZN4core3fmt9Formatter12pad_integral12write_prefix17hd3486baab48bcd59E",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "str r8, [sp, #-0x4]!",
+      "ldr.w r8, [r7, #8]",
+      "mov r4, r3",
+      "mov r6, r1",
+      "cmp.w r2, #0x110000",
+      "beq #0x1662"
+    ]
+  ],
+  "0x168c": [
+    352,
+    "_ZN4core3fmt5write17h4b7c9afbf58336b6E",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "push.w {r8, sb, sl, fp}",
+      "sub sp, #0x2c",
+      "mov sl, r2",
+      "movs r2, #3",
+      "ldr.w r6, [sl, #0x10]",
+      "add r3, sp, #0x1c"
+    ]
+  ],
+  "0x17ec": [
+    558,
+    "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$9write_str17h37bc6908ad3cc0efE",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "push.w {r8, sb, sl, fp}",
+      "sub sp, #0x1c",
+      "mov fp, r2",
+      "adds r2, r1, #1",
+      "str r1, [sp, #0x18]",
+      "subs r1, #1",
+      "movw sl, #0x100"
+    ]
+  ],
+  "0x1a1a": [
+    74,
+    "_ZN68_$LT$core..fmt..builders..PadAdapter$u20$as$u20$core..fmt..Write$GT$10write_char17h7656005591e41199E",
+    [
+      "push {r4, r5, r6, r7, lr}",
+      "add r7, sp, #0xc",
+      "str r8, [sp, #-0x4]!",
+      "ldm.w r0, {r4, r5, r6}",
+      "ldrb r0, [r6]",
+      "cbz r0, #0x1a4a",
+      "movw r2, #0x1cac",
+      "ldr r3, [r5, #0xc]"
+    ]
+  ],
+  "0x1bee": [
+    164,
+    "__aeabi_memclr4",
+    [
+      "push {r7, lr}",
+      "mov r7, sp",
+      "cmp r1, #4",
+      "blo #0x1c20",
+      "sub.w ip, r1, #4",
+      "movs r2, #1",
+      "add.w r2, r2, ip, lsr #2",
+      "ands r3, r2, #3"
+    ]
+  ]
+}
