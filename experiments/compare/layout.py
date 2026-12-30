@@ -6,7 +6,8 @@ from elftools.elf.elffile import ELFFile
 out = w / "out"
 table = {}
 for role in roles:
-    for system in ["original", "cpp", "rust", "freertos", "zephyr"]:
+    extra = ["word"] if role == "gateway" and (w / "word.elf").exists() else []
+    for system in ["original", "cpp", "rust", "freertos", "zephyr", *extra]:
         p = (
             w / "results/2026-12-18" / ("cpp-" + role + ".elf")
             if system == "original"
@@ -35,7 +36,7 @@ for role in roles:
                 )
         reserved = (
             sum(l for b, l in stacks.values()) + 16 * (len(stacks) - 1)
-            if system in ("cpp", "rust")
+            if system in ("cpp", "rust", "word")
             else sum(l for b, l in stacks.values())
         )
         table[key] = dict(

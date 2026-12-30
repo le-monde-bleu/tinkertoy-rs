@@ -132,3 +132,11 @@ P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和
 |可信边界与裁剪|上层保持 forbid(unsafe_code)。共享适配源码继承调用工程的限制，底座不引用配方。逐字接收不实例化批量池，池、栈及 .bss 与旧版逐项比较|[配对结果](../../experiments/p22/results/paired.json)、[复核](../../experiments/p22/audit.py)。检查无堆分配符号，不作完整 TCB 健全性或所有死代码消除证明|
 |调度与接收|Gateway 就绪与等待队列独立注入。Fits 约束等待容量，Handle 与 Route 要求 Wake。拒绝无效队首后才能读串口。接收完整帧后发布、移除等待项并唤醒|[拒绝用例](../../experiments/p22/results/rejected.json)、[宿主](../../experiments/p22/results/host.json)。替换仍要求队列遵守 FIFO 和删除语义|
 |跨构件资源契约|Sampler、Edge 保持身份、写权、停写与一次交付。Pipeline 和 Edge 沿用拒收无副作用与序号匹配。告警同步嵌套，Lifecycle 持有最后访问回执才回收|[两平台运行](../../experiments/p22/results/after.json)、[独立替换](../../experiments/p22/results/swaps.json)。共享实现变更需复验所有调用方。沿用 P21 信任前提，未新增设备停写保证|
+
+### P22 补充评估 · 安全证据边界
+
+|核验项|证据|限制|
+|---|---|---|
+|可信底座与上层隔离|[宏展开与链接行](../../experiments/p22-eval/results/boundary.json) 覆盖 ARM 与 IA-32 各九个配置。宏展开敏感项只命中 tt-startup。两种 Gateway 底座命中行在 ARM 同为 70，在 IA-32 同为 69|链接行是 LLVM 调试位置统计。未证明全部底座 API 健全。对照 RTOS 适配的 FFI 与 MMIO 不进入 P22 镜像|
+|缓冲池写权、交付与拒绝|[主机 72 项](../../experiments/p22-eval/results/host.txt)、[Miri 71 项](../../experiments/p22-eval/results/miri.txt)。bounded_full 在主机核对 78429 条边，零不匹配。Gateway 批量与逐字响应通过同一校验|有界模型与有限负载，不能用通过率推断其他系统的安全性或任意设备停写|
+|镜像与测量一致性|[离线核验](../../experiments/p22-eval/audit.py) 对照 P22 固定镜像、运行闭环、栈重放、物理布局和性能记录，分开记录独立和与联合峰值|活动深度仅表示观测范围，不据此缩减栈或主张越界前强制保护|

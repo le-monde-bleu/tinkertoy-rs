@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "source": "e89f372f45f3b7994fe4ab43ca5395e270fe52e26737541584ca9ba586865543",
+    "plugin": "84cf1e7f0ec5cd29501aa89c459df7479d246ba9b97ae2b2ae2163f90954b9b3",
+    "system": "freertos",
+    "role": "gateway",
+    "save": 2844,
+    "stacks": {
+      "input": [
+        536871464,
+        1024
+      ],
+      "translator1": [
+        536872488,
+        1024
+      ],
+      "translator2": [
+        536873512,
+        1024
+      ],
+      "translator3": [
+        536874536,
+        1024
+      ],
+      "idle": [
+        536870948,
+        512
+      ],
+      "irq": [
+        536878080,
+        1024
+      ]
+    },
+    "records": 1123,
+    "instructions": 1665776,
+    "sha256": "39ed8be293cc80189141c6d5e7ab007c121486543565aa64bbe7d6069888d8ff"
+  },
+  "water": null,
+  "active": {
+    "kernel": 80,
+    "user": 1332,
+    "total": 1412,
+    "joint": 1384,
+    "concurrent_user": 1332,
+    "raw_psp_sum": 1172,
+    "raw_peaks": {
+      "input": 296,
+      "translator1": 280,
+      "translator2": 280,
+      "translator3": 280,
+      "idle": 36
+    },
+    "peaks": {
+      "input": 328,
+      "translator1": 312,
+      "translator2": 312,
+      "translator3": 312,
+      "idle": 68
+    },
+    "first": 6547,
+    "exception_entries": {
+      "14": 48,
+      "15": 13,
+      "22": 14
+    },
+    "saves": 48,
+    "witness": {
+      "translator3": [
+        6733,
+        "0xb20",
+        14,
+        32
+      ],
+      "irq": [
+        131531,
+        "0x498",
+        15,
+        0
+      ],
+      "translator2": [
+        6965,
+        "0xb20",
+        14,
+        32
+      ],
+      "translator1": [
+        7197,
+        "0xb20",
+        14,
+        32
+      ],
+      "input": [
+        1226388,
+        "0xb20",
+        14,
+        32
+      ],
+      "idle": [
+        1198716,
+        "0xb20",
+        14,
+        32
+      ],
+      "joint": [
+        1226395,
+        "0x67c",
+        14,
+        52,
+        {
+          "translator3": 312,
+          "translator2": 312,
+          "translator1": 312,
+          "input": 328,
+          "idle": 68
+        }
+      ]
+    }
+  }
+}

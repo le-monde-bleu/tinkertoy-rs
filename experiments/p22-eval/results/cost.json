@@ -1,0 +1,97 @@
+{
+  "monitor": {
+    "slices": {
+      "main": "12-18 41-96",
+      "event_port": "16-35",
+      "wire": "23-29"
+    },
+    "kernel": {
+      "main": 63,
+      "event_port": 20,
+      "wire": 7
+    },
+    "kernel_total": 90,
+    "cpp": {
+      "EventControlBlock.hpp": 19,
+      "EventController.hpp": 6,
+      "EventDispatcher.hpp": 126,
+      "EventHandlerSwitcher.hpp": 55,
+      "EventHandlerTrampolineContextBuilder.hpp": 26,
+      "EventScheduler.hpp": 26,
+      "Main.cpp": 80,
+      "Syscall.cpp": 30,
+      "Syscall.hpp": 16
+    },
+    "rust": {
+      "main": 96,
+      "event_port": 34,
+      "wire": 7
+    },
+    "cpp_total": 384,
+    "rust_total": 137
+  },
+  "actuator": {
+    "slices": {
+      "main": "12-18 42-98",
+      "event_port": "16-35",
+      "wire": "23-29"
+    },
+    "kernel": {
+      "main": 62,
+      "event_port": 20,
+      "wire": 7
+    },
+    "kernel_total": 89,
+    "cpp": {
+      "EventControlBlock.hpp": 13,
+      "EventController.hpp": 6,
+      "EventDispatcher.hpp": 146,
+      "EventHandlerSwitcher.hpp": 55,
+      "EventHandlerTrampolineContextBuilder.hpp": 26,
+      "EventScheduler.hpp": 27,
+      "Main.cpp": 72,
+      "Syscall.cpp": 34,
+      "Syscall.hpp": 19
+    },
+    "rust": {
+      "main": 96,
+      "event_port": 34,
+      "wire": 7
+    },
+    "cpp_total": 398,
+    "rust_total": 137
+  },
+  "gateway": {
+    "slices": {
+      "main": "5-13 20-94 126-144",
+      "lib": "1-24",
+      "controller": "1-117"
+    },
+    "kernel": {
+      "main": 102,
+      "lib": 21,
+      "controller": 107
+    },
+    "kernel_total": 230,
+    "cpp": {
+      "Main.cpp": 77,
+      "Syscall.cpp": 18,
+      "Syscall.hpp": 13,
+      "ThreadControlBlock.hpp": 51,
+      "ThreadController.hpp": 29,
+      "ThreadDispatcher.hpp": 98,
+      "ThreadExecutionFrameBuilder.hpp": 23,
+      "ThreadScheduler.hpp": 29,
+      "ThreadSwitcher.hpp": 56
+    },
+    "rust": {
+      "main": 141,
+      "lib": 21,
+      "controller": 107
+    },
+    "cpp_total": 394,
+    "rust_total": 269
+  },
+  "unique_rust": 502,
+  "unique_cpp": 1176
+}

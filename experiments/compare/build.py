@@ -69,8 +69,11 @@ if "ports" in sys.argv:
         '(root / "python").absolute()', "Path(" + repr(str(cache / "python")) + ")"
     )
     (w / "build.py").write_text(driver, encoding="utf8")
+    ports = source("experiments/compare/ports.rs")
+    if (w / "rtos/protocol.rs").exists():
+        ports = ports.replace("../systems/irrigation/src/protocol.rs", "protocol.rs")
     tasks = source("experiments/rtos/tasks.rs").replace(
-        "use tinkertoy_rs::wire::*;", source("experiments/compare/ports.rs")
+        "use tinkertoy_rs::wire::*;", ports
     )
     tasks = (
         tasks[: tasks.index("            let w =")]

@@ -1,0 +1,473 @@
+{
+  "thumbv7m-none-eabi": {
+    "expanded": {
+      "demo-actuator": 0,
+      "demo-edge": 0,
+      "demo-gateway": 0,
+      "demo-monitor": 0,
+      "demo-sampler": 0,
+      "iot-lifecycle": 0,
+      "iot-pipeline": 0,
+      "actuator": 0,
+      "tt-composition": 0,
+      "edge": 0,
+      "tt-gateway": 0,
+      "word": 0,
+      "gateway": 0,
+      "lifecycle": 0,
+      "tt-modules": 0,
+      "monitor": 0,
+      "pipeline": 0,
+      "sampler": 0,
+      "tt-smoke": 0,
+      "tt-stages": 0,
+      "tt-startup": 29,
+      "tt-temperature": 0,
+      "thermal": 0,
+      "tt-wire": 0
+    },
+    "images": {
+      "actuator": {
+        "files": {
+          "apps/actuator/src/lib.rs": 8,
+          "composition/src/lib.rs": 2,
+          "composition/src/machine.rs": 5,
+          "foundation/arm/mod.rs": 32,
+          "foundation/common/lib.rs": 8,
+          "foundation/common/port.rs": 21,
+          "modules/src/execution.rs": 23,
+          "modules/src/services/mod.rs": 7,
+          "systems/actuator/src/main.rs": 23,
+          "systems/shared/event_port.rs": 8,
+          "systems/shared/wire/src/lib.rs": 7
+        },
+        "bycrate": {
+          "demo-actuator": 8,
+          "tt-composition": 7,
+          "tt-startup": 61,
+          "tt-modules": 30,
+          "tt-actuator": 31,
+          "tt-wire": 7
+        },
+        "tcb": 61,
+        "total": 144
+      },
+      "edge": {
+        "files": {
+          "apps/edge/src/lib.rs": 4,
+          "apps/sampler/src/lib.rs": 5,
+          "apps/thermal/src/lib.rs": 1,
+          "foundation/arm/mod.rs": 30,
+          "foundation/common/lib.rs": 6,
+          "foundation/common/port.rs": 23,
+          "modules/src/execution.rs": 31,
+          "modules/src/services/full.rs": 84,
+          "modules/src/services/local.rs": 5,
+          "modules/src/services/pool.rs": 19,
+          "systems/edge/src/main.rs": 50,
+          "systems/shared/alarm.rs": 27,
+          "systems/shared/stages/src/lib.rs": 8
+        },
+        "bycrate": {
+          "demo-edge": 4,
+          "demo-sampler": 5,
+          "tt-temperature": 1,
+          "tt-startup": 59,
+          "tt-modules": 139,
+          "tt-edge": 77,
+          "tt-stages": 8
+        },
+        "tcb": 59,
+        "total": 293
+      },
+      "word": {
+        "files": {
+          "apps/gateway/src/lib.rs": 24,
+          "foundation/arm/mod.rs": 31,
+          "foundation/common/lib.rs": 16,
+          "foundation/common/port.rs": 23,
+          "modules/src/dispatcher.rs": 7,
+          "modules/src/scheduler/assembly.rs": 3,
+          "modules/src/scheduler/mod.rs": 37,
+          "modules/src/task/mod.rs": 1,
+          "systems/gateway/src/controller.rs": 17,
+          "systems/gateway/src/lib.rs": 2,
+          "systems/gateway/src/main.rs": 19
+        },
+        "bycrate": {
+          "demo-gateway": 24,
+          "tt-startup": 70,
+          "tt-modules": 48,
+          "tt-gateway": 38
+        },
+        "tcb": 70,
+        "total": 180
+      },
+      "gateway": {
+        "files": {
+          "apps/gateway/src/lib.rs": 24,
+          "foundation/arm/mod.rs": 31,
+          "foundation/common/lib.rs": 16,
+          "foundation/common/port.rs": 23,
+          "modules/src/dispatcher.rs": 8,
+          "modules/src/scheduler/assembly.rs": 3,
+          "modules/src/scheduler/mod.rs": 38,
+          "modules/src/services/pool.rs": 19,
+          "modules/src/task/mod.rs": 1,
+          "systems/gateway/src/controller.rs": 19,
+          "systems/gateway/src/lib.rs": 2,
+          "systems/gateway/src/main.rs": 20
+        },
+        "bycrate": {
+          "demo-gateway": 24,
+          "tt-startup": 70,
+          "tt-modules": 69,
+          "tt-gateway": 41
+        },
+        "tcb": 70,
+        "total": 204
+      },
+      "lifecycle": {
+        "files": {
+          "composition/src/machine/workers.rs": 17,
+          "foundation/arm/mod.rs": 30,
+          "foundation/common/lib.rs": 18,
+          "foundation/common/port.rs": 40,
+          "modules/src/scheduler/assembly.rs": 1,
+          "modules/src/scheduler/checked.rs": 25,
+          "modules/src/scheduler/mod.rs": 18,
+          "systems/lifecycle/src/main.rs": 32
+        },
+        "bycrate": {
+          "tt-composition": 17,
+          "tt-startup": 88,
+          "tt-modules": 44,
+          "tt-lifecycle": 32
+        },
+        "tcb": 88,
+        "total": 181
+      },
+      "monitor": {
+        "files": {
+          "apps/monitor/src/lib.rs": 5,
+          "composition/src/lib.rs": 1,
+          "composition/src/machine.rs": 5,
+          "foundation/arm/mod.rs": 32,
+          "foundation/common/lib.rs": 6,
+          "foundation/common/port.rs": 20,
+          "modules/src/execution.rs": 29,
+          "modules/src/services/mod.rs": 5,
+          "systems/monitor/src/main.rs": 22,
+          "systems/shared/event_port.rs": 7,
+          "systems/shared/wire/src/lib.rs": 6
+        },
+        "bycrate": {
+          "demo-monitor": 5,
+          "tt-composition": 6,
+          "tt-startup": 58,
+          "tt-modules": 34,
+          "tt-monitor": 29,
+          "tt-wire": 6
+        },
+        "tcb": 58,
+        "total": 138
+      },
+      "pipeline": {
+        "files": {
+          "foundation/arm/mod.rs": 26,
+          "foundation/common/lib.rs": 15,
+          "foundation/common/port.rs": 21,
+          "modules/src/services/local.rs": 2,
+          "systems/pipeline/src/main.rs": 14,
+          "systems/pipeline/src/transfer.rs": 6,
+          "systems/shared/stages/src/lib.rs": 6
+        },
+        "bycrate": {
+          "tt-startup": 62,
+          "tt-modules": 2,
+          "tt-pipeline": 20,
+          "tt-stages": 6
+        },
+        "tcb": 62,
+        "total": 90
+      },
+      "sampler": {
+        "files": {
+          "apps/sampler/src/lib.rs": 5,
+          "foundation/arm/mod.rs": 26,
+          "foundation/common/lib.rs": 15,
+          "foundation/common/port.rs": 20,
+          "modules/src/services/full.rs": 83,
+          "modules/src/services/pool.rs": 19,
+          "systems/sampler/src/main.rs": 48,
+          "systems/sampler/src/session.rs": 16
+        },
+        "bycrate": {
+          "demo-sampler": 5,
+          "tt-startup": 61,
+          "tt-modules": 102,
+          "tt-sampler": 64
+        },
+        "tcb": 61,
+        "total": 232
+      },
+      "thermal": {
+        "files": {
+          "foundation/arm/mod.rs": 30,
+          "foundation/common/lib.rs": 6,
+          "foundation/common/port.rs": 23,
+          "modules/src/execution.rs": 30,
+          "systems/shared/alarm.rs": 26,
+          "systems/thermal/src/main.rs": 3
+        },
+        "bycrate": {
+          "tt-startup": 59,
+          "tt-modules": 30,
+          "tt-thermal": 29
+        },
+        "tcb": 59,
+        "total": 118
+      }
+    }
+  },
+  "i686-unknown-linux-gnu": {
+    "expanded": {
+      "demo-actuator": 0,
+      "demo-edge": 0,
+      "demo-gateway": 0,
+      "demo-monitor": 0,
+      "demo-sampler": 0,
+      "iot-lifecycle": 0,
+      "iot-pipeline": 0,
+      "actuator": 0,
+      "tt-composition": 0,
+      "edge": 0,
+      "tt-gateway": 0,
+      "word": 0,
+      "gateway": 0,
+      "lifecycle": 0,
+      "tt-modules": 0,
+      "monitor": 0,
+      "pipeline": 0,
+      "sampler": 0,
+      "tt-smoke": 0,
+      "tt-stages": 0,
+      "tt-startup": 37,
+      "tt-temperature": 0,
+      "thermal": 0,
+      "tt-wire": 0
+    },
+    "images": {
+      "actuator": {
+        "files": {
+          "apps/actuator/src/lib.rs": 8,
+          "composition/src/lib.rs": 2,
+          "composition/src/machine.rs": 5,
+          "foundation/common/lib.rs": 9,
+          "foundation/common/port.rs": 21,
+          "foundation/ia32/mod.rs": 18,
+          "foundation/ia32/pc.rs": 11,
+          "modules/src/execution.rs": 23,
+          "modules/src/services/mod.rs": 7,
+          "systems/actuator/src/main.rs": 23,
+          "systems/shared/event_port.rs": 8,
+          "systems/shared/wire/src/lib.rs": 6
+        },
+        "bycrate": {
+          "demo-actuator": 8,
+          "tt-composition": 7,
+          "tt-startup": 59,
+          "tt-modules": 30,
+          "tt-actuator": 31,
+          "tt-wire": 6
+        },
+        "tcb": 59,
+        "total": 141
+      },
+      "edge": {
+        "files": {
+          "apps/edge/src/lib.rs": 4,
+          "apps/sampler/src/lib.rs": 5,
+          "apps/thermal/src/lib.rs": 1,
+          "foundation/common/lib.rs": 7,
+          "foundation/common/port.rs": 24,
+          "foundation/ia32/mod.rs": 15,
+          "foundation/ia32/pc.rs": 10,
+          "modules/src/execution.rs": 31,
+          "modules/src/services/full.rs": 84,
+          "modules/src/services/local.rs": 5,
+          "modules/src/services/pool.rs": 19,
+          "systems/edge/src/main.rs": 50,
+          "systems/shared/alarm.rs": 26,
+          "systems/shared/stages/src/lib.rs": 8
+        },
+        "bycrate": {
+          "demo-edge": 4,
+          "demo-sampler": 5,
+          "tt-temperature": 1,
+          "tt-startup": 56,
+          "tt-modules": 139,
+          "tt-edge": 76,
+          "tt-stages": 8
+        },
+        "tcb": 56,
+        "total": 289
+      },
+      "word": {
+        "files": {
+          "apps/gateway/src/lib.rs": 24,
+          "foundation/common/lib.rs": 16,
+          "foundation/common/port.rs": 25,
+          "foundation/ia32/mod.rs": 17,
+          "foundation/ia32/pc.rs": 11,
+          "modules/src/dispatcher.rs": 7,
+          "modules/src/scheduler/assembly.rs": 7,
+          "modules/src/scheduler/mod.rs": 37,
+          "modules/src/task/mod.rs": 1,
+          "systems/gateway/src/controller.rs": 20,
+          "systems/gateway/src/lib.rs": 2,
+          "systems/gateway/src/main.rs": 20
+        },
+        "bycrate": {
+          "demo-gateway": 24,
+          "tt-startup": 69,
+          "tt-modules": 52,
+          "tt-gateway": 42
+        },
+        "tcb": 69,
+        "total": 187
+      },
+      "gateway": {
+        "files": {
+          "apps/gateway/src/lib.rs": 24,
+          "foundation/common/lib.rs": 16,
+          "foundation/common/port.rs": 25,
+          "foundation/ia32/mod.rs": 17,
+          "foundation/ia32/pc.rs": 11,
+          "modules/src/dispatcher.rs": 8,
+          "modules/src/scheduler/assembly.rs": 7,
+          "modules/src/scheduler/mod.rs": 38,
+          "modules/src/services/pool.rs": 19,
+          "modules/src/task/mod.rs": 1,
+          "systems/gateway/src/controller.rs": 20,
+          "systems/gateway/src/lib.rs": 2,
+          "systems/gateway/src/main.rs": 20
+        },
+        "bycrate": {
+          "demo-gateway": 24,
+          "tt-startup": 69,
+          "tt-modules": 73,
+          "tt-gateway": 42
+        },
+        "tcb": 69,
+        "total": 208
+      },
+      "lifecycle": {
+        "files": {
+          "composition/src/machine/workers.rs": 17,
+          "foundation/common/lib.rs": 18,
+          "foundation/common/port.rs": 42,
+          "foundation/ia32/mod.rs": 15,
+          "foundation/ia32/pc.rs": 10,
+          "modules/src/scheduler/assembly.rs": 3,
+          "modules/src/scheduler/checked.rs": 26,
+          "modules/src/scheduler/mod.rs": 18,
+          "systems/lifecycle/src/main.rs": 30
+        },
+        "bycrate": {
+          "tt-composition": 17,
+          "tt-startup": 85,
+          "tt-modules": 47,
+          "tt-lifecycle": 30
+        },
+        "tcb": 85,
+        "total": 179
+      },
+      "monitor": {
+        "files": {
+          "apps/monitor/src/lib.rs": 5,
+          "composition/src/lib.rs": 1,
+          "composition/src/machine.rs": 5,
+          "foundation/common/lib.rs": 7,
+          "foundation/common/port.rs": 20,
+          "foundation/ia32/mod.rs": 18,
+          "foundation/ia32/pc.rs": 11,
+          "modules/src/execution.rs": 29,
+          "modules/src/services/mod.rs": 5,
+          "systems/monitor/src/main.rs": 22,
+          "systems/shared/event_port.rs": 7,
+          "systems/shared/wire/src/lib.rs": 5
+        },
+        "bycrate": {
+          "demo-monitor": 5,
+          "tt-composition": 6,
+          "tt-startup": 56,
+          "tt-modules": 34,
+          "tt-monitor": 29,
+          "tt-wire": 5
+        },
+        "tcb": 56,
+        "total": 135
+      },
+      "pipeline": {
+        "files": {
+          "foundation/common/lib.rs": 16,
+          "foundation/common/port.rs": 21,
+          "foundation/ia32/mod.rs": 14,
+          "foundation/ia32/pc.rs": 10,
+          "modules/src/services/local.rs": 2,
+          "systems/pipeline/src/main.rs": 15,
+          "systems/pipeline/src/transfer.rs": 6,
+          "systems/shared/stages/src/lib.rs": 6
+        },
+        "bycrate": {
+          "tt-startup": 61,
+          "tt-modules": 2,
+          "tt-pipeline": 21,
+          "tt-stages": 6
+        },
+        "tcb": 61,
+        "total": 90
+      },
+      "sampler": {
+        "files": {
+          "apps/sampler/src/lib.rs": 5,
+          "foundation/common/lib.rs": 16,
+          "foundation/common/port.rs": 21,
+          "foundation/ia32/mod.rs": 14,
+          "foundation/ia32/pc.rs": 10,
+          "modules/src/services/full.rs": 83,
+          "modules/src/services/pool.rs": 19,
+          "systems/sampler/src/main.rs": 48,
+          "systems/sampler/src/session.rs": 16
+        },
+        "bycrate": {
+          "demo-sampler": 5,
+          "tt-startup": 61,
+          "tt-modules": 102,
+          "tt-sampler": 64
+        },
+        "tcb": 61,
+        "total": 232
+      },
+      "thermal": {
+        "files": {
+          "foundation/common/lib.rs": 7,
+          "foundation/common/port.rs": 24,
+          "foundation/ia32/mod.rs": 15,
+          "foundation/ia32/pc.rs": 10,
+          "modules/src/execution.rs": 30,
+          "systems/shared/alarm.rs": 25,
+          "systems/thermal/src/main.rs": 3
+        },
+        "bycrate": {
+          "tt-startup": 56,
+          "tt-modules": 30,
+          "tt-thermal": 28
+        },
+        "tcb": 56,
+        "total": 114
+      }
+    }
+  }
+}

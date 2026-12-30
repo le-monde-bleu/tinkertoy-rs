@@ -17,6 +17,8 @@ roles = ["monitor", "actuator", "gateway"]
 
 
 def image(system, role):
+    if system == "word":
+        return w / "word.elf" if role == "gateway" else image("rust", role)
     if system == "rust":
         return w / "target/thumbv7m-none-eabi/release" / role
     if system == "cpp":

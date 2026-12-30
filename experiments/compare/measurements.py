@@ -56,6 +56,21 @@ if "trace" in sys.argv:
                 run(dict(r,variant=v))""",
         ),
     )
+    if (w / "word.elf").exists():
+        s = s.replace(
+            "    assert sha(image)",
+            '    if v=="word":image=root/"word.elf"\n    assert sha(image)',
+        )
+        s += """
+for sample in json.loads((out/"word.json").read_bytes())["results"]:
+    if sample["variant"]=="p9":run(dict(sample,variant="word"))
+"""
+    for trial in ("trial2", "trial3"):
+        if trial in sys.argv:
+            (out / trial).mkdir(exist_ok=True)
+            s = s.replace(
+                "dest = out / (key", f'dest = out / "{trial}" / (key'
+            ).replace('(out / (key + ".gz"))', f'(out / "{trial}" / (key + ".gz"))')
     (w / "trace.py").write_text(s, encoding="utf8")
     sp.run(
         [sys.executable, "-B", w / "trace.py", w, *sys.argv[2:]], check=True, env=r.env
@@ -81,5 +96,9 @@ if kinds:
         for label in order if block%2==0 else order[::-1]:""",
         ),
     )
+    if (w / "word.elf").exists():
+        s = s.replace("images = dict(", 'images = dict(word=w/"word.elf",').replace(
+            "(block//2)%4", "(block//2)%len(order)"
+        )
     (w / "perf.py").write_text(s, encoding="utf8")
     sp.run([sys.executable, "-B", w / "perf.py", w, *kinds], check=True, env=r.env)

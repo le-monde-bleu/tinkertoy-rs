@@ -54,6 +54,20 @@ slices = {
         "lib": "33-104",
     },
 }
+separate = (w / "systems/gateway/src/main.rs").exists()
+if separate:
+    base = w / "systems"
+    # Physical kernel-side slices; the broad view also includes client shims.
+    slices = {
+        "monitor": dict(main="12-18 41-96", event_port="16-35", wire="23-29"),
+        "actuator": dict(main="12-18 42-98", event_port="16-35", wire="23-29"),
+        "gateway": dict(main="5-13 20-94 126-144", lib="1-24", controller="1-117"),
+    }
+    shared = {
+        "event_port": base / "shared/event_port.rs",
+        "wire": base / "shared/wire/src/lib.rs",
+    }
+    files = {}
 cost = {}
 for role, folder in zip(
     ["monitor", "actuator", "gateway"], ["Moisture", "Actuator", "Gateway"]
@@ -66,6 +80,37 @@ for role, folder in zip(
         and p.name
         not in ("User.cpp", "User.hpp", "Bootloader.cpp", "CoAP.hpp", "Message.hpp")
     }
+    if separate:
+        src = base / role / "src"
+        paths = {
+            "main": src / "main.rs",
+            **(
+                shared
+                if role != "gateway"
+                else {"lib": src / "lib.rs", "controller": src / "controller.rs"}
+            ),
+        }
+        rs = {k: sloc(p, 23 if k == "wire" else 1) for k, p in paths.items()}
+        files.update({p: rs[k] for k, p in paths.items()})
+        narrow = {}
+        for part, spans in slices[role].items():
+            chosen = set()
+            for span in spans.split():
+                a, b = map(int, span.split("-"))
+                lines = set(range(a, b + 1))
+                assert chosen.isdisjoint(lines)
+                chosen.update(lines)
+            narrow[part] = sum(sloc(paths[part], n, n) for n in chosen)
+        cost[role] = dict(
+            slices=slices[role],
+            kernel=narrow,
+            kernel_total=sum(narrow.values()),
+            cpp=cpp,
+            rust=rs,
+            cpp_total=sum(cpp.values()),
+            rust_total=sum(rs.values()),
+        )
+        continue
     rs = {role + ".rs": sloc(base / (role + ".rs"))}
     if role == "gateway":
         rs.update(
@@ -94,7 +139,11 @@ for role, folder in zip(
         cpp_total=sum(cpp.values()),
         rust_total=sum(rs.values()),
     )
-cost["unique_rust"] = sum(sloc(p) for p in base.glob("*.rs") if p.stem != "protocol")
+cost["unique_rust"] = (
+    sum(files.values())
+    if separate
+    else sum(sloc(p) for p in base.glob("*.rs") if p.stem != "protocol")
+)
 cost["unique_cpp"] = sum(x["cpp_total"] for x in list(cost.values())[:3])
 r.write(out / "cost.json", cost)
 print(cost)

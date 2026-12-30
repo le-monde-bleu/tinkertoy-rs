@@ -1,0 +1,359 @@
+{
+  "node": "v26.13.1",
+  "miri": "miri 0.1.0 (854f22563c 2025-01-31)",
+  "python": "3.12.7",
+  "zephyr_config": [
+    "CONFIG_SYS_CLOCK_TICKS_PER_SEC=1000",
+    "CONFIG_SRAM_SIZE=64",
+    "CONFIG_MAIN_STACK_SIZE=1024",
+    "CONFIG_IDLE_STACK_SIZE=256",
+    "CONFIG_ISR_STACK_SIZE=2048",
+    "CONFIG_SIZE_OPTIMIZATIONS=y"
+  ],
+  "rtos": {
+    "CMakeLists.txt": {
+      "hash": "7cf8733d2d15e05ca45880f1f44ee754368c4f95c99dc189a3db2f2c0f6224e6",
+      "lines": 5
+    },
+    "free.c": {
+      "hash": "333e8092cc6b93c64b9f2d15562294b02fba9e71fd8bd6ddc4387b805ab2fe6a",
+      "lines": 52
+    },
+    "free.ld": {
+      "hash": "2e88252e682ad243cfaecaefed6470d32df1967593a20395bf71e31abcdd2b2e",
+      "lines": 13
+    },
+    "FreeRTOSConfig.h": {
+      "hash": "55ee125fdc7f2143873f499ce620020dcf0fb9712091e86fb322bec32800fc7a",
+      "lines": 17
+    },
+    "prj.conf": {
+      "hash": "0d1af82a64893bc7d452b234027b140686888f5991e70b5738a8fa5359e22e7b",
+      "lines": 8
+    },
+    "protocol.rs": {
+      "hash": "e0b2874d745bee4a63fefc8038a5941d8d73453deeaea111e11bb3a1f5c605db",
+      "lines": 19
+    },
+    "requirements.txt": {
+      "hash": "fe9a3e83b22c77ee56830f9e03bcaa9963dd8147307b9dfab3a44e04cc26f36f",
+      "lines": 11
+    },
+    "tasks.rs": {
+      "hash": "395c1cbd28c5c88570a40b8376747af116d87b93a490c5f744c4bf90551a7e86",
+      "lines": 136
+    },
+    "zephyr.c": {
+      "hash": "0e20a98453a4106b7836f1eb719334aa3e860d011b6abfd3894f630586b700e3",
+      "lines": 27
+    }
+  },
+  "apps": {
+    "gateway": {
+      "hash": "b84fd69ca63eb1eff210754dc09bdcbb24fdbd80e183a5bdcaa6bd77cabb31f7",
+      "lines": 78
+    },
+    "actuator": {
+      "hash": "9171d54f94421d521d8deac253eea306a6984b2a489a30b515535aab9cb4c1c6",
+      "lines": 44
+    },
+    "monitor": {
+      "hash": "a346eeafc8dd3aa77f3da3e4cf5bb0e0b4c57e3d9bd4f20e796f7120a95647c6",
+      "lines": 39
+    }
+  },
+  "rust_sources": {
+    "foundation": {
+      "foundation/arm/mod.rs": {
+        "hash": "a0ad302883ddc80a780572b3752d27c0cbf4eac1b23c06cf785bd0450e28dcaf",
+        "lines": 169
+      },
+      "foundation/arm/switch.s": {
+        "hash": "b1fec7cc7d913f1fa95c3ec8a9f0bc363b6e3bbcfb94b3a4eff9aadf631b18c0",
+        "lines": 52
+      },
+      "foundation/common/lib.rs": {
+        "hash": "a720bf2aef0c240eb5c57181291d563ac66b6529aac8a7fbcad2d1111e8bc8d5",
+        "lines": 241
+      },
+      "foundation/common/port.rs": {
+        "hash": "6c81b364de50c6c1b63a9333f5495a197ecd406d84822ff01cb25925e4a703ac",
+        "lines": 258
+      },
+      "foundation/ia32/boot.s": {
+        "hash": "2d03de0d0cb4e9cf4ac15111bb92d926de52a7e200ed2019c41eea2154df2f25",
+        "lines": 152
+      },
+      "foundation/ia32/mod.rs": {
+        "hash": "103f414dc1c587a154cbcfe3673fbb87723bee3cbb82c58b090f58b14a482bd2",
+        "lines": 104
+      },
+      "foundation/ia32/pc.rs": {
+        "hash": "efda35c5f3f804724b7133d2f70ed188cdc5f77456b4dd050e68dd251105141f",
+        "lines": 76
+      }
+    },
+    "modules": {
+      "modules/src/dispatcher.rs": {
+        "hash": "ad8eb4954ed238515d6e6969891ba7d4b389a66eba1bb405541979b9b257cc3a",
+        "lines": 142
+      },
+      "modules/src/execution.rs": {
+        "hash": "303d51f1082d86933109cc73c70c0ee46222d48e83c2597aa2e46e30a7dc0a7d",
+        "lines": 165
+      },
+      "modules/src/lib.rs": {
+        "hash": "83ffae1bf5e64c9a568a521ab52250c2a8fe5e5dda9ebe1b7604aa51c149f173",
+        "lines": 9
+      },
+      "modules/src/memory/heap.rs": {
+        "hash": "9edad1dc60023099c344377019025d6acab8f1601cbaf5b64fdfd842ef1e02f4",
+        "lines": 154
+      },
+      "modules/src/memory/mod.rs": {
+        "hash": "b1f4dcadd836fa50cea1807da4b8fe10a6eee06626412f2c4fedf93a3c588942",
+        "lines": 352
+      },
+      "modules/src/scheduler/assembly.rs": {
+        "hash": "0fb2ab14388e076b9ce5615a77e04b7afc6abf4e121fae48f8f9c9af65382b3e",
+        "lines": 212
+      },
+      "modules/src/scheduler/checked.rs": {
+        "hash": "20cd67bd43a83cb2834cebe6436022fbe5b82d2949d6a1753aed8175bc28d80d",
+        "lines": 143
+      },
+      "modules/src/scheduler/mod.rs": {
+        "hash": "984edc45cc58f3abd8e65acc40ef5e30ada1a178e247eea48c16db79371523ef",
+        "lines": 376
+      },
+      "modules/src/services/full.rs": {
+        "hash": "897e8b3d6957c1dc5e1c3b31e15f586e3e2f8a77af116b56e46677733dc06004",
+        "lines": 441
+      },
+      "modules/src/services/local.rs": {
+        "hash": "0e50b7ecd08e81476a352d557a5be23f79965752d351f1a77fb4afbb7829fe06",
+        "lines": 36
+      },
+      "modules/src/services/mod.rs": {
+        "hash": "d4cad8c6c2dce89547edebfce33ed13bc24150e68887bebb4ec7189f38b492bd",
+        "lines": 54
+      },
+      "modules/src/services/notification.rs": {
+        "hash": "073a106fb92c4726790e7fce66c19b4ddef4ab68f36e31487087ad203f307a41",
+        "lines": 87
+      },
+      "modules/src/services/pool.rs": {
+        "hash": "8b711f8c7c9d92784f0bcc4d79efac6214378a820363f72125b2db82cc35c1b8",
+        "lines": 175
+      },
+      "modules/src/services/task.rs": {
+        "hash": "ed7285729d88eb8f4c50e6ee8f796894cfbefd21b198287efbdc1f9bc81babb2",
+        "lines": 43
+      },
+      "modules/src/services/typed.rs": {
+        "hash": "0548639010c4f4d0a3178f96f34d760ae1a3f96b847d4d82beaccca632fe7eb5",
+        "lines": 18
+      },
+      "modules/src/syscall.rs": {
+        "hash": "6327278f38788a8843d89337b3251a41f5bf68eefe465a2e10f959c09e84e8dd",
+        "lines": 52
+      },
+      "modules/src/task/controller.rs": {
+        "hash": "5aced8c5acdda23d42ea731f37b1791c3e987bdc26d309178c15fdc70559e3ac",
+        "lines": 133
+      },
+      "modules/src/task/mod.rs": {
+        "hash": "062627916f3103a64db62665f4334580257993b253cd9bf388dee6bfd3eba299",
+        "lines": 250
+      },
+      "modules/src/task/with.rs": {
+        "hash": "90c2a0369e5dfa18ae2a8f5364745912a3cfaa8e22ef8032632866fc3215f854",
+        "lines": 34
+      }
+    },
+    "composition": {
+      "composition/src/lib.rs": {
+        "hash": "df97375fa19be4352a6f1ac5e0c4f55222a0cf45f81e7b3ea05f3b25dfad12b4",
+        "lines": 52
+      },
+      "composition/src/machine/workers.rs": {
+        "hash": "0bc1688ea884e0bc37facdebab01f366491e8b79974e42f55829b8efd9598fba",
+        "lines": 162
+      },
+      "composition/src/machine.rs": {
+        "hash": "8d6cd8f3df77a470c1c9f2fdade9e093f609ca207fd70a6c92e6777990084507",
+        "lines": 38
+      }
+    },
+    "apps": {
+      "apps/actuator/src/lib.rs": {
+        "hash": "9171d54f94421d521d8deac253eea306a6984b2a489a30b515535aab9cb4c1c6",
+        "lines": 44
+      },
+      "apps/edge/src/lib.rs": {
+        "hash": "15c87605e850911f20769725a6664c548906628032fdc084420de3c9d2feb5b6",
+        "lines": 23
+      },
+      "apps/gateway/src/lib.rs": {
+        "hash": "b84fd69ca63eb1eff210754dc09bdcbb24fdbd80e183a5bdcaa6bd77cabb31f7",
+        "lines": 78
+      },
+      "apps/lifecycle/src/lib.rs": {
+        "hash": "c0186f305f285b635dc7fdad96caadc74b9f6d51bee22bbb136a6b53344fd175",
+        "lines": 6
+      },
+      "apps/monitor/src/lib.rs": {
+        "hash": "a346eeafc8dd3aa77f3da3e4cf5bb0e0b4c57e3d9bd4f20e796f7120a95647c6",
+        "lines": 39
+      },
+      "apps/pipeline/src/lib.rs": {
+        "hash": "0f86ac7f9414d6973fa47e30cf25589f89e2fd99fd0bd091d2224ce097f54a41",
+        "lines": 6
+      },
+      "apps/sampler/src/lib.rs": {
+        "hash": "6d857b9784f21239f596aafcee845cd3957ea09f71b5e53f4613d62555c14829",
+        "lines": 24
+      },
+      "apps/thermal/src/lib.rs": {
+        "hash": "cd6c07f0ef0666b4979bd561d2c2d9fd1521052b892b1ab4501d300795fde369",
+        "lines": 17
+      }
+    },
+    "systems": {
+      "systems/actuator/src/main.rs": {
+        "hash": "8e051cda0f4aafa21169e4351db7816165dbd14809d9f63b4965e465c59732f8",
+        "lines": 96
+      },
+      "systems/edge/src/main.rs": {
+        "hash": "1fd194a85f1abbd181630a0a799b2fc609c459c9507a70c6c4badc9e97c8467c",
+        "lines": 86
+      },
+      "systems/gateway/src/controller.rs": {
+        "hash": "52047135e4e138aec0ec1a095cd9c9d424104156c454dc775b2a01684345cb30",
+        "lines": 107
+      },
+      "systems/gateway/src/lib.rs": {
+        "hash": "cbd1460fe542aeee7489361979ae8b5a8a63c70dc9445fae1c6996951b4292cf",
+        "lines": 21
+      },
+      "systems/gateway/src/main.rs": {
+        "hash": "ed273a9b51e01021f0c8e3c0f6326ce5471227df7b3faf2b1ab88871f2de711d",
+        "lines": 141
+      },
+      "systems/lifecycle/src/main.rs": {
+        "hash": "6050a0c99c2b921ae65f9360ee4691b74266b0d7c8f4e664c575ee7e9526fa28",
+        "lines": 90
+      },
+      "systems/mixed/src/journal.rs": {
+        "hash": "4b2507f56b5bb33ff5feaeedbfc11f540992a475bb089c9555820f3905b173c1",
+        "lines": 90
+      },
+      "systems/mixed/src/main.rs": {
+        "hash": "5da56226adc72215d515ec588d490b96daf9fae594835391440e55847d52b188",
+        "lines": 83
+      },
+      "systems/monitor/src/main.rs": {
+        "hash": "4903501144bdf4cbd456981ffafcd12bf4824dca932a805cdf5e74d4ecdc0557",
+        "lines": 96
+      },
+      "systems/pipeline/src/main.rs": {
+        "hash": "9b620ecdee4c21a6e54c8e6061ec24fcf0f873b1f529325a26b675d0f5c6d656",
+        "lines": 47
+      },
+      "systems/pipeline/src/transfer.rs": {
+        "hash": "5e04cd3fc7ea3ee4af8c96f9b5fae6bd662da6a9fa5968151f05985425ef2626",
+        "lines": 33
+      },
+      "systems/sampler/src/main.rs": {
+        "hash": "9e0344e7d016a608a12dc8301a064e4b370fac826f6cc15bf07d387657913e80",
+        "lines": 103
+      },
+      "systems/sampler/src/session.rs": {
+        "hash": "fe5395ee121844abee0006dba44a59a370c672c3c6a0210bcf07322e7b52dd72",
+        "lines": 46
+      },
+      "systems/shared/alarm.rs": {
+        "hash": "7b45e892680effe2fb20b076abe3c63cebdea92df1168a535e1f1bc2295e25c5",
+        "lines": 83
+      },
+      "systems/shared/event_port.rs": {
+        "hash": "7280c78f6188f9b9d10897ea620111c4f9e8d2062d395fe78fa76a49f4f7dfb8",
+        "lines": 34
+      },
+      "systems/shared/stages/src/lib.rs": {
+        "hash": "e1b5daa7b744a702bf733950d9725e856ca55db29b912c5fc97acf9228a17c51",
+        "lines": 66
+      },
+      "systems/shared/wire/src/lib.rs": {
+        "hash": "6926a89f6209ef0d713b5df91f139600f8ce123d54a67c002e003e795cc394e5",
+        "lines": 26
+      },
+      "systems/smoke/src/clock.rs": {
+        "hash": "ab40183b5e6e636c7f2572e2bc33f4b21880e8e05c17ef0bdcc892ff0321678c",
+        "lines": 71
+      },
+      "systems/smoke/src/events.rs": {
+        "hash": "4ca11550c2d62fe856b6359b0d7a30a96e1179386dce4eeb8e37185ab62edf27",
+        "lines": 75
+      },
+      "systems/smoke/src/lib.rs": {
+        "hash": "753267312a113c3a4a21c46248383f26c6f61b95748bcfa805c8aad4e01858c2",
+        "lines": 22
+      },
+      "systems/smoke/src/main.rs": {
+        "hash": "2df0ebfb766fced9f756bd689e27a2b97b689d28b932dffd0cc7f9e85c6c2661",
+        "lines": 58
+      },
+      "systems/smoke/src/p7.rs": {
+        "hash": "139af1c27579160df39b6d0b27f9f56423757af522b015664b359c5b947f8eaf",
+        "lines": 83
+      },
+      "systems/smoke/src/recycle.rs": {
+        "hash": "53a6302bf9b07c13770e47723592a6b831227e8ae52519d0aacda88a41365e78",
+        "lines": 114
+      },
+      "systems/smoke/src/threads.rs": {
+        "hash": "5106d29846a5c33800d519c77f8a862b807940ce6ed54d4602ef5f2e9909ae65",
+        "lines": 173
+      },
+      "systems/thermal/src/main.rs": {
+        "hash": "792d73bff56314d17c685e6bd31ca0ca76cdd282897ab1565b81dd416cd9c397",
+        "lines": 18
+      }
+    }
+  },
+  "firmware": {
+    "word.elf": "8f760380cf6ca4ecf7547abef95bdf6912122c08ad909b6bb85976efb921a507",
+    "monitor": "967ab490b5ac81e9bd858aacc5c342f47668368991c110f110455300c913194b",
+    "actuator": "9f788233ee09fbb98a0af18e50e808492a4697157f36392afe27e059c8d03ed5",
+    "gateway": "090fa62d6c6022ef961ae924bb797e331be9414103db4ecc7b7d7cc1381caa35"
+  },
+  "script_hashes": {
+    "experiments/p22-eval/archive.py": "8f50ef8acaa56316a96d55f9f0702b80507aca5ea2d449c317b067f3ae366553",
+    "experiments/p22-eval/audit.py": "4300c549976c4ba99c67fb9a91213b9b5d76611dadff9de322da40672027f6a4",
+    "experiments/p22-eval/boundary.py": "12245b50ae415719f2dafecb8f811033a2a3ef888f33202122d71a8cfa6e2ae9",
+    "experiments/p22-eval/build.py": "75cf7e8e72ad884b94178879aa318af86b96405304020ce260d6e720dd776d28",
+    "experiments/p22-eval/plot.py": "5c425002e3b9e6d211e46512fdc26bafb043b3b7a4714be7deda6f132aec8f7a",
+    "experiments/p22-eval/run.py": "d737eb1dd87ba9002d7d45340f48f4b4de0128f85a91d7d5c523afca49952c19",
+    "experiments/p22-eval/tests.py": "28f8f65f03a44b5e1ed2cbb8e0297c797ec176eee783d19b93f61add2805a133",
+    "experiments/compare/build.py": "9c60c6cacfe54d495d63009079655f0e60cb4cebfc0622e490357e149bd8f4e7",
+    "experiments/compare/ports.rs": "553133c8c5e71e91c1f7bd17b0289f8bd6cc19a31f9663c561ea60cb85fa8392",
+    "experiments/compare/layout.py": "684ebd2fd635916de37e32abb9b120980eef72f8f957860cc49d76e78d4080be",
+    "experiments/compare/measurements.py": "5a96caadd752e1aa9088466c0abf528ca4a73722ece47d75d7e35f1ee069810b",
+    "experiments/compare/loop.py": "2c2bde237dcf97261ea974aff3c7b66e7ac197e70e40b1bc3d494861a3d73a62",
+    "experiments/compare/verify.py": "837c45f89ca3715c8d55baf76a1b40d4f3692ad70f28c27d71c1ea3afb148d21",
+    "experiments/compare/source.py": "ec799c35bc3504456d4284bc3d4592e28adf342b40020596b314b59b16b2a07a",
+    "experiments/p1011/audit.py": "c84c8f540dea89d8e459dee3a72ce83d1c959c68b9f1aadb1e90bcd894e8c7af",
+    "experiments/p10/trace.py": "c78639a84153e1ee763280324b3df22dad70a039ee8b31bd1bb0d0887842b444",
+    "experiments/p10/cpp.py": "5b44c8a5c0de327ffd743107777a8c5fde4fc4c345d765114bbd7dce4a4e79e8",
+    "experiments/phase1/perf.py": "b7b81639340b9da362284289e07410714f2b049e1100b7bd9f1626355912fd02",
+    "experiments/phase1/run.py": "a458c5793957341edcffaf9e7fbc17efee867fe1200ffc271d9ce53f00cb7795",
+    "experiments/tools/active_report.py": "0bac528a28e02ff0207347d5729d98311d97edd435afff3efad0a2e9e48188f5",
+    "experiments/tools/cpp.py": "1c95bcf67fea92163c1c5207c0627932174de4e1002db85b55c3f71b7fcc4a47",
+    "experiments/tools/rtos_build.py": "54003b24fb509376814b8228e3de31dc04e33cf1836bb4517fa5bf26352f9672",
+    "experiments/tools/rtos_sources.py": "1b6394376c9c348ddafb2a76ed1d54ffef43891d8107d80fa62cadea8fa243d4",
+    "experiments/tools/rtos_water.py": "0ef9035d40cd6e45564cc993d971dd7f02219ff431cc2935bf84b0613cb37f65",
+    "experiments/tools/measure.py": "af42303fd777388cf6f9daf00926b59eb321051dbfa962c819530b57fd77bccd",
+    "experiments/tools/board.py": "dd3bd1987c6d849199c9db78b7c7d699ec176b0dcbc83ea08cb9be52b51efb8e"
+  }
+}

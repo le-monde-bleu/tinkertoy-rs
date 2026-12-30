@@ -19,7 +19,8 @@ def sha(p):
     return hashlib.sha256(P(p).read_bytes()).hexdigest()
 
 
-assert get("inputs")["pin"] == "5a6c8c7e7ce31b2c6b75919f4ffa6acd8ee90f7d"
+p22 = get("inputs")["pin"] == "c6d4740ee700c551a6892dd57eb9578173db7bfc"
+assert p22 or get("inputs")["pin"] == "5a6c8c7e7ce31b2c6b75919f4ffa6acd8ee90f7d"
 roles = ["monitor", "actuator", "gateway"]
 labels = ["cpp", "rust", "freertos", "zephyr"]
 
@@ -29,7 +30,7 @@ def key(label, role):
 
 
 images = get("layout")
-assert len(images) == 15
+assert len(images) == (16 if p22 else 15)
 cpp = get("cpp-build")
 assert len(cpp) == 7
 for k, v in cpp.items():
@@ -41,9 +42,40 @@ for k, v in cpp.items():
         == v["rebuilt"]
         == images[("cpp-" if "uart" in k else "original-") + role]["sha256"]
     )
-for row in json.loads(P("experiments/p1013/results/unified.json").read_bytes())[
-    "images"
-]:
+if p22:
+    from collections import Counter
+
+    deployment = json.loads(P("experiments/p22/results/after.json").read_bytes())
+    assert Counter(x["role"] for x in get("p9")["results"]) == Counter(
+        {n: 2 for n in roles}
+    )
+    for rec in deployment:
+        if rec["role"] not in roles or not rec["target"].startswith("thumb"):
+            continue
+        name = (
+            ("word" if rec["role"] == "gateway" and not rec["pool"] else "p9")
+            + "-"
+            + rec["role"]
+        )
+        assert rec["sha256"] == images[name]["sha256"]
+        assert rec["flash"] == images[name]["flash"]
+        assert rec["sections"][".bss"] == images[name]["static"]
+    raw = get("word")["results"]
+    assert len(raw) == 2
+    sample = next(x for x in raw if x["variant"] == "p9")
+    assert sample["sha256"] == images["word-gateway"]["sha256"]
+    assert all(
+        x[field] == sample[field]
+        for x in raw + get("p9")["results"]
+        if x["role"] == "gateway"
+        for field in ["tx", "fragments", "normalized"]
+    )
+    labels.append("word")
+for row in (
+    []
+    if p22
+    else json.loads(P("experiments/p1013/results/unified.json").read_bytes())["images"]
+):
     if row["target"].startswith("thumb"):
         assert images["p9-" + row["role"]]["sha256"] == row["sha256"]
 for role in roles:
@@ -75,6 +107,9 @@ for label in labels:
     assert sum(row == ["from", "actuator", "5746080000000000"] for row in e) == 3
     assert sum(row[:2] == ["from", "gateway"] and len(row[2]) == 108 for row in e) == 3
     for role in roles:
+        if label == "word" and role != "gateway":
+            assert loop["elf"][role] == images["p9-" + role]["sha256"]
+            continue
         k = key(label, role)
         row = get(k)
         m = row["meta"]
@@ -109,7 +144,7 @@ for label in labels:
             images[k]["flash"],
             ram,
             images[k]["budget"],
-            *[row["active"][x] for x in ["kernel", "user", "total", "joint"]]
+            *[row["active"][x] for x in ["kernel", "user", "total", "joint"]],
         )
 
 
@@ -129,7 +164,9 @@ def check(x):
 for kind in ("rtt", "guest"):
     r = get(kind)
     assert (
-        r["warm"] == 10 and len(r["blocks"]) == 40 and r["qemu"] == get("rtt")["qemu"]
+        r["warm"] == 10
+        and len(r["blocks"]) == 10 * len(labels)
+        and r["qemu"] == get("rtt")["qemu"]
     )
     for label in labels:
         assert r["elf"][label] == images[key(label, "gateway")]["sha256"]
@@ -153,4 +190,6 @@ for kind in ("rtt", "guest"):
                 ),
             ):
                 assert check(values) == r[label][col]
-print("PASS: 15 layouts, 12 SP replays, 4 loops, 8000 samples, SLOC and Buddy")
+print(
+    f"PASS: {len(images)} layouts, {len(images)-3} SP replays, {len(labels)} loops, {2000*len(labels)} samples, SLOC and Buddy"
+)
