@@ -104,6 +104,6 @@ Rust 全样本中位数比 C++ 高 2.49%，P95 高 13.9%。逐组比较中位数
 
 [插件](../phase1/uart.rs) 要求每次 UART1 DR 恰好 32 读、54 写。四个序号 a,b,c,d 对应首读、末读、首写、末写。分段 b−a+1、c−b、d−c，包括期间等待、异常和调度，排除首读前和末写后路径。各列独立统计。FreeRTOS 接收段 P95 为 18346 条，全窗均值受长尾影响，不能按中位数称其总工作量最小。
 
-P10.13 全窗中位数多 938 条（+29.8%），三段分别多 415、350、173 条。原版 Kernel-Gateway/Sources/ThreadDispatcher.hpp 通过等待线程接收请求向目标缓冲写入。Rust [Readers::drain 和 word](../../systems/irrigation/src/lib.rs) 先保存完整帧，[worker](../../systems/irrigation/src/gateway.rs) 再经 8 次 WORD 服务读取，发送经过受检分块。RTOS 适配器通过原子帧槽、唤醒和直接 MMIO 传输，应用虽相同，服务边界不同。这些源码差异能解释额外工作的方向，各段还含 UART 到达间隔与调度，不能把每条差额都归于安全检查，也不能将指令数换算成实机周期。
+P10.13 全窗中位数多 938 条（+29.8%），三段分别多 415、350、173 条。原版 Kernel-Gateway/Sources/ThreadDispatcher.hpp 通过等待线程接收请求向目标缓冲写入。Rust [Readers::drain 和 word](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/lib.rs) 先保存完整帧，[worker](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/gateway.rs) 再经 8 次 WORD 服务读取，发送经过受检分块。RTOS 适配器通过原子帧槽、唤醒和直接 MMIO 传输，应用虽相同，服务边界不同。这些源码差异能解释额外工作的方向，各段还含 UART 到达间隔与调度，不能把每条差额都归于安全检查，也不能将指令数换算成实机周期。
 
 本轮保留 P10.13 的可信边界及单向依赖。比较端口中的 FFI、MMIO 与 QEMU 插件均在实验侧。未改生产代码，未重复 IA-32、Miri 或 P11 的契约验证。

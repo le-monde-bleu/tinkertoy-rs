@@ -1,0 +1,476 @@
+{
+  "base": "85fa0f2ddc40becaf8ee5945a754085703c2854b",
+  "previous": {
+    "monitor": {
+      "entry": 96,
+      "loc": 164,
+      "body": 114,
+      "decisions": 15,
+      "aliases": 3,
+      "functions": 17
+    },
+    "actuator": {
+      "entry": 96,
+      "loc": 164,
+      "body": 114,
+      "decisions": 12,
+      "aliases": 3,
+      "functions": 18
+    },
+    "gateway": {
+      "entry": 141,
+      "loc": 273,
+      "body": 200,
+      "decisions": 16,
+      "aliases": 8,
+      "functions": 25
+    },
+    "pipeline": {
+      "entry": 47,
+      "loc": 146,
+      "body": 107,
+      "decisions": 8,
+      "aliases": 2,
+      "functions": 17
+    },
+    "lifecycle": {
+      "entry": 90,
+      "loc": 90,
+      "body": 67,
+      "decisions": 4,
+      "aliases": 2,
+      "functions": 6
+    },
+    "sampler": {
+      "entry": 103,
+      "loc": 149,
+      "body": 124,
+      "decisions": 12,
+      "aliases": 4,
+      "functions": 5
+    },
+    "thermal": {
+      "entry": 17,
+      "loc": 100,
+      "body": 75,
+      "decisions": 9,
+      "aliases": 3,
+      "functions": 8
+    },
+    "edge": {
+      "entry": 85,
+      "loc": 234,
+      "body": 185,
+      "decisions": 13,
+      "aliases": 7,
+      "functions": 19
+    },
+    "unique": {
+      "loc": 1092,
+      "body": 822,
+      "decisions": 77,
+      "aliases": 29,
+      "functions": 89
+    }
+  },
+  "current": {
+    "monitor": {
+      "entry": 96,
+      "loc": 156,
+      "body": 111,
+      "decisions": 15,
+      "aliases": 3,
+      "functions": 17
+    },
+    "actuator": {
+      "entry": 96,
+      "loc": 156,
+      "body": 111,
+      "decisions": 12,
+      "aliases": 3,
+      "functions": 18
+    },
+    "gateway": {
+      "entry": 141,
+      "loc": 269,
+      "body": 198,
+      "decisions": 16,
+      "aliases": 8,
+      "functions": 25
+    },
+    "sampler": {
+      "entry": 103,
+      "loc": 149,
+      "body": 124,
+      "decisions": 12,
+      "aliases": 4,
+      "functions": 5
+    },
+    "pipeline": {
+      "entry": 47,
+      "loc": 146,
+      "body": 107,
+      "decisions": 8,
+      "aliases": 2,
+      "functions": 17
+    },
+    "lifecycle": {
+      "entry": 90,
+      "loc": 90,
+      "body": 67,
+      "decisions": 4,
+      "aliases": 2,
+      "functions": 6
+    },
+    "thermal": {
+      "entry": 18,
+      "loc": 101,
+      "body": 76,
+      "decisions": 9,
+      "aliases": 3,
+      "functions": 8
+    },
+    "edge": {
+      "entry": 86,
+      "loc": 235,
+      "body": 186,
+      "decisions": 13,
+      "aliases": 7,
+      "functions": 19
+    },
+    "unique": {
+      "loc": 1093,
+      "body": 827,
+      "decisions": 77,
+      "aliases": 29,
+      "functions": 89
+    }
+  },
+  "manifest": [
+    113,
+    187
+  ],
+  "entry": [
+    675,
+    677
+  ],
+  "sizes": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "role": "monitor",
+      "file": [
+        2194,
+        2194
+      ],
+      "memory": [
+        3314,
+        3314
+      ],
+      "bss": 80,
+      "stacks": 1040,
+      "delta": {}
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "role": "actuator",
+      "file": [
+        2074,
+        2074
+      ],
+      "memory": [
+        3178,
+        3178
+      ],
+      "bss": 64,
+      "stacks": 1040,
+      "delta": {}
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "role": "word",
+      "file": [
+        3888,
+        3892
+      ],
+      "memory": [
+        8280,
+        8284
+      ],
+      "bss": 232,
+      "stacks": 4160,
+      "delta": {
+        ".text": 4
+      }
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "role": "sampler",
+      "file": [
+        9552,
+        9552
+      ],
+      "memory": [
+        12696,
+        12696
+      ],
+      "bss": 40,
+      "stacks": 3104,
+      "delta": {}
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "role": "pipeline",
+      "file": [
+        3469,
+        3469
+      ],
+      "memory": [
+        5565,
+        5565
+      ],
+      "bss": 16,
+      "stacks": 2080,
+      "delta": {}
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "role": "lifecycle",
+      "file": [
+        6276,
+        6276
+      ],
+      "memory": [
+        8484,
+        8484
+      ],
+      "bss": 128,
+      "stacks": 2080,
+      "delta": {}
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "role": "thermal",
+      "file": [
+        3845,
+        3845
+      ],
+      "memory": [
+        5965,
+        5965
+      ],
+      "bss": 56,
+      "stacks": 2064,
+      "delta": {}
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "role": "edge",
+      "file": [
+        12328,
+        12328
+      ],
+      "memory": [
+        14464,
+        14464
+      ],
+      "bss": 72,
+      "stacks": 2064,
+      "delta": {}
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "role": "gateway",
+      "file": [
+        4460,
+        4460
+      ],
+      "memory": [
+        8900,
+        8900
+      ],
+      "bss": 280,
+      "stacks": 4160,
+      "delta": {}
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "role": "monitor",
+      "file": [
+        3853,
+        3865
+      ],
+      "memory": [
+        26585,
+        26589
+      ],
+      "bss": 22720,
+      "stacks": 4096,
+      "delta": {
+        ".rodata": 12
+      }
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "role": "actuator",
+      "file": [
+        3929,
+        3941
+      ],
+      "memory": [
+        26637,
+        26649
+      ],
+      "bss": 22704,
+      "stacks": 4096,
+      "delta": {
+        ".rodata": 12
+      }
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "role": "word",
+      "file": [
+        5906,
+        5910
+      ],
+      "memory": [
+        41074,
+        41070
+      ],
+      "bss": 35156,
+      "stacks": 16384,
+      "delta": {
+        ".rodata": 4
+      }
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "role": "sampler",
+      "file": [
+        13491,
+        13491
+      ],
+      "memory": [
+        44363,
+        44363
+      ],
+      "bss": 30868,
+      "stacks": 12288,
+      "delta": {}
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "role": "pipeline",
+      "file": [
+        5221,
+        5213
+      ],
+      "memory": [
+        31977,
+        31977
+      ],
+      "bss": 26752,
+      "stacks": 8192,
+      "delta": {
+        ".rodata": -8
+      }
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "role": "lifecycle",
+      "file": [
+        9611,
+        9603
+      ],
+      "memory": [
+        36483,
+        36467
+      ],
+      "bss": 26860,
+      "stacks": 8192,
+      "delta": {
+        ".rodata": -8
+      }
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "role": "thermal",
+      "file": [
+        5485,
+        5497
+      ],
+      "memory": [
+        26141,
+        26145
+      ],
+      "bss": 20644,
+      "stacks": 2048,
+      "delta": {
+        ".rodata": 12
+      }
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "role": "edge",
+      "file": [
+        17598,
+        17610
+      ],
+      "memory": [
+        38270,
+        38282
+      ],
+      "bss": 20660,
+      "stacks": 2048,
+      "delta": {
+        ".rodata": 12
+      }
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "role": "gateway",
+      "file": [
+        6486,
+        6482
+      ],
+      "memory": [
+        41694,
+        41698
+      ],
+      "bss": 35204,
+      "stacks": 16384,
+      "delta": {
+        ".rodata": -4
+      }
+    }
+  ],
+  "hashes": {
+    "systems/actuator/Cargo.toml": "edbf8a846be963400b2089675af4a0cb57c735b69a0f831f843ff5281763eef1",
+    "systems/actuator/src/main.rs": "f92622e3f58a63f34bb236608daaaaf065b46419abb2702df1ab6c2180cca2c4",
+    "systems/edge/Cargo.toml": "626dfc1c6691b815175e7615e302b78f5ba8940069d7dac8edfc73966076e6f1",
+    "systems/edge/src/main.rs": "77e7a7c8f1f69b8d4d3fd4b77de240f84d27efa07be84363da4c098d2fac94f0",
+    "systems/gateway/Cargo.toml": "6b6eca0ef4390a7fc2ba43f5fef2e3ac1e669102dc816ad1d9d7ea6ce37fa852",
+    "systems/gateway/src/controller.rs": "9848ebe4a674ac37a62f81ff2f9ff4031f2ebd892c86d15ff3aef25fb92f2415",
+    "systems/gateway/src/lib.rs": "1558c8ac1703f3417251d1f60bc3c74d217e7ced8f55c681663e02424c35047f",
+    "systems/gateway/src/main.rs": "acf195092c9cf19bc7fcbb1090c8362c5cf9db636a4ba089206b8a449fdc650c",
+    "systems/lifecycle/Cargo.toml": "6f30706accbe3ad899f7d80414bd639ecd220aff2a6bf9dfcac441fab99f3bb7",
+    "systems/lifecycle/src/main.rs": "755d20286e1a56a08a5af780500b884cbc9823ebc9973d271d5b9ef5ed6e95dc",
+    "systems/mixed/Cargo.toml": "3ce8067f0ad69928707f237f71596b43739d63d97c03dbe79edb18409e1c9497",
+    "systems/monitor/Cargo.toml": "37f477037ff0d34468436a5cad6c9e682447fe294b6ec682bf3a273a6ba1e50f",
+    "systems/monitor/src/main.rs": "86e71cefad742e342bcc12cddb9265332487cbee21d0ba86edfd485dc75d5500",
+    "systems/pipeline/Cargo.toml": "5c53859c06315947ac85ff4707b45412cb90be67290818baaf1df95802701372",
+    "systems/pipeline/src/main.rs": "c1f04ec346cd3f01492313b000e27a72d9ec212450baa8711c68fbfeb06ecb80",
+    "systems/pipeline/src/transfer.rs": "81756a91eb6933b2522d644f00eb9a3c0c6dd59b18c1338d4e3d6904504e8d10",
+    "systems/sampler/Cargo.toml": "5bb001cc84353e66fef0ef137e49bf3263c215b117d47d0b2a8fadb3b42f66b2",
+    "systems/sampler/src/main.rs": "cae23323375ac964936345ad168a98f47e9a300d0727f49650100b180f1fdb70",
+    "systems/sampler/src/session.rs": "27c1994285dd197c9a329d7f69e75855c71985ca031dc2ad14fbb6c0f3cc70fd",
+    "systems/shared/alarm.rs": "6ca3f36c4a9ec6bcf751f4a08e88904ad16370c4a3e50852c697c72fc6a0a382",
+    "systems/shared/event_port.rs": "135f8ef9910b2672adfeba692314f597bd35a33e3fb6f8c73394df3812738cf8",
+    "systems/shared/stages/Cargo.toml": "250494e5ab508d0cfda52cd353e4c5ca42796ce972a227caf90803d564b2c819",
+    "systems/shared/stages/src/lib.rs": "9155c44516e2cd78a9ee5e7e93eccd177047cb89af2081d3369f6c2a391500a5",
+    "systems/shared/wire/Cargo.toml": "ef58ca14a1115837f0bab4dc511c4fc0af9bf609134fb27e1349a6b0e2c27759",
+    "systems/shared/wire/src/lib.rs": "e4ba2d1abde756b585812136f9acac9b2d49e8f7f7230e81b440a96fe0337858",
+    "systems/thermal/Cargo.toml": "558750cfc1f0931f851165abafb9d8f56c1aadeeed00d0e433ec9248744bf17e",
+    "systems/thermal/src/main.rs": "1d1ca20ab1cd2e6d8dc608128d27b2b707951a4355c9910a9960fe8db000ff81"
+  }
+}

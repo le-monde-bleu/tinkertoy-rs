@@ -95,9 +95,10 @@ const results=[];
 const selected=(v)=>!process.env.P9_ONLY||process.env.P9_ONLY.split(",").includes(v);
 for(const target of [arm,pc]){
  if(!selected(target===arm?"arm":"pc"))continue;
- if(selected("p9"))cargo("build","--frozen","--release","-p","tt-irrigation","--features","boot","--bins","--target",target);
  for(const role of ["gateway","actuator","monitor"]){
  if(!selected(role))continue;
+ if(selected("p9"))cargo("build","--frozen","--release","-p","tt-"+role,"--features",
+    role==="gateway" && process.env.GATEWAY_BATCH==="1" ? "boot,batch" : "boot","--target",target);
  const images={p9:join(root,target,"release",role)};
  if(selected("n30")){
  assert.equal(git("rev-parse","HEAD"),pinned);assert.equal(git("status","--porcelain"),"");

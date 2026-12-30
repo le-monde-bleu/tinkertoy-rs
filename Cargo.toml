@@ -1,8 +1,12 @@
 [workspace]
 resolver = "2"
-members = ["foundation", "modules", "composition", "systems/smoke",
-    "systems/irrigation", "apps/monitor", "apps/actuator", "apps/gateway", "apps/sampler", "systems/sampler", "systems/mixed",
-    "apps/pipeline", "apps/lifecycle", "apps/thermal", "apps/edge", "systems/workloads"]
+members = [
+    "foundation", "modules", "composition",
+    "apps/*",
+    "systems/smoke", "systems/mixed", "systems/shared/wire", "systems/shared/stages",
+    "systems/monitor", "systems/actuator", "systems/gateway", "systems/sampler",
+    "systems/pipeline", "systems/lifecycle", "systems/thermal", "systems/edge",
+]
 
 [workspace.package]
 edition = "2021"

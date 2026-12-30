@@ -6,9 +6,9 @@
 
 |应用|任务和状态|业务服务及事件|
 |---|---|---|
-|[Monitor](../../systems/irrigation/src/monitor.rs)|空闲入口与三个事件共享一栈。初值 0，先等干，通知后交替等湿和干|时钟采样，串口更新湿度。16 替换采样处理器，17 投递通知，18 返回，19 读数|
-|[Actuator](../../systems/irrigation/src/actuator.rs)|空闲入口与开阀、报警、关阀三个协作事件共享一栈。初始有水且阀门关闭|串口收命令。17 投递报警，18 返回，19 读水量，22 和 23 开关阀门|
-|[Gateway](../../systems/irrigation/src/gateway.rs)|0 号空闲，1–3 号为同优先级转换线程，各有独立栈和 32 B 输入区。等待 FIFO 和运行队列分开|16 启动，17 阻塞接收，18 按字读取，串口中断填满后唤醒。只允许当前读者访问自己的完整帧|
+|[Monitor](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/monitor.rs)|空闲入口与三个事件共享一栈。初值 0，先等干，通知后交替等湿和干|时钟采样，串口更新湿度。16 替换采样处理器，17 投递通知，18 返回，19 读数|
+|[Actuator](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/actuator.rs)|空闲入口与开阀、报警、关阀三个协作事件共享一栈。初始有水且阀门关闭|串口收命令。17 投递报警，18 返回，19 读水量，22 和 23 开关阀门|
+|[Gateway](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/gateway.rs)|0 号空闲，1–3 号为同优先级转换线程，各有独立栈和 32 B 输入区。等待 FIFO 和运行队列分开|16 启动，17 阻塞接收，18 按字读取，串口中断填满后唤醒。只允许当前读者访问自己的完整帧|
 
 三个配方都使用底座 4 号输出。服务号按配方解释。应用只依赖 [irrigation-protocol](../../apps/protocol/src/lib.rs)，无底座、栈地址或设备句柄。
 

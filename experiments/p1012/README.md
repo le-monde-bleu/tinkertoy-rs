@@ -11,9 +11,9 @@
 |[只改发送](results/fixed.json)|96|176|272|272|2144|64|
 |[再内联接收](results/final.json)|72|176|248|248|2096|64|
 
-1. [事件端口](../../systems/irrigation/src/event_port.rs)已经掌握消息数组的长度。让它通过 `write_fixed<const N>` 把长度交给[底座](../../foundation/common/port.rs)，在单态化时限制为 1–32 B。定长和通用入口共用私有 `write_chunks`。8 B 回执只需要 8 B 局部缓冲，变长消息继续按 32 B 分片。没有将协议常量写进底座，也没有把发送地址验证交给调用者。
+1. [事件端口](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/event_port.rs)已经掌握消息数组的长度。让它通过 `write_fixed<const N>` 把长度交给[底座](../../foundation/common/port.rs)，在单态化时限制为 1–32 B。定长和通用入口共用私有 `write_chunks`。8 B 回执只需要 8 B 局部缓冲，变长消息继续按 32 B 分片。没有将协议常量写进底座，也没有把发送地址验证交给调用者。
 2. 原峰值落在关阀回执的发送陷阱。固定尺寸使编译器能消除不必要的通用循环和调用帧。任务峰值净减 64 B，其中局部数组尺寸只差 24 B。峰值位置可以迁移，不能将其余 40 B 全归于某个寄存器或变量。新轨迹原始 PSP 峰值 144 B，另计软件保存 32 B。
-3. [Actuator](../../systems/irrigation/src/actuator.rs)在接收中断和事件完成时都需继续处理可能已到达的帧。只标注 `Driver::drain` 内联，允许复用陷阱处理栈帧，保持分片、缺水告警、待处理事件及返回逻辑。第二步实测内核再减 24 B，Flash 再减 48 B。内联效果依赖编译器，未对所有策略做强制内联。
+3. [Actuator](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/actuator.rs)在接收中断和事件完成时都需继续处理可能已到达的帧。只标注 `Driver::drain` 内联，允许复用陷阱处理栈帧，保持分片、缺水告警、待处理事件及返回逻辑。第二步实测内核再减 24 B，Flash 再减 48 B。内联效果依赖编译器，未对所有策略做强制内联。
 
 最终 Actuator 活动栈比 P10.11 少 88 B（26.2%），比本地 C++ 少 52 B。Flash 比 P10.11 少 234 B（10.0%）。没有缩小分配给任务或内核的栈区，不能把峰值下降解释成已释放静态内存或最坏情况保证。
 

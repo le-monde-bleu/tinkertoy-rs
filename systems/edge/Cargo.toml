@@ -1,0 +1,24 @@
+[package]
+name = "tt-edge"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+build = "../../foundation/link.rs"
+
+[features]
+boot = ["dep:tt-startup"]
+
+[dependencies]
+tt-modules = { path = "../../modules" }
+tt-startup = { path = "../../foundation", optional = true }
+demo-edge = { path = "../../apps/edge" }
+tt-stages = { path = "../shared/stages" }
+tt-temperature = { path = "../../apps/thermal" }
+demo-sampler = { path = "../../apps/sampler" }
+
+[[bin]]
+name = "edge"
+path = "src/main.rs"
+test = false
+bench = false
+required-features = ["boot"]

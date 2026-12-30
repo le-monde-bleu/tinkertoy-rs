@@ -1,0 +1,217 @@
+{
+  "monitor": {
+    "target": "thumbv7m-none-eabi",
+    "role": "monitor",
+    "sha256": "967ab490b5ac81e9bd858aacc5c342f47668368991c110f110455300c913194b",
+    "sources": [
+      "apps/monitor",
+      "composition",
+      "foundation",
+      "modules",
+      "systems/monitor",
+      "systems/shared/wire"
+    ],
+    "load": "3f3b691102a38906282079e89cb42831c740d535b12c24d3dd6a6c49f9e213e2",
+    "file": 2194,
+    "memory": 3314,
+    "sections": {
+      ".vectors": 92,
+      ".text": 2102,
+      ".data": 0,
+      ".bss": 80,
+      ".stacks": 1040
+    },
+    "state": 80,
+    "stacks": 1040,
+    "pool": {},
+    "flash": 2194
+  },
+  "actuator": {
+    "target": "thumbv7m-none-eabi",
+    "role": "actuator",
+    "sha256": "9f788233ee09fbb98a0af18e50e808492a4697157f36392afe27e059c8d03ed5",
+    "sources": [
+      "apps/actuator",
+      "composition",
+      "foundation",
+      "modules",
+      "systems/actuator",
+      "systems/shared/wire"
+    ],
+    "load": "bbbe6026df7ea5e3532c04943441e4d73d3c055a158b8a1c796e85af22c5e083",
+    "file": 2074,
+    "memory": 3178,
+    "sections": {
+      ".vectors": 92,
+      ".text": 1982,
+      ".data": 0,
+      ".bss": 64,
+      ".stacks": 1040
+    },
+    "state": 64,
+    "stacks": 1040,
+    "pool": {},
+    "flash": 2074
+  },
+  "gateway": {
+    "target": "thumbv7m-none-eabi",
+    "role": "gateway",
+    "sha256": "090fa62d6c6022ef961ae924bb797e331be9414103db4ecc7b7d7cc1381caa35",
+    "sources": [
+      "apps/gateway",
+      "foundation",
+      "modules",
+      "systems/gateway"
+    ],
+    "load": "80cc5429f9840a6aebe9cfefe20a061bc33bd686de2bc3a4920a4e3a0d6f5e9e",
+    "file": 4460,
+    "memory": 8900,
+    "sections": {
+      ".vectors": 92,
+      ".text": 4368,
+      ".data": 0,
+      ".bss": 280,
+      ".stacks": 4160
+    },
+    "state": 168,
+    "stacks": 4160,
+    "pool": {
+      "_ZN7gateway4POOL17h5d9fb9d389911353E": 108
+    },
+    "flash": 4460
+  },
+  "sampler": {
+    "target": "thumbv7m-none-eabi",
+    "role": "sampler",
+    "sha256": "c1863cb661ec2c93227b511e7eacaa4ee3f9f2722f9cd94229953512bfd942a3",
+    "sources": [
+      "apps/sampler",
+      "foundation",
+      "modules",
+      "systems/sampler"
+    ],
+    "load": "6b2dc6c9edc128bf3e932e51c24a992155bfb5285c57e0a06084e3e7eaad110c",
+    "file": 9552,
+    "memory": 12696,
+    "sections": {
+      ".vectors": 92,
+      ".text": 9460,
+      ".data": 0,
+      ".bss": 40,
+      ".stacks": 3104
+    },
+    "state": 20,
+    "stacks": 3104,
+    "pool": {
+      "_ZN7sampler4PIPE17hb27602ec0151cb25E": 16
+    },
+    "flash": 9552
+  },
+  "pipeline": {
+    "target": "thumbv7m-none-eabi",
+    "role": "pipeline",
+    "sha256": "d1d05fac6bf67a37a3383ff2dddebfc3937c01b9ec57057e923a1bcbfe0e339f",
+    "sources": [
+      "apps/pipeline",
+      "foundation",
+      "modules",
+      "systems/pipeline",
+      "systems/shared/stages"
+    ],
+    "load": "b85a5358592f754137f013bbfbfd5bd8acab2899b1b0a89da3c28522385dddaa",
+    "file": 3469,
+    "memory": 5565,
+    "sections": {
+      ".vectors": 92,
+      ".text": 3377,
+      ".data": 0,
+      ".bss": 16,
+      ".stacks": 2080
+    },
+    "state": 16,
+    "stacks": 2080,
+    "pool": {},
+    "flash": 3469
+  },
+  "lifecycle": {
+    "target": "thumbv7m-none-eabi",
+    "role": "lifecycle",
+    "sha256": "4652256a16a41ae44e63760b61236e9fbc849d1479517067999cf303b5e0ea8f",
+    "sources": [
+      "apps/lifecycle",
+      "composition",
+      "foundation",
+      "modules",
+      "systems/lifecycle"
+    ],
+    "load": "29161bfb2accaacb8bd2cec9be33a60fee0be71276ee22f064fc6d5b0678d7a0",
+    "file": 6276,
+    "memory": 8484,
+    "sections": {
+      ".vectors": 92,
+      ".text": 6184,
+      ".data": 0,
+      ".bss": 128,
+      ".stacks": 2080
+    },
+    "state": 120,
+    "stacks": 2080,
+    "pool": {},
+    "flash": 6276
+  },
+  "thermal": {
+    "target": "thumbv7m-none-eabi",
+    "role": "thermal",
+    "sha256": "92149a3cd2db2b1b955a3789a617f2c23f760dff1e00ed95f6ee899d903d2514",
+    "sources": [
+      "apps/thermal",
+      "foundation",
+      "modules",
+      "systems/thermal"
+    ],
+    "load": "3644e276b422276af24ab58959ab38fad2ce607ca6f74de764e548d473e69a85",
+    "file": 3845,
+    "memory": 5965,
+    "sections": {
+      ".vectors": 92,
+      ".text": 3753,
+      ".data": 0,
+      ".bss": 56,
+      ".stacks": 2064
+    },
+    "state": 52,
+    "stacks": 2064,
+    "pool": {},
+    "flash": 3845
+  },
+  "edge": {
+    "target": "thumbv7m-none-eabi",
+    "role": "edge",
+    "sha256": "cabf197c15765b1c4de41b52ba8c90704628254252c5efb6b205a3a59e316b2c",
+    "sources": [
+      "apps/edge",
+      "apps/sampler",
+      "apps/thermal",
+      "foundation",
+      "modules",
+      "systems/edge",
+      "systems/shared/stages"
+    ],
+    "load": "afdd7895b68003db2b535fd9f4a5256b09b2e098e48353064c88e8c7320ff241",
+    "file": 12328,
+    "memory": 14464,
+    "sections": {
+      ".vectors": 92,
+      ".text": 12236,
+      ".data": 0,
+      ".bss": 72,
+      ".stacks": 2064
+    },
+    "state": 52,
+    "stacks": 2064,
+    "pool": {
+      "_ZN4edge4PIPE17he5ff3ad25148f723E": 16
+    },
+    "flash": 12328
+  }
+}

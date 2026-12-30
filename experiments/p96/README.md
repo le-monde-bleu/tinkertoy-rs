@@ -11,7 +11,7 @@
 |03 Memory Allocator|账本、对齐、池步长、字数和块数|[Pool::new](../../modules/src/memory/mod.rs) 可用 const 初始化。检查步长、容量乘法、位图，Constant 的零倍数在使用时拒编|普通调用的 count 仍在构造时检查，运行时请求过大或耗尽返回 None。未加入全局堆|
 |04 Context Switcher|静态栈和工作入口|[安装入口](../../foundation/common/port.rs)按 Config 数组取槽数，多槽要求非返回的 C ABI 安全函数。启用父帧需要单槽|工作函数内容、休眠槽静止事实及恢复目标的窗口复核|
 |05 Execution State|每槽预算与平台|[Layout](../../foundation/common/lib.rs)核对非空、尺寸、对齐和总长。底座持有真实 SP|栈峰值、设备进入时的现场、物理容量及链接布局|
-|06 System Call|操作编号与需要的客户端能力|[事件调用端](../../systems/irrigation/src/event_port.rs)与服务端共享 Op。类型化表客户端实例化调用时检查服务存在|标量输入、机器保留操作、调用来源和业务参数|
+|06 System Call|操作编号与需要的客户端能力|[事件调用端](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/event_port.rs)与服务端共享 Op。类型化表客户端实例化调用时检查服务存在|标量输入、机器保留操作、调用来源和业务参数|
 |07 Dispatcher|系统选择直接匹配或服务表|[service_ids!](../../composition/src/lib.rs)生成键与解码，重复编号、保留号或无兜底时漏列枚举成员拒编。构造 Client 时求值服务表|若下游使用通配分支，不能保证每个键有可用实现。选择自定义 Mapper 仍需核验|
 |08 Kernel Service Routines|例程的状态类型与所需动作|[Pair](../../modules/src/services/notification.rs)分别只要求 Block 或 Wake，外部缺 Wake 拒编|标签、当前槽、权限和失败时保持原值|
 |09 Execution Models|线程表、事件模式、深度、IRQ 需求|三处 Events 直接使用 Driver::DEPTH，Gateway 从 READERS 派生工作区及机器槽数。九线程从同一 TASKS 定义入口和栈|任意配方若另写一份无联系的深度、设备开关或表，编译器不会自行发现语义冲突|

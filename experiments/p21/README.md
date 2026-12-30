@@ -8,13 +8,13 @@
 
 |配方|开发者选择位置|本轮替换及必须保留的语义|
 |---|---|---|
-|Monitor、Actuator|[monitor.rs](../../systems/irrigation/src/monitor.rs)、[actuator.rs](../../systems/irrigation/src/actuator.rs) 的 Handlers、Dispatch 和表项|各换成稀疏注册表。保留 Monitor 动态重绑、抢占和 Actuator 协作返回。事件不是可运行的线程，不另加线程调度器|
-|Gateway|[threads.rs](../../systems/irrigation/src/threads.rs) 定义就绪存储、等待存储、策略、事件与调度器，[gateway.rs](../../systems/irrigation/src/gateway.rs) 选择缓冲区、映射及启动|就绪队列、等待队列、整个调度器分别单换。槽 0 空闲，三个永久读者，协作单优先级。接收顺序仍需 FIFO|
-|Pipeline|[pipeline.rs](../../systems/workloads/src/pipeline.rs) 选择 Jobs、stage、Startup::State 与任务入口|换成两项环形队列。[transfer.rs](../../systems/workloads/src/transfer.rs) 提供默认队列和双任务交接。替换队列无需重写服务|
-|Lifecycle|[lifecycle.rs](../../systems/workloads/src/lifecycle.rs) 的 ReadyQueue 与 select|数组替换链表。选择函数只提出候选，Workers 仍校验成员身份和保存结束回执|
+|Monitor、Actuator|[monitor.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/monitor.rs)、[actuator.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/actuator.rs) 的 Handlers、Dispatch 和表项|各换成稀疏注册表。保留 Monitor 动态重绑、抢占和 Actuator 协作返回。事件不是可运行的线程，不另加线程调度器|
+|Gateway|[threads.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/threads.rs) 定义就绪存储、等待存储、策略、事件与调度器，[gateway.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/gateway.rs) 选择缓冲区、映射及启动|就绪队列、等待队列、整个调度器分别单换。槽 0 空闲，三个永久读者，协作单优先级。接收顺序仍需 FIFO|
+|Pipeline|[pipeline.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/workloads/src/pipeline.rs) 选择 Jobs、stage、Startup::State 与任务入口|换成两项环形队列。[transfer.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/workloads/src/transfer.rs) 提供默认队列和双任务交接。替换队列无需重写服务|
+|Lifecycle|[lifecycle.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/workloads/src/lifecycle.rs) 的 ReadyQueue 与 select|数组替换链表。选择函数只提出候选，Workers 仍校验成员身份和保存结束回执|
 |Sampler|[main.rs](../../systems/sampler/src/main.rs) 选择 Port、Mode、Pipe 和 Startup::State|Direct → Split，Auto 随提供者保留独立归还记录。[session.rs](../../systems/sampler/src/session.rs) 承担任务交接。新 Policy 必须遵守请求与停写服务协议|
-|Thermal|[thermal.rs](../../systems/workloads/src/thermal.rs) 选择注册表、容量与入口|稀疏注册表。[alarm.rs](../../systems/workloads/src/alarm.rs) 的 Nested 保留两层同步抢占，确认和取回仍按序号配对|
-|Edge|[edge.rs](../../systems/workloads/src/edge.rs) 独立选择告警接线、Jobs、校准、Port 与 Mode|Auto → All。继续走采样、取消、拒收重试和风扇反馈，最后两槽空闲。改动不影响 Thermal|
+|Thermal|[thermal.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/workloads/src/thermal.rs) 选择注册表、容量与入口|稀疏注册表。[alarm.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/workloads/src/alarm.rs) 的 Nested 保留两层同步抢占，确认和取回仍按序号配对|
+|Edge|[edge.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/workloads/src/edge.rs) 独立选择告警接线、Jobs、校准、Port 与 Mode|Auto → All。继续走采样、取消、拒收重试和风扇反馈，最后两槽空闲。改动不影响 Thermal|
 
 例如只替换 Gateway 的接收等待队列，在 threads.rs 引入实现后将 `type WaitQueue = Fifo<SLOTS>;` 改为 `type WaitQueue = Array<SLOTS>;`。无需改控制器、就绪队列、应用或底座。独立的 [数组队列](array.rs) 和 [整调度器](schedule.rs) 均为实验提供者。整体替换还要选择对应构造函数。通过 Controller::new 可直接传入不实现 Default 的状态。保留原有 ReaderSet 和 Readers 名称供原使用者调用。
 

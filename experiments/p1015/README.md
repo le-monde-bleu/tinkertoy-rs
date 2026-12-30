@@ -6,9 +6,9 @@
 
 原版 Kernel-Moisture/Sources/EventScheduler.hpp 通过 Scheduler::Assembler 组合策略和事件处理器，Main.cpp 完成注册与设备初始化。Kernel-Gateway/Sources/ThreadDispatcher.hpp 由服务号映射器配合 Dispatcher 处理请求。这里采用同一原则，将重复的机械步骤交给公共代码，节点继续显式选择行为。
 
-1. [Monitor](../../systems/irrigation/src/monitor.rs) 和 [Actuator](../../systems/irrigation/src/actuator.rs) 使用同一个 [event_port](../../systems/irrigation/src/event_port.rs)。在各自二进制中，模块为本地 Driver 实现 Config 和 Startup。新节点需提供 Driver::new、Policy、Op、HELLO、DEPTH、TIMER。DEPTH 同时传给 Events 与机器配置，避免重复写两个深度。UART、单帧默认栈和空闲入口属于这对节点的共享选择。不同启动要求可直接实现原接口。没有新增框架角色或隐式全局默认值。
+1. [Monitor](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/monitor.rs) 和 [Actuator](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/actuator.rs) 使用同一个 [event_port](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/event_port.rs)。在各自二进制中，模块为本地 Driver 实现 Config 和 Startup。新节点需提供 Driver::new、Policy、Op、HELLO、DEPTH、TIMER。DEPTH 同时传给 Events 与机器配置，避免重复写两个深度。UART、单帧默认栈和空闲入口属于这对节点的共享选择。不同启动要求可直接实现原接口。没有新增框架角色或隐式全局默认值。
 2. [handlers!](../../composition/src/lib.rs) 只展开独立的 C ABI 入口，将类型为 () 的处理结果接到共同的发散完成路径。应用调用和完成函数由调用者提供。手写入口仍可与生成入口混用。实际注册顺序、活动 ID、Monitor 的重新绑定、Actuator 的后继帧选择保留在节点里。宏不检查应用是否终止，也不证明应用不能绕过完成路径。
-3. [Gateway](../../systems/irrigation/src/gateway.rs) 在已检查的服务表上调用 [dispatch_to](../../modules/src/dispatcher.rs)，用参数类型推导状态类型，在方法内构造 Request 并向 dispatch_with 传入空钩子。保留动态服务号拒绝、调用者校验、完整帧读取及自定义 Mapper 和 Injector。caller 仍取自 Context，由节点保证来源。未将请求合法性委托给新方法。
+3. [Gateway](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/gateway.rs) 在已检查的服务表上调用 [dispatch_to](../../modules/src/dispatcher.rs)，用参数类型推导状态类型，在方法内构造 Request 并向 dispatch_with 传入空钩子。保留动态服务号拒绝、调用者校验、完整帧读取及自定义 Mapper 和 Injector。caller 仍取自 Context，由节点保证来源。未将请求合法性委托给新方法。
 
 ```rust
 tt_composition::handlers! {

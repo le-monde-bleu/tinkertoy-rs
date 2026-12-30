@@ -1,0 +1,338 @@
+[
+  {
+    "role": "monitor",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "967ab490b5ac81e9bd858aacc5c342f47668368991c110f110455300c913194b",
+    "load": "3f3b691102a38906282079e89cb42831c740d535b12c24d3dd6a6c49f9e213e2",
+    "file": 2194,
+    "memory": 3314,
+    "sections": {
+      ".vectors": 92,
+      ".text": 2102,
+      ".data": 0,
+      ".bss": 80,
+      ".stacks": 1040
+    },
+    "state": 80,
+    "stacks": 1040,
+    "pool": {},
+    "flash": 2194
+  },
+  {
+    "role": "actuator",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "9f788233ee09fbb98a0af18e50e808492a4697157f36392afe27e059c8d03ed5",
+    "load": "bbbe6026df7ea5e3532c04943441e4d73d3c055a158b8a1c796e85af22c5e083",
+    "file": 2074,
+    "memory": 3178,
+    "sections": {
+      ".vectors": 92,
+      ".text": 1982,
+      ".data": 0,
+      ".bss": 64,
+      ".stacks": 1040
+    },
+    "state": 64,
+    "stacks": 1040,
+    "pool": {},
+    "flash": 2074
+  },
+  {
+    "role": "gateway",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "8f760380cf6ca4ecf7547abef95bdf6912122c08ad909b6bb85976efb921a507",
+    "load": "134c438e5efcbc20842220364d5bdda0df6973cb3e1574c94ba45aa550fb37f6",
+    "file": 3892,
+    "memory": 8284,
+    "sections": {
+      ".vectors": 92,
+      ".text": 3800,
+      ".data": 0,
+      ".bss": 232,
+      ".stacks": 4160
+    },
+    "state": 228,
+    "stacks": 4160,
+    "pool": {},
+    "flash": 3892
+  },
+  {
+    "role": "sampler",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "c1863cb661ec2c93227b511e7eacaa4ee3f9f2722f9cd94229953512bfd942a3",
+    "load": "6b2dc6c9edc128bf3e932e51c24a992155bfb5285c57e0a06084e3e7eaad110c",
+    "file": 9552,
+    "memory": 12696,
+    "sections": {
+      ".vectors": 92,
+      ".text": 9460,
+      ".data": 0,
+      ".bss": 40,
+      ".stacks": 3104
+    },
+    "state": 20,
+    "stacks": 3104,
+    "pool": {
+      "_ZN7sampler4PIPE17hb27602ec0151cb25E": 16
+    },
+    "flash": 9552
+  },
+  {
+    "role": "pipeline",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "d1d05fac6bf67a37a3383ff2dddebfc3937c01b9ec57057e923a1bcbfe0e339f",
+    "load": "b85a5358592f754137f013bbfbfd5bd8acab2899b1b0a89da3c28522385dddaa",
+    "file": 3469,
+    "memory": 5565,
+    "sections": {
+      ".vectors": 92,
+      ".text": 3377,
+      ".data": 0,
+      ".bss": 16,
+      ".stacks": 2080
+    },
+    "state": 16,
+    "stacks": 2080,
+    "pool": {},
+    "flash": 3469
+  },
+  {
+    "role": "lifecycle",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "4652256a16a41ae44e63760b61236e9fbc849d1479517067999cf303b5e0ea8f",
+    "load": "29161bfb2accaacb8bd2cec9be33a60fee0be71276ee22f064fc6d5b0678d7a0",
+    "file": 6276,
+    "memory": 8484,
+    "sections": {
+      ".vectors": 92,
+      ".text": 6184,
+      ".data": 0,
+      ".bss": 128,
+      ".stacks": 2080
+    },
+    "state": 120,
+    "stacks": 2080,
+    "pool": {},
+    "flash": 6276
+  },
+  {
+    "role": "thermal",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "92149a3cd2db2b1b955a3789a617f2c23f760dff1e00ed95f6ee899d903d2514",
+    "load": "3644e276b422276af24ab58959ab38fad2ce607ca6f74de764e548d473e69a85",
+    "file": 3845,
+    "memory": 5965,
+    "sections": {
+      ".vectors": 92,
+      ".text": 3753,
+      ".data": 0,
+      ".bss": 56,
+      ".stacks": 2064
+    },
+    "state": 52,
+    "stacks": 2064,
+    "pool": {},
+    "flash": 3845
+  },
+  {
+    "role": "edge",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "cabf197c15765b1c4de41b52ba8c90704628254252c5efb6b205a3a59e316b2c",
+    "load": "afdd7895b68003db2b535fd9f4a5256b09b2e098e48353064c88e8c7320ff241",
+    "file": 12328,
+    "memory": 14464,
+    "sections": {
+      ".vectors": 92,
+      ".text": 12236,
+      ".data": 0,
+      ".bss": 72,
+      ".stacks": 2064
+    },
+    "state": 52,
+    "stacks": 2064,
+    "pool": {
+      "_ZN4edge4PIPE17he5ff3ad25148f723E": 16
+    },
+    "flash": 12328
+  },
+  {
+    "role": "gateway",
+    "target": "thumbv7m-none-eabi",
+    "sha256": "090fa62d6c6022ef961ae924bb797e331be9414103db4ecc7b7d7cc1381caa35",
+    "load": "80cc5429f9840a6aebe9cfefe20a061bc33bd686de2bc3a4920a4e3a0d6f5e9e",
+    "file": 4460,
+    "memory": 8900,
+    "sections": {
+      ".vectors": 92,
+      ".text": 4368,
+      ".data": 0,
+      ".bss": 280,
+      ".stacks": 4160
+    },
+    "state": 168,
+    "stacks": 4160,
+    "pool": {
+      "_ZN7gateway4POOL17h5d9fb9d389911353E": 108
+    },
+    "flash": 4460
+  },
+  {
+    "role": "monitor",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "cd85bc8a29199082bc1fc927aefa538319fdc82c64cfb38566e9098c7c45a979",
+    "load": "38ae0b8e23bd6ab069cdfa72ef861cdb972687527566903f9b7cc3b68b35da18",
+    "file": 3865,
+    "memory": 26589,
+    "sections": {
+      ".text": 3056,
+      ".rodata": 749,
+      ".data": 60,
+      ".bss": 22720
+    },
+    "state": 80,
+    "stacks": 4096,
+    "pool": {}
+  },
+  {
+    "role": "actuator",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "2faa26d79e1eaa0619da052ea2752453fd88ae504836e2150d5f30d0063fa53a",
+    "load": "310c8a00f51dff91a799428fb30c88491c72124d669d64c6bf7d26e833277343",
+    "file": 3941,
+    "memory": 26649,
+    "sections": {
+      ".text": 3136,
+      ".rodata": 745,
+      ".data": 60,
+      ".bss": 22704
+    },
+    "state": 64,
+    "stacks": 4096,
+    "pool": {}
+  },
+  {
+    "role": "gateway",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "b91bf2a68faecc423965af528912d175c61e62ed7d5cbc99b43591c3e4298aff",
+    "load": "feddf93e3354ecb9b3ae783f5a8556d5fdb0d69d6315ad298eff79902a4c978a",
+    "file": 5910,
+    "memory": 41070,
+    "sections": {
+      ".text": 4526,
+      ".rodata": 1324,
+      ".data": 60,
+      ".bss": 35156
+    },
+    "state": 228,
+    "stacks": 16384,
+    "pool": {}
+  },
+  {
+    "role": "sampler",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "c047c491a118e9ae78addd44235117855e7bc912b49a532f749cd2ac8ab4c7ca",
+    "load": "65067302190fb2c4579805a5b70c02faf0a845b156a2ecfae88c6d1556140468",
+    "file": 13491,
+    "memory": 44363,
+    "sections": {
+      ".text": 10678,
+      ".rodata": 2753,
+      ".data": 60,
+      ".bss": 30868
+    },
+    "state": 20,
+    "stacks": 12288,
+    "pool": {
+      "_ZN7sampler4PIPE17h24bc4d83dfa7cdc1E": 16
+    }
+  },
+  {
+    "role": "pipeline",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "929d9020e86f00a06537f0ee64eff3f81cbf6bfd0291865d706c70146fbefc2d",
+    "load": "01ba7fd815e57de22527d363df73c39c2bffd612cf7aa27737577f4cdedd0b2b",
+    "file": 5213,
+    "memory": 31977,
+    "sections": {
+      ".text": 4148,
+      ".rodata": 1005,
+      ".data": 60,
+      ".bss": 26752
+    },
+    "state": 16,
+    "stacks": 8192,
+    "pool": {}
+  },
+  {
+    "role": "lifecycle",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "2d5cc9ad0e4f37559c5ca2491d282a5eb02a25f2e14056bb58dcd095e10870c6",
+    "load": "e8a6b945644eb6adf0201c4c769804afd5fa58f4e3e7306f7e5cba87b46bffac",
+    "file": 9603,
+    "memory": 36467,
+    "sections": {
+      ".text": 7742,
+      ".rodata": 1801,
+      ".data": 60,
+      ".bss": 26860
+    },
+    "state": 120,
+    "stacks": 8192,
+    "pool": {}
+  },
+  {
+    "role": "thermal",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "d1cf19cc65b3b0ff5805a4edceeb38e76cd297e732234e9db88dfc4f2bbe8e05",
+    "load": "fc5c160abc2588ad704ef34ebf78efa30bc4db65c0650e9635412c74bca4d12b",
+    "file": 5497,
+    "memory": 26145,
+    "sections": {
+      ".text": 4304,
+      ".rodata": 1133,
+      ".data": 60,
+      ".bss": 20644
+    },
+    "state": 52,
+    "stacks": 2048,
+    "pool": {}
+  },
+  {
+    "role": "edge",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "507130f6f794149c2be751bc27c49190a2fbe29337fe14a929834982b91918c4",
+    "load": "6bed5b05c81b6ac872bd10c2261bbfb9d10fb9cbf89869b4fce1648d7ec7931a",
+    "file": 17610,
+    "memory": 38282,
+    "sections": {
+      ".text": 13957,
+      ".rodata": 3593,
+      ".data": 60,
+      ".bss": 20660
+    },
+    "state": 52,
+    "stacks": 2048,
+    "pool": {
+      "_ZN4edge4PIPE17haf4b29dcbba631f8E": 16
+    }
+  },
+  {
+    "role": "gateway",
+    "target": "i686-unknown-linux-gnu",
+    "sha256": "0551324375d27fcf4bbb86d50123c4d819a11df200c791ec906d9af99a953fe8",
+    "load": "f76988642df4fc03cdd381139f87c3e1d46fff819402bea827753118513eda57",
+    "file": 6482,
+    "memory": 41698,
+    "sections": {
+      ".text": 4906,
+      ".rodata": 1516,
+      ".data": 60,
+      ".bss": 35204
+    },
+    "state": 168,
+    "stacks": 16384,
+    "pool": {
+      "_ZN7gateway4POOL17h5517a484d30dc3b9E": 108
+    }
+  }
+]

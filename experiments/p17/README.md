@@ -6,12 +6,12 @@
 
 |连接|接线|实际保留的保护|
 |---|---|---|
-|采集 Endpoint|[Pipeline](../../systems/mixed/src/lib.rs) 使用 [Endpoint](../../modules/src/services/full.rs) 和一个业务 FIFO|本连接内 checked_add 签发标签，同一时刻只允许一个未决请求。resolve_if 先验标签再调用入队，队满不消费标签。取消后迟到响应不能调用入队|
+|采集 Endpoint|[Pipeline](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/mixed/src/lib.rs) 使用 [Endpoint](../../modules/src/services/full.rs) 和一个业务 FIFO|本连接内 checked_add 签发标签，同一时刻只允许一个未决请求。resolve_if 先验标签再调用入队，队满不消费标签。取消后迟到响应不能调用入队|
 |校准 Inline Stage|[inline](../../modules/src/services/local.rs) 对弹出的值作一次作用域内可变借用，Stage 是 FnMut|拒收超出 125 的原始读数，默认加 2 并在 125 饱和。泛型返回类型独立于借用期，不能返回该临时引用|
 |控制 Closed Session|[ClosedSession](../../modules/src/services/local.rs) 独占待提交值，使用独立、不回绕的会话编号|日志预留失败返回 None，原编号和值继续可用。成功后清除，重复提交不会再次触发回调|
 |日志 Channel|[journal](../../systems/mixed/src/journal.rs) 绑定一槽一字节、Direct 和 Auto|管理者唯一持有接收端。写者只通过一次性 Loan 填充，封存、停写、归还、通知、领取、提交、确认分开。只有这条连接需要池和独立写者|
 
-[机器配方](../../systems/mixed/src/main.rs) 只指定 Jobs、校准函数和任务布局。只替换 Jobs 或 Stage 不触碰任务表。日志槽数和帧宽度属于存储选择，Port 和 Mode 决定归还接口与记录布局。示例开关 journal 位于下游工程。框架没有统一的最大状态区、全局模式枚举或运行时组装器。[Gateway](../../systems/irrigation/src/gateway.rs) 保留原有逐字与 batch 两个配方，共用原独立 [Pool](../../modules/src/services/pool.rs)，不强制绑定 Channel。脚本核对这些路径、foundation 和 composition 相对 P16 未修改。
+[机器配方](../../systems/mixed/src/main.rs) 只指定 Jobs、校准函数和任务布局。只替换 Jobs 或 Stage 不触碰任务表。日志槽数和帧宽度属于存储选择，Port 和 Mode 决定归还接口与记录布局。示例开关 journal 位于下游工程。框架没有统一的最大状态区、全局模式枚举或运行时组装器。[Gateway](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/gateway.rs) 保留原有逐字与 batch 两个配方，共用原独立 [Pool](../../modules/src/services/pool.rs)，不强制绑定 Channel。脚本核对这些路径、foundation 和 composition 相对 P16 未修改。
 
 ## 输入、故障和修正
 
@@ -38,7 +38,7 @@ MIX LOG 2 ACK
 MIX HOT 80 COOL 22
 ```
 
-[编译](results/compile.json) 1 正 6 负，覆盖引用逃逸、封闭会话外借、Endpoint 冒充停写、缺少归还绑定和未封存即发布。[宿主](results/host.txt) 6 项含原 Full 回归及[替换实验](../../systems/mixed/tests/local.rs)。同一输入分别换入另一个单槽队列、等价校准函数、Split 日志端口。后者保持 Auto，自动恢复独立记录。[Miri](results/miri.txt) 只测新增三项。未重跑历史性能矩阵。
+[编译](results/compile.json) 1 正 6 负，覆盖引用逃逸、封闭会话外借、Endpoint 冒充停写、缺少归还绑定和未封存即发布。[宿主](results/host.txt) 6 项含原 Full 回归及[替换实验](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/mixed/tests/local.rs)。同一输入分别换入另一个单槽队列、等价校准函数、Split 日志端口。后者保持 Auto，自动恢复独立记录。[Miri](results/miri.txt) 只测新增三项。未重跑历史性能矩阵。
 
 边界包括可信接线、从空开始且符合 FIFO 约定的 Jobs、输出在范围内的校准器及失败无不可逆副作用的回调。会话编号只在单个实例内有效。短借用限制引用逃逸，不能证明任意外设已经停写。日志交付仅验证内存内的读回和确认，不保证断电持久化。
 

@@ -26,8 +26,8 @@ P10 基线 A 固定为 `c8ce7c15be9cb3f2277af391fca32c7273d3540b`，本轮为 A 
 ## 设计取舍
 
 - 原版 Kernel-Gateway/Sources/ThreadScheduler.hpp 用协作 FIFO 和独立 idle 支持，getIdleTask 取槽 0。原版 ThreadDispatcher.hpp 以 kTranslators 保留阻塞顺序，ThreadControlBlock.hpp 保存调用方指针供中断写入。沿用 FIFO 和后备语义，保留 Rust 的私有帧与标量返回。四个真实机器槽均在启动时建帧。START 只接纳 1 到 SLOTS−1，工作线程永久存在，槽 1 的 Vacant 足以区分首次接纳与全阻塞。此处依赖单核串行分派，若允许销毁工作线程，需要重新设计接纳条件。
-- [Run 与 Readers](../../systems/irrigation/src/lib.rs) 继续复用 Multi、RoundRobin 和 Create/Block/Wake。优先级及预算选 ()，空就绪集由 current 映射至 0，不向调度器伪造 Running。等待 FIFO 与就绪队列各自持有索引。仅在完整接收后唤醒。u8 计数范围 0–32，帧长扩大时重新检查。没有修改硬件层、引入全局堆、动态注册或新的 unsafe。
-- [调用与接收端](../../systems/irrigation/src/gateway.rs) 保留检查和共同表。原复位式 panic 不输出断言操作数，改用 assert! 保留失败终止，避免将数字格式化代码拉入镜像。baseline 的 pad_integral、整数 Display 及两种十六进制格式化在 lean 的大函数清单中消失。单此步省 1356 B，占最终 ARM 节省量约 65%。direct 只省 20 B 且复制服务号映射，继续保留唯一的静态表。
+- [Run 与 Readers](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/lib.rs) 继续复用 Multi、RoundRobin 和 Create/Block/Wake。优先级及预算选 ()，空就绪集由 current 映射至 0，不向调度器伪造 Running。等待 FIFO 与就绪队列各自持有索引。仅在完整接收后唤醒。u8 计数范围 0–32，帧长扩大时重新检查。没有修改硬件层、引入全局堆、动态注册或新的 unsafe。
+- [调用与接收端](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/gateway.rs) 保留检查和共同表。原复位式 panic 不输出断言操作数，改用 assert! 保留失败终止，避免将数字格式化代码拉入镜像。baseline 的 pad_integral、整数 Display 及两种十六进制格式化在 lean 的大函数清单中消失。单此步省 1356 B，占最终 ARM 节省量约 65%。direct 只省 20 B 且复制服务号映射，继续保留唯一的静态表。
 - 每个工作线程的帧仍为 32 B。words 对照利用连续四次移位覆盖旧字，未能减小 Flash。原接口允许任意 u32，不能借用保留值传错误或跨中断保留上层裸指针。九帧轨迹有 1 次 START、12 次 RECEIVE、72 次 WORD、18 次分块发送，共 103 次 SVC。没有测得调用次数降低，也没有据此推断执行周期。
 - [FIFO](../../modules/src/scheduler/assembly.rs) 的 const 块仅强制空值常量求值，每个调度器仍有独立可变存储。嵌套帧数组同理。ARM boot 反汇编中保存寄存器 36 B，局部栈 332 → 60 B，原三次 memcpy4 不再出现，清零调用再用 8 B，峰值 104 B。其他路径仍有 memcpy。整段写水位为 120 B，任务水位 96 + 3×264 B，不能将 104 B 当作整个生命周期的内核栈需求。
 

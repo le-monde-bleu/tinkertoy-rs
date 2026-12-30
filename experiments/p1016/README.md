@@ -9,7 +9,7 @@
 - 开发者选择 `tt-composition/machine` 并实现 Routes，指定 `type Key = Op`，提供 service，以及需要的 receive 和 tick。选 `Startup::State = Routed<Driver>` 时按类型静态分派。默认中断分支、保留服务号与键转换失败均拒绝并恢复当前槽。键转换不能覆盖 0–15。activation 将立即处理、排队与失败映射到动作。槽号与服务权限仍由系统指定。Monitor 与 Actuator 只有一个机器槽，事件 ID 和机器槽号分开。
 - 适配器是可选的上层接线。若把该部分直接放入 tt-modules，会让通用算法依赖机器 ABI。不开 machine 时 tt-composition 仍仅依赖 tt-modules。开启后新增到 tt-startup 的单向依赖。tt-startup 和 tt-modules 均无新增依赖。更新 [全特性依赖图检查](../machine.mjs)，默认依赖另由 cargo tree 核验。无新增第三方依赖。
 - 原版 Kernel-Moisture/Sources/UART/PL011.hpp 的 receive 在数据不足时忙等。新 [FrameReceiver<N>](../../modules/src/services/mod.rs) 接收外部非阻塞字节源与同步解码函数。长度由 const 泛型确定，构造时编译拒绝零长。数组与进度由实例持有。读不到下一字节就保留进度并返回 None。完整帧先复位，再借给解码器。拒绝一帧后继续，成功即停。解码结果的类型不带该次临时借用。无堆分配。
-- [Input](../../systems/irrigation/src/lib.rs) 保持原接口，只选 8 B 和协议 decode。接收器不识别消息、不重排字节、不扫描魔数。丢字节后重新同步、持续到达坏帧时的处理预算、DMA 和异步外借均不在本轮范围。Gateway 继续走 [直接 Policy 与服务表](../../systems/irrigation/src/gateway.rs)。
+- [Input](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/lib.rs) 保持原接口，只选 8 B 和协议 decode。接收器不识别消息、不重排字节、不扫描魔数。丢字节后重新同步、持续到达坏帧时的处理预算、DMA 和异步外借均不在本轮范围。Gateway 继续走 [直接 Policy 与服务表](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/gateway.rs)。
 
 ## 前后对照
 

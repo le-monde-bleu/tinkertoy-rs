@@ -1,7 +1,7 @@
 #![no_std]
 #![no_main]
 #![forbid(unsafe_code)]
-use tt_mixed::{calibrate, Pipeline};
+use tt_stages::{calibrate, Pipeline};
 use tt_startup::{write, Action, Config, Context, Device, Policy, Startup, Trap, DEFAULT};
 
 #[cfg(feature = "journal")]

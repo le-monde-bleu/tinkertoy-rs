@@ -15,12 +15,12 @@
 
 |文件与行号|处理|依据|
 |---|---|---|
-|[event_port.rs](../../systems/irrigation/src/event_port.rs) 1–14|不计|导入、客户端 Port、调用、发包与结束封装。对称排除 C++ Syscall.cpp 和应用入口|
+|[event_port.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/event_port.rs) 1–14|不计|导入、客户端 Port、调用、发包与结束封装。对称排除 C++ Syscall.cpp 和应用入口|
 |同文件 15–21、23–42|两事件节点各计 19 行|将事件结果映射成机器动作，选择单栈、UART、深度、握手和空闲入口，依赖具体 Driver 与节点常量|
-|[Input](../../systems/irrigation/src/lib.rs) 11–32|两事件节点各计 14 行|保存分片位置并拼接 8 B 帧，直接调用本协议 decode。纳入中断接收。C++ 选用现成 PL011 接收原语，只计调用和节点处理|
-|[Readers](../../systems/irrigation/src/lib.rs) 33–104|仅 Gateway 计 46 行|包括读者数与 Run 别名、等待队列、私有帧、启动、阻塞、取字、唤醒。类比 ThreadControlBlock、ThreadController 和 ThreadDispatcher 的接收路径。它只服务 Gateway|
+|[Input](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/lib.rs) 11–32|两事件节点各计 14 行|保存分片位置并拼接 8 B 帧，直接调用本协议 decode。纳入中断接收。C++ 选用现成 PL011 接收原语，只计调用和节点处理|
+|[Readers](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/lib.rs) 33–104|仅 Gateway 计 46 行|包括读者数与 Run 别名、等待队列、私有帧、启动、阻塞、取字、唤醒。类比 ThreadControlBlock、ThreadController 和 ThreadDispatcher 的接收路径。它只服务 Gateway|
 |[Gate](../../apps/actuator/src/lib.rs) 12–18|仅 Actuator 计 5 行|服务端持有阀门状态并执行 set，对应原版 kOpenGateRoutine 和 kCloseGateRoutine。应用层 open、close、alert 不计|
-|[三个节点](../../systems/irrigation/src) 的 handlers!、worker、端口实现|客户端入口不计，内核注册计|C++ User.cpp 同样排除，User.hpp 内核注册使用的事件号保留。Rust 的事件号通过注册顺序与匹配表达|
+|[三个节点](https://github.com/le-monde-bleu/tinkertoy-rs/tree/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src) 的 handlers!、worker、端口实现|客户端入口不计，内核注册计|C++ User.cpp 同样排除，User.hpp 内核注册使用的事件号保留。Rust 的事件号通过注册顺序与匹配表达|
 
 ## 八项逐项比较
 

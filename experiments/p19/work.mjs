@@ -8,8 +8,8 @@ const expected={
 };
 const rows=[];
 for(const target of [arm,pc]){
- cargo("build","--frozen","--release","-p","tt-workloads","--features","boot","--bins","--target",target);
  for(const [role,receipt] of Object.entries(expected)){
+    cargo("build","--frozen","--release","-p","tt-"+role,"--features","boot","--target",target);
     console.error(role,target);
     const image=join(graph.target_directory,target,"release",role);
     const output=await start(target,image,receipt);

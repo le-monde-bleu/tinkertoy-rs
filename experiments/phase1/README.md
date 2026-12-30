@@ -29,7 +29,7 @@
 |Execution Models|线程和事件执行、EventDispatcher|execution 与底座组合独立栈、共享栈和嵌套返回，阻塞语义受模型约束|
 |Task Control Block|ThreadControlBlock 混入属性、栈和调用能力|task 组合属性、初始化、终结和控制器。机器现场归底座，应用可用精简状态|
 
-**共同替换实验。** [脚本](replace.py)只在副本改变 Gateway 就绪队列，保留 FIFO 顺序和原等待队列、TCB、服务及业务。C++ [ThreadScheduler](https://github.com/0xTinkertoy/Kernel-Gateway/blob/9fd3f730039201cdaec994689cd6cc39cce0e3c1/Sources/ThreadScheduler.hpp) 将链表策略换成[四槽数组](queue.hpp)，限定四个永久槽，满时陷阱。Rust [Run](../../systems/irrigation/src/lib.rs) 将 Fifo 换成 Linked<SLOTS,1>。两方向相反，不能据差值排名语言成本。
+**共同替换实验。** [脚本](replace.py)只在副本改变 Gateway 就绪队列，保留 FIFO 顺序和原等待队列、TCB、服务及业务。C++ [ThreadScheduler](https://github.com/0xTinkertoy/Kernel-Gateway/blob/9fd3f730039201cdaec994689cd6cc39cce0e3c1/Sources/ThreadScheduler.hpp) 将链表策略换成[四槽数组](queue.hpp)，限定四个永久槽，满时陷阱。Rust [Run](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/lib.rs) 将 Fifo 换成 Linked<SLOTS,1>。两方向相反，不能据差值排名语言成本。
 
 |ARM Gateway|基准 → 替换后 Flash / 非栈静态 RAM，B|故意破坏接口|
 |---|---|---|
@@ -95,7 +95,7 @@ Monitor 内核少 20 B，任务多 8 B。Actuator 内核多 12 B、任务多 24 
 
 [独立 QEMU 插件](uart.rs)记录 UART1 DR 的 32 次读与 54 次写，按首读、末读、首写、末写序号 a,b,c,d 计算 b−a+1、c−b、d−c。排除首读之前和末写之后的工作，包含期间异常、中断及等待路径。指令数中位增加 31.7%，不代表周期或端到端延迟。各列独立统计，中位数一般不可加。
 
-[原版工作线程](https://github.com/0xTinkertoy/Kernel-Gateway/blob/9fd3f730039201cdaec994689cd6cc39cce0e3c1/Sources/User.cpp)将用户缓冲传给 sysRecvData、sysSendData。[Rust Gateway](../../systems/irrigation/src/gateway.rs)检查调用者，接收后通过八次 WORD 取回数据，[底座](../../foundation/common/port.rs)按 32 B 分块发送。分片栈轨迹中 UART 中断各 19 次，SVC 为 89 → 103。它支持两边跨边界传输路径不同这一判断。该轨迹与性能测量分开，WORD 也发生在末读之后，不能解释首段全部增量。优先调查接收中断和字节搬运，再评估批量传输，不能据此删减安全检查。
+[原版工作线程](https://github.com/0xTinkertoy/Kernel-Gateway/blob/9fd3f730039201cdaec994689cd6cc39cce0e3c1/Sources/User.cpp)将用户缓冲传给 sysRecvData、sysSendData。[Rust Gateway](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/gateway.rs)检查调用者，接收后通过八次 WORD 取回数据，[底座](../../foundation/common/port.rs)按 32 B 分块发送。分片栈轨迹中 UART 中断各 19 次，SVC 为 89 → 103。它支持两边跨边界传输路径不同这一判断。该轨迹与性能测量分开，WORD 也发生在末读之后，不能解释首段全部增量。优先调查接收中断和字节搬运，再评估批量传输，不能据此删减安全检查。
 
 ## 复核与复跑
 

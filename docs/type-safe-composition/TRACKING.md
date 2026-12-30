@@ -346,13 +346,13 @@ python -B experiments/p8/audit.py
 ### 迁移与取舍
 
 - **保留业务入口，移动依赖边界。** N30 的 [Monitor](../../apps/monitor/src/lib.rs)、[Actuator](../../apps/actuator/src/lib.rs)、[Gateway](../../apps/gateway/src/lib.rs) 仅改变导入来源。抽取 N30 的 `src/system/app.rs` 和 `src/services/wire.rs` 中灌溉专用的端口、消息、阈值、阀门状态和有界协议转换，放入 当时的 [apps/protocol](https://github.com/le-monde-bleu/tinkertoy-rs/blob/eebf551c9f4f742e8132283ae5c9a2623d1b7445/apps/protocol/src/lib.rs)。保留固定缓冲格式化，省去可选通用格式化路径。框架不引入灌溉业务。三个二进制共用一个 Cargo 包，包依赖图可见三个应用，单个配方只调用选定的应用。不能用 Cargo 依赖图单独证明最终裁剪。
-- **事件模型复用 P8。** N30 `systems/common/events.rs` 的业务操作通过 [事件端口](../../systems/irrigation/src/event_port.rs)适配。Monitor 固定采样槽号，更换其处理器改变阈值方向，通知嵌套期间不再启动同一轮采样。Actuator 协作式完成，优先运行已排队后继。无后继时继续读取同一 IRQ 留下的命令，若产生新事件就用 Return(Some) 复用离开帧，避免为空闲入口反复压栈。
-- **接收状态与现场分离。** N30 Workers 同时记录栈位置和接收进度。[Readers](../../systems/irrigation/src/lib.rs)只留逻辑任务号、固定缓冲区与进度，使用 P5 Multi 和 Fifo，底座独占保存栈指针。队首决定唯一写入行，满帧先出等待队列再唤醒。无等待者时不取下一字节。若当前是空闲任务则立即让出，转换线程间采用协作调度。三个转换入口共用同一函数。
+- **事件模型复用 P8。** N30 `systems/common/events.rs` 的业务操作通过 [事件端口](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/event_port.rs)适配。Monitor 固定采样槽号，更换其处理器改变阈值方向，通知嵌套期间不再启动同一轮采样。Actuator 协作式完成，优先运行已排队后继。无后继时继续读取同一 IRQ 留下的命令，若产生新事件就用 Return(Some) 复用离开帧，避免为空闲入口反复压栈。
+- **接收状态与现场分离。** N30 Workers 同时记录栈位置和接收进度。[Readers](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/lib.rs)只留逻辑任务号、固定缓冲区与进度，使用 P5 Multi 和 Fifo，底座独占保存栈指针。队首决定唯一写入行，满帧先出等待队列再唤醒。无等待者时不取下一字节。若当前是空闲任务则立即让出，转换线程间采用协作调度。三个转换入口共用同一函数。
 - **分派按需要绑定。** 事件系统直接匹配，Gateway 复用 P7 的 Client、常量表和 dispatch_with。16、17 的成功操作可以继续排空接收数据，18 直接返回原始字，零值和全 1 都是合法负载。完成字节视图不会跨中断借出。三个镜像均无全局堆、新增 unsafe 或底座改动。
 
 ### 实验结果与边界
 
-工作区 30 项测试和定向 Miri 3 项通过。[主机用例](../../systems/irrigation/tests/roles.rs)核对边界、队列顺序和协议拒绝。ARM 每个应用运行 P9、N30 和修正 C++，IA-32 每个应用运行 P9 和 N30，共 15 个镜像。五份同应用输出保持一致。[原始串口回执](../../experiments/p9/results.json)保留问候地址，[审计结果](../../experiments/p9/audit.json)记录归一化哈希、ELF 标记和补丁摘要。
+工作区 30 项测试和定向 Miri 3 项通过。[主机用例](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/tests/roles.rs)核对边界、队列顺序和协议拒绝。ARM 每个应用运行 P9、N30 和修正 C++，IA-32 每个应用运行 P9 和 N30，共 15 个镜像。五份同应用输出保持一致。[原始串口回执](../../experiments/p9/results.json)保留问候地址，[审计结果](../../experiments/p9/audit.json)记录归一化哈希、ELF 标记和补丁摘要。
 
 早期 Gateway 标准输入超时后，ARM 改用历史回环串口。N30 Monitor 在默认计时下出现单次超时，三种 ARM Monitor 最终统一使用历史虚拟计时参数。单列了这些偏差，不把定时行为、长期无丢帧或作者原样版本记作本轮通过项。当前只覆盖分片、受控轮次和有界连续接收，未实现通用过载保护。
 
@@ -387,7 +387,7 @@ P9.5 的多槽系统可缺失工作入口，延迟启动也能漏写。多槽与
 
 ### 设计与工程取舍
 
-1. **把已知事实用到最后一个使用者。** [安装宏](../../foundation/common/port.rs)从 STACKS 的数组长度取得 N，保留显式指定并核对类型的形式。每个事件实例与底座共享 Driver::DEPTH。[Gateway](../../systems/irrigation/src/lib.rs)由读者数推得空闲槽加读者总数，贯穿接收行、调度器、等待队列和机器栈。[通知](../../systems/smoke/src/p7.rs)只填一次槽数，Pair 本身要求二槽，改成三槽时编译器拒绝。没有把每一个内部参数提升为公共接口。
+1. **把已知事实用到最后一个使用者。** [安装宏](../../foundation/common/port.rs)从 STACKS 的数组长度取得 N，保留显式指定并核对类型的形式。每个事件实例与底座共享 Driver::DEPTH。[Gateway](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/lib.rs)由读者数推得空闲槽加读者总数，贯穿接收行、调度器、等待队列和机器栈。[通知](../../systems/smoke/src/p7.rs)只填一次槽数，Pair 本身要求二槽，改成三槽时编译器拒绝。没有把每一个内部参数提升为公共接口。
 2. **用入口本身表示可用性。** 从默认不可达的 worker 方法改为可选的有类型函数。最初用 Option<fn(Device) -> !> 再由底座桥接到机器 ABI，ELF 中仍有独立转发函数。最终直接复用 Handler，工作入口是安全的 extern "C" fn() -> !，无需额外开关、原始栈指针或运行时查表。首次启动和休眠槽重启由底座写入同一个入口。恢复已保存现场仍执行原窗口与槽检查。主入口仍接收 Device。下游旧 fn worker 需迁移。
 3. **把协议号留在一处。** [组装库](../../composition/src/lib.rs)对直接路由提供小型声明宏。枚举判别值排除重复，const 排除保留号，生成的 TryFrom 只接受已知编号。四个直接分派实例穷尽匹配并显式拒绝上下文不合法的请求，时钟也用同一宏定义表的键。移除事件调用端的 16 加偏移约定。保留表驱动服务的 Recipe 和 Client，在构造客户端时强制求值 TABLE，在调用实例化时检查 ID。不能由穷尽匹配推出处理器行为正确。
 4. **静态和动态共享构造器。** [固定池](../../modules/src/memory/mod.rs)用整字和尾部低位一次初始化位图，多余字保持零。常量池在求值时拒绝位图不足及容量乘法溢出，动态数量沿用构造检查。Constant<0>::size 从返回 None 改为编译失败，实际零字节申请仍返回 None。静态栈布局也改用 checked_add，避免依赖优化配置的溢出行为。
@@ -458,7 +458,7 @@ P10 已推送 c8ce7c15。保留 A，后续沿用 [本轮差量](../../experiment
 P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入包含阀门和网关接口的协议库。以“只拷贝一个应用还能否使用”为验收条件，工作区由 9 包减到 8 包。
 
 - [Monitor](../../apps/monitor/src/lib.rs) 持有 Watch 和 SensorPort，[Actuator](../../apps/actuator/src/lib.rs) 定义 ValvePort 和 Gate。端口由需要能力的一方定义，系统用本地类型实现，应用不知道串口、调度器和启动方式。去掉三个只有一个实现的应用 trait 及 App 包装。换业务入口时直接改系统配方。
-- [灌溉帧](../../systems/irrigation/src/protocol.rs)仅由系统收发两端共享。[Gateway](../../apps/gateway/src/lib.rs) 自有的 32 B 请求格式与 8 B 灌溉帧分开。新增独立应用不必扩展这两种格式。`tt-irrigation` 仍是包含三份配方的系统包，构建该包可见三个应用依赖。
+- [灌溉帧](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/protocol.rs)仅由系统收发两端共享。[Gateway](../../apps/gateway/src/lib.rs) 自有的 32 B 请求格式与 8 B 灌溉帧分开。新增独立应用不必扩展这两种格式。`tt-irrigation` 仍是包含三份配方的系统包，构建该包可见三个应用依赖。
 - [同步服务](../../modules/src/services/mod.rs)的 `Process<IN, OUT>` 原来只有演示系统使用。改为 `invoke(input, output, run)`，通过 FnOnce 接收函数或闭包，输出长度从切片获取。演示系统和网关共用一次受检切片，成功直接交回借用前缀。旧调用者需改签名。没有新增分发表、注册流程或堆分配。
 - 保留分散的 Constraints。任务的 Compatible、调度事件的 Handle、调用的 Provides 约束不同使用点，服务号冲突由常量表检查。集中声明会重复描述相同关系。端口的业务行为和设备事件顺序仍需测试。
 - [审查和复现](../../experiments/p109/README.md)记录取舍。42 项主机测试、3 个仓库外应用、24+6 个约束用例、双平台启动与探针、6 组串口回放通过。按 P10.8 规则独立核验栈地址。核对 P10.7 重放输入的仓库源码哈希，没有重跑历史性能实验。本轮不涉及新的机器操作与异步所有权，未重复跑 Miri 或全量性能矩阵。
@@ -590,7 +590,7 @@ P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入�
 
 ## P17　四种资源操作方式与混合系统
 
-- 以 P16 `7fada97b` 为输入。[混合配方](../../systems/mixed/src/main.rs) 参考 N30 混合下游，复用 P15 Endpoint、P16 Channel 和可选池。新增 [inline 和 ClosedSession](../../modules/src/services/local.rs)，由 [Pipeline](../../systems/mixed/src/lib.rs) 单独绑定业务队列和校准函数。只有日志使用外借，Gateway 原逐字和批量路径未改。
+- 以 P16 `7fada97b` 为输入。[混合配方](../../systems/mixed/src/main.rs) 参考 N30 混合下游，复用 P15 Endpoint、P16 Channel 和可选池。新增 [inline 和 ClosedSession](../../modules/src/services/local.rs)，由 [Pipeline](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/mixed/src/lib.rs) 单独绑定业务队列和校准函数。只有日志使用外借，Gateway 原逐字和批量路径未改。
 - 接纳和提交各有一个失败窗口。Endpoint 的 resolve_if 先核对标签，入队成功才清除。控制会话在日志预留成功时才提交，失败保持原编号与数值。两个阶段无需额外通知表。传输容量与归还策略分别绑定。
 - [独立写者](../../systems/mixed/src/journal.rs) 在封存后切回管理者。初版将 BEGIN 调用返回误作跨任务回执，首代 0 掩盖错误，次代 4 暴露问题。改为管理者显式读取封存标签，底座保持不变。保留同槽连续两次写入作为验收。
 - [实验记录](../../experiments/p17/README.md)。1 正 6 负编译、6 项宿主与定向 Miri 3 项通过。两端混合系统均完成迟到拒绝、满队列重试、日志占用重试、80/22 控制及两次日志确认。关闭日志只查镜像，两端均移除 8 B 日志对象和写者入口。单独替换 Jobs、Stage 和日志端口使用宿主对照，未重复已有性能实验。
@@ -605,7 +605,7 @@ P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入�
 
 ## P19　端到端负载、性能与资源归因
 
-- 基于 P18 `ab93e24e`。[四个新增系统入口](../../systems/workloads/src) 将 Pipeline、Lifecycle、Thermal、Edge 接入现有工作区，与三个浇水配方和 Sampler 共八个配方。复用 P17 的流水线、P15 的请求管理和原有事件分派。以一次性告警回执约束风扇，用上轮控制结果生成下轮传感器输入，避免只打印预定输出。两平台均得到关、告警、开、关，最终两槽空闲、零隔离。超时与传感器为确定性模拟，嵌套事件为软件抢占，独立写者由双任务 Sampler 验证。
+- 基于 P18 `ab93e24e`。[四个新增系统入口](https://github.com/le-monde-bleu/tinkertoy-rs/tree/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/workloads/src) 将 Pipeline、Lifecycle、Thermal、Edge 接入现有工作区，与三个浇水配方和 Sampler 共八个配方。复用 P17 的流水线、P15 的请求管理和原有事件分派。以一次性告警回执约束风扇，用上轮控制结果生成下轮传感器输入，避免只打印预定输出。两平台均得到关、告警、开、关，最终两槽空闲、零隔离。超时与传感器为确定性模拟，嵌套事件为软件抢占，独立写者由双任务 Sampler 验证。
 - [对比报告](../../experiments/p19/README.md) 固定 Gateway 三个版本，九帧 SVC 从 103 降到 34，ARM 首读至末写中位数 4081 降到 3020，Flash 多 324 B。相对 E1 多 172 条，增量集中于接收。宿主 RTT 无稳定改善。
 - Sampler 用临时服务替换保持同一调用轨迹，两种手写对照各通过 78429 条模型边。Auto 与 Manual 两端加载内容逐端一致。相对 Full 仅省 16 B ARM Flash，未观察到提速。相对集中式多 1012 B Flash 和 200 B 联合活动栈。主函数减栈量解释活动峰值差，不能全部记为状态表。局部手写执行计数最低。
 - [复核入口](../../experiments/p19/audit.py) 复算 6000 条样本和 13 份 ARM 跟踪。布局探针独立编译，测量镜像不加字段。可信底座和通用构件未修改。沿用 P18 不变路径的 Miri 证据，未重跑历史版本全矩阵。P20 干净重建时先比摘要和测量条件。
@@ -619,7 +619,7 @@ P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入�
 
 ## P21　系统组装层显式选择与独立替换
 
-- 接续冻结 P20 `f1be1470`。[设计、结果和复验方法](../../experiments/p21/README.md)。参考 C++ ThreadScheduler.hpp 和两个 EventScheduler.hpp，将选择放在配方入口或其专属文件。[Gateway 的 threads.rs](../../systems/irrigation/src/threads.rs) 复用 Schedule、Handle、Fits 和零状态事件路由，显式区分就绪队列、接收等待队列。旧 ReaderSet、Readers 名称保留，Controller::new 可注入独立实例。
+- 接续冻结 P20 `f1be1470`。[设计、结果和复验方法](../../experiments/p21/README.md)。参考 C++ ThreadScheduler.hpp 和两个 EventScheduler.hpp，将选择放在配方入口或其专属文件。[Gateway 的 threads.rs](https://github.com/le-monde-bleu/tinkertoy-rs/blob/85fa0f2ddc40becaf8ee5945a754085703c2854b/systems/irrigation/src/threads.rs) 复用 Schedule、Handle、Fits 和零状态事件路由，显式区分就绪队列、接收等待队列。旧 ReaderSet、Readers 名称保留，Controller::new 可注入独立实例。
 - Monitor、Actuator 各选注册表和事件类型。Thermal、Edge 单独构造告警注册表，共用确认协议。Pipeline、Sampler 通过 Startup::State 分离交接策略，Lifecycle 选择队列与候选函数。保留受检成员、最后访问回执、不可复制交付以及同步告警所需的调用顺序。没有为零堆应用配置额外分配器。
 - 第一轮复制时间戳可能让 Cargo 误用缓存，弃用该对照。在同一路径移开旧 target 后重建。两端默认和逐字共 18 次，10 种替换各跑两端，另有 2 个编译拒绝、20 项宿主、9 项定向 Miri。[重放结果](../../experiments/p21/results/summary.json) 中入口 721 → 675 行，计入配方依赖并去重 1033 → 1092 行，控制关键词 76 → 77。收益是选择边界更清晰，未降低完整维护量。
 - 接收时先查队首再按片读，避免逐字节反复查队首，异常时不消费输入。批量 Gateway ARM Flash +240 B、IA-32 文件 +114 B，联合活动栈仍 1032 B。其余七个主配方两端文件量不变，默认 .bss 和栈预留不变。替换数组就绪队列节省静态空间但文件明显增大，留作实验。未重测执行性能。
@@ -630,3 +630,12 @@ P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入�
 - 当前脚本从新位置读文件。P1 和 phase1 按固定 Git 对象读旧路径，RTOS 驱动仍在临时根目录读取 `rtos/`。保留版本与哈希检查。P10 的输入清单绑定旧 Cargo.lock，复验使用 `c8ce7c15` 的产品快照及迁移后的验证器。
 - 独立临时构建目录完成 72 项主机测试和 ARM、IA-32 全工作区二进制构建。IA-32 Gateway 通过共享 v86 启动并返回串口就绪字节。核验 RTOS 适配代码生成，离线复核 P10、phase1、compare、P10.16、P19 和 P21。未重新采集性能数据或重跑 Miri、完整模拟器矩阵与第三方 RTOS 构建。
 - 清理本地 Cargo 缓存，保留 target 下 P9.5 和 P9.6 的 9 份记录。复验命令见[项目首页](../../README.md)。
+
+## P22　八个独立系统组装工程
+
+- [工程与实验报告](../../experiments/p22/README.md) 以 P21 整理后的 85fa0f2d 为基线。将三个组装包拆为八个同名系统目录，各自拥有 Cargo 清单和 src/main.rs。保留 Rust 原生组装和 install!，未增加运行时注册或另一套启动入口。框架、应用、底座及链接脚本无变更。
+- [Gateway 入口](../../systems/gateway/src/main.rs) 先列出接收、服务表和启动配置。[调度配方](../../systems/gateway/src/lib.rs) 与 [接收控制器](../../systems/gateway/src/controller.rs) 分离，使宿主测试直接构造与实机相同的类型。Gateway 依赖从三个应用库减至一个，也无需引入 tt-composition。
+- Wire、Stages 是无启动入口的共享库。需要引用上层配方的 event_port 与 alarm 用显式路径引入，避免为两个小适配器再设计公共抽象。Edge 复用三份应用业务库，系统之间没有启动或 Cargo 依赖。[八次独立构建](../../experiments/p22/results/isolated.json) 在最小工作区逐个验证。
+- [统计](../../experiments/p22/results/summary.json) 中入口 675 → 677 行，系统侧去重 1092 → 1093 行，控制关键词 77 不变，清单 113 → 187 行。拆包改善选择和依赖边界，代价是清单维护量增加。
+- 直接与归档比较时未改动的 Sampler 在 IA-32 也出现差异，因此改为同绝对路径移开旧构建后配对重建。ARM 逐字 Gateway 的 .text +4 B，八个常用配方含批量 Gateway 均持平。IA-32 文件量 −8 至 +12 B，差异在 .rodata。两端 .bss、栈预留和池容量不变。
+- 72 项主机测试、两平台 18 次运行、20 次替换和 2 个编译拒绝通过。P21 及之前的布局相关实验应在对应冻结版本重放。当前入口和复核命令见[首页](../../README.md)。

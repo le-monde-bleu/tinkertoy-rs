@@ -1,0 +1,21 @@
+[package]
+name = "tt-thermal"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+build = "../../foundation/link.rs"
+
+[features]
+boot = ["dep:tt-startup"]
+
+[dependencies]
+tt-modules = { path = "../../modules" }
+tt-startup = { path = "../../foundation", optional = true }
+tt-temperature = { path = "../../apps/thermal" }
+
+[[bin]]
+name = "thermal"
+path = "src/main.rs"
+test = false
+bench = false
+required-features = ["boot"]

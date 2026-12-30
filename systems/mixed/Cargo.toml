@@ -10,6 +10,7 @@ journal = []
 boot = ["dep:tt-startup"]
 
 [dependencies]
+tt-stages = { path = "../shared/stages" }
 tt-modules = { path = "../../modules" }
 tt-startup = { path = "../../foundation", optional = true }
 
