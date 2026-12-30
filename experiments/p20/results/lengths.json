@@ -1,0 +1,139 @@
+[
+  {
+    "target": "i686-unknown-linux-gnu",
+    "role": "gateway",
+    "sha256": "fe9edb4f4eb59ce2c82180f3d68b9a206ba518bdaf675bf2b1e388f2b3d593da",
+    "load": "13ed08b4715ffd056f2562fac7d9d7ed377758a06c53e13e5073827d83ac16e9",
+    "file": 6384,
+    "memory": 41600,
+    "sections": {
+      ".text": 4836,
+      ".rodata": 1488,
+      ".data": 60,
+      ".bss": 35204
+    },
+    "state": 168,
+    "stacks": 16384,
+    "pool": {
+      "_ZN7gateway4POOL17hcad3d9da472b0b24E": 108
+    },
+    "paths": 3,
+    "path_len": 38
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "role": "pipeline",
+    "sha256": "a2cfa79446db5b0a16090a34f275588f005277fcdace8de431dfc347c8f1a086",
+    "load": "257e1100adcb7d96d43622876c9484af3f369188dc14c6a2ca7be003226a3dd8",
+    "file": 5229,
+    "memory": 31993,
+    "sections": {
+      ".text": 4148,
+      ".rodata": 1021,
+      ".data": 60,
+      ".bss": 26752
+    },
+    "state": 16,
+    "stacks": 8192,
+    "pool": {},
+    "paths": 1,
+    "path_len": 40
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "role": "lifecycle",
+    "sha256": "dfc16ad1ac6948e3d26d5f0f51bc5fa45433f618013b35fb497b233b4d5eff6f",
+    "load": "3ba9fc669966e6a9ae122c5415c5e2770231eaaefe9f2c69774551281525b028",
+    "file": 9643,
+    "memory": 36515,
+    "sections": {
+      ".text": 7742,
+      ".rodata": 1841,
+      ".data": 60,
+      ".bss": 26860
+    },
+    "state": 120,
+    "stacks": 8192,
+    "pool": {},
+    "paths": 5,
+    "path_len": 40
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "role": "thermal",
+    "sha256": "d5019ba68d4f7eea6781bfce216ff1450b62dee0daa026d11a9aff8b19f5ff86",
+    "load": "066562661618ff50f4ef71b6b36cc85c2f757fd942e6dce57ee5b5bff9a20263",
+    "file": 5501,
+    "memory": 26157,
+    "sections": {
+      ".text": 4304,
+      ".rodata": 1137,
+      ".data": 60,
+      ".bss": 20644
+    },
+    "state": 52,
+    "stacks": 2048,
+    "pool": {},
+    "paths": 2,
+    "path_len": 40
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "role": "edge",
+    "sha256": "cd5f0dbffbb1b5249a510421814617751f8bc3ef8d00fa763f1e60334237b16f",
+    "load": "f4332701b3c33521335be808e5fb20366125ba28b8076d8d0efc291349d32bb4",
+    "file": 17630,
+    "memory": 38302,
+    "sections": {
+      ".text": 13957,
+      ".rodata": 3613,
+      ".data": 60,
+      ".bss": 20660
+    },
+    "state": 52,
+    "stacks": 2048,
+    "pool": {
+      "_ZN4edge4PIPE17hd8c68fa6341feebfE": 16
+    },
+    "paths": 4,
+    "path_len": 40
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "role": "actuator",
+    "sha256": "2888655328d11be1101ae568fc6d4f319b1b925f0a11291efeb265fc8443201b",
+    "load": "9c25ed7df475291649bd868391727ea5e7b859986416bc423e554d91a509478a",
+    "file": 3949,
+    "memory": 26665,
+    "sections": {
+      ".text": 3136,
+      ".rodata": 753,
+      ".data": 60,
+      ".bss": 22704
+    },
+    "state": 64,
+    "stacks": 4096,
+    "pool": {},
+    "paths": 3,
+    "path_len": 40
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "role": "monitor",
+    "sha256": "3f1a27433bb7830f40be30414ca463add68eb25da5e6a2d01d59481745d6b058",
+    "load": "02f6c4f492df09ad429e37afea8f576f823c353e408a4400d76cc3524d5eb279",
+    "file": 3873,
+    "memory": 26605,
+    "sections": {
+      ".text": 3056,
+      ".rodata": 757,
+      ".data": 60,
+      ".bss": 22720
+    },
+    "state": 80,
+    "stacks": 4096,
+    "pool": {},
+    "paths": 3,
+    "path_len": 40
+  }
+]

@@ -1,0 +1,417 @@
+{
+  "p2": {
+    "rustc": "rustc 1.82.0 (f6e511eec 2024-10-15)",
+    "node": "v26.13.1",
+    "edges": {
+      "demo-actuator": [],
+      "demo-edge": [],
+      "demo-gateway": [],
+      "demo-monitor": [],
+      "demo-sampler": [],
+      "iot-lifecycle": [],
+      "iot-pipeline": [],
+      "tt-composition": [
+        "tt-modules",
+        "tt-startup"
+      ],
+      "tt-irrigation": [
+        "demo-actuator",
+        "demo-gateway",
+        "demo-monitor",
+        "tt-composition",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "tt-mixed": [
+        "tt-modules",
+        "tt-startup"
+      ],
+      "tt-modules": [],
+      "tt-sampler": [
+        "demo-sampler",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "tt-smoke": [
+        "tt-composition",
+        "tt-modules",
+        "tt-startup"
+      ],
+      "tt-startup": [],
+      "tt-temperature": [],
+      "tt-workloads": [
+        "demo-edge",
+        "demo-sampler",
+        "iot-lifecycle",
+        "iot-pipeline",
+        "tt-composition",
+        "tt-mixed",
+        "tt-modules",
+        "tt-startup",
+        "tt-temperature"
+      ]
+    },
+    "tests": [
+      "boundaries",
+      "different_providers_share_one_checked_boundary",
+      "dispatcher::tests::rejects_unknown_numbers_without_reserving_a_result_value",
+      "gate_reports_only_transitions",
+      "rejects_short_output",
+      "scheduler::checked::tests::serial_never_wraps",
+      "services::pool::tests::no_wrap",
+      "strict_thresholds",
+      "tests::checked_handoff",
+      "tests::geometry",
+      "tests::nesting",
+      "tests::rejects_invalid_windows_and_payload_overflow",
+      "tests::reuse"
+    ],
+    "results": [
+      {
+        "target": "thumbv7m-none-eabi",
+        "mode": "probe",
+        "output": "P2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+        "sha256": "597fca66637c188c1b58cc929ec5fd439b0c24fc4d59605a1a884edf08d51a3f"
+      },
+      {
+        "target": "i686-unknown-linux-gnu",
+        "mode": "probe",
+        "output": "P2 BOOT\nP2 RETURN OK\nP2 REG OK\n",
+        "sha256": "731b07d15c36305ccdc21ea92683bf89db800214838316f0be4c4128ca434309"
+      },
+      {
+        "target": "thumbv7m-none-eabi",
+        "mode": "boot",
+        "output": "P2 BOOT\nP2 RETURN OK\n",
+        "sha256": "4847b765b78840ed1e347017422f3766295291b3a2002287a39c54f09c0c2fdb",
+        "load": "7baba291851e77182c89b914a52299971dfd23f06acc3cb1ba63142d1a158dc8",
+        "file": 1161,
+        "memory": 2201,
+        "sections": {
+          ".vectors": 92,
+          ".text": 1069,
+          ".data": 0,
+          ".bss": 0,
+          ".stacks": 1040
+        },
+        "state": 0,
+        "stacks": 1040,
+        "pool": {},
+        "flash": 1161
+      },
+      {
+        "target": "i686-unknown-linux-gnu",
+        "mode": "boot",
+        "output": "P2 BOOT\nP2 RETURN OK\n",
+        "sha256": "ca5dc6e202112d4d5c425560ac21d9797e1e3d3380aa543ad60947c42b96e54e",
+        "load": "195ac26cb45e6cf9bce4362807a005f4b9e3265bea102a9455d805f26f358f30",
+        "file": 2283,
+        "memory": 24935,
+        "sections": {
+          ".text": 1838,
+          ".rodata": 385,
+          ".data": 60,
+          ".bss": 22640
+        },
+        "state": 0,
+        "stacks": 4096,
+        "pool": {}
+      }
+    ]
+  },
+  "p7": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "p7",
+      "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+      "markers": [
+        "P7 WORKER",
+        "P7 MAIN ACK9",
+        "8services12notification13Pair",
+        "9scheduler38Multi",
+        "6worker17h"
+      ],
+      "sha256": "56fcae8a32271ff954505df55f702555ea5d4ba76c3ee8075672329b01eb4e3b",
+      "load": "2d61cc59e2bf31484ff8058ac89dbf3c9637b135215d9e20868eb679feca5d48",
+      "file": 6264,
+      "memory": 8416,
+      "sections": {
+        ".vectors": 92,
+        ".text": 6172,
+        ".data": 0,
+        ".bss": 72,
+        ".stacks": 2080
+      },
+      "state": 72,
+      "stacks": 2080,
+      "pool": {},
+      "flash": 6264
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "clock",
+      "output": "P7 CLOCK OK\n",
+      "markers": [],
+      "sha256": "915eb7084f6d5ba58d0dc401510e5b1f4889a41cb002df924079e9f997254b39",
+      "load": "14e093d6d7f48136521da45a8890fcaca39ad5c6d73434b646ea2cdb0f15849a",
+      "file": 1116,
+      "memory": 2164,
+      "sections": {
+        ".vectors": 92,
+        ".text": 1024,
+        ".data": 0,
+        ".bss": 8,
+        ".stacks": 1040
+      },
+      "state": 4,
+      "stacks": 1040,
+      "pool": {},
+      "flash": 1116
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "p7",
+      "output": "P7 MAIN\nP7 WORKER\nP7 REJECT OK\nP7 MAIN ACK3\nP7 WORKER ACK3\nP7 MAIN ACK9\n",
+      "markers": [
+        "P7 MAIN ACK9",
+        "8services12notification13Pair",
+        "9scheduler38Multi",
+        "6worker17h"
+      ],
+      "sha256": "1614e0e55a12f16a7888b4425d7233d727f9700235adfc8636428c70d9dad163",
+      "load": "8e1b2d0934953ada5f7d30e20b4951b1418f019e531e46406aca19240a785bc5",
+      "file": 12237,
+      "memory": 39057,
+      "sections": {
+        ".text": 10128,
+        ".rodata": 2049,
+        ".data": 60,
+        ".bss": 26808
+      },
+      "state": 72,
+      "stacks": 8192,
+      "pool": {}
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "clock",
+      "output": "P7 CLOCK OK\n",
+      "markers": [],
+      "sha256": "3e7ce92f1c13a30fc6090ad54bf3d696d8e1f760b9a9db6881ba1efbcee833c8",
+      "load": "e9ab7a22eef9f6a9276063f5551e16500efbc116a16d2c42d1667914bb33c12a",
+      "file": 2219,
+      "memory": 24875,
+      "sections": {
+        ".text": 1862,
+        ".rodata": 297,
+        ".data": 60,
+        ".bss": 22644
+      },
+      "state": 4,
+      "stacks": 4096,
+      "pool": {}
+    }
+  ],
+  "p8": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "events",
+      "output": "P8 EVENT 3300\nP8 NESTED\nP8 PARENT OK\nP8 REPLACED\nP8 EVENTS OK\n",
+      "sha256": "2ab82f2669def3f3b186b3ff89a0b6e49395a8ab599a918e4630f31d9db976b1",
+      "load": "ac73470727f46d0a2f29bf64f72d3f5f624bd837eef6d232f599435621f9cda0",
+      "file": 5845,
+      "memory": 7949,
+      "sections": {
+        ".vectors": 92,
+        ".text": 5753,
+        ".data": 0,
+        ".bss": 40,
+        ".stacks": 2064
+      },
+      "state": 40,
+      "stacks": 2064,
+      "pool": {},
+      "flash": 5845
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "bin": "threads",
+      "output": "P8 MAIN\nP8 THREAD 3300\nP8 PREEMPT RETURN\nP8 RESUMED\nP8 WAKE RETURN\nP8 NINE OK\n",
+      "sha256": "da4840e0a2b4eb3b2c07e1a6f98f5f5f8f7d9641085d2f917928b864366e2a81",
+      "load": "e9ab1f2c107667fb4b21129b34c73200375c24b6658660f4e8003c8c9271d851",
+      "file": 8508,
+      "memory": 13876,
+      "sections": {
+        ".vectors": 92,
+        ".text": 8416,
+        ".data": 0,
+        ".bss": 232,
+        ".stacks": 5136
+      },
+      "state": 228,
+      "stacks": 5136,
+      "pool": {},
+      "flash": 8508
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "events",
+      "output": "P8 EVENT 3300\nP8 NESTED\nP8 PARENT OK\nP8 REPLACED\nP8 EVENTS OK\n",
+      "sha256": "24406d66dab1ce73252315c2f008aea1675e0052665fc257f3426f5a0f5d2314",
+      "load": "7ecd59b6c06e8c67409cc1917bcdccdaf47073b28ca4df909c621407e26aeebe",
+      "file": 7497,
+      "memory": 28133,
+      "sections": {
+        ".text": 6304,
+        ".rodata": 1133,
+        ".data": 60,
+        ".bss": 20632
+      },
+      "state": 40,
+      "stacks": 2048,
+      "pool": {}
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "bin": "threads",
+      "output": "P8 MAIN\nP8 THREAD 3300\nP8 PREEMPT RETURN\nP8 RESUMED\nP8 WAKE RETURN\nP8 NINE OK\n",
+      "sha256": "5aa6b64ad371c18b1bc16d50c9c8984b963ab2b2309794bc27bc4594c1ae2998",
+      "load": "7abb8ac1caed556e062c887132e73c0f87806c692e12490ec2f95f9e8b3116a1",
+      "file": 11488,
+      "memory": 35264,
+      "sections": {
+        ".text": 9327,
+        ".rodata": 2101,
+        ".data": 60,
+        ".bss": 23764
+      },
+      "state": 228,
+      "stacks": 4992,
+      "pool": {}
+    }
+  ],
+  "p14": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "sha256": "c4d51ccf4ecaf9c9b69c85cbf226e19e985c9bdbd526b5980c6d08b848e1a1ac",
+      "output": "P14 SUSPEND\nP14 EXIT\nP14 REUSE OK\n",
+      "load": "61bcc61c99b42c883a6b6cc9ea3df8d802c87e6019535e7bf4d3666a94dda5f1",
+      "file": 5678,
+      "memory": 7902,
+      "sections": {
+        ".vectors": 92,
+        ".text": 5586,
+        ".data": 0,
+        ".bss": 144,
+        ".stacks": 2080
+      },
+      "state": 140,
+      "stacks": 2080,
+      "pool": {},
+      "flash": 5678
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "sha256": "14682b241997d75fdf3c6238dbc51f994c85113da4c671715d5be68c7bd1a3c8",
+      "output": "P14 SUSPEND\nP14 EXIT\nP14 REUSE OK\n",
+      "load": "555e8e58d097b878577c2f293078bc4b6dd5cb38bb62c99c668f668baa5e9f3d",
+      "file": 9083,
+      "memory": 35975,
+      "sections": {
+        ".text": 6910,
+        ".rodata": 2113,
+        ".data": 60,
+        ".bss": 26880
+      },
+      "state": 140,
+      "stacks": 8192,
+      "pool": {}
+    }
+  ],
+  "p17": [
+    {
+      "target": "thumbv7m-none-eabi",
+      "journal": true,
+      "output": "MIX TAG RETRY\nMIX LOG 2 ACK\nMIX HOT 80 COOL 22\n",
+      "sha256": "de461f3724cb62b6e9df079cf02e6c518412af0ade5d83d16ba30ce695061108",
+      "load": "57a43e9c4ac4cb322ab87a51b68be8551c665b40bfc88e16ed8766c93123f7cd",
+      "file": 9732,
+      "memory": 12868,
+      "sections": {
+        ".vectors": 92,
+        ".text": 9640,
+        ".data": 0,
+        ".bss": 32,
+        ".stacks": 3104
+      },
+      "state": 20,
+      "stacks": 3104,
+      "pool": {},
+      "flash": 9732,
+      "delta": 0,
+      "same_elf": true
+    },
+    {
+      "target": "thumbv7m-none-eabi",
+      "journal": false,
+      "output": null,
+      "sha256": "c55116e37c9c7468193263600cdfa428b41f77afe48daf2efc4695f7e913c381",
+      "load": "74b9692fd4cf02ba91b49978e86ca5b2c7bb96a0f4e8d14f20c31594047476b1",
+      "file": 5743,
+      "memory": 7807,
+      "sections": {
+        ".vectors": 92,
+        ".text": 5651,
+        ".data": 0,
+        ".bss": 0,
+        ".stacks": 2064
+      },
+      "state": 0,
+      "stacks": 2064,
+      "pool": {},
+      "flash": 5743,
+      "delta": 0,
+      "same_elf": true
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "journal": true,
+      "output": "MIX TAG RETRY\nMIX LOG 2 ACK\nMIX HOT 80 COOL 22\n",
+      "sha256": "b52b650dbe31a782efab349b82d22c340394e4016ad853ddf015bbab938555fd",
+      "load": "c43a28f60a0785e1026e20b1d3322f7c726138d4d90f43c0c762f079c45b460a",
+      "file": 13331,
+      "memory": 44195,
+      "sections": {
+        ".text": 11126,
+        ".rodata": 2145,
+        ".data": 60,
+        ".bss": 30860
+      },
+      "state": 20,
+      "stacks": 12288,
+      "pool": {},
+      "delta": 0,
+      "same_elf": false
+    },
+    {
+      "target": "i686-unknown-linux-gnu",
+      "journal": false,
+      "output": null,
+      "sha256": "0e2db8a4c411d140a4661246f587a61735a62c20dc43fc1a4c83fb3be17a4376",
+      "load": "585954e237e117128996a33e1bb9f616f4a56cc9a4626ecb9ae204f0c91e6056",
+      "file": 8351,
+      "memory": 35099,
+      "sections": {
+        ".text": 7230,
+        ".rodata": 1061,
+        ".data": 60,
+        ".bss": 26736
+      },
+      "state": 0,
+      "stacks": 8192,
+      "pool": {},
+      "delta": 0,
+      "same_elf": false
+    }
+  ]
+}

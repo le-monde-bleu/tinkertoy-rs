@@ -1,0 +1,247 @@
+[
+  [
+    13,
+    "E0308",
+    "fn save(c:Context)->fn()->Option<u8>{c.read}"
+  ],
+  [
+    13,
+    "E0499",
+    "fn pair(c:Context){let a=&mut *c.read;let b=&mut *c.read;a();b();}"
+  ],
+  [
+    13,
+    "lifetime may not live long enough",
+    "fn leak(c:Context)->&'static mut dyn FnMut()->Option<u8>{c.read}"
+  ],
+  [
+    13,
+    "pass",
+    "fn pair(c:Context){let a=&mut *c.read;a();let b=&mut *c.read;b();}"
+  ],
+  [
+    13,
+    "E0423",
+    "fn new()->Device{Device(())}"
+  ],
+  [
+    13,
+    "E0382",
+    "fn copy(d:Device){let a=d;let b=d;}"
+  ],
+  [
+    13,
+    "E0049",
+    "struct D; impl Config<1> for D {const STACKS:[usize;1]=[1024];const RX:bool=false;const TIMER:bool=false;} impl Policy for D {fn handle(&mut self,c:Context,_:Trap,_:u32)->Action{Action::Run(c.current,0)}} impl Startup<1> for D {type State=D;fn boot()->D{D} fn main(_:Device)->!{loop{}} fn greet(_:u32,_:fn(&[u8])){}}"
+  ],
+  [
+    13,
+    "pass",
+    "struct D; impl Config<1> for D {const STACKS:[usize;1]=[1024];const RX:bool=false;const TIMER:bool=false;} impl Policy for D {fn handle(&mut self,c:Context,_:Trap,_:u32)->Action{Action::Run(c.current,0)}} impl Startup<1> for D {type State=D;fn boot()->D{D} fn main(_:Device)->!{loop{}} fn greet(_:u32,send:&mut impl FnMut(&[u8])){send(&[1]);send(&[2]);}}"
+  ],
+  [
+    13,
+    "lifetime may not live long enough",
+    "struct D; impl Config<1> for D {const STACKS:[usize;1]=[1024];const RX:bool=false;const TIMER:bool=false;} impl Policy for D {fn handle(&mut self,c:Context,_:Trap,_:u32)->Action{Action::Run(c.current,0)}} impl Startup<1> for D {type State=D;fn boot()->D{D} fn main(_:Device)->!{loop{}} fn greet(_:u32,send:&mut impl FnMut(&[u8])){fn hold(_: &'static mut dyn FnMut(&[u8])){} hold(send);}}"
+  ],
+  [
+    14,
+    "pass",
+    "fn ok(w:Writer<'_,(),2>){if let Ok(done)=w.finish(){done.publish()}}"
+  ],
+  [
+    14,
+    "E0599",
+    "fn skip(t:Ticket<'_,(),2>){t.finish();}"
+  ],
+  [
+    14,
+    "E0599",
+    "fn skip(t:Ticket<'_,(),2>){t.publish();}"
+  ],
+  [
+    14,
+    "E0599",
+    "fn late(mut d:Complete<'_,(),2>){d.push(1);}"
+  ],
+  [
+    14,
+    "E0382",
+    "fn twice(d:Complete<'_,(),2>){d.publish();d.publish();}"
+  ],
+  [
+    14,
+    "E0382",
+    "fn reuse(w:Writer<'_,(),2>){w.finish();w.finish();}"
+  ],
+  [
+    14,
+    "E0423",
+    "fn forge(t:Ticket<'_,(),2>){let _=Complete(t);}"
+  ],
+  [
+    14,
+    "pass",
+    "fn consume(x:FrameCommit<'_>)->(usize,bool){(x.slot(),x.initialized())}"
+  ],
+  [
+    14,
+    "E0451",
+    "fn fake(){let _=FrameCommit{slot:1,saved:&mut 0};}"
+  ],
+  [
+    14,
+    "E0382",
+    "fn replay(x:FrameCommit<'_>){let a=x;let b=x;}"
+  ],
+  [
+    14,
+    "lifetime may not live long enough",
+    "fn delay(x:FrameCommit<'_>)->FrameCommit<'static>{x}"
+  ],
+  [
+    14,
+    "E0616",
+    "fn address(x:FrameCommit<'_>){let _=x.saved;}"
+  ],
+  [
+    15,
+    "pass",
+    "fn ok(w:Loan<'_,1>){if let Ok(x)=w.finish(){x.give()}}"
+  ],
+  [
+    15,
+    "E0382",
+    "fn bad(w:Loan<'_,1>){w.abort();w.finish();}"
+  ],
+  [
+    15,
+    "E0599",
+    "fn bad(w:Loan<'_,1>){w.give();}"
+  ],
+  [
+    15,
+    "E0599",
+    "fn bad(mut w:Sealed<'_,1>){w.push(0);}"
+  ],
+  [
+    15,
+    "E0382",
+    "fn bad(w:Sealed<'_,1>){w.give();w.give();}"
+  ],
+  [
+    15,
+    "E0423",
+    "fn bad(t:Request){let _=Delivery(t);}"
+  ],
+  [
+    15,
+    "E0382",
+    "fn bad(d:Delivery){let _x=d;let _y=d;}"
+  ],
+  [
+    16,
+    "pass",
+    "fn ok(){let _=Bound::<Direct,Manual<InSlot>,1,1>::new();}"
+  ],
+  [
+    16,
+    "E0277",
+    "fn bad(){let _=Bound::<Split,Manual<InSlot>,1,1>::new();}"
+  ],
+  [
+    16,
+    "E0599",
+    "fn bad(x:Sealed<'_,1,InSlot>){x.defer();}"
+  ],
+  [
+    16,
+    "E0308",
+    "fn bad(x:Sealed<'_,1,InSlot>){Split::release(x);}"
+  ],
+  [
+    16,
+    "E0382",
+    "fn bad(x:Deferred){x.confirm();x.confirm();}"
+  ],
+  [
+    16,
+    "E0277",
+    "struct Claim; impl Select<Split> for Claim{type Flag=InSlot;}"
+  ],
+  [
+    16,
+    "E0277",
+    "struct Port;fn bad(){let _=Bound::<Port,Auto,1,1>::new();}"
+  ],
+  [
+    17,
+    "pass",
+    "fn f(){let _=inline(42u8,|v|*v);let _=Bound::<Direct,Auto,1,1>::new();}"
+  ],
+  [
+    17,
+    "lifetime may not live long enough",
+    "fn f(){let _=inline(42u8,|v|v);}"
+  ],
+  [
+    17,
+    "lifetime may not live long enough",
+    "fn f(c:&mut ClosedSession<u8>){let _=c.try_commit(1,|v|Some(v));}"
+  ],
+  [
+    17,
+    "E0599",
+    "fn f(c:ClosedSession<u8>){c.lend(0,0);}"
+  ],
+  [
+    17,
+    "E0599",
+    "fn f(e:Endpoint<u32>){e.confirm_stopped(0);}"
+  ],
+  [
+    17,
+    "E0277",
+    "struct NoReturn;fn f(){let _=Bound::<NoReturn,Auto,1,1>::new();}"
+  ],
+  [
+    17,
+    "E0308",
+    "fn f(w:Loan<'_,1>){Direct::release(w);}"
+  ],
+  [
+    18,
+    "pass",
+    "fn f(p:&Channel<1,1>){let _=Full::<1,1>::from_lanes([p.bind().unwrap()]);}"
+  ],
+  [
+    18,
+    "E0382",
+    "fn f(x:Lane<1>){let _=Full::<2,1>::from_lanes([x,x]);}"
+  ],
+  [
+    18,
+    "E0451",
+    "fn f(x:Lane<1>){let _=Lane{..x};}"
+  ],
+  [
+    18,
+    "E0382",
+    "fn f(x:Loan<1>){x.abort();x.abort();}"
+  ],
+  [
+    18,
+    "E0599",
+    "fn f(x:Loan<1>){x.give();}"
+  ],
+  [
+    18,
+    "E0423",
+    "fn f(x:Request){let _=Delivery(x);}"
+  ],
+  [
+    18,
+    "E0277",
+    "fn f(){let _=Full::<1,1,2,Separate,u32>::attach(&Channel::new());}"
+  ]
+]

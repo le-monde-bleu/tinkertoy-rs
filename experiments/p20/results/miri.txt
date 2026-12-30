@@ -1,0 +1,229 @@
+
+running 1 test
+test gate_reports_only_transitions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test rejects_short_output ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 1 test
+test strict_thresholds ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 2 tests
+test machine::workers::tests::last_save_must_precede_release ... ok
+test machine::workers::tests::missing_receipt_isolation_and_publication_retry ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+
+running 1 test
+test direct_service_keys_round_trip_and_reject_gaps ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 3 tests
+test queued_immediate_and_failed_activation ... ok
+test subscriptions_and_exclusive_read ... ok
+test traps_are_disjoint_and_reserved_ids_never_reach_the_decoder ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+
+running 4 tests
+test legacy_words_keep_all_bits_alongside_typed_operations ... ok
+test malformed_calls_and_replies_fail_closed ... ok
+test one_application_two_providers ... ok
+test same_client_without_dispatch_table ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 4 tests
+test concurrent_publish ... ok
+test fragments_fifo_backpressure ... ok
+test identity_and_loss ... ok
+test replacement_does_not_control_wakeup ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.14s
+
+
+running 4 tests
+test gateway_admits_once_and_keeps_partial_frames_private ... ok
+test gateway_formats_and_rejects ... ok
+test readers_are_fifo_and_do_not_consume_unowned_bytes ... ok
+test split_commands ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.17s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 3 tests
+test closed_retry_no_overwrite ... ok
+test only_change_journal ... ok
+test replace_one_binding ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+
+running 3 tests
+test dispatcher::tests::rejects_unknown_numbers_without_reserving_a_result_value ... ok
+test scheduler::checked::tests::serial_never_wraps ... ok
+test services::pool::tests::no_wrap ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+
+running 1 test
+test replace_allocator ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+
+running 5 tests
+test clients ... ok
+test dispatcher_mapper_and_hooks ... ok
+test plain_table_preserves_caller_payload_and_denials ... ok
+test service_group_and_receive_only ... ok
+test typed_key_cannot_reinterpret_reserved_numbers ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+
+
+running 3 tests
+test boot_and_deferred_admission ... ok
+test cooperative_fifo_preserves_pending ... ok
+test registry_replacement_and_bounds ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+
+running 2 tests
+test independent_receivers_and_single_byte_frames ... ok
+test split_reject_then_resume_without_overreading ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+
+running 3 tests
+test cancel_partial_foreign_and_lost_loan ... ok
+test concurrent_return_and_replay ... ok
+test endpoint_only_and_delayed_completion ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.03s
+
+
+running 3 tests
+test admission_and_withdrawal_are_ordered ... ok
+test independent_single_slot_controller ... ok
+test injected_scheduler_choice_is_not_the_created_slot ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+
+running 7 tests
+test aligners_and_bitmap_tail ... ok
+test const_pool_masks_unused_words ... ok
+test embedded_headers_and_data ... ok
+test exhaustion_and_coalescing ... ok
+test failed_put_returns_the_original_block ... ok
+test interval_oracle ... ok
+test reject_other_owner_with_identical_extent ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.72s
+
+
+running 3 tests
+test completion_is_private_until_publish ... ok
+test failed_changes_preserve_members_and_order ... ok
+test independent_storage_and_policy ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+
+running 3 tests
+test admission_and_withdrawal ... ok
+test historical_fifo ... ok
+test storage_preserves_order_and_comparator_only_changes_one_level ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.57s
+
+
+running 2 tests
+test bindings ... ok
+test delayed_return ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+
+running 4 tests
+test packed_exhaustive_and_no_truncation ... ok
+test permanent_minimal_priority_and_call ... ok
+test rollback_and_finalization_order ... ok
+test single_running_slot_and_illegal_transitions ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+
+
+running 1 test
+test different_providers_share_one_checked_boundary ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 5 tests
+test tests::checked_handoff ... ok
+test tests::geometry ... ok
+test tests::nesting ... ok
+test tests::rejects_invalid_windows_and_payload_overflow ... ok
+test tests::reuse ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+
+running 1 test
+test boundaries ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s

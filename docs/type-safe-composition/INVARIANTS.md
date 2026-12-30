@@ -115,5 +115,8 @@
 |P19/S1 资源归属与恢复|部分写者退出前拒绝复用，旧代次不能完成新请求。满队列和拒收允许重试，确认一次，闭环结束两槽 Free|[Edge 两端回执](../../experiments/p19/results/work.json)、[Sampler 五方案](../../experiments/p19/results/sampler.json)、[对照模型](../../experiments/p19/README.md)|CPU 写者、2 槽、单通知。Edge 注入固定顺序，独立写任务另测。更换停写证据、传输或通知实现须重验身份、发布与交付|
 |P19/S2 告警与控制顺序|高温必须取得对应序号的告警回执，嵌套返回后恢复原事件。重复或无授权控制拒绝|[告警分派](../../systems/workloads/src/alarm.rs)、[控制](../../apps/edge/src/lib.rs)、[双端输出](../../experiments/p19/results/work.json)|确定性反馈和同步嵌套事件。异步抢占或真实设备接入须重验事件顺序、访问结束与输出副作用|
 |P19/S3 可信边界与预算|产品底座未改，新增上层禁止 unsafe。静态池与栈有界，检查两端镜像分配符号。Lifecycle 只在提交后回收一次|[镜像检查](../../experiments/p19/common.py)、[水位](../../experiments/p19/results/water.json)、[生命周期](../../systems/workloads/src/lifecycle.rs)|水位仅为已测 ARM 路径。固定读者批量提交不能代替可取消协议。加载内容相同仅支持本次测量复用，不能授权新组合省略检查|
+|P20/S1 身份与权限|底座限域借出设备操作，Lane 持有接收者与归还记录，实例表校验就绪成员。错域、旧代次、伪造或复用凭证拒绝|[权限正负例](../../experiments/p20/results/rights.json)、[宿主](../../experiments/p20/results/host.txt)、[Miri](../../experiments/p20/results/miri.txt)|仅覆盖受检入口。改变签发、槽域、设备接线或候选来源须重验。持有资源不代表动作必然完成|
+|P20/S2 最后访问|取消不释放槽，独立停写保留归还凭据。撤销成员后仍须等最后一次保存与失效回执才能回收栈。无证据保留资源|[机器路径](../../experiments/p20/results/machine.json)、[五方案](../../experiments/p20/results/paired.json)、[闭环与六次回收](../../experiments/p20/results/boards.json)|依赖底座同步回执、单核 CPU 写者与真实停写。更换 ABI、DMA、分离发布与归还须重验，不能沿用槽内裁剪|
+|P20/S3 提交与失败恢复|Full 保持通知与待交付值直至接收成功。仅成功一次，队列满与拒收可重试。关日志不改变控制输出|[关日志](../../experiments/p20/results/off.json)、[故障复验](../../experiments/p20/results/replacement.json)、[结论与局限](../../experiments/p20/README.md)|消费失败无部分外部副作用，通知实现遵守队首语义。删边可漏测 pressure，未知依赖须全量复验，复验结果不授权省略检查|
 
 P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和声明逐项复核。尚未迁入的路径保持待验。
