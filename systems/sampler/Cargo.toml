@@ -1,0 +1,21 @@
+[package]
+name = "tt-sampler"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+build = "../../foundation/link.rs"
+
+[features]
+boot = ["dep:tt-startup"]
+
+[dependencies]
+tt-modules = { path = "../../modules" }
+tt-startup = { path = "../../foundation", optional = true }
+demo-sampler = { path = "../../apps/sampler" }
+
+[[bin]]
+name = "sampler"
+path = "src/main.rs"
+test = false
+bench = false
+required-features = ["boot"]

@@ -1,0 +1,30 @@
+[
+  [
+    "pass",
+    "fn ok(w:Loan<'_,1>){if let Ok(x)=w.finish(){x.give()}}"
+  ],
+  [
+    "E0382",
+    "fn bad(w:Loan<'_,1>){w.abort();w.finish();}"
+  ],
+  [
+    "E0599",
+    "fn bad(w:Loan<'_,1>){w.give();}"
+  ],
+  [
+    "E0599",
+    "fn bad(mut w:Sealed<'_,1>){w.push(0);}"
+  ],
+  [
+    "E0382",
+    "fn bad(w:Sealed<'_,1>){w.give();w.give();}"
+  ],
+  [
+    "E0423",
+    "fn bad(t:Request){let _=Delivery(t);}"
+  ],
+  [
+    "E0382",
+    "fn bad(d:Delivery){let _x=d;let _y=d;}"
+  ]
+]

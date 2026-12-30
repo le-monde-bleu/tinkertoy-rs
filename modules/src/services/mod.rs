@@ -1,4 +1,6 @@
-//! Bounded synchronous services.
+//! Bounded services.
+
+pub mod full;
 
 pub mod notification;
 pub mod pool;

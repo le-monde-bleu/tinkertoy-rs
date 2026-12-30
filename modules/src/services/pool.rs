@@ -93,10 +93,16 @@ impl<D, const S: usize, const N: usize> Default for Pool<D, S, N> {
 
 impl<'a, D, const N: usize> Receiver<'a, D, N> {
     pub fn request(&mut self) -> Result<Ticket<'a, D, N>, Error> {
+        self.request_bounded(u32::MAX)
+    }
+    pub(super) fn request_bounded(&mut self, limit: u32) -> Result<Ticket<'a, D, N>, Error> {
         // Only this unique receiver can leave FREE. No replacement after drop.
         let state = self.0.state.load(Relaxed);
         if state % STEP != FREE {
             return Err(Error::Busy);
+        }
+        if (state - FREE) / STEP >= limit {
+            return Err(Error::Exhausted);
         }
         state.checked_add(STEP).ok_or(Error::Exhausted)?;
         self.0.state.store(state + 1, Release);
@@ -113,6 +119,11 @@ impl<'a, D, const N: usize> Receiver<'a, D, N> {
     }
 }
 impl<'a, D, const N: usize> Writer<'a, D, N> {
+    // A private Channel may return a partial loan without exposing its bytes.
+    pub(super) fn discard(self) {
+        let Ticket(slot, k) = self.ticket;
+        slot.state.store(k + STEP + FREE, Release);
+    }
     pub fn push(&mut self, b: u8) -> bool {
         let Some(cell) = self.ticket.0.data.get(self.used) else {
             return false;

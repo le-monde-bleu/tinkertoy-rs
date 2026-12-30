@@ -15,6 +15,10 @@ name = "demo-monitor"
 version = "0.1.0"
 
 [[package]]
+name = "demo-sampler"
+version = "0.1.0"
+
+[[package]]
 name = "tt-composition"
 version = "0.1.0"
 dependencies = [
@@ -37,6 +41,15 @@ dependencies = [
 [[package]]
 name = "tt-modules"
 version = "0.1.0"
+
+[[package]]
+name = "tt-sampler"
+version = "0.1.0"
+dependencies = [
+ "demo-sampler",
+ "tt-modules",
+ "tt-startup",
+]
 
 [[package]]
 name = "tt-smoke"
