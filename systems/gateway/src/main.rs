@@ -11,8 +11,6 @@ use tt_modules::services::pool::{Pool, Writer};
 type Readers = tt_gateway::ReaderSet<Option<Writer<'static, Driver, 32>>>;
 #[cfg(feature = "batch")]
 static POOL: Pool<Driver, { SLOTS - 1 }, 32> = Pool::new();
-#[cfg(any(not(feature = "batch"), feature = "batch-copy"))]
-use tt_modules::services::invoke as process;
 use tt_modules::{
     dispatcher::{Binding, Recipe, Routine, Table},
     syscall::{Call, Client},
@@ -73,38 +71,37 @@ fn receive(port: &mut (impl Call<RECEIVE> + Call<WORD>), input: &mut [u8; 32]) {
 extern "C" fn worker() -> ! {
     #[cfg(not(feature = "batch"))]
     let mut input = [0; 32];
-    let mut output = [0; 64];
     let mut port = Client::<Driver, _, Routine<Readers>>::new(invoke);
     #[cfg(feature = "batch")]
     let mut rx = POOL
         .attach(Call::<BIND>::call(&mut port, 0) as usize)
         .unwrap();
-    loop {
-        #[cfg(feature = "batch")]
-        let ticket = {
-            let t = rx.request().unwrap();
-            assert_eq!(Call::<RECEIVE>::call(&mut port, t.sequence()), 0);
-            t
-        };
-        #[cfg(all(feature = "batch", not(feature = "batch-copy")))]
-        let reply = rx
-            .with_frame(ticket, |frame| {
-                demo_gateway::handle_from(|i| frame.get(i), &mut output)
-            })
-            .unwrap()
-            .and_then(|len| output.get(..len));
-        #[cfg(any(not(feature = "batch"), feature = "batch-copy"))]
-        let reply = {
+    demo_gateway::run(
+        |output| {
             #[cfg(feature = "batch")]
-            let input = rx.take(ticket).unwrap();
-            #[cfg(not(feature = "batch"))]
-            receive(&mut port, &mut input);
-            process(&input, &mut output, demo_gateway::handle)
-        };
-        if let Some(reply) = reply {
-            write(reply)
-        }
-    }
+            let ticket = {
+                let t = rx.request().unwrap();
+                assert_eq!(Call::<RECEIVE>::call(&mut port, t.sequence()), 0);
+                t
+            };
+            #[cfg(all(feature = "batch", not(feature = "batch-copy")))]
+            {
+                rx.with_frame(ticket, |frame| {
+                    demo_gateway::handle_from(|i| frame.get(i), output)
+                })
+                .unwrap()
+            }
+            #[cfg(any(not(feature = "batch"), feature = "batch-copy"))]
+            {
+                #[cfg(feature = "batch")]
+                let input = rx.take(ticket).unwrap();
+                #[cfg(not(feature = "batch"))]
+                receive(&mut port, &mut input);
+                demo_gateway::handle(&input, output)
+            }
+        },
+        |reply| write(reply),
+    )
 }
 impl Policy for Driver {
     fn handle(&mut self, c: Context, t: Trap, arg: u32) -> Action {

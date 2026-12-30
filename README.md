@@ -1,6 +1,8 @@
 # Tinkertoy-RS
 
-## research/type-safe-composition · P1–P23
+## research/type-safe-composition · P1–P24
+
+[P24 八个应用的职责划分与两平台验证](experiments/p24/README.md) 记录应用独立编译、系统接线和组装成本。应用入口位于 apps/，机器启动与接线位于 systems/。
 
 [P23 通用请求、分派与事件服务](experiments/p23/README.md) 提供三节点的构造成本、两平台资源和替换记录。[请求控制器](modules/src/services/requests.rs) 通过 [Gateway 配方](systems/gateway/src/lib.rs) 选择，原来的 `Readers::default()` 改用 `tt_gateway::readers()`。
 

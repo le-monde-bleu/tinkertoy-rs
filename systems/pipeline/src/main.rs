@@ -12,9 +12,9 @@ impl Config<2> for Driver {
     const TIMER: bool = false;
 }
 extern "C" fn source() -> ! {
-    for v in iot_pipeline::SAMPLES {
+    iot_pipeline::source(|v| {
         invoke(17, v.into());
-    }
+    });
     unreachable!()
 }
 impl Startup<2> for Driver {
@@ -25,19 +25,18 @@ impl Startup<2> for Driver {
     }
     fn main(_: Device) -> ! {
         let mut pipe = Pipeline::new(Jobs::default(), iot_pipeline::stage);
-        for _ in 0..2 {
-            let k = pipe.request().unwrap();
-            assert_eq!(invoke(16, 0), 0);
-            assert!(pipe.response(k, invoke(18, 0) as u8));
-        }
-        let mut sum = 0;
-        for expected in iot_pipeline::SAMPLES {
-            let k = pipe.prepare().unwrap();
-            let (_, v) = pipe.act(k, Some).unwrap();
-            assert_eq!(v, expected);
-            sum += v;
-        }
-        assert!(pipe.prepare().is_none() && sum == 42);
+        iot_pipeline::run(
+            &mut pipe,
+            |pipe| {
+                let k = pipe.request().unwrap();
+                assert_eq!(invoke(16, 0), 0);
+                assert!(pipe.response(k, invoke(18, 0) as u8));
+            },
+            |pipe| {
+                let k = pipe.prepare()?;
+                Some(pipe.act(k, Some).unwrap())
+            },
+        );
         write(b"PIPE FIFO 42\n");
         loop {
             tt_startup::wait()

@@ -156,3 +156,12 @@ P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和
 |写权及完成|无合法阻塞队首不读字节。分片暂空保留写权和计数。写满后发布，再出队、唤醒。READY 前不能消费，视图结束后才允许复用|[Miri](../../experiments/p23/results/miri.txt)、[双平台替换](../../experiments/p23/results/swaps.json)。内建 Writer 实现保证写入、发布顺序。第三方 Sink 不能自行决定唤醒时刻，仍须保证数据语义，队列须遵守 FIFO、调度器须遵守状态转换。未推广至 DMA、可撤销线程和任意长度流|
 |分派与事件|RX 或指定的零返回成功服务才补读，未知、拒绝、数据读取和 tick 不消费 RX。周期到达时只在空闲投递，完成优先返回排队处理器，无候选再轮询。调用授权仍由配方检查|[对照](../../experiments/p23/results/after.json)、[定向检查](../../composition/tests/receiving.rs)。要求正确选择成功码为零的服务号。finish_event 限单空闲槽的事件配方|
 |安全边界与裁剪|foundation 不依赖上层。服务只接收标量、队列接口和受限字节读取能力。未选择的接收器与池不强制分配，无新 unsafe 或堆依赖|[展开与可达行](../../experiments/p23/results/boundary.json)。十个镜像敏感命中仅 tt-startup，事件内核无 requests.rs 可达行，逐字无池。单核 CPU 写者假设不变，未声称对任意可替换实现完成 TCB 证明|
+
+## P24 应用独立性与权限边界
+
+|不变量|保持方式|证据及边界|
+|---|---|---|
+|应用不依赖机器底座，回调只接入所需操作|八应用无内核依赖。foundation、modules、composition 未改。设备、任务栈和服务授权留在系统|[独立编译测试](../../experiments/p24/results/isolated.txt)、[20 个配置](../../experiments/p24/results/boundary.json) 的敏感展开仅在 tt-startup，未见堆分配入口。无完整健全性证明|
+|Gateway 输入不能越过借阅期，拒绝或超长不发送|处理回调只返回可选长度，输出经 get 检查。申请、发布和释放由系统接线，应用不能持有输入租约|[独立测试](../../experiments/p24/apps.rs)、[接收与视图 Miri](../../experiments/p24/results/miri.txt)。长度合法仍要求处理器正确填充输出|
+|停写前不复用，拒收后可重试，成功只确认一次|Sampler 应用决定何时重试，系统侧执行 claim、commit、ack。Edge 按原序列检查迟到、停写、通知和最终 Free。Lifecycle 只把迭代交给应用，栈回收仍由控制器执行|[运行记录](../../experiments/p24/results/after.json)、[替换](../../experiments/p24/results/swaps.json)。不保证应用一定重试|
+|阶段提交与告警策略独立|Pipeline::act 仍由 try_commit 核验身份及提交结果。Thermal 检查回执匹配，系统检查不能重复取回。Edge 拒绝缺少回执的高温控制与重复控制|[主机](../../experiments/p24/results/host.json) 和两端 Mixed、Thermal、Edge。阈值及业务语义由应用保证，非资源契约自动推导|

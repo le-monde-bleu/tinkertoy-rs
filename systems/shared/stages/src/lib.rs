@@ -64,8 +64,7 @@ impl<J: Jobs, S: FnMut(&mut u8) -> u8> Pipeline<J, S> {
         // At most one admitted sample per non-wrapping request.
         Some(self.control.begin(v).unwrap())
     }
-    pub fn act<R>(&mut self, key: u32, reserve: impl FnOnce(u8) -> Option<R>) -> Option<(bool, R)> {
-        self.control
-            .try_commit(key, |&v| Some((v >= 80, reserve(v)?)))
+    pub fn act<R>(&mut self, key: u32, reserve: impl FnOnce(u8) -> Option<R>) -> Option<R> {
+        self.control.try_commit(key, |&v| reserve(v))
     }
 }

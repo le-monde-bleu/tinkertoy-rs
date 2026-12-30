@@ -63,16 +63,11 @@ impl Policy for Driver {
         }
     }
 }
-pub fn report(key: u32, v: u8) -> Option<u32> {
-    let reading = tt_temperature::sample(40, v.into()).unwrap();
-    if !tt_temperature::overheated(reading) {
-        return None;
-    }
-    assert_ne!(key, 0);
+pub fn raise(key: u32) -> u32 {
     invoke(POST, key);
-    assert_eq!(invoke(TAKE, key), key);
+    let receipt = invoke(TAKE, key);
     assert_eq!(invoke(TAKE, key), 0);
-    Some(key)
+    receipt
 }
 pub fn finish() -> ! {
     invoke(DONE, 0);

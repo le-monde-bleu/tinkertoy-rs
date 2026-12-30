@@ -23,4 +23,19 @@ impl App {
     pub fn take(&mut self) -> Option<u16> {
         self.millivolts.take()
     }
+
+    /// The consumer decides when it is ready. The delivery port retains
+    /// the rejected request until this application retries it.
+    pub fn retry(
+        &mut self,
+        mut deliver: impl FnMut(&mut Self) -> bool,
+        mut log: impl FnMut(&[u8]),
+    ) {
+        assert!(!deliver(self));
+        assert!(self.take() == Some(0));
+        log(b"P15 FULL RETRY\n");
+        assert!(deliver(self));
+        assert!(self.take() == Some(3300));
+        assert!(self.take().is_none());
+    }
 }

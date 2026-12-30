@@ -100,3 +100,17 @@ fn rejects_short_output() {
     let frame = *b"\x05\x02WF\x39localhost\x42\x27\x66\x49/moisture\xff\x80\x00\xff\x03";
     assert!(handle(&frame, &mut [0; 8]).is_none());
 }
+
+/// One transaction per borrowed or owned request. The port releases the input
+/// before returning the length. A rejected frame never sends an old response.
+pub fn run(
+    mut process: impl FnMut(&mut [u8; 64]) -> Option<usize>,
+    mut send: impl FnMut(&[u8]),
+) -> ! {
+    let mut output = [0; 64];
+    loop {
+        if let Some(reply) = process(&mut output).and_then(|len| output.get(..len)) {
+            send(reply)
+        }
+    }
+}

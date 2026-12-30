@@ -38,10 +38,10 @@ fn replace_one_binding() {
         assert!(p.response(b, 123) && p.prepare().is_none());
         assert!(p.act(key + 1, |_| -> Option<()> { panic!() }).is_none());
         assert!(p.act(key, |_| None::<()>).is_none());
-        assert_eq!(p.act(key, Some), Some((true, 80)));
+        assert_eq!(p.act(key, |v| Some((v >= 80, v))), Some((true, 80)));
         assert!(p.act(key, Some).is_none());
         let next = p.prepare().unwrap();
-        assert_eq!(p.act(next, Some), Some((true, 125)));
+        assert_eq!(p.act(next, |v| Some((v >= 80, v))), Some((true, 125)));
     }
     run(None, calibrate);
     run(Mailbox::default(), calibrate);
@@ -70,8 +70,8 @@ fn only_change_journal() {
             let a = p.request().unwrap();
             assert!(p.response(a, 78));
             let key = p.prepare().unwrap();
-            let (alarm, (r, v)) = p.act(key, |v| Some((owner.issue(0, 0).ok()?, v))).unwrap();
-            assert!(alarm);
+            let (r, v) = p.act(key, |v| Some((owner.issue(0, 0).ok()?, v))).unwrap();
+            assert!(v >= 80);
             let mut w = channel.lend(0, r.sequence()).unwrap();
             assert!(w.push(v));
             let done = w.finish().ok().unwrap();

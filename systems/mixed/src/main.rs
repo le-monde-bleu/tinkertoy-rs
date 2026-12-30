@@ -73,9 +73,9 @@ impl Startup<TASKS> for Driver {
         journal::run(&mut p, first);
         #[cfg(not(feature = "journal"))]
         {
-            assert_eq!(p.act(first, Some), Some((true, 80)));
+            assert_eq!(p.act(first, |v| Some((v >= 80, v))), Some((true, 80)));
             let second = p.prepare().unwrap();
-            assert_eq!(p.act(second, Some), Some((false, 22)));
+            assert_eq!(p.act(second, |v| Some((v >= 80, v))), Some((false, 22)));
         }
         write(b"MIX HOT 80 COOL 22\n");
         loop {

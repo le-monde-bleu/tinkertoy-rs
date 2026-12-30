@@ -76,11 +76,11 @@ impl Startup<2> for Driver {
         }
     }
     fn main(_: Device) -> ! {
-        for i in 1..=u32::from(iot_lifecycle::CYCLES) {
+        iot_lifecycle::run(|i| {
             assert_eq!(invoke(16, i), 0);
             assert_eq!(invoke(17, 0), 0);
-            assert_eq!(invoke(20, 0), i);
-        }
+            invoke(20, 0)
+        });
         write(b"LIFE 6 RECLAIMED\n");
         loop {
             tt_startup::wait()

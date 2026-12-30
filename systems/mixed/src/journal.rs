@@ -73,8 +73,8 @@ pub fn run(p: &mut Pipeline<Jobs, impl FnMut(&mut u8) -> u8>, first: u32) {
     let mut owner = JOURNAL.owner().unwrap();
     let mut key = first;
     for (hot, value) in [(true, 80), (false, 22)] {
-        let (alarm, (r, v)) = p.act(key, |v| Some((owner.issue(0, 0).ok()?, v))).unwrap();
-        assert_eq!((alarm, v), (hot, value));
+        let (r, v) = p.act(key, |v| Some((owner.issue(0, 0).ok()?, v))).unwrap();
+        assert_eq!((v >= 80, v), (hot, value));
         assert!(p.act(key, Some).is_none());
         let tag = r.sequence();
         assert_eq!(invoke(VALUE, v.into()), 0);

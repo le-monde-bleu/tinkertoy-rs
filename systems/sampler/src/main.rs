@@ -58,7 +58,6 @@ impl Startup<2> for Driver {
     }
     fn main(_: Device) -> ! {
         let mut owner = PIPE.owner().unwrap();
-        let mut app = demo_sampler::App::default();
         let a = owner.issue(0, CLIENT).unwrap();
         assert_eq!(invoke(TAG, 0), u32::MAX);
         assert_eq!(invoke(RUN, a.sequence()), 0);
@@ -86,20 +85,23 @@ impl Startup<2> for Driver {
         Port::release(w.finish().ok().unwrap());
         assert!(owner.complete(c, c.sequence()) && owner.confirm_stopped(c));
         assert!(owner.notify(c) && !owner.notify(b));
+        let mut app = demo_sampler::App::default();
         let d = owner.claim(c, CLIENT).unwrap();
         assert!(owner.commit(d, |v| app.accept(v)).ok() == Some(true));
         assert!(owner.ack(c, CLIENT));
         assert!(owner.notify(b) && !owner.notify(b));
-        let d = owner.claim(b, CLIENT).unwrap();
-        assert!(owner.commit(d, |v| app.accept(v)).ok() == Some(false));
-        assert_eq!(app.take(), Some(0));
-        write(b"P15 FULL RETRY\n");
-        let d = owner.claim(b, CLIENT).unwrap();
-        assert!(owner.commit(d, |v| app.accept(v)).ok() == Some(true));
-        assert!(owner.ack_pending(b) && owner.claim(b, CLIENT).is_none());
-        assert!(owner.ack(b, CLIENT) && !owner.ack(b, CLIENT));
-        assert_eq!(app.take(), Some(3300));
-        assert_eq!(app.take(), None);
+        app.retry(
+            |app| {
+                let d = owner.claim(b, CLIENT).unwrap();
+                let ok = owner.commit(d, |v| app.accept(v)).ok().unwrap();
+                if ok {
+                    assert!(owner.ack_pending(b) && owner.claim(b, CLIENT).is_none());
+                    assert!(owner.ack(b, CLIENT) && !owner.ack(b, CLIENT));
+                }
+                ok
+            },
+            |msg| write(msg),
+        );
         write(b"P15 B 3300 ONCE\n");
         loop {
             tt_startup::wait()

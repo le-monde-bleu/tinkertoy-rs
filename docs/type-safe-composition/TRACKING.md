@@ -666,3 +666,11 @@ P10.8 分开了业务逻辑，但一个独立运行的湿度算法仍要导入�
 - [机器适配](../../composition/src/machine.rs) 复用既有 Table 和 Events。分派时不能仅凭返回 0 触发读串口，逐字数据也可能为零。事件完成后用 Option::or_else 延迟补读，避免抢在排队事件前消耗下一帧。Monitor 和 Actuator 分别选择不补读与补读。设备协议、路由号、授权和阈值仍由系统决定。
 - [成本](../../experiments/p23/results/cost.json) 与上轮差分基线对齐。三节点批量投影 259 → 180 行，全路径 295 → 192 行。Monitor 派生 Actuator 新增 35 → 31 行，派生批量 Gateway 新增 122 → 51 行。八个系统非空非注释源行减少 152，框架增加 209，合计多 57，控制关键词总数仍为 309。没有测量工时。
 - 两平台 10 组对照，10 个替换镜像，3 个构造拒绝，77 项宿主和 13 项定向 Miri 通过。ARM 的 Monitor / Actuator 节省 16 / 22 B Flash，Gateway 多 12–16 B。IA-32 文件字节均减少。数据节、BSS、任务栈预留和池大小不变。没有修改应用和可信底座。
+
+## P24 应用运行流程与系统接线
+
+以 P23 9f2c465d 为基线。[逐项审查及复现](../../experiments/p24/README.md) 保留两个目录。Monitor、Actuator 已经通过端口隔离。Gateway、Pipeline、Lifecycle、Thermal、Edge、Sampler 的业务循环或消费决策回到应用。设备、任务 ABI、凭证与资源故障注入留在系统。通过八个不链接内核的应用测试检验边界。
+
+- Pipeline 用显式可变参数顺序复用同一管道。共享示例 Pipeline::act 只返回提交结果，去掉温度判断，Mixed 和阶段测试同步迁移。Thermal 决定是否告警，系统提供抢占和取回。Gateway 把处理和发送分开，让输入视图先结束。
+- [统计](../../experiments/p24/results/cost.json) 三节点独立和增量组装成本不变。八系统 955 → 941 行，控制流 61 → 54。连应用计 1210 → 1289 行，控制流 85 → 87。新增入口与适配有成本。
+- [两平台](../../experiments/p24/results/resources.csv) 20 对运行结果一致，另验 14 个替换与混合配置。主机 77 项，定向 Miri 13 项。调整断言后 Thermal、Sampler 镜像缩小，Edge 增加 508 / 512 B。状态、栈预留和池大小不变，未推断动态栈。
