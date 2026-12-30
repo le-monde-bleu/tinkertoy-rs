@@ -106,5 +106,8 @@
 |P16/S1 选择已验|Direct 可合并记录。Split 需要独立回执，未知关系不能自动获得 InSlot。手选同样受约束|[类型等式与延迟回执](../../modules/tests/selection.rs)、[编译拒绝](../../experiments/p16/results/compile.json)、[两端产物](../../experiments/p16/results/machine.json)|新增可重放发布、外部写者或返回入口须重新审查，不继承 Direct 证据|
 |P16/S2 归还已验|槽字地址、槽、客户与代次绑定。MAX 只表示封存，未交回不能收尾。取消仍需等待归还。Split 单有 READY 不足以放行|[池上界与宿主](../../experiments/p16/results/host.txt)、[定向 Miri](../../experiments/p16/results/miri.txt)、[模型](../../experiments/p16/results/model.txt)|要求独占管理者、单写者和非回绕代次。改变步长、上界、Acquire/Release 或复用时机须重验。无 DMA 保证|
 |P16/S3 交付和成员保护保留|保留背压、一次提交、旧请求拒绝。就绪 order 仍是唯一实例账本，未提供关闭入口|[重放](../../experiments/p16/results/replay.txt)、[队列替换与回滚](../../experiments/p16/results/host.txt)|P15 消费假设不变。队列若改为共享实例表需另证等价|
+|P17/S1 局部所有权已验|Inline Stage 借用不能随结果逃逸。Closed Session 仅允许按本实例当前编号提交，拒收保留值，禁止覆盖和重复提交|[编译负例](../../experiments/p17/results/compile.json)、[重试与替换](../../systems/mixed/tests/local.rs)|假定本地值、无后台设备写入、拒收无副作用。会话编号非跨实例凭证|
+|P17/S2 串行采集已验|未决请求拒绝重叠，取消后旧响应不能入队，队满不清除当前标签。校准和日志各自维护状态|[宿主与 Full 回归](../../experiments/p17/results/host.txt)、[Miri](../../experiments/p17/results/miri.txt)|限单连接、不回绕编号和遵守失败不变约定的 FIFO。取消采集不代表日志停写|
+|P17/S3 日志归还已验|日志预留失败不提交控制。写者封存后管理者读取实际代次，归还前不复用。两次交付分别确认|[两端回执及裁剪](../../experiments/p17/results/machine.json)、[交接顺序](../../experiments/p17/README.md)|CPU 写者及内存日志。确认不等于持久化，未覆盖真实 DMA 或任意调度。替换归还入口重新核对 P16/S1–S2|
 
 P10 核对实际入口及目标端证据。P20 按具体资源实例、配方和声明逐项复核。尚未迁入的路径保持待验。

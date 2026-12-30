@@ -1,0 +1,30 @@
+[
+  [
+    "pass",
+    "fn f(){let _=inline(42u8,|v|*v);let _=Bound::<Direct,Auto,1,1>::new();}"
+  ],
+  [
+    "lifetime may not live long enough",
+    "fn f(){let _=inline(42u8,|v|v);}"
+  ],
+  [
+    "lifetime may not live long enough",
+    "fn f(c:&mut ClosedSession<u8>){let _=c.try_commit(1,|v|Some(v));}"
+  ],
+  [
+    "E0599",
+    "fn f(c:ClosedSession<u8>){c.lend(0,0);}"
+  ],
+  [
+    "E0599",
+    "fn f(e:Endpoint<u32>){e.confirm_stopped(0);}"
+  ],
+  [
+    "E0277",
+    "struct NoReturn;fn f(){let _=Bound::<NoReturn,Auto,1,1>::new();}"
+  ],
+  [
+    "E0308",
+    "fn f(w:Loan<'_,1>){Direct::release(w);}"
+  ]
+]

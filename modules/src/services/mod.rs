@@ -1,6 +1,7 @@
 //! Bounded services.
 
 pub mod full;
+pub mod local;
 
 pub mod notification;
 pub mod pool;

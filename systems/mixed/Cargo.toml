@@ -1,0 +1,21 @@
+[package]
+name = "tt-mixed"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+build = "../../foundation/link.rs"
+
+[features]
+journal = []
+boot = ["dep:tt-startup"]
+
+[dependencies]
+tt-modules = { path = "../../modules" }
+tt-startup = { path = "../../foundation", optional = true }
+
+[[bin]]
+name = "mixed"
+path = "src/main.rs"
+test = false
+bench = false
+required-features = ["boot"]

@@ -24,7 +24,11 @@ impl<K: Eq> Endpoint<K> {
     }
     /// Both response and cancellation compete for the same outstanding request.
     pub fn resolve(&mut self, key: &K) -> bool {
-        if self.0.as_ref() != Some(key) {
+        self.resolve_if(key, || true)
+    }
+    /// An unmatched response never reaches the sink. Backpressure keeps the key live.
+    pub fn resolve_if(&mut self, key: &K, accept: impl FnOnce() -> bool) -> bool {
+        if self.0.as_ref() != Some(key) || !accept() {
             return false;
         }
         self.0 = None;

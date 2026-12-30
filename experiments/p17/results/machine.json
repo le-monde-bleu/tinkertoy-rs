@@ -1,0 +1,74 @@
+[
+  {
+    "target": "thumbv7m-none-eabi",
+    "journal": true,
+    "output": "MIX TAG RETRY\nMIX LOG 2 ACK\nMIX HOT 80 COOL 22\n",
+    "sha256": "ea209874d2a53d57e07e3dc1125144a6628ef39dd304475c1ebb2ee920c886ef",
+    "journal_symbols": {
+      "_ZN5mixed7journal6writer17h82f911952fe9a515E": 228,
+      "_ZN5mixed7journal7JOURNAL17hdc1f02fb9fd8ad02E": 8
+    },
+    "sections": {
+      ".vectors": 92,
+      ".text": 9640,
+      ".data": 0,
+      ".bss": 32,
+      ".stacks": 3104
+    },
+    "stacks": 3104,
+    "file": 9732,
+    "memory": 12868
+  },
+  {
+    "target": "thumbv7m-none-eabi",
+    "journal": false,
+    "output": null,
+    "sha256": "c55116e37c9c7468193263600cdfa428b41f77afe48daf2efc4695f7e913c381",
+    "journal_symbols": {},
+    "sections": {
+      ".vectors": 92,
+      ".text": 5651,
+      ".data": 0,
+      ".bss": 0,
+      ".stacks": 2064
+    },
+    "stacks": 2064,
+    "file": 5743,
+    "memory": 7807
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "journal": true,
+    "output": "MIX TAG RETRY\nMIX LOG 2 ACK\nMIX HOT 80 COOL 22\n",
+    "sha256": "4cfa17dea51503b2f4904d493edb816a1a2fdbfe65457b94aba2ebf988b8cc53",
+    "journal_symbols": {
+      "_ZN5mixed7journal6writer17h269fadd0aafefeb4E": 289,
+      "_ZN5mixed7journal7JOURNAL17h77b0958c81ed4b71E": 8
+    },
+    "sections": {
+      ".text": 11110,
+      ".rodata": 2137,
+      ".data": 60,
+      ".bss": 30860
+    },
+    "stacks": 12288,
+    "file": 13307,
+    "memory": 44179
+  },
+  {
+    "target": "i686-unknown-linux-gnu",
+    "journal": false,
+    "output": null,
+    "sha256": "ee7803d22cb7e449ede23bfad08b91608f69ccda5dd469809e0e074b147dfef7",
+    "journal_symbols": {},
+    "sections": {
+      ".text": 7230,
+      ".rodata": 1057,
+      ".data": 60,
+      ".bss": 26736
+    },
+    "stacks": 8192,
+    "file": 8347,
+    "memory": 35095
+  }
+]
