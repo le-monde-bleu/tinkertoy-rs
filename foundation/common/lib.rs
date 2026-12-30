@@ -109,8 +109,25 @@ pub trait Startup<const N: usize>: Config<N> {
     const WORKER: Option<Handler> = None;
 }
 
+/// Scoped observation of a committed worker frame, never the saved address.
+/// The private borrow prevents fabrication, copying and deferred delivery.
+pub struct FrameCommit<'a> {
+    slot: usize,
+    saved: &'a mut usize,
+}
+impl FrameCommit<'_> {
+    pub fn slot(&self) -> usize {
+        self.slot
+    }
+    pub fn initialized(&self) -> bool {
+        *self.saved != 0
+    }
+}
+
 /// A policy proposes checked operations, never machine frames.
 pub trait Policy {
+    /// Synchronous, after frame construction or the last write and invalidation.
+    fn committed(&mut self, _proof: FrameCommit<'_>) {}
     fn handle(&mut self, ctx: Context, trap: Trap, arg: u32) -> Action;
 }
 

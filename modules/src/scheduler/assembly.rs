@@ -185,6 +185,7 @@ impl<const N: usize, const L: usize, const P: bool, R: Rules, Q: Ready, D: Rank<
 }
 /// A single FIFO ignores priority for placement, but the scheduler still
 /// retains task priority for pairwise admission decisions.
+#[derive(Clone, Copy)]
 pub struct Fifo<const N: usize>(Linked<N, 1>);
 impl<const N: usize> Default for Fifo<N> {
     fn default() -> Self {

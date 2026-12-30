@@ -1,4 +1,5 @@
 //! Optional bridge between the machine ABI and typed service keys.
+pub mod workers;
 use tt_modules::{dispatcher::FIRST_SERVICE, execution::Error};
 use tt_startup::{Action, Context, Handler, Policy, Trap};
 

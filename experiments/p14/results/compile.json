@@ -1,0 +1,50 @@
+[
+  [
+    "pass",
+    "fn ok(w:Writer<'_,(),2>){if let Ok(done)=w.finish(){done.publish()}}"
+  ],
+  [
+    "E0599",
+    "fn skip(t:Ticket<'_,(),2>){t.finish();}"
+  ],
+  [
+    "E0599",
+    "fn skip(t:Ticket<'_,(),2>){t.publish();}"
+  ],
+  [
+    "E0599",
+    "fn late(mut d:Complete<'_,(),2>){d.push(1);}"
+  ],
+  [
+    "E0382",
+    "fn twice(d:Complete<'_,(),2>){d.publish();d.publish();}"
+  ],
+  [
+    "E0382",
+    "fn reuse(w:Writer<'_,(),2>){w.finish();w.finish();}"
+  ],
+  [
+    "E0423",
+    "fn forge(t:Ticket<'_,(),2>){let _=Complete(t);}"
+  ],
+  [
+    "pass",
+    "fn consume(x:FrameCommit<'_>)->(usize,bool){(x.slot(),x.initialized())}"
+  ],
+  [
+    "E0451",
+    "fn fake(){let _=FrameCommit{slot:1,saved:&mut 0};}"
+  ],
+  [
+    "E0382",
+    "fn replay(x:FrameCommit<'_>){let a=x;let b=x;}"
+  ],
+  [
+    "lifetime may not live long enough",
+    "fn delay(x:FrameCommit<'_>)->FrameCommit<'static>{x}"
+  ],
+  [
+    "E0616",
+    "fn address(x:FrameCommit<'_>){let _=x.saved;}"
+  ]
+]

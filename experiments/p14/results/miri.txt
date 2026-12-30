@@ -1,0 +1,35 @@
+running 2 tests
+test machine::workers::tests::last_save_must_precede_release ... ok
+test machine::workers::tests::missing_receipt_isolation_and_publication_retry ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 4 tests
+test concurrent_publish ... ok
+test fragments_fifo_backpressure ... ok
+test identity_and_loss ... ok
+test replacement_does_not_control_wakeup ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.19s
+
+
+running 3 tests
+test dispatcher::tests::rejects_unknown_numbers_without_reserving_a_result_value ... ok
+test scheduler::checked::tests::serial_never_wraps ... ok
+test services::pool::tests::no_wrap ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+
+running 3 tests
+test completion_is_private_until_publish ... ok
+test failed_changes_preserve_members_and_order ... ok
+test independent_storage_and_policy ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s

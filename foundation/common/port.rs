@@ -240,6 +240,10 @@ impl<P: Startup<N>, const N: usize, const D: usize, const K: usize> Machine<P, N
                         && frames.saved[slot] != 0,
                 );
                 frames.saved[slot] = 0;
+                this.policy.committed(FrameCommit {
+                    slot,
+                    saved: &mut frames.saved[slot],
+                });
                 (next, Some(0))
             }
             Action::Restart { slot, next, result } => {
@@ -253,6 +257,10 @@ impl<P: Startup<N>, const N: usize, const D: usize, const K: usize> Machine<P, N
                         Self::LAYOUT.window(base, slot),
                     )
                 };
+                this.policy.committed(FrameCommit {
+                    slot,
+                    saved: &mut frames.saved[slot],
+                });
                 (next, Some(result))
             }
         };
@@ -268,6 +276,10 @@ impl<P: Startup<N>, const N: usize, const D: usize, const K: usize> Machine<P, N
             unsafe { hw::finish(sp, request, v) }
         } else {
             frames.saved[current] = 0;
+            this.policy.committed(FrameCommit {
+                slot: current,
+                saved: &mut frames.saved[current],
+            });
         }
         restore
     }

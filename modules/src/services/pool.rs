@@ -38,6 +38,13 @@ impl<D, const N: usize> Ticket<'_, D, N> {
         self.1
     }
 }
+/// Full but still private. Dropping this receipt leaves the slot isolated.
+pub struct Complete<'a, D, const N: usize>(Ticket<'a, D, N>);
+impl<D, const N: usize> Complete<'_, D, N> {
+    pub fn publish(self) {
+        self.0 .0.state.store(self.0 .1 + READY, Release);
+    }
+}
 pub struct Writer<'a, D, const N: usize> {
     ticket: Ticket<'a, D, N>,
     used: usize,
@@ -105,7 +112,7 @@ impl<'a, D, const N: usize> Receiver<'a, D, N> {
         Some(bytes)
     }
 }
-impl<D, const N: usize> Writer<'_, D, N> {
+impl<'a, D, const N: usize> Writer<'a, D, N> {
     pub fn push(&mut self, b: u8) -> bool {
         let Some(cell) = self.ticket.0.data.get(self.used) else {
             return false;
@@ -115,12 +122,15 @@ impl<D, const N: usize> Writer<'_, D, N> {
         true
     }
     /// On failure the caller retains exclusive write access. Drop never publishes.
-    pub fn publish(self) -> Result<(), Self> {
+    pub fn finish(self) -> Result<Complete<'a, D, N>, Self> {
         if self.used != N {
             return Err(self);
         }
-        self.ticket.0.state.store(self.ticket.1 + READY, Release);
-        Ok(())
+        Ok(Complete(self.ticket))
+    }
+    /// One-shot path for synchronous producers.
+    pub fn publish(self) -> Result<(), Self> {
+        self.finish().map(Complete::publish)
     }
 }
 #[cfg(test)]

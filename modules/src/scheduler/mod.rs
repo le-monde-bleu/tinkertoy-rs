@@ -64,6 +64,7 @@ struct Queue {
     tail: Option<usize>,
 }
 pub mod assembly;
+pub mod checked;
 use assembly::Selection;
 /// Independent per-level ordering, admission and expiry decisions.
 pub trait Rules {
@@ -97,6 +98,7 @@ pub trait Ready {
 /// Semantic contract, not a proof. Backends promise that all N task IDs and L priority levels fit.
 pub trait Fits<const N: usize, const L: usize>: Ready {}
 impl<const N: usize, const L: usize> Fits<N, L> for Linked<N, L> {}
+#[derive(Clone, Copy)]
 pub struct Linked<const N: usize, const L: usize> {
     queues: [Queue; L],
     links: [Option<usize>; N],
